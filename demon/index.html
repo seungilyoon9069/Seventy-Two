@@ -6715,11 +6715,12 @@ function drawBus(c){
   ctx.fillStyle=shade(c.color,-44);ctx.font="bold 12.5px Galmuri11,sans-serif";
   ctx.fillText("버스 "+(c.route||402),0,4.6);ctx.restore();});
 }
-function parkedFitScale(c){ /* 주차칸 안에 차가 꽉 차거나 넘치지 않게 비율 보정 */
+function parkedFitScale(c){ /* 주차칸 안에 차가 꽉 차거나 넘치지 않게 비율 보정 (차가 향한 축 기준) */
  if(!c.parked)return 1;
+ const horiz=Math.abs(Math.cos(c.angle))>Math.abs(Math.sin(c.angle));
  for(const b of PARKING_BAYS){
    if(c.x>b[0]&&c.x<b[0]+b[2]&&c.y>b[1]&&c.y<b[1]+b[3]){
-     const size=Math.max(c.w,c.h),avail=(c.w>=c.h?b[2]:b[3])-16;
+     const size=Math.max(c.w,c.h),avail=(horiz?b[2]:b[3])-16;
      return Math.min(1,avail/size);}}
  return 1;}
 function drawPngCar(c,imgs,beamD){
