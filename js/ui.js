@@ -470,7 +470,8 @@
     if (!list.length) h += '<div class="cdx-empty">조건에 맞는 악마가 없습니다.</div>';
     for (const d of list) {
       const st = E().codexStatus(d.n);
-      h += '<button class="cdx-card ' + st + '" data-codex="' + d.n + '">' +
+      const cls = st === 'none' ? 'locked' : st;
+      h += '<button class="cdx-card ' + cls + '" data-codex="' + d.n + '">' +
         '<span class="num">No.' + d.n + '</span>' +
         '<span class="rank-dot" style="background:' + d.rankInfo.color + '"></span>' +
         '<span class="art" data-art="' + d.n + '"></span>' +
@@ -503,9 +504,10 @@
   function htmlCodexDetail(n) {
     const d = GD.DEMONS[n - 1]; const st = E().codexStatus(n); const cx = E().save.codex[n] || null;
     const kit = d.kit;
+    const cls = st === 'none' ? 'locked' : st;
     let h = '<div class="cdx-detail">';
     h += '<button class="cdx-back" data-codex-back="1">← 도감으로</button>';
-    h += '<div class="cdx-hero ' + st + '"><div class="hero-art" data-detail-art="' + n + '"></div>' +
+    h += '<div class="cdx-hero ' + cls + '"><div class="hero-art" data-detail-art="' + n + '"></div>' +
       '<div class="hero-meta">' +
       '<div class="hero-no">No.' + n + ' · ' + d.rankInfo.en.toUpperCase() + '</div>' +
       '<div class="hero-name">' + (st === 'none' ? '???' : esc(d.ko)) + '</div>' +
