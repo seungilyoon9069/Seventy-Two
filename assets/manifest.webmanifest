@@ -1,0 +1,32 @@
+{
+ "name": "Seventy-Two — 서울 오픈월드 · 72악마 계약 게임",
+ "short_name": "Seventy-Two",
+ "description": "광화문에서 72악마와 계약하는 서울 오픈월드 게임",
+ "lang": "ko",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#141033",
+ "theme_color": "#141033",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
