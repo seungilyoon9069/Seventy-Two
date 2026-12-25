@@ -19,7 +19,7 @@
   function fmtInt(n) { return Math.floor(n).toLocaleString('en-US'); }
   function fmtCompact(n) {
     n = Math.floor(n);
-    if (n >= 1e8) { const v = n / 1e8; return (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v.toFixed(1)) + '억 G'; }
+    if (n >= 1e8) { const v = n / 1e8; const r = Math.round(v); return (Math.abs(v - r) < 0.05 ? r : v.toFixed(1)) + '억 G'; }
     if (n >= 1e4) { return Math.round(n / 1e4).toLocaleString('en-US') + '만 G'; }
     return fmtInt(n) + ' G';
   }

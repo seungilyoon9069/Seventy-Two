@@ -1832,7 +1832,7 @@
   function drawBossBar(ctx) {
     const b = R.bossRef;
     if (!b || !b.alive || !b.aggro) return;
-    const W = Math.min(280, R.LW - 60), x = (R.LW - W) / 2, y = 104;
+    const W = Math.min(280, R.LW - 60), x = (R.LW - W) / 2, y = 100;
     ctx.save();
     ctx.fillStyle = 'rgba(10,12,16,.78)'; ctx.fillRect(x - 4, y - 16, W + 8, 32);
     ctx.strokeStyle = '#6b4a1c'; ctx.lineWidth = 1; ctx.strokeRect(x - 4, y - 16, W + 8, 32);
