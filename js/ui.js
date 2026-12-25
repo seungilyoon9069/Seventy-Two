@@ -75,10 +75,25 @@
     if (has) {
       let s = {}; try { s = JSON.parse(localStorage.getItem('seventy_two_save_v1')) || {}; } catch (e) {}
       const contracted = Object.values(s.codex || {}).filter(c => c.status === 'contracted').length;
-      $('#btn-title-continue').textContent = '▶ 계속하기 — Lv.' + (s.lv || 1) + ' · 계약 ' + contracted + '/72 · ' + fmtCompact(s.gold || 0);
+      $('#btn-title-continue').innerHTML = '▶ 계속하기 <span class="tc-sub">Lv.' + (s.lv || 1) + ' · 계약 ' + contracted + '/72 · ' + fmtCompact(s.gold || 0) + '</span>';
+      $('#btn-title-start').classList.add('hidden');
+      positionTitleContinue();
+    } else {
+      $('#btn-title-start').classList.remove('hidden');
     }
     syncSoundUI();
   }
+  function positionTitleContinue() {
+    const stage = document.querySelector('.title-stage'); const btn = $('#btn-title-continue'); if (!stage || !btn) return;
+    const r = stage.getBoundingClientRect();
+    btn.style.position = 'fixed';
+    btn.style.left = (r.left + r.width * 0.335) + 'px';
+    btn.style.top = (r.top + r.height * 0.844) + 'px';
+    btn.style.width = (r.width * 0.33) + 'px';
+    btn.style.height = (r.height * 0.066) + 'px';
+    btn.style.minHeight = '34px';
+  }
+  window.addEventListener('resize', () => { if (E().screen !== 'game') positionTitleContinue(); });
   function showTitle() {
     $('#title-screen').classList.remove('hidden');
     $('#game-screen').classList.add('hidden');

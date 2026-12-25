@@ -77,13 +77,17 @@ body{
 .title-bottom > *{pointer-events:auto;}
 #title-continue-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;}
 .btn-title-continue{
-  width:min(100%, 300px);padding:12px 18px;border-radius:6px;
+  width:min(100%, 300px);padding:10px 16px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  line-height:1.15;font-size:15px;
   background:linear-gradient(180deg,#2a3342,#19202b);
   border:1px solid var(--gold);
   color:var(--gold-hi);font-size:16px;letter-spacing:.02em;
   box-shadow:0 4px 18px rgba(0,0,0,.5);
 }
 .btn-title-continue:hover{background:linear-gradient(180deg,#33405a,#1e2735);}
+.btn-title-continue .tc-sub{font-size:10px;color:#c9c3b5;font-family:var(--latin);letter-spacing:.02em;}
+#title-continue-wrap{pointer-events:none;}
+#title-continue-wrap .btn-title-continue,#title-continue-wrap .btn-text-link{pointer-events:auto;}
 .btn-text-link{color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 10px;}
 .btn-text-link:hover{color:var(--text);}
 .title-new-hint{font-size:13px;color:var(--muted);letter-spacing:.02em;}
