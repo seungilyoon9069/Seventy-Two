@@ -190,6 +190,7 @@
     if (UI.modalKind === null) return;
     UI.modalKind = null;
     $('#modal-root').classList.add('hidden');
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
     if (!silent) { SFX.uiClose(); E().writeSaveSoon(); }
   };
   function refreshModal(kindTitle) {
@@ -677,6 +678,7 @@
   function closeDialog() {
     UI.dialogOpen = false; UI.dlg = null;
     $('#dialog-root').classList.add('hidden');
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
     SFX.uiClose();
     E().writeSaveSoon();
   }
