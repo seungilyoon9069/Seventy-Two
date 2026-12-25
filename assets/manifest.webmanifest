@@ -1,7 +1,7 @@
 {
- "name": "Seventy-Two — 서울 오픈월드 · 72악마 계약 게임",
- "short_name": "Seventy-Two",
- "description": "광화문에서 72악마와 계약하는 서울 오픈월드 게임",
+ "name": "Pokémon Seoul — 서울 오픈월드 · 관동 1세대 151마리",
+ "short_name": "Pokémon Seoul",
+ "description": "관동 1세대 포켓몬 151마리를 포획하는 서울 오픈월드 게임",
  "lang": "ko",
  "start_url": "../",
  "scope": "../",

@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Seventy-Two">
+<meta name="apple-mobile-web-app-title" content="Pokémon Seoul">
 <link rel="manifest" href="assets/manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="icon" href="data:,">
-<title>Seventy-Two — 서울 오픈월드 · 72악마 계약 게임</title>
+<title>Pokémon Seoul — 서울 오픈월드 · 관동 1세대 151마리</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -264,7 +264,7 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 #objective{pointer-events:auto;cursor:pointer}
 #wrap.playing #objective{display:block}
 @media(pointer:coarse){
- /* 스킬 칸·악마 태그는 버튼/도감에 통합 — 화면에서 제거 */
+ /* 스킬 칸·파트너 태그는 버튼/도감에 통합 — 화면에서 제거 */
  #skillBar{bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(430px,94vw)}
  #skillBar .skillSlot{display:none}
  #demonTag{display:none!important}
@@ -313,10 +313,10 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
  #prompt{bottom:calc(144px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
 }
 
-/* ===== Seventy-Two 타이틀 · 도감 도구 · 도움말 ===== */
-.scriptTitle{font-family:"Great Vibes","Galmuri11",cursive;font-weight:400;font-size:clamp(68px,13vw,132px);line-height:1.02;letter-spacing:1px;margin:0;padding:0 14px;text-shadow:0 0 24px rgba(255,214,10,.32),2px 2px 0 #7c3aed,4px 4px 0 rgba(0,0,0,.6)}
+/* ===== Pokémon Seoul 타이틀 · 도감 도구 · 도움말 ===== */
+.scriptTitle{font-family:"Great Vibes","Galmuri11",cursive;font-weight:400;font-size:clamp(46px,10.5vw,112px);line-height:1.05;letter-spacing:1px;margin:0;padding:0 14px;text-shadow:0 0 24px rgba(255,214,10,.32),2px 2px 0 #7c3aed,4px 4px 0 rgba(0,0,0,.6)}
 .titleKicker{font-size:14px;color:#cfd3ff;letter-spacing:2px;margin:2px 0 4px;text-align:center}
-@media(max-width:760px){.scriptTitle{font-size:clamp(60px,18vw,92px)}.titleKicker{font-size:12.5px}}
+@media(max-width:760px){.scriptTitle{font-size:clamp(40px,13vw,84px)}.titleKicker{font-size:12.5px}}
 #codex{padding-top:46px}
 #codexX{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:35;width:46px;height:46px;background:#ffd60a;color:#111;border:3px solid #000;box-shadow:0 3px 0 #000;font-size:20px;font-weight:bold;line-height:1;padding:0}
 @media(max-width:520px){#codexX{width:40px;height:40px;top:calc(8px + env(safe-area-inset-top,0px));right:8px;font-size:18px}}
@@ -333,6 +333,17 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 #helpCard h2{margin:2px 0 10px;font-size:23px;text-align:center}
 #helpBody{font-size:14px;line-height:1.75;color:#dfe2ff}
 #helpBody b{color:#ffd60a}
+/* ===== 포켓몬 도감·포획 도구 ===== */
+.codexProg{max-width:420px;margin:4px auto 2px;text-align:center;font-size:13px;color:#dfe2ff}
+.codexProg .bar2{height:16px;background:#22263d;border:2px solid #000;margin:5px 0 2px;position:relative}
+.codexProg .bar2 i{display:block;height:100%;background:repeating-linear-gradient(90deg,#ffcb05 0 10px,#eab308 10px 20px)}
+.tChip{display:inline-block;font-size:11px;line-height:1;color:#111;font-weight:bold;padding:3px 7px;margin:1px 2px;border:2px solid #000;border-radius:2px;vertical-align:middle}
+.pokeCardImg{height:112px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}
+.dcell{min-height:150px}
+.dcell .pg{font-size:11px;color:#9aa1cf;line-height:1.45}
+.dcell .gotTxt{color:#ffd60a;font-weight:bold}
+.ballBtn{text-align:left;font-size:14px;padding:9px 12px;min-height:44px}
+#demonCard .tChip{font-size:12px;padding:4px 9px}
 </style>
 </head>
 <body>
@@ -357,7 +368,7 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 <div id="objective" class="panel"></div>
 <div id="sentence" class="panel"></div>
 <canvas id="minimap" width="180" height="144" role="button" aria-label="지도 크게 보기" title="눌러서 지도 크게 보기"></canvas>
-<div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><canvas id="bigmap" width="720" height="576"></canvas><div id="mapLegend">🟡 나 · 보라 점 마법진 · 🟦 경찰 · 🟪 악마 계약자 · 🚇 지하철역<br>지도를 누르거나 Esc를 누르면 닫힌다</div><button id="mapClose" type="button">닫기</button></div></div>
+<div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><canvas id="bigmap" width="720" height="576"></canvas><div id="mapLegend">🟡 나 · 🔴 포켓몬 스팟 · 🟣 야생 포켓몬 · 🟦 경찰 · 🚇 지하철역<br>지도를 누르거나 Esc를 누르면 닫힌다</div><button id="mapClose" type="button">닫기</button></div></div>
 <button id="btnMenu" aria-label="메뉴 열기">☰</button>
 <div id="saveTag">💾 저장됨</div>
 <div id="topBtns">
@@ -370,9 +381,9 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬1</b> F · <b>스킬2</b> G · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I · <b>모바일정리</b> v5</div>
-  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (F)"><span class="key">F</span><b>악마 스킬 1</b><br><span class="slotDesc">마법진에서 계약하면 사용</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (G)"><span class="key">G</span><b>악마 스킬 2</b><br><span class="slotDesc">마법진에서 계약하면 사용</span><i class="cdFill"></i></button>
+  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬1</b> F · <b>스킬2</b> G · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I</div>
+  <button type="button" class="skillSlot" id="slot1" aria-label="포켓몬 스킬 1 발사 (F)"><span class="key">F</span><b>포켓몬 스킬 1</b><br><span class="slotDesc">포켓몬 스팟에서 포획하면 사용</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot" id="slot2" aria-label="포켓몬 스킬 2 발사 (G)"><span class="key">G</span><b>포켓몬 스킬 2</b><br><span class="slotDesc">포켓몬 스팟에서 포획하면 사용</span><i class="cdFill"></i></button>
 </div>
 <button id="prompt" type="button" aria-label="상호작용"></button>
 <div id="toast" class="panel"></div>
@@ -402,9 +413,9 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 
 <div class="screen" id="titleScr">
   <div style="font-size:13px;color:#ffd60a;letter-spacing:3px">SEOUL · GWANGHWAMUN · OPEN WORLD</div>
-  <h1 class="scriptTitle">Seventy-Two</h1>
-  <div class="titleKicker">서울 오픈월드 · 72악마 계약 게임</div>
-  <div class="sub">광화문에서 강남·잠실·하남·과천·성남까지, 면적 10배로 넓어진 서울 오픈월드.<br>산·들·밭·터널·고속도로까지 전부 갈 수 있다. 72악마의 퀘스트를 완수하거나 거래해서 계약해라.</div>
+  <h1 class="scriptTitle">Pokémon Seoul</h1>
+  <div class="titleKicker">서울 오픈월드 · 관동 1세대 151마리</div>
+  <div class="sub">광화문에서 강남·잠실·하남·과천·성남까지, 면적 10배로 넓어진 서울 오픈월드.<br>산·들·밭·터널·고속도로를 누비며 관동 1세대 포켓몬 151마리를 포획해 관동 도감을 완성하라!</div>
   <img src="assets/characters.png" alt="확정 캐릭터 5명 픽셀 라인업" style="width:min(580px,94vw);image-rendering:pixelated;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3)">
   <div id="saveBox">
     <div class="svTitle">💾 저장된 게임이 있다</div>
@@ -429,30 +440,23 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
   </div>
   <div class="help">
     <b>이동</b> WASD / 방향키 / 왼쪽 스틱 &nbsp; <b>달리기</b> Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
-    <b>악마 스킬1</b> F (또는 우클릭) &nbsp; <b>악마 스킬2</b> G &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
-    스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
-    마법진에 서서 <b>E</b>를 누르면 악마가 <b>퀘스트</b>를 주거나 <b>거래</b>(돈·체력)를 제안한다. 레벨 제한은 없고, 등급이 높을수록 퀘스트가 어렵고 대가가 크다.<br>
-    광화문·시청·종로·명동·대학로·동대문 도심에 더해 <b>성동·광진·강동·하남·동작·서초·강남·송파·과천·성남</b>까지 면적 10배로 넓어진 오픈월드다. 도봉산·수락산·관악산·청계산·남한산성 같은 산은 걸어 올라갈 수 있고(느려진다), 들·밭을 가로지르고, 우면산터널·청계터널 같은 터널과 강변북로·올림픽대로·경부고속도로를 달릴 수 있다. 한강은 다리로 건넌다. 미니맵(누르면 큰 지도)에 산·들·고속도로·역이 표시된다. 시작 골드는 <b>100억 원</b>이다.<br>
-    <b>운전</b> — 모바일은 캐릭터 움직이는 것처럼 <b>왼쪽 스틱으로 방향</b>을 잡고 오른쪽 <b>악셀·브레이크</b> 버튼만 쓴다. PC는 WASD.<br>
-    이동 방향대로 모습이 바뀐다 — 위로 가면 뒷모습, 아래는 정면, 옆은 옆모습.<br>
-    음식점·카페·편의점·노점·자판기에서 먹고, 벤치·의자에 앉아 쉬고, 집에서 샤워하고 침대에 누워 자고, 버스정류장에서 버스를 탄다.<br>
-    <b>광화문역 2·7번 출구</b>로 들어가면 역 내부에서 5호선 열차를 타고 다른 지역으로 이동할 수 있다.<br>
-    <b>악마·몬스터 처치는 범죄가 아니다</b> — 시민과 경찰이 오히려 고마워한다. 단, <b>모든 악마 스킬은 범위 안 시민·경찰에게도 닿는다</b> (매혹은 다치지 않고 걸리기만 한다). 시민·경찰을 스킬로 때리면 폭행·살인으로 신고·수배가 오르니, 동그라미 안에 누가 들어왔는지 보고 써라.<br>
-    <b>하급 악마 9종</b> — 지역마다 다른 종이 나온다. 임프는 붙어서, 박쥐는 돌진하고, 망령은 멀리서 쏜다. 명동 네온 박쥐, 청계천 청계 박쥐, 남대문 피망령처럼 사는 곳이 다르다.<br>
-    <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>광장 비둘기</b>는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
-    <b>도시 생활</b> — 시민이 빽빽하게 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고 빨리 걷고, 출퇴근 시간엔 바삐 움직인다. 차 사고가 나면 시민이 모여 촬영하고 경찰이 조사하러 오며 구급차가 출동한다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
-    <b>신고 규칙</b> — 사소한 일에는 경찰이 과하게 반응하지 않는다. 자판기·상자 하나 부수는 건 시민이 봐도 <b>3% 확률</b>로만 신고되고, 신고돼도 한 번으로는 별이 안 붙는다 — 조용히 벗어나면 그냥 넘어간다. 아무도 못 보면 아예 안 걸린다.
-    폭행·차량 절도도 신고 확률이 낮고, 살인·탈옥 같은 큰 사건만 자동 출동한다.<br>
-    <b>출동 규모</b> — 1·2성은 경찰 1명, 3성은 2명+경찰차 1대, 4성은 3명+경찰차 1대, 5성에서야 특수부대·경찰차 2대·헬기·사격이 온다. 별은 한 번에 하나씩만 오르고, 살인 한 번으로도 1성까지만 오른다. 다음 별까지는 최소 45~60초가 지나야 하고, 그 사이 저지른 범죄는 점수가 조금만 쌓이며 시간이 지나면 식어버린다. 보통 플레이로는 1~2성에 머물고, 3성 이상은 일부러 계속 큰 범죄를 저질러야만 간다. 헬기는 5성에서 한참 지난 뒤에 도착한다.<br>
-    경찰 시야에서 벗어나 골목·건물 뒤·지하철역에 숨어 있으면 별이 금방 하나씩 풀리고, 별이 내려가면 출동 규모도 줄어든다. 체력은 시간이 지나면 저절로 회복된다.<br>
-    시민과 순찰 경찰은 횡단보도로만 길을 건너고 보행 신호를 지킨다. 추격 중일 때만 차도를 가로질러 쫓아온다.<br>
-    <b>교통</b> — 주요 대로·고속도로는 <b>4차선(왕복 2+2)</b>으로 넓고 차도 조금 줄여 운전하기 쉽다. 일반차·택시·버스·<b>슈퍼카</b>는 차도로만 다니고, 주차된 차는 차도 가장자리나 <b>P 주차칸</b>에만 서 있다. 신호등이 바뀌면 빨간불에 멈추고 초록불에 출발한다. 보행 신호와 연동되니 횡단보도에서는 신호를 보고 건너라.<br>
-    잡히면 범죄 심각도만큼 형량을 살고 돈 일부가 압수된다. 형량을 채우면 석방, 탈옥하면 수배와 형량이 늘어난다.
-    병원에 실려가면 치료비가 차감된다. 시간은 현실 시간을 기준으로 흐르고, 침대에서 자면 6시간이 지나간다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
-    <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
-    <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 퀘스트는 등급이 높을수록 단계가 많고, 거래 대가도 크다.<br>
-    <b>🏎 슈퍼카</b> — 붉은 번개 GT·푸른 혜성 S·황금 독침 R·보라 유령 X 4종이 도로를 달리고 광화문·명동·동대문·한강에 주차돼 있다. 훔쳐 타면 일반차보다 훨씬 빠르고 엔진 소리도 다르다.<br>
-    <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.
+    <b>포켓몬 스킬1</b> F (또는 우클릭) &nbsp; <b>포켓몬 스킬2</b> G &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
+    스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다). 포켓몬마다 타입에 맞는 기술 2개가 있다 (불꽃·물·풀·전기·에스퍼·드래곤 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
+    <b>🔴 포획</b> — 포켓몬 스팟(빛나는 고리)에 서서 <b>E</b>를 누르면 <b>몬스터볼·슈퍼볼·하이퍼볼·마스터볼</b>로 포획하거나, <b>포획 퀘스트</b>를 완수하거나 <b>돈·체력</b>을 대가로 데려올 수 있다. 야생 포켓몬은 공격으로 체력을 깎을수록 포획 성공률이 올라간다. 볼은 편의점·가게에서 산다.<br>
+    <b>파트너는 한 마리만</b> — 새로 포획하면 파트너가 바뀐다. 도감에서 <b>파트너 해제</b>를 누르면 풀어준다(포획한 포켓몬은 도감에 그대로 남는다).<br>
+    <b>🎯 관동 포켓몬 도감 (151종)</b> — Tab 또는 ☰ 메뉴 → 📕 도감. 번호·한글명·영문명·타입으로 검색하고, 타입 필터 칩과 <b>포획 완료</b> 필터로 모은 포켓몬을 확인한다. 잡은 수 / 151 진행바가 채워진다.<br>
+    <b>서식지</b> — 한강·청계천엔 물·얼음·비행 타입, 관악산·북한산·수락산·청계산엔 바위·땅·격투·드래곤, 광화문·종로·명동 시내엔 노말·전기·불꽃·에스퍼, 들판엔 풀·벌레·비행 타입이 산다. 전설 5종(프리져·썬더·파이어·뮤츠·뮤)은 서울 끝자락의 숨겨진 스팟에 있다.<br>
+    광화문·시청·종로·명동·대학로·동대문 도심에 더해 <b>성동·광진·강동·하남·동작·서초·강남·송파·과천·성남</b>까지 면적 10배로 넓어진 오픈월드다. 산은 걸어 올라갈 수 있고(느려진다), 들·밭을 가로지르고, 터널과 강변북로·올림픽대로·경부고속도로를 달릴 수 있다. 한강은 다리로 건넌다.<br>
+    <b>운전</b> — 모바일은 왼쪽 스틱으로 방향을 잡고 오른쪽 <b>악셀·브레이크</b> 버튼만 쓴다. PC는 WASD.<br>
+    음식점·카페·편의점·노점·자판기에서 먹고, 벤치·의자에 앉아 쉬고, 집에서 샤워하고 침대에 누워 자고, 버스정류장에서 버스를 탄다. <b>광화문역 2·7번 출구</b>로 들어가면 5호선 열차를 타고 다른 지역으로 이동한다.<br>
+    <b>야생 포켓몬 처치는 범죄가 아니다</b> — 시민과 경찰이 오히려 고마워한다. 단, <b>포켓몬 스킬은 범위 안 시민·경찰에게도 닿는다</b> (매혹은 다치지 않고 걸리기만 한다). 시민·경찰을 스킬로 때리면 폭행·살인으로 신고·수배가 오르니, 동그라미 안에 누가 들어왔는지 보고 써라.<br>
+    <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>광장 비둘기</b>는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>와 <b>취객</b>만 먼저 덤비는 적이라 제압해도 범죄가 아니고 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
+    <b>도시 생활</b> — 시민이 빽빽하게 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고, 출퇴근 시간엔 바삐 움직인다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
+    <b>신고 규칙</b> — 사소한 일에는 경찰이 과하게 반응하지 않는다. 자판기·상자 하나 부수는 건 시민이 봐도 <b>3% 확률</b>로만 신고되고, 신고돼도 한 번으로는 별이 안 붙는다. 아무도 못 보면 아예 안 걸린다. 폭행·차량 절도도 신고 확률이 낮고, 살인·탈옥 같은 큰 사건만 자동 출동한다.<br>
+    <b>출동 규모</b> — 1·2성은 경찰 1명, 3성은 2명+경찰차 1대, 4성은 3명+경찰차 1대, 5성에서야 특수부대·경찰차 2대·헬기·사격이 온다. 별은 한 번에 하나씩만 오르고, 다음 별까지는 최소 45~60초가 지나야 한다. 경찰 시야에서 벗어나 골목·건물 뒤·지하철역에 숨어 있으면 별이 금방 풀린다. 체력은 시간이 지나면 저절로 회복된다.<br>
+    시민과 순찰 경찰은 횡단보도로만 길을 건너고 보행 신호를 지킨다. <b>교통</b> — 주요 대로·고속도로는 4차선(왕복 2+2)이고, 일반차·택시·버스·<b>슈퍼카</b>는 차도로만 다닌다. 잡히면 범죄 심각도만큼 형량을 살고 돈 일부가 압수된다. 병원에 실려가면 치료비가 차감된다.<br>
+    <b>💾 자동 저장</b> — 위치·레벨·돈·포획한 포켓몬·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
+    <b>🏎 슈퍼카</b> — 붉은 번개 GT·푸른 혜성 S·황금 독침 R·보라 유령 X 4종이 도로를 달리고 광화문·명동·동대문·한강에 주차돼 있다. <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않는다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.
   </div>
 </div>
 
@@ -473,10 +477,10 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 
 <div id="codex">
   <button id="codexX" type="button" aria-label="도감 닫기">✕</button>
-  <h2>📕 72악마 도감</h2>
+  <h2>📕 관동 포켓몬 도감 (151종)</h2>
   <div class="sub" id="codexSub"></div>
   <div id="codexTools">
-    <input id="codexSearch" type="search" placeholder="악마 이름·특징·스킬 검색" autocomplete="off" aria-label="악마 검색">
+    <input id="codexSearch" type="search" placeholder="번호·한글명·영문명·타입·기술 검색" autocomplete="off" aria-label="포켓몬 검색">
     <div id="codexFilter"></div>
   </div>
   <button class="closeBtn" id="codexClose">닫기 (Tab·Esc)</button>
@@ -488,51 +492,127 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 <script>
 "use strict";
 /* ================= 데이터 ================= */
+const TYPES={
+ normal:{name:"노말",color:"#b9b6ac"},fire:{name:"불꽃",color:"#ff7043"},water:{name:"물",color:"#4f9bff"},grass:{name:"풀",color:"#5cc46a"},electric:{name:"전기",color:"#ffd447"},
+ ice:{name:"얼음",color:"#7fe2ee"},fighting:{name:"격투",color:"#e0603c"},poison:{name:"독",color:"#b168d8"},ground:{name:"땅",color:"#d4a95a"},flying:{name:"비행",color:"#9ab8f0"},
+ psychic:{name:"에스퍼",color:"#f070b8"},bug:{name:"벌레",color:"#a3c94a"},rock:{name:"바위",color:"#c2ab74"},ghost:{name:"고스트",color:"#8a72c0"},dragon:{name:"드래곤",color:"#7d6cf0"}
+};
+const TYPE_ORDER=["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
 const GRADES=[
- {key:"king",name:"왕",color:"#ffd60a",aura:"rgba(255,214,10,",power:5,req:8},
- {key:"duke",name:"공작",color:"#c084fc",aura:"rgba(168,85,247,",power:4,req:5},
- {key:"prince",name:"왕자",color:"#60a5fa",aura:"rgba(59,130,246,",power:3.4,req:4},
- {key:"marquis",name:"후작",color:"#4ade80",aura:"rgba(34,197,94,",power:2.8,req:3},
- {key:"count",name:"백작",color:"#fb923c",aura:"rgba(249,115,22,",power:2.3,req:2},
- {key:"president",name:"총재",color:"#f472b6",aura:"rgba(236,72,153,",power:1.9,req:1},
- {key:"knight",name:"기사",color:"#e2e8f0",aura:"rgba(226,232,240,",power:1.5,req:1}
-];
-const DEMON_RAW=[
-[1,"바알","king","투명화·세 머리 동시공격"],[2,"아가레스","duke","지진·언어 통달"],[3,"바사고","prince","미래 예지·숨은 것 탐지"],[4,"사미기나","marquis","죽은 자의 영혼 소환"],[5,"마르바스","president","질병과 치유"],[6,"발레포르","duke","도둑질·은신"],[7,"아몬","marquis","과거와 미래를 앎"],[8,"바르바토스","duke","동물과 대화·보물 탐지"],[9,"파이몬","king","지식·명령·복종"],[10,"부에르","president","약초·철학·치유"],
-[11,"구시온","duke","명예·위엄 부여"],[12,"시트리","prince","매혹·사랑"],[13,"벨레트","king","사랑·매혹·홀리기"],[14,"레라예","marquis","활·화살 저격"],[15,"엘리고스","duke","전쟁·기사 소환"],[16,"제파르","duke","사랑·불임의 저주"],[17,"보티스","count","과거·미래·화해"],[18,"바틴","duke","약초·보석·순간이동"],[19,"살로스","duke","사랑·평화"],[20,"푸르손","king","숨은 보물·적 탐지"],
-[21,"마락스","count","천문·약초·보석"],[22,"이포스","prince","과거·미래·용기"],[23,"아임","duke","불꽃·파괴"],[24,"나베리우스","marquis","수사·명예 회복"],[25,"글라샤라볼라스","president","살인·은신·예지"],[26,"부네","duke","부·웅변·죽은 자 소환"],[27,"로노베","marquis","언어·호의·하인 소환"],[28,"베리트","duke","금속 변환·거짓말 탐지"],[29,"아스타로트","duke","과거·미래·비밀 폭로"],[30,"포르네우스","marquis","언어·명성·호의"],
-[31,"포라스","president","약초·보석·장수"],[32,"아스모데우스","king","불꽃·파괴·건물 붕괴"],[33,"가프","prince","어둠·순간이동·지식"],[34,"푸르푸르","count","사랑·번개·폭풍"],[35,"마르코시아스","marquis","전투·충성"],[36,"스톨라스","president","천문·약초·보석"],[37,"페넥스","marquis","시·학문·불사조"],[38,"할파스","count","전쟁·성벽 건설"],[39,"말파스","president","요새 건설·적 사상 읽기"],[40,"라움","count","보물 절도·도시 파괴"],
-[41,"포칼로르","duke","바람·바다·익사"],[42,"베파르","duke","바다·폭풍·선박"],[43,"사브노크","marquis","요새·상처·벌레"],[44,"샥스","marquis","시력·청력 박탈·말 절도"],[45,"비네","king","성벽 파괴·폭풍·마녀 탐지"],[46,"비프론스","count","점성·기하·약초"],[47,"부알","duke","철학·은신·호의"],[48,"하겐티","president","물질 변환·지혜"],[49,"크로셀","duke","기하·물소리·온천"],[50,"푸르카스","knight","기사도·논리·점성"],
-[51,"발람","king","미래 예지·회피·투명화"],[52,"알로케스","duke","천문·교양·사역마"],[53,"카임","president","동물·물소리·미래"],[54,"무르무르","duke","철학·죽은 자 소환"],[55,"오로바스","prince","과거·미래·신성·명예"],[56,"그레모리","duke","보물·사랑·과거"],[57,"오세","president","광기·변신·비밀"],[58,"아미","president","점성·보물·사역마"],[59,"오리아스","marquis","점성·변신·명예"],[60,"바풀라","duke","지식·수호"],
-[61,"자간","king","물질 변환·돈 만들기"],[62,"발라크","president","보물·새와 대화"],[63,"안드라스","marquis","불화·살인"],[64,"하우레스","duke","과거·미래·악마 소환"],[65,"안드레알푸스","marquis","기하·변신·새"],[66,"키메이에스","marquis","문법·논리·보물"],[67,"암두시아스","duke","음악·나무 굽히기"],[68,"벨리알","king","지위·권력·설득"],[69,"데카라비아","marquis","약초·보석·새"],[70,"세에레","prince","순간이동·보물·도둑질"],[71,"단탈리온","duke","생각 읽기·변신"],[72,"안드로말리우스","count","도둑 처벌·보물 회수"]
+ {key:"common",name:"일반",color:"#cbd5e1",aura:"rgba(203,213,225,",power:1.6,req:1},
+ {key:"rare",name:"레어",color:"#60a5fa",aura:"rgba(59,130,246,",power:2.4,req:2},
+ {key:"epic",name:"희귀",color:"#c084fc",aura:"rgba(168,85,247,",power:3.2,req:3},
+ {key:"legend",name:"전설",color:"#ffd60a",aura:"rgba(255,214,10,",power:5,req:8}
 ];
 const gradeOf=k=>GRADES.find(g=>g.key===k);
+/* 기술 엔진 — 각 포켓몬은 타입에 맞는 기술 2개(스킬1·스킬2)를 쓴다 */
 const SKILL_META={
- blast:{icon:"🔥",name:"파괴 폭발",mp:14,cd:2.6,desc:"조준 지점에 광역 폭발"},
- fan:{icon:"✦",name:"마력 난사",mp:10,cd:1.4,desc:"부채꼴로 마력탄 난사"},
- snipe:{icon:"🏹",name:"관통 저격",mp:9,cd:1.6,desc:"빠른 관통탄 한 발"},
- quake:{icon:"🌋",name:"지진 충격파",mp:14,cd:4,desc:"주변을 밀어내고 기절"},
- storm:{icon:"⚡",name:"번개 폭풍",mp:16,cd:5,desc:"적들에게 번개가 내리꽂힘"},
- frost:{icon:"❄️",name:"냉기 파동",mp:12,cd:3.4,desc:"적을 얼려 느리게 함"},
- poison:{icon:"☠️",name:"독안개",mp:12,cd:4.5,desc:"독 구름이 지속 피해"},
- drain:{icon:"🩸",name:"생명 흡수",mp:11,cd:3,desc:"적 체력을 흡수해 회복"},
- heal:{icon:"💚",name:"치유의 빛",mp:14,cd:6,desc:"체력·마력 회복"},
- shield:{icon:"🛡️",name:"수호 방벽",mp:12,cd:7,desc:"피해를 막는 보호막"},
- fortress:{icon:"🏰",name:"요새 소환",mp:16,cd:8,desc:"돌기둥 요새+보호막"},
- stealth:{icon:"👻",name:"투명화",mp:12,cd:9,desc:"투명해져 경찰·적을 따돌림"},
- teleport:{icon:"🌀",name:"순간이동",mp:10,cd:3.2,desc:"조준 방향으로 순간이동"},
- summon:{icon:"👹",name:"사역마 소환",mp:18,cd:11,desc:"작은 악마들이 따라다니며 공격"},
- detect:{icon:"🔮",name:"탐지·예지",mp:8,cd:7,desc:"적·마법진 위치 표시+보물 발견"},
- charm:{icon:"💗",name:"매혹·광기",mp:15,cd:8,desc:"동그란 범위 안 시민·경찰·적 모두 매혹"},
- roar:{icon:"📣",name:"지휘의 포효",mp:12,cd:8,desc:"공격력 상승+적 겁주기"},
- gold:{icon:"💰",name:"보물 변환",mp:14,cd:12,desc:"돈을 만들어냄"},
- time:{icon:"⏳",name:"시간 예지",mp:13,cd:9,desc:"적·경찰이 느려짐"}
+ blast:{icon:"💥",name:"폭발",mp:14,cd:2.6,desc:"조준 지점에 광역 폭발",col:"#ff7b3c"},
+ fan:{icon:"✦",name:"연속탄",mp:10,cd:1.4,desc:"부채꼴로 연속 발사",col:"#60a5fa"},
+ snipe:{icon:"🎯",name:"관통탄",mp:9,cd:1.6,desc:"빠른 관통탄 한 발",col:"#ffe9a8"},
+ quake:{icon:"⛰️",name:"대지 충격",mp:14,cd:4,desc:"주변을 밀어내고 기절",col:"#c9a86a"},
+ storm:{icon:"⚡",name:"번개 폭풍",mp:16,cd:5,desc:"적들에게 번개가 내리꽂힘",col:"#ffe94d"},
+ frost:{icon:"❄️",name:"냉기 파동",mp:12,cd:3.4,desc:"적을 얼려 느리게 함",col:"#7dd3fc"},
+ poison:{icon:"☠️",name:"독안개",mp:12,cd:4.5,desc:"독 구름이 지속 피해",col:"#84cc16"},
+ drain:{icon:"🩸",name:"생명 흡수",mp:11,cd:3,desc:"적 체력을 흡수해 회복",col:"#ff4d6d"},
+ heal:{icon:"💚",name:"회복의 빛",mp:14,cd:6,desc:"체력·마력 회복",col:"#4ade80"},
+ shield:{icon:"🛡️",name:"수호 방벽",mp:12,cd:7,desc:"피해를 막는 보호막",col:"#7dd3fc"},
+ fortress:{icon:"🏰",name:"바위 요새",mp:16,cd:8,desc:"돌기둥 요새+보호막",col:"#a8a29e"},
+ stealth:{icon:"👻",name:"투명화",mp:12,cd:9,desc:"투명해져 경찰·적을 따돌림",col:"#c4b5fd"},
+ teleport:{icon:"🌀",name:"순간이동",mp:10,cd:3.2,desc:"조준 방향으로 순간이동",col:"#a5b4fc"},
+ summon:{icon:"👥",name:"분신 소환",mp:18,cd:11,desc:"분신들이 따라다니며 공격",col:"#c084fc"},
+ detect:{icon:"🔮",name:"탐지",mp:8,cd:7,desc:"적·포켓몬 스팟 위치 표시+보물 발견",col:"#ffd60a"},
+ charm:{icon:"💗",name:"매혹",mp:15,cd:8,desc:"동그란 범위 안 시민·경찰·적 모두 매혹",col:"#ff5c8a"},
+ roar:{icon:"📣",name:"지휘의 포효",mp:12,cd:8,desc:"공격력 상승+적 겁주기",col:"#ffb020"},
+ gold:{icon:"💰",name:"보물 변환",mp:14,cd:12,desc:"돈을 만들어냄",col:"#ffd60a"},
+ time:{icon:"⏳",name:"시간 예지",mp:13,cd:9,desc:"적·경찰이 느려짐",col:"#a5b4fc"}
 };
-/* 악마별 고유 스킬 2개 — 아르스 고에티아 특징대로 배정 */
-const DEMON_SKILLS=["stealth,fan","quake,detect","detect,time","summon,drain","heal,poison","stealth,gold","time,detect","detect,summon","roar,detect","heal,shield","roar,shield","charm,stealth","charm,roar","snipe,poison","summon,fortress","charm,poison","time,heal","teleport,gold","heal,charm","detect,gold","detect,heal","time,roar","blast,quake","roar,heal","stealth,snipe","gold,summon","summon,charm","gold,detect","detect,time","charm,roar","heal,shield","blast,quake","teleport,stealth","storm,charm","fan,shield","detect,heal","heal,storm","fortress,summon","fortress,detect","gold,quake","storm,frost","frost,storm","fortress,drain","stealth,time","quake,storm","detect,heal","stealth,charm","gold,detect","frost,heal","snipe,shield","stealth,time","summon,roar","detect,frost","summon,drain","time,shield","gold,charm","charm,stealth","detect,summon","stealth,roar","shield,detect","gold,blast","gold,summon","fan,charm","summon,time","stealth,storm","detect,gold","storm,charm","roar,charm","heal,detect","teleport,gold","detect,stealth","gold,detect"];
-const DEMONS=DEMON_RAW.map(d=>({no:d[0],name:d[1],grade:d[2],skill:d[3],g:gradeOf(d[2]),sk1:DEMON_SKILLS[d[0]-1].split(",")[0],sk2:DEMON_SKILLS[d[0]-1].split(",")[1]}));
-function skillLabel(d,slot){const m=SKILL_META[slot===2?d.sk2:d.sk1];return m.icon+" "+m.name;}
-function skillDesc(d,slot){const m=SKILL_META[slot===2?d.sk2:d.sk1];return m.icon+" <b>"+m.name+"</b> — "+m.desc+" (마력 "+m.mp+")";}
+/* 1세대 151마리 — 번호·한글명·영문명·타입·희귀도·서식지·기술 2종 (PokeAPI 데이터 기준) */
+const POKEMON_RAW=[
+{no:1,name:"이상해씨",en:"bulbasaur",types:["grass","poison"],grade:"common",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:2,name:"이상해풀",en:"ivysaur",types:["grass","poison"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:3,name:"이상해꽃",en:"venusaur",types:["grass","poison"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"솔라빔",k:"blast"},mv2:{n:"독가스",k:"poison"}},{no:4,name:"파이리",en:"charmander",types:["fire"],grade:"common",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:5,name:"리자드",en:"charmeleon",types:["fire"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},{no:6,name:"리자몽",en:"charizard",types:["fire","flying"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"화염방사",k:"blast"},mv2:{n:"날개치기",k:"snipe"}},
+{no:7,name:"꼬부기",en:"squirtle",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:8,name:"어니부기",en:"wartortle",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:9,name:"거북왕",en:"blastoise",types:["water"],grade:"epic",hab:"한강·청계천",mv1:{n:"하이드로펌프",k:"blast"},mv2:{n:"냉동빔",k:"frost"}},{no:10,name:"캐터피",en:"caterpie",types:["bug"],grade:"common",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"덤벼들기",k:"fan"}},
+{no:11,name:"단데기",en:"metapod",types:["bug"],grade:"common",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"덤벼들기",k:"fan"}},{no:12,name:"버터플",en:"butterfree",types:["bug","flying"],grade:"epic",hab:"한강·청계천",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"날개치기",k:"snipe"}},
+{no:13,name:"뿔충이",en:"weedle",types:["bug","poison"],grade:"common",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:14,name:"딱충이",en:"kakuna",types:["bug","poison"],grade:"common",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:15,name:"독침붕",en:"beedrill",types:["bug","poison"],grade:"epic",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:16,name:"구구",en:"pidgey",types:["normal","flying"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:17,name:"피죤",en:"pidgeotto",types:["normal","flying"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},{no:18,name:"피죤투",en:"pidgeot",types:["normal","flying"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:19,name:"꼬렛",en:"rattata",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:20,name:"레트라",en:"raticate",types:["normal"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:21,name:"깨비참",en:"spearow",types:["normal","flying"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},{no:22,name:"깨비드릴조",en:"fearow",types:["normal","flying"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:23,name:"아보",en:"ekans",types:["poison"],grade:"common",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},{no:24,name:"아보크",en:"arbok",types:["poison"],grade:"epic",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},
+{no:25,name:"피카츄",en:"pikachu",types:["electric"],grade:"common",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},{no:26,name:"라이츄",en:"raichu",types:["electric"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"10만볼트",k:"storm"},mv2:{n:"전기쇼크",k:"fan"}},
+{no:27,name:"모래두지",en:"sandshrew",types:["ground"],grade:"common",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:28,name:"고지",en:"sandslash",types:["ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:29,name:"니드런♀",en:"nidoran-f",types:["poison"],grade:"common",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},{no:30,name:"니드리나",en:"nidorina",types:["poison"],grade:"rare",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},
+{no:31,name:"니드퀸",en:"nidoqueen",types:["poison","ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"독침",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:32,name:"니드런♂",en:"nidoran-m",types:["poison"],grade:"common",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},
+{no:33,name:"니드리노",en:"nidorino",types:["poison"],grade:"rare",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},{no:34,name:"니드킹",en:"nidoking",types:["poison","ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"독침",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:35,name:"삐삐",en:"clefairy",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:36,name:"픽시",en:"clefable",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:37,name:"식스테일",en:"vulpix",types:["fire"],grade:"common",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},{no:38,name:"나인테일",en:"ninetales",types:["fire"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:39,name:"푸린",en:"jigglypuff",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:40,name:"푸크린",en:"wigglytuff",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:41,name:"주뱃",en:"zubat",types:["poison","flying"],grade:"common",hab:"한강·청계천",mv1:{n:"독침",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},{no:42,name:"골뱃",en:"golbat",types:["poison","flying"],grade:"rare",hab:"한강·청계천",mv1:{n:"독침",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:43,name:"뚜벅쵸",en:"oddish",types:["grass","poison"],grade:"common",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:44,name:"냄새꼬",en:"gloom",types:["grass","poison"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:45,name:"라플레시아",en:"vileplume",types:["grass","poison"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:46,name:"파라스",en:"paras",types:["bug","grass"],grade:"common",hab:"광화문·세종대로",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"솔라빔",k:"blast"}},
+{no:47,name:"파라섹트",en:"parasect",types:["bug","grass"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"솔라빔",k:"blast"}},{no:48,name:"콘팡",en:"venonat",types:["bug","poison"],grade:"common",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:49,name:"도나리",en:"venomoth",types:["bug","poison"],grade:"epic",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:50,name:"디그다",en:"diglett",types:["ground"],grade:"common",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:51,name:"닥트리오",en:"dugtrio",types:["ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:52,name:"나옹",en:"meowth",types:["normal"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:53,name:"페르시온",en:"persian",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:54,name:"고라파덕",en:"psyduck",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:55,name:"골덕",en:"golduck",types:["water"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:56,name:"망키",en:"mankey",types:["fighting"],grade:"common",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},
+{no:57,name:"성원숭",en:"primeape",types:["fighting"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},{no:58,name:"가디",en:"growlithe",types:["fire"],grade:"common",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:59,name:"윈디",en:"arcanine",types:["fire"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},{no:60,name:"발챙이",en:"poliwag",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:61,name:"슈륙챙이",en:"poliwhirl",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:62,name:"강챙이",en:"poliwrath",types:["water","fighting"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},
+{no:63,name:"캐이시",en:"abra",types:["psychic"],grade:"common",hab:"광화문·세종대로",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},{no:64,name:"윤겔라",en:"kadabra",types:["psychic"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:65,name:"후딘",en:"alakazam",types:["psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"사이코키네시스",k:"blast"},mv2:{n:"염동력",k:"snipe"}},{no:66,name:"알통몬",en:"machop",types:["fighting"],grade:"common",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},
+{no:67,name:"근육몬",en:"machoke",types:["fighting"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},{no:68,name:"괴력몬",en:"machamp",types:["fighting"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"인파이트",k:"quake"},mv2:{n:"할퀴기",k:"snipe"}},
+{no:69,name:"모다피",en:"bellsprout",types:["grass","poison"],grade:"common",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:70,name:"우츠동",en:"weepinbell",types:["grass","poison"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:71,name:"우츠보트",en:"victreebel",types:["grass","poison"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:72,name:"왕눈해",en:"tentacool",types:["water","poison"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:73,name:"독파리",en:"tentacruel",types:["water","poison"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:74,name:"꼬마돌",en:"geodude",types:["rock","ground"],grade:"common",hab:"관악산·북한산·수락산",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:75,name:"데구리",en:"graveler",types:["rock","ground"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:76,name:"딱구리",en:"golem",types:["rock","ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:77,name:"포니타",en:"ponyta",types:["fire"],grade:"common",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},{no:78,name:"날쌩마",en:"rapidash",types:["fire"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:79,name:"야돈",en:"slowpoke",types:["water","psychic"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"물대포",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},{no:80,name:"야도란",en:"slowbro",types:["water","psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"물대포",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:81,name:"코일",en:"magnemite",types:["electric"],grade:"common",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},{no:82,name:"레어코일",en:"magneton",types:["electric"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},
+{no:83,name:"파오리",en:"farfetchd",types:["normal","flying"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},{no:84,name:"두두",en:"doduo",types:["normal","flying"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:85,name:"두트리오",en:"dodrio",types:["normal","flying"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},{no:86,name:"쥬쥬",en:"seel",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:87,name:"쥬레곤",en:"dewgong",types:["water","ice"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"냉동빔",k:"frost"}},{no:88,name:"질퍽이",en:"grimer",types:["poison"],grade:"rare",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},
+{no:89,name:"질뻐기",en:"muk",types:["poison"],grade:"epic",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},{no:90,name:"셀러",en:"shellder",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:91,name:"파르셀",en:"cloyster",types:["water","ice"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"냉동빔",k:"frost"}},{no:92,name:"고오스",en:"gastly",types:["ghost","poison"],grade:"common",hab:"인사동·탑골공원",mv1:{n:"핥기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},
+{no:93,name:"고우스트",en:"haunter",types:["ghost","poison"],grade:"rare",hab:"인사동·탑골공원",mv1:{n:"핥기",k:"snipe"},mv2:{n:"독가스",k:"poison"}},{no:94,name:"팬텀",en:"gengar",types:["ghost","poison"],grade:"epic",hab:"인사동·탑골공원",mv1:{n:"나이트헤드",k:"blast"},mv2:{n:"독가스",k:"poison"}},
+{no:95,name:"롱스톤",en:"onix",types:["rock","ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:96,name:"슬리프",en:"drowzee",types:["psychic"],grade:"common",hab:"광화문·세종대로",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:97,name:"슬리퍼",en:"hypno",types:["psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},{no:98,name:"크랩",en:"krabby",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:99,name:"킹크랩",en:"kingler",types:["water"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:100,name:"찌리리공",en:"voltorb",types:["electric"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},
+{no:101,name:"붐볼",en:"electrode",types:["electric"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},{no:102,name:"아라리",en:"exeggcute",types:["grass","psychic"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:103,name:"나시",en:"exeggutor",types:["grass","psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},{no:104,name:"탕구리",en:"cubone",types:["ground"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},
+{no:105,name:"텅구리",en:"marowak",types:["ground"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"땅파기",k:"quake"}},{no:106,name:"시라소몬",en:"hitmonlee",types:["fighting"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},
+{no:107,name:"홍수몬",en:"hitmonchan",types:["fighting"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"할퀴기",k:"snipe"},mv2:{n:"인파이트",k:"quake"}},{no:108,name:"내루미",en:"lickitung",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:109,name:"또가스",en:"koffing",types:["poison"],grade:"rare",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},{no:110,name:"또도가스",en:"weezing",types:["poison"],grade:"epic",hab:"남산공원",mv1:{n:"독침",k:"fan"},mv2:{n:"독가스",k:"poison"}},
+{no:111,name:"뿔카노",en:"rhyhorn",types:["ground","rock"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"암석포",k:"quake"}},{no:112,name:"코뿌리",en:"rhydon",types:["ground","rock"],grade:"epic",hab:"관악산·북한산·수락산",mv1:{n:"모래뿌리기",k:"fan"},mv2:{n:"암석포",k:"quake"}},
+{no:113,name:"럭키",en:"chansey",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:114,name:"덩쿠리",en:"tangela",types:["grass"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"덩굴채찍",k:"snipe"},mv2:{n:"솔라빔",k:"blast"}},
+{no:115,name:"캥카",en:"kangaskhan",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:116,name:"쏘드라",en:"horsea",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:117,name:"시드라",en:"seadra",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:118,name:"콘치",en:"goldeen",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:119,name:"왕콘치",en:"seaking",types:["water"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},{no:120,name:"별가사리",en:"staryu",types:["water"],grade:"rare",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:121,name:"아쿠스타",en:"starmie",types:["water","psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"물대포",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},{no:122,name:"마임맨",en:"mr-mime",types:["psychic"],grade:"common",hab:"광화문·세종대로",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:123,name:"스라크",en:"scyther",types:["bug","flying"],grade:"epic",hab:"한강·청계천",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"날개치기",k:"snipe"}},{no:124,name:"루주라",en:"jynx",types:["ice","psychic"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"얼음뭉치",k:"fan"},mv2:{n:"사이코키네시스",k:"blast"}},
+{no:125,name:"에레브",en:"electabuzz",types:["electric"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},{no:126,name:"마그마",en:"magmar",types:["fire"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:127,name:"쁘사이저",en:"pinsir",types:["bug"],grade:"epic",hab:"하남·과천·성남 들판",mv1:{n:"벌레먹기",k:"snipe"},mv2:{n:"덤벼들기",k:"fan"}},{no:128,name:"켄타로스",en:"tauros",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:129,name:"잉어킹",en:"magikarp",types:["water"],grade:"common",hab:"한강·청계천",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"물대포",k:"snipe"}},{no:130,name:"갸라도스",en:"gyarados",types:["water","flying"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"날개치기",k:"snipe"}},
+{no:131,name:"라프라스",en:"lapras",types:["water","ice"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"냉동빔",k:"frost"}},{no:132,name:"메타몽",en:"ditto",types:["normal"],grade:"common",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},
+{no:133,name:"이브이",en:"eevee",types:["normal"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:134,name:"샤미드",en:"vaporeon",types:["water"],grade:"epic",hab:"한강·청계천",mv1:{n:"물대포",k:"snipe"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:135,name:"쥬피썬더",en:"jolteon",types:["electric"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"전기쇼크",k:"fan"},mv2:{n:"10만볼트",k:"storm"}},{no:136,name:"부스터",en:"flareon",types:["fire"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"화염방사",k:"blast"}},
+{no:137,name:"폴리곤",en:"porygon",types:["normal"],grade:"rare",hab:"광화문·세종대로",mv1:{n:"몸통박치기",k:"fan"},mv2:{n:"전광석화",k:"snipe"}},{no:138,name:"암나이트",en:"omanyte",types:["rock","water"],grade:"rare",hab:"한강·청계천",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:139,name:"암스타",en:"omastar",types:["rock","water"],grade:"epic",hab:"한강·청계천",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"하이드로펌프",k:"blast"}},{no:140,name:"투구",en:"kabuto",types:["rock","water"],grade:"rare",hab:"한강·청계천",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"하이드로펌프",k:"blast"}},
+{no:141,name:"투구푸스",en:"kabutops",types:["rock","water"],grade:"epic",hab:"한강·청계천",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"하이드로펌프",k:"blast"}},{no:142,name:"프테라",en:"aerodactyl",types:["rock","flying"],grade:"epic",hab:"한강·청계천",mv1:{n:"돌떨구기",k:"fan"},mv2:{n:"날개치기",k:"snipe"}},
+{no:143,name:"잠만보",en:"snorlax",types:["normal"],grade:"epic",hab:"광화문·세종대로",mv1:{n:"누르기",k:"quake"},mv2:{n:"몸통박치기",k:"fan"}},{no:144,name:"프리져",en:"articuno",types:["ice","flying"],grade:"legend",hab:"수락산 설원",mv1:{n:"냉동빔",k:"frost"},mv2:{n:"눈보라",k:"frost"}},
+{no:145,name:"썬더",en:"zapdos",types:["electric","flying"],grade:"legend",hab:"남한산성 정상",mv1:{n:"10만볼트",k:"storm"},mv2:{n:"번개",k:"storm"}},{no:146,name:"파이어",en:"moltres",types:["fire","flying"],grade:"legend",hab:"대모산",mv1:{n:"불꽃세례",k:"fan"},mv2:{n:"불대문자",k:"blast"}},
+{no:147,name:"미뇽",en:"dratini",types:["dragon"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"용의분노",k:"fan"},mv2:{n:"역린",k:"quake"}},{no:148,name:"신뇽",en:"dragonair",types:["dragon"],grade:"rare",hab:"관악산·북한산·수락산",mv1:{n:"용의분노",k:"fan"},mv2:{n:"역린",k:"quake"}},
+{no:149,name:"망나뇽",en:"dragonite",types:["dragon","flying"],grade:"epic",hab:"한강·청계천",mv1:{n:"역린",k:"quake"},mv2:{n:"용의분노",k:"fan"}},{no:150,name:"뮤츠",en:"mewtwo",types:["psychic"],grade:"legend",hab:"강남 한복판",mv1:{n:"사이코키네시스",k:"blast"},mv2:{n:"염동력",k:"snipe"}},
+{no:151,name:"뮤",en:"mew",types:["psychic"],grade:"legend",hab:"성남 들판 끝",mv1:{n:"염동력",k:"snipe"},mv2:{n:"사이코키네시스",k:"blast"}}
+];
+const POKEMON=POKEMON_RAW.map(p=>({...p,g:gradeOf(p.grade),skill:p.types.map(t=>TYPES[t].name).join("·")+" 타입 · "+p.hab}));
+const NONLEGEND_IDS=POKEMON.filter(p=>p.grade!=="legend").map(p=>p.no);
+function moveOf(d,slot){const mv=slot===2?d.mv2:d.mv1;const m=SKILL_META[mv.k];return{...m,name:mv.n,key:mv.k};}
+function moveKey(d,slot){return slot===2?d.mv2.k:d.mv1.k;}
+function skillLabel(d,slot){const m=moveOf(d,slot);return m.icon+" "+m.name;}
+function skillDesc(d,slot){const m=moveOf(d,slot);return m.icon+" <b>"+m.name+"</b> — "+m.desc+" (마력 "+m.mp+")";}
+function typeChipsHTML(d){return d.types.map(t=>'<span class="tChip" style="background:'+TYPES[t].color+'">'+TYPES[t].name+'</span>').join("");}
 const CHARS=[
  {name:"하린",desc:"핑크 롱헤어 · 베이지 재킷 · 연청바지",hair:"#e88aa0",hairD:"#c95f7c",style:"long",jacket:"#d9c3a3",shirt:"#f5f0e6",pants:"#8fb4d6",shoes:"#f2f2f2",skin:"#ffe3c8"},
  {name:"도윤",desc:"검은 머리 · 데님 재킷 · 카키 바지",hair:"#26222a",hairD:"#17141c",style:"messy",jacket:"#5b84b8",shirt:"#f2f2f2",pants:"#8a7d4f",shoes:"#f2f2f2",skin:"#ffd9b3"},
@@ -571,7 +651,8 @@ const actSign=()=>isTouch()?"👆 터치":"E";               /* 간판·말풍�
 const actPhrase=()=>isTouch()?"노란 상호작용 버튼":"E"; /* 문장 속 표기 */
 function promptLabel(label){return isTouch()?"👆 터치! "+label.replace(/^E\s+/,""):label;}
 function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이름 */
- if(/퀘스트|거래|계약/.test(label))return"거래·계약";
+ if(/볼 던지기|던지기/.test(label))return"볼 던지기";
+ if(/포획|퀘스트|거래/.test(label))return"포획하기";
  if(/자판기|먹기/.test(label))return"먹기";
  if(/차에서 내리기/.test(label))return"내리기";
  if(/경찰차/.test(label))return"경찰차 훔치기";
@@ -1037,30 +1118,29 @@ EXP_VX_E.forEach((vx,i)=>EXP_HY_E.forEach((hy,j)=>{
  if((i+j)%3===0)addProp(vx+158,hy+154,34,44,"vending","자판기",60);}));
 [...EXP_VX_S,...EXP_VX_E].forEach((vx,i)=>EXP_HY_S.forEach((hy,j)=>{
  if((i*2+j)%4===0)addProp(vx+158,hy+154,34,44,"vending","자판기",60);}));
-/* 계약 마법진: 등급이 오를수록 광화문에서 먼 곳/위험한 곳 */
+/* 포켓몬 스팟: 광화문은 초반 포켓몬, 먼 곳일수록 희귀·전설 */
+/* 포켓몬 스팟: 광화문엔 초반 포켓몬, 먼 곳엔 희귀·전설. 지역(서식지)에 맞게 배치 */
 const CIRCLES=[
- {x:1300,y:1115,demon:50},{x:590,y:620,demon:5},{x:2010,y:620,demon:10},{x:590,y:1560,demon:46},
- {x:2010,y:1560,demon:72},{x:1000,y:560,demon:4},{x:1600,y:560,demon:14},{x:1000,y:1600,demon:17},
- {x:1600,y:1600,demon:21},{x:600,y:1020,demon:3},{x:2000,y:1020,demon:55},{x:1300,y:760,demon:12},
- {x:1300,y:1520,demon:2},{x:590,y:1760,demon:29},{x:2010,y:1760,demon:26},{x:1300,y:430,demon:32},
- {x:880,y:880,demon:1},{x:1720,y:880,demon:9},{x:880,y:1240,demon:68},{x:1720,y:1240,demon:61},
- {x:1300,y:2720,demon:51},{x:3860,y:1580,demon:36},{x:2900,y:2160,demon:23},{x:4700,y:2160,demon:41},
- {x:2900,y:2620,demon:44},{x:4400,y:3760,demon:70},{x:2450,y:3560,demon:58},{x:2900,y:1620,demon:65},
- {x:6350,y:900,demon:3},{x:6350,y:2900,demon:9},{x:3350,y:5400,demon:15},{x:2600,y:5680,demon:25},
- {x:11000,y:8700,demon:6},{x:15800,y:7500,demon:11},{x:11000,y:3900,demon:16},
- {x:3800,y:7500,demon:22},{x:2600,y:9900,demon:27},{x:7600,y:14300,demon:31},
- {x:19800,y:4350,demon:35},{x:14200,y:550,demon:39},{x:9800,y:3600,demon:43},
- {x:4300,y:12900,demon:47},{x:10200,y:15900,demon:52},{x:17000,y:3900,demon:57},
- {x:8600,y:2700,demon:62},{x:6200,y:7500,demon:66},{x:12900,y:11900,demon:69},
- {x:20600,y:12600,demon:71}
-].map(c=>({...c,d:DEMONS[c.demon-1],spin:rand(0,6)}));
+ {x:1300,y:1115,pk:3},{x:590,y:620,pk:6},{x:2010,y:620,pk:18},{x:590,y:1560,pk:22},
+ {x:2010,y:1560,pk:26},{x:1000,y:560,pk:36},{x:1600,y:560,pk:38},{x:1000,y:1600,pk:40},
+ {x:1600,y:1600,pk:45},{x:600,y:1020,pk:47},{x:2000,y:1020,pk:53},{x:1300,y:760,pk:59},
+ {x:1300,y:1520,pk:65},{x:590,y:1760,pk:71},{x:2010,y:1760,pk:57},{x:1300,y:430,pk:78},
+ {x:880,y:880,pk:80},{x:1720,y:880,pk:82},{x:880,y:1240,pk:85},{x:1720,y:1240,pk:97},
+ {x:1300,y:2720,pk:9},{x:3860,y:1580,pk:94},{x:2900,y:2160,pk:62},{x:4700,y:2160,pk:68},
+ {x:2900,y:2620,pk:101},{x:4400,y:3760,pk:103},{x:2450,y:3560,pk:15},{x:2900,y:1620,pk:115},
+ {x:6350,y:900,pk:12},{x:6350,y:2900,pk:24},{x:3350,y:5400,pk:31},{x:2600,y:5680,pk:55},
+ {x:11000,y:8700,pk:150},{x:15800,y:7500,pk:28},{x:11000,y:3900,pk:73},{x:3800,y:7500,pk:34},
+ {x:2600,y:9900,pk:51},{x:7600,y:14300,pk:76},{x:19800,y:4350,pk:49},{x:14200,y:550,pk:144},
+ {x:9800,y:3600,pk:87},{x:4300,y:12900,pk:95},{x:10200,y:15900,pk:151},{x:17000,y:3900,pk:91},
+ {x:8600,y:2700,pk:99},{x:6200,y:7500,pk:105},{x:12900,y:11900,pk:146},{x:20600,y:12600,pk:145}
+].map(c=>({...c,d:POKEMON[c.pk-1],spin:rand(0,6)}));
 /* 감옥: 경찰서 뒤편 구역 */
 const JAIL={x:2140,y:1780,w:400,h:190};
 addProp(JAIL.x+150,JAIL.y+150,110,26,"jailwall","감옥 벽",220);
 /* ================= 상태 ================= */
 let mode="title",selChar=0,weatherMode="auto",weather="clear",weatherLabel="서울 실시간";
 const player={x:1300,y:1400,vx:0,vy:0,angle:Math.PI/2,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000000,level:1,exp:0,walk:0,moving:false,attackT:0,combo:0,comboT:0,hurtT:0,dashT:0,blink:rand(2,4),inCar:null,arrest:0,jailed:false,jailT:0,dead:false,clean:82,pose:null};
-let wanted=0,wantedT=0,spawnAt=0,crimeHeat=0,kills={demon:0,contractor:0,city:0},objectiveIdx=0,shake=0,timeNow=0;
+let wanted=0,wantedT=0,spawnAt=0,crimeHeat=0,kills={wild:0,capture:0,city:0},objectiveIdx=0,shake=0,timeNow=0;
 let goldBonusGranted=true; /* 골드 100억: 새 게임은 시작금, 기존 저장은 이어하기 때 딱 한 번만 추가 */
 let arresting=false; /* 체포 진행 중 — 프롬프트·말풍선 표시에서도 쓴다 */
 let crimePoints=0,unseenT=0,sentenceT=0,sentenceTotal=0,extraSentence=0,helicopter=null,destroyCount=0;
@@ -1071,7 +1151,7 @@ let citySpawnT=0,accidentT=-99,newsQueue=[],newsUntil=0;
 let zones=[],summons=[],rings=[],strikes=[];
 let skill2Cool=0,skillCoolMax=1,skill2CoolMax=1;
 let buffT=0,shieldT=0,shieldHp=0,stealthT=0,detectT=0,timeSlowT=0;
-const contracted=new Set();
+const caught=new Set();
 const ownedHomes=new Set(); /* 산 집 id */
 let inv={}; /* 인벤토리: 이름 -> 개수 */
 let inInterior=null; /* {kind,name,homeId,shopKey,price,heal} 실내에 있을 때 */
@@ -1319,19 +1399,82 @@ function recycleTraffic(){ /* 저장 불러오기·순간이동 직후: 먼 차�
  if(inStation||inInterior)return;
  cars.forEach(c=>{if(c.traffic&&!c.dead&&dist(c,player)>900)placeTrafficNear(c,player,true);});
 }
-/* 하급 악마 9종: 모습(임프·박쥐·망령 × 색)·크기·속도·공격 방식이 다 다르다.
+/* 야생 포켓몬: 지역(서식지)마다 다른 1세대 포켓몬이 나온다.
    atk: melee=붙어서 때림, lunge=돌진, spit/bolt=거리 두고 원거리 공격 */
-const LESSER_TYPES=[
- {name:"보라 임프",  h:52,hp:50, speed:46,dmg:6, atk:"melee",aggro:270,cool:1.3,exp:20,money:[1200,2600],col:"#c084fc"},
- {name:"밤박쥐",     h:50,hp:42, speed:58,dmg:5, atk:"lunge",aggro:300,cool:2.1,exp:22,money:[1300,2800],col:"#818cf8"},
- {name:"그림자 망령",h:66,hp:78, speed:36,dmg:8, atk:"bolt", aggro:320,cool:2.4,exp:30,money:[2000,3800],col:"#a78bfa"},
- {name:"화염 임프",  h:54,hp:58, speed:54,dmg:8, atk:"lunge",aggro:290,cool:2.0,exp:28,money:[1800,3400],col:"#fb923c"},
- {name:"청계 박쥐",  h:50,hp:48, speed:52,dmg:6, atk:"spit", aggro:310,cool:2.2,exp:26,money:[1700,3200],col:"#2dd4bf"},
- {name:"독안개 망령",h:68,hp:92, speed:34,dmg:9, atk:"bolt", aggro:320,cool:2.5,exp:36,money:[2400,4400],col:"#4ade80"},
- {name:"서리 임프",  h:58,hp:84, speed:40,dmg:10,atk:"melee",aggro:280,cool:1.5,exp:34,money:[2200,4200],col:"#7dd3fc"},
- {name:"네온 박쥐",  h:48,hp:38, speed:66,dmg:6, atk:"lunge",aggro:310,cool:1.8,exp:26,money:[2000,4000],col:"#f472b6"},
- {name:"피망령",     h:72,hp:120,speed:38,dmg:12,atk:"bolt", aggro:340,cool:2.6,exp:48,money:[3400,6000],col:"#f87171"}
-];
+const POOL_DEF={
+ gwanghwamun:["normal","electric","fire","grass","psychic"],
+ insadong:["grass","psychic","ghost","normal"],
+ jongno:["fire","electric","normal","fighting"],
+ cheonggye:["water","poison","flying"],
+ cityhall:["normal","electric","psychic","water"],
+ deoksu:["grass","psychic","ghost","ice"],
+ myeongdong:["fire","electric","normal","psychic"],
+ namdaemun:["normal","fighting","ground","poison"],
+ seoulst:["normal","water","flying","ghost"],
+ namsan:["grass","bug","poison","flying","ghost"],
+ hannam:["normal","fighting","ghost","poison"],
+ univ:["ghost","psychic","poison","bug","normal"],
+ ddm:["poison","normal","electric","ghost","fighting"],
+ euljiro:["normal","electric","fighting","poison"],
+ river:["water","ice","flying"],
+ mountain:["rock","ground","fighting","dragon","ice","grass"],
+ field:["grass","bug","normal","flying","electric","ground"],
+ gangnam:["normal","psychic","electric","fighting","fire"],
+ east:["normal","water","flying","grass","electric"],
+ expcity:["normal","water","grass","flying","ground"]
+};
+const POOL_EXTRA={gwanghwamun:[7,54,129,133]}; /* 광화문: 꼬부기·고라파덕·잉어킹·이브이 */
+const WILD_POOLS={};
+function wildPoolOf(z){
+ if(WILD_POOLS[z])return WILD_POOLS[z];
+ const def=POOL_DEF[z]||POOL_DEF.expcity,set=new Set(POOL_EXTRA[z]||[]);
+ POKEMON.forEach(p=>{if(p.grade==="legend")return;if(p.types.some(t=>def.includes(t)))set.add(p.no);});
+ return WILD_POOLS[z]=[...set].sort((a,b)=>a-b);
+}
+function wildZone(x,y){
+ if(x<CORE_W&&y<CORE_H){
+   if(y>5560&&y<6210)return"river";                     /* 한강공원: 물·얼음·비행 */
+   if(x>5480&&y<=1760)return"univ";                     /* 대학로: 고스트·에스퍼·독·벌레 */
+   if(x>5480&&y<=2620)return"ddm";                      /* 동대문: 독·노말·전기·격투 */
+   if(x>5480&&y<=4620)return"euljiro";                  /* 을지로 */
+   if(y>4620&&x<940)return"seoulst";                    /* 서울역 */
+   if(y>4620&&x>2300&&x<4400)return"namsan";            /* 남산공원: 풀·벌레·독·비행 */
+   if(y>4620)return"hannam";                            /* 한남·장충 */
+   if(x>3460&&y>3000)return"myeongdong";                /* 명동: 불꽃·전기·에스퍼 */
+   if(x>2020&&x<=3460&&y>3040)return"namdaemun";        /* 남대문시장 */
+   if(y>3980)return"seoulst";
+   if(x<840&&y>3040)return"deoksu";                     /* 덕수궁 돌담길: 풀·에스퍼·고스트·얼음 */
+   if(x>800&&x<1800&&y>2380&&y<=3080)return"cityhall";  /* 서울광장·시청 */
+   if(y>2180&&y<=2580&&x>2280)return"cheonggye";        /* 청계천: 물·독·비행 */
+   if(y>1740&&y<=2180&&x>1920)return"jongno";           /* 종로: 불꽃·전기·격투 */
+   if(x>=2100&&y<=1760)return"insadong";                /* 인사동·탑골공원 */
+   if(y<=1760&&x<2100)return"gwanghwamun";              /* 광화문광장·세종대로 */
+   return"jongno";
+ }
+ if(y>5770&&y<6210)return"river";                       /* 한강 (확장 구역) */
+ if((Math.abs(x-15200)<46&&y>6200&&y<14000)||(Math.abs(y-10800)<46&&x>3800&&x<15200)||(Math.abs(x-9180)<42&&y<5780&&x>=CORE_W))return"river";
+ for(const m of EXP_MTNS)if(expEllipseD(m,x,y)<1)return"mountain"; /* 산: 바위·땅·격투·드래곤 */
+ for(const f of EXP_FIELDS)if(expEllipseD(f,x,y)<1)return"field";   /* 들·밭: 풀·벌레·비행 */
+ if(y>6200&&x>=7400&&x<14600)return"gangnam";           /* 강남·송파 */
+ if(y<5780&&x>=CORE_W)return"east";                     /* 성동·광진·하남 */
+ return"expcity";                                       /* 성남·과천·하남 남쪽 */
+}
+function lesserPool(x,y){return wildPoolOf(wildZone(x,y));}
+/* 서식지 풀에서 뽑기: 일반 7 · 레어 3 · 희귀 1 (희귀할수록 드물게 등장) */
+function pickWildFromPool(pool){let tot=0;const ws=pool.map(no=>{const g=POKEMON[no-1].grade;return g==="common"?7:g==="rare"?3:1;});
+ ws.forEach(w=>tot+=w);let r=Math.random()*tot;
+ for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i];}
+ return pool[0];}
+function wildStats(p){
+ const pw=p.g.power;
+ const ranged=p.types.some(t=>["water","psychic","ice","electric","fire","dragon","ghost"].includes(t));
+ const lunger=p.types.some(t=>["flying","fighting","normal","bug","ground","rock","poison","grass"].includes(t));
+ const atk=pw>=4?"bolt":(ranged?(p.types.includes("electric")?"spit":"bolt"):(lunger?"lunge":"melee"));
+ const h=Math.round(44+pw*9);
+ return{name:p.name,h,hp:Math.round(44+pw*12),speed:Math.round(42+pw*4),dmg:Math.round(4+pw*1.8),
+   atk,aggro:Math.round(250+pw*18),cool:1.5+pw*0.2,exp:Math.round(16+pw*10),
+   money:[Math.round(500+pw*700),Math.round(1200+pw*1400)],col:p.g.color};
+}
 
 /* ===== 도시형 적 4종: 쥐·비둘기·강도·취객 =====
    강도·취객은 사람이지만 먼저 공격해오는 적으로 설계했다.
@@ -1382,29 +1525,6 @@ function shopHours(kind,name){
  return{open:9,close:22,label:"9~22시"};}
 function shopOpen(kind,name){const hh=shopHours(kind,name),h=Math.floor(gameHour());
  return h>=hh.open&&h<hh.close;}
-/* 지역마다 나오는 몬스터가 다르다 (placeName 구역과 같은 경계) */
-function lesserPool(x,y){
- if(x>=CORE_W||y>=CORE_H){const z=expZoneAt(x,y);
-   if(z==="mountain")return[6,5,2,1];       /* 산: 서리 임프·독안개 망령 */
-   if(z==="field")return[0,4,1,7];          /* 들·밭: 임프·박쥐 */
-   if(y>6200&&x>=7400&&x<14600)return[7,3,8,1]; /* 강남·송파: 네온 박쥐·피망령 */
-   return[0,1,3,7,8];}
- if(y>5560&&y<6210)return[4,6,1];                           /* 한강공원: 청계 박쥐·서리 임프 */
- if(x>5480&&y<=1760)return[1,7,0];                  /* 대학로: 밤박쥐·네온 박쥐 */
- if(x>5480)return[7,3,8];                           /* 동대문·을지로: 네온 박쥐·피망령 */
- if(y>4620&&x>2300&&x<4400)return[5,2,6];           /* 남산: 독안개·그림자 망령 */
- if(y>4620)return[8,4,1];                           /* 서울역·한남 */
- if(x>3460&&y>3000)return[7,7,3,1];                 /* 명동: 네온 박쥐·화염 임프 */
- if(x>2020&&x<=3460&&y>3040)return[8,3,5];          /* 남대문시장: 피망령 */
- if(y>3980)return[8,2,6];                            /* 서울역 방향 */
- if(x<840&&y>3040)return[6,5,2];                     /* 덕수궁 돌담길: 서리 임프 */
- if(x>800&&x<1800&&y>2380&&y<=3080)return[6,6,0,2];  /* 서울광장·시청 */
- if(y>2180&&y<=2580&&x>2280)return[4,4,2,1];         /* 청계천: 청계 박쥐 */
- if(y>1740&&y<=2180&&x>1920)return[3,3,0,7];         /* 종로: 화염 임프 */
- if(x>=2100&&y<=1760)return[5,5,2,1];                /* 인사동·탑골공원: 독안개 망령 */
- if(y<=1760&&x<2100)return[0,0,1,2];                 /* 광화문광장·세종대로 */
- return[0,1,2,3,4,5,6,7,8];
-}
 function makeCityEnemy(sub,x,y){
  const t=CITY_TYPES[sub];
  return{kind:"city",sub:sub,x:x,y:y,homeX:x,homeY:y,vx:0,vy:0,angle:rand(0,6.28),face:rand(0,6.28),walk:rand(0,6),
@@ -1414,16 +1534,14 @@ function makeCityEnemy(sub,x,y){
  fleeT:0,stealCd:0,shouted:false,stumbleT:0,
  pal:{hair:"#14101e",hairD:"#090610",style:"messy",jacket:"#241a38",shirt:"#3b2a5e",pants:"#171221",shoes:"#000",skin:"#e8d5c0"},demon:null};}
 function makeEnemy(kind,x,y,sub){if(kind==="city")return makeCityEnemy(sub||"rat",x,y);
- const c=kind==="contractor";
  x=x||rand(700,1900);y=y||rand(500,1650);
- /* 10%는 다른 지역에서 흘러온 개체, 나머지는 그 지역 몬스터 */
- const variant=c?0:(Math.random()<0.10?irand(0,8):pick(lesserPool(x,y)));
- const t=LESSER_TYPES[variant];
- return{kind,x,y,homeX:x,homeY:y,vx:0,vy:0,angle:rand(0,6.28),face:0,walk:rand(0,6),
- hp:c?150:t.hp,maxhp:c?150:t.hp,speed:c?72:t.speed,dead:false,hurtT:0,attackT:0,cool:rand(.5,1.5),blink:3,
- sprite:c?pick(["con0","con1"]):null,spriteH:72,variant,aggro:false,
- mtype:c?null:t,lungeT:0,wt:rand(0,3),wx:x,wy:y,
- pal:{hair:"#14101e",hairD:"#090610",style:"messy",jacket:"#241a38",shirt:"#3b2a5e",pants:"#171221",shoes:"#000",skin:"#e8d5c0"},demon:c?pick(DEMONS.filter(d=>d.grade==="duke"||d.grade==="marquis")):null};}
+ /* 12%는 이웃 구역에서 흘러온 개체, 나머지는 그 지역 서식지 포켓몬 */
+ const no=Math.random()<0.10?pick(NONLEGEND_IDS):pickWildFromPool(lesserPool(x,y));
+ const pk=POKEMON[no-1],t=wildStats(pk);
+ return{kind:"lesser",x,y,homeX:x,homeY:y,vx:0,vy:0,angle:rand(0,6.28),face:0,walk:rand(0,6),
+ hp:t.hp,maxhp:t.hp,speed:t.speed,dead:false,hurtT:0,attackT:0,cool:rand(.5,1.5),blink:3,
+ sprite:null,spriteH:72,variant:no-1,pk,aggro:false,
+ mtype:t,lungeT:0,wt:rand(0,3),wx:x,wy:y};}
 function resetWorld(){
  player.pose=null;player.clean=82;timeOffsetH=0;_phaseCache=null;
  /* 시민 빽빽하게: 총원은 많되 근처 시민만 AI를 돌리고 먼 시민은 쉰다(프레임 유지).
@@ -1479,16 +1597,16 @@ function resetWorld(){
  enemies.push(makeEnemy("city",6350,2380,"drunk"));
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",4460+rand(-90,90),3560+rand(-70,70),"pigeon"));
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",2480+rand(-60,60),3560+rand(-60,60),"rat"));
- projectiles=[];particles=[];orbs=[];floaters=[];followers=[];contracted.clear();
+ projectiles=[];particles=[];orbs=[];floaters=[];followers=[];caught.clear();
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
  Object.assign(player,{x:1300,y:1400,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000000,level:1,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
  goldBonusGranted=true; /* 새 게임 시작금 100억 포함 */
  wanted=0;crimePoints=0;starPoints=0;starCooldownUntil=0;heliAt=0;unseenT=0;sentenceT=0;extraSentence=0;helicopter=null;destroyCount=0;
  items.clear();quests={};panelCircle=null;ownedHomes.clear();inv={};inInterior=null;tvOn=false;window._ate=false;
- /* 악마는 매번 랜덤한 마법진에 나타난다 */
- const shuffled=[...DEMONS].sort(()=>Math.random()-0.5);
- CIRCLES.forEach((cl,i)=>cl.d=shuffled[i]);
- objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={demon:0,contractor:0,city:0};citySpawnT=0;cam.x=player.x;cam.y=player.y;
+ addItem("몬스터볼",10);addItem("슈퍼볼",3); /* 시작 볼: 편의점·가게에서 더 산다 */
+ /* 포켓몬 스팟은 지역(서식지)에 맞는 포켓몬으로 고정 */
+ CIRCLES.forEach((cl,i)=>cl.d=POKEMON[cl.pk-1]);
+ objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={wild:0,capture:0,city:0};citySpawnT=0;cam.x=player.x;cam.y=player.y;
 }
 /* ================= 소리 ================= */
 let AC=null,soundOn=true;
@@ -1647,62 +1765,45 @@ function entDir(ent,face){if(!ent)return dirFromFace(face);
 function entDir(ent,face){if(!ent)return dirFromFace(face);
  ent._dir=dirFromFace(face,ent._dir);return ent._dir;}
 
-/* ---------- 악마 (계약 동행) ---------- */
-function drawDemon(c,x,y,d,face,walk,pxDelta,ent){
- const g=d.g;
- const dir=entDir(ent,face),side=dir==="left"||dir==="right",back=dir==="back";
- const dH=demonH(d,pxDelta),dW=demonW(d,pxDelta); /* 캐릭터 절반 이하 작은 크기 */
- const s=dH/68;
+/* ---------- 파트너 포켓몬 (동행) ---------- */
+function drawPartner(c,x,y,d,face,walk,pxDelta,ent){
+ const g=d.g,dH=pokeH(d,pxDelta),dW=pokeW(d,pxDelta);
  const bob=Math.round(Math.sin(timeNow*2.6+x*0.01)*2)*BLOCK;
- pxEllipse(c,x+dW*0.06,y+4,dW*0.42,dW*0.15,"rgba(12,10,24,.38)",3); /* 발밑 그림자 */
- /* 오로라: 악마 몸집에 맞춘 네모 점 계단 */
+ pxEllipse(c,x+dW*0.04,y+4,dW*0.36,dW*0.13,"rgba(12,10,24,.38)",3);
+ /* 파트너가 바닥에서 은은하게 빛난다 */
  const pulse=0.55+Math.sin(timeNow*3.4)*0.16;
- for(let r=4;r>=1;r--){
-   c.globalAlpha=0.055*pulse*r;
-   pxEllipse(c,x,y-dH*0.46,dW*0.34+r*dW*0.10,dW*0.34+r*dW*0.10,g.color,BLOCK*2);}
+ for(let r=4;r>=1;r--){c.globalAlpha=0.045*pulse*r;
+   pxEllipse(c,x,y-2,dW*0.3+r*dW*0.10,dW*0.3+r*dW*0.10,g.color,BLOCK*2);}
  c.globalAlpha=1;
- for(let i=0;i<10;i++){const a=timeNow*1.7+i/10*Math.PI*2;
-   const rr=dW*0.54+Math.sin(timeNow*3+i)*BLOCK*2;
-   px(c,x+Math.cos(a)*rr-BLOCK,y-dH*0.46+Math.sin(a)*rr*0.78-BLOCK,BLOCK*2,BLOCK*2,g.color);}
- /* 발밑 마법진: 몸집에 맞춘 이중 고리 + 오망성 점선 */
+ /* 발밑 몬스터볼 색 고리 (빨강·흰색) */
  const ringR=dW*0.46;
  c.save();c.translate(snapB(x),snapB(y+3));
- for(let i=0;i<36;i++){const a=timeNow*0.9+i/36*Math.PI*2;
-   px(c,Math.cos(a)*ringR-BLOCK,Math.sin(a)*ringR*0.36-BLOCK,BLOCK*2,BLOCK*2,g.color);}
- for(let i=0;i<26;i++){const a=-timeNow*1.3+i/26*Math.PI*2;
-   px(c,Math.cos(a)*ringR*0.7-BLOCK,Math.sin(a)*ringR*0.7*0.36-BLOCK,BLOCK*2,BLOCK*2,g.color);}
- for(let i=0;i<5;i++){const a1=timeNow*0.9+i/5*Math.PI*2,a2=a1+2.51;
-   for(let t=0;t<=1;t+=0.1){const lx=Math.cos(a1)*ringR+(Math.cos(a2)*ringR-Math.cos(a1)*ringR)*t;
-     const ly=(Math.sin(a1)*ringR+(Math.sin(a2)*ringR-Math.sin(a1)*ringR)*t)*0.36;
-     px(c,lx-BLOCK*0.5,ly-BLOCK*0.5,BLOCK,BLOCK,g.color);}}
+ for(let i=0;i<28;i++){const a=timeNow*0.9+i/28*Math.PI*2;
+   px(c,Math.cos(a)*ringR-BLOCK,Math.sin(a)*ringR*0.36-BLOCK,BLOCK*2,BLOCK*2,i%2?g.color:"#ef4444");}
  c.restore();
- /* 원래 만든 악마 이미지만 그린다. 로딩 중이면 이름표만 띄우고,
-    아래의 임시 그림으로 대체하지 않는다 (모습이 달라지면 안 된다) */
- drawDemonImg(c,x,y+2,d,pxDelta,face,walk);
- labelQueue.push(()=>{
-   const topY=y+2-dH;
+ drawPokeSprite(c,x,y+2+bob,d,pxDelta,Math.cos(face)<-0.35);
+ labelQueue.push(()=>{const topY=y+2-dH+bob;
    c.font="bold 13px Galmuri11,sans-serif";c.textAlign="center";
    const label2=g.name+" · "+d.name,tw2=c.measureText(label2).width;
    const lx=clampLabelX(x,tw2/2+6);
    px(c,lx-tw2/2-6,topY-26,tw2+12,19,"rgba(8,6,20,.82)");
    px(c,lx-tw2/2-6,topY-26,tw2+12,BLOCK,g.color);
    c.fillStyle=g.color;c.fillText(label2,lx,topY-12);});
- return;
 }
-function drawLesser(c,e){
- const t=e.mtype||LESSER_TYPES[e.variant||0];
- const set=NPC_SHEETS["less"+(e.variant||0)];
- if(!sheetReady(set,entDir(e,e.face)))return; /* 로딩 중엔 다른 그림체로 대체하지 않는다 */
+function drawWildPokemon(c,e){
+ const pk=e.pk||POKEMON[(e.variant||0)]||POKEMON[0],t=e.mtype||wildStats(pk),wild=pokeH(pk,0);
  const moving=Math.hypot(e.vx,e.vy)>6;
- /* 박쥐류는 날아다니고 임프·망령은 땅을 딛는다. 크기는 종류마다 다르다 */
- drawSheet(e,set,e.x,e.y,e.face,e.walk,moving,e.attackT,e.hurtT,t.h,
-   {hover:(e.variant%3)===1,lunge:e.lungeT>0?10:6});
- labelQueue.push(()=>{hpBar(e.x,e.y-t.h-10,e.hp/e.maxhp,34,t.col);
- c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
- const tw=c.measureText(t.name).width;
- const lx3=clampLabelX(e.x,tw/2+5);
- px(c,lx3-tw/2-5,e.y-t.h-27,tw+10,15,"rgba(8,6,20,.78)");
- c.fillStyle=t.col;c.fillText(t.name,lx3,e.y-t.h-15.5);});
+ const hop=moving?Math.abs(Math.sin(e.walk*2.2))*3:Math.sin(timeNow*2+e.x*0.01)*1.6;
+ pxEllipse(c,e.x,e.y+3,wild*0.3,wild*0.1,"rgba(12,10,24,.34)",3);
+ c.save();c.globalAlpha=0.55;c.strokeStyle=pk.g.color;c.lineWidth=2.5;
+ c.beginPath();c.ellipse(e.x,e.y+2,wild*0.34,wild*0.13,0,0,7);c.stroke();c.restore();
+ drawPokeSprite(c,e.x,e.y+3-hop,pk,0,Math.cos(e.face)<-0.35);
+ labelQueue.push(()=>{hpBar(e.x,e.y-wild-10,e.hp/e.maxhp,36,t.col);
+  c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
+  const nm=(pk.grade==="legend"?"★ ":"")+pk.name,tw=c.measureText(nm).width;
+  const lx3=clampLabelX(e.x,tw/2+5);
+  px(c,lx3-tw/2-5,e.y-wild-27,tw+10,15,"rgba(8,6,20,.78)");
+  c.fillStyle=t.col;c.fillText(nm,lx3,e.y-wild-15.5);});
 }
 
 /* 픽셀 맵 그리기: 글자 1개 = BLOCK 1점 (플레이어와 같은 점 크기) */
@@ -1913,7 +2014,7 @@ function loadSprite(src){const im=new Image();im.src=src;
   const dc=dk.getContext("2d");dc.drawImage(im,0,0);dc.globalCompositeOperation="source-in";
   dc.fillStyle="#101828";dc.fillRect(0,0,dk.width,dk.height);im._dark=dk;
   /* 그릴 블록 높이마다 프레임을 그 높이의 네모 점으로 한 번만 축소해 둔다.
-     플레이어·시민·경찰·계약자는 44블록, 하급 악마는 키에 맞는 블록 수다.
+     플레이어·시민·경찰은 44블록, 야생 포켓몬은 키에 맞는 블록 수다.
      화면에서는 스무딩을 끈 채 1점=1블록으로만 그리므로 점 크기가 전부 같다 */
   const fw=im.naturalWidth/13,fh=im.naturalHeight;
   im._byH={};
@@ -1936,36 +2037,31 @@ function loadSheetSet(prefix){return{
  side:loadSprite("assets/"+prefix+"-side-sheet.png")};}
 const CHAR_SHEETS=CHARS.map((ch,i)=>loadSheetSet("char-"+i));
 const NPC_SHEETS={};
-["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","con0","con1","demon","less0","less1","less2","less3","less4","less5","less6","less7","less8"]
+["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1"]
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet("npc-"+n));
 const CIT_HEIGHTS=[72,72,72,72,72,72,72,72]; /* 플레이어와 같은 비율 */
-/* 확정 악마 이미지: demons-*-square.png 시트에서 악마마다 잘라낸 원본을
-   플레이어와 같은 44블록 네모 점으로 굳힌 파일(assets/demon-hi-N.png).
-   마법진·계약 화면·도감·따라다니는 모습·계약자 악마 전부 같은 이미지를 쓴다.
-   화면에 그릴 때는 그릴 블록 높이로 다시 굳혀 1점=1블록으로만 표시한다 */
-const DEMON_IMGS={};
-for(let i=1;i<=72;i++){const im=new Image();im.src="assets/demon-hi-"+i+".png";DEMON_IMGS[i]=im;}
-const GRADE_DEMON_H={knight:56,president:60,count:64,marquis:68,prince:72,duke:76,king:84}; /* 고해상도 원본이라 크게 그려도 모습이 또렷하다 */
-function demonH(d,delta){return (GRADE_DEMON_H[d.grade]||68)+(delta||0);}
-function demonAspect(d){const im=DEMON_IMGS[d.no];
- return im&&im.complete&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.72;}
-function demonW(d,delta){return Math.min(104,demonH(d,delta)*1.068*demonAspect(d));}
-function demonImgPx(d){return d.g.power>=4?208:168;}
-function drawDemonImg(c,x,y,d,delta,face,walk){
- const im=DEMON_IMGS[d.no];
+/* 포켓몬 도트: PokeAPI 공식 픽셀 스프라이트(assets/pokemon/N.png, 96x96)를
+   imageSmoothingEnabled=false로 확대해 1점=1픽셀 그대로 선명하게 그린다.
+   포켓몬 스팟·포획 화면·도감·따라다니는 파트너 전부 같은 도트를 쓴다 */
+const POKE_IMGS={};
+for(let i=1;i<=151;i++){const im=new Image();im.src="assets/pokemon/"+i+".png";POKE_IMGS[i]=im;}
+const RARITY_POKE_H={common:48,rare:56,epic:66,legend:86};
+function pokeH(d,delta){return (RARITY_POKE_H[d.grade]||54)+(delta||0);}
+function pokeAspect(d){const im=POKE_IMGS[d.no];
+ return im&&im.complete&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1;}
+function pokeW(d,delta){return pokeH(d,delta)*pokeAspect(d);}
+function pokeImgPx(d){return d.grade==="legend"?220:(d.grade==="epic"?188:168);}
+/* 바닥 기준(x,y)으로 포켓몬 도트를 그린다. flip=true면 좌우 반전 */
+function drawPokeSprite(c,x,y,d,delta,flip,alpha){
+ const im=POKE_IMGS[d.no];
  if(!im||!im.complete||!im.naturalWidth)return false;
- /* 고해상도(높이 188) 원본을 그대로 축소해 그린다. 예전처럼 26~38블록으로
-    다시 뭉개지 않아 얼굴·뿔·날개가 보인다. 파일 여백(6px)까지 포함해
-    그리므로 머리·날개 끝이 잘리지 않는다 */
- const drawH=demonH(d,delta)*1.068,drawW=drawH*demonAspect(d);
- const bob=Math.sin((walk||0)*1.4+timeNow*2.2)*2.6;
- c.save();
- c.translate(x,y+bob);
- if(face!==undefined&&Math.cos(face)<-0.35)c.scale(-1,1);
- c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+ const drawH=pokeH(d,delta),drawW=drawH*pokeAspect(d);
+ c.save();c.imageSmoothingEnabled=false;
+ if(alpha!==undefined)c.globalAlpha=alpha;
+ c.translate(Math.round(x),Math.round(y));
+ if(flip)c.scale(-1,1);
  c.drawImage(im,-drawW/2,-drawH,drawW,drawH);
- c.restore();
- return true;
+ c.restore();return true;
 }
 function sheetReady(set,dir){const im=dir==="back"?set.back:(dir==="left"||dir==="right")?set.side:set.front;
  return im&&im.complete&&im.naturalWidth?im:null;}
@@ -1978,7 +2074,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  else if(moving){const ph=((walk%(Math.PI*2))+Math.PI*2)%(Math.PI*2);frame=Math.floor(ph/(Math.PI*2)*8)%8;}
  else frame=8; /* 정지 자세 */
  if(!im._framesFor)return false; /* 로딩 중엔 매끈한 원본을 그대로 축소해 그리지 않는다 */
- /* 키를 블록 단위로 확정: 캐릭터·시민·경찰·계약자는 44블록, 하급 악마는
+ /* 키를 블록 단위로 확정: 캐릭터·시민·경찰·트레이너는 44블록, 야생 포켓몬은
     키에 맞는 블록 수로 굳힌 프레임을 1점=1블록으로 그린다.
     머리 위 여백 1블록을 포함해 프레임 전체를 그리므로 머리가 잘리지 않는다 */
  const blocksH=Math.max(8,Math.round(height*1.07/BLOCK));
@@ -2245,7 +2341,7 @@ function drawCitizenLife(c){
 }
 function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
  const set=NPC_SHEETS[e.sprite||"cit0"];
- const h=72; /* 시민·경찰·계약자 전부 플레이어와 같은 키·픽셀 단위 */
+ const h=72; /* 시민·경찰 전부 플레이어와 같은 키·픽셀 단위 */
  drawSheet(e,set,x,y,face,walk,moving,attackT,hurt,h,
    e.swat?{tint:"#101828",tintA:0.55}:{});
 }
@@ -2335,7 +2431,7 @@ function drawMap(){
  drawParkingBays(vx,vy,vw,vh);
  drawGroundDetail(vx,vy,vw,vh);
  drawGwanghwamun();
- /* 계약 마법진은 깊이 정렬 단계에서 그린다 (동상·나무에 악마가 가려지지 않게) */
+ /* 포켓몬 스팟은 깊이 정렬 단계에서 그린다 (동상·나무에 가려지지 않게) */
  /* 유치장 바닥·침대·창살 */
  texFill(JAIL.x,JAIL.y,JAIL.w,JAIL.h,"concrete");px(ctx,JAIL.x,JAIL.y,JAIL.w,JAIL.h,"rgba(40,42,60,.34)");
  for(let x=JAIL.x;x<JAIL.x+JAIL.w;x+=40)px(ctx,x,JAIL.y,2.4,JAIL.h,"rgba(30,30,40,.5)");
@@ -2730,8 +2826,8 @@ function drawFountain(cx,cy){
 }
 function drawCircle(cl){
  const g=cl.d.g,pulse=.72+Math.sin(timeNow*3+cl.x)*.28;
- const dH=demonH(cl.d,30),dW=demonW(cl.d,30); /* 마법진 위에서는 크게 */
- const ringR=Math.max(58,dW*0.46),pillarH=dH+84;
+ const dH=pokeH(cl.d,30),dW=pokeW(cl.d,30); /* 스팟 위에서는 크게 */
+ const ringR=Math.max(58,dW*0.52),pillarH=dH+84;
  /* 빛기둥: 네모 점이 떠오른다 */
  for(let i=0;i<18;i++){const ph=(timeNow*0.24+hash2(cl.x,i))%1;
    const px0=cl.x+(hash2(i,cl.y)-0.5)*ringR*1.15,py0=cl.y-ph*pillarH;
@@ -2740,23 +2836,26 @@ function drawCircle(cl){
  for(let i=0;i<10;i++){ctx.globalAlpha=0.028*pulse*(i+1);
    px(ctx,cl.x-dW*0.3,cl.y-pillarH+i*pillarH/10,dW*0.6,pillarH/10,g.color);}
  ctx.globalAlpha=1;
- /* 바닥 마법진: 네모 점 고리 + 오망성 */
+ /* 바닥 포켓몬 스팟 고리: 빨강·흰색 몬스터볼 색이 돌아간다 */
  for(let i=0;i<40;i++){const a=timeNow*0.65+cl.spin+i/40*Math.PI*2;
-   ctx.globalAlpha=pulse;px(ctx,cl.x+Math.cos(a)*ringR-BLOCK,cl.y+Math.sin(a)*ringR*0.42-BLOCK,BLOCK*2,BLOCK*2,g.color);}
- for(let i=0;i<30;i++){const a=-timeNow*0.95+cl.spin+i/30*Math.PI*2;
-   px(ctx,cl.x+Math.cos(a)*ringR*0.72-BLOCK,cl.y+Math.sin(a)*ringR*0.72*0.42-BLOCK,BLOCK*2,BLOCK*2,g.color);}
- for(let i=0;i<5;i++){const a1=timeNow*0.65+cl.spin+i/5*Math.PI*2,a2=a1+2.51;
-   for(let t=0;t<=1;t+=0.08){const lx=cl.x+Math.cos(a1)*ringR+(Math.cos(a2)*ringR-Math.cos(a1)*ringR)*t;
-     const ly=cl.y+(Math.sin(a1)*ringR+(Math.sin(a2)*ringR-Math.sin(a1)*ringR)*t)*0.42;
-     px(ctx,lx-BLOCK*0.5,ly-BLOCK*0.5,BLOCK,BLOCK,g.color);}}
+   ctx.globalAlpha=pulse;px(ctx,cl.x+Math.cos(a)*ringR-BLOCK,cl.y+Math.sin(a)*ringR*0.42-BLOCK,BLOCK*2,BLOCK*2,i%2?g.color:"#f8fafc");}
+ for(let i=0;i<24;i++){const a=-timeNow*0.95+cl.spin+i/24*Math.PI*2;
+   px(ctx,cl.x+Math.cos(a)*ringR*0.66-BLOCK,cl.y+Math.sin(a)*ringR*0.66*0.42-BLOCK,BLOCK*2,BLOCK*2,"#ef4444");}
+ /* 가운데 몬스터볼 표식 (붉은 윗면·가로띠·흰 버튼) */
+ ctx.globalAlpha=pulse;
+ pxEllipse(ctx,cl.x,cl.y-ringR*0.015,ringR*0.30,ringR*0.13,"#ef4444",3);
+ px(ctx,cl.x-ringR*0.30,cl.y-ringR*0.026,ringR*0.60,ringR*0.052,"#111827");
+ px(ctx,cl.x-ringR*0.085,cl.y-ringR*0.05,ringR*0.17,ringR*0.085,"#f8fafc");
  ctx.globalAlpha=1;
- /* 마법진 위에 확정 악마 모습 그대로 떠 있다 */
- pxShadow(ctx,cl.x,cl.y+4,dW*0.4);
- drawDemonImg(ctx,cl.x,cl.y-6,cl.d,30,Math.PI/2,timeNow*1.6);
+ /* 스팟 위에 야생 포켓몬 도트가 살짝 떠 있다 */
+ pxShadow(ctx,cl.x,cl.y+4,dW*0.36);
+ const bob=Math.round(Math.sin(timeNow*2+cl.x*0.01)*2.2);
+ drawPokeSprite(ctx,cl.x,cl.y-6+bob,cl.d,30,false);
  if(Math.abs(cl.x-cam.x)>VW/ZOOM/2+70||Math.abs(cl.y-cam.y)>VH/ZOOM/2+90)return;
- labelQueue.push(()=>{const topY=cl.y-6-dH;
+ labelQueue.push(()=>{const topY=cl.y-6-dH+bob;
  ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
- const lb=g.name+" "+cl.d.name+(quests[cl.d.no]?(questDone(quests[cl.d.no])?" ✓":" …"):""),tw=ctx.measureText(lb).width;
+ const lb=(cl.d.grade==="legend"?"★ ":"")+"야생 "+cl.d.name+(quests[cl.d.no]?(questDone(quests[cl.d.no])?" ✓":" …"):"");
+ const tw=ctx.measureText(lb).width;
  const lbx=clampLabelX(cl.x,tw/2+7);
  px(ctx,lbx-tw/2-7,topY-30,tw+14,22,"rgba(8,6,20,.85)");
  px(ctx,lbx-tw/2-7,topY-30,tw+14,BLOCK,g.color);
@@ -4264,7 +4363,7 @@ function hurtPlayer(dmg,fromAngle){if(player.dead||player.dashT>0.12)return;
  player.vx+=Math.cos(fromAngle)*80;player.vy+=Math.sin(fromAngle)*80;
  burst(player.x,player.y-26,"#ff4d6d",10,160);
  if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;
-   news("속보: 광화문에서 쓰러진 계약자가 병원으로 이송됐습니다.");}
+   news("속보: 광화문에서 쓰러진 트레이너가 병원으로 이송됐습니다.");}
  updateHUD();}
 
 function onAccident(x,y,kind){
@@ -4297,15 +4396,15 @@ function onAccident(x,y,kind){
    news("속보: "+placeName()+"에서 차량 접촉 사고가 발생했습니다. 시민들이 모여들고 있습니다.");}
 }
 function witnessThanks(x,y,kind){
- /* 악마를 잡으면 시민·경찰이 고마워한다. 수배는 오르지 않는다. */
+ /* 야생 포켓몬을 쓰러뜨리면 시민·경찰이 고마워한다. 수배는 오르지 않는다. */
  let thanked=0;
  citizens.filter(c=>!c.dead&&Math.hypot(c.x-x,c.y-y)<340).forEach(c=>{
    c.panic=0;if(c.thanksT<=0&&thanked<3){c.thanksT=rand(6,12);thanked++;
-     floater(c.x,c.y-88,pick(["고마워요!","살았다! 감사합니다!","악마를 잡았다!","최고예요!"]),"#a7f3c9");
+     floater(c.x,c.y-88,pick(["고마워요!","살았다! 감사합니다!","야생 포켓몬을 잡았네요!","최고예요!"]),"#a7f3c9");
      burst(c.x,c.y-52,"#ff8fab",6,90);}});
  police.filter(q=>!q.dead&&Math.hypot(q.x-x,q.y-y)<380).forEach(q=>{
    if(q.thanksT<=0&&thanked<5){q.thanksT=rand(6,12);thanked++;
-     floater(q.x,q.y-96,pick(["수고하셨습니다!","악마 처치 감사합니다","시민들이 안전해졌습니다"]),"#bfe0ff");}});
+     floater(q.x,q.y-96,pick(["수고하셨습니다!","포켓몬 처치 감사합니다","시민들이 안전해졌습니다"]),"#bfe0ff");}});
  if(thanked>0&&Math.random()<0.6){
    const tip=irand(1,4)*1000;player.money+=tip;
    toast("🙏 시민들이 고마워하며 사례금 "+tip.toLocaleString()+"원을 건넸다");
@@ -4315,7 +4414,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer){
  if(byPlayer===undefined)byPlayer=true; /* NPC 차가 친 건 플레이어 범죄가 아니다 */
  e.hp-=dmg;e.hurtT=0.3;e.vx=(e.vx||0)+Math.cos(ang)*150;e.vy=(e.vy||0)+Math.sin(ang)*150;
  floater(e.x,e.y-78,"-"+Math.round(dmg),"#ffd60a");
- burst(e.x,e.y-30,(kind==="lesser"||kind==="contractor")?"#c084fc":kind==="city"?e.mtype.col:"#ff8fa3",12,190);sHit();
+ burst(e.x,e.y-30,kind==="lesser"?(e.pk?e.pk.g.color:"#c084fc"):kind==="city"?e.mtype.col:"#ff8fa3",12,190);sHit();
  if(kind==="city"&&(e.sub==="rat"||e.sub==="pigeon")){
    /* 평소엔 도망만 다닌다. 때리면 그때만 덤비고, 옆의 무리는 놀라 흩어진다 */
    e.provoked=true;e.provokedT=14;
@@ -4338,10 +4437,10 @@ function damageEntity(e,dmg,ang,kind,byPlayer){
    news("속보: 광화문 일대에서 시민이 습격당해 숨졌습니다. 경찰이 용의자를 추적 중입니다.");player.money+=irand(1000,4000);}
  if(kind==="police"&&byPlayer){reportCrime(14,"경찰 살해",{auto:true});
    news("속보: 경찰관이 순직했습니다. 경찰청이 비상령을 내리고 대대적인 수배에 나섰습니다.");player.money+=3000;gainExp(26);}
- /* 하급 악마·악마 계약자 처치는 범죄가 아니다 — 신고·수배·살인 뉴스가 절대 뜨지 않는다 */
- if(kind==="lesser"&&byPlayer){const t=e.mtype||LESSER_TYPES[0];
-   kills.demon++;gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);dropOrbs(e.x,e.y,3);
-   floater(e.x,e.y-92,t.name+" 처치!",t.col);witnessThanks(e.x,e.y,kind);checkObjective();}
+ /* 야생 포켓몬 처치는 범죄가 아니다 — 신고·수배·살인 뉴스가 절대 뜨지 않는다 */
+ if(kind==="lesser"&&byPlayer){const t=e.mtype||wildStats(e.pk||POKEMON[0]);
+   kills.wild++;gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);dropOrbs(e.x,e.y,3);
+   floater(e.x,e.y-92,t.name+" 쓰러뜨림!",t.col);witnessThanks(e.x,e.y,kind);checkObjective();}
  /* 도시형 적 처치는 범죄가 아니다 — 강도·취객은 먼저 공격해온 적이라 정당방위다.
     신고·수배·살인 뉴스가 절대 뜨지 않는다. */
  if(kind==="city"&&byPlayer){const t=e.mtype;
@@ -4354,21 +4453,17 @@ function damageEntity(e,dmg,ang,kind,byPlayer){
    else if(e.sub==="drunk"){witnessThanks(e.x,e.y,kind);
      toast("🍾 <b>취객을 제압했다.</b> 먼저 병을 던진 쪽이라 정당방위다 — 수배는 오르지 않는다");}
    checkObjective();}
- if(kind==="contractor"&&byPlayer){kills.contractor++;gainExp(70);player.money+=12000;dropOrbs(e.x,e.y,6);
-   toast(e.aggro?"⚔ <b>정당방위!</b> 먼저 공격한 악마 계약자를 쓰러뜨렸다":"⚔ 악마 계약자를 쓰러뜨렸다!");
-   news("속보: 악마 계약자가 시민의 도움으로 제압됐습니다. 경찰은 감사 인사를 전했습니다.");
-   witnessThanks(e.x,e.y,kind);checkObjective();}
  checkQuests();
  updateHUD();}
 function dropOrbs(x,y,n){for(let i=0;i<n;i++)orbs.push({x:x+rand(-26,26),y:y+rand(-16,16),t:rand(0,6)});}
 const OBJECTIVES=[
- {txt:"마법진에 서서 <b>E</b>로 악마와 계약하라 (퀘스트를 하거나 거래하면 된다)",done:()=>contracted.size>=1,reward:5000},
- {txt:"하급 악마 <b>3마리</b> 처치하라",done:()=>kills.demon>=3,reward:8000},
+ {txt:"포켓몬 스팟에서 <b>E</b>로 포켓몬을 포획하라 (몬스터볼·퀘스트·거래)",done:()=>caught.size>=1,reward:5000},
+ {txt:"야생 포켓몬 <b>3마리</b>를 쓰러뜨려라",done:()=>kills.wild>=3,reward:8000},
  {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
- {txt:"악마 계약자 <b>1명</b>을 쓰러뜨려라 (보라 오로라)",done:()=>kills.contractor>=1,reward:15000},
- {txt:"공작급 이상 악마와 계약하라 (어려운 퀘스트나 큰 대가가 필요하다)",done:()=>[...contracted].some(no=>DEMONS[no-1].g.power>=4),reward:20000},
- {txt:"왕급 악마와 계약하라 (가장 어려운 퀘스트를 완수하라)",done:()=>[...contracted].some(no=>DEMONS[no-1].grade==="king"),reward:50000},
- {txt:"광화문의 전설이 됐다. 자유롭게 돌아다녀라",done:()=>false,reward:0}
+ {txt:"희귀 이상 포켓몬을 <b>3마리</b> 포획하라",done:()=>[...caught].filter(no=>POKEMON[no-1].g.power>=3).length>=3,reward:15000},
+ {txt:"전설의 포켓몬 <b>1마리</b>를 포획하라 (서울 끝자락 숨겨진 스팟)",done:()=>[...caught].some(no=>POKEMON[no-1].grade==="legend"),reward:20000},
+ {txt:"관동 도감 <b>151마리</b>를 완성하라",done:()=>caught.size>=151,reward:50000},
+ {txt:"관동 도감 마스터! 서울을 자유롭게 돌아다녀라",done:()=>false,reward:0}
 ];
 function checkObjective(){const o=OBJECTIVES[objectiveIdx];if(!o||!o.done())return;
  player.money+=o.reward;objectiveIdx++;
@@ -4427,7 +4522,7 @@ function playerAttack(){
        if(!hitMonster)reportCrime(6,"차량 폭발",{x:c.x,y:c.y,chance:0.5});
        gainExp(14);checkQuests();}}});
 }
-/* ================= 악마 스킬 =================
+/* ================= 포켓몬 스킬 =================
    누르는 동안 실제 적용 동그라미가 보이고, 움직여서 놓으면 그 자리에 나간다.
    톡 누르면 가까운 대상 자동 (매혹은 시민·경찰 포함). PC는 F/G를 누른 채 마우스로 옮긴다 */
 function mouseWorld(){return{x:cam.x+(mouse.x-VW/2)/ZOOM,y:cam.y+(mouse.y-VH/2)/ZOOM};}
@@ -4505,9 +4600,7 @@ function skillCastRange(type,power){
  if(type==="fan"||type==="snipe"||type==="drain")return 440;
  return 420;}
 /* 스킬 색은 등급 색(왕=노랑)이 아니라 스킬 자체 색으로 보여준다 */
-function skillAimColor(type,d){
- return {charm:"#ff5c8a",blast:"#ff7b3c",quake:"#c9a86a",frost:"#7dd3fc",poison:"#84cc16",
-  roar:"#ffb020",storm:"#ffe94d",drain:"#ff4d6d",heal:"#4ade80",shield:"#7dd3fc"}[type]||d.g.color;}
+function skillAimColor(type,d){return (SKILL_META[type]&&SKILL_META[type].col)||d.g.color;}
 /* 매혹은 적이 아니라 사람 전부: 시민·경찰·적 중 가장 가까운 대상 */
 function nearestPerson(maxD){let best=null,bd=maxD||420;
  [enemies,citizens,police].forEach(list=>list.forEach(e=>{
@@ -4522,7 +4615,7 @@ function skillTargetsIn(type,x,y,r){
  return [];}
 let skillAim=null; /* {slot,type,x,y,dx,dy,r,range,col,name,kb} 스킬을 누른 채 범위 이동 중 */
 function makeSkillAim(slot,center,kb){
- const d=followers[0].d,type=slot===2?d.sk2:d.sk1,power=skillPower(d);
+ const d=followers[0].d,type=moveKey(d,slot),power=skillPower(d);
  const range=skillCastRange(type,power);
  let cx=center?center.x:player.x,cy=center?center.y:player.y;
  if(range===0){cx=player.x;cy=player.y;}
@@ -4535,7 +4628,7 @@ function makeSkillAim(slot,center,kb){
  return skillAim;}
 /* 처음 눌렀을 때 동그라미가 놓이는 자리: 매혹은 가장 가까운 사람, 나머지는 가장 가까운 적 */
 function skillAimStart(slot){
- const d=followers[0].d,type=slot===2?d.sk2:d.sk1,power=skillPower(d);
+ const d=followers[0].d,type=moveKey(d,slot),power=skillPower(d);
  const range=skillCastRange(type,power);
  if(range===0)return{x:player.x,y:player.y};
  const t=type==="charm"?nearestPerson(range):nearestEnemy(range);
@@ -4551,12 +4644,12 @@ function playerSkill(slot,aimOverride){
    if(now-(playerSkill._failT||0)>650){playerSkill._failT=now;
      floater(player.x,player.y-104,msg.replace(/<[^>]+>/g,""),"#ffd9d9");}};
  if(player.pose){standUp();fail("일어나서 써라");return;}
- if(player.inCar){fail("🚗 차 안에서는 악마 스킬을 쓸 수 없다 — 내려서 써라");return;}
- if(!followers.length){fail("계약한 악마가 없다 — 마법진에서 <b>"+actPhrase()+"</b>"+(isTouch()?"으로":"로")+" 계약해야 스킬이 나간다");return;}
+ if(player.inCar){fail("🚗 차 안에서는 포켓몬 스킬을 쓸 수 없다 — 내려서 써라");return;}
+ if(!followers.length){fail("파트너 포켓몬이 없다 — 포켓몬 스팟에서 <b>"+actPhrase()+"</b>"+(isTouch()?"으로":"로")+" 포획하면 스킬이 나간다");return;}
  const cool=slot===2?skill2Cool:skillCool;
  if(cool>0){fail("⏳ 스킬"+slot+" 쿨다운 "+cool.toFixed(1)+"초 남았다");return;}
- if(inStation||inInterior){fail("실내에서는 악마 기술을 쓸 수 없다");return;}
- const d=followers[0].d,type=slot===2?d.sk2:d.sk1,meta=SKILL_META[type];
+ if(inStation||inInterior){fail("실내에서는 포켓몬 기술을 쓸 수 없다");return;}
+ const d=followers[0].d,type=moveKey(d,slot),meta=moveOf(d,slot);
  if(player.mp<meta.mp){fail("마력이 부족하다 ("+meta.name+" 마력 "+meta.mp+" 필요, 지금 "+Math.floor(player.mp)+")");return;}
  player.mp-=meta.mp;
  const cd=meta.cd*(slot===2?1.25:1);
@@ -4671,13 +4764,13 @@ function playerSkill(slot,aimOverride){
    const n=2+Math.round(power/2);
    for(let i=0;i<n;i++)summons.push({x:player.x+rand(-50,50),y:player.y+rand(-20,40),t:0,life:14+power*2,cool:rand(0,.4),d:d,ph:rand(0,6)});
    burst(player.x,player.y-30,col,44,260);
-   floater(player.x,player.y-104,"👹 사역마 "+n+"마리 소환!","#e9d5ff");snd(330);snd(495,100);snd(660,200);
+   floater(player.x,player.y-104,"👥 분신 "+n+"마리 소환!","#e9d5ff");snd(330);snd(495,100);snd(660,200);
  }else if(type==="detect"){
    detectT=12+power*2;
    const found=Math.round((1400+power*900)*rand(.8,1.3));player.money+=found;sCoin();
    rings.push({x:player.x,y:player.y,r:12,max:radius,t:0,col:"#ffd60a"});
    floater(player.x,player.y-104,"🔮 탐지! 숨은 보물 +"+found.toLocaleString()+"원","#ffd60a");
-   toast("🔮 <b>탐지</b> — 적(보라)·마법진이 화면과 미니맵에 표시된다",3600);snd(1175);snd(1568,110);
+   toast("🔮 <b>탐지</b> — 적(보라)·포켓몬 스팟이 화면과 미니맵에 표시된다",3600);snd(1175);snd(1568,110);
  }else if(type==="charm"){
    /* 동그라미 안 전부: 적은 서로 싸우고, 시민·경찰은 매혹돼 따라온다 (시민·경찰은 안 다친다) */
    const dur=6+power;
@@ -4780,17 +4873,17 @@ function talkLines(c,topic){
      return "저쪽에 취객이 병을 던지고 다녀요. 경찰이 말리면 물러나긴 해요.";
    return pick(["요즘 광장에 비둘기가 너무 많아요. 쫓으면 떼로 날아올라요.",
      "골목에 쥐 떼가 나왔대요. 밤에 더 활발하대요.",
-     "하급 악마를 잡으면 시민들이 사례금을 준대요. 범죄도 아니고요.",
+     "야생 포켓몬을 쓰러뜨리면 시민들이 사례금을 준대요. 범죄도 아니고요.",
      "사고 나면 구경꾼이 몰리고 구급차가 와요. SNS에도 바로 올라가요.",
      "편의점은 24시간이라 밤에도 열려 있어요. 카페는 밤 11시에 닫아요."]);
  }
  if(topic==="place"){
-   const circle=CIRCLES.filter(cl=>!contracted.has(cl.d.no))
+   const circle=CIRCLES.filter(cl=>!caught.has(cl.d.no))
      .sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];
    const openShop=BUILDINGS.filter(b=>b.food&&shopOpen(buildingKind(b),b.name))
      .sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];
    let txt="";
-   if(circle)txt+="가장 가까운 마법진은 "+dirWord(circle.x-player.x,circle.y-player.y)+" 쪽, "+circle.d.g.name+" "+circle.d.name+"예요. ";
+   if(circle)txt+="가장 가까운 포켓몬 스팟은 "+dirWord(circle.x-player.x,circle.y-player.y)+" 쪽, "+circle.d.g.name+" "+circle.d.name+"이(가) 기다리고 있어요. ";
    if(openShop)txt+="지금 열린 가게는 "+openShop.name.replace(/^[^ ]+ /,"")+" ("+shopHours(buildingKind(openShop),openShop.name).label+")예요.";
    return txt||"이 근처는 광화문광장이에요. 벤치에서 쉬거나 카페에 가보세요.";
  }
@@ -4840,7 +4933,7 @@ function nearestInteract(){
  if(inStation){
    if(player.x<300&&player.y<380)return{label:"E 지상으로 나가기 (광화문 거리)",x:150,y:300,fn:exitStation};
    if(!stationPaid&&player.y>320&&player.y<470)return{label:"E 개찰구 요금 내기 1,400원",x:player.x,y:395,fn:()=>{
-     if(player.money<1400){toast("돈이 부족하다. 자판기를 부수거나 하급 악마를 잡아 돈을 벌어라");return;}
+     if(player.money<1400){toast("돈이 부족하다. 자판기를 부수거나 야생 포켓몬을 잡아 돈을 벌어라");return;}
      player.money-=1400;stationPaid=true;beep(1180,.12,"square",.05);
      toast("🚇 요금을 냈다. 승강장에서 열차를 기다려라");updateHUD();}};
    if(player.x>1040&&player.y>430&&player.y<580)return{label:"E 역 자판기 음료 1,500원 (체력+18)",x:1080,y:505,fn:()=>eat(1500,18,"역 자판기 음료","음료")};
@@ -4858,11 +4951,17 @@ function nearestInteract(){
        toast("💸 보석금을 내고 풀려났다");updateHUD();saveGame(true);}
      else toast("돈이 부족하다. 형량을 채우거나 벽을 공격해서 탈옥하라!");}};}return null;}
  if(player.inCar)return{label:"E 차에서 내리기",x:player.x,y:player.y-30,fn:exitCar};
- for(const cl of CIRCLES){if(contracted.has(cl.d.no))continue;
-   if(Math.hypot(cl.x-player.x,cl.y-player.y)<66){
+ for(const cl of CIRCLES){if(caught.has(cl.d.no))continue;
+   if(Math.hypot(cl.x-player.x,cl.y-player.y)<70){
      const q=quests[cl.d.no];
-     return{label:"E "+cl.d.g.name+" "+cl.d.name+(q?(questDone(q)?" — 퀘스트 완료! 계약하기":" — 퀘스트 진행 중"):" — 퀘스트/거래"),
-       x:cl.x,y:cl.y,by:cl.y-demonH(cl.d,30)-34,fn:()=>openDemonPanel(cl)};}}
+     return{label:"E 🔴 "+cl.d.g.name+" "+cl.d.name+(q?(questDone(q)?" — 퀘스트 완료! 포획하기":" — 퀘스트 진행 중"):" — 몬스터볼로 포획"),
+       x:cl.x,y:cl.y,by:cl.y-pokeH(cl.d,30)-34,fn:()=>openCapturePanel(cl)};}}
+ for(const e of enemies){if(e.dead||e.kind!=="lesser")continue;
+   if(Math.hypot(e.x-player.x,e.y-player.y)<118){
+     const bk=preferredBall(),ch=captureChance(e.pk,bk,e.hp/e.maxhp);
+     const label=bk?("E 🔴 "+BALLS[bk].name+" 던지기 — "+e.pk.name+" (성공률 "+ch+"%)")
+                  :("E 🔴 볼 없음 — "+e.pk.name+" (상점에서 몬스터볼 구매)");
+     return{label,x:e.x,y:e.y,by:e.y-pokeH(e.pk,26)-30,fn:()=>throwBallAtWild(e,bk)};}}
  for(const c of cars){if(c.dead||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?335:230))continue;
    if(Math.hypot(c.x-player.x,c.y-player.y)<88)
    return{label:c.police?"E 🚔 경찰차 훔치기":c.kind==="super"?"E 🏎 슈퍼카 훔치기 · "+superModel(c).name+(c.driver?" (운전자 있음!)":"")
@@ -4939,25 +5038,25 @@ const QUEST_PLACES=[
 ];
 function questPart(d,seed){
  const p=d.g.power,type=(d.no+seed)%5;
- if(type===0){const n=Math.round(4+p*p*2.1);
-   return{type:"kill",n,base:kills.demon,desc:"하급 악마 <b>"+n+"마리</b> 처치"};}
+ if(type===0){const n=Math.round(3+p*p*1.6);
+   return{type:"kill",n,base:kills.wild,desc:"야생 포켓몬 <b>"+n+"마리</b> 쓰러뜨리기"};}
  if(type===1){const pl=QUEST_PLACES[(d.no+seed)%QUEST_PLACES.length];
    return{type:"visit",place:pl,desc:"<b>"+pl.name+"</b>까지 다녀오기"};}
  if(type===2){const item=["꽃다발","붕어빵","떡볶이","음료","도시락"][(d.no+seed)%5];
    return{type:"item",item,desc:"<b>"+item+"</b> 가져오기"};}
- if(type===3){const n=Math.round(3+p*p*1.5);
+ if(type===3){const n=Math.round(2+p*p*1.1);
    return{type:"destroy",n,base:destroyCount,desc:"물건 <b>"+n+"개</b> 부수기 (수배 각오)"};}
- const n=p>=4?4:p>=2.8?3:2;
- return{type:"contractor",n,base:kills.contractor,desc:"악마 계약자 <b>"+n+"명</b> 쓰러뜨리기"};
+ const n=p>=5?3:p>=2.8?2:1;
+ return{type:"capture",n,base:kills.capture,desc:"포켓몬 <b>"+n+"마리</b> 더 포획하기"};
 }
 function questFor(d){
- /* 등급이 높을수록 단계가 많고 길다: 기사·총재 2단계, 백작·후작 3단계, 왕자·공작 4단계, 왕 5단계 */
+ /* 희귀도가 높을수록 단계가 많다: 일반·레어 2단계, 희귀 3~4단계, 전설 5단계 */
  const p=d.g.power;
- const stages=p>=5?5:p>=3.4?4:p>=2.3?3:2;
+ const stages=p>=5?5:p>=3.2?4:p>=2.4?3:2;
  const parts=[];
  for(let i=0;i<stages;i++)parts.push(questPart(d,i*2));
  return{type:"multi",parts,
-   desc:"<b>"+stages+"단계 퀘스트</b> — 전부 완수해야 계약한다<br>"+
+   desc:"<b>"+stages+"단계 퀘스트</b> — 전부 완수하면 퀘스트 완료 포획이 가능하다<br>"+
      parts.map((q,i)=>(i+1)+". "+q.desc).join("<br>")};
 }
 function questProgress(q){
@@ -4967,8 +5066,8 @@ function questProgress(q){
    q.parts.forEach(part=>{const pr=questProgress(part);cur+=pr.cur;max+=pr.max;});
    return{cur,max};}
 
- if(q.type==="kill")return{cur:Math.min(q.n,kills.demon-q.base),max:q.n};
- if(q.type==="contractor")return{cur:Math.min(q.n,kills.contractor-q.base),max:q.n};
+ if(q.type==="kill")return{cur:Math.min(q.n,kills.wild-q.base),max:q.n};
+ if(q.type==="capture")return{cur:Math.min(q.n,kills.capture-q.base),max:q.n};
  if(q.type==="destroy")return{cur:Math.min(q.n,destroyCount-q.base),max:q.n};
  if(q.type==="item")return{cur:items.has(q.item)?1:0,max:1};
  if(q.type==="visit")return{cur:q.done?1:0,max:1};
@@ -4979,86 +5078,129 @@ function checkQuests(){
  for(const no in quests){
    const q=quests[no];
    if(!q.notified&&questDone(q)){q.notified=true;
-     const d=DEMONS[no-1];
-     toast("✅ <b>"+d.g.name+" "+d.name+"</b>의 퀘스트 완료!<br>마법진으로 돌아가 계약하라",4600);
+     const d=POKEMON[no-1];
+     toast("✅ <b>"+d.g.name+" "+d.name+"</b> 포획 퀘스트 완료!<br>포켓몬 스팟으로 돌아가 포획하라",4600);
      sCoin();saveGame(true);}
  }
 }
-function tradePrice(d){const p=d.g.power;return Math.round(p*p*p*9000/1000)*1000;} /* 왕급 112만원 */
-function hpPrice(d){return Math.round(24+d.g.power*9);} /* 왕급 체력 69 */
-function openDemonPanel(cl){
- panelCircle=cl;const d=cl.d;
- const q=quests[d.no];
- const pr=q?questProgress(q):null;
- const done=q&&questDone(q);
+function tradePrice(d){const p=d.g.power;return Math.round(p*p*p*9000/1000)*1000;} /* 전설 112만원 */
+function hpPrice(d){return Math.round(18+d.g.power*8);} /* 전설 체력 58 */
+/* ================= 포획 (몬스터볼) ================= */
+const BALLS={
+ monster:{name:"몬스터볼",rate:1,color:"#ef4444",price:2000},
+ super:{name:"슈퍼볼",rate:1.5,color:"#3b82f6",price:6000},
+ hyper:{name:"하이퍼볼",rate:2,color:"#eab308",price:12000},
+ master:{name:"마스터볼",rate:99,color:"#a855f7",price:50000}
+};
+const BALL_ORDER=["master","hyper","super","monster"];
+function ballOwned(k){return inv[BALLS[k].name]||0;}
+function useBall(k){const n=BALLS[k].name,own=inv[n]||0;if(own<=0)return false;
+ inv[n]=own-1;if(inv[n]<=0){delete inv[n];items.delete(n);}return true;}
+function preferredBall(){return ["monster","super","hyper","master"].find(k=>ballOwned(k)>0)||null;}
+/* 포획 성공률(%): 희귀도 기본값 × 볼 배율 × 약화 보정(체력이 적을수록 최대 2.5배) */
+function captureChance(p,ball,hpRatio){
+ if(ball==="master")return 100;
+ const base={common:0.86,rare:0.64,epic:0.44,legend:0.10}[p.grade]||0.6;
+ const hp=clamp(hpRatio===undefined?1:hpRatio,0.1,1);
+ const weak=1+(1-hp)*1.5;
+ const rate=(BALLS[ball]||BALLS.monster).rate;
+ return clamp(Math.round(base*weak*rate*100),3,98);
+}
+function ballListHTML(p,hpRatio){
+ return BALL_ORDER.map(k=>{const b=BALLS[k],own=ballOwned(k),ch=captureChance(p,k,hpRatio);
+  return '<button class="dBtn ballBtn" data-ball="'+k+'" '+(own>0?"":"disabled")+' style="border-color:'+b.color+'">'+
+   '<b style="color:'+b.color+'">● '+b.name+'</b> ×'+own+' · 성공률 <b>'+ch+'%</b>'+
+   (k==="master"?' <span style="font-size:12px;color:#c4b5fd">(무조건 포획)</span>':"")+'</button>';}).join("");
+}
+function setPartner(d,via,cl){
+ followers=[{d,x:player.x-44,y:player.y+40,face:player.face,walk:0,trail:[]}];
+ if(cl){burst(cl.x,cl.y-30,d.g.color,60,320);shake=8;}
+ sContract();
+ toast("🔴 <b>"+d.g.name+" "+d.name+"</b> 포획 성공! ("+(via||"몬스터볼")+")<br>"+
+  (isTouch()?"스킬1 버튼 <b>"+skillLabel(d,1)+"</b> · 스킬2 버튼 <b>"+skillLabel(d,2)+"</b><br>누르면 실제 동그라미 범위 · 움직여서 놓으면 그곳에 사용"
+           :"<b>F</b> "+skillLabel(d,1)+" · <b>G</b> "+skillLabel(d,2)+"<br>F/G 누른 채 마우스로 범위 이동 · 놓으면 사용")+
+  "<br>파트너 포켓몬이 뒤를 따라다닌다 · 도감 "+caught.size+"/151",5600);
+ gainExp(18);checkObjective();updateHUD();saveGame(true);
+}
+function markCaught(d,via,cl){caught.add(d.no);kills.capture=(kills.capture||0)+1;delete quests[d.no];setPartner(d,via,cl);}
+function openCapturePanel(cl){
+ panelCircle=cl;const d=cl.d,q=quests[d.no],pr=q?questProgress(q):null,done=q&&questDone(q);
  const price=tradePrice(d),hpp=hpPrice(d);
- const cur=currentDemon(),blocked=cur&&cur.no!==d.no;
+ const cur=followers.length?followers[0].d:null;
  $("demonCard").innerHTML=
-  '<img src="assets/demon-hi-'+d.no+'.png" alt="'+d.name+'" style="height:'+demonImgPx(d)+'px;max-width:92%;object-fit:contain;image-rendering:auto">'+
-  '<div style="font-size:13px;color:'+d.g.color+'">● '+d.g.name+'급 악마 · No.'+d.no+'</div>'+
+  '<img src="assets/pokemon/'+d.no+'.png" alt="'+d.name+'" style="height:'+pokeImgPx(d)+'px;width:auto;max-width:92%;object-fit:contain;image-rendering:pixelated">'+
+  '<div style="font-size:13px;color:'+d.g.color+'">● '+d.g.name+' 포켓몬 · No.'+String(d.no).padStart(3,"0")+' · '+d.en+'</div>'+
   '<h2 style="color:'+d.g.color+'">'+d.name+'</h2>'+
-  '<div class="sk">특징: <b>'+d.skill+'</b><br>'+
+  '<div class="sk">'+typeChipsHTML(d)+'<br>서식지: <b>'+d.hab+'</b><br>'+
   (isTouch()?'스킬1 버튼':'<b>F</b> 스킬1')+': '+skillDesc(d,1)+'<br>'+
   (isTouch()?'스킬2 버튼':'<b>G</b> 스킬2')+': '+skillDesc(d,2)+'<br>'+
-  (isTouch()?'스킬 누르면 실제 범위 표시 · 움직여서 놓으면 그곳에 사용':'F/G 누른 채 마우스로 범위 이동 · 놓으면 사용')+'<br>계약은 <b>한 마리만</b> 가능하다. '+
-  (blocked?'지금은 <b style="color:#ff8fab">'+cur.g.name+' '+cur.name+'</b>와 계약 중이라 이 악마와는 계약할 수 없다. 먼저 파기해라.'
-          :'퀘스트를 완수하거나 큰 대가를 치르면 계약한다. 등급이 높을수록 훨씬 어렵다.')+'</div>'+
-  '<div class="quest">📜 <b>퀘스트</b><br>'+(q?q.desc:questFor(d).desc)+
+  '파트너는 <b>한 마리만</b> 동행한다. '+(cur?('지금은 <b style="color:#ffd60a">'+cur.g.name+' '+cur.name+'</b>이(가) 파트너다.'):'지금은 파트너가 없다.')+'</div>'+
+  '<div class="quest" style="text-align:left">🔴 <b>몬스터볼로 포획</b> — 볼을 던져 바로 포획한다 (볼은 편의점·가게에서 산다)<br>'+ballListHTML(d,1)+'</div>'+
+  '<div class="quest">📜 <b>포획 퀘스트</b><br>'+(q?q.desc:questFor(d).desc)+
   (q?'<br>진행도: <b>'+pr.cur+' / '+pr.max+'</b>'+(done?' — 완료!':''):'')+'</div>'+
-  (blocked?'<button class="dBtn" id="dBreak" style="background:#ff4d6d;color:#fff">💔 '+cur.name+'와 계약 파기하기</button>'
-   :done?'<button class="dBtn gold" id="dContract">🔮 퀘스트 완료 — 계약하기</button>'
+  (done?'<button class="dBtn gold" id="dCatch">🔴 퀘스트 완료 — 포획하기</button>'
        :q?'<button class="dBtn" id="dQuest" disabled>퀘스트 진행 중…</button>'
          :'<button class="dBtn gold" id="dQuest">📜 퀘스트 받기</button>')+
-  '<button class="dBtn" id="dMoney" '+((blocked||player.money<price)?'disabled':'')+'>💰 돈으로 거래 — '+price.toLocaleString()+'원 (보유 '+player.money.toLocaleString()+'원)</button>'+
-  '<button class="dBtn" id="dHp" '+((blocked||player.hp<=hpp+4)?'disabled':'')+'>🩸 체력을 바치기 — 체력 '+hpp+' (현재 '+Math.ceil(player.hp)+')</button>'+
+  '<button class="dBtn" id="dMoney" '+(player.money<price?'disabled':'')+'>💰 돈으로 포획 — '+price.toLocaleString()+'원 (보유 '+player.money.toLocaleString()+'원)</button>'+
+  '<button class="dBtn" id="dHp" '+(player.hp<=hpp+4?'disabled':'')+'>🩸 체력 대가로 포획 — 체력 '+hpp+' (현재 '+Math.ceil(player.hp)+')</button>'+
   '<button class="dBtn" id="dClose">닫기</button>';
  $("demonPanel").style.display="flex";
  const close=()=>{$("demonPanel").style.display="none";panelCircle=null;};
  $("dClose").onclick=close;
  const qb=$("dQuest");
  if(qb&&!q)qb.onclick=()=>{quests[d.no]=questFor(d);
-   toast("📜 <b>"+d.name+"</b>의 퀘스트를 받았다<br>"+quests[d.no].desc,4600);close();updateHUD();saveGame(true);};
- const brk=$("dBreak");
- if(brk)brk.onclick=()=>{close();breakContract();
-   toast("이제 <b>"+d.name+"</b>의 마법진에서 다시 퀘스트/거래를 시작해라",4200);};
- const cb=$("dContract");
- if(cb)cb.onclick=()=>{close();contract(cl,"퀘스트 완수");};
- $("dMoney").onclick=()=>{if(player.money<price)return;player.money-=price;close();contract(cl,"거래");};
+   toast("📜 <b>"+d.name+"</b> 포획 퀘스트를 받았다<br>"+quests[d.no].desc,4600);close();updateHUD();saveGame(true);};
+ const cb=$("dCatch");
+ if(cb)cb.onclick=()=>{close();markCaught(d,"퀘스트 완료",cl);};
+ $("dMoney").onclick=()=>{if(player.money<price)return;player.money-=price;close();markCaught(d,"거래",cl);};
  $("dHp").onclick=()=>{if(player.hp<=hpp+4)return;player.hp-=hpp;player.hurtT=0.4;
-   burst(player.x,player.y-30,"#ff2244",26,200);close();contract(cl,"체력 대가");};
+   burst(player.x,player.y-30,"#ff2244",26,200);close();markCaught(d,"체력 대가",cl);};
+ document.querySelectorAll("#demonCard [data-ball]").forEach(b=>b.onclick=()=>trySpotBall(cl,b.dataset.ball));
  beep(392,.18,"triangle",.06);
 }
-function currentDemon(){return contracted.size?DEMONS[[...contracted][0]-1]:null;}
-function breakContract(){
+function trySpotBall(cl,k){
+ const d=cl.d,b=BALLS[k];
+ if(!useBall(k)){toast("🔴 <b>"+b.name+"</b>이(가) 없다 — 편의점·가게에서 사자",3000);return;}
+ const ch=captureChance(d,k,1);sCoin();
+ if(Math.random()*100<ch){$("demonPanel").style.display="none";panelCircle=null;markCaught(d,b.name+" 포획",cl);}
+ else{toast("😣 <b>"+b.name+"</b>이(가) 흔들리다 빠져나왔다! 성공률 "+ch+"% — 다음 볼을 던지거나 퀘스트·거래로 데려오자",3600);
+   updateHUD();saveGame(false);openCapturePanel(cl);}
+}
+function throwBallAtWild(e,bk){
+ if(!bk||!useBall(bk)){toast("🔴 볼이 없다 — 편의점·가게에서 몬스터볼을 사자",3000);return;}
+ const b=BALLS[bk],ch=captureChance(e.pk,bk,e.hp/e.maxhp);sCoin();
+ burst(e.x,e.y-30,b.color,14,160);
+ if(Math.random()*100<ch){
+   e.dead=true;e.captured=true;burst(e.x,e.y-30,"#ffd60a",40,260);
+   floater(e.x,e.y-92,"🎉 "+e.pk.name+" 포획 성공!", "#ffd60a");
+   caught.add(e.pk.no);kills.capture=(kills.capture||0)+1;
+   setPartner(e.pk,b.name+" 포획",null);checkQuests();checkObjective();
+ }else{
+   floater(e.x,e.y-92,"😣 "+b.name+"이(가) 빠져나왔다! ("+ch+"%)","#ffd9d9");
+   e.aggro=true;
+   toast("😣 <b>"+e.pk.name+"</b>이(가) 볼을 튕겨냈다! 체력을 깎을수록 성공률이 올라간다 ("+ch+"%)",3200);
+ }
+ updateHUD();saveGame(false);
+}
+function currentDemon(){return followers.length?followers[0].d:null;}
+function releasePartner(){
  const cur=currentDemon();if(!cur)return;
- contracted.clear();followers=[];summons=[];buffT=shieldT=shieldHp=stealthT=detectT=timeSlowT=0;
+ followers=[];summons=[];buffT=shieldT=shieldHp=stealthT=detectT=timeSlowT=0;
  burst(player.x,player.y-34,cur.g.color,44,280);beep(220,.3,"sawtooth",.05);
- toast("💔 <b>"+cur.g.name+" "+cur.name+"</b>와의 계약을 파기했다<br>이제 다른 악마와 계약할 수 있다",4600);
+ toast("👋 <b>"+cur.name+"</b>을(를) 풀어줬다. 도감에는 그대로 남아 있다<br>다른 포켓몬을 포획해 파트너로 데려오자",4600);
  updateHUD();saveGame(true);
 }
-function openBreakPanel(){
+function openPartnerPanel(){
  const cur=currentDemon();if(!cur)return;
- openPanel('<img src="assets/demon-hi-'+cur.no+'.png" alt="'+cur.name+'" style="height:'+demonImgPx(cur)+'px;max-width:92%;object-fit:contain;image-rendering:auto">'+
-  '<h2 style="color:'+cur.g.color+'">'+cur.g.name+' '+cur.name+'와 계약 중</h2>'+
-  '<div class="sk">'+(isTouch()?'스킬1 버튼':'<b>F</b>')+' '+skillDesc(cur,1)+'<br>'+(isTouch()?'스킬2 버튼':'<b>G</b>')+' '+skillDesc(cur,2)+
-  '<br>계약은 한 마리만 가능하다. 다른 악마와 계약하려면 먼저 이 계약을 파기해야 한다.</div>'+
-  '<button class="dBtn" id="uiBreak" style="background:#ff4d6d;color:#fff">💔 계약 파기하기</button>'+
+ openPanel('<img src="assets/pokemon/'+cur.no+'.png" alt="'+cur.name+'" style="height:'+pokeImgPx(cur)+'px;width:auto;max-width:92%;object-fit:contain;image-rendering:pixelated">'+
+  '<h2 style="color:'+cur.g.color+'">'+cur.g.name+' '+cur.name+' — 파트너</h2>'+
+  '<div class="sk">'+typeChipsHTML(cur)+'<br>'+(isTouch()?'스킬1 버튼':'<b>F</b>')+' '+skillDesc(cur,1)+'<br>'+(isTouch()?'스킬2 버튼':'<b>G</b>')+' '+skillDesc(cur,2)+
+  '<br>파트너는 한 마리만 동행한다. 다른 포켓몬을 포획하면 파트너가 바뀐다.</div>'+
+  '<button class="dBtn" id="uiBreak" style="background:#ff4d6d;color:#fff">👋 파트너 해제</button>'+
   '<button class="dBtn" id="uiClose">닫기 (Esc)</button>');
  $("uiClose").onclick=closePanel;
- $("uiBreak").onclick=()=>{closePanel();breakContract();};
+ $("uiBreak").onclick=()=>{closePanel();releasePartner();};
 }
-function contract(cl,via){const d=cl.d;
- if(contracted.size&&!contracted.has(d.no)){
-   toast("⚠️ 이미 <b>"+currentDemon().name+"</b>와 계약 중이다<br>계약을 파기해야 다른 악마와 계약할 수 있다",4600);
-   return;}
- contracted.clear();contracted.add(d.no);delete quests[d.no];
- followers=[{d,x:player.x,y:player.y+40,face:player.face,walk:0,trail:[]}];
- burst(cl.x,cl.y-30,d.g.color,60,320);shake=8;sContract();
- toast("🔮 <b>"+d.g.name+" "+d.name+"</b>와 계약 완료! ("+(via||"계약")+")<br>"+
-  (isTouch()?"스킬1 버튼 <b>"+skillLabel(d,1)+"</b> · 스킬2 버튼 <b>"+skillLabel(d,2)+"</b><br>누르면 실제 동그라미 범위 · 움직여서 놓으면 그곳에 사용"
-           :"<b>F</b> "+skillLabel(d,1)+" · <b>G</b> "+skillLabel(d,2)+"<br>F/G 누른 채 마우스로 범위 이동 · 놓으면 사용")+
-  "<br>악마가 뒤를 따라다닌다",5600);
- gainExp(18);checkObjective();updateHUD();saveGame(true);}
 function steer(e,tx,ty,speed,dt){
  let dx=tx-e.x,dy=ty-e.y;const d=Math.hypot(dx,dy);
  if(d<6){e.vx*=0.8;e.vy*=0.8;return d;}
@@ -5403,9 +5545,9 @@ function update(dt){
        news("속보: 광화문 소동의 피의자가 체포돼 유치장에 수감됐습니다.");updateHUD();saveGame(true);}}
    else player.arrest=Math.max(0,player.arrest-dt*2.8);
  }else player.arrest=Math.max(0,player.arrest-dt*2);
- /* ---- 악마 동행: 궤적을 따라 부드럽게 ---- */
+ /* ---- 파트너 포켓몬 동행: 궤적을 따라 부드럽게 ---- */
  followers.forEach((f,i)=>{
-   const back=30+demonW(f.d,0)*0.3+i*46;
+   const back=30+pokeW(f.d,0)*0.3+i*46;
    const tx=player.x-Math.cos(player.face)*back+Math.cos(player.face+Math.PI/2)*46;
    const ty=player.y-Math.sin(player.face)*back*0.7+Math.sin(player.face+Math.PI/2)*30+12;
    const d=Math.hypot(tx-f.x,ty-f.y);
@@ -5416,7 +5558,7 @@ function update(dt){
    else f.face=angLerp(f.face,player.face,1-Math.pow(0.001,dt));
    const fsp=dt>0?Math.hypot(f.x-ox,f.y-oy)/dt:0;
    f.walk+=dt*(1.6+fsp*0.04); /* 빨리 날수록 날개를 빨리 젓는다 */
-   if(Math.random()<dt*7)particles.push({x:f.x+rand(-10,10),y:f.y-rand(4,Math.max(24,demonH(f.d,0)*0.7)),vx:rand(-14,14),vy:rand(-46,-18),t:0,life:rand(.4,.9),col:f.d.g.color,size:rand(3,6)});
+   if(Math.random()<dt*7)particles.push({x:f.x+rand(-10,10),y:f.y-rand(4,Math.max(24,pokeH(f.d,0)*0.7)),vx:rand(-14,14),vy:rand(-46,-18),t:0,life:rand(.4,.9),col:f.d.g.color,size:rand(3,6)});
  });
  if(inInterior){
    interiorNPCs.forEach(n=>{n.blink-=dt;if(n.blink<-0.14)n.blink=rand(2,5);
@@ -5435,7 +5577,7 @@ function update(dt){
  /* ---- 시민: 빽빽하게, 근처만 활성화 ---- */
  const phase=hourPhase();
  const citSpeedMul=(phase.rush?1.32:1)*(weather==="rain"?1.16:weather==="snow"?0.78:1)*(phase.night?0.92:1);
- const threatDemons=enemies.filter(e=>!e.dead&&(e.kind==="lesser"||e.kind==="contractor"));
+ const threatWild=enemies.filter(e=>!e.dead&&e.kind==="lesser");
  const threatRobbers=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber");
  const threatDrunks=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk");
  const threatRats=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="rat");
@@ -5484,16 +5626,16 @@ function update(dt){
          c.path=null;c.needPath=true;c.wait=rand(0,2);c.act=null;c.chatWith=null;break;}}
      return;}
    if(pd>1180&&c.panic<=0){c.vx=c.vy=0;return;} /* 화면 밖 시민 AI 휴식 (프레임 유지) */
-   const demonNear=threatDemons.find(e=>dist(c,e)<200);
+   const wildNear=threatWild.find(e=>dist(c,e)<200);
    const robberNear=threatRobbers.find(e=>dist(c,e)<230);
    const drunkNear=threatDrunks.find(e=>dist(c,e)<150);
    const ratNear=threatRats.find(e=>dist(c,e)<110);
    if(c.panic>0||c.fearT>0||(wanted>=4&&pd<150)){c.panic-=dt;c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
      steer(c,c.x+(c.x-player.x),c.y+(c.y-player.y),132,dt);
-     if(Math.random()<dt*0.5)floater(c.x,c.y-84,pick(["꺄악!","경찰 불러!","도망쳐!","악마다!"]),"#fff");
-   }else if(demonNear){c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
-     steer(c,c.x+(c.x-demonNear.x)*1.6,c.y+(c.y-demonNear.y)*1.6,118,dt);
-     if(Math.random()<dt*0.45)floater(c.x,c.y-84,pick(["악마다! 도망쳐!","꺄악!","저리 가!","경찰! 악마예요!"]),"#ffd9d9");
+     if(Math.random()<dt*0.5)floater(c.x,c.y-84,pick(["꺄악!","경찰 불러!","도망쳐!","야생 포켓몬이다!"]),"#fff");
+   }else if(wildNear){c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
+     steer(c,c.x+(c.x-wildNear.x)*1.6,c.y+(c.y-wildNear.y)*1.6,118,dt);
+     if(Math.random()<dt*0.45)floater(c.x,c.y-84,pick(["야생 포켓몬이야! 조심해!","꺄악!","저리 가!","포켓몬이다!"]),"#ffd9d9");
    }else if(robberNear){c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
      steer(c,c.x+(c.x-robberNear.x)*1.6,c.y+(c.y-robberNear.y)*1.6,124,dt);
      if(Math.random()<dt*0.6)floater(c.x,c.y-84,pick(["강도다!","경찰 불러요!","도망쳐!","내 가방!"]),"#ffd9d9");
@@ -5594,16 +5736,16 @@ function update(dt){
          floater(p.x,p.y-92,pick(["💗 명령만 내려주세요","💗 지켜드리겠습니다","💗 멋지십니다"]),"#ff8fab");
        p.x+=p.vx*dt;p.y+=p.vy*dt;p.walk+=dt*Math.hypot(p.vx,p.vy)*WALK_RATE;
        collide(p,14);return;}}
-   const demonNearP=!p.chase?enemies.filter(e=>!e.dead&&(e.kind==="lesser"||e.kind==="contractor")&&dist(p,e)<210)
+   const wildNearP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="lesser"&&dist(p,e)<210)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const robberP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber"&&dist(p,e)<460)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const drunkP=!p.chase&&!robberP?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk"&&dist(p,e)<240)[0]:null;
-   if(demonNearP&&!p.swat){ /* 악마는 무서워서 물러선다 (범죄가 아니므로 잡지 않는다) */
+   if(wildNearP&&!p.swat){ /* 야생 포켓몬은 시민을 놀라게 하니 경찰이 물러서며 지켜본다 (범죄가 아니므로 잡지 않는다) */
      p.path=null;p.patrol=null;
-     steer(p,p.x+(p.x-demonNearP.x)*1.4,p.y+(p.y-demonNearP.y)*1.4,88,dt);
+     steer(p,p.x+(p.x-wildNearP.x)*1.4,p.y+(p.y-wildNearP.y)*1.4,88,dt);
      if(p.fearT<=0){p.fearT=rand(3,6);
-       floater(p.x,p.y-92,pick(["저, 저건 악마잖아!","물러서세요! 위험합니다!","지원 요청… 아니, 저건 못 잡아"]),"#bfe0ff");}
+       floater(p.x,p.y-92,pick(["야생 포켓몬이군! 시민을 보호해야지","물러서세요! 위험합니다!","트레이너가 데려가겠지…"]),"#bfe0ff");}
    }else if(robberP){ /* 강도는 경찰이 쫓아 제압한다 */
      p.path=null;p.patrol=null;p.investigate=null;
      steer(p,robberP.x,robberP.y,112,dt);
@@ -5645,9 +5787,11 @@ function update(dt){
    const pSlow=p.slowT>0?0.45:1;
    p.x+=p.vx*dt*pSlow;p.y+=p.vy*dt*pSlow;p.walk+=dt*Math.hypot(p.vx,p.vy)*pSlow*WALK_RATE;collide(p,14);});
  /* ---- 적 ---- */
- if(timeNow>spawnAt&&enemies.filter(e=>!e.dead&&e.kind!=="city").length<6&&Math.random()<dt*0.16){
-   const a=rand(0,6.28);enemies.push(makeEnemy(contracted.size>0&&Math.random()<0.22?"contractor":"lesser",
-     clamp(player.x+Math.cos(a)*rand(520,760),120,W-120),clamp(player.y+Math.sin(a)*rand(420,620),160,H-160)));}
+ if(timeNow>spawnAt&&enemies.filter(e=>!e.dead&&e.kind!=="city").length<10&&Math.random()<dt*0.20){
+   const a=rand(0,6.28);
+   const sx=clamp(player.x+Math.cos(a)*rand(520,760),120,W-120),sy=clamp(player.y+Math.sin(a)*rand(420,620),160,H-160);
+   const no=pick(lesserPool(sx,sy)),pk=POKEMON[no-1],t=wildStats(pk);
+   enemies.push(makeEnemy("lesser",sx,sy));}
  /* 도시형 적 유지: 근처 개체 수를 보고 떼로 보충한다 (밤엔 쥐·강도·취객 증가) */
  citySpawnT-=dt;
  if(timeNow>spawnAt&&citySpawnT<=0&&!inStation&&!inInterior){
@@ -5686,26 +5830,21 @@ function update(dt){
    if(e.fearT>0){steer(e,e.x+(e.x-player.x)*1.6,e.y+(e.y-player.y)*1.6,e.speed*1.15,dt);
      e.x+=e.vx*dt;e.y+=e.vy*dt;e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE;collide(e,14);return;}
    e.lungeT=Math.max(0,(e.lungeT||0)-dt);
-   const d=dist(e,player),t=e.mtype||(e.kind==="lesser"?LESSER_TYPES[e.variant||0]:null);
+   const d=dist(e,player),t=e.mtype||(e.pk?wildStats(e.pk):wildStats(POKEMON[0]));
    if(e.kind==="city"){updateCityEnemy(e,d,t,dt);return;}
    if(e.homeX===undefined){e.homeX=e.x;e.homeY=e.y;e.wx=e.x;e.wy=e.y;e.wt=1;}
-   const aggroR=e.kind==="contractor"?300:(t?t.aggro:280);
+   const aggroR=t?t.aggro:280;
    if(e.lungeT>0){ /* 돌진 중: 관성으로 미끄러지며 닿으면 때린다 */
      e.vx*=Math.pow(0.02,dt);e.vy*=Math.pow(0.02,dt);
      if(d<54&&!e._lungeHit&&!player.jailed){e._lungeHit=true;e.attackT=0.26;hurtPlayer(t?t.dmg:8,e.face);}
    }else if(d<aggroR&&!player.jailed&&(stealthT<=0||d<64)){
      e.aggro=true;
-     if(e.kind==="contractor"){
-       steer(e,player.x,player.y,e.speed,dt);
-       if(d<60&&e.cool<=0){e.cool=1.2;e.attackT=0.26;hurtPlayer(15,e.face);}
-       else if(d>150&&d<380&&e.cool<=0){e.cool=1.9;e.attackT=0.26;
-         projectiles.push({x:e.x,y:e.y-32,vx:Math.cos(e.face)*340,vy:Math.sin(e.face)*340,t:0,dmg:14,col:e.demon?e.demon.g.color:"#c084fc",friendly:false});}
-     }else if(t.atk==="spit"||t.atk==="bolt"){ /* 원거리형: 거리 유지하며 쏜다 */
+     if(t.atk==="spit"||t.atk==="bolt"){ /* 원거리형: 거리 유지하며 쏜다 */
        if(d<150)steer(e,e.x+(e.x-player.x),e.y+(e.y-player.y),e.speed*0.85,dt);
        else if(d>250)steer(e,player.x,player.y,e.speed,dt);
        else{e.vx*=0.9;e.vy*=0.9;e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);}
        if(d<340&&e.cool<=0){e.cool=t.cool;e.attackT=0.26;
-         const ps=t.atk==="bolt"?265:320; /* 망령의 볼트는 느리고 세다 */
+         const ps=t.atk==="bolt"?265:320; /* 볼트는 느리고 세다 */
          projectiles.push({x:e.x,y:e.y-t.h*0.62,vx:Math.cos(e.face)*ps,vy:Math.sin(e.face)*ps,t:0,dmg:t.dmg,col:t.col,friendly:false});
          beep(t.atk==="bolt"?300:520,.09,"sawtooth",.03);}
      }else if(t.atk==="lunge"){ /* 돌진형: 다가오다 한 번에 덮친다 */
@@ -6005,7 +6144,7 @@ function updateCityEnemy(e,d,t,dt){
    particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
    if(p.t>(p.maxT||1.3))return false;
    if(p.friendly){let hit=false;
-     /* 악마 기술 투사체는 적·시민·경찰 모두에게 닿는다.
+     /* 포켓몬 기술 투사체는 적·시민·경찰 모두에게 닿는다.
         시민·경찰을 맞히면 폭행·살인으로 신고·수배가 오른다 */
      [[enemies,null],[citizens,"citizen"],[police,"police"]].forEach(([list,kind])=>
       list.filter(e=>!e.dead)
@@ -6178,7 +6317,7 @@ function render(){
  drawables.push({y:308,f:()=>drawHaetae(1056,306)});
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>drawCar(c)});});
  drawHouseDoors(drawables);
- CIRCLES.forEach(cl=>{if(!contracted.has(cl.d.no)&&inView(cl.x,cl.y,360))
+ CIRCLES.forEach(cl=>{if(!caught.has(cl.d.no)&&inView(cl.x,cl.y,360))
    drawables.push({y:cl.y+6,f:()=>drawCircle(cl)});});
  citizens.filter(c=>!c.dead&&inView(c.x,c.y,190)).forEach(c=>drawables.push({y:c.y,f:()=>drawCitizenLife(c)}));
  police.filter(p=>!p.dead&&inView(p.x,p.y,170)).forEach(p=>drawables.push({y:p.y,f:()=>{
@@ -6187,14 +6326,10 @@ function render(){
    ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle=p.swat?"#ffc4a8":"#bfe0ff";
    ctx.fillText(p.swat?"특수부대":"경찰",p.x,p.y-82);}}));
  enemies.filter(e=>!e.dead&&inView(e.x,e.y,300)).forEach(e=>drawables.push({y:e.y,f:()=>{
-   if(e.kind==="lesser")drawLesser(ctx,e);
-   else if(e.kind==="city")drawCityEnemy(ctx,e);
-   else{if(e.demon)drawDemon(ctx,e.x-Math.cos(e.face)*58,e.y-Math.sin(e.face)*34+8,e.demon,e.face,e.walk,0,e._demonEnt||(e._demonEnt={}));
-     drawHuman(e,e.x,e.y,e.face,e.walk,Math.hypot(e.vx,e.vy)>8,e.attackT,e.hurtT);
-     hpBar(e.x,e.y-78,e.hp/e.maxhp,40,"#c084fc");
-     ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle="#e9d5ff";ctx.fillText("악마 계약자",e.x,e.y-84);}}}));
+   if(e.kind==="lesser")drawWildPokemon(ctx,e);
+   else if(e.kind==="city")drawCityEnemy(ctx,e);}}));
  }
- followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawDemon(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
+ followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawPartner(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
  if(!player.inCar)drawables.push({y:player.y+2,f:()=>{
    if(player.dead){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(Math.PI/2.3);ctx.translate(-player.x,-player.y);}
    if(stealthT>0)ctx.globalAlpha=0.38;
@@ -6238,7 +6373,7 @@ function render(){
    let lx=st.x+rand(-8,8),ly=st.y-190;ctx.moveTo(lx,ly);
    for(let i=1;i<=5;i++){lx=st.x+rand(-22,22);ly=st.y-190+i*38;ctx.lineTo(lx,ly);}
    ctx.stroke();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;});
- summons.forEach(sm=>{drawDemonImg(ctx,sm.x,sm.y,sm.d,-16,player.face,sm.t*3);
+ summons.forEach(sm=>{drawPokeSprite(ctx,sm.x,sm.y,sm.d,-16,Math.cos(player.face)<-0.35);
    if(sm.life-sm.t<2&&Math.floor(timeNow*6)%2===0){ctx.globalAlpha=.4;ctx.fillStyle="#fff";
      ctx.beginPath();ctx.arc(sm.x,sm.y-22,16,0,7);ctx.fill();ctx.globalAlpha=1;}});
  if(shieldHp>0){ctx.globalAlpha=0.55+Math.sin(timeNow*5)*0.18;ctx.strokeStyle="#7dd3fc";ctx.lineWidth=4;
@@ -6248,7 +6383,7 @@ function render(){
  if(detectT>0){enemies.filter(e=>!e.dead).forEach(e=>{
      ctx.font="bold 20px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle="#c084fc";
      ctx.fillText("▼",e.x,e.y-104+Math.sin(timeNow*5)*4);});
-   CIRCLES.forEach(cl=>{if(contracted.has(cl.d.no))return;
+   CIRCLES.forEach(cl=>{if(caught.has(cl.d.no))return;
      const dx=cl.x-player.x,dy=cl.y-player.y,d=Math.hypot(dx,dy);
      if(d>420){const a=Math.atan2(dy,dx),ax=player.x+Math.cos(a)*150,ay=player.y+Math.sin(a)*104;
        ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.fillStyle=cl.d.g.color;
@@ -6312,7 +6447,7 @@ function render(){
    ctx.beginPath();ctx.moveTo(tx-26,ty);ctx.lineTo(tx-9,ty);ctx.moveTo(tx+9,ty);ctx.lineTo(tx+26,ty);
    ctx.moveTo(tx,ty-26);ctx.lineTo(tx,ty-9);ctx.moveTo(tx,ty+9);ctx.lineTo(tx,ty+26);ctx.stroke();
    px(ctx,tx-2.5,ty-2.5,5,5,"#fff");ctx.globalAlpha=1;
-   if(followers.length){ /* 계약 전에는 조준선 아래 문구를 띄우지 않는다 — 플레이어·동상 이름표와 겹쳤다 */
+   if(followers.length){ /* 파트너가 있을 때만 조준선 아래 문구를 띄운다 — 플레이어·동상 이름표와 겹쳤다 */
    ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
    const aimTxt="F/G 누른 채 범위 이동 · 놓으면 사용";
    const tw3=ctx.measureText(aimTxt).width;
@@ -6440,7 +6575,7 @@ function drawMinimap(target){
  BUILDINGS.forEach(b=>{c.fillStyle=b.police?"#38bdf8":b.food?"#e8a13c":"#9aa3b8";c.fillRect(b.x*sx,b.y*sy,Math.max(1.1,b.w*sx),Math.max(1.1,b.h*sy));});
  FACILITIES.filter(f=>f.type==="subway").forEach(f=>{c.fillStyle="#a78bfa";c.fillRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
- CIRCLES.forEach(cl=>{if(contracted.has(cl.d.no))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
+ CIRCLES.forEach(cl=>{if(caught.has(cl.d.no))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
  cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
   c.fillStyle=v.police?"#38bdf8":v.kind==="super"?"#ff5c8a":v.kind==="bus"?"#4da3ff":v.kind==="taxi"?"#f59e0b":"#e8e8e8";
   const sz=v.kind==="bus"?4.6:v.kind==="super"?4.2:3.2;c.fillRect(v.x*sx-sz/2,v.y*sy-sz/2,sz,sz);});
@@ -6498,8 +6633,9 @@ function updateSkillUI(force){
  const d=followers.length?followers[0].d:null;
  [[1,"slot1","btnSkill",skillCool,skillCoolMax],[2,"slot2","btnSkill2",skill2Cool,skill2CoolMax]].forEach(([slot,slotId,btnId,cool,coolMax])=>{
    const slotEl=$(slotId),btn=$(btnId);if(!slotEl||!btn)return;
-   const label=d?skillLabel(d,slot):"악마 스킬 "+slot;
-   const desc=d?SKILL_META[slot===2?d.sk2:d.sk1].desc+" · 마력 "+SKILL_META[slot===2?d.sk2:d.sk1].mp:"마법진에서 계약하면 사용";
+   const label=d?skillLabel(d,slot):"포켓몬 스킬 "+slot;
+   const mv=d?moveOf(d,slot):null;
+   const desc=d?mv.desc+" · 마력 "+mv.mp:"포켓몬 스팟에서 포획하면 사용";
    const key=label+"|"+desc;
    if(force||slotEl._k!==key){slotEl._k=key;
      slotEl.querySelector("b").textContent=label;
@@ -6541,20 +6677,21 @@ function updateHUD(){
  const o=OBJECTIVES[objectiveIdx];
  let objTxt="🎯 "+(o?o.txt.replace("<b>E</b>로","<b>"+actPhrase()+"</b>"+(isTouch()?"으로":"로")):"");
  const qNos=Object.keys(quests);
- if(qNos.length){const d=DEMONS[qNos[0]-1],q=quests[qNos[0]],pr=questProgress(q);
-   objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 마법진으로":"");}
+ if(qNos.length){const d=POKEMON[qNos[0]-1],q=quests[qNos[0]],pr=questProgress(q);
+   objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 포켓몬 스팟으로":"");}
  if(wanted>0&&!player.jailed)objTxt+="<br>⭐ 수배 "+wanted+"단계 — "+(unseenT>0.8?"경찰 시야 밖! 계속 숨어라":"경찰이 쫓아온다. 골목·건물 뒤·역으로 숨어라");
  if($("objective")._last!==objTxt){$("objective")._last=objTxt;$("objective").innerHTML=objTxt;}
  const dt=$("demonTag");
- const dtTxt=followers.length
-   ?'<img src="assets/demon-hi-'+followers[0].d.no+'.png" alt="" style="height:56px;max-width:96px;object-fit:contain;image-rendering:auto;vertical-align:middle;margin-right:6px">'+
-     '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
-     "<br><span style='color:#b9bee8'>특징: "+followers[0].d.skill+"</span>"+
-     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬1 버튼":"F")+"</b></span> "+skillLabel(followers[0].d,1)+
-     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"G")+"</b></span> "+skillLabel(followers[0].d,2)+
+ const pd=followers.length?followers[0].d:null;
+ const dtTxt=pd
+   ?'<img src="assets/pokemon/'+pd.no+'.png" alt="" style="height:56px;width:auto;max-width:96px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:6px">'+
+     typeChipsHTML(pd)+' <span style="color:'+pd.g.color+'">●</span> '+pd.g.name+" "+pd.name+
+     " <span style='color:#b9bee8;font-size:11px'>No."+String(pd.no).padStart(3,"0")+"</span>"+
+     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬1 버튼":"F")+"</b></span> "+skillLabel(pd,1)+
+     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"G")+"</b></span> "+skillLabel(pd,2)+
      (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>F/G 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
-     "<br><span style='color:#ff8fab'>"+(isTouch()?"탭해서":"클릭해서")+" 계약 파기</span>"
-   :"계약한 악마 없음<br><span style='color:#b9bee8'>마법진에서 "+actPhrase()+(isTouch()?"으로":"로")+" 계약 (한 마리만)</span>";
+     "<br><span style='color:#ff8fab'>"+(isTouch()?"탭해서":"클릭해서")+" 파트너 해제</span>"
+   :"파트너 포켓몬 없음<br><span style='color:#b9bee8'>포켓몬 스팟에서 "+actPhrase()+(isTouch()?"으로":"로")+" 몬스터볼 포획 (한 마리만 동행)</span>";
  dt.style.display="block";
  if(dt._last!==dtTxt){dt._last=dtTxt;dt.innerHTML=dtTxt;}
  const kh=$("keyHint"),khTxt=player.inCar
@@ -6671,7 +6808,7 @@ function skillCanAim(slot){
  if(!followers.length)return false;
  if((slot===2?skill2Cool:skillCool)>0)return false;
  const d=followers[0].d;
- return player.mp>=SKILL_META[slot===2?d.sk2:d.sk1].mp;}
+ return player.mp>=moveOf(d,slot).mp;}
 function bindSkillBtn(id,slot){
  const b=$(id);let pid=null,sx=0,sy=0,downT=0,moved=0,aiming=false,baseDx=0,baseDy=0;
  const beginAim=()=>{
@@ -6718,42 +6855,51 @@ bindSkillBtn("slot2",2);
 bindBtn("btnAct",()=>{if(window._inter)window._inter.fn();});
 bindBtn("btnDash",()=>btnHeld.dash=true,()=>btnHeld.dash=false);
 /* ================= 도감 ================= */
-let codexGradeFilter="";
+let codexFilterKey="";
 function codexSubHTML(){
- return "계약은 <b>한 마리만</b> 가능하다 · 현재 "+
-   (contracted.size?"<b>"+DEMONS[[...contracted][0]-1].g.name+" "+DEMONS[[...contracted][0]-1].name+"</b>와 계약 중 "+
-     '<button id="codexBreak" style="background:#ff4d6d;color:#fff;border:3px solid #000;font-size:14px;padding:8px 16px;min-height:44px;margin-left:6px">계약 파기</button>'
-     :"계약한 악마 없음")+"<br>등급이 높을수록 퀘스트가 길고 거래 대가가 크다";
+ const pd=followers.length?followers[0].d:null;
+ const n=caught.size,pct=Math.round(n/151*100);
+ return "현재 파트너: "+(pd?"<b style='color:"+pd.g.color+"'>"+pd.g.name+" "+pd.name+"</b> "+
+   '<button id="codexBreak" style="background:#ff4d6d;color:#fff;border:3px solid #000;font-size:13px;padding:6px 12px;min-height:36px;margin-left:6px">파트너 해제</button>':"없음 — 포켓몬 스팟에서 포획")+
+   '<div class="codexProg">📕 잡은 수 <b>'+n+' / 151</b> ('+pct+'%)<div class="bar2"><i style="width:'+pct+'%"></i></div></div>';
 }
 function renderCodex(){
  $("codexSub").innerHTML=codexSubHTML();
- const cb2=$("codexBreak");if(cb2)cb2.onclick=()=>{$("codex").style.display="none";openBreakPanel();};
+ const cb2=$("codexBreak");if(cb2)cb2.onclick=()=>{$("codex").style.display="none";openPartnerPanel();};
  const q=($("codexSearch").value||"").trim().toLowerCase();
- const chip=(key,label,color)=>'<button type="button" class="codexChip'+(codexGradeFilter===key?" on":"")+'" data-grade="'+key+'"'+(color?' style="--gc:'+color+'"':"")+'>'+label+'</button>';
- $("codexFilter").innerHTML=chip("","전체 "+DEMONS.length)+GRADES.map(g=>chip(g.key,g.name+" "+DEMONS.filter(d=>d.grade===g.key).length,g.color)).join("");
- $("codexFilter").querySelectorAll(".codexChip").forEach(b=>b.onclick=()=>{codexGradeFilter=b.dataset.grade;renderCodex();});
- const match=d=>{
-  if(codexGradeFilter&&d.grade!==codexGradeFilter)return false;
+ const chip=(key,label,color)=>'<button type="button" class="codexChip'+(codexFilterKey===key?" on":"")+'" data-grade="'+key+'"'+(color?' style="--gc:'+color+'"':"")+'>'+label+'</button>';
+ const typeChips=TYPE_ORDER.map(t=>chip("type:"+t,TYPES[t].name+" "+POKEMON.filter(d=>d.types.includes(t)).length,TYPES[t].color)).join("");
+ $("codexFilter").innerHTML=chip("","전체 "+POKEMON.length)+typeChips+
+   chip("legend","전설 "+POKEMON.filter(d=>d.grade==="legend").length,"#ffd60a")+chip("caught","포획 완료 "+caught.size,"#ffcb05");
+ $("codexFilter").querySelectorAll(".codexChip").forEach(b=>b.onclick=()=>{codexFilterKey=b.dataset.grade;renderCodex();});
+ const pass=d=>{
+  if(codexFilterKey==="caught"){if(!caught.has(d.no))return false;}
+  else if(codexFilterKey==="legend"){if(d.grade!=="legend")return false;}
+  else if(codexFilterKey.indexOf("type:")===0){if(!d.types.includes(codexFilterKey.slice(5)))return false;}
   if(!q)return true;
-  return (d.no+" "+d.name+" "+d.skill+" "+d.g.name+" "+SKILL_META[d.sk1].name+" "+SKILL_META[d.sk2].name).toLowerCase().indexOf(q)>=0;
+  const hay=(String(d.no).padStart(3,"0")+" "+d.no+" "+d.name+" "+d.en+" "+d.types.map(t=>TYPES[t].name+" "+t).join(" ")+" "+d.g.name+" "+d.hab+" "+d.mv1.n+" "+d.mv2.n).toLowerCase();
+  return hay.indexOf(q)>=0;
  };
  let html="";
  GRADES.forEach(g=>{
-   if(codexGradeFilter&&g.key!==codexGradeFilter)return;
-   const list=DEMONS.filter(d=>d.grade===g.key&&match(d));
+   const list=POKEMON.filter(d=>d.grade===g.key&&pass(d));
    if(!list.length)return;
    html+='<div class="gradeTitle" style="color:'+g.color+'">● '+g.name+' ('+list.length+')</div>'+
-   '<div class="dgrid">'+list.map(d=>'<div class="dcell'+(contracted.has(d.no)?" got":"")+'" style="text-align:center">'+
-     '<img src="assets/demon-hi-'+d.no+'.png" alt="'+d.name+'" style="height:112px;max-width:100%;object-fit:contain;image-rendering:auto;'+
-     (contracted.has(d.no)?"":"filter:brightness(.72) saturate(.75)")+'"><br>'+
-     d.no+'. <b>'+d.name+'</b>'+(contracted.has(d.no)?" ✓ 계약 중":"")+
-     '<div class="sk">'+d.skill+'<br>'+(isTouch()?"스킬1":"F")+" "+skillLabel(d,1)+"<br>"+(isTouch()?"스킬2":"G")+" "+skillLabel(d,2)+'</div></div>').join("")+"</div>";
+   '<div class="dgrid">'+list.map(d=>{const pd=followers.length&&followers[0].d.no===d.no;
+     return '<div class="dcell'+(caught.has(d.no)?" got":"")+'" style="text-align:center">'+
+     '<img class="pokeCardImg" src="assets/pokemon/'+d.no+'.png" alt="'+d.name+'" style="'+(caught.has(d.no)?"":"filter:brightness(.68) saturate(.7)")+'"><br>'+
+     '<span style="color:#8a90bd">No.'+String(d.no).padStart(3,"0")+'</span> <b>'+d.name+'</b> <span style="color:#8a90bd;font-size:11px">'+d.en+'</span>'+
+     '<br>'+typeChipsHTML(d)+
+     (pd?' <b class="gotTxt">★ 파트너</b>':caught.has(d.no)?' <b class="gotTxt">✓ 포획</b>':"")+
+     '<div class="sk"><br>'+d.hab+
+     '<br><span style="color:#ffd60a">스킬1</span> '+skillLabel(d,1)+
+     '<br><span style="color:#ffd60a">스킬2</span> '+skillLabel(d,2)+'</div></div>';}).join("")+"</div>";
  });
- $("codexBody").innerHTML=html||'<div class="codexEmpty">조건에 맞는 악마가 없다<br><span style="font-size:12.5px;color:#8a90bd">검색어나 등급 필터를 바꿔보자</span></div>';
+ $("codexBody").innerHTML=html||'<div class="codexEmpty">조건에 맞는 포켓몬이 없다<br><span style="font-size:12.5px;color:#8a90bd">번호·이름·타입 검색어나 필터를 바꿔보자</span></div>';
 }
 function toggleCodex(){const c=$("codex");
  if(c.style.display==="block"){c.style.display="none";return;}
- codexGradeFilter="";$("codexSearch").value="";
+ codexFilterKey="";$("codexSearch").value="";
  renderCodex();
  c.style.display="block";c.scrollTop=0;
  setTimeout(()=>{try{if(document.activeElement===$("codexSearch"))$("codexSearch").blur();}catch(e){}},60);}
@@ -6763,8 +6909,8 @@ $("codexSearch").addEventListener("input",renderCodex);
 $("btnSound").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 소리":"🔇 무음";};
 function helpText(){
  return isTouch()
- ?"<b>이동</b> 왼쪽 스틱 · <b>달리기</b> 달리기 버튼 · <b>공격</b> 공격 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> 차에 타면 캐릭터처럼 왼쪽 스틱으로 방향을 잡고 오른쪽 악셀/브레이크 버튼만 쓴다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니다. 일반 공격은 노린 대상에게만 닿고, 악마 스킬은 범위 안 시민·경찰에게도 닿는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> F/우클릭 · <b>악마 스킬2</b> G · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>닫기</b> Esc · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니다. 일반 공격은 노린 대상에게만 닿고, 악마 스킬은 범위 안 시민·경찰에게도 닿는다. 차 절도·사람 치기는 범죄다.";
+ ?"<b>이동</b> 왼쪽 스틱 · <b>달리기</b> 달리기 버튼 · <b>공격</b> 공격 버튼 (자동 조준) · <b>포켓몬 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (포켓몬 포획·차 훔치기·집/가게 들어가기)<br><b>운전</b> 차에 타면 캐릭터처럼 왼쪽 스틱으로 방향을 잡고 오른쪽 악셀·브레이크 버튼만 쓴다 · <b>내리기</b> 차에서 내리기 버튼<br><b>가방</b> ☰ 메뉴 → 🎒 가방 · <b>도감</b> ☰ 메뉴 → 📕 도감 · <b>닫기</b> Esc<br><b>포획</b> 포켓몬 스팟에서 몬스터볼·슈퍼볼·하이퍼볼·마스터볼을 던지거나, 포획 퀘스트 완수·돈·체력으로 데려온다. 야생 포켓몬은 체력을 깎을수록 성공률이 오른다. 볼은 편의점·가게에서 산다.<br><b>파트너</b> 포켓몬 한 마리만 동행한다. 새로 포획하면 파트너가 바뀌고, 도감에서 파트너 해제가 가능하다."
+ :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>포켓몬 스킬1</b> F/우클릭 · <b>포켓몬 스킬2</b> G · <b>상호작용</b> E (포켓몬 포획·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>닫기</b> Esc · <b>💾 자동 저장</b> 나가도 이어서 하기<br>야생 포켓몬·몬스터 처치는 범죄가 아니다. 일반 공격은 노린 대상에게만 닿고, 포켓몬 스킬은 범위 안 시민·경찰에게도 닿는다. 차 절도·폭행 등은 신고될 수 있다.<br><b>포획</b> 포켓몬 스팟에서 몬스터볼을 던지거나 퀘스트 완수·돈·체력으로 데려온다. 야생 포켓몬은 체력을 깎을수록 성공률이 오른다. 볼은 편의점·가게에서 사고, 도감(Tab)에서 151마리를 확인한다.";
 }
 function openHelp(){$("helpBody").innerHTML=helpText();$("helpPanel").style.display="flex";}
 function closeHelp(){$("helpPanel").style.display="none";}
@@ -6791,10 +6937,10 @@ $("destClose").onclick=()=>{$("destScr").style.display="none";toast("열차에�
 /* ================= 집 · 가게 · 실내 · 인벤토리 ================= */
 const PROPERTIES=[
  {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:80000,tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
- {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:250000,tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
+ {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:250000,tier:2,desc:"세종대로가 보이는 투룸. 포켓몬들과 살기 넉넉하다."},
  {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:450000,tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
- {id:"home4",name:"명동 아파트",x:5042,y:3260,price:700000,tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
- {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:1800000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 왕급 악마도 부러워한다."},
+ {id:"home4",name:"명동 아파트",x:5042,y:3260,price:700000,tier:3,desc:"명동 한복판 아파트. 쇼핑과 포켓몬 스팟 모두 가깝다."},
+ {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:1800000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 전설의 포켓몬도 부러워한다."},
  {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:900000,tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
  {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:50000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 골드 100억이면 가볍게 산다."},
  {id:"home8",name:"강남 청담 아파트",x:11380,y:8280,price:120000000,tier:3,desc:"청담동 한복판 아파트. 강남대로와 한강이 가깝다."},
@@ -6810,10 +6956,15 @@ const ITEM_DEFS={
  "붕어빵":{heal:20},"꽃다발":{mp:60},"한상차림":{heal:58},"국밥":{heal:52},"버거세트":{heal:46},
  "커피":{mp:22,st:32},"케이크":{heal:30,mp:10},"디저트":{heal:28},"선크림":{st:22},"립밤":{mp:12},
  "소설책":{exp:18},"만화책":{exp:12},"티셔츠":{st:26},"운동화":{st:36},"기념품":{exp:9},
- "우산":{st:16},"냉장고 반찬":{heal:26},"과일":{heal:16},"한약":{heal:36,mp:14},"향수":{mp:18}
+ "우산":{st:16},"냉장고 반찬":{heal:26},"과일":{heal:16},"한약":{heal:36,mp:14},"향수":{mp:18},
+ "몬스터볼":{ball:1,rate:1,desc:"포획률 ×1 — 기본 몬스터볼"},
+ "슈퍼볼":{ball:1,rate:1.5,desc:"포획률 ×1.5 — 슈퍼볼"},
+ "하이퍼볼":{ball:1,rate:2,desc:"포획률 ×2 — 하이퍼볼"},
+ "마스터볼":{ball:1,rate:99,desc:"어떤 포켓몬도 무조건 포획"}
 };
 function itemDef(n){return ITEM_DEFS[n]||{heal:24};}
 function effectText(n){const d=itemDef(n),parts=[];
+ if(d.ball)return d.desc;
  if(d.heal)parts.push("체력+"+d.heal);if(d.mp)parts.push("마력+"+d.mp);
  if(d.st)parts.push("기력+"+d.st);if(d.exp)parts.push("경험치+"+d.exp);
  return parts.join(" · ")||"소장용";}
@@ -6821,6 +6972,7 @@ function addItem(name,n){inv[name]=(inv[name]||0)+(n||1);items.add(name);}
 function useItem(name){
  if(!inv[name])return;
  const d=itemDef(name);
+ if(d.ball){toast("🔴 <b>"+name+"</b>은(는) 야생 포켓몬이나 포켓몬 스팟에서 던져 쓴다<br>가까이 가서 상호작용 버튼으로 던지면 된다",3800);return;}
  inv[name]--;if(inv[name]<=0){delete inv[name];items.delete(name);}
  if(d.heal)player.hp=Math.min(player.maxhp,player.hp+d.heal);
  if(d.mp)player.mp=Math.min(player.maxmp,player.mp+d.mp);
@@ -6835,8 +6987,9 @@ function closePanel(){$("uiPanel").style.display="none";}
 function openInventory(){
  const names=Object.keys(inv);
  openPanel('<h2>🎒 가방</h2><div class="sk">💰 '+player.money.toLocaleString()+'원 · 🚿 청결 '+Math.round(player.clean||0)+'/100 · 물건을 눌러 먹거나 사용할 수 있다</div>'+
-  (names.length?names.map(n=>'<div class="shopRow"><div class="grow"><div class="nm">'+n+' × '+inv[n]+
-    '</div><div class="ds">'+effectText(n)+'</div></div><button data-use="'+n+'">먹기·사용</button></div>').join("")
+  (names.length?names.map(n=>{const bd=itemDef(n);
+    return '<div class="shopRow"><div class="grow"><div class="nm">'+n+' × '+inv[n]+
+    '</div><div class="ds">'+effectText(n)+'</div></div><button data-use="'+n+'">'+(bd.ball?"던지는 법":"먹기·사용")+'</button></div>';}).join("")
    :'<div class="quest" style="background:rgba(0,0,0,.4);border:2px solid #454b7d;padding:14px;margin:14px 0">가방이 비었다.<br>편의점·가게·음식점에 들어가서 물건을 사보자.</div>')+
   '<button class="dBtn" id="uiClose">닫기 (Esc)</button>');
  $("uiClose").onclick=closePanel;
@@ -6859,7 +7012,7 @@ function catalogFor(desc){
 }
 function openShop(){
  const desc=inInterior;if(!desc)return;
- const list=catalogFor(desc);
+ const list=[["몬스터볼",2000],["슈퍼볼",6000],["하이퍼볼",12000],["마스터볼",50000],...catalogFor(desc)];
  openPanel('<h2>'+desc.name+'</h2><div class="sk">🕐 영업시간 '+shopHours(desc.kind,desc.name).label+
   ' · “어서 오세요!”<br>💰 보유 '+player.money.toLocaleString()+
   '원 · 사면 가방에 들어간다. 가방에서 먹거나 사용하자.</div>'+
@@ -6897,7 +7050,7 @@ function openProperty(h){
    player.money-=h.price;ownedHomes.add(h.id);sContract();
    burst(h.x,h.y-40,"#ffd60a",44,260);
    toast("🏠 <b>"+h.name+"</b>을(를) 샀다!<br>이제 내 집이다. 들어가서 자고 쉬어라",5200);
-   news("속보: 광화문 계약자가 "+h.name+"의 새 주인이 됐습니다.");
+   news("속보: 광화문 트레이너가 "+h.name+"의 새 주인이 됐습니다.");
    updateHUD();saveGame(true);openProperty(h);};
  beep(523,.14,"triangle",.05);
 }
@@ -6973,7 +7126,7 @@ function interiorPoints(){
   {x:330,y:600,r:112,label:"E 🛋 소파에 앉아 TV 보기",fn:()=>{
     tvOn=true;sitPose(311,592,-Math.PI/2,311,626,"소파에 앉았다");
     player.mp=Math.min(player.maxmp,player.mp+10);
-    toast("📺 "+pick(["뉴스: 광화문에 악마 출몰… 시민들 주의","예능 재방송이 한창이다","날씨: 서울은 오늘도 계약하기 좋은 날","드라마 주인공이 악마와 계약했다"]),4200);
+    toast("📺 "+pick(["뉴스: 광화문에 야생 포켓몬 출몰… 시민들 주의","예능 재방송이 한창이다","날씨: 서울은 오늘도 포켓몬을 잡기 좋은 날","드라마 주인공이 전설의 포켓몬을 포획했다"]),4200);
     beep(784,.14,"triangle",.05);updateHUD();saveGame(false);}},
   {x:806,y:640,r:96,label:"E 🪑 식탁 의자에 앉기 (체력·기력 회복)",fn:()=>{
     sitPose(773,642,-Math.PI/2,773,672,"식탁 의자에 앉았다");
@@ -7311,9 +7464,9 @@ function drawInterior(){
 
 
 /* ================= 자동 저장 =================
-   위치·레벨·돈·계약 악마·퀘스트·수배·형량·인벤토리·도감·산 집·실내 상태를
+   위치·레벨·돈·포획 포켓몬·파트너·퀘스트·수배·형량·인벤토리·도감·산 집·실내 상태를
    localStorage에 저장한다. 몇 초마다 + 중요 이벤트 직후 + 화면을 나갈 때 저장. */
-const SAVE_KEY="72demon-save-v1";
+const SAVE_KEY="pokemon_seoul_v1";
 let saveFailToasted=false,saveTagT=null;
 function showSaveTag(){
  const el=$("saveTag");el.style.opacity="1";
@@ -7328,7 +7481,7 @@ function saveGame(show){
    st:Math.round(player.st),clean:Math.round(player.clean||82),money:player.money,level:player.level,exp:Math.floor(player.exp),
    jailed:!!player.jailed},
   wanted,crimePoints,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,timeOffsetH,
-  contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
+  caught:[...caught],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
   kills,destroyCount,objectiveIdx,ate:!!window._ate,
   circles:CIRCLES.map(cl=>cl.d.no),
@@ -7384,19 +7537,17 @@ function applySave(d){
  sentenceTotal=Math.max(sentenceT,num(d.sentenceTotal,0,100000,sentenceT));
  extraSentence=Math.max(0,num(d.extraSentence,0,100000,0));
  if(!player.jailed)sentenceT=0;
- (Array.isArray(d.contracted)?d.contracted:[]).forEach(no=>{
-   if(no>=1&&no<=72)contracted.add(no|0);});
- const fNos=(Array.isArray(d.followerNos)?d.followerNos:[]).filter(no=>contracted.has(no)).slice(0,1);
- const keepNo=fNos.length?fNos[0]:([...contracted][0]||null);
- contracted.clear();if(keepNo)contracted.add(keepNo); /* 계약은 한 마리만 */
- followers=keepNo?[{d:DEMONS[keepNo-1],x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}]:[];
+ (Array.isArray(d.caught)?d.caught:[]).forEach(no=>{
+   if(no>=1&&no<=151)caught.add(no|0);});
+ const fNos=(Array.isArray(d.followerNos)?d.followerNos:[]).filter(no=>no>=1&&no<=151).slice(0,1);
+ followers=fNos.length?[{d:POKEMON[fNos[0]-1],x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}]:[];
  quests={};
  if(d.quests&&typeof d.quests==="object"){
    for(const no in d.quests){const q=d.quests[no],n=+no;
-     if(!(n>=1&&n<=72)||!q||typeof q.desc!=="string")continue;
-     if(!["kill","contractor","destroy","item","visit","multi"].includes(q.type))continue;
+     if(!(n>=1&&n<=151)||!q||typeof q.desc!=="string")continue;
+     if(!["kill","capture","destroy","item","visit","multi"].includes(q.type))continue;
      const cleanPart=part=>{
-       if(!part||!["kill","contractor","destroy","item","visit"].includes(part.type))return null;
+       if(!part||!["kill","capture","destroy","item","visit"].includes(part.type))return null;
        const c={type:part.type,desc:String(part.desc||"")};
        if(part.n!==undefined)c.n=clamp(part.n|0,1,999);
        if(part.base!==undefined)c.base=Math.max(0,part.base|0);
@@ -7421,15 +7572,15 @@ function applySave(d){
  ownedHomes.clear();
  (Array.isArray(d.ownedHomes)?d.ownedHomes:[]).forEach(id=>{
    if(PROPERTIES.some(h=>h.id===id))ownedHomes.add(id);});
- kills={demon:Math.max(0,(d.kills&&d.kills.demon)|0),
-        contractor:Math.max(0,(d.kills&&d.kills.contractor)|0),
+ kills={wild:Math.max(0,(d.kills&&d.kills.wild)|0),
+        capture:Math.max(0,(d.kills&&d.kills.capture)|0),
         city:Math.max(0,(d.kills&&d.kills.city)|0)};
  destroyCount=Math.max(0,d.destroyCount|0);
  objectiveIdx=clamp(d.objectiveIdx|0,0,OBJECTIVES.length-1);
  window._ate=!!d.ate;
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
-    d.circles.every(no=>no>=1&&no<=72)){
-   CIRCLES.forEach((cl,i)=>cl.d=DEMONS[d.circles[i]-1]);
+    d.circles.every(no=>no>=1&&no<=151)){
+   CIRCLES.forEach((cl,i)=>cl.d=POKEMON[d.circles[i]-1]);
  }
  placeOverride=d.placeOverride||null;
  placeOverrideT=Math.max(0,num(d.placeOverrideT,0,999,0));
@@ -7498,7 +7649,7 @@ function saveSummary(d){
    String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0");
  const ch=CHARS[clamp(d.selChar|0,0,CHARS.length-1)];
  return ch.name+" · Lv."+d.player.level+" · "+placeLabelFor(d)+
-  "<br>🔮 계약 "+(d.contracted?d.contracted.length:0)+"/72 · 💰 "+
+  "<br>📕 포획 "+(d.caught?d.caught.length:0)+"/151 · 💰 "+
   Math.floor(d.player.money).toLocaleString()+"원"+(d.goldBonus1b?"":" (+100억 입금 예정)")+
   (d.wanted>0?" · ⭐ 수배 "+d.wanted+"단계":"")+
   (d.ownedHomes&&d.ownedHomes.length?" · 🏠 집 "+d.ownedHomes.length+"채":"")+
@@ -7534,7 +7685,7 @@ function startNewGame(){
  if(weatherMode!=="auto"){weather=weatherMode;
    weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
    $("weatherTxt").textContent=weatherLabel;}
- startPlay("🏯 <b>광화문광장</b>에 도착했다. 💰 시작 골드 <b>100억 원</b>!<br>마법진에서 악마의 퀘스트를 받거나 거래해서 계약하라. 게임은 자동으로 저장된다");
+ startPlay("🏯 <b>광화문광장</b>에 도착했다. 💰 시작 골드 <b>100억 원</b>!<br>포켓몬 스팟(빛나는 고리)에 서서 <b>몬스터볼</b>로 관동 1세대 포켓몬을 포획하라! 게임은 자동으로 저장된다");
  saveGame(true);
 }
 /* 주기적 자동 저장 + 나갈 때 저장 */
@@ -7568,12 +7719,12 @@ if(isTouch()){ /* 타이틀 도움말도 터치 버튼 안내로 */
   .replace("<b>이동</b> WASD / 방향키 / 왼쪽 스틱","<b>이동</b> 왼쪽 스틱")
   .replace("<b>달리기</b> Shift","<b>달리기</b> 달리기 버튼")
   .replace("<b>공격</b> J · 클릭 · 공격 버튼","<b>공격</b> 공격 버튼 (가까운 적 자동 조준)")
-  .replace("<b>악마 스킬1</b> F (또는 우클릭)","<b>악마 스킬1</b> 스킬 버튼")
-  .replace("<b>악마 스킬2</b> G","<b>악마 스킬2</b> 아래쪽 스킬2 버튼")
+  .replace("<b>포켓몬 스킬1</b> F (또는 우클릭)","<b>포켓몬 스킬1</b> 스킬 버튼")
+  .replace("<b>포켓몬 스킬2</b> G","<b>포켓몬 스킬2</b> 아래쪽 스킬2 버튼")
   .replace("<b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향","<b>조준</b> 가까운 적 자동 조준")
   .replace("<b>상호작용</b> E","<b>상호작용</b> 노란 버튼/말풍선 터치")
   .replace("<b>도감</b> Tab","<b>도감</b> ☰ 메뉴")
-  .replace("마법진에 서서 <b>E</b>를 누르면","마법진에 서서 <b>노란 상호작용 버튼</b>을 누르면");
+  .replace("<b>포켓몬 스킬1</b> F (또는 우클릭)","<b>포켓몬 스킬1</b> 스킬 버튼");
 }
 document.querySelectorAll("#weatherRow button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#weatherRow button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
@@ -7601,12 +7752,12 @@ $("continueBtn").onclick=()=>{
  if(!d){refreshSaveBox();return;}
  applySave(d);
  startPlay("💾 <b>이어서 하기</b> — "+placeLabelFor(d)+"에서 계속한다<br>Lv."+player.level+
-   " · 계약 "+contracted.size+"/72 · 자동 저장이 켜져 있다"+
+   " · 포획 "+caught.size+"/151 · 자동 저장이 켜져 있다"+
    (window._goldBonusJust?"<br>💰 <b>골드 100억 원이 입금됐다!</b> 보유 "+player.money.toLocaleString()+"원":""));
  saveGame(true);
 };
 $("demonTag").style.pointerEvents="auto";$("demonTag").style.cursor="pointer";
-$("demonTag").onclick=()=>{if(contracted.size)openBreakPanel();};
+$("demonTag").onclick=()=>{if(followers.length)openPartnerPanel();};
 $("minimap").addEventListener("click",()=>{
  $("mapSub").textContent="· "+placeName()+" · "+weatherLabel;
  $("mapOverlay").style.display="flex";drawMinimap($("bigmap"));beep(660,.07,"triangle",.04);});
