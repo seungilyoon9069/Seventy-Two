@@ -1576,7 +1576,7 @@ function resetWorld(){
  player.pose=null;player.clean=82;timeOffsetH=0;_phaseCache=null;
  /* 시민 빽빽하게: 총원은 많되 근처 시민만 AI를 돌리고 먼 시민은 쉰다(프레임 유지).
     먼 시민은 화면 밖 가까운 곳으로 재활용돼 어디를 가도 거리가 붐빈다. */
- citizens=Array.from({length:isTouch()?30:42},makeCitizen); /* Pokémon Resonance: 시민은 25~30%만 — 포켓몬과 전투가 주인공 */
+ citizens=Array.from({length:isTouch()?24:34},makeCitizen); /* Pokémon Resonance: 시민은 25~30% 이하만 — 포켓몬과 전투가 주인공 */
  /* 시작 지점 광화문광장·보도에 처음부터 촘촘히 배치 */
  citizens.slice(0,14).forEach((c,i)=>{
    const spots=[[1010,1620,760,880],[540,660,620,1720],[1940,2070,620,1720],[980,1620,2480,2980]];
