@@ -1,0 +1,22 @@
+/* 로컬 폰트 — 외부 CDN 없이 GitHub Pages에서 그대로 뜬다 */
+@font-face {
+  font-family: "Galmuri11";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./Galmuri11.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Galmuri11";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./Galmuri11-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./GreatVibes.woff2") format("woff2");
+}
