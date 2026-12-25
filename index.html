@@ -29,27 +29,15 @@ button{font-family:inherit;cursor:pointer}
 .bar{height:14px;background:#22263d;border:2px solid #000;margin:3px 0;position:relative}
 .bar i{display:block;height:100%;transition:width .18s}
 #hpFill{background:repeating-linear-gradient(90deg,#ff4d6d 0 10px,#e63352 10px 20px)}
-#expFill{background:repeating-linear-gradient(90deg,#4ade80 0 10px,#22c55e 10px 20px)}
-#wanted.hide .on{animation:starBlink .55s steps(2) infinite}
-@keyframes starBlink{50%{opacity:.25}}
-#sentence{position:absolute;top:134px;left:50%;transform:translateX(-50%);z-index:6;display:none;text-align:center;font-size:15px;line-height:1.55;pointer-events:none}
-#sentence b{color:#ffd60a;font-size:21px}
 #mpFill{background:repeating-linear-gradient(90deg,#8b5cf6 0 10px,#7c3aed 10px 20px)}
-#stFill{background:repeating-linear-gradient(90deg,#facc15 0 10px,#eab308 10px 20px)}
 .bar span{position:absolute;inset:0;font-size:11px;line-height:12px;text-align:center;text-shadow:1px 1px 0 #000}
-#wanted{font-size:20px;letter-spacing:2px;color:#3a3f5c;text-shadow:2px 2px 0 #000;line-height:1}
-#wanted .on{color:#ffd60a}
 #infoBox{text-align:right;font-size:13px;line-height:1.5}
 #clock{font-size:18px}
 #objective{position:absolute;top:134px;left:12px;z-index:5;display:none;max-width:min(340px,72vw);font-size:13px;line-height:1.45}
 #objective b{color:#ffd60a}
 #minimap{position:absolute;top:134px;right:12px;z-index:5;display:none;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);background:#223;image-rendering:pixelated}
-#news{position:absolute;left:12px;right:12px;bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none;background:#b3001b;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.45);padding:8px 12px;font-size:13.5px;line-height:1.45;white-space:normal;word-break:keep-all;pointer-events:none}
-#news b{background:#fff;color:#b3001b;padding:2px 6px;margin-right:8px}
-#newsText{display:inline}
-@keyframes tick{from{transform:translateX(20vw)}to{transform:translateX(-100%)}}
 #toast{position:absolute;left:50%;bottom:226px;transform:translateX(-50%);z-index:10;display:none;max-width:92vw;text-align:center;font-size:15px;line-height:1.5;pointer-events:none}
-#prompt{position:absolute;left:50%;bottom:238px;transform:translateX(-50%);z-index:9;display:none;background:#ffd60a;color:#111;border:3px solid #000;padding:8px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.5);white-space:nowrap;font-family:inherit;cursor:pointer}
+#prompt{position:absolute;left:50%;bottom:238px;transform:translateX(-50%);z-index:9;display:none;background:#ffd60a;color:#111;border:3px solid #000;padding:8px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.5);white-space:nowrap;word-break:keep-all;font-family:inherit;cursor:pointer}
 @keyframes promptPulse{from{box-shadow:0 0 0 3px #fff,5px 5px 0 rgba(0,0,0,.5)}to{box-shadow:0 0 0 5px #fff,0 0 16px rgba(255,214,10,.55),5px 5px 0 rgba(0,0,0,.5)}}
 @keyframes actPulse{from{box-shadow:0 0 0 4px #fff,0 0 9px rgba(255,214,10,.5)}to{box-shadow:0 0 0 6px #fff,0 0 18px rgba(255,214,10,.65)}}
 #btnAct.ready{background:#ffd60a;color:#111;font-weight:bold;transform:scale(1.28);box-shadow:0 0 0 4px #fff,0 0 15px rgba(255,214,10,.6);animation:actPulse .65s ease-in-out infinite alternate}
@@ -74,7 +62,6 @@ button{font-family:inherit;cursor:pointer}
 .tbtn.cooling .skCd{display:flex}
 #skillBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none;flex-wrap:wrap;gap:8px;width:min(500px,96vw);pointer-events:none}
 #wrap.playing #skillBar{display:flex}
-/* 운전 중에도 스킬 2칸과 조작키 안내가 그대로 보인다 (누르면 차 안이라 못 쓴다고 알려준다) */
 #keyHint{flex:1 1 100%;text-align:center;background:rgba(10,12,28,.82);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);padding:5px 8px;font-size:12.5px;line-height:1.45;color:#dfe2ff}
 #keyHint b{color:#ffd60a}
 .skillSlot{position:relative;flex:1 1 0;min-width:0;background:rgba(10,12,28,.86);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3),4px 4px 0 rgba(0,0,0,.45);padding:7px 10px 7px 52px;font-size:13px;line-height:1.35;color:#dfe2ff;overflow:hidden;text-align:left;pointer-events:auto;min-height:52px}
@@ -117,9 +104,6 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .dcell.got{color:#fff;box-shadow:inset 0 0 0 2px #ffd60a}
 .dcell .sk{font-size:11px;color:#9aa1cf}
 .closeBtn{display:block;margin:14px auto;background:#ffd60a;border:3px solid #000;color:#111;font-size:16px;padding:12px 34px;min-height:48px}
-#weatherRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-#weatherRow button{min-height:44px;padding:8px 14px;background:#232850;color:#fff;border:3px solid #000;font-size:13px}
-#weatherRow button.sel{background:#ffd60a;color:#111}
 #demonPanel{position:absolute;inset:0;z-index:31;display:none;background:rgba(5,6,16,.72);align-items:center;justify-content:center;padding:16px}
 #demonCard{width:min(480px,94vw);max-height:94dvh;overflow-y:auto;background:#171233;border:3px solid #000;box-shadow:0 0 0 2px #7c3aed,8px 8px 0 rgba(0,0,0,.5);padding:20px 20px 16px;text-align:center}
 #demonCard h2{margin:2px 0 4px;font-size:26px}
@@ -153,30 +137,14 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 #confirmNo{background:#ffd60a;color:#111;box-shadow:0 4px 0 #000}
 #btnMenu{position:absolute;top:250px;right:12px;z-index:7;display:none;width:52px;height:46px;background:rgba(10,12,28,.85);color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);font-size:18px}
 #wrap.playing #topBtns{display:flex}
-#wrap.driving #btns{visibility:hidden} /* 운전 중에도 왼쪽 스틱은 그대로 쓴다 (캐릭터 이동처럼 방향을 잡는다) */
-/* ===== 모바일 운전 버튼 ===== */
-#driveUI{position:absolute;inset:auto 0 0 0;z-index:9;display:none;justify-content:flex-end;align-items:flex-end;padding:0 calc(14px + env(safe-area-inset-right,0px)) calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));pointer-events:none}
-#driveUI.on{display:none}
-@media(pointer:coarse){#driveUI.on{display:flex}#wrap.driving #prompt{display:none!important}#wrap.driving #demonTag{display:none!important}}
-.driveSide{display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
-.dbtn{border:3px solid #000;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.55);touch-action:none;font-family:inherit}
-.dbtn:active,.dbtn.held{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.55);filter:brightness(1.25)}
-.pedals{display:flex;gap:12px;align-items:flex-end}
-#btnBrake{width:72px;height:92px;border-radius:16px;background:rgba(230,57,70,.94);font-size:15px}
-#btnGas{width:76px;height:118px;border-radius:16px;background:rgba(34,197,94,.94);font-size:17px;font-weight:bold}
-#driveMid{display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto}
-#speedo{background:rgba(10,12,28,.85);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);padding:6px 14px;font-size:17px;white-space:nowrap}
-#btnExitCar{background:#ffd60a;color:#111;border:3px solid #000;box-shadow:0 4px 0 #000;font-size:15px;font-weight:bold;padding:12px 20px;min-height:50px}
 /* ===== 모바일(세로) ===== */
 @media(max-width:760px){
  #statBox{min-width:132px;padding:6px 8px}
  .bar{height:12px}
- #wanted{font-size:16px}
- #infoBox{font-size:11px;padding:6px 8px;line-height:1.45;max-width:158px;word-break:keep-all}
+  #infoBox{font-size:11px;padding:6px 8px;line-height:1.45;max-width:158px;word-break:keep-all}
  #clock{font-size:14px}
  #minimap{width:88px;height:72px;top:122px;right:calc(10px + env(safe-area-inset-right,0px))}
  #objective{top:122px;left:calc(10px + env(safe-area-inset-left,0px));font-size:11.5px;line-height:1.45;max-width:48vw;padding:6px 8px}
- #sentence{top:114px;font-size:13px;width:92vw}
  #btnMenu{top:206px;right:calc(10px + env(safe-area-inset-right,0px))}
  #wrap.playing #btnMenu{display:block}
  #wrap.playing #topBtns{display:none;top:258px;right:calc(10px + env(safe-area-inset-right,0px))}
@@ -184,11 +152,6 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
  #topBtns button{min-height:44px;min-width:76px;font-size:13px}
  #saveTag{top:126px;left:auto;right:calc(112px + env(safe-area-inset-right,0px));transform:none;bottom:auto;font-size:11.5px;padding:4px 9px}
  #toast{bottom:372px;font-size:12.5px;max-width:88vw;padding:7px 10px}
- #btnBrake{width:62px;height:84px;font-size:13px}
- #btnGas{width:66px;height:106px}
- #driveMid{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- #speedo{font-size:15px;padding:5px 12px}
- #btnExitCar{font-size:14px;padding:10px 16px;min-height:48px}
  #demonTag{bottom:356px;font-size:12px;padding:6px 8px;max-width:52vw}
  #stick{width:132px;height:132px}
  #knob{width:58px;height:58px;left:34px;top:34px}
@@ -203,13 +166,11 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
  #hud{padding-top:calc(6px + env(safe-area-inset-top,0px))}
  #statBox{min-width:150px;padding:5px 8px}
  .bar{height:10px;margin:2px 0}
- #wanted{font-size:14px;line-height:.9}
  #money{font-size:11px!important}
  #infoBox{font-size:10.5px;padding:5px 8px;line-height:1.4}
  #clock{font-size:13px}
  #minimap{width:88px;height:72px;top:104px;right:calc(10px + env(safe-area-inset-right,0px))}
  #objective{top:104px;left:calc(10px + env(safe-area-inset-left,0px));font-size:11px;max-width:300px;padding:5px 8px;line-height:1.4}
- #sentence{top:100px;font-size:12.5px}
  #btnMenu{top:182px;right:calc(10px + env(safe-area-inset-right,0px));width:48px;height:42px}
  #wrap.playing #btnMenu{display:block}
  #wrap.playing #topBtns{display:none;top:100px;right:calc(122px + env(safe-area-inset-right,0px));flex-direction:row}
@@ -225,10 +186,6 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
  #knob{width:48px;height:48px;left:27px;top:27px}
  #btns{grid-template-columns:60px 60px;gap:8px}
  .tbtn{width:60px;height:60px;font-size:12px}
- #btnBrake{width:64px;height:76px}
- #btnGas{width:68px;height:96px}
- #speedo{font-size:15px;padding:4px 10px}
- #btnExitCar{min-height:44px;padding:9px 16px;font-size:14px}
  .screen{padding-top:12px}
  h1{font-size:30px}
  .charCard img.charImg{height:88px}
@@ -285,22 +242,16 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
  #statBox{min-width:118px;padding:5px 7px}
  #statBox .bar{height:10px;margin:2px 0}
  #statBox .bar span{font-size:9.5px;line-height:9px}
- #stBar{height:5px!important}
- #stBar span{display:none}
- #expBar{display:none}
- #wanted{font-size:15px}
  #money{font-size:11.5px!important;margin-top:1px!important;white-space:nowrap}
  #infoBox{font-size:11px;padding:5px 7px;line-height:1.35;max-width:150px}
  #clock{font-size:13px;display:inline}
  #place{display:inline;margin-left:5px}
- #weatherTxt{display:none}
  #wrap.playing #objective{display:block}
  #objective{top:calc(86px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));font-size:11px;line-height:1.5;max-width:52vw;padding:6px 8px;display:block;overflow:visible}
  #objective.open{max-width:76vw}
  #minimap{width:76px;height:62px;top:calc(58px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
  #btnMenu{top:calc(126px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));width:44px;height:40px;font-size:16px}
  #wrap.playing #topBtns{top:calc(172px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
- #sentence{top:calc(128px + env(safe-area-inset-top,0px))}
  #toast{bottom:calc(218px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px;max-width:88vw;padding:7px 10px}
  #saveTag{top:calc(58px + env(safe-area-inset-top,0px));right:calc(92px + env(safe-area-inset-right,0px))}
 }
@@ -387,6 +338,40 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .starterCard img{height:96px;width:auto;object-fit:contain;image-rendering:pixelated}
 .starterCard .nm{font-size:18px;font-weight:bold;margin-top:4px}
 .starterCard .ds{font-size:11.5px;color:#cfd3ff;line-height:1.5;margin-top:3px}
+/* ===== 최종 정리: HUD·파티·볼 칩·토스트 겹침 제거 ===== */
+#objective{word-break:keep-all}
+#partyBar{bottom:170px}
+#toast{top:56px;bottom:auto;max-width:min(560px,62vw);font-size:13.5px;word-break:keep-all}
+#prompt{bottom:260px}
+@media(min-width:761px) and (min-height:521px){
+ #objective{top:112px}
+ #minimap{top:104px}
+}
+@media(max-width:760px){
+ #statBox{min-width:118px}
+ #objective{top:calc(198px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));max-width:50vw}
+ #objective.open{max-width:68vw}
+ #saveTag{top:calc(60px + env(safe-area-inset-top,0px));right:calc(94px + env(safe-area-inset-right,0px))}
+ #partyBar{top:calc(132px + env(safe-area-inset-top,0px));bottom:auto;left:50%;transform:translateX(-50%);gap:4px}
+ .pChip{width:42px;padding:2px 2px 3px}
+ .pChip img{width:27px;height:27px}
+ .pChip .pLv{font-size:8.5px;line-height:1.1}
+ .pChip .pKey{top:-7px;left:-7px;font-size:8.5px;padding:0 3px}
+ #wrap.playing #topBtns{top:calc(196px + env(safe-area-inset-top,0px))}
+ #ballPicker{left:8px;right:8px;bottom:calc(202px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:none;flex-wrap:nowrap;justify-content:center;gap:4px}
+ .bChip{flex:1 1 0;text-align:center;font-size:11px;padding:4px 2px;white-space:nowrap}
+ #toast{top:auto;bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:90vw;font-size:12.5px;padding:7px 10px}
+}
+@media(pointer:coarse) and (max-height:520px){
+ #partyBar{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;left:50%;transform:translateX(-50%);gap:3px}
+ .pChip{width:40px}
+ #objective{top:calc(92px + env(safe-area-inset-top,0px));max-width:300px}
+ #minimap{top:calc(56px + env(safe-area-inset-top,0px))}
+ #btnMenu{top:calc(120px + env(safe-area-inset-top,0px))}
+ #saveTag{top:calc(70px + env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%)}
+ #toast{top:calc(104px + env(safe-area-inset-top,0px));bottom:auto;max-width:46vw;font-size:12px}
+ #ballPicker{left:8px;right:auto;bottom:calc(170px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:320px;flex-wrap:wrap;justify-content:flex-start}
+}
 </style>
 </head>
 <body>
@@ -397,19 +382,15 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
   <div class="panel" id="statBox">
     <div class="bar"><i id="hpFill"></i><span id="hpTxt"></span></div>
     <div class="bar"><i id="mpFill"></i><span id="mpTxt"></span></div>
-    <div class="bar" id="stBar"><i id="stFill"></i><span id="stTxt"></span></div>
-    <div class="bar" id="expBar" style="height:11px"><i id="expFill"></i><span id="expTxt" style="font-size:10px;line-height:10px"></span></div>
     <div id="dodgePips">⚡ 회피 <b>●●</b></div>
     <div id="money" style="font-size:13px;margin-top:2px"></div>
   </div>
   <div class="panel" id="infoBox">
     <div id="clock">--:--</div>
     <div id="place">광화문광장</div>
-    <div id="weatherTxt">서울 날씨 확인 중…</div>
   </div>
 </div>
 <div id="objective" class="panel"></div>
-<div id="sentence" class="panel"></div>
 <canvas id="minimap" width="180" height="144" role="button" aria-label="지도 크게 보기" title="눌러서 지도 크게 보기"></canvas>
 <div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><canvas id="bigmap" width="720" height="576"></canvas><div id="mapLegend">🟡 나 · 🔴 포켓몬 스팟 · 🟣 야생 포켓몬 · 🟥 포켓몬 센터 · 🚇 지하철역<br>지도를 누르거나 Esc를 누르면 닫힌다</div><button id="mapClose" type="button">닫기</button></div></div>
 <button id="btnMenu" aria-label="메뉴 열기">☰</button>
@@ -431,18 +412,6 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 </div>
 <button id="prompt" type="button" aria-label="상호작용"></button>
 <div id="toast" class="panel"></div>
-<div id="news"><b id="newsTag">속보</b><span id="newsText"></span></div>
-
-<div id="driveUI">
-  <div id="driveMid">
-    <div id="speedo">🚗 0 km/h</div>
-    <button id="btnExitCar">차에서 내리기</button>
-  </div>
-  <div class="driveSide pedals">
-    <button class="dbtn" id="btnBrake" aria-label="브레이크, 멈추면 후진">브레이크<br>후진</button>
-    <button class="dbtn" id="btnGas" aria-label="악셀 가속">악셀</button>
-  </div>
-</div>
 
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
@@ -473,13 +442,6 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
   <div class="sub" style="margin-top:14px">플레이할 캐릭터를 골라줘 (여자 3 · 남자 2, 전부 같은 크기)</div>
   <div id="charRow"></div>
   <div id="dirPreview"></div>
-  <div class="sub" style="margin-bottom:2px">날씨 — 기본은 서울 실시간 날씨 그대로</div>
-  <div id="weatherRow">
-    <button data-w="auto" class="sel">🌐 현실 날씨</button>
-    <button data-w="clear">☀️ 맑음</button>
-    <button data-w="rain">🌧 비</button>
-    <button data-w="snow">❄️ 눈</button>
-  </div>
   <button class="bigBtn" id="startBtn">광화문으로 출발 ▶</button>
   <div id="confirmNew">
     ⚠️ <b>저장된 게임을 지우고 새로 시작할까?</b><br><span id="confirmInfo"></span><br>지우면 되돌릴 수 없다.
@@ -496,11 +458,8 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
     <b>🔴 볼 던져 포획</b> — <b>B</b>키·볼 버튼으로 가까운 야생 포켓몬에게 몬스터볼을 실제로 던진다. 볼은 슈퍼·하이퍼·마스터볼을 골라 쓸 수 있고(왼쪽 볼 선택 · V키), 야생 포켓몬 체력이 낮을수록 성공률이 오른다.<br>
     <b>🎯 관동 포켓몬 도감 (151종)</b> — Tab 또는 ☰ 메뉴 → 📕 도감. 번호·한글명·영문명·타입으로 검색하고, 타입 필터 칩과 <b>포획 완료</b> 필터로 모은 포켓몬을 확인한다.<br>
     <b>서식지</b> — 한강에는 물·얼음·비행, 관악산·북한산·수락산에는 바위·땅·격투·드래곤, 시내에는 노말·전기·불꽃·에스퍼, 들판에는 풀·벌레·비행 타입이 산다. 전설 5종은 서울 끝자락의 숨겨진 스팟에 있다.<br>
-    <b>운전</b> — 모바일은 왼쪽 스틱으로 방향을 잡고 오른쪽 <b>악셀·브레이크</b> 버튼만 쓴다. PC는 WASD.<br>
-    <b>상점·집·지하철</b> — 음식점·카페·편의점·노점·자판기에서 먹고, 벤치에 앉아 쉬고, 집에서 자고, <b>광화문역 2·7번 출구</b>로 5호선 열차를 탄다.<br>
-    <b>도시형 적</b> — 하수구 쥐와 광장 비둘기는 가까이 가면 흩어지고, 맞으면 그때만 덤빈다. <b>강도</b>와 <b>취객</b>만 먼저 덤빈다.<br>
-    <b>💾 자동 저장</b> — 위치·레벨·돈·파티·박스·도감·퀘스트가 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
-    <b>🏎 슈퍼카</b> — 붉은 번개 GT·푸른 혜성 S·황금 독침 R·보라 유령 X 4종이 도로를 달리고 광화문·명동·동대문·한강에 주차돼 있다.
+    <b>🏪 편의점·음식점</b> — 편의점·음식점·카페에서 몬스터볼과 회복 아이템을 사고, 벤치·의자에 앉아 체력을 회복한다.<br>
+    <b>💾 자동 저장</b> — 위치·레벨·돈·파티·박스·도감·퀘스트가 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.
   </div>
 </div>
 
@@ -704,10 +663,8 @@ function promptLabel(label){return isTouch()?"👆 터치! "+label.replace(/^E\s
 function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이름 */
  if(/볼 던지기|던지기/.test(label))return"볼 던지기";
  if(/포획|퀘스트|거래/.test(label))return"포획하기";
- if(/자판기|먹기/.test(label))return"먹기";
+ if(/먹기/.test(label))return"먹기";
  if(/차에서 내리기/.test(label))return"내리기";
- if(/슈퍼카/.test(label))return"슈퍼카 훔치기";
- if(/훔치기|차 타기/.test(label))return"차 훔치기";
  if(/내 집|집 들어가기/.test(label))return"집 들어가기";
  if(/매물/.test(label))return"매물 보기";
  if(/들어가기/.test(label))return"들어가기";
@@ -725,7 +682,6 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/일어나기/.test(label))return"일어나기";
  if(/앉기|앉아/.test(label))return"앉기";
  if(/벤치/.test(label))return"앉기";
- if(/쓰레기통/.test(label))return"뒤지기";
  if(/지상/.test(label))return"나가기";
  return"상호작용";}
 const rand=(a,b)=>a+Math.random()*(b-a), irand=(a,b)=>Math.floor(rand(a,b+1));
@@ -894,16 +850,15 @@ const EXP_TUNNELS=[
  {axis:"h",at:12900,from:19150,to:22050,name:"남한산성터널"}
 ];
 const EXP_PARKS=[]; /* 공원 블록 (나무·벤치 생성용) */
-/* 주차 구역: 차도 옆 주차칸. 주차된 차는 인도·잔디가 아니라
-   이 아스팔트 주차칸 안에만 세운다 (차도 가장자리 주차 제외) */
+/* 빈터 예약 좌표: 가로수·가로등이 들어서지 않는 자리 */
 const PARKING_BAYS=[
  [5762,2558,76,124],[6662,3458,76,124],[5762,4358,76,124],   /* 대학로·동대문 옆 */
  [4534,4958,76,124],[6662,4958,76,124],                        /* 명동·한남 옆 */
- [4534,3588,76,124],[5742,2088,76,124],[2218,5612,124,76],    /* 슈퍼카: 명동·동대문·한강공원 주차장 */
+ [4534,3588,76,124],[5742,2088,76,124],[2218,5612,124,76],
  [10800,8698,76,124],[15600,7498,76,124],[10800,3898,76,124],[3600,7498,76,124],
  [6000,7498,76,124],[16800,3898,76,124],[8400,2698,76,124],[13200,8698,76,124],
  [4800,8698,76,124],[20400,3898,76,124],[3600,12298,76,124],[12000,14698,76,124],
- [10800,9298,76,124],[15600,8098,76,124]                       /* 강남·잠실 슈퍼카 */
+ [10800,9298,76,124],[15600,8098,76,124]
 ];
 function inParkingBay(x,y,pad){pad=pad||0;
  return PARKING_BAYS.some(b=>x>b[0]-pad&&x<b[0]+b[2]+pad&&y>b[1]-pad&&y<b[1]+b[3]+pad);}
@@ -1047,14 +1002,7 @@ function terrainAt(x,y){
  return z==="mountain"?"mountain":z==="field"?"field":z==="stream"?"stream":"city";
 }
 
-const PROPS=[]; // 자판기·바리케이드 등 부술 수 있는 것
-function addProp(x,y,w,h,type,name,hp){PROPS.push({x,y,w,h,type,name,hp,maxhp:hp,dead:false,shake:0});}
-[[548,646],[2048,646],[548,1496],[2048,1496],[980,1420],[1620,1420],[1062,566],[1544,566],
- [1960,2560],[2920,2060],[3770,2060],[4610,2060],[2880,2540],[3780,2220],[4680,2540],
- [3560,3460],[4460,3460],[4960,3920],[3560,3862],[2345,3220],[2675,3620],[760,3420],
- [5980,1120],[6680,1520],[5980,2920],[6680,3620],[5980,4420],[820,5120],
- [2320,5620],[4520,5620],[5980,5120],[6680,4420]
-].forEach(p=>addProp(p[0],p[1],34,44,"vending","자판기",60));
+const PROPS=[]; /* 부술 수 있는 소품 (현재 없음) */
 const TREES=[];for(let i=0;i<46;i++){const side=i%2?rand(545,650):rand(1950,2055);TREES.push({x:side,y:rand(380,1760),r:rand(20,30)});}
 for(let i=0;i<16;i++)TREES.push({x:rand(980,1620),y:i%2?rand(380,520):rand(1560,1760),r:rand(20,28)});
 const LAMPS=[];for(let y=420;y<4400;y+=170){LAMPS.push({x:665,y});LAMPS.push({x:1935,y});}
@@ -1148,11 +1096,6 @@ EXP_VX_E.forEach(vx=>{expAvenuePlant(vx,0,5540);expAvenuePlant(vx,6425,H);});
 EXP_VX_S.forEach(vx=>expAvenuePlant(vx,6425,H));
 EXP_HY_E.forEach(hy=>expAvenuePlantH(hy,CORE_W,W));
 EXP_HY_S.forEach(hy=>expAvenuePlantH(hy,0,W));
-/* 확장 지역 자판기: 대로 교차로 모퉁이 */
-EXP_VX_E.forEach((vx,i)=>EXP_HY_E.forEach((hy,j)=>{
- if((i+j)%3===0)addProp(vx+158,hy+154,34,44,"vending","자판기",60);}));
-[...EXP_VX_S,...EXP_VX_E].forEach((vx,i)=>EXP_HY_S.forEach((hy,j)=>{
- if((i*2+j)%4===0)addProp(vx+158,hy+154,34,44,"vending","자판기",60);}));
 /* 포켓몬 스팟: 광화문은 초반 포켓몬, 먼 곳일수록 희귀·전설 */
 /* 포켓몬 스팟: 광화문엔 초반 포켓몬, 먼 곳엔 희귀·전설. 지역(서식지)에 맞게 배치 */
 const CIRCLES=[
@@ -1170,20 +1113,18 @@ const CIRCLES=[
  {x:8600,y:2700,pk:99},{x:6200,y:7500,pk:105},{x:12900,y:11900,pk:146},{x:20600,y:12600,pk:145}
 ].map(c=>({...c,d:POKEMON[c.pk-1],spin:rand(0,6)}));
 /* ================= 상태 ================= */
-let mode="title",selChar=0,weatherMode="auto",weather="clear",weatherLabel="서울 실시간";
-const player={x:1300,y:1400,vx:0,vy:0,angle:Math.PI/2,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000000,level:1,exp:0,walk:0,moving:false,attackT:0,combo:0,comboT:0,hurtT:0,dashT:0,blink:rand(2,4),inCar:null,arrest:0,jailed:false,jailT:0,dead:false,clean:82,pose:null};
-let wanted=0,spawnAt=0,kills={wild:0,capture:0,city:0},objectiveIdx=0,shake=0,timeNow=0;
+let mode="title",selChar=0;
+const player={x:1300,y:1400,vx:0,vy:0,angle:Math.PI/2,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,money:10000000000,level:1,exp:0,walk:0,moving:false,attackT:0,combo:0,comboT:0,hurtT:0,dashT:0,blink:rand(2,4),dead:false,pose:null};
+let spawnAt=0,kills={wild:0,capture:0},objectiveIdx=0,shake=0,timeNow=0;
 let goldBonusGranted=true; /* 골드 100억: 새 게임은 시작금, 기존 저장은 이어하기 때 딱 한 번만 추가 */
-let arresting=false;
-let crimePoints=0,unseenT=0,sentenceT=0,sentenceTotal=0,extraSentence=0,helicopter=null,destroyCount=0;
+let destroyCount=0;
 const items=new Set();let quests={},panelCircle=null;
-let followers=[],citizens=[],police=[],cars=[],enemies=[],projectiles=[],particles=[],orbs=[],floaters=[];
+let followers=[],citizens=[],enemies=[],projectiles=[],particles=[],orbs=[],floaters=[];
 /* ===== Pokémon Resonance: 파티(6마리)·PC박스·회피·맞대결·진화 ===== */
 let party=[],pokeBox=[],partyIdx=0;
 let dodgeCharge=2,dodgeRechargeT=0,dodgeT=0,invulnT=0,perfectUsed=false,slowmoT=0;
 let afterimages=[],clash=null,healFxT=0,evoFxT=0;
 let ballSel="monster",ballShots=[],starterCB=null;
-let citySpawnT=0,accidentT=-99,newsQueue=[],newsUntil=0;
 let zones=[],summons=[],rings=[],strikes=[];
 let skill2Cool=0,skillCoolMax=1,skill2CoolMax=1;
 let buffT=0,shieldT=0,shieldHp=0,stealthT=0,detectT=0,timeSlowT=0;
@@ -1193,7 +1134,6 @@ let inv={}; /* 인벤토리: 이름 -> 개수 */
 let inInterior=null; /* {kind,name,homeId,shopKey,price,heal} 실내에 있을 때 */
 let interiorReturn={x:1300,y:1400};
 let tvOn=false,fridgeCool=0,showerCool=0;
-const driveHeld={gas:false,brake:false};
 const cam={x:player.x,y:player.y};
 const keys={};let joy={x:0,y:0,active:false},btnHeld={};
 /* 이동 속도 기준 (월드 px/초): 걷기 112 · 달리기 178 로 천천히.
@@ -1224,211 +1164,6 @@ function makeCitizen(){const p=pick(CIT_PAL);const z=pick(CIT_ZONES);const si=ir
  npcId:null,npcName:null,deadT:0,talkCd:0,
  pal:{hair:p[0],hairD:shade(p[0],-36),style:pick(["short","bob","long","pony"]),jacket:p[1],shirt:"#fff",pants:p[2],shoes:"#eee",bag:Math.random()<0.45,skin:pick(["#ffe3c8","#ffd9b3","#f2c79b"])},
  tx:rand(z.x0,z.x1),ty:rand(z.y0,z.y1),wait:rand(0,2),needPath:true};}
-/* ================= 교통: 차선·일반차·택시·버스 =================
-   차는 정해진 차선을 따라 다니고 신호등(남북/동서 위상)에 멈춘다.
-   성능: 플레이어 근처(1500px) 차만 AI를 돌리고, 멀어진 차는 화면 밖
-   가까운 차선으로 재활용해 어디를 가도 교통이 끊기지 않게 한다. */
-const CAR_COLORS=["#b85c5c","#5d7ea6","#e3e3e0","#3a3f47","#6d9470","#8a8f9a","#7d6ba8","#4a8a90"];
-/* 슈퍼카 4종: 실제 브랜드·로고 없이 오리지널 이름·모양만 */
-const SUPER_MODELS=[
- {name:"붉은 번개 GT",color:"#c93a44",accent:"#f2c14e",stripe:"#17181d",glow:"#e85d75"},
- {name:"푸른 혜성 S",color:"#2e6fb8",accent:"#bfe3ff",stripe:"#eef2f6",glow:"#4da3ff"},
- {name:"황금 독침 R",color:"#d98a2b",accent:"#2b2b30",stripe:"#2b2b30",glow:"#f2a541"},
- {name:"보라 유령 X",color:"#6d4fa1",accent:"#d8c8ff",stripe:"#17181d",glow:"#a678e8"}];
-const superModel=c=>SUPER_MODELS[c.model||0];
-const BUS_COLORS=["#2e7fc2","#3aa655","#e06a2c"]; /* 서울 버스 파랑·초록·주황 */
-function laneNS(x,dir,from,to,stops){return{axis:"ns",fixed:x,dir:dir,from:from,to:to,stops:stops,
- angle:dir>0?Math.PI/2:-Math.PI/2};}
-function laneEW(y,dir,from,to,stops){return{axis:"ew",fixed:y,dir:dir,from:from,to:to,stops:stops,
- angle:dir>0?0:Math.PI};}
-const NS_STOPS_S=[376,1506,2334,3034,4502];   /* 남행: 횡단보도 앞 정지선 */
-const NS_STOPS_N=[522,1652,2452,3152,4818];   /* 북행 */
-const JONG_STOPS_E=[2484,3384,4284,5084,5786,6686];
-const JONG_STOPS_W=[2674,3574,4474,5274,6024,6924];
-/* 도심 차선: 종로·퇴계로·장충로는 4차선(2+2), 명동 일방통행은 2차선,
-   율곡로·대학로·동대문로는 건물 사이에서 낼 수 있는 만큼 넓힌 2차선이다.
-   차선 간격은 최소 60px로, 차폭(46~54)보다 넓어 옆 차를 지나칠 수 있다. */
-const LANES=[
- laneNS(770,1,-260,5780,NS_STOPS_S), laneNS(865,1,-260,5780,NS_STOPS_S),   /* 세종대로 서쪽 남행 (한강 북단까지) */
- laneNS(1735,-1,5780,-260,NS_STOPS_N), laneNS(1830,-1,5780,-260,NS_STOPS_N),/* 세종대로 동쪽 북행 */
- laneEW(1733,-1,7580,1760,JONG_STOPS_W), laneEW(1797,-1,7580,1760,JONG_STOPS_W), /* 종로 서행 2차선 (차도는 동대문 7600까지) */
- laneEW(1863,1,1760,7580,JONG_STOPS_E), laneEW(1927,1,1760,7580,JONG_STOPS_E),   /* 종로 동행 2차선 */
- laneEW(299,-1,7580,-260,[6924,6024,1964,956]), laneEW(375,1,-260,7580,[636,1616,5786,6686]), /* 율곡로 (도심 구간만) */
- laneNS(3930,1,3020,5780,[3320,3756,4502,5042]), laneNS(4010,1,3020,5780,[3320,3756,4502,5042]),
- laneNS(4446,-1,5780,3020,[5358,4818,3964,3528]), laneNS(4526,-1,5780,3020,[5358,4818,3964,3528]),
- laneNS(4966,1,3020,5780,[3320,3756,4502,5042]), laneNS(5046,1,3020,5780,[3320,3756,4502,5042]), /* 명동 남북 일방 2차선 */
- laneEW(3394,1,3480,7580,[3846,4362,4882,5786,6686]), laneEW(3454,1,3480,7580,[3846,4362,4882,5786,6686]),
- laneEW(3830,-1,7580,3480,[4094,4610,5130,6024,6924]), laneEW(3890,-1,7580,3480,[4094,4610,5130,6024,6924]), /* 명동·을지로 동서 일방 2차선 (버스도 차도 안에 들어간다) */
- laneNS(5943,1,300,5780,[1636,3320,3756,4502,5042]), laneNS(5867,-1,5780,300,[5358,4818,3964,3528,2024]), /* 대학로 남북 */
- laneNS(6843,1,300,5780,[1636,3320,3756,4502,5042]), laneNS(6767,-1,5780,300,[5358,4818,3964,3528,2024]), /* 동대문 남북 */
- laneEW(4570,-1,7580,-260,[6924,6024,5130,4610,4094,1964,968]), laneEW(4630,-1,7580,-260,[6924,6024,5130,4610,4094,1964,968]),
- laneEW(4690,1,-260,7580,[636,1616,3846,4362,4882,5786,6686]), laneEW(4750,1,-260,7580,[636,1616,3846,4362,4882,5786,6686]), /* 퇴계로 4차선 (도심 구간만) */
- laneEW(5110,-1,7580,4400,[6924,6024,5130]), laneEW(5170,-1,7580,4400,[6924,6024,5130]),
- laneEW(5230,1,4400,7580,[4882,5786,6686]), laneEW(5290,1,4400,7580,[4882,5786,6686]) /* 장충·한남 4차선 */
-];
-/* 확장 지역 차선: 대로·고속도로 모두 4차선(방향마다 2차선).
-   대로는 신호 정지, 고속도로는 정지 없이 달린다 */
-EXP_VX_E.forEach(vx=>{
- LANES.push(laneNS(vx+34,1,-260,H+260,[...EXP_HY_E,...EXP_HY_S].map(y=>y-172)),
-            laneNS(vx+98,1,-260,H+260,[...EXP_HY_E,...EXP_HY_S].map(y=>y-172)),
-            laneNS(vx-34,-1,H+260,-260,[...EXP_HY_E,...EXP_HY_S].map(y=>y+172)),
-            laneNS(vx-98,-1,H+260,-260,[...EXP_HY_E,...EXP_HY_S].map(y=>y+172)));});
-EXP_VX_S.forEach(vx=>{
- LANES.push(laneNS(vx+34,1,6425,H+260,EXP_HY_S.map(y=>y-172)),
-            laneNS(vx+98,1,6425,H+260,EXP_HY_S.map(y=>y-172)),
-            laneNS(vx-34,-1,H+260,6425,EXP_HY_S.map(y=>y+172)),
-            laneNS(vx-98,-1,H+260,6425,EXP_HY_S.map(y=>y+172)));}); /* 대로는 올림픽대로 남쪽부터 그려진다 */
-EXP_HY_E.forEach(hy=>{
- LANES.push(laneEW(hy-33,-1,W+260,CORE_W,EXP_VX_E.map(x=>x+180)),
-            laneEW(hy-97,-1,W+260,CORE_W,EXP_VX_E.map(x=>x+180)),
-            laneEW(hy+33,1,CORE_W,W+260,EXP_VX_E.map(x=>x-180)),
-            laneEW(hy+97,1,CORE_W,W+260,EXP_VX_E.map(x=>x-180)));});
-EXP_HY_S.forEach(hy=>{
- LANES.push(laneEW(hy-33,-1,W+260,-260,[...EXP_VX_S,...EXP_VX_E].map(x=>x+180)),
-            laneEW(hy-97,-1,W+260,-260,[...EXP_VX_S,...EXP_VX_E].map(x=>x+180)),
-            laneEW(hy+33,1,-260,W+260,[...EXP_VX_S,...EXP_VX_E].map(x=>x-180)),
-            laneEW(hy+97,1,-260,W+260,[...EXP_VX_S,...EXP_VX_E].map(x=>x-180)));});
-LANES.push(laneEW(5501,-1,W+260,CORE_W,[]),laneEW(5565,-1,W+260,CORE_W,[]),
-           laneEW(5635,1,CORE_W,W+260,[]),laneEW(5699,1,CORE_W,W+260,[])); /* 강변북로 4차선 */
-LANES.push(laneEW(6325,-1,W+260,-260,[]),laneEW(6261,-1,W+260,-260,[]),
-           laneEW(6395,1,-260,W+260,[]),laneEW(6459,1,-260,W+260,[]));     /* 올림픽대로 4차선 */
-LANES.push(laneNS(8036,1,6360,H+260,[]),laneNS(8102,1,6360,H+260,[]),
-           laneNS(7964,-1,H+260,6360,[]),laneNS(7898,-1,H+260,6360,[]));     /* 경부고속도로 4차선 */
-LANES.push(laneNS(9086,1,-260,10500,[]),laneNS(9152,1,-260,10500,[]),
-           laneNS(9014,-1,10500,-260,[]),laneNS(8948,-1,10500,-260,[]));     /* 동부간선도로 4차선 */
-LANES.push(laneEW(18265,-1,W+260,-260,[]),laneEW(18201,-1,W+260,-260,[]),
-           laneEW(18335,1,-260,W+260,[]),laneEW(18399,1,-260,W+260,[]));   /* 수도권제1순환 4차선 */
-LANES.push(laneNS(23636,1,-260,H+260,[]),laneNS(23702,1,-260,H+260,[]),
-           laneNS(23564,-1,H+260,-260,[]),laneNS(23498,-1,H+260,-260,[]));   /* 외곽순환 4차선 */
-function makeTrafficCar(kind){
- const bus=kind==="bus",taxi=kind==="taxi",sup=kind==="super";
- const model=sup?irand(0,SUPER_MODELS.length-1):0;
- const hp=bus?280:sup?200:160;
- return{x:770,y:-300,angle:Math.PI/2,speed:0,base:bus?rand(108,128):sup?rand(200,228):taxi?rand(142,168):rand(128,158),
-  color:bus?pick(BUS_COLORS):sup?SUPER_MODELS[model].color:taxi?"#e8a33c":pick(CAR_COLORS),hp:hp,maxhp:hp,dead:false,
-  driver:true,parked:false,police:false,chaseCar:false,traffic:true,lane:null,braking:false,
-  honkT:0,w:bus?54:sup?52:46,h:bus?134:sup?98:88,kind:kind,taxi:taxi,model:model,
-  route:bus?pick([402,406,501,701,702,721,9401]):0};}
-function makeCar(){ /* 차체 기본형 */
- const c=makeTrafficCar("sedan");c.traffic=false;c.base=132;c.speed=90;return c;}
-function makeParkedCar(x,y,angle,policeCar,superModelIdx){
- const sup=superModelIdx!==undefined&&superModelIdx!==null;
- const taxi=!policeCar&&!sup&&Math.random()<0.18;
- const model=sup?superModelIdx:0;
- return{x:x,y:y,angle:angle,speed:0,base:0,
-  color:policeCar?"#2a4a7a":sup?SUPER_MODELS[model].color:taxi?"#e8a33c":pick(CAR_COLORS),
-  hp:sup?200:160,maxhp:sup?200:160,dead:false,driver:false,parked:true,police:!!policeCar,chaseCar:false,
-  traffic:false,lane:null,braking:false,honkT:0,w:sup?52:46,h:sup?98:88,
-  kind:sup?"super":taxi?"taxi":"sedan",taxi:taxi,model:model,route:0};}
-const PARKED_SPOTS=[
- [714,900,Math.PI/2],[714,1250,Math.PI/2],[1886,760,-Math.PI/2],[1886,1150,-Math.PI/2],
- [714,2120,Math.PI/2],[1886,2320,-Math.PI/2],[714,2920,Math.PI/2],[1886,3320,-Math.PI/2],
- [714,3720,Math.PI/2],[1886,4120,-Math.PI/2],
- [5800,2620,-Math.PI/2],[6700,3520,-Math.PI/2],[5800,4420,Math.PI/2],
- [714,5020,Math.PI/2],[4572,5020,Math.PI/2],[6700,5020,-Math.PI/2],
- [10838,8760,Math.PI/2],[15638,7560,Math.PI/2],[10838,3960,Math.PI/2],[3638,7560,Math.PI/2],
- [6038,7560,Math.PI/2],[16838,3960,Math.PI/2],[8438,2760,Math.PI/2],[13238,8760,Math.PI/2],
- [4838,8760,Math.PI/2],[20438,3960,Math.PI/2],[3638,12360,Math.PI/2],[12038,14760,Math.PI/2]
-];
-function lanePosOf(c){return c.lane.axis==="ns"?c.y:c.x;}
-function assignLane(c,lane,pos){
- c.lane=lane;c.traffic=true;c.driver=true;c.parked=false;c.police=false;c.chaseCar=false;
- c.angle=lane.angle;c.braking=false;c.honkT=0;c.dead=false;c.hp=c.maxhp;
- if(lane.axis==="ns"){c.x=lane.fixed;c.y=pos;}else{c.x=pos;c.y=lane.fixed;}
- c.speed=c.base*rand(0.65,0.95);}
-/* 화면 밖, 플레이어와 가까운 차선에 차를 배치한다 (팝인 방지) */
-function placeTrafficNear(c,anchor,relax){
- const weights=LANES.map(lane=>{
-  const lo=Math.min(lane.from,lane.to),hi=Math.max(lane.from,lane.to);
-  let d;
-  if(lane.axis==="ns"){const dy=anchor.y<lo?lo-anchor.y:anchor.y>hi?anchor.y-hi:0;
-   d=Math.hypot(lane.fixed-anchor.x,dy);}
-  else{const dx=anchor.x<lo?lo-anchor.x:anchor.x>hi?anchor.x-hi:0;
-   d=Math.hypot(dx,lane.fixed-anchor.y);}
-  return 1/(1+Math.pow(d/430,2))+0.002;});
- const total=weights.reduce((a,b)=>a+b,0);
- for(let attempt=0;attempt<(relax?28:16);attempt++){
-  let r=Math.random()*total,lane=LANES[0];
-  for(let i=0;i<LANES.length;i++){r-=weights[i];if(r<=0){lane=LANES[i];break;}}
-  const proj=lane.axis==="ns"?anchor.y:anchor.x;
-  const upstreamP=player.inCar?0.45:0.72; /* 운전 중엔 앞쪽에도 차가 있게 */
-  const pos=proj+(Math.random()<upstreamP?-lane.dir*rand(500,1020):lane.dir*rand(500,860));
-  const lo=Math.min(lane.from,lane.to)+90,hi=Math.max(lane.from,lane.to)-90;
-  if(pos<lo||pos>hi)continue;
-  const x=lane.axis==="ns"?lane.fixed:pos, y=lane.axis==="ns"?pos:lane.fixed;
-  if(inView(x,y,relax?130:200))continue; /* 보이는 곳에 갑자기 나타나지 않게 */
-  let crowded=false;
-  for(const o of cars){if(o===c||o.dead)continue;
-   if(o.lane===lane&&Math.abs(lanePosOf(o)-pos)<250){crowded=true;break;}
-   if(Math.hypot(o.x-x,o.y-y)<110){crowded=true;break;}}
-  if(crowded)continue;
-  assignLane(c,lane,pos);return true;
- }
- return false;
-}
-/* 출동 차량 폴백: 임의 좌표가 아니라 반드시 가장 가까운 차선 위에 세운다 */
-function placeOnNearestLane(c,anchor){
- let bl=null,bpos=0,bs=1e18;
- for(const lane of LANES){
-  const lo=Math.min(lane.from,lane.to)+80,hi=Math.max(lane.from,lane.to)-80;
-  if(hi<=lo)continue;
-  const proj=lane.axis==="ns"?anchor.y:anchor.x;
-  for(const cand of [proj-lane.dir*760,proj+lane.dir*760,proj-lane.dir*520,proj+lane.dir*520]){
-   const pos=clamp(cand,lo,hi);
-   const x=lane.axis==="ns"?lane.fixed:pos,y=lane.axis==="ns"?pos:lane.fixed;
-   const d=Math.hypot(x-anchor.x,y-anchor.y);
-   const score=Math.abs(d-760)+(inView(x,y,160)?4000:0);
-   if(score<bs){bs=score;bl=lane;bpos=pos;}}}
- if(bl)assignLane(c,bl,bpos);
- return !!bl;
-}
-const TRAFFIC_KINDS=["sedan","super","taxi","sedan","sedan","bus","sedan","taxi","sedan","super","sedan","sedan","bus","sedan"];
-function trafficTargetCount(){return isTouch()?23:29;} /* 차를 조금 줄여 운전하기 쉽게 */
-function spawnTraffic(){
- /* 시작 지점(광화문광장) 양쪽 세종대로·종로에 먼저 배치해 바로 보이게 */
- const initial=[[0,980,"sedan"],[1,1650,"super"],[2,1180,"sedan"],[3,2050,"taxi"],
-  [6,2600,"bus"],[7,3450,"sedan"],[4,4300,"sedan"],[8,3200,"sedan"],
-  [0,3350,"taxi"],[2,3650,"sedan"],[24,3600,"sedan"]];
- initial.forEach(([li,pos,kind])=>{const c=makeTrafficCar(kind);
-  cars.push(c);assignLane(c,LANES[li],pos);});
- const anchor={x:1300,y:1400};
- let i=initial.length;
- while(cars.filter(c=>c.traffic).length<trafficTargetCount()){
-  const c=makeTrafficCar(TRAFFIC_KINDS[i++%TRAFFIC_KINDS.length]);
-  cars.push(c);
-  if(!placeTrafficNear(c,anchor,false)&&!placeTrafficNear(c,anchor,true))
-   assignLane(c,LANES[i%4],rand(300,2600));
- }
-}
-/* 멀어진 차 재활용 + 부족한 차 보충. 0.4초마다 조금씩만 처리한다 */
-function maintainTraffic(dt){
- if(inStation||inInterior)return;
- maintainTraffic.t=(maintainTraffic.t||0)+dt;
- if(maintainTraffic.t<0.4)return;
- maintainTraffic.t=0;
- cars=cars.filter(c=>!(c.driver&&!c.traffic&&!c.chaseCar&&c!==player.inCar&&
-  dist(c,player)>1250&&!inView(c.x,c.y,160))); /* 먼 차 정리 */
- let moved=0;
- for(const c of cars){
-  if(moved>=5)break;
-  if(!c.traffic||c.dead||!c.lane)continue;
-  const beyond=(lanePosOf(c)-c.lane.to)*c.lane.dir;
-  if(dist(c,player)>1550||beyond>340||(beyond>0&&!inView(c.x,c.y,220))){
-   if(placeTrafficNear(c,player,false))moved++;}
- }
- const alive=cars.filter(c=>c.traffic&&!c.dead).length;
- if(alive<trafficTargetCount()&&cars.length<72){
-  for(let n=0;n<Math.min(2,trafficTargetCount()-alive);n++){
-   const c=makeTrafficCar(TRAFFIC_KINDS[irand(0,TRAFFIC_KINDS.length-1)]);
-   cars.push(c);
-   if(!placeTrafficNear(c,player,false))placeTrafficNear(c,player,true);
-  }
- }
-}
-function recycleTraffic(){ /* 저장 불러오기·순간이동 직후: 먼 차를 한 번에 근처로 */
- if(inStation||inInterior)return;
- cars.forEach(c=>{if(c.traffic&&!c.dead&&dist(c,player)>900)placeTrafficNear(c,player,true);});
-}
 /* 야생 포켓몬: 지역(서식지)마다 다른 1세대 포켓몬이 나온다.
    atk: melee=붙어서 때림, lunge=돌진, spit/bolt=거리 두고 원거리 공격 */
 const POOL_DEF={
@@ -1506,16 +1241,6 @@ function wildStats(p){
    money:[Math.round(500+pw*700),Math.round(1200+pw*1400)],col:p.g.color};
 }
 
-/* ===== 도시형 적 4종: 쥐·비둘기·강도·취객 =====
-   강도·취객은 사람이지만 먼저 공격해오는 적으로 설계했다.
-   제압(처치)해도 아무 문제가 없다 (정당방위).
-   전부 플레이어와 같은 네모 점(BLOCK) 크기로 그린다. */
-const CITY_TYPES={
- rat:   {name:"하수구 쥐",  h:34,hp:26, speed:104,dmg:4, aggro:235,cool:0.9,exp:12,money:[300,900],   col:"#aeb6bf"},
- pigeon:{name:"광장 비둘기",h:42,hp:30, speed:96, dmg:5, aggro:265,cool:1.7,exp:14,money:[400,1100],  col:"#a8c8ec"},
- robber:{name:"강도",       h:72,hp:115,speed:97, dmg:11,aggro:345,cool:1.35,exp:42,money:[9000,22000],col:"#ff8a8a"},
- drunk: {name:"취객",       h:72,hp:98, speed:47, dmg:8, aggro:255,cool:2.6,exp:34,money:[3000,9000], col:"#ffd166"}
-};
 /* 이름 있는 NPC 8명: 고정 거점 근처에서 생활하며 말을 걸면 일상·소문을 들려준다 */
 const NAMED_NPCS=[
  {id:"seoyeon",name:"서연",role:"카페 세종 단골 · 바리스타 지망",sprite:"cit5",x:2005,y:935,flavor:"카페 창가 자리가 제일 좋아요. 라떼아트 연습 중이에요."},
@@ -1555,15 +1280,7 @@ function shopHours(kind,name){
  return{open:9,close:22,label:"9~22시"};}
 function shopOpen(kind,name){const hh=shopHours(kind,name),h=Math.floor(gameHour());
  return h>=hh.open&&h<hh.close;}
-function makeCityEnemy(sub,x,y){
- const t=CITY_TYPES[sub];
- return{kind:"city",sub:sub,x:x,y:y,homeX:x,homeY:y,vx:0,vy:0,angle:rand(0,6.28),face:rand(0,6.28),walk:rand(0,6),
- hp:t.hp,maxhp:t.hp,speed:t.speed,dead:false,hurtT:0,attackT:0,cool:rand(.4,1.4),blink:3,
- sprite:sub==="robber"?"cit6":sub==="drunk"?"cit1":null,spriteH:72,variant:0,aggro:false,
- mtype:t,lungeT:0,wt:rand(0,2),wx:x,wy:y,seed:rand(0,20),flyH:0,flyT:0,diveT:0,peckT:rand(0,2),
- fleeT:0,stealCd:0,shouted:false,stumbleT:0,
- pal:{hair:"#14101e",hairD:"#090610",style:"messy",jacket:"#241a38",shirt:"#3b2a5e",pants:"#171221",shoes:"#000",skin:"#e8d5c0"},demon:null};}
-function makeEnemy(kind,x,y,sub){if(kind==="city")return makeCityEnemy(sub||"rat",x,y);
+function makeEnemy(x,y){
  x=x||rand(700,1900);y=y||rand(500,1650);
  /* 12%는 이웃 구역에서 흘러온 개체, 나머지는 그 지역 서식지 포켓몬 */
  const no=Math.random()<0.10?pick(NONLEGEND_IDS):pickWildFromPool(lesserPool(x,y));
@@ -1573,7 +1290,7 @@ function makeEnemy(kind,x,y,sub){if(kind==="city")return makeCityEnemy(sub||"rat
  sprite:null,spriteH:72,variant:no-1,pk,aggro:false,
  mtype:t,lungeT:0,wt:rand(0,3),wx:x,wy:y};}
 function resetWorld(){
- player.pose=null;player.clean=82;timeOffsetH=0;_phaseCache=null;
+ player.pose=null;timeOffsetH=0;_phaseCache=null;
  /* 시민 빽빽하게: 총원은 많되 근처 시민만 AI를 돌리고 먼 시민은 쉰다(프레임 유지).
     먼 시민은 화면 밖 가까운 곳으로 재활용돼 어디를 가도 거리가 붐빈다. */
  citizens=Array.from({length:isTouch()?24:34},makeCitizen); /* Pokémon Resonance: 시민은 25~30% 이하만 — 포켓몬과 전투가 주인공 */
@@ -1601,41 +1318,22 @@ function resetWorld(){
    actSeeds[4].act={type:"phone",phase:"do",t:12};}
  if(actSeeds[5]){actSeeds[5].x=1560;actSeeds[5].y=1219; /* 벤치(1522,1204) */
    actSeeds[5].act={type:"bench",phase:"do",t:16,tx:1560,ty:1219};}
- police=[];
- cars=[];spawnTraffic(); /* 일반차·택시·버스가 차선 따라 다닌다 */
- PARKED_SPOTS.forEach(sp=>cars.push(makeParkedCar(sp[0],sp[1],sp[2],false)));
- /* 주차된 슈퍼카: 광화문·명동·동대문·한강에서 바로 훔쳐 탈 수 있다 */
- cars.push(makeParkedCar(1886,980,-Math.PI/2,false,0));
- cars.push(makeParkedCar(4572,3650,Math.PI/2,false,1));
- cars.push(makeParkedCar(5780,2150,Math.PI/2,false,2));
- cars.push(makeParkedCar(2280,5650,0,false,3));
- cars.push(makeParkedCar(10838,9360,Math.PI/2,false,1)); /* 강남 슈퍼카 */
- cars.push(makeParkedCar(15638,8160,Math.PI/2,false,0)); /* 잠실 슈퍼카 */
- enemies=[makeEnemy("lesser",960,800),makeEnemy("lesser",1640,820),makeEnemy("lesser",2900,1400),
-   makeEnemy("lesser",3200,2380),makeEnemy("lesser",4400,3600),makeEnemy("lesser",1300,2700),
-   makeEnemy("lesser",2600,1900),makeEnemy("lesser",2600,3500),
-   makeEnemy("lesser",6350,1200),makeEnemy("lesser",6350,3650),
-   makeEnemy("lesser",3350,5450),makeEnemy("lesser",1200,5450)]; /* 지역마다 다른 종 */
- /* 도시형 적: 광장 비둘기 떼 · 골목 쥐 떼 · 편의점 앞 취객 · 종로 강도 */
- for(let i=0;i<2;i++)enemies.push(makeEnemy("city",1040+rand(-70,90),1120+rand(-60,80),"pigeon"));
- for(let i=0;i<1;i++)enemies.push(makeEnemy("city",720+rand(-50,60),1560+rand(-50,60),"rat"));
- enemies.push(makeEnemy("city",640,1470,"drunk"));
- enemies.push(makeEnemy("city",1985,1080,"robber"));
- enemies.push(makeEnemy("city",4460,3620,"robber"));
- enemies.push(makeEnemy("city",6350,2380,"drunk"));
- for(let i=0;i<1;i++)enemies.push(makeEnemy("city",4460+rand(-90,90),3560+rand(-70,70),"pigeon"));
- for(let i=0;i<1;i++)enemies.push(makeEnemy("city",2480+rand(-60,60),3560+rand(-60,60),"rat"));
+ enemies=[makeEnemy(960,800),makeEnemy(1640,820),makeEnemy(2900,1400),
+   makeEnemy(3200,2380),makeEnemy(4400,3600),makeEnemy(1300,2700),
+   makeEnemy(2600,1900),makeEnemy(2600,3500),
+   makeEnemy(6350,1200),makeEnemy(6350,3650),
+   makeEnemy(3350,5450),makeEnemy(1200,5450)]; /* 지역마다 다른 종 */
  projectiles=[];particles=[];orbs=[];floaters=[];followers=[];caught.clear();
  party=[];pokeBox=[];partyIdx=0;clash=null;afterimages=[];dodgeCharge=2;dodgeRechargeT=0;dodgeT=0;invulnT=0;perfectUsed=false;slowmoT=0;healFxT=0;evoFxT=0;ballShots=[];
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
- Object.assign(player,{x:1300,y:1400,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000000,level:1,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
+ Object.assign(player,{x:1300,y:1400,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,money:10000000000,level:1,exp:0,dead:false});
  goldBonusGranted=true; /* 새 게임 시작금 100억 포함 */
- wanted=0;crimePoints=0;unseenT=0;sentenceT=0;extraSentence=0;helicopter=null;destroyCount=0;
+ destroyCount=0;
  items.clear();quests={};panelCircle=null;ownedHomes.clear();inv={};inInterior=null;tvOn=false;window._ate=false;
  addItem("몬스터볼",10);addItem("슈퍼볼",3); /* 시작 볼: 편의점·가게에서 더 산다 */
  /* 포켓몬 스팟은 지역(서식지)에 맞는 포켓몬으로 고정 */
  CIRCLES.forEach((cl,i)=>cl.d=POKEMON[cl.pk-1]);
- objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={wild:0,capture:0,city:0};citySpawnT=0;cam.x=player.x;cam.y=player.y;
+ objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={wild:0,capture:0};cam.x=player.x;cam.y=player.y;
 }
 /* ================= 소리 ================= */
 let AC=null,soundOn=true;
@@ -1847,180 +1545,6 @@ function pxMap(c,x,y,flip,rows,pal){
    if(ch==="."||!pal[ch])continue;
    const bx=flip?(w-1-i):i;
    px(c,x+(bx-w/2)*BLOCK,y+j*BLOCK,BLOCK,BLOCK,pal[ch]);}});}
-/* 쥐: 컨펌한 들쥐 이미지(작고 어두운 회색·긴 분홍 꼬리)를 그대로 잘라 만든 시트.
-   0~7 뛰기(다리 교차·꼬리 흔들림·몸 들썩임), 8~11 가만히(꼬리 살랑·숨쉬기·킁킁).
-   원본이 왼쪽을 보므로 오른쪽으로 갈 때만 뒤집는다. 1점=1블록 네모 픽셀. */
-const RAT_IMG=new Image();RAT_IMG.src="assets/rat-sheet.png";
-RAT_IMG.onload=()=>{const t=document.createElement("canvas");
- t.width=RAT_IMG.naturalWidth;t.height=RAT_IMG.naturalHeight;
- const tc=t.getContext("2d");tc.drawImage(RAT_IMG,0,0);
- tc.globalCompositeOperation="source-in";tc.fillStyle="#ff2244";
- tc.fillRect(0,0,t.width,t.height);RAT_IMG._tint=t;};
-function drawRat(c,e){
- const moving=Math.hypot(e.vx,e.vy)>8;
- if(Math.abs(Math.cos(e.face))>0.25)e._ratFx=Math.cos(e.face)<0?-1:1;
- const fx=e._ratFx||1;
- pxEllipse(c,e.x+2,e.y+2,17,4.5,"rgba(16,20,14,.30)",3);
- if(!RAT_IMG.complete||!RAT_IMG.naturalWidth)return; /* 로딩 중엔 다른 그림체로 대체하지 않는다 */
- let frame;
- if(moving){const ph=((e.walk%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-  frame=Math.floor(ph/(Math.PI*2)*8)%8;}
- else frame=8+(Math.floor(timeNow*1.7+e.seed)%4);
- const lunge=e.attackT>0?Math.sin((1-e.attackT/0.26)*Math.PI)*7:0;
- c.save();
- c.translate(snapB(e.x+fx*lunge),snapB(e.y+1));
- c.scale(fx>0?-1:1,1); /* 원본은 왼쪽을 본다 */
- c.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
- c.drawImage(RAT_IMG,frame*56,0,56,21,-19*BLOCK,-18*BLOCK,56*BLOCK,21*BLOCK);
- if(e.hurtT>0&&RAT_IMG._tint){c.globalAlpha=Math.min(.6,e.hurtT*2.2);
-  c.drawImage(RAT_IMG._tint,frame*56,0,56,21,-19*BLOCK,-18*BLOCK,56*BLOCK,21*BLOCK);
-  c.globalAlpha=1;}
- c.restore();
-}
-/* 비둘기: 쥐와 같은 방식의 스프라이트 시트(assets/pigeon-sheet.png).
-   0~3 걷기(머리 까딱·다리 교차), 4 쪼기, 5 가만히, 6~9 날갯짓.
-   목깃 무지개빛·날개 검은 띠 두 줄·꼬리 부채·주황 눈이 또렷하다.
-   원본은 오른쪽을 보므로 왼쪽으로 갈 때만 뒤집는다 */
-const PIGEON_IMG=new Image();PIGEON_IMG.src="assets/pigeon-sheet.png";
-PIGEON_IMG.onload=()=>{const t=document.createElement("canvas");
- t.width=PIGEON_IMG.naturalWidth;t.height=PIGEON_IMG.naturalHeight;
- const tc=t.getContext("2d");tc.drawImage(PIGEON_IMG,0,0);
- tc.globalCompositeOperation="source-in";tc.fillStyle="#ff2244";
- tc.fillRect(0,0,t.width,t.height);PIGEON_IMG._tint=t;};
-function drawPigeon(c,e){
- const fx=Math.cos(e.face)<0?-1:1;
- const flying=e.flyH>8,gy=e.y-e.flyH;
- const moving=Math.hypot(e.vx,e.vy)>8&&!flying;
- pxEllipse(c,e.x+3,e.y+2,flying?13:16,flying?3.6:5,"rgba(16,20,14,"+(flying?".18":".30")+")",3);
- if(!PIGEON_IMG.complete||!PIGEON_IMG.naturalWidth)return;
- let frame;
- if(flying)frame=6+(Math.floor(timeNow*11+e.seed*3)%4);
- else if(e.peckT>0&&Math.sin(e.peckT*8.5)>0.25)frame=4;      /* 쪼는 동작 */
- else if(moving)frame=Math.floor(Math.abs(e.walk)*2.2+e.seed)%4;
- else frame=(Math.floor(timeNow*0.9+e.seed)%5===0)?4:5;      /* 가끔 쪼기 */
- const bob=flying?Math.sin(timeNow*9+e.seed)*2.4:0;
- const lunge=e.attackT>0?Math.sin((1-e.attackT/0.26)*Math.PI)*7:0;
- const sc=0.86,dw=60*sc,dh=38*sc; /* Pokémon Resonance: 광장 비둘기 크기 축소 */
- c.save();
- c.translate(e.x+fx*lunge,gy+2+bob);
- c.scale(fx,1);
- c.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
- c.drawImage(PIGEON_IMG,frame*60,0,60,38,-dw/2,-dh,dw,dh);
- if(e.hurtT>0&&PIGEON_IMG._tint){c.globalAlpha=Math.min(.6,e.hurtT*2.2);
-  c.drawImage(PIGEON_IMG._tint,frame*60,0,60,38,-dw/2,-dh,dw,dh);
-  c.globalAlpha=1;}
- c.restore();
- if(e.diveT>0){ /* 내리꽂을 때 속도선 */
-   px(c,e.x-18,gy-46,3.4,14,"rgba(255,255,255,.65)");
-   px(c,e.x+15,gy-50,3.4,16,"rgba(255,255,255,.5)");}
-}
-
-/* 강도·취객: 네모 픽셀 디테일 + 모션 (후드·복면·칼 / 술병·넥타이·비틀거림) */
-function drawCityHuman(c,e){
- const dir=entDir(e,e.face),flip=dir==="left",fx=flip?-1:1;
- const moving=Math.hypot(e.vx,e.vy)>8;
- const atk=e.attackT>0?Math.sin((1-e.attackT/0.26)*Math.PI):0;
- let x=e.x,y=e.y;
- if(e.sub==="drunk"){ /* 비틀거림: 몸이 좌우로 흔들리고 가끔 휘청인다 */
-   x+=Math.sin(timeNow*2.6+e.seed)*4.4;
-   if(e.stumbleT>0)x+=Math.sin(timeNow*13+e.seed)*3;
- }else if(moving){ /* 강도: 앞으로 숙여 달린다 */
-   x+=fx*2.6;y-=Math.abs(Math.sin(e.walk*2.2))*1.8;
- }
- drawSheet(e,NPC_SHEETS[e.sprite],x,y,e.face,e.walk,moving,e.attackT,e.hurtT,72,
-   e.sub==="robber"?{tint:"#101828",tintA:0.34}:{}); /* 강도는 어두운 옷차림 */
- if(e.sub==="robber"){
-   /* 후드: 머리 양옆으로 늘어진 천 + 끈 */
-   if(dir!=="back"){
-     px(c,x-17,y-74,7,20,"#1c1c26");px(c,x+10,y-74,7,20,"#1c1c26");
-     px(c,x-15,y-76,30,6,"#26262f");
-     px(c,x-4,y-54+Math.sin(timeNow*6+e.seed)*1.4,3,9,"#3a3a48");
-     px(c,x+2,y-54+Math.cos(timeNow*6+e.seed)*1.4,3,9,"#3a3a48");}
-   /* 복면: 눈 구멍 + 매듭 자락 펄럭임 */
-   if(dir==="front"){
-     px(c,x-15,y-58,30,9,"#14141c");px(c,x-15,y-58,30,2.6,"#2e2e3c");
-     px(c,x-11,y-55.4,7,3.6,"#f2d8c0");px(c,x+4,y-55.4,7,3.6,"#f2d8c0");
-     px(c,x-9.4,y-54.6,3,2.6,"#16100c");px(c,x+5.6,y-54.6,3,2.6,"#16100c");
-   }else if(dir==="back"){
-     px(c,x-15,y-58,30,7,"#14141c");
-     const fl=Math.sin(timeNow*7+e.seed)*2.4;
-     px(c,x+8,y-52,6,13+fl,"#1c1c26");px(c,x+14,y-52,5,10-fl,"#26262f");
-   }else{
-     px(c,x+fx*1-9,y-58,19,9,"#14141c");px(c,x+fx*1-9,y-58,19,2.6,"#2e2e3c");
-     px(c,x+fx*7-3.4,y-55.4,6.4,3.6,"#f2d8c0");
-     px(c,x+fx*7-1.4,y-54.6,2.8,2.6,"#16100c");
-     const fl=Math.sin(timeNow*7+e.seed)*2.4;
-     px(c,x-fx*14-3,y-52,6,12+fl,"#1c1c26");}
-   /* 칼: 평소엔 옆에, 공격하면 휘두르는 궤적 */
-   const kx=x+fx*(20+atk*13),ky=y-36-atk*9;
-   px(c,kx-3.4,ky,7.4,4.6,"#3a2c1c");                       /* 손잡이 */
-   px(c,kx+fx*4-(fx<0?15:0),ky-1.8,15,3.8,"#dfe6ee");      /* 날 */
-   px(c,kx+fx*4-(fx<0?15:0),ky-1.8,15,1.8,"#ffffff");
-   px(c,kx+fx*17-1.8,ky-1.4,3.6,3,"#f4f8fc");               /* 칼끝 */
-   if(atk>0.25)for(let i=0;i<6;i++){const a=-0.9+i*0.34;     /* 베기 궤적 (계단 점) */
-     px(c,x+fx*Math.cos(a)*34-2,y-40+Math.sin(a)*26-2,4.4,4.4,"rgba(230,240,250,"+(0.85-i*0.12)+")");}
-   /* 돈주머니: 도망칠 때 흔들린다 */
-   if(e.fleeT>0){const sw=Math.sin(timeNow*9+e.seed)*4;
-     px(c,x-fx*25-8+sw*0.4,y-40+Math.abs(sw)*0.3,17,19,"#7a9a4a");
-     px(c,x-fx*25-5+sw*0.4,y-45+Math.abs(sw)*0.3,11,7,"#5d7a38");
-     px(c,x-fx*25-2+sw*0.4,y-48+Math.abs(sw)*0.3,5,5,"#8a6234");
-     c.font="bold 12px Galmuri11,sans-serif";c.textAlign="center";c.fillStyle="#fff2c0";
-     c.fillText("₩",x-fx*25+sw*0.4,y-26+Math.abs(sw)*0.3);}
-   /* 벨트 주머니 */
-   px(c,x-13,y-27,9,8,"#2e2e3c");px(c,x+5,y-27,9,8,"#2e2e3c");
- }else{ /* 취객 */
-   /* 붉은 얼굴·코, 반쯤 감긴 눈 */
-   if(dir==="front"){
-     px(c,x-13,y-50,8,6,"rgba(255,90,90,.6)");px(c,x+5,y-50,8,6,"rgba(255,90,90,.6)");
-     px(c,x-2.6,y-52,5.4,5,"rgba(255,110,90,.75)");
-     px(c,x-11,y-57,7,2.4,"#4a3428");px(c,x+4,y-57,7,2.4,"#4a3428");
-     px(c,x-4,y-43,9,2.6,"#8a4a3a");                        /* 벌어진 입 */
-   }else if(dir!=="back"){
-     px(c,x+fx*6-4,y-50,8,6,"rgba(255,90,90,.6)");
-     px(c,x+fx*8-3,y-57,6.4,2.4,"#4a3428");}
-   /* 풀어헤친 넥타이: 흔들린다 */
-   if(dir!=="back"){const sw=Math.sin(timeNow*3.4+e.seed)*3.4;
-     px(c,x-3,y-46,6.4,5,"#8a2f3d");
-     px(c,x-2.6+sw*0.4,y-41,5.4,13,"#a83a4a");
-     px(c,x-3.4+sw,y-29,7,6,"#8a2f3d");}
-   /* 술병: 휘두를 때 궤적, 평소엔 들고 흔들림 */
-   const bx=x+fx*(19+atk*12),by=y-40-atk*10+Math.sin(timeNow*3+e.seed)*1.8;
-   px(c,bx-3.6,by,7.6,14,"#2e7a4a");px(c,bx-1.9,by-6.4,4,7.4,"#2e7a4a");
-   px(c,bx-1.9,by-8.6,4,2.6,"#c9a437");
-   px(c,bx-3.6,by+4.4,7.6,5.4,"#e8f2e4");
-   px(c,bx-2.6,by+1,2,11,"rgba(255,255,255,.4)");
-   if(atk>0.25)for(let i=0;i<5;i++){const a=-0.8+i*0.36;
-     px(c,x+fx*Math.cos(a)*32-2,y-42+Math.sin(a)*24-2,4.2,4.2,"rgba(120,220,160,"+(0.8-i*0.13)+")");}
-   /* 술 거품·딸꾹질 방울 */
-   for(let i=0;i<3;i++){const ph=(timeNow*0.55+i/3+e.seed*0.1)%1;
-     pxEllipse(c,x+fx*12+Math.sin(ph*9+i)*3,y-62-ph*26,3.4+ph*2.4,3+ph*2,"rgba(220,245,255,"+(0.75-ph*0.6)+")",1.8);}
-   /* 휘청일 때 별이 돈다 */
-   if(e.stumbleT>0)for(let i=0;i<3;i++){const a=timeNow*5+i*2.1;
-     px(c,x+Math.cos(a)*15-2.2,y-80+Math.sin(a)*4.4-2.2,4.6,4.6,"#ffd60a");}
-   /* 땀방울 */
-   if(Math.sin(timeNow*1.7+e.seed)>0.55)
-     px(c,x+fx*14,y-64+((timeNow*26+e.seed*10)%12),3.2,4.6,"rgba(170,220,255,.9)");
- }
-}
-
-function drawCityEnemy(c,e){
- const t=e.mtype;
- if(e.sub==="rat")drawRat(c,e);
- else if(e.sub==="pigeon")drawPigeon(c,e);
- else drawCityHuman(c,e);
- const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h;
- const near=dist(e,player)<460;
- const small=(e.sub==="rat"||e.sub==="pigeon");
- /* Pokémon Resonance: 쥐·비둘기 이름표는 겁줘서 덤빌 때만 — 평소엔 라벨이 겹치지 않게 깔끔히 */
- if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
-   if(e.aggro||e.provoked||e.hp<e.maxhp)hpBar(e.x,topY-9,e.hp/e.maxhp,small?30:38,t.col);
-   if(small&&!(e.aggro||e.provoked))return;
-   c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
-   const label=t.name+((e.aggro||e.provoked)?" !":""),tw=c.measureText(label).width;
-   const lx2=clampLabelX(e.x,tw/2+5);
-   px(c,lx2-tw/2-5,topY-26,tw+10,15,e.aggro?"rgba(60,8,16,.85)":"rgba(8,10,20,.75)");
-   c.fillStyle=e.aggro?"#ffb3b3":t.col;c.fillText(label,lx2,topY-14.5);});
-}
 function hpBar(x,y,ratio,w,col){
  px(ctx,x-w/2-1.6,y-1.6,w+3.2,8.2,"rgba(6,8,18,.82)");
  const seg=Math.max(0,Math.round(w/5*clamp(ratio,0,1)));
@@ -2252,7 +1776,7 @@ function drawShowerFx(x,y,prog){
    px(ctx,x+26,y-70,4,12,"#fff6c9");px(ctx,x+22,y-66,12,4,"#fff6c9");}
 }
 function sitPose(x,y,face,standX,standY,label){
- if(player.pose||player.inCar||player.dead)return;
+ if(player.pose||player.dead)return;
  player.pose={type:"sit",x:x,y:y,face:face,standX:standX,standY:standY,
    fromX:player.x,fromY:player.y,t:0,prog:0,leaving:false,healed:0,label:label||"앉았다"};
  player.face=face;player._dir=face<-0.6?"back":"front";player.vx=player.vy=0;player.moving=false;
@@ -2285,7 +1809,6 @@ function updatePose(dt,il){
    if(!p.leaving&&p.prog>=1){ /* 앉아 있는 동안 조금씩 회복 */
      if(p.healed<26){const h=Math.min(dt*1.9,26-p.healed);p.healed+=h;
        player.hp=Math.min(player.maxhp,player.hp+h);}
-     player.st=clamp(player.st+dt*10,0,100);
      player.mp=Math.min(player.maxmp,player.mp+dt*1.3);
      if((p.fxT=(p.fxT||0)+dt)>2.6){p.fxT=0;
        floater(player.x,player.y-84,"💤 휴식 중","#a7f3c9");}}
@@ -2298,12 +1821,11 @@ function updatePose(dt,il){
    if(p.leaving){player.x=p.standX+(p.x-p.standX)*e;player.y=p.standY+(p.y-p.standY)*e;}
    else{player.x=p.fromX+(p.x-p.fromX)*e;player.y=p.fromY+(p.y-p.fromY)*e;}
    if(!p.leaving){
-     player.clean=clamp(player.clean+dt*34,0,100);
-     player.st=clamp(player.st+dt*26,0,100);
      player.hp=Math.min(player.maxhp,player.hp+dt*4.5);
+     player.mp=Math.min(player.maxmp,player.mp+dt*3);
      if(p.t>3.4){p.leaving=true;showerCool=timeNow+30;
-       floater(player.x,player.y-96,"🚿 개운하다! 청결 100","#bfe6f5");
-       toast("🚿 <b>샤워 완료.</b> 청결 <b>100</b> · 기력 회복",3200);
+       floater(player.x,player.y-96,"🚿 개운하다! 체력 회복","#bfe6f5");
+       toast("🚿 <b>샤워 완료.</b> 체력·마력 회복",3200);
        beep(1175,.16,"triangle",.045);updateHUD();saveGame(false);}}
    if(p.leaving&&p.prog<=0){player.x=p.standX;player.y=p.standY;player.pose=null;return false;}
    return true;
@@ -2317,9 +1839,8 @@ function updatePose(dt,il){
        toast("🌙 잠에서 깼다");return true;}
      if(p.t>3.0&&!p.applied){p.applied=true;$("fade").classList.add("on");
        timeOffsetH=(timeOffsetH+6)%24;_phaseCache=null;
-       player.hp=player.maxhp;player.mp=player.maxmp;player.st=100;
-       player.clean=clamp(player.clean-8,0,100);
-       p.msg="🌙 <b>6시간 푹 잤다.</b> "+p.before+" → <b>"+gameClockStr()+"</b> ("+hourPhase().label+")<br>체력·마력·기력이 가득 찼다";}
+       player.hp=player.maxhp;player.mp=player.maxmp;
+       p.msg="🌙 <b>6시간 푹 잤다.</b> "+p.before+" → <b>"+gameClockStr()+"</b> ("+hourPhase().label+")<br>체력·마력이 가득 찼다";}
      if(p.t>4.0){$("fade").classList.remove("on");p.leaving=true;
        if(p.msg)toast(p.msg,5200);updateHUD();saveGame(true);}
    }else{
@@ -2340,15 +1861,8 @@ function drawCitizenLife(c){
  if(seated)drawSitting(c,NPC_SHEETS[c.sprite],c.x,c.y+18,Math.PI/2,1,c.hurtT);
  else drawHuman(c,c.x,c.y+dy,c.face,c.walk,Math.hypot(c.vx,c.vy)>8,0,c.hurtT);
  const dir=entDir(c,c.face),fx=dir==="left"?-1:1;
- /* 비 오면 우산 */
- if(weather==="rain"&&c.umbrella&&!seated){
-   const uy=c.y-82+Math.sin(c.walk*1.4)*1.4;
-   px(ctx,c.x-27,uy,54,4.4,c.umbCol);px(ctx,c.x-21,uy-4.4,42,4.4,c.umbCol);
-   px(ctx,c.x-12,uy-8.4,24,4.4,shade(c.umbCol,26));
-   px(ctx,c.x-1.6,uy-12,3.4,5,"#333");
-   px(ctx,c.x+fx*10-1.4,uy+3,3,26,"#4a4038");}
  /* 휴대폰: 대화·촬영·휴대폰 행동 중 */
- const onPhone=c.act&&(c.act.type==="phone"||c.act.type==="watch"||c.act.type==="bench");
+ const onPhone=c.act&&(c.act.type==="phone"||c.act.type==="bench");
  if(onPhone){
    const pxp=c.x+fx*11,pyp=c.y-36+dy;
    px(ctx,pxp-4,pyp,8,13,"#16161e");px(ctx,pxp-2.6,pyp+1.6,5.4,9,"#bfe3ff");
@@ -2366,7 +1880,7 @@ function drawCitizenLife(c){
  if(c.npcName){
    ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.textAlign="center";
    const label=c.npcName,tw=ctx.measureText(label).width;
-   const topY=c.y-(seated?82:92)-(weather==="rain"&&c.umbrella?14:0);
+   const topY=c.y-(seated?82:92);
    px(ctx,c.x-tw/2-6,topY,tw+12,16,"rgba(30,10,26,.78)");
    px(ctx,c.x-tw/2-6,topY,tw+12,BLOCK,"#ffd60a");
    ctx.fillStyle="#fff3c4";ctx.fillText(label,c.x,topY+12);}
@@ -2468,7 +1982,6 @@ function drawMap(){
  for(let i=0;i<6;i++){ctx.fillRect(884,276+i*22,84,13);ctx.fillRect(1632,276+i*22,84,13);}
  /* 광장 남북 연결 보도 */
  texFill(940,410,720,130,"stone");texFill(940,1520,720,130,"stone");
- drawParkingBays(vx,vy,vw,vh);
  drawGroundDetail(vx,vy,vw,vh);
  drawGwanghwamun();
  /* 포켓몬 스팟은 깊이 정렬 단계에서 그린다 (동상·나무에 가려지지 않게) */
@@ -2817,18 +2330,6 @@ function drawDistricts(vx,vy,vw,vh){
  roadV(1180,5720,240,480);roadV(4406,5720,160,480,true);roadV(6730,5720,150,480);
  districtLabel(3800,5860,"한 강","#7fd0ff");
  districtLabel(2600,5608,"한강공원","#a8dc8a");
-}
-function drawParkingBays(vx,vy,vw,vh){ /* 아스팔트 주차칸 + 흰 주차선 + P 표시 */
- for(const b of PARKING_BAYS){
-  if(b[0]+b[2]<vx||b[0]>vx+vw||b[1]+b[3]<vy||b[1]>vy+vh)continue;
-  texFill(b[0],b[1],b[2],b[3],"asphalt");
-  px(ctx,b[0],b[1],b[2],5,"#cfc7b2");px(ctx,b[0],b[1]+b[3]-5,b[2],5,"#b8b09a");
-  ctx.fillStyle="rgba(255,255,255,.85)";
-  ctx.fillRect(b[0]+5,b[1]+5,b[2]-10,4);ctx.fillRect(b[0]+5,b[1]+b[3]-9,b[2]-10,4);
-  ctx.fillRect(b[0]+5,b[1]+5,4,b[3]-10);ctx.fillRect(b[0]+b[2]-9,b[1]+5,4,b[3]-10);
-  ctx.font="bold 15px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle="#7fd0ff";
-  ctx.fillText("P",b[0]+b[2]/2,b[1]+20);
- }
 }
 function drawFountain(cx,cy){
  pxEllipse(ctx,cx,cy+8,104,54,"rgba(20,26,18,.25)",4);
@@ -3200,185 +2701,6 @@ function drawBuilding(b){
  }
 }
 /* ---------- 자동차 ---------- */
-function drawBus(c){
- ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle+Math.PI/2);
- const w=c.w,h=c.h,col=c.dead?"#3a3a3a":c.color,colD=shade(col,-44),colL=shade(col,34);
- px(ctx,-w/2+5,-h/2+8,w,h,"rgba(14,18,14,.34)");
- [[-w/2-3,-h/2+16],[w/2-5,-h/2+16],[-w/2-3,h/2-30],[w/2-5,h/2-30]].forEach(p=>{
-   px(ctx,p[0],p[1],8.4,17,"#14161c");px(ctx,p[0]+2,p[1]+5,4.4,7,"#8d939e");});
- /* 차체: 길고 네모난 버스 몸통 */
- px(ctx,-w/2+4,-h/2,w-8,8,col);px(ctx,-w/2,-h/2+7,w,h-14,col);
- px(ctx,-w/2+4,h/2-8,w-8,8,colD);
- px(ctx,-w/2,-h/2+7,4.6,h-14,colD);px(ctx,w/2-4.6,-h/2+7,4.6,h-14,colD);
- /* 앞유리·행선지판 */
- px(ctx,-w/2+6,-h/2+9,w-12,15,"#1f2c3a");
- px(ctx,-w/2+9,-h/2+11,14,11,"#7fb3d5");px(ctx,w/2-17,-h/2+11,8,11,"#5d8fb5");
- px(ctx,-13,-h/2+1,26,7,"#14161c");
- ctx.fillStyle="#ffd60a";ctx.font="bold 6.4px Galmuri11,sans-serif";ctx.textAlign="center";
- ctx.fillText(String(c.route||402),0,-h/2+6.6);
- /* 옆 창문 줄 + 출입문 */
- for(let i=0;i<6;i++){const wy=-h/2+32+i*15.4;
-   px(ctx,-w/2+1.6,wy,5,11,"#2a3c4e");px(ctx,w/2-6.6,wy,5,11,"#2a3c4e");
-   px(ctx,-w/2+1.6,wy,5,3,"#7fb3d5");px(ctx,w/2-6.6,wy,5,3,"#7fb3d5");}
- px(ctx,w/2-7,-h/2+26,5.4,20,"#1f2c3a"); /* 앞문 */
- /* 지붕: 흰색 + 에어컨 포드 */
- px(ctx,-w/2+7,-h/2+28,w-14,h-52,"#eef0f4");
- px(ctx,-w/2+7,-h/2+28,w-14,5,colL);
- px(ctx,-13,-h/2+40,26,20,"#c9ccd4");px(ctx,-13,-h/2+40,26,4,"#aab0ba");
- px(ctx,-13,h/2-46,26,20,"#c9ccd4");px(ctx,-13,h/2-46,26,4,"#aab0ba");
- /* 뒷유리 */
- px(ctx,-w/2+7,h/2-22,w-14,12,"#1f2c3a");px(ctx,-w/2+10,h/2-20,12,8,"#5d8fb5");
- /* 헤드라이트·브레이크등 */
- px(ctx,-w/2+4,-h/2-2.4,12,5.4,"#ffeeb0");px(ctx,w/2-16,-h/2-2.4,12,5.4,"#ffeeb0");
- if(c.braking&&!c.dead){ctx.globalAlpha=0.45;px(ctx,-w/2+1,h/2-6,17,9,"#ff2233");
-   px(ctx,w/2-18,h/2-6,17,9,"#ff2233");ctx.globalAlpha=1;}
- px(ctx,-w/2+4,h/2-3,12,5.4,c.braking?"#ff2233":"#c22f3d");
- px(ctx,w/2-16,h/2-3,12,5.4,c.braking?"#ff2233":"#c22f3d");
- px(ctx,-8,h/2-3.4,16,4.4,"#eef0f4");
- if(c===player.inCar){ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;
-   ctx.setLineDash([8,6]);ctx.strokeRect(-w/2-6,-h/2-6,w+12,h+12);ctx.setLineDash([]);}
- /* 지붕 글자는 화면 기준으로 읽히게 */
- ctx.save();ctx.rotate(-Math.PI/2); /* 지붕 글자는 버스 길이 방향으로 — 폭보다 길어 잘리지 않는다 */
- ctx.fillStyle=colD;ctx.font="bold 12.5px Galmuri11,sans-serif";ctx.textAlign="center";
- ctx.fillText("버스 "+(c.route||402),0,4.6);ctx.restore();
- ctx.restore();
- if(nightFactor()>0.3&&!c.dead){
-   const fx=Math.cos(c.angle),fy=Math.sin(c.angle);
-   for(let i=0;i<9;i++){const d=76+i*13,spread=12+i*4.4;
-     ctx.globalAlpha=0.16-i*0.015;
-     px(ctx,c.x+fx*d-spread/2,c.y+fy*d-4,spread,8,"#fff0b4");}
-   ctx.globalAlpha=1;}
-}
-function drawSuperCar(c){
- const m=superModel(c),w=c.w,h=c.h;
- ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle+Math.PI/2);
- const col=c.dead?"#3a3a3a":c.color,colD=shade(col,-46),colL=shade(col,30);
- if(!c.dead){ctx.globalAlpha=0.30;px(ctx,-w/2-7,-h/2+4,w+14,h-2,m.glow);ctx.globalAlpha=1;} /* 언더글로우 */
- px(ctx,-w/2+6,-h/2+9,w,h,"rgba(14,18,14,.36)"); /* 그림자 */
- /* 넓은 뒷타이어·앞타이어 */
- [[-w/2-4,-h/2+13,9,17],[w/2-5,-h/2+13,9,17],[-w/2-5,h/2-30,11,20],[w/2-6,h/2-30,11,20]].forEach(p=>{
-   px(ctx,p[0],p[1],p[2],p[3],"#101216");px(ctx,p[0]+2,p[1]+4,p[2]-4,p[3]-8,m.accent);});
- /* 쐐기형 차체: 좁은 앞코 → 넓은 뒤 */
- px(ctx,-13,-h/2,26,7,col);
- px(ctx,-19,-h/2+6,38,9,col);
- px(ctx,-w/2+2,-h/2+14,w-4,16,col);
- px(ctx,-w/2,-h/2+29,w,h-42,col);
- px(ctx,-w/2+2,h/2-14,w-4,9,col);
- px(ctx,-w/2+6,h/2-6,w-12,6,colD);
- px(ctx,-w/2,-h/2+29,5,h-42,colD);px(ctx,w/2-5,-h/2+29,5,h-42,colD);
- px(ctx,-13,-h/2+2,26,3.4,colL);
- /* 레이싱 스트라이프 */
- if(!c.dead){px(ctx,-7,-h/2+2,5.4,h-12,m.stripe);px(ctx,1.6,-h/2+2,5.4,h-12,m.stripe);}
- /* 앞 범퍼·흡기구·각진 헤드라이트 */
- px(ctx,-19,-h/2+10,38,5,"#14161c");
- px(ctx,-w/2+3,-h/2+8,13,5,"#fff3c4");px(ctx,w/2-16,-h/2+8,13,5,"#fff3c4");
- px(ctx,-w/2+3,-h/2+13,9,3.4,m.accent);px(ctx,w/2-12,-h/2+13,9,3.4,m.accent);
- /* 검은 캐노피(물방울형 계단) */
- px(ctx,-16,-h/2+30,32,10,"#141c26");
- px(ctx,-19,-h/2+39,38,20,"#18222e");
- px(ctx,-16,-h/2+58,32,10,"#141c26");
- px(ctx,-13,-h/2+34,11,20,"#5d87a8");px(ctx,4,-h/2+34,6,20,"#41617e");
- /* 옆 흡기구·미러 */
- px(ctx,-w/2+1,-2,6,22,"#101216");px(ctx,w/2-7,-2,6,22,"#101216");
- px(ctx,-w/2-5,-h/2+34,6,8,colD);px(ctx,w/2-1,-h/2+34,6,8,colD);
- /* 엔진 커버 루버 */
- for(let i=0;i<3;i++)px(ctx,-15,h/2-34+i*7,30,3.4,colD);
- /* 리어 윙 스포일러 */
- px(ctx,-16,h/2-17,5,10,"#14161c");px(ctx,11,h/2-17,5,10,"#14161c");
- px(ctx,-w/2-4,h/2-11,w+8,8,"#14161c");
- px(ctx,-w/2-4,h/2-11,w+8,3,m.accent);
- px(ctx,-w/2-4,h/2-14,5,11,colD);px(ctx,w/2-1,h/2-14,5,11,colD);
- /* 테일라이트 바·디퓨저·배기 */
- if(c.braking&&!c.dead){ctx.globalAlpha=0.45;px(ctx,-w/2,h/2-5,w,8,"#ff2233");ctx.globalAlpha=1;}
- px(ctx,-w/2+3,h/2-3.4,w-6,4.4,c.braking?"#ff2233":"#c22f3d");
- for(let i=0;i<4;i++)px(ctx,-14+i*8,h/2-1,4.4,3.4,"#565d6a");
- if(c===player.inCar){ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;
-   ctx.setLineDash([8,6]);ctx.strokeRect(-w/2-7,-h/2-6,w+14,h+14);ctx.setLineDash([]);}
- ctx.restore();
- if(!c.dead&&c!==player.inCar&&dist(c,player)<210){ /* 가까이 가면 모델명 표시 */
-   ctx.font="bold 12.5px Galmuri11,sans-serif";ctx.textAlign="center";
-   const tw=ctx.measureText("🏎 "+m.name).width;
-   px(ctx,c.x-tw/2-7,c.y-h/2-34,tw+14,21,"rgba(8,6,20,.8)");
-   px(ctx,c.x-tw/2-7,c.y-h/2-34,tw+14,3,m.glow);
-   ctx.fillStyle="#fff";ctx.fillText("🏎 "+m.name,c.x,c.y-h/2-19);}
- if(nightFactor()>0.3&&!c.dead){
-   const fx=Math.cos(c.angle),fy=Math.sin(c.angle);
-   for(let i=0;i<10;i++){const d=58+i*14,spread=11+i*4.6;
-     ctx.globalAlpha=0.15-i*0.014;
-     px(ctx,c.x+fx*d-spread/2,c.y+fy*d-4,spread,8,"#fff0b4");}
-   ctx.globalAlpha=1;}
-}
-function drawCar(c){
- if(c.kind==="bus"){drawBus(c);return;}
- if(c.kind==="super"){drawSuperCar(c);return;}
- ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle+Math.PI/2);
- const w=c.w,h=c.h,col=c.dead?"#3a3a3a":c.color,colD=shade(col,-44),colL=shade(col,30);
- px(ctx,-w/2+5,-h/2+8,w,h,"rgba(14,18,14,.34)"); /* 그림자 */
- /* 바퀴 */
- [[-w/2-3.4,-h/2+11],[w/2-4.6,-h/2+11],[-w/2-3.4,h/2-26],[w/2-4.6,h/2-26]].forEach(p=>{
-   px(ctx,p[0],p[1],8.4,16,"#14161c");px(ctx,p[0]+2,p[1]+4.6,4.4,6.4,"#8d939e");});
- /* 차체: 모서리를 계단으로 깎은 네모 픽셀 */
- px(ctx,-w/2+5,-h/2,w-10,7,col);
- px(ctx,-w/2+2,-h/2+6,w-4,9,col);
- px(ctx,-w/2,-h/2+14,w,h-26,col);
- px(ctx,-w/2+2,h/2-13,w-4,8,col);
- px(ctx,-w/2+6,h/2-6,w-12,6,colD);
- px(ctx,-w/2,-h/2+14,4.6,h-26,colD);px(ctx,w/2-4.6,-h/2+14,4.6,h-26,colD);
- px(ctx,-w/2+5,-h/2+2,w-10,3.4,colL);
- /* 보닛·트렁크 라인 */
- px(ctx,-w/2+7,-h/2+24,w-14,2.8,colD);
- px(ctx,-w/2+7,h/2-24,w-14,2.8,colD);
- /* 앞유리·지붕·뒷유리 */
- px(ctx,-w/2+6,-h/2+27,w-12,15,"#1f2c3a");
- px(ctx,-w/2+9,-h/2+29,13,11,"#7fb3d5");px(ctx,-w/2+24,-h/2+29,7,11,"#5d8fb5");
- px(ctx,-w/2+5,-13,w-10,30,colL); /* 지붕 */
- px(ctx,-w/2+5,-13,w-10,4.4,shade(col,52));
- px(ctx,-w/2+6,18,w-12,12,"#1f2c3a");
- px(ctx,-w/2+9,20,11,8,"#5d8fb5");
- /* 문 라인·손잡이·휠아치 */
- px(ctx,-w/2+1.4,-2,3.2,h*0.34,colD);px(ctx,w/2-4.6,-2,3.2,h*0.34,colD);
- px(ctx,-w/2+5.4,4,6,3,"#2e3440");px(ctx,w/2-11.4,4,6,3,"#2e3440");
- px(ctx,-w/2+5.4,20,6,3,"#2e3440");px(ctx,w/2-11.4,20,6,3,"#2e3440");
- [[-w/2+1,-h/2+9],[w/2-9,-h/2+9],[-w/2+1,h/2-28],[w/2-9,h/2-28]].forEach(p=>{
-   px(ctx,p[0],p[1],8,4,colD);});
- px(ctx,-w/2+8,-12,3,28,shade(col,44));px(ctx,w/2-11,-12,3,28,shade(col,44)); /* 루프 레일 빛 */
- /* 옆유리·문·손잡이·미러 */
- px(ctx,-w/2+1.4,-11,3.6,26,"#2a3c4e");px(ctx,w/2-5,-11,3.6,26,"#2a3c4e");
- px(ctx,-w/2+1.4,2,3.6,2.6,colD);px(ctx,w/2-5,2,3.6,2.6,colD);
- px(ctx,-w/2-4.6,-h/2+26,5.4,8,colD);px(ctx,w/2-0.8,-h/2+26,5.4,8,colD);
- /* 헤드라이트·그릴·테일라이트 */
- px(ctx,-w/2+4,-h/2-2.4,12,5.4,"#ffeeb0");px(ctx,w/2-16,-h/2-2.4,12,5.4,"#ffeeb0");
- px(ctx,-9,-h/2-1.6,18,4.4,"#22262e");
- for(let i=0;i<4;i++)px(ctx,-7+i*4.6,-h/2-1.6,2.2,4.4,"#565d6a");
- if(c.braking&&!c.dead){ctx.globalAlpha=0.45;px(ctx,-w/2+1,h/2-6,17,9,"#ff2233");
-   px(ctx,w/2-18,h/2-6,17,9,"#ff2233");ctx.globalAlpha=1;}
- px(ctx,-w/2+4,h/2-2.6,12,5,c.braking?"#ff2233":"#c22f3d");
- px(ctx,w/2-16,h/2-2.6,12,5,c.braking?"#ff2233":"#c22f3d");
- px(ctx,-8,h/2-3,16,4.4,"#eef0f4"); /* 번호판 */
- if(c.taxi&&!c.police){ /* 지붕 택시 표지: 화면 기준으로 읽히게 */
-   ctx.save();ctx.rotate(-(c.angle+Math.PI/2));
-   px(ctx,-15,-9,30,18,"#fff7d6");px(ctx,-15,-9,30,3.4,"#f59e0b");px(ctx,-15,5.6,30,3.4,"#f59e0b");
-   ctx.fillStyle="#7a4a00";ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";
-   ctx.fillText("택시",0,4);ctx.restore();}
- if(c.kind==="amb"){
-   px(ctx,-w/2,-6,w,21,"#ffffff");
-   px(ctx,-w/2,-6,w,3.4,"#c22f3d");px(ctx,-w/2,11.6,w,3.4,"#c22f3d");
-   px(ctx,-3,-3,6,15,"#e02b3c");px(ctx,-8,1.6,16,6,"#e02b3c"); /* 적십자 */
-   const f2=Math.floor(timeNow*7)%2;
-   px(ctx,-14,-24,13,9,f2?"#ff2244":"#7d1020");px(ctx,1,-24,13,9,f2?"#7d1020":"#ff5566");
-   if(f2){ctx.globalAlpha=0.30;px(ctx,-34,-34,68,22,"#ff2244");ctx.globalAlpha=1;}
- }
- if(c===player.inCar){ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;
-   ctx.setLineDash([8,6]);ctx.strokeRect(-w/2-6,-h/2-6,w+12,h+12);ctx.setLineDash([]);}
- ctx.restore();
- if(nightFactor()>0.3&&!c.dead){
-   const fx=Math.cos(c.angle),fy=Math.sin(c.angle);
-   for(let i=0;i<9;i++){const d=52+i*13,spread=10+i*4.4;
-     ctx.globalAlpha=0.16-i*0.015;
-     px(ctx,c.x+fx*d-spread/2-fy*0,c.y+fy*d-4,spread,8,"#fff0b4");}
-   ctx.globalAlpha=1;}
-}
-/* ---------- 나무·가로등·소품 ---------- */
 function drawShrub(x,y,r,seed){
  pxShadow(ctx,x,y+r*0.30,r*0.95);
  const cols=["#348a4b","#43a158","#59b96a","#78cf7f","#a6e59c"];
@@ -3562,19 +2884,15 @@ function drawProp(p){
  ctx.restore();
 }
 
-/* ================= 현실 시설 (음식점 노점·버스·지하철·벤치 등) ================= */
+/* ================= 도시 시설 (지하철·버스 정류장·벤치·신호등) ================= */
 const FACILITIES=[
  {type:"subway",x:548,y:1120,w:92,h:118,name:"광화문역 2번 출구",exit:"2"},
  {type:"subway",x:1960,y:1120,w:92,h:118,name:"광화문역 7번 출구",exit:"7"},
  {type:"bus",x:524,y:512,w:116,h:66,name:"세종문화회관 정류장",pair:1},
  {type:"bus",x:1960,y:1612,w:116,h:66,name:"광화문 도서관 정류장",pair:0},
- {type:"stall",x:988,y:1564,w:128,h:76,name:"🍢 광장 떡볶이",price:4500,heal:32,kind:"tteok"},
  {type:"bench",x:1002,y:694,w:76,h:30},{type:"bench",x:1522,y:694,w:76,h:30},
  {type:"bench",x:1002,y:1204,w:76,h:30},{type:"bench",x:1522,y:1204,w:76,h:30},
  {type:"bench",x:552,y:918,w:76,h:30},{type:"bench",x:1972,y:918,w:76,h:30},
- {type:"trash",x:1092,y:700,w:24,h:32},{type:"trash",x:1492,y:700,w:24,h:32},
- {type:"trash",x:1092,y:1210,w:24,h:32},{type:"trash",x:1492,y:1210,w:24,h:32},
- {type:"trash",x:656,y:1140,w:24,h:32},{type:"trash",x:1920,y:1140,w:24,h:32},
  {type:"traffic",x:640,y:384,w:16,h:16,arm:1,axis:"ns"},{type:"traffic",x:944,y:384,w:16,h:16,arm:-1,axis:"ns"},
  {type:"traffic",x:1624,y:384,w:16,h:16,arm:1,axis:"ns"},{type:"traffic",x:1928,y:384,w:16,h:16,arm:-1,axis:"ns"},
  {type:"traffic",x:640,y:1620,w:16,h:16,arm:1,axis:"ns"},{type:"traffic",x:944,y:1620,w:16,h:16,arm:-1,axis:"ns"},
@@ -3588,14 +2906,9 @@ const FACILITIES=[
  {type:"subway",x:3400,y:3300,w:92,h:118,name:"명동역 6번 출구",exit:"6",station:"명동역"},
  {type:"bus",x:1980,y:2920,w:116,h:66,name:"시청 정류장",pair:3},
  {type:"bus",x:2920,y:1986,w:116,h:66,name:"종로 정류장",pair:2},
- {type:"stall",x:4020,y:3412,w:128,h:76,name:"🍢 명동 길거리음식",price:5000,heal:36,kind:"tteok"},
- {type:"stall",x:4520,y:3980,w:128,h:76,name:"🐟 명동 붕어빵",price:3500,heal:22,kind:"fish"},
- {type:"stall",x:2380,y:3400,w:128,h:76,name:"🌸 남대문 꽃시장",price:5000,heal:0,kind:"flower"},
  {type:"bench",x:1052,y:2620,w:76,h:30},{type:"bench",x:1472,y:2620,w:76,h:30},
  {type:"bench",x:2820,y:2210,w:76,h:30},{type:"bench",x:3720,y:2520,w:76,h:30},
  {type:"bench",x:4620,y:2210,w:76,h:30},{type:"bench",x:4180,y:3422,w:76,h:30},
- {type:"trash",x:1160,y:2630,w:24,h:32},{type:"trash",x:2920,y:2220,w:24,h:32},
- {type:"trash",x:3820,y:2530,w:24,h:32},{type:"trash",x:4280,y:3430,w:24,h:32},
  {type:"planter",x:1162,y:2560,w:64,h:36},{type:"planter",x:1374,y:2560,w:64,h:36},
  {type:"sign",x:2400,y:1642,w:14,h:14,label:"종로"},{type:"sign",x:3460,y:3328,w:14,h:14,label:"명동"},
  {type:"sign",x:1936,y:2388,w:14,h:14,label:"시청"},{type:"sign",x:2400,y:2168,w:14,h:14,label:"청계천"},
@@ -3604,15 +2917,9 @@ const FACILITIES=[
  {type:"subway",x:830,y:4850,w:92,h:118,name:"서울역 1번 출구",exit:"1",station:"서울역"},
  {type:"bus",x:5520,y:1990,w:116,h:66,name:"동대문 정류장",pair:5},
  {type:"bus",x:2050,y:5650,w:116,h:66,name:"한강공원 정류장",pair:4},
- {type:"stall",x:6000,y:1060,w:128,h:76,name:"🍢 대학로 떡볶이",price:4500,heal:32,kind:"tteok"},
- {type:"stall",x:6050,y:2860,w:128,h:76,name:"🥟 광장시장 먹거리",price:6000,heal:42,kind:"tteok"},
- {type:"stall",x:2850,y:5450,w:128,h:76,name:"🍢 남산 길거리음식",price:5500,heal:36,kind:"tteok"},
- {type:"stall",x:2500,y:5650,w:128,h:76,name:"🍜 한강 라면",price:5000,heal:34,kind:"tteok"},
  {type:"bench",x:6350,y:1080,w:76,h:30},{type:"bench",x:6350,y:2880,w:76,h:30},
  {type:"bench",x:3300,y:5450,w:76,h:30},{type:"bench",x:3200,y:5660,w:76,h:30},
  {type:"bench",x:470,y:5120,w:76,h:30},{type:"bench",x:6350,y:5120,w:76,h:30},
- {type:"trash",x:6450,y:1090,w:24,h:32},{type:"trash",x:6450,y:2890,w:24,h:32},
- {type:"trash",x:3400,y:5460,w:24,h:32},{type:"trash",x:3300,y:5670,w:24,h:32},
  {type:"sign",x:5982,y:428,w:14,h:14,label:"대학로"},{type:"sign",x:5982,y:2028,w:14,h:14,label:"동대문"},
  {type:"sign",x:5982,y:3328,w:14,h:14,label:"을지로"},{type:"sign",x:820,y:4806,w:14,h:14,label:"서울역"},
  {type:"sign",x:3336,y:4806,w:14,h:14,label:"남산공원"},{type:"sign",x:3336,y:5748,w:14,h:14,label:"한강공원"}
@@ -3655,13 +2962,10 @@ EXP_VX_E.forEach((vx,i)=>{EXP_HY_E.forEach((hy,j)=>{if((i+j)%2===0)
 EXP_VX_S.forEach((vx,i)=>EXP_HY_S.forEach((hy,j)=>{if((i+j)%2===0)
   FACILITIES.push({type:"traffic",x:vx-154,y:hy-150,w:16,h:16,arm:1,axis:"ns"},
                   {type:"traffic",x:vx+138,y:hy+134,w:16,h:16,arm:-1,axis:"ew"});}));
-/* 공원 벤치·쓰레기통 */
+/* 공원 벤치 */
 EXP_PARKS.forEach(pk=>{const cx=(pk.x0+pk.x1)/2,cy=(pk.y0+pk.y1)/2;
  FACILITIES.push({type:"bench",x:cx-90,y:cy-15,w:76,h:30},
-                 {type:"bench",x:cx+20,y:cy-15,w:76,h:30},
-                 {type:"trash",x:cx+110,y:cy-16,w:24,h:32});});
-/* Pokémon Resonance: 쓰레기통은 거리에서 정리 (말풍선·라벨 혼잡 제거) */
-for(let i=FACILITIES.length-1;i>=0;i--)if(FACILITIES[i].type==="trash")FACILITIES.splice(i,1);
+                 {type:"bench",x:cx+20,y:cy-15,w:76,h:30});});
 const FAC_SOLIDS=FACILITIES.filter(f=>f.type!=="sign").map(f=>{
  if(f.type==="traffic")return{x:f.x,y:f.y,w:16,h:16};
  if(f.type==="bus")return{x:f.x,y:f.y,w:f.w,h:26};
@@ -3729,56 +3033,12 @@ function drawFacility(f){
    ctx.fillStyle="#fff";ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
    ctx.fillText("버스",x+w-1,y-58);ctx.font="bold 10px Galmuri11,sans-serif";
    ctx.fillText("정류장",x+w-1,y-46);
- }else if(f.type==="stall"){
-   pxShadow(ctx,x+w/2,y+h+4,w*0.54);
-   /* 수레 몸통·바퀴 */
-   px(ctx,x+8,y+34,w-16,h-34,"#7a4a34");
-   px(ctx,x+8,y+34,w-16,7,"#96603f");
-   pxEllipse(ctx,x+26,y+h-2,11,11,"#26262f",3.4);pxEllipse(ctx,x+w-26,y+h-2,11,11,"#26262f",3.4);
-   pxEllipse(ctx,x+26,y+h-2,4.4,4.4,"#8d939e",2.4);pxEllipse(ctx,x+w-26,y+h-2,4.4,4.4,"#8d939e",2.4);
-   /* 진열대 */
-   px(ctx,x+12,y+40,w-24,20,"#c9ccd4");
-   if(f.kind==="tteok"){
-     px(ctx,x+16,y+43,52,14,"#8a8f9a");px(ctx,x+19,y+45,46,10,"#c22f3d");
-     for(let i=0;i<9;i++)px(ctx,x+21+i*5,y+47+(i%2)*4,4.4,3.6,"#e8dcc0");
-     px(ctx,x+72,y+43,40,14,"#8a8f9a");
-     for(let i=0;i<6;i++)px(ctx,x+75+i*6,y+46+(i%2)*4,5,4.4,"#e0aa4e"); /* 튀김 */
-   }else if(f.kind==="fish"){
-     px(ctx,x+16,y+43,58,14,"#4a4e57");
-     for(let i=0;i<4;i++){px(ctx,x+20+i*14,y+46,11,8,"#d8a85e");
-       px(ctx,x+27+i*14,y+48,3,3,"#8a6234");}
-     px(ctx,x+78,y+43,34,14,"#8a8f9a");
-     for(let i=0;i<4;i++)px(ctx,x+81+i*8,y+47,6.4,6,"#e8c88a");
-   }else{
-     for(let i=0;i<6;i++){const bx=x+17+i*17;
-       px(ctx,bx,y+48,11,11,["#5b84b8","#c94f6d","#7a5aa8"][i%3]);
-       for(let j=0;j<4;j++)px(ctx,bx-2+j*4.4,y+40+(j%2)*3,5,6,["#ff8fab","#ffd60a","#fff","#c084fc"][(i+j)%4]);
-       px(ctx,bx+3,y+44,3,6,"#4d8a3f");}
-   }
-   /* 김 */
-   if(f.kind!=="flower")for(let i=0;i<5;i++){const ph=(timeNow*0.7+i/5)%1;
-     ctx.globalAlpha=(1-ph)*0.55;px(ctx,x+26+i*18+Math.sin(timeNow*3+i)*3,y+34-ph*22,5,5,"#ffffff");}
-   ctx.globalAlpha=1;
-   /* 줄무늬 천막·간판 */
-   [x+6,x+w-12].forEach(pxx=>px(ctx,pxx,y+8,5.4,30,"#5d4230"));
-   for(let i=0;i<8;i++)px(ctx,x+i*(w/8),y,w/8,13,i%2?"#f2ede2":"#c22f3d");
-   for(let i=0;i<8;i++)px(ctx,x+i*(w/8),y+13,w/8,5,i%2?"#c22f3d":"#f2ede2");
-   px(ctx,x+14,y+20,w-28,17,"#fff7e0");px(ctx,x+14,y+20,w-28,3,"#c22f3d");
-   ctx.fillStyle="#7a1f28";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";
-   ctx.fillText(f.name+" "+f.price.toLocaleString()+"원",x+w/2,y+33.4);
  }else if(f.type==="bench"){
    pxShadow(ctx,x+w/2,y+h+3,w*0.5);
    px(ctx,x,y,w,7,"#96603f");px(ctx,x,y+9,w,6,"#8a6234"); /* 등받이 */
    for(let i=0;i<6;i++)px(ctx,x+4+i*(w-8)/5,y,3.4,15,"rgba(70,46,24,.5)");
    px(ctx,x-2,y+17,w+4,7,"#a97c46");px(ctx,x-2,y+24,w+4,3.4,"#7d5a2e"); /* 앉는 판 */
    px(ctx,x+5,y+24,6,11,"#33333d");px(ctx,x+w-11,y+24,6,11,"#33333d");
- }else if(f.type==="trash"){
-   pxShadow(ctx,x+w/2,y+h+2,15);
-   px(ctx,x+2,y+6,w-4,h-6,"#3f7a5c");px(ctx,x+2,y+6,5,h-6,"#356b4f");
-   px(ctx,x,y,w,8,"#2e5c44");px(ctx,x+5,y+2,w-10,4,"#141a16"); /* 투입구 */
-   px(ctx,x+2,y+18,w-4,5,"#ffd60a");
-   ctx.fillStyle="#fff";ctx.font="bold 9px Galmuri11,sans-serif";ctx.textAlign="center";
-   ctx.fillText("쓰레기",x+w/2,y+h-3);
  }else if(f.type==="traffic"){
    const st=trafficState(f.axis||"ns");
    pxShadow(ctx,x+8,y+16,13);
@@ -3885,7 +3145,6 @@ function collideStation(e,r){
   {x:1020,y:150,w:150,h:64}, /* 승차권 발매기 */
   {x:520,y:150,w:200,h:44}, /* 노선도 게시판 */
   {x:880,y:520,w:150,h:34},{x:210,y:520,w:150,h:34}, /* 승강장 벤치 */
-  {x:1120,y:470,w:40,h:64}, /* 자판기 */
   ...[300,560,820,1080].map(pxx=>({x:pxx-17,y:452,w:34,h:120}))
  ];
  if(!stationPaid)solids.push({x:120,y:392,w:1000,h:26}); /* 개찰구 라인 */
@@ -3965,10 +3224,9 @@ function drawStation(){
    px(ctx,sx-3,432,6,26,"#3a3f4a");
    px(ctx,sx-104,458,208,34,"#17171f");px(ctx,sx-104,458,208,5,"#7c3aed");
    ctx.fillStyle="#fff";ctx.font="bold 15px Galmuri11,sans-serif";ctx.fillText(txt,sx,481);});
- /* 승강장 벤치·자판기 */
+ /* 승강장 벤치 */
  [210,880].forEach(bx=>{px(ctx,bx,520,150,9,"#96603f");px(ctx,bx,532,150,8,"#8a6234");
    px(ctx,bx+8,540,8,15,"#33333d");px(ctx,bx+134,540,8,15,"#33333d");});
- drawProp({type:"vending",x:1124,y:472,w:34,h:44,shake:0,dead:false});
  /* 스크린도어 */
  const tr=trainState();
  for(let x=30;x<ST.w-60;x+=150){
@@ -4021,18 +3279,6 @@ let keyHintT=null;
 function showKeyHint(ms){const kh=$("keyHint");if(!kh)return;
  kh.classList.remove("gone");clearTimeout(keyHintT);
  keyHintT=setTimeout(()=>kh.classList.add("gone"),ms||6500);} /* 안내는 처음만, 곧 사라진다 */
-function queueNews(tag,msg){
- msg=String(msg).replace(/^(?:속보|📱\s*SNS)\s*[:：]?\s*/,"");
- newsQueue.push({tag:tag,text:msg});if(newsQueue.length>4)newsQueue.shift();pumpNews();}
-function news(msg){queueNews("속보",String(msg).replace(/^속보\s*[:：]?\s*/,""));}
-function sns(msg){queueNews("📱 SNS",String(msg));} /* SNS 반응은 태그를 따로 달아 같은 바에 차례로 뜬다 */
-function pumpNews(){
- if(timeNow<newsUntil||!newsQueue.length)return;
- const item=newsQueue.shift();
- $("newsTag").textContent=item.tag;
- $("newsText").textContent=item.text;$("news").style.display="block";
- newsUntil=timeNow+8;
- setTimeout(()=>{if(timeNow>=newsUntil-0.1&&!newsQueue.length)$("news").style.display="none";pumpNews();},8100);}
 function floater(x,y,txt,col){floaters.push({x,y,txt,col:col||"#fff",t:0});}
 function burst(x,y,col,n,spd){n=Math.round((n||14)*(isTouch()?0.65:1));for(let i=0;i<n;i++){const a=rand(0,6.28),s=rand(30,spd||190);
  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:0,life:rand(.3,.8),col,size:rand(3,7)});}}
@@ -4143,7 +3389,7 @@ function loadActiveStats(){
 }
 function switchParty(i){
  if(i<0||i>=party.length||i===partyIdx)return;
- if(mode!=="play"||player.dead||player.inCar||inStation||inInterior||player.pose)return;
+ if(mode!=="play"||player.dead||inStation||inInterior||player.pose)return;
  stashActive();
  partyIdx=i;const m=party[i],d=POKEMON[m.no-1];
  loadActiveStats();skillAim=null;
@@ -4240,7 +3486,7 @@ function healAtCenter(b){
 }
 /* ---- 회피 · 완벽 회피 ---- */
 function playerDodge(){
- if(mode!=="play"||player.dead||player.inCar||player.pose||inStation||inInterior)return;
+ if(mode!=="play"||player.dead||player.pose||inStation||inInterior)return;
  if(clash){clashMash();return;}
  if(dodgeT>0.06)return;
  if(dodgeCharge<=0){floater(player.x,player.y-104,"회피 충전 중…","#ffd9d9");beep(220,.08,"square",.03);return;}
@@ -4312,14 +3558,14 @@ function hurtPlayer(dmg,fromAngle){
  if(invulnT>0){
    if(dodgeT>0&&!perfectUsed){
      perfectUsed=true;
-     const mpGain=Math.round(player.maxmp*0.14+8),stGain=25;
-     player.mp=Math.min(player.maxmp,player.mp+mpGain);player.st=clamp(player.st+stGain,0,100);
+     const mpGain=Math.round(player.maxmp*0.14+8);
+     player.mp=Math.min(player.maxmp,player.mp+mpGain);
      slowmoT=Math.max(slowmoT,0.55);shake=Math.max(shake,5);
      burst(player.x,player.y-30,"#ffd60a",40,300);burst(player.x,player.y-30,"#ffffff",22,200);
      rings.push({x:player.x,y:player.y,r:8,max:120,t:0,col:"#ffd60a"});
      rings.push({x:player.x,y:player.y,r:8,max:70,t:0,col:"#ffffff"});
      floater(player.x,player.y-122,"✨ 완벽 회피!","#ffd60a");
-     toast("✨ <b>완벽 회피!</b> 마력 +"+mpGain+" · 기력 +"+stGain+"<br><span style='color:#b9bee8'>적 공격 직전에 회피하면 발동한다</span>",2000);
+     toast("✨ <b>완벽 회피!</b> 마력 +"+mpGain+"<br><span style='color:#b9bee8'>적 공격 직전에 회피하면 발동한다</span>",2000);
      beep(1318,.08,"triangle",.05);setTimeout(()=>beep(1760,.16,"triangle",.06),70);
      updateHUD();
    }
@@ -4332,37 +3578,11 @@ function hurtPlayer(dmg,fromAngle){
  player.hp-=Math.max(1,dmg*0.65);player.hurtT=0.35;shake=Math.max(shake,4);sHurt(); /* 전체 난이도 완화 */
  player.vx+=Math.cos(fromAngle)*80;player.vy+=Math.sin(fromAngle)*80;
  burst(player.x,player.y-26,"#ff4d6d",10,160);
- if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;
-   news("속보: 광화문에서 쓰러진 트레이너가 병원으로 이송됐습니다.");}
+ if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;}
  updateHUD();}
 
-function onAccident(x,y,kind){
- if(timeNow-accidentT<9||inStation||inInterior)return;
- accidentT=timeNow;
- let watchers=0,injured=null;
- citizens.forEach(c=>{if(c.dead)return;const d=Math.hypot(c.x-x,c.y-y);
-   if(c.hp<26&&d<220)injured=c;
-   if(d<330&&!c.npcId&&watchers<7){watchers++;
-     if(kind==="boom"&&d<190){c.panic=Math.max(c.panic,3.5);}
-     else{c.act={type:"watch",phase:"do",t:rand(5,9)};c.watchX=x;c.watchY=y;c.chatWith=null;
-       if(Math.random()<0.6)floater(c.x,c.y-88,pick(["사고다!","괜찮으세요?!","119 불러야 해요","촬영 중… SNS에 올려야지","어머, 큰일 났네"]), "#fff");}}});
- /* 구급차 출동 */
- if((injured||kind==="boom")&&!cars.some(c=>c.kind==="amb"&&!c.dead)){
-   const a=rand(0,6.28);
-   const amb=makeTrafficCar("sedan");
-   cars.push(amb);
-   if(!placeTrafficNear(amb,{x:x,y:y},false)&&!placeTrafficNear(amb,{x:x,y:y},true))
-     placeOnNearestLane(amb,{x:x,y:y}); /* 실패해도 차선 위에서 출발 */
-   amb.kind="amb";amb.traffic=false;amb.lane=null;amb.driver=true;amb.color="#f2f2f2";
-   amb.angle=Math.atan2(y-amb.y,x-amb.x);amb.speed=0;amb.base=210;
-   amb.ambTarget={x:x,y:y};amb.ambState="go";amb.ambT=0;amb.w=48;amb.h=104;
-   news("속보: "+placeName()+"에서 교통사고… 구급차가 현장으로 출동했습니다.");
-   setTimeout(()=>sns("📱 SNS: 방금 "+placeName()+" 사고 목격담이 실시간으로 올라오는 중 #서울 #사고"),6000);
- }else if(kind!=="minor"){
-   news("속보: "+placeName()+"에서 차량 접촉 사고가 발생했습니다. 시민들이 모여들고 있습니다.");}
-}
 function witnessThanks(x,y,kind){
- /* 야생 포켓몬·강도를 쓰러뜨리면 시민들이 고마워한다 */
+ /* 야생 포켓몬을 쓰러뜨리면 시민들이 고마워한다 */
  let thanked=0;
  citizens.filter(c=>!c.dead&&Math.hypot(c.x-x,c.y-y)<340).forEach(c=>{
    c.panic=0;if(c.thanksT<=0&&thanked<3){c.thanksT=rand(6,12);thanked++;
@@ -4374,16 +3594,11 @@ function witnessThanks(x,y,kind){
  }
 }
 function damageEntity(e,dmg,ang,kind,byPlayer){
-
  if(byPlayer===undefined)byPlayer=true;
  e.hp-=dmg;e.hurtT=0.3;e.vx=(e.vx||0)+Math.cos(ang)*150;e.vy=(e.vy||0)+Math.sin(ang)*150;
  floater(e.x,e.y-78,"-"+Math.round(dmg),"#ffd60a");
- burst(e.x,e.y-30,kind==="lesser"?(e.pk?e.pk.g.color:"#c084fc"):kind==="city"?e.mtype.col:"#ff8fa3",12,190);sHit();
- if(kind==="city"&&(e.sub==="rat"||e.sub==="pigeon")){
-   /* 평소엔 도망만 다닌다. 때리면 그때만 덤비고, 옆의 무리는 놀라 흩어진다 */
-   e.provoked=true;e.provokedT=14;
-   enemies.forEach(o=>{if(o!==e&&!o.dead&&o.kind==="city"&&o.sub===e.sub&&dist(o,e)<260&&!o.provoked)o.scaredT=rand(1.6,2.8);});
- }else if(kind==="city"||kind==="lesser")e.aggro=true;
+ burst(e.x,e.y-30,kind==="lesser"?(e.pk?e.pk.g.color:"#c084fc"):"#ff8fa3",12,190);sHit();
+ if(kind==="lesser")e.aggro=true;
  if(e.hp>0){
    if(kind==="citizen"){e.panic=4;}
    return;
@@ -4392,19 +3607,11 @@ function damageEntity(e,dmg,ang,kind,byPlayer){
  if(kind==="citizen"&&e.npcId){e.deadT=timeNow+75; /* 병원에서 치료받고 거점으로 돌아온다 */
    if(byPlayer)toast("<b>"+e.npcName+"</b>이(가) 쓰러졌다… 병원에서 치료받고 거점으로 돌아올 것이다",5200);}
  else if(kind==="citizen"){e.deadT=timeNow+rand(70,120);} /* 새 시민이 거리에 나타난다 */
- if(kind==="citizen"&&byPlayer){player.money+=irand(1000,4000);
-   if(e.npcId)sns("📱 SNS: "+e.npcName+" 님이 쓰러졌다는 소식이 퍼지고 있다…");}
+ if(kind==="citizen"&&byPlayer)player.money+=irand(1000,4000);
  /* 야생 포켓몬 처치: 경험치·돈 */
  if(kind==="lesser"&&byPlayer){const t=e.mtype||wildStats(e.pk||POKEMON[0]);
    kills.wild++;gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);dropOrbs(e.x,e.y,3);
    floater(e.x,e.y-92,t.name+" 쓰러뜨림!",t.col);witnessThanks(e.x,e.y,kind);checkObjective();}
- /* 도시형 적 처치 */
- if(kind==="city"&&byPlayer){const t=e.mtype;
-   kills.city++;gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);
-   if(e.sub==="robber"||e.sub==="drunk")dropOrbs(e.x,e.y,3);
-   floater(e.x,e.y-92,t.name+(e.sub==="robber"||e.sub==="drunk"?" 제압!":""),t.col);
-   if(e.sub==="robber")witnessThanks(e.x,e.y,kind);
-   checkObjective();}
  checkQuests();
  updateHUD();}
 function dropOrbs(x,y,n){
@@ -4412,7 +3619,7 @@ for(let i=0;i<n;i++)orbs.push({x:x+rand(-26,26),y:y+rand(-16,16),t:rand(0,6)});}
 const OBJECTIVES=[
  {txt:"<b>B</b>·볼 버튼으로 몬스터볼을 던져 야생 포켓몬을 포획하라 (스타팅을 받았다면 이미 1마리!)",done:()=>caught.size>=1,reward:5000},
  {txt:"야생 포켓몬 <b>3마리</b>를 쓰러뜨려라",done:()=>kills.wild>=3,reward:8000},
- {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
+ {txt:"편의점·음식점에서 음식을 먹어 체력을 회복하라",done:()=>window._ate,reward:4000},
  {txt:"희귀 이상 포켓몬을 <b>3마리</b> 포획하라",done:()=>[...caught].filter(no=>POKEMON[no-1].g.power>=3).length>=3,reward:15000},
  {txt:"전설의 포켓몬 <b>1마리</b>를 포획하라 (서울 끝자락 숨겨진 스팟)",done:()=>[...caught].some(no=>POKEMON[no-1].grade==="legend"),reward:20000},
  {txt:"관동 도감 <b>151마리</b>를 완성하라",done:()=>caught.size>=151,reward:50000},
@@ -4425,7 +3632,7 @@ function checkObjective(){const o=OBJECTIVES[objectiveIdx];if(!o||!o.done())retu
 /* 공격 */
 let atkCool=0,skillCool=0;
 function playerAttack(){
- if(mode!=="play"||player.dead||player.inCar||atkCool>0)return;
+ if(mode!=="play"||player.dead||atkCool>0)return;
  if(clash){clashMash();return;}
  if(player.pose){standUp();return;}
  const _aim=aimTarget();if(_aim.mouse||_aim.enemy)player.face=_aim.angle;
@@ -4450,23 +3657,7 @@ function playerAttack(){
  if(!hitMonster){
    citizens.filter(c=>!c.dead&&inArc(c)).forEach(c=>damageEntity(c,dmg*rand(.9,1.15),player.face,"citizen"));
  }
- let brokenProps=0,brokenMoney=0,brokenX=player.x,brokenY=player.y;
- PROPS.filter(p=>!p.dead).forEach(p=>{const cx=p.x+p.w/2,cy=p.y+p.h/2;
-   if(Math.hypot(cx-player.x,cy-player.y)<reach+30){p.hp-=dmg*1.4;p.shake=0.25;burst(cx,cy,"#c9a86a",10,170);sHit();
-     if(p.hp<=0){p.dead=true;burst(cx,cy,"#e8dcc0",34,260);shake=Math.max(shake,7);
-       destroyCount++;
-       if(p.type==="vending")brokenMoney+=irand(2000,5000);
-       if(p.type==="crate")brokenMoney+=irand(800,2400);
-       if(p.type!=="jailwall"){brokenProps++;brokenX=cx;brokenY=cy;}
-       gainExp(8);}}});
- if(brokenProps||brokenMoney){
-   player.money+=brokenMoney;checkQuests();
-   if(brokenMoney)floater(player.x,player.y-84,"+"+brokenMoney.toLocaleString()+"원","#ffd60a");
- }
- cars.filter(c=>!c.dead&&c!==player.inCar).forEach(c=>{
-   if(Math.hypot(c.x-player.x,c.y-player.y)<reach+34){c.hp-=dmg;burst(c.x,c.y-10,"#ffd60a",8,180);sHit();
-     if(c.hp<=0){c.dead=true;c.speed=0;destroyCount++;burst(c.x,c.y,"#ff7b3c",44,300);shake=10;
-       gainExp(14);checkQuests();}}});
+
 }
 /* ================= 포켓몬 스킬 =================
    누르는 동안 실제 적용 동그라미가 보이고, 움직여서 놓으면 그 자리에 나간다.
@@ -4505,13 +3696,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
      e.vy=(e.vy||0)+Math.sin(Math.atan2(e.y-cy,e.x-cx))*opts.knock;}
    damageEntity(e,dmg*rand(.9,1.12),Math.atan2(e.y-cy,e.x-cx),kind||e.kind);});
  return hit;}
-function skillBreakProps(cx,cy,radius,power,hitMonster){
- let broken=0;
- PROPS.filter(pr=>!pr.dead&&Math.hypot(pr.x+pr.w/2-cx,pr.y+pr.h/2-cy)<radius).forEach(pr=>{
-   pr.hp-=55*power;pr.shake=.3;
-   if(pr.hp<=0){pr.dead=true;destroyCount++;burst(pr.x+pr.w/2,pr.y+pr.h/2,"#e8dcc0",28,240);
-     if(pr.type!=="jailwall")broken++;}});
- if(broken)checkQuests();}
+function skillBreakProps(){return 0;}
 /* 스킬 규격 한곳에서 정한다: 누르면 보이는 동그라미 = 실제로 맞는 범위.
    반경은 화면 전체를 덮지 않게 잡고, 중심을 옮길 수 있는 거리(사거리)도 따로 정한다 */
 function skillPower(d){const m=activeMon();const lv=m?m.lv:5;return d.g.power*(1+(lv-5)*0.07)*(buffT>0?1.35:1);}
@@ -4589,7 +3774,6 @@ function playerSkill(slot,aimOverride){
    if(now-(playerSkill._failT||0)>650){playerSkill._failT=now;
      floater(player.x,player.y-104,msg.replace(/<[^>]+>/g,""),"#ffd9d9");}};
  if(player.pose){standUp();fail("일어나서 써라");return;}
- if(player.inCar){fail("🚗 차 안에서는 포켓몬 스킬을 쓸 수 없다 — 내려서 써라");return;}
  if(!followers.length){fail("파트너 포켓몬이 없다 — 포켓몬 스팟에서 <b>"+actPhrase()+"</b>"+(isTouch()?"으로":"로")+" 포획하면 스킬이 나간다");return;}
  const cool=slot===2?skill2Cool:skillCool;
  if(cool>0){fail("⏳ 스킬"+slot+" 쿨다운 "+cool.toFixed(1)+"초 남았다");return;}
@@ -4751,40 +3935,6 @@ function playerSkill(slot,aimOverride){
  updateHUD();updateSkillUI(true);
 }
 
-function enterCar(c){
- const hadDriver=c.driver;
- if(hadDriver){ /* 운전자를 끌어내면 도망친다 */
-   const d=makeCitizen();d.x=c.x+44;d.y=c.y+10;d.panic=5;d.hp=40;
-   d.needPath=true;citizens.push(d);
-   floater(c.x,c.y-84,"내 차! 도둑이야!","#ffd9d9");
-   c.speed*=0.35;
- }
- c.driver=false;c.parked=false;c.chaseCar=false;c.traffic=false;c.lane=null;c.braking=false;
- player.inCar=c;player.vx=player.vy=0;
- let msg;
- if(c.kind==="super"){
-   msg="🏎 <b>슈퍼카 "+superModel(c).name+"</b>에 탔다! 엔진 소리가 다르다 — 일반차보다 훨씬 빠르다";}
- else if(hadDriver){
-   msg="🚗 <b>차를 몰고 출발했다!</b> 운전자는 도망쳤다";}
- else{
-   msg="🚗 주차된 차에 탔다. 조용히 출발하자";}
- msg+=isTouch()?"<br>왼쪽 스틱으로 방향 · 오른쪽 악셀/브레이크 버튼으로 운전":"<br>WASD 운전 · E 내리기";
- toast(msg,4200);
- if(c.kind==="super"){ /* 시동·공회전: 낮은 으르렁 */
-   [62,84,118,88].forEach((f,i)=>setTimeout(()=>beep(f,.22,"sawtooth",.06),i*130));
-   burst(c.x-Math.cos(c.angle)*52,c.y-Math.sin(c.angle)*52,"#cfd3da",14,90);
- }else{beep(196,.18,"sawtooth",.05);setTimeout(()=>beep(294,.14,"sawtooth",.04),120);}
- updateHUD();saveGame(false);
-}
-function exitCar(){
- const c=player.inCar;if(!c)return;
- player.x=c.x+Math.cos(c.angle+Math.PI/2)*54;
- player.y=c.y+Math.sin(c.angle+Math.PI/2)*54;
- player.inCar=null;player.vx=player.vy=0;c.speed*=0.3;c.parked=true;c.chaseCar=false;c.traffic=false;c.lane=null;
- driveHeld.gas=driveHeld.brake=false;
- toast("🚗 차에서 내렸다");saveGame(false);
-}
-
 /* ===== 시민·이름 NPC 대화 (일상·소문·정보) ===== */
 function dirWord(dx,dy){const a=Math.atan2(dy,dx);
  const names=["동쪽","남동쪽","남쪽","남서쪽","서쪽","북서쪽","북쪽","북동쪽"];
@@ -4792,19 +3942,11 @@ function dirWord(dx,dy){const a=Math.atan2(dy,dx);
 function talkLines(c,topic){
  const phase=hourPhase(),named=c.npcId?NAMED_NPCS.find(n=>n.id===c.npcId):null;
  if(topic==="rumor"){
-   const robber=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber")
-     .sort((a,b)=>dist(a,player)-dist(b,player))[0];
-   if(robber&&dist(robber,player)<900)
-     return "조심하세요. "+dirWord(robber.x-player.x,robber.y-player.y)+" 쪽에 강도가 어슬렁거린대요. 포켓몬 기술로 혼내주면 도망가요.";
-   const drunk=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk")
-     .sort((a,b)=>dist(a,player)-dist(b,player))[0];
-   if(drunk&&dist(drunk,player)<700)
-     return "저쪽에 취객이 병을 던지고 다녀요. 회피로 피하고 기술로 제압하면 되는대요.";
-   return pick(["요즘 광장에 비둘기가 너무 많아요. 쫓으면 떼로 날아올라요.",
-     "골목에 쥐 떼가 나왔대요. 밤에 더 활발하대요.",
-     "야생 포켓몬을 쓰러뜨리면 시민들이 사례금을 준대요. 범죄도 아니고요.",
-     "사고 나면 구경꾼이 몰리고 구급차가 와요. SNS에도 바로 올라가요.",
-     "편의점은 24시간이라 밤에도 열려 있어요. 카페는 밤 11시에 닫아요."]);
+   return pick(["야생 포켓몬을 쓰러뜨리면 시민들이 사례금을 준대요.",
+     "포켓몬 센터는 광화문·강남·잠실에 있어요. 들어가면 파티 전원이 회복돼요.",
+     "체력이 낮은 야생 포켓몬에게 몬스터볼을 던지면 포획률이 확 올라가요.",
+     "편의점은 24시간이라 밤에도 열려 있어요. 카페는 밤 11시에 닫아요.",
+     "기술과 기술이 부딪치면 맞대결이 벌어져요. 연타로 밀어내면 이겨요!"]);
  }
  if(topic==="place"){
    const circle=CIRCLES.filter(cl=>!caught.has(cl.d.no))
@@ -4821,14 +3963,12 @@ function talkLines(c,topic){
  const byPhase={
    rushAm:["출근길이 전쟁이에요. 버스도 꽉 찼어요.","커피 없인 못 버텨요."],
    lunch:["점심 뭐 드셨어요? 종로 국밥 줄이 길어요.","카페에서 한 잔 하고 가요."],
-   rushPm:["퇴근길 차가 막혀요. 지하철이 빨라요.","오늘 하루도 고생 많으셨어요."],
+   rushPm:["퇴근길이네요. 오늘 하루도 고생 많으셨어요.","지하철이 빨라요. 한 정거장이면 금방이에요."],
    night:["밤 광장은 조명이 예뻐요.","늦었네요. 편의점은 아직 열려 있어요."],
-   late:["심야엔 취객 조심하세요.","이 시간엔 거리가 조용해요."],
+   late:["이 시간엔 거리가 조용해요.","심야 공기가 차갑네요. 체력 관리하세요."],
    dawn:["새벽 공기가 맑아요.","일찍 나오셨네요."],
-   day:["날씨 좋네요. 광장 산책하기 딱이에요.","비둘기한테 먹이 주면 떼로 몰려요."]};
+   day:["좋은 날이에요. 광장 산책하기 딱이죠.","야생 포켓몬을 찾아 광장 밖으로 나가 보세요."]};
  let line=pick(byPhase[phase.key]||byPhase.day);
- if(weather==="rain")line=pick(["비가 오네요. 우산 챙기셨어요?","비 오면 차가 느려져요. 조심하세요."]);
- if(weather==="snow")line=pick(["눈이 오네요. 길이 미끄러워요.","눈 오는 광장이 예쁘죠."]);
  return line;
 }
 function openTalkPanel(c){
@@ -4862,17 +4002,15 @@ function nearestInteract(){
  if(inStation){
    if(player.x<300&&player.y<380)return{label:"E 지상으로 나가기 (광화문 거리)",x:150,y:300,fn:exitStation};
    if(!stationPaid&&player.y>320&&player.y<470)return{label:"E 개찰구 요금 내기 1,400원",x:player.x,y:395,fn:()=>{
-     if(player.money<1400){toast("돈이 부족하다. 자판기를 부수거나 야생 포켓몬을 잡아 돈을 벌어라");return;}
+     if(player.money<1400){toast("돈이 부족하다. 야생 포켓몬을 잡아 돈을 벌어라");return;}
      player.money-=1400;stationPaid=true;beep(1180,.12,"square",.05);
      toast("🚇 요금을 냈다. 승강장에서 열차를 기다려라");updateHUD();}};
-   if(player.x>1040&&player.y>430&&player.y<580)return{label:"E 역 자판기 음료 1,500원 (체력+18)",x:1080,y:505,fn:()=>eat(1500,18,"역 자판기 음료","음료")};
    if(player.y>480){const tr=trainState();
      if(tr.doors){const nearDoor=[132,282,432,582,732,882,1032].some(dx=>Math.abs(player.x-dx)<74);
        if(nearDoor)return{label:"E 열차 타기 — 목적지 선택",x:player.x,y:520,fn:openDest};}
      return{label:tr.phase==="arrive"?"🚇 열차가 들어오는 중…":"🚇 다음 열차까지 약 "+tr.wait+"초",x:player.x,y:520,fn:()=>toast("승강장 전광판을 확인하라")};}
    return null;
  }
- if(player.inCar)return{label:"E 차에서 내리기",x:player.x,y:player.y-30,fn:exitCar};
  for(const cl of CIRCLES){if(caught.has(cl.d.no))continue;
    if(Math.hypot(cl.x-player.x,cl.y-player.y)<70){
      const q=quests[cl.d.no];
@@ -4888,13 +4026,6 @@ function nearestInteract(){
      const label=bk?("E 🔴 "+BALLS[bk].name+" 던지기 — "+e.pk.name+" (성공률 "+ch+"%)")
                   :("E 🔴 볼 없음 — "+e.pk.name+" (상점에서 몬스터볼 구매)");
      return{label,x:e.x,y:e.y,by:e.y-pokeH(e.pk,26)-30,fn:()=>throwBallAtWild(e,bk)};}}
- for(const c of cars){if(c.dead||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?335:230))continue;
-   if(Math.hypot(c.x-player.x,c.y-player.y)<88)
-   return{label:c.kind==="super"?"E 🏎 슈퍼카 타기 · "+superModel(c).name+(c.driver?" (운전자 있음!)":"")
-     :c.kind==="bus"&&c.driver?"E 🚌 버스 타기 (운전자 있음!)"
-     :c.kind==="taxi"&&c.driver?"E 🚖 택시 훔치기 (운전자 있음!)"
-     :c.driver?"E 🚗 차 훔치기 (운전자 있음!)":"E 🚗 주차된 차 타기",
-     x:c.x,y:c.y,fn:()=>enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
    return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+h.price.toLocaleString()+"원)",
@@ -4912,8 +4043,6 @@ function nearestInteract(){
    return{label:"E 🚪 "+nearB.name+(kind==="home"?"":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),
    fn:()=>enterBuilding(nearB)};}
- for(const p of PROPS){if(p.type!=="vending"||p.dead)continue;
-   if(Math.hypot(p.x+17-player.x,p.y+22-player.y)<64)return{label:"E 자판기 음료 1,500원 (체력+18)",x:p.x+17,y:p.y+22,fn:()=>eat(1500,18,"자판기 음료","음료")};}
  for(const f of FACILITIES){
    const cx=f.x+f.w/2,cy=f.y+f.h/2,d=Math.hypot(cx-player.x,cy-player.y);
    if(f.type==="subway"&&d<104)return{label:"E "+f.name+" — 지하철 타러 들어가기",x:cx,y:cy,fn:()=>enterStation(f)};
@@ -4924,27 +4053,10 @@ function nearestInteract(){
      followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+26;});
      cam.x=player.x;cam.y=player.y;beep(392,.2,"triangle",.06);
      toast("🚌 버스를 타고 <b>"+dest.name+"</b>에 도착했다");updateHUD();}};
-   if(f.type==="stall"&&d<104)return{label:"E "+f.name+" "+f.price.toLocaleString()+"원"+(f.kind==="flower"?" (마력 회복)":" (체력+"+f.heal+")")+
-     ((gameHour()>=8&&gameHour()<23)?"":" · 영업 종료 (8~23시)"),x:cx,y:cy,fn:()=>{
-     if(!(gameHour()>=8&&gameHour()<23)){
-       toast("🔒 <b>"+f.name+"</b>은(는) 영업이 끝났다 (8~23시)<br>편의점은 24시간 열려 있다",4200);return;}
-     if(f.kind==="flower"){if(player.money<f.price){toast("돈이 부족하다");return;}
-       player.money-=f.price;player.mp=player.maxmp;sCoin();addItem("꽃다발",1);
-       floater(player.x,player.y-80,"🌸 꽃다발 획득 · 마력 가득","#ff8fab");checkQuests();updateHUD();}
-     else eat(f.price,f.heal,f.name,f.kind==="fish"?"붕어빵":"떡볶이");}};
-   if(f.type==="bench"&&d<82)return{label:"E 벤치에 앉기 (앉아 있는 동안 체력·기력 회복)",x:cx,y:cy,fn:()=>{
+   if(f.type==="bench"&&d<82)return{label:"E 벤치에 앉기 (앉아 있는 동안 체력 회복)",x:cx,y:cy,fn:()=>{
      const seatX=cx+clamp(player.x-cx,-20,20);
      sitPose(seatX,f.y+40,Math.PI/2,seatX,f.y+64,"벤치에 앉았다");
      toast("🪑 <b>벤치에 앉았다.</b> 앉아 있는 동안 회복된다 · 움직이면 일어난다",3400);}};
-   if(f.type==="trash"&&d<66)return{label:"E 쓰레기통 뒤지기",x:cx,y:cy,fn:()=>{
-     if(f.cool>timeNow){toast("이미 뒤진 쓰레기통이다");return;}
-     f.cool=timeNow+45;const r=Math.random();
-     if(r<0.55){const m=irand(200,1600);player.money+=m;sCoin();
-       floater(player.x,player.y-80,"🗑 "+m.toLocaleString()+"원 발견!","#ffd60a");}
-     else if(r<0.78){player.hp=Math.min(player.maxhp,player.hp+10);
-       floater(player.x,player.y-80,"🥤 남은 음료 · 체력+10","#4ade80");}
-     else floater(player.x,player.y-80,"🗑 아무것도 없다","#aab0d8");
-     updateHUD();}};
  }
  return null;
 }
@@ -4968,10 +4080,10 @@ function questPart(d,seed){
    return{type:"kill",n,base:kills.wild,desc:"야생 포켓몬 <b>"+n+"마리</b> 쓰러뜨리기"};}
  if(type===1){const pl=QUEST_PLACES[(d.no+seed)%QUEST_PLACES.length];
    return{type:"visit",place:pl,desc:"<b>"+pl.name+"</b>까지 다녀오기"};}
- if(type===2){const item=["꽃다발","붕어빵","떡볶이","음료","도시락"][(d.no+seed)%5];
+ if(type===2){const item=["음료","도시락","삼각김밥","컵라면","초콜릿"][(d.no+seed)%5];
    return{type:"item",item,desc:"<b>"+item+"</b> 가져오기"};}
- if(type===3){const n=Math.round(2+p*p*1.1);
-   return{type:"destroy",n,base:destroyCount,desc:"물건 <b>"+n+"개</b> 부수기 (주변 정리)"};}
+ if(type===3){const pl=QUEST_PLACES[(d.no+seed+5)%QUEST_PLACES.length];
+   return{type:"visit",place:pl,desc:"<b>"+pl.name+"</b>까지 다녀오기"};}
  const n=p>=5?3:p>=2.8?2:1;
  return{type:"capture",n,base:kills.capture,desc:"포켓몬 <b>"+n+"마리</b> 더 포획하기"};
 }
@@ -5139,7 +4251,7 @@ function startBallThrow(e,bk){
  return true;
 }
 function throwBallAuto(){
- if(mode!=="play"||player.dead||player.inCar||player.pose||inStation||inInterior)return;
+ if(mode!=="play"||player.dead||player.pose||inStation||inInterior)return;
  if(clash){clashMash();return;}
  const e=nearestWildForBall(560);
  if(!e){floater(player.x,player.y-110,"가까이에 야생 포켓몬이 없다","#ffd9d9");return;}
@@ -5444,7 +4556,7 @@ function update(dt){
  timeNow+=dt;
  atkCool-=dt;skillCool-=dt;skill2Cool-=dt;
  if(skillAim){ /* 누른 채 캐릭터를 움직이면 동그라미도 같이 움직인다 */
-   if(mode!=="play"||player.dead||player.inCar||inStation||inInterior)skillAim=null;
+   if(mode!=="play"||player.dead||inStation||inInterior)skillAim=null;
    else if(skillAim.kb){const w=mouseWorld();
      makeSkillAim(skillAim.slot,w,true);}
    else if(skillAim.range===0){skillAim.x=player.x;skillAim.y=player.y;
@@ -5485,7 +4597,7 @@ function update(dt){
    if(player.respawnT<=0){player.dead=false;player.hp=player.maxhp;player.mp=player.maxmp;
      inStation=false;inInterior=null;indoorZoom=false;resize();player.x=1300;player.y=1400;player.vx=player.vy=0;player.face=Math.PI/2;player._dir="front";
      const fee=Math.min(player.money,300000,Math.max(5000,Math.floor(player.money*0.1)));
-     player.money-=fee;wanted=0;crimePoints=0;player.inCar=null;player.jailed=false;sentenceT=0;
+     player.money-=fee;
      cam.x=player.x;cam.y=player.y;$("minimap").style.display="block";
      toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감");updateHUD();saveGame(true);}}
  player.attackT=Math.max(0,player.attackT-dt);player.hurtT=Math.max(0,player.hurtT-dt);
@@ -5502,12 +4614,9 @@ function update(dt){
  if(joy.active&&(Math.abs(joy.x)>0.14||Math.abs(joy.y)>0.14)){ix=joy.x;iy=joy.y;}
  const il0=Math.hypot(ix,iy);
  if(player.pose&&updatePose(dt,il0)){ix=0;iy=0;}
- player.clean=clamp((player.clean===undefined?82:player.clean)-dt*0.055,0,100);
  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
- const run=(keys.shift||btnHeld.dash)&&player.st>1&&il>0.1;
- player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
- if(player.inCar){updateDriving(dt,ix,iy);}
- else if(!player.dead&&!player.pose){
+ const run=(keys.shift||btnHeld.dash)&&il>0.1;
+ if(!player.dead&&!player.pose){
    const spdMul=1+Math.min(0.15,(player.level-1)*0.01); /* 레벨업 이동속도 */
    /* 걷기 112 · 달리기 178. 스틱을 살짝 기울이면 그만큼 천천히 걷는다 */
    const terr=terrainAt(player.x,player.y);
@@ -5539,16 +4648,8 @@ function update(dt){
    }
    if(inStation)collideStation(player,15);
    else if(inInterior)collideInterior(player,15);
-   else{collide(player,15);
-     cars.forEach(c=>{if(c.dead||Math.abs(c.speed)>70)return;
-       const rr=c.kind==="bus"?58:c.kind==="super"?52:46;
-       const dx=player.x-c.x,dy=player.y-c.y,d=Math.hypot(dx,dy);
-       if(d<rr&&d>0.1){player.x=c.x+dx/d*rr;player.y=c.y+dy/d*rr;}});}
-   /* 차에 치이기 */
-   if(!inStation&&!inInterior)cars.forEach(c=>{if(c.dead||c===player.inCar||Math.abs(c.speed)<70)return;
-     if(Math.hypot(c.x-player.x,c.y-player.y)<c.h/2+10){hurtPlayer(16,c.angle);c.speed*=0.4;}});
+   else collide(player,15);
  }
- arresting=false;
  /* ---- 파트너 포켓몬 동행: 궤적을 따라 부드럽게 ---- */
  followers.forEach((f,i)=>{
    const back=30+pokeW(f.d,0)*0.3+i*46;
@@ -5580,11 +4681,8 @@ function update(dt){
  }else{
  /* ---- 시민: 빽빽하게, 근처만 활성화 ---- */
  const phase=hourPhase();
- const citSpeedMul=(phase.rush?1.32:1)*(weather==="rain"?1.16:weather==="snow"?0.78:1)*(phase.night?0.92:1);
- const threatWild=enemies.filter(e=>!e.dead&&e.kind==="lesser");
- const threatRobbers=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber");
- const threatDrunks=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk");
- const threatRats=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="rat");
+ const citSpeedMul=(phase.rush?1.32:1)*(phase.night?0.92:1);
+ const threatWild=enemies.filter(e=>!e.dead);
  citizens.forEach(c=>{
    if(c.dead){ /* 병원 치료 후 거리에 다시 나타난다 (도시가 비지 않게) */
      if(c.deadT&&timeNow>c.deadT){c.dead=false;c.hp=40;c.panic=0;c.act=null;c.chatWith=null;
@@ -5631,22 +4729,12 @@ function update(dt){
      return;}
    if(pd>1180&&c.panic<=0){c.vx=c.vy=0;return;} /* 화면 밖 시민 AI 휴식 (프레임 유지) */
    const wildNear=threatWild.find(e=>dist(c,e)<200);
-   const robberNear=threatRobbers.find(e=>dist(c,e)<230);
-   const drunkNear=threatDrunks.find(e=>dist(c,e)<150);
-   const ratNear=threatRats.find(e=>dist(c,e)<110);
    if(c.panic>0||c.fearT>0){c.panic-=dt;c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
      steer(c,c.x+(c.x-player.x),c.y+(c.y-player.y),132,dt);
      if(Math.random()<dt*0.5)floater(c.x,c.y-84,pick(["꺄악!","도와줘!","도망쳐!","야생 포켓몬이다!"]),"#fff");
    }else if(wildNear){c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
      steer(c,c.x+(c.x-wildNear.x)*1.6,c.y+(c.y-wildNear.y)*1.6,118,dt);
      if(Math.random()<dt*0.45)floater(c.x,c.y-84,pick(["야생 포켓몬이야! 조심해!","꺄악!","저리 가!","포켓몬이다!"]),"#ffd9d9");
-   }else if(robberNear){c.path=null;c.needPath=true;c.act=null;c.chatWith=null;
-     steer(c,c.x+(c.x-robberNear.x)*1.6,c.y+(c.y-robberNear.y)*1.6,124,dt);
-     if(Math.random()<dt*0.6)floater(c.x,c.y-84,pick(["강도다!","도와줘요!","도망쳐!","내 가방!"]),"#ffd9d9");
-   }else if(drunkNear||ratNear){const th=drunkNear||ratNear;
-     c.act=null;c.chatWith=null;
-     steer(c,c.x+(c.x-th.x)*1.3,c.y+(c.y-th.y)*1.3,86,dt);
-     if(Math.random()<dt*0.4)floater(c.x,c.y-84,drunkNear?pick(["어머, 취객…","피해 가자","술 냄새…"]):pick(["꺄악, 쥐!","쥐 떼다!","징그러워!"]),"#fff");
    }else if(c.act){ /* 일상 행동 중 */
      const act=c.act;act.t-=dt;
      if(act.t<=0){if(c.chatWith){c.chatWith.act=null;c.chatWith.chatWith=null;c.chatWith.actCool=rand(8,20);}
@@ -5655,11 +4743,7 @@ function update(dt){
        c.vx*=0.82;c.vy*=0.82;
        c.face=angLerp(c.face,Math.atan2(c.chatWith.y-c.y,c.chatWith.x-c.x),dt*5);
        if(Math.random()<dt*0.34){c.nodT=0.7;
-         floater(c.x,c.y-88,pick(["그러니까 말이야","어제 그거 봤어?","점심 뭐 먹지?","주말에 뭐 해?","날씨 좋다","버스 또 늦네","그 카페 가봤어?","사진 찍어줄까?"]),"#fff");}
-     }else if(act.type==="watch"){
-       c.vx*=0.82;c.vy*=0.82;
-       c.face=angLerp(c.face,Math.atan2(c.watchY-c.y,c.watchX-c.x),dt*5);
-       if(Math.random()<dt*0.22)floater(c.x,c.y-88,pick(["괜찮으세요?!","119 왔대요","다들 비켜주세요","SNS에 올렸어요"]),"#fff");
+         floater(c.x,c.y-88,pick(["그러니까 말이야","점심 뭐 먹지?","주말에 뭐 해?","날씨 좋다","그 카페 가봤어?","공원 산책 어때요?"]),"#fff");}
      }else if(act.phase==="go"){ /* 벤치·카페로 이동 */
        if(movePed(c,c.speed*citSpeedMul,dt)){act.phase="do";act.t=rand(9,18);
          c.face=Math.PI/2;c.vx=c.vy=0;
@@ -5668,15 +4752,15 @@ function update(dt){
      }else{ /* phone·bench·cafe 제자리 행동 */
        c.vx*=0.82;c.vy*=0.82;
        if(act.type==="phone"&&Math.random()<dt*0.26)
-         floater(c.x,c.y-88,pick(["📱 SNS 보는 중","메시지 왔네","사진 잘 나왔다","뉴스 속보?","버스 언제 오지"]),"#d9ecff");
+         floater(c.x,c.y-88,pick(["📱 포켓몬 도감 보는 중","포켓몬 지도 확인 중","다음 스팟은 어디지?"]),"#d9ecff");
        if(act.type==="bench"&&Math.random()<dt*0.18)
-         floater(c.x,c.y-88,pick(["휴… 좋다","광장 구경 중","비둘기 많다","햇볕 좋다"]),"#e8f2e4");
+         floater(c.x,c.y-88,pick(["휴… 좋다","광장 구경 중","햇볕 좋다"]),"#e8f2e4");
        if(act.type==="cafe"&&Math.random()<dt*0.2)
          floater(c.x,c.y-88,pick(["☕ 맛있다","여기 분위기 좋아","디저트도 시킬까"]),"#ffe9c9");
      }
    }else{
      c.actCool-=dt;
-     /* 가끔 일상 행동 시작 (시간·날씨에 따라 다르게) */
+     /* 가끔 일상 행동 시작 (시간대에 따라 다르게) */
      if(c.actCool<=0&&pd<1050&&!phase.rush){
        c.actCool=rand(9,24);
        const roll=Math.random();
@@ -5687,7 +4771,7 @@ function update(dt){
            floater(c.x,c.y-88,"👋 안녕!","#fff");}
          else c.act={type:"phone",phase:"do",t:rand(6,11)};
        }else if(roll<0.55){c.act={type:"phone",phase:"do",t:rand(6,12)};}
-       else if(roll<0.75&&weather!=="rain"){ /* 가까운 벤치 */
+       else if(roll<0.75){ /* 가까운 벤치 */
          const bench=FACILITIES.filter(f=>f.type==="bench"&&Math.hypot(f.x+f.w/2-c.x,f.y+f.h/2-c.y)<560)
            .sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];
          if(bench){c.act={type:"bench",phase:"go",t:26,tx:bench.x+bench.w/2,ty:bench.y+15};
@@ -5718,34 +4802,12 @@ function update(dt){
    c.x+=c.vx*dt*cSlow;c.y+=c.vy*dt*cSlow;c.walk+=dt*Math.hypot(c.vx,c.vy)*cSlow*WALK_RATE;collide(c,13);
  });
  separate(citizens.filter(c=>!c.dead&&dist(c,player)<760),30);
- /* ---- 적 ---- */
- if(timeNow>spawnAt&&enemies.filter(e=>!e.dead&&e.kind!=="city").length<10&&Math.random()<dt*0.20){
+ /* ---- 적 (야생 포켓몬) ---- */
+ if(timeNow>spawnAt&&enemies.filter(e=>!e.dead).length<10&&Math.random()<dt*0.20){
    const a=rand(0,6.28);
    const sx=clamp(player.x+Math.cos(a)*rand(520,760),120,W-120),sy=clamp(player.y+Math.sin(a)*rand(420,620),160,H-160);
    const no=pick(lesserPool(sx,sy)),pk=POKEMON[no-1],t=wildStats(pk);
-   enemies.push(makeEnemy("lesser",sx,sy));}
- /* 도시형 적 유지: 근처 개체 수를 보고 떼로 보충한다 (밤엔 쥐·강도·취객 증가) */
- citySpawnT-=dt;
- if(timeNow>spawnAt&&citySpawnT<=0&&!inStation&&!inInterior){
-   citySpawnT=rand(5,9);
-   const night=isNight();
-   const nearSub=sub=>enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub===sub&&dist(e,player)<1500).length;
-   const spawnAt2=(sub,n,avoidRoad)=>{
-     for(let k=0;k<n;k++){
-       let x=player.x,y=player.y,ok=false;
-       for(let tr=0;tr<16&&!ok;tr++){const a=rand(0,6.28);
-         x=clamp(player.x+Math.cos(a)*rand(540,820),110,W-110);
-         y=clamp(player.y+Math.sin(a)*rand(430,680),150,H-150);
-         ok=!inView(x,y,80)&&(!avoidRoad||!onRoad(x,y,16))&&
-           !BUILDINGS.some(b=>x>b.x-14&&x<b.x+b.w+14&&y>b.y-8&&y<b.y+b.h+14);}
-       if(ok)enemies.push(makeEnemy("city",x+rand(-46,46),y+rand(-36,36),sub));}};
-   if(nearSub("rat")<(night?5:3))spawnAt2("rat",irand(1,2),false);
-   if(nearSub("pigeon")<(night?2:3))spawnAt2("pigeon",irand(1,2),true);
-   if(nearSub("robber")<(night?2:1)&&Math.random()<0.6)spawnAt2("robber",1,true);
-   if(nearSub("drunk")<(night?2:1)&&Math.random()<0.7)spawnAt2("drunk",1,true);
-   /* 너무 멀어진 도시형 적은 정리 (다음 보충 때 근처에 다시 나타난다) */
-   enemies=enemies.filter(e=>e.dead||e.kind!=="city"||e.aggro||dist(e,player)<1900);
- }
+   enemies.push(makeEnemy(sx,sy));}
  enemies.forEach(e=>{if(e.dead)return;if(!e.aggro&&dist(e,player)>1350){e.vx=e.vy=0;return;}
    e.hurtT=Math.max(0,e.hurtT-dt);e.cool-=dt;e.attackT=Math.max(0,e.attackT-dt);
    e.stunT=Math.max(0,(e.stunT||0)-dt);e.slowT=Math.max(0,(e.slowT||0)-dt);
@@ -5763,7 +4825,6 @@ function update(dt){
      e.x+=e.vx*dt;e.y+=e.vy*dt;e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE;collide(e,14);return;}
    e.lungeT=Math.max(0,(e.lungeT||0)-dt);
    const d=dist(e,player),t=e.mtype||(e.pk?wildStats(e.pk):wildStats(POKEMON[0]));
-   if(e.kind==="city"){updateCityEnemy(e,d,t,dt);return;}
    if(e.homeX===undefined){e.homeX=e.x;e.homeY=e.y;e.wx=e.x;e.wy=e.y;e.wt=1;}
    const aggroR=t?t.aggro:280;
    if(e.lungeT>0){ /* 돌진 중: 관성으로 미끄러지며 닿으면 때린다 */
@@ -5774,7 +4835,7 @@ function update(dt){
      /* Pokémon Resonance: 야생 포켓몬도 타입별 투사체·광선 기술을 가끔 쏜다 */
      if(e.skillCd===undefined)e.skillCd=rand(1.2,3);
      e.skillCd-=dt;
-     if(e.skillCd<=0&&d<470&&!player.inCar){
+     if(e.skillCd<=0&&d<470){
        e.skillCd=rand(2.6,4.4)+((t.atk==="spit"||t.atk==="bolt")?1.6:0);
        const pkd=e.pk||POKEMON[0],tt=pkd.types[0]||"normal",tcol=TYPES[tt].color;
        const beam=Math.random()<0.38;
@@ -5815,260 +4876,8 @@ function update(dt){
    /* 걸음 위상: 몸집에 맞는 보폭 (작을수록 종종걸음, 클수록 성큼성큼) */
    e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE*(t?56/t.h:1);
    collide(e,14);});
- 
-/* ===== 도시형 적 AI: 종류마다 움직임·행동이 다르다 ===== */
-function updateCityEnemy(e,d,t,dt){
- const slowF=(e.slowT>0?0.42:1)*(timeSlowT>0?0.5:1);
- e.stealCd=Math.max(0,(e.stealCd||0)-dt);
- e.fleeT=Math.max(0,(e.fleeT||0)-dt);
- const canAggro=!player.jailed&&!player.dead&&(stealthT<=0||d<64);
- /* 선제 공격은 강도·취객만. 쥐·비둘기는 provoked(맞았을 때)일 때만 덤빈다 */
- if((e.sub==="robber"||e.sub==="drunk")&&d<t.aggro&&canAggro)e.aggro=true;
- if(d>980)e.aggro=false;
- e.scaredT=Math.max(0,(e.scaredT||0)-dt);
- if(e.provoked){e.provokedT=(e.provokedT||0)-dt;
-   if(e.provokedT<=0||d>640)e.provoked=false;}
- const finish=(radius)=>{
-   e.x+=e.vx*dt*slowF;e.y+=e.vy*dt*slowF;
-   e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE*(e.sub==="rat"?2.1:e.sub==="pigeon"?1.7:1);
-   if(radius)collide(e,radius);};
- if(e.sub==="rat"){
-   if(e.provoked&&canAggro&&!player.inCar){
-     if(e.hp<e.maxhp*0.3){ /* 약해지면 도망 */
-       steer(e,e.x+(e.x-player.x)*1.5,e.y+(e.y-player.y)*1.5,e.speed*1.15,dt);}
-     else{ /* 맞았을 때만: 지그재그로 파고들어 문다 */
-       const wob=Math.sin(timeNow*6.5+e.seed)*52;
-       const a=Math.atan2(player.y-e.y,player.x-e.x);
-       steer(e,player.x+Math.cos(a+Math.PI/2)*wob*0.4,player.y+Math.sin(a+Math.PI/2)*wob*0.4,e.speed,dt);
-       if(d<42&&e.cool<=0){e.cool=t.cool*rand(0.8,1.2);e.attackT=0.26;hurtPlayer(t.dmg,e.face);
-         if(Math.random()<0.4)floater(e.x,e.y-40,"찍!","#e8e0d0");}}
-   }else if((d<150||e.scaredT>0)&&!player.jailed&&!player.dead){
-     /* 가까이 가면 흩어져 도망간다 (각자 다른 방향으로) */
-     const a=Math.atan2(e.y-player.y,e.x-player.x)+Math.sin(e.seed*7)*0.7;
-     steer(e,e.x+Math.cos(a)*220,e.y+Math.sin(a)*160,e.speed*1.3,dt);
-     if(Math.random()<dt*0.7)floater(e.x,e.y-40,pick(["찍!","찍찍!","끼익!"]),"#e8e0d0");
-   }else{ /* 평소: 짧게 달리고 멈춰 킁킁거린다 */
-     e.wt-=dt;
-     if(e.wt<=0){e.wt=rand(0.7,2.2);
-       if(Math.random()<0.45){e.wx=e.x;e.wy=e.y;} /* 멈춰 서기 */
-       else{e.wx=e.homeX+rand(-190,190);e.wy=e.homeY+rand(-140,140);}}
-     if(Math.hypot(e.wx-e.x,e.wy-e.y)>20)steer(e,e.wx,e.wy,e.speed*0.82,dt);
-     else{e.vx*=0.8;e.vy*=0.8;e.face+=Math.sin(timeNow*3+e.seed)*dt*1.6;}
-   }
-   finish(9);return;
- }
- if(e.sub==="pigeon"){
-   e.peckT-=dt;
-   const wantFly=e.provoked&&canAggro&&!player.inCar; /* 맞았을 때만 덤빈다 */
-   if(wantFly){
-     e.flyH=Math.min(64,(e.flyH||0)+dt*95);
-     if(e.diveT>0){ /* 내리꽂아 쪼기 */
-       e.diveT-=dt;e.flyH=Math.max(14,e.flyH-dt*150);
-       steer(e,player.x,player.y-6,238,dt);
-       if(d<46&&!e._diveHit){e._diveHit=true;e.attackT=0.26;hurtPlayer(t.dmg,e.face);
-         floater(e.x,e.y-e.flyH-34,"구구! 쪼았다","#d9ecff");}
-       if(e.diveT<=0)e.cool=t.cool*rand(0.85,1.25);
-     }else{ /* 플레이어 위를 빙빙 돈다 */
-       const a=timeNow*1.9+e.seed;
-       steer(e,player.x+Math.cos(a)*96,player.y+Math.sin(a)*62,132,dt);
-       if(e.cool<=0&&d<300){e.diveT=0.62;e._diveHit=false;
-         e.face=Math.atan2(player.y-e.y,player.x-e.x);beep(740,.08,"square",.025);}}
-   }else{
-     if((d<115||e.scaredT>0)&&!player.jailed&&!player.dead){
-       /* 가까이 가면 푸드덕 흩어져 날아간다 */
-       e.flyH=Math.min(62,(e.flyH||0)+dt*190);
-       const a=Math.atan2(e.y-player.y,e.x-player.x)+Math.sin(e.seed*9)*0.8;
-       steer(e,e.x+Math.cos(a)*260,e.y+Math.sin(a)*190,168,dt);
-       if(Math.random()<dt*0.9)floater(e.x,e.y-e.flyH-34,pick(["푸드덕!","구구!","푸드드득!"]),"#d9ecff");
-     }else if(e.flyH>0){ /* 멀어지면 내려앉는다 */
-       e.flyH=Math.max(0,e.flyH-dt*95);
-       steer(e,e.homeX+Math.sin(e.seed)*160,e.homeY+Math.cos(e.seed)*110,120,dt);
-       if(e.flyH===0){e.homeX=e.x;e.homeY=e.y;}
-     }else{ /* 땅에서 쪼아 먹으며 돌아다닌다 */
-       e.wt-=dt;
-       if(e.wt<=0){e.wt=rand(1.6,4);e.wx=e.homeX+rand(-220,220);e.wy=e.homeY+rand(-160,160);
-         if(Math.random()<0.55)e.peckT=rand(1.2,2.4);}
-       if(e.peckT>0){e.vx*=0.82;e.vy*=0.82;}
-       else if(Math.hypot(e.wx-e.x,e.wy-e.y)>22)steer(e,e.wx,e.wy,34,dt);
-       else e.vx*=0.85,e.vy*=0.85;
-     }
-   }
-   finish(e.flyH>16?0:9);return;
- }
- if(e.sub==="robber"){
-   if(e.fleeT>0){ /* 돈 들고 도망 */
-     steer(e,e.x+(e.x-player.x)*1.7,e.y+(e.y-player.y)*1.7,126,dt);
-     if(Math.random()<dt*0.4)floater(e.x,e.y-88,pick(["젠장!","비켜!","도망치자!"]),"#ffd9d9");
-     if(e.fleeT<=0)e.aggro=true;
-   }else if(e.aggro&&canAggro&&!player.inCar){
-     if(!e.shouted){e.shouted=true;floater(e.x,e.y-92,"🔪 돈 내놔! 지갑 꺼내!","#ffb3b3");beep(196,.16,"sawtooth",.05);}
-     steer(e,player.x,player.y,e.speed,dt);
-     if(d<58&&e.cool<=0){e.cool=t.cool;e.attackT=0.26;hurtPlayer(t.dmg,e.face);
-       if(e.stealCd<=0&&player.money>0){ /* 맞으면 돈을 뺏고 도망친다 */
-         e.stealCd=26;const stolen=Math.min(player.money,irand(5000,24000));
-         player.money-=stolen;e.fleeT=rand(3.6,5);e.shouted=false;
-         floater(player.x,player.y-104,"💸 강도가 "+stolen.toLocaleString()+"원 뺏어갔다!","#ffd60a");
-         toast("💸 <b>강도에게 "+stolen.toLocaleString()+"원을 뺏겼다!</b><br>쫓아가서 제압하면 더 크게 되찾는다",4600);
-         updateHUD();}}
-   }else{ /* 평소: 골목·거리에서 어슬렁거리며 기회를 본다 */
-     e.shouted=false;e.wt-=dt;
-     if(e.wt<=0){e.wt=rand(2.6,5);e.wx=e.homeX+rand(-170,170);e.wy=e.homeY+rand(-130,130);}
-     if(Math.hypot(e.wx-e.x,e.wy-e.y)>26)steer(e,e.wx,e.wy,38,dt);
-     else{e.vx*=0.85;e.vy*=0.85;e.face+=Math.sin(timeNow*0.9+e.seed)*dt*0.8;}
-   }
-   finish(14);return;
- }
- /* 취객: 비틀거리며 다가와 병 던지고 휘두른다 */
- e.stumbleT=Math.max(0,(e.stumbleT||0)-dt);
- if(e.fleeT>0&&e.fleeFrom){ /* 누가 말리면 비틀거리며 물러난다 */
-   steer(e,e.x+(e.x-e.fleeFrom.x)*1.4,e.y+(e.y-e.fleeFrom.y)*1.4,58,dt);
-   if(Math.random()<dt*0.4)floater(e.x,e.y-88,pick(["알았어요, 알았어…","집에 갈게요…","hic!"]),"#ffe9c9");
- }else if(e.stumbleT>0){e.vx*=0.8;e.vy*=0.8;}
- else if(e.aggro&&canAggro&&!player.inCar){
-   if(!e.shouted){e.shouted=true;
-     floater(e.x,e.y-92,pick(["🍾 야! 뭘 봐!","hic! 거기 서!","내가 누군지 알아?!"]),"#ffd166");}
-   const wob=Math.sin(timeNow*2.4+e.seed)*64; /* 비틀거리는 동선 */
-   const a=Math.atan2(player.y-e.y,player.x-e.x);
-   steer(e,player.x+Math.cos(a+Math.PI/2)*wob,player.y+Math.sin(a+Math.PI/2)*wob,e.speed,dt);
-   if(Math.random()<dt*0.14){e.stumbleT=rand(0.7,1.3);
-     floater(e.x,e.y-88,pick(["어지러워…","hic!","바닥이 돈다…"]),"#ffe9c9");}
-   if(d>135&&d<355&&e.cool<=0){e.cool=t.cool*rand(0.9,1.3);e.attackT=0.26;
-     e.face=Math.atan2(player.y-e.y,player.x-e.x);
-     const sp=330,spread=rand(-0.09,0.09); /* 취해서 조준이 흔들린다 */
-     projectiles.push({x:e.x,y:e.y-44,vx:Math.cos(e.face+spread)*sp,vy:Math.sin(e.face+spread)*sp,
-       t:0,maxT:1.35,dmg:t.dmg,col:"#2e7a4a",friendly:false,bottle:true,pw:2.4,owner:e});
-     floater(e.x,e.y-92,"🍾 병 던진다!","#ffd166");beep(520,.09,"square",.03);}
-   else if(d<56&&e.cool<=0.4){e.cool=1.5;e.attackT=0.26;hurtPlayer(t.dmg,e.face);
-     floater(e.x,e.y-92,"병 휘두르기!","#ffd166");}
- }else{
-   e.shouted=false;e.wt-=dt;
-   if(e.wt<=0){e.wt=rand(2.4,4.6);e.wx=e.homeX+rand(-180,180);e.wy=e.homeY+rand(-140,140);}
-   const wob=Math.sin(timeNow*2.1+e.seed)*36;
-   if(Math.hypot(e.wx-e.x,e.wy-e.y)>28)
-     steer(e,e.wx+wob*0.4,e.wy,e.speed*0.72,dt);
-   else{e.vx*=0.85;e.vy*=0.85;
-     if(Math.random()<dt*0.2)floater(e.x,e.y-88,pick(["hic!","한 잔 더…","집이 어디지…"]),"#ffe9c9");}
- }
- finish(14);
 }
-/* ---- 자동차 AI: 차선 주행·신호 정지·앞차 따라가기 ---- */
- maintainTraffic(dt);
- cars.forEach(c=>{
-   /* 파손 연기·불꽃 */
-   if(c.hp<78&&Math.random()<dt*(c.hp<36?26:11)){
-     const fx=c.x+Math.cos(c.angle)*30,fy=c.y+Math.sin(c.angle)*30;
-     particles.push({x:fx+rand(-7,7),y:fy-rand(2,12),vx:rand(-12,12),vy:rand(-74,-44),
-       t:0,life:rand(.6,1.2),col:c.hp<36&&Math.random()<0.55?"#ff7b3c":"rgba(70,70,78,.85)",
-       size:rand(5,10),smoke:true});}
-   if(c.dead||c===player.inCar){c.braking=false;return;}
-   if(c.kind==="amb"){ /* 구급차: 현장 도착 -> 치료 -> 철수 */
-     c.ambT+=dt;
-     if(c.ambState==="go"){
-       const want=Math.atan2(c.ambTarget.y-c.y,c.ambTarget.x-c.x);
-       c.angle=angLerp(c.angle,want,dt*1.5);
-       const dd=Math.hypot(c.ambTarget.x-c.x,c.ambTarget.y-c.y);
-       const cap=dd<130?70:225;
-       c.speed=c.speed<cap?Math.min(cap,c.speed+150*dt):Math.max(cap,c.speed-260*dt);
-       c.braking=dd<130;
-       if(Math.random()<dt*2.2){beep(880,.12,"triangle",.035);setTimeout(()=>beep(660,.12,"triangle",.035),130);}
-       c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;
-       if(dd<56){c.ambState="treat";c.ambT=0;c.speed=0;
-         floater(c.x,c.y-72,"🚑 구급대 도착!","#ffd9d9");
-         citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-c.x,ci.y-c.y)<260&&ci.hp<40){
-           ci.hp=40;ci.panic=0;floater(ci.x,ci.y-88,"치료받았다. 고마워요","#a7f3c9");}});
-         news("속보: 구급대가 현장에서 부상자를 치료하고 있습니다.");}
-     }else if(c.ambState==="treat"){
-       c.speed=0;c.braking=true;
-       if(c.ambT>6){c.ambState="leave";floater(c.x,c.y-72,"🚑 병원으로 이송합니다","#ffd9d9");}
-     }else{ /* leave: 차선으로 돌아가 일반 교통에 합류한다 */
-       c.kind="sedan";c.driver=true;c.traffic=false;c.lane=null;c.base=150;
-     }
-     c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);
-     return;
-   }
-   if(c.traffic&&c.lane){
-     /* 화면·플레이어에서 먼 차는 AI를 쉬고 재활용을 기다린다 (프레임 절약) */
-     if(dist(c,player)>1500&&!inView(c.x,c.y,200)){c.honkT-=dt;return;}
-     const lane=c.lane,pos=lanePosOf(c),front=pos+lane.dir*(c.h/2);
-     /* 비·눈·출퇴근 시간엔 차가 느려진다 */
-     let target=c.base*(weather==="rain"?0.82:weather==="snow"?0.66:1)*(hourPhase().rush?0.8:1),personAhead=false;
-     /* 신호등: 빨간불·노란불이면 정지선 앞에서 멈추고 초록불에 출발 */
-     const st=trafficState(lane.axis);
-     if(st!=="green")for(const stop of lane.stops){
-       const d=(stop-front)*lane.dir;
-       if(d>-6&&d<215&&!(st==="yellow"&&d<64))
-         target=Math.min(target,d<18?0:c.base*clamp((d-4)/175,0,1));
-     }
-     /* 앞차·주차된 차·사고 차량 뒤에서는 간격을 두고 따라간다 */
-     for(const o of cars){
-       if(o===c||o.dead&&o.parked===undefined)continue;
-       const lon=lane.axis==="ns"?(o.y-c.y)*lane.dir:(o.x-c.x)*lane.dir;
-       const lat=lane.axis==="ns"?Math.abs(o.x-c.x):Math.abs(o.y-c.y);
-       if(lat>38)continue;
-       const gap=lon-(c.h+o.h)/2;
-       if(gap>-8&&gap<135)
-         target=Math.min(target,gap<15?0:Math.max(0,o.speed)*clamp(gap/105,0,1)+(gap>72?14:0));
-     }
-     /* 횡단보도를 건너는 사람·플레이어 앞에서는 멈춘다 */
-     if(dist(c,player)<1050){
-       const checkPerson=(px2,py2,isPlayer)=>{
-         const lon=lane.axis==="ns"?(py2-c.y)*lane.dir:(px2-c.x)*lane.dir;
-         const lat=lane.axis==="ns"?Math.abs(px2-c.x):Math.abs(py2-c.y);
-         if(lon>c.h/2-6&&lon<c.h/2+88&&lat<34){target=0;if(isPlayer)personAhead=true;}};
-       if(!player.inCar&&!player.dead)checkPerson(player.x,player.y,true);
-       citizens.forEach(ci=>{if(!ci.dead)checkPerson(ci.x,ci.y,false);});
-     }
-     if(personAhead&&c.speed<26&&c.honkT<=0&&dist(c,player)<700){
-       c.honkT=2.2;beep(392,.16,"square",.05);floater(c.x,c.y-66,"빵빵!","#fff");}
-     c.braking=target<c.speed-12;
-     if(target>c.speed)c.speed=Math.min(target,c.speed+(c.kind==="bus"?62:c.kind==="super"?178:88)*dt);
-     else c.speed=Math.max(target,c.speed-(c.kind==="super"?390:300)*dt);
-     /* 차선 따라 이동. 충돌로 밀려도 차선 중심에서 12px 이상 벗어나지
-        않으므로 바퀴가 인도에 올라가지 않는다 */
-     if(lane.axis==="ns"){c.x=clamp(c.x,lane.fixed-12,lane.fixed+12);
-       c.y+=lane.dir*c.speed*dt;
-       c.x+=clamp(lane.fixed-c.x,-140*dt,140*dt);}
-     else{c.y=clamp(c.y,lane.fixed-12,lane.fixed+12);
-       c.x+=lane.dir*c.speed*dt;
-       c.y+=clamp(lane.fixed-c.y,-140*dt,140*dt);}
-     c.angle=angLerp(c.angle,lane.angle,Math.min(1,dt*5));
-   }else if(c.driver){ /* 차선으로 돌아가 합류한다 */
-     c.speed+=(c.base-c.speed)*Math.min(1,dt*2);
-     c.braking=false;
-     let bl=null,bd=1e12,bpx=c.x,bpy=c.y;
-     for(const lane of LANES){
-       const lo=Math.min(lane.from,lane.to),hi=Math.max(lane.from,lane.to);
-       let qx,qy;
-       if(lane.axis==="ns"){qx=lane.fixed;qy=clamp(c.y,lo,hi);}
-       else{qx=clamp(c.x,lo,hi);qy=lane.fixed;}
-       const dd=(qx-c.x)*(qx-c.x)+(qy-c.y)*(qy-c.y);
-       if(dd<bd){bd=dd;bl=lane;bpx=qx;bpy=qy;}}
-     const latD=Math.sqrt(bd);
-     if(bl&&latD<16){ /* 차선에 닿으면 일반 교통으로 전환 */
-       const pos=bl.axis==="ns"?c.y:c.x;
-       const keepCol=c.color,keepPol=c.police;
-       assignLane(c,bl,clamp(pos,Math.min(bl.from,bl.to)+60,Math.max(bl.from,bl.to)-60));
-       c.color=keepCol;c.police=keepPol;c.base=Math.max(120,c.base);
-     }else if(bl){
-       const ahead=90;
-       const tx=bl.axis==="ns"?bpx:bpx+bl.dir*ahead;
-       const ty=bl.axis==="ns"?bpy+bl.dir*ahead:bpy;
-       c.angle=angLerp(c.angle,Math.atan2(ty-c.y,tx-c.x),Math.min(1,dt*1.6));
-       c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;
-     }else{
-       c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;
-     }
-   }else{c.speed*=Math.pow(0.05,dt);c.braking=false;
-     c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;}
-   c.honkT-=dt;
-   /* 시민·적 치기 */
-   if(Math.abs(c.speed)>90){citizens.forEach(ci=>{if(!ci.dead&&dist(c,ci)<c.h/2+6){ci.panic=5;damageEntity(ci,34,c.angle,"citizen",false);
-       onAccident(ci.x,ci.y,"hit");}});
-     enemies.forEach(e=>{if(!e.dead&&dist(c,e)<c.h/2+6)damageEntity(e,30,c.angle,e.kind,false);});}
-   c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);
- });
- }
- /* ===== 기술 맞대결: 파트너 기술 투사체 ↔ 적 기술 투사체 ===== */
+/* ===== 기술 맞대결: 파트너 기술 투사체 ↔ 적 기술 투사체 ===== */
  for(let ci=0;ci<projectiles.length;ci++){const f=projectiles[ci];if(f.dead||!f.friendly)continue;
    for(let cj=0;cj<projectiles.length;cj++){const h=projectiles[cj];if(h.dead||h.friendly)continue;
      if(Math.hypot(f.x-h.x,f.y-h.y)>(f.size||10)*0.5+(h.size||10)*0.5+8)continue;
@@ -6090,7 +4899,7 @@ function updateCityEnemy(e,d,t,dt){
         (p._hit=p._hit||new Set()).add(e);
         damageEntity(e,p.dmg,Math.atan2(p.vy,p.vx),kind||e.kind);hit=true;}}));
      return p.pierce?true:!hit;}
-   if(Math.hypot(player.x-p.x,player.y-26-p.y)<26&&!player.inCar){hurtPlayer(p.dmg,Math.atan2(p.vy,p.vx));return false;}
+   if(Math.hypot(player.x-p.x,player.y-26-p.y)<26){hurtPlayer(p.dmg,Math.atan2(p.vy,p.vx));return false;}
    return true;});
  particles=particles.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.smoke)p.vy+=260*dt;return p.t<p.life;});
  floaters=floaters.filter(f=>{f.t+=dt;f.y-=34*dt;return f.t<1.5;});
@@ -6100,7 +4909,7 @@ function updateCityEnemy(e,d,t,dt){
    return o.t<22;});
  PROPS.forEach(p=>p.shake=Math.max(0,p.shake-dt));
  /* 카메라: 부드럽게 + 시선 방향 미리보기 */
- const look=player.inCar?70+Math.min(105,Math.abs(player.inCar.speed)*0.16):44;
+ const look=44;
  const MW=(inStation||inInterior)?ST.w:W,MH=(inStation||inInterior)?ST.h:H;
  const tx=clamp(player.x+Math.cos(player.face)*look,VW/ZOOM/2,MW-VW/ZOOM/2);
  const ty=clamp(player.y+Math.sin(player.face)*look*0.7,VH/ZOOM/2,MH-VH/ZOOM/2);
@@ -6130,95 +4939,8 @@ function updateCityEnemy(e,d,t,dt){
    if(actBtn._last!=="상호작용"){actBtn._last="상호작용";actBtn.textContent="상호작용";}
  }
  checkObjective();
- /* 운전 UI 동기화 */
- const driving=!!player.inCar;
- if(update._driving!==driving){update._driving=driving;
-   $("wrap").classList.toggle("driving",driving);
-   $("driveUI").classList.toggle("on",driving);
-   if(driving)showKeyHint(5000);}
- if(driving){const _c=player.inCar,kmh=Math.round(Math.abs(_c.speed)*(_c.kind==="super"?0.52:0.36));
-   const _st=(_c.kind==="super"?"🏎 "+superModel(_c).name+" · ":"🚗 ")+kmh+" km/h";
-   if(update._kmh!==_st){update._kmh=_st;$("speedo").textContent=_st;}}
-}
-function updateDriving(dt,ix,iy){
- const c=player.inCar,sup=c.kind==="super";
- /* 지형: 산길·밭·개천에서는 차도 느려진다 (도로·고속도로·터널은 그대로) */
- const terr=terrainAt(c.x,c.y);
- const terrAcc=terr==="mountain"?0.5:terr==="field"?0.65:terr==="stream"?0.4:1;
- const terrCap=terr==="mountain"?165:terr==="field"?215:terr==="stream"?90:(sup?665:430);
- const ACC=(sup?660:360)*terrAcc,BRK=sup?860:620,REV=sup?380:300;
- const gasIn=keys.w||keys.arrowup||driveHeld.gas;
- if(gasIn)c.speed+=ACC*dt;
- if(keys.s||keys.arrowdown)c.speed-=(c.speed>24?BRK:REV)*dt;
- if(driveHeld.brake){ /* 브레이크: 앞으로 갈 땐 급제동, 멈추면 후진 */
-   if(c.speed>24)c.speed-=BRK*dt;else c.speed-=REV*dt;}
- c.speed*=Math.pow(terr==="road"||terr==="city"?(sup?0.46:0.32):0.12,dt); /* 자연 감속 */
- c.speed=clamp(c.speed,sup?-215:-170,Math.max(terrCap,Math.min(sup?665:430,Math.abs(c.speed))));
- if(sup){ /* 엔진음: 속도에 따라 음이 올라가는 낮은 으르렁 + 배기 */
-   if(gasIn&&timeNow-(c._engT||0)>0.15){c._engT=timeNow;
-     beep(58+Math.abs(c.speed)*0.34,.14,"sawtooth",.038);
-     beep(29+Math.abs(c.speed)*0.17,.14,"square",.02);}
-   if(gasIn&&Math.random()<dt*26)
-     particles.push({x:c.x-Math.cos(c.angle)*54+rand(-8,8),y:c.y-Math.sin(c.angle)*54+rand(-5,5),
-       vx:-Math.cos(c.angle)*70+rand(-16,16),vy:-Math.sin(c.angle)*70+rand(-16,16),
-       t:0,life:rand(.3,.6),col:"rgba(210,214,222,.8)",size:rand(3,6),smoke:true});
-   if(Math.abs(c.speed)>500)shake=Math.max(shake,2.2); /* 고속 진동 */
- }
- if(joy.active&&Math.hypot(joy.x,joy.y)>0.18){
-   /* 패드 운전: 캐릭터 움직이는 것처럼 스틱 방향이 곧 차가 갈 방향이다.
-      악셀을 밟으면 그쪽으로 머리를 돌리며 나아간다. 후진 중엔 스틱 쪽으로 뒷걸음질한다. */
-   const want=Math.atan2(joy.y,joy.x)+(c.speed<-25?Math.PI:0);
-   let diff=(want-c.angle)%(Math.PI*2);
-   if(diff>Math.PI)diff-=Math.PI*2;if(diff<-Math.PI)diff+=Math.PI*2;
-   const turnRate=(sup?2.7:2.35)*clamp(Math.abs(c.speed)/170,gasIn||driveHeld.brake?0.62:0.22,1)*(c.speed<-25?0.45:1); /* 후진 중엔 천천히 꺾인다 */
-   const step=clamp(diff*Math.min(1,dt*7),-turnRate*dt,turnRate*dt);
-   c.angle+=step;
- }else{
-   const steerAmt=(keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0);
-   if(Math.abs(c.speed)>8)c.angle+=steerAmt*dt*(sup?2.5:2.1)*Math.sign(c.speed)*Math.min(1,Math.abs(c.speed)/(sup?190:150));
- }
- c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;
- player.x=c.x;player.y=c.y;player.face=c.angle;player.moving=Math.abs(c.speed)>10;
- /* 건물 충돌 */
- const before={x:c.x,y:c.y};collide(c,34);
- if(Math.hypot(c.x-before.x,c.y-before.y)>2&&Math.abs(c.speed)>160){c.hp-=26;shake=8;burst(c.x,c.y,"#ffd60a",18,220);sHit();c.speed*=-0.25;
-   if(c.hp<=0){c.dead=true;burst(c.x,c.y,"#ff7b3c",46,320);hurtPlayer(22,c.angle);player.inCar=null;player.x=c.x+56;toast("💥 차가 폭발했다!");}}
- /* 다른 차와 충돌 */
- cars.forEach(o=>{if(o===c||o.dead)return;
-   const dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy);
-   /* 차 방향 기준 상자 판정: 옆 차선(중심 간격 60~64)을 지날 때
-      차폭끼리 닿지 않으면 부딪히지 않는다 (예전 원 판정은 옆 차까지 긁었다) */
-   const ca=Math.cos(c.angle),sa=Math.sin(c.angle);
-   const lon=dx*ca+dy*sa,lat=-dx*sa+dy*ca;
-   const lonR=(c.h+o.h)/2*0.82,latR=(c.w+o.w)/2*0.92;
-   if(Math.abs(lon)<lonR&&Math.abs(lat)<latR&&d>0.1){
-     const penLon=lonR-Math.abs(lon),penLat=latR-Math.abs(lat);
-     if(penLat<penLon){const push=penLat/2*Math.sign(lat||1);
-       c.x+=sa*push;c.y-=ca*push;o.x-=sa*push;o.y+=ca*push;}
-     else{const push=penLon/2*Math.sign(lon||1);
-       c.x-=ca*push;c.y-=sa*push;o.x+=ca*push;o.y+=sa*push;}
-     if(Math.abs(c.speed)>110){o.hp-=Math.abs(c.speed)*0.09;c.hp-=Math.abs(c.speed)*0.05;
-       burst((c.x+o.x)/2,(c.y+o.y)/2,"#ffd60a",16,220);shake=Math.max(shake,6);sHit();
-       if(o.hp<=0&&!o.dead){o.dead=true;o.speed=0;destroyCount++;
-         burst(o.x,o.y,"#ff7b3c",44,300);shake=10;
-         checkQuests();onAccident(o.x,o.y,"boom");}
-       else if(timeNow-(c._crashT||-9)>5){c._crashT=timeNow;
-         onAccident(o.x,o.y,"crash");}
-     }
-     c.speed*=0.55;
-   }});
- /* 사람 치기: 몬스터를 들이받은 순간 옆에 있던 시민은 같이 치지 않는다 */
- if(Math.abs(c.speed)>80){
-   const enemyHits=enemies.filter(e=>!e.dead&&dist(c,e)<52);
-   enemyHits.forEach(e=>{damageEntity(e,40,c.angle,e.kind);c.speed*=0.86;});
-   if(!enemyHits.length){
-     citizens.forEach(ci=>{if(!ci.dead&&dist(c,ci)<52){damageEntity(ci,44,c.angle,"citizen");c.speed*=0.82;onAccident(ci.x,ci.y,"hit");}});
-   }
- }
 }
 /* ================= 렌더 ================= */
-let rainDrops=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),s:rand(.7,1.3)}));
-let snowFlakes=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:rand(.5,1.2),p:rand(0,6)}));
 let labelQueue=[]; /* 이름표는 나무·사물에 가려지지 않게 맨 마지막에 그린다 */
 function render(){
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false;
@@ -6247,18 +4969,15 @@ function render(){
  drawables.push({y:1064,f:()=>drawSejong(1300,1062)});
  drawables.push({y:1330,f:()=>drawYiSunSin(1300,1328)});
  drawables.push({y:308,f:()=>drawHaetae(1056,306)});
- cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>drawCar(c)});});
  drawHouseDoors(drawables);
  CIRCLES.forEach(cl=>{if(!caught.has(cl.d.no)&&inView(cl.x,cl.y,360))
    drawables.push({y:cl.y+6,f:()=>drawCircle(cl)});});
  citizens.filter(c=>!c.dead&&inView(c.x,c.y,190)).forEach(c=>drawables.push({y:c.y,f:()=>drawCitizenLife(c)}));
- enemies.filter(e=>!e.dead&&inView(e.x,e.y,300)).forEach(e=>drawables.push({y:e.y,f:()=>{
-   if(e.kind==="lesser")drawWildPokemon(ctx,e);
-   else if(e.kind==="city")drawCityEnemy(ctx,e);}}));
+ enemies.filter(e=>!e.dead&&inView(e.x,e.y,300)).forEach(e=>drawables.push({y:e.y,f:()=>drawWildPokemon(ctx,e)}));
  }
  afterimages.forEach(a=>drawables.push({y:a.y+1,f:()=>{ctx.save();ctx.globalAlpha=Math.max(0,0.42*(1-a.t/a.life));drawPlayerSprite(a.x,a.y,a.face,a.walk,true,0,0);ctx.restore();}}));
  followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawPartner(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
- if(!player.inCar)drawables.push({y:player.y+2,f:()=>{
+ drawables.push({y:player.y+2,f:()=>{
    if(player.dead){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(Math.PI/2.3);ctx.translate(-player.x,-player.y);}
    if(stealthT>0)ctx.globalAlpha=0.38;
    if(player.pose&&player.pose.type==="sit")
@@ -6406,7 +5125,7 @@ function render(){
    ctx.globalAlpha=1;
  }
  /* 조준 표시: PC 마우스 커서만 (모바일은 스킬을 눌렀을 때만 범위가 나온다) */
- if(!skillAim&&mode==="play"&&!isTouch()&&!player.inCar&&!player.dead&&!inStation&&!inInterior&&!player.pose){
+ if(!skillAim&&mode==="play"&&!isTouch()&&!player.dead&&!inStation&&!inInterior&&!player.pose){
    const aim=aimTarget(),col="#ffffff";
    const tx=aim.x,ty=aim.y;
    ctx.globalAlpha=0.85;
@@ -6449,7 +5168,7 @@ function render(){
    }else window._bubble=null;
  }else window._bubble=null;
  ctx.restore();
- /* 밤·날씨 오버레이 + 참고 느낌의 명암: 따뜻한 빛웅덩이·가장자리 어둠 */
+ /* 밤 오버레이 + 참고 느낌의 명암: 따뜻한 빛웅덩이·가장자리 어둠 */
  const nf=(inStation||inInterior)?0:nightFactor();
  const _hr=gameHour();
  const dusk=(inStation||inInterior)?0:(_hr>=17&&_hr<19.5?0.22:(_hr>=5.5&&_hr<7.5?0.16:0));
@@ -6492,13 +5211,6 @@ function render(){
   render._vig=vc;}
  ctx.drawImage(render._vig,0,0,VW,VH);
  if(nf>0.3){ctx.globalAlpha=(nf-0.3)*0.9;ctx.drawImage(render._vig,0,0,VW,VH);ctx.globalAlpha=1;}
- if(!inStation&&!inInterior&&weather==="rain"){ctx.fillStyle="rgba(40,60,110,.16)";ctx.fillRect(0,0,VW,VH);
-   ctx.strokeStyle="rgba(180,220,255,.75)";ctx.lineWidth=2;ctx.beginPath();
-   rainDrops.forEach(d=>{d.y+=0.028*d.s;d.x+=0.006;if(d.y>1){d.y=-0.02;d.x=Math.random();}
-     const x=d.x*VW,y=d.y*VH;ctx.moveTo(x,y);ctx.lineTo(x-5,y+17*d.s);});
-   ctx.stroke();}
- if(!inStation&&!inInterior&&weather==="snow"){snowFlakes.forEach(f=>{f.y+=0.0035*f.s;f.p+=0.02;if(f.y>1){f.y=-0.02;f.x=Math.random();}
-   px(ctx,f.x*VW+Math.sin(f.p)*16,f.y*VH,4.4*f.s,4.4*f.s,"rgba(255,255,255,.92)");});}
  if(player.hurtT>0.12){ctx.fillStyle="rgba(255,30,60,"+(player.hurtT*0.4)+")";ctx.fillRect(0,0,VW,VH);}
  if(!inStation&&!inInterior&&(render.n=(render.n||0)+1)%6===0){drawMinimap();
    if($("mapOverlay").style.display==="flex")drawMinimap($("bigmap"));}
@@ -6548,10 +5260,7 @@ function drawMinimap(target){
  FACILITIES.filter(f=>f.type==="subway").forEach(f=>{c.fillStyle="#a78bfa";c.fillRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
  CIRCLES.forEach(cl=>{if(caught.has(cl.d.no))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
- cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
-  c.fillStyle=v.police?"#38bdf8":v.kind==="super"?"#ff5c8a":v.kind==="bus"?"#4da3ff":v.kind==="taxi"?"#f59e0b":"#e8e8e8";
-  const sz=v.kind==="bus"?4.6:v.kind==="super"?4.2:3.2;c.fillRect(v.x*sx-sz/2,v.y*sy-sz/2,sz,sz);});
- enemies.filter(e=>!e.dead).forEach(e=>{c.fillStyle=e.kind==="city"?e.mtype.col:"#c084fc";const sz2=detectT>0?8:4.6;c.fillRect(e.x*sx-sz2/2,e.y*sy-sz2/2,sz2,sz2);if(detectT>0){c.strokeStyle="#fff";c.strokeRect(e.x*sx-sz2/2,e.y*sy-sz2/2,sz2,sz2);}});
+ enemies.filter(e=>!e.dead).forEach(e=>{c.fillStyle="#c084fc";const sz2=detectT>0?8:4.6;c.fillRect(e.x*sx-sz2/2,e.y*sy-sz2/2,sz2,sz2);if(detectT>0){c.strokeStyle="#fff";c.strokeRect(e.x*sx-sz2/2,e.y*sy-sz2/2,sz2,sz2);}});
  c.font="bold 9px Galmuri11,sans-serif";c.textAlign="center";
  [["광화문",1300,900],["명동",4460,3600],["동대문",6350,2300],["남산",3350,5200],
   ["왕십리",8780,3180],["건대",11180,4180],["천호",17180,4180],["하남",20780,4180],
@@ -6646,11 +5355,8 @@ function updateHUD(){
  $("hpTxt").textContent=(innerWidth<760?"":"체력 ")+Math.ceil(player.hp)+"/"+player.maxhp;
  $("mpFill").style.width=clamp(player.mp/player.maxmp*100,0,100)+"%";
  $("mpTxt").textContent=(innerWidth<760?"":"마력 ")+Math.floor(player.mp)+"/"+player.maxmp;
- $("stFill").style.width=player.st+"%";$("stTxt").textContent="기력";
  const _am=activeMon();
- const _exLv=_am?_am.lv:player.level,_exCur=_am?_am.exp:player.exp,_exMax=_am?monNeed(_am):player.level*60;
- $("expFill").style.width=clamp(_exCur/_exMax*100,0,100)+"%";
- $("expTxt").textContent="Lv."+_exLv+" 경험치 "+Math.floor(_exCur)+"/"+_exMax;
+ const _exLv=_am?_am.lv:player.level;
  const _dp=$("dodgePips");
  if(_dp){const _pips=(dodgeCharge>=1?"●":"○")+(dodgeCharge>=2?"●":"○");
    const _dTxt="⚡ 회피 <b>"+_pips+"</b>"+(dodgeCharge<2?" <span style='font-size:10px;color:#9aa1cf'>"+Math.max(0,3-dodgeRechargeT).toFixed(1)+"s</span>":"");
@@ -6658,7 +5364,7 @@ function updateHUD(){
  const mTxt=innerWidth<760
    ?"💰 "+(player.money>=1e8?Math.floor(player.money/1e8)+"억"+(Math.floor(player.money%1e8/1e4)>0?" "+Math.floor(player.money%1e8/1e4)+"만원":"원")
      :player.money>=1e4?Math.floor(player.money/1e4)+"만원":player.money.toLocaleString()+"원")+" · Lv."+_exLv+" · 🎒"+party.length+"/6"
-   :"💰 "+player.money.toLocaleString()+"원 · 🎒 파티 "+party.length+"/6";
+   :"💰 "+player.money.toLocaleString()+"원 · Lv."+_exLv+" · 🎒 파티 "+party.length+"/6";
  if($("money")._last!==mTxt){$("money")._last=mTxt;$("money").textContent=mTxt;}
  const o=OBJECTIVES[objectiveIdx];
  let objTxt="🎯 "+(o?o.txt.replace("<b>E</b>로","<b>"+actPhrase()+"</b>"+(isTouch()?"으로":"로")):"");
@@ -6683,11 +5389,8 @@ function updateHUD(){
  renderPartyBar();renderBallChips();
  const bb=$("btnBall");if(bb){const bl=(BALL_SHORT[ballSel]||"몬스터")+"볼 던지기 ("+ballOwned(ballSel)+")";
    if(bb._lbl!==bl){bb._lbl=bl;const sn=bb.querySelector(".skName");if(sn)sn.textContent=bl;}}
- const kh=$("keyHint"),khTxt=player.inCar
-   ?(isTouch()?"<b>운전</b> 왼쪽 스틱 방향 · 악셀/브레이크 버튼 · <b>내리기</b> 차에서 내리기 버튼"
-              :"<b>운전</b> W 가속 · S 브레이크/후진 · A/D 방향 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
-   :isTouch()
-   ?"<b>이동</b> 스틱 · <b>회피</b> 회피 · <b>공격</b> 공격 · <b>볼 던지기</b> 몬스터볼 버튼 · <b>파티</b> 아래 칩 터치"
+ const kh=$("keyHint"),khTxt=isTouch()
+   ?"<b>이동</b> 스틱 · <b>회피</b> 회피 · <b>공격</b> 공격 · <b>볼 던지기</b> 몬스터볼 버튼 · <b>파티</b> 위쪽 파티 칩 터치"
    :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>회피</b> Space · <b>공격</b> 클릭/J · <b>스킬</b> F/G · <b>볼 던지기</b> B · <b>볼 종류</b> V · <b>파티</b> 1~6 · <b>상호작용</b> E · <b>도감</b> Tab";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
@@ -6697,24 +5400,6 @@ setInterval(()=>{
  $("place").textContent=placeName();
  if(mode==="play")updateHUD();
 },500);
-/* ================= 날씨 (서울 실시간) ================= */
-async function fetchWeather(){
- if(weatherMode!=="auto")return;
- try{
-   const ac=new AbortController();const wtid=setTimeout(()=>ac.abort(),5000);
-   const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5758&longitude=126.9769&current=weather_code,temperature_2m&timezone=Asia%2FSeoul",{signal:ac.signal});
-   clearTimeout(wtid);
-   if(!r.ok)throw new Error("weather "+r.status);
-   const j=await r.json();const code=j.current.weather_code,temp=Math.round(j.current.temperature_2m);
-   if([71,73,75,77,85,86].includes(code))weather="snow";
-   else if(code>=51&&code<=82||code>=95)weather="rain";
-   else weather="clear";
-   weatherLabel="서울 "+temp+"°C "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음/흐림")+" (실시간)";
- }catch(e){const m=new Date().getMonth()+1;weather=(m===12||m<=2)&&Math.random()<0.4?"snow":"clear";
-   weatherLabel="서울 · 계절 기준 날씨";}
- $("weatherTxt").textContent=weatherLabel;
-}
-fetchWeather();setInterval(fetchWeather,10*60*1000);
 /* ================= 입력 ================= */
 const keyHold={},keyReleased={};
 /* 한글 입력 상태에서는 F가 'ㄹ', G가 'ㅎ'로 들어온다. 글자가 아니라 물리 키 위치(e.code)로 읽어야
@@ -6773,7 +5458,7 @@ cv.addEventListener("pointerdown",e=>{
    if(inBubble||onTarget){window._inter.fn();return;}
  }
  /* 클릭한 쪽(마우스 커서)을 바라보며 공격 */
- if(!player.inCar)player.face=Math.atan2(wy-player.y,wx-player.x);
+ player.face=Math.atan2(wy-player.y,wx-player.x);
  playerAttack();
 });
 $("prompt").addEventListener("click",()=>{if(window._inter)window._inter.fn();});
@@ -6797,7 +5482,7 @@ bindBtn("btnAtk",()=>playerAttack());
    누른 채 손가락/캐릭터를 움직여 위치를 정하고 놓으면 그 자리에 나간다.
    톡 누르고 바로 떼면 가까운 대상에게 자동 (매혹은 시민 포함) */
 function skillCanAim(slot){
- if(mode!=="play"||player.dead||player.inCar||player.pose||inStation||inInterior)return false;
+ if(mode!=="play"||player.dead||player.pose||inStation||inInterior)return false;
  if(!followers.length)return false;
  if((slot===2?skill2Cool:skillCool)>0)return false;
  const d=followers[0].d;
@@ -6905,8 +5590,8 @@ $("codexSearch").addEventListener("input",renderCodex);
 $("btnSound").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 소리":"🔇 무음";};
 function helpText(){
  return isTouch()
- ?"<b>이동</b> 왼쪽 스틱 · <b>달리기</b> 달리기 버튼 · <b>회피</b> 회피 버튼 (2회 충전 · 적 공격 직전에 회피하면 <b>완벽 회피!</b> — 마력·기력 회복) · <b>공격</b> 공격 버튼 (자동 조준) · <b>포켓몬 스킬1·2</b> 스킬 버튼 (누르면 실제 적용 동그라미 · 움직여서 놓으면 그 자리에 · 톡=자동)<br><b>🔴 볼 던지기</b> 몬스터볼 버튼 (가까운 야생 포켓몬에게 날아가 흔들림 후 포획 · 체력이 낮을수록 성공률 ↑) · 왼쪽 <b>볼 선택</b>에서 슈퍼·하이퍼·마스터볼 고르기<br><b>🎒 파티 교체</b> 화면 아래 파티 칩 터치 (최대 6마리)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼/말풍선 터치 (포켓몬 센터 회복·차 타기·집/가게 들어가기)<br><b>⚔ 기술 맞대결</b> 내 기술이 야생 포켓몬 기술과 부딪치면 힘겨루기 — 공격·스킬 버튼 연타로 우세!<br><b>운전</b> 왼쪽 스틱 방향 · 오른쪽 악셀·브레이크 · <b>내리기</b> 버튼<br><b>가방</b> ☰ 메뉴 → 🎒 가방 · <b>도감</b> ☰ 메뉴 → 📕 도감<br><b>스타팅·진화</b> 시작할 때 이상해씨·파이리·꼬부기 중 1마리를 받는다. 경험치를 얻어 레벨업·1세대 진화, 포켓몬 센터(빨간 지붕)에서 파티 전원 HP·마력을 회복한다."
- :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>회피</b> Space (2회 충전 · 적 공격 직전 회피 = <b>완벽 회피!</b>) · <b>조준</b> 마우스 커서 · <b>공격</b> 클릭/J · <b>포켓몬 스킬1</b> F/우클릭 · <b>포켓몬 스킬2</b> G · <b>파티 교체</b> 1~6 · <b>상호작용</b> E<br><b>🔴 볼 던지기</b> B (가까운 야생 포켓몬에게 몬스터볼을 던져 흔들림 후 포획 · 체력이 낮을수록 성공률 ↑) · <b>V</b> 또는 왼쪽 볼 선택으로 슈퍼·하이퍼·마스터볼 고르기<br><b>⚔ 기술 맞대결</b> 내 기술 투사체·광선이 적 기술과 부딪치면 스파크·힘겨루기(Space·공격·스킬 연타로 우세, 위력 차가 크면 관통)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>닫기</b> Esc · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>스타팅·파티·진화</b> 시작할 때 이상해씨·파이리·꼬부기 중 1마리를 받는다. 파티는 최대 6마리(7마리째부터 PC 박스) — 1~6 키로 실시간 교체, 경험치를 얻어 레벨업·1세대 진화, 빨간 지붕 <b>포켓몬 센터</b>에서 전원 회복. 도감(Tab)에서 151마리를 확인한다.";
+ ?"<b>이동</b> 왼쪽 스틱 · <b>달리기</b> 달리기 버튼 · <b>회피</b> 회피 버튼 (2회 충전 · 적 공격 직전에 회피하면 <b>완벽 회피!</b> — 마력 회복) · <b>공격</b> 공격 버튼 (자동 조준) · <b>포켓몬 스킬1·2</b> 스킬 버튼 (누르면 실제 적용 동그라미 · 움직여서 놓으면 그 자리에 · 톡=자동)<br><b>🔴 볼 던지기</b> 몬스터볼 버튼 (가까운 야생 포켓몬에게 날아가 흔들림 후 포획 · 체력이 낮을수록 성공률 ↑) · 하단 <b>볼 선택</b>에서 슈퍼·하이퍼·마스터볼 고르기<br><b>🎒 파티 교체</b> 상단 파티 칩 터치 (최대 6마리)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼/말풍선 터치 (포켓몬 센터 회복·집/가게 들어가기)<br><b>⚔ 기술 맞대결</b> 내 기술이 야생 포켓몬 기술과 부딪치면 힘겨루기 — 공격·스킬 버튼 연타로 우세!<br><b>가방</b> ☰ 메뉴 → 🎒 가방 · <b>도감</b> ☰ 메뉴 → 📕 도감<br><b>스타팅·진화</b> 시작할 때 이상해씨·파이리·꾸부기 중 1마리를 받는다. 경험치를 얻어 레벨업·1세대 진화, 포켓몬 센터(빨간 지붕)에서 파티 전원 HP·마력을 회복한다."
+ :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>회피</b> Space (2회 충전 · 적 공격 직전 회피 = <b>완벽 회피!</b>) · <b>조준</b> 마우스 커서 · <b>공격</b> 클릭/J · <b>포켓몬 스킬1</b> F/우클릭 · <b>포켓몬 스킬2</b> G · <b>파티 교체</b> 1~6 · <b>상호작용</b> E<br><b>🔴 볼 던지기</b> B (가까운 야생 포켓몬에게 몬스터볼을 던져 흔들림 후 포획 · 체력이 낮을수록 성공률 ↑) · <b>V</b> 또는 왼쪽 볼 선택으로 슈퍼·하이퍼·마스터볼 고르기<br><b>⚔ 기술 맞대결</b> 내 기술 투사체·광선이 적 기술과 부딪치면 스파크·힘겨루기(Space·공격·스킬 연타로 우세, 위력 차가 크면 관통)<br><b>가방</b> I · <b>도감</b> Tab · <b>닫기</b> Esc · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>스타팅·파티·진화</b> 시작할 때 이상해씨·파이리·꼬부기 중 1마리를 받는다. 파티는 최대 6마리(7마리째부터 PC 박스) — 1~6 키로 실시간 교체, 경험치를 얻어 레벨업·1세대 진화, 빨간 지붕 <b>포켓몬 센터</b>에서 전원 회복. 도감(Tab)에서 151마리를 확인한다.";
 }
 function openHelp(){$("helpBody").innerHTML=helpText();$("helpPanel").style.display="flex";}
 function closeHelp(){$("helpPanel").style.display="none";}
@@ -6948,11 +5633,11 @@ const PROPERTIES=[
 ];
 const ITEM_DEFS={
  "삼각김밥":{heal:25},"컵라면":{heal:30},"음료":{heal:18,mp:10},"도시락":{heal:45},
- "초콜릿":{heal:8,st:45},"상비약":{heal:42},"비타민":{heal:15,st:30},"떡볶이":{heal:32},
+ "초콜릿":{heal:8,mp:15},"상비약":{heal:42},"비타민":{heal:15,mp:12},"떡볶이":{heal:32},
  "붕어빵":{heal:20},"꽃다발":{mp:60},"한상차림":{heal:58},"국밥":{heal:52},"버거세트":{heal:46},
- "커피":{mp:22,st:32},"케이크":{heal:30,mp:10},"디저트":{heal:28},"선크림":{st:22},"립밤":{mp:12},
- "소설책":{exp:18},"만화책":{exp:12},"티셔츠":{st:26},"운동화":{st:36},"기념품":{exp:9},
- "우산":{st:16},"냉장고 반찬":{heal:26},"과일":{heal:16},"한약":{heal:36,mp:14},"향수":{mp:18},
+ "커피":{mp:26,heal:8},"케이크":{heal:30,mp:10},"디저트":{heal:28},"선크림":{mp:12},"립밤":{mp:12},
+ "소설책":{exp:18},"만화책":{exp:12},"티셔츠":{mp:14},"운동화":{mp:18},"기념품":{exp:9},
+ "우산":{mp:10},"냉장고 반찬":{heal:26},"과일":{heal:16},"한약":{heal:36,mp:14},"향수":{mp:18},
  "몬스터볼":{ball:1,rate:1,desc:"포획률 ×1 — 기본 몬스터볼"},
  "슈퍼볼":{ball:1,rate:1.5,desc:"포획률 ×1.5 — 슈퍼볼"},
  "하이퍼볼":{ball:1,rate:2,desc:"포획률 ×2 — 하이퍼볼"},
@@ -6962,7 +5647,7 @@ function itemDef(n){return ITEM_DEFS[n]||{heal:24};}
 function effectText(n){const d=itemDef(n),parts=[];
  if(d.ball)return d.desc;
  if(d.heal)parts.push("체력+"+d.heal);if(d.mp)parts.push("마력+"+d.mp);
- if(d.st)parts.push("기력+"+d.st);if(d.exp)parts.push("경험치+"+d.exp);
+ if(d.exp)parts.push("경험치+"+d.exp);
  return parts.join(" · ")||"소장용";}
 function addItem(name,n){inv[name]=(inv[name]||0)+(n||1);items.add(name);}
 function useItem(name){
@@ -6972,7 +5657,6 @@ function useItem(name){
  inv[name]--;if(inv[name]<=0){delete inv[name];items.delete(name);}
  if(d.heal)player.hp=Math.min(player.maxhp,player.hp+d.heal);
  if(d.mp)player.mp=Math.min(player.maxmp,player.mp+d.mp);
- if(d.st)player.st=clamp(player.st+d.st,0,100);
  floater(player.x,player.y-84,"🎒 "+name+" 사용 · "+effectText(name),"#4ade80");
  beep(740,.12,"triangle",.05);window._ate=true;
  if(d.exp)gainExp(d.exp);
@@ -6982,7 +5666,7 @@ function openPanel(html){$("uiCard").innerHTML=html;$("uiPanel").style.display="
 function closePanel(){$("uiPanel").style.display="none";}
 function openInventory(){
  const names=Object.keys(inv);
- openPanel('<h2>🎒 가방</h2><div class="sk">💰 '+player.money.toLocaleString()+'원 · 🚿 청결 '+Math.round(player.clean||0)+'/100 · 물건을 눌러 먹거나 사용할 수 있다</div>'+
+ openPanel('<h2>🎒 가방</h2><div class="sk">💰 '+player.money.toLocaleString()+'원 · 물건을 눌러 먹거나 사용할 수 있다</div>'+
   (names.length?names.map(n=>{const bd=itemDef(n);
     return '<div class="shopRow"><div class="grow"><div class="nm">'+n+' × '+inv[n]+
     '</div><div class="ds">'+effectText(n)+'</div></div><button data-use="'+n+'">'+(bd.ball?"던지는 법":"먹기·사용")+'</button></div>';}).join("")
@@ -7046,7 +5730,6 @@ function openProperty(h){
    player.money-=h.price;ownedHomes.add(h.id);sContract();
    burst(h.x,h.y-40,"#ffd60a",44,260);
    toast("🏠 <b>"+h.name+"</b>을(를) 샀다!<br>이제 내 집이다. 들어가서 자고 쉬어라",5200);
-   news("속보: 광화문 트레이너가 "+h.name+"의 새 주인이 됐습니다.");
    updateHUD();saveGame(true);openProperty(h);};
  beep(523,.14,"triangle",.05);
 }
@@ -7061,7 +5744,7 @@ function buildingKind(b){
 function enterBuilding(b){
  const kind=buildingKind(b);
  if(!shopOpen(kind,b.name)){const hh=shopHours(kind,b.name);
-   toast("🔒 <b>"+b.name+"</b>은(는) 영업이 끝났다 ("+hh.label+")<br>편의점과 자판기는 24시간 열려 있다",4400);
+   toast("🔒 <b>"+b.name+"</b>은(는) 영업이 끝났다 ("+hh.label+")<br>편의점은 24시간 열려 있다",4400);
    floater(player.x,player.y-88,"영업 종료 · "+hh.label,"#ffd9d9");beep(220,.14,"square",.04);return;}
  interiorReturn={x:player.x,y:player.y};
  enterInterior({kind:buildingKind(b),name:b.name,shopKey:b.name+"|"+b.x+"|"+b.y,price:b.price||0,heal:b.heal||0});
@@ -7110,8 +5793,8 @@ function interiorPoints(){
  const k=inInterior.kind;
  if(k==="home")return[
   {x:262,y:318,r:104,label:"E 🛏 침대에 눕기 (6시간 자고 체력 회복)",fn:sleepInBed},
-  {x:1076,y:318,r:96,label:"E 🚿 샤워하기 (청결·기력 회복)",fn:startShower},
-  {x:424,y:336,r:82,label:"E 🪑 의자에 앉기 (체력·기력 회복)",fn:()=>{
+  {x:1076,y:318,r:96,label:"E 🚿 샤워하기 (체력·마력 회복)",fn:startShower},
+  {x:424,y:336,r:82,label:"E 🪑 의자에 앉기 (체력 회복)",fn:()=>{
     sitPose(424,342,-Math.PI/2,424,372,"의자에 앉았다");
     toast("🪑 <b>의자에 앉았다.</b> 움직이면 일어난다",2800);}},
   {x:1036,y:522,r:100,label:"E 🧊 냉장고 열기",fn:()=>{
@@ -7122,17 +5805,16 @@ function interiorPoints(){
   {x:330,y:600,r:112,label:"E 🛋 소파에 앉아 TV 보기",fn:()=>{
     tvOn=true;sitPose(311,592,-Math.PI/2,311,626,"소파에 앉았다");
     player.mp=Math.min(player.maxmp,player.mp+10);
-    toast("📺 "+pick(["뉴스: 광화문에 야생 포켓몬 출몰… 시민들 주의","예능 재방송이 한창이다","날씨: 서울은 오늘도 포켓몬을 잡기 좋은 날","드라마 주인공이 전설의 포켓몬을 포획했다"]),4200);
+    toast("📺 "+pick(["포켓몬 배틀 중계가 한창이다","예능 재방송이 나오고 있다","드라마 주인공이 전설의 포켓몬을 포획했다","광화문 풍경이 흘러나온다"]),4200);
     beep(784,.14,"triangle",.05);updateHUD();saveGame(false);}},
-  {x:806,y:640,r:96,label:"E 🪑 식탁 의자에 앉기 (체력·기력 회복)",fn:()=>{
+  {x:806,y:640,r:96,label:"E 🪑 식탁 의자에 앉기 (체력 회복)",fn:()=>{
     sitPose(773,642,-Math.PI/2,773,672,"식탁 의자에 앉았다");
     toast("🪑 <b>식탁 의자에 앉았다.</b> 움직이면 일어난다",2800);}}
  ];
  if(k==="lobby")return[
-  {x:620,y:368,r:110,label:"E 안내데스크",fn:()=>toast("🛎 <b>"+inInterior.name+"</b><br>벤치에서 쉬거나 자판기를 이용할 수 있다",4200)},
-  {x:300,y:592,r:96,label:"E 벤치에 앉기 (체력·기력 회복)",fn:()=>{
-    sitPose(300,574,Math.PI/2,300,606,"벤치에 앉았다");}},
-  {x:952,y:566,r:96,label:"E 자판기 음료 1,500원 (체력+18)",fn:()=>eat(1500,18,"자판기 음료","음료")}
+  {x:620,y:368,r:110,label:"E 안내데스크",fn:()=>toast("🛎 <b>"+inInterior.name+"</b><br>벤치에 앉아 잠시 쉬어 가자",4200)},
+  {x:300,y:592,r:96,label:"E 벤치에 앉기 (체력 회복)",fn:()=>{
+    sitPose(300,574,Math.PI/2,300,606,"벤치에 앉았다");}}
  ];
  return[
   {x:620,y:372,r:118,label:k==="food"?"E 🍽 주문하기 — 메뉴 고르기":"E 🧾 계산대 — 물건 고르기",fn:openShop},
@@ -7382,14 +6064,14 @@ function drawInterior(){
      ctx.fillStyle="#fff";ctx.font="bold 16px Galmuri11,sans-serif";
      ctx.fillText(desc.name+" 안내",620,176);
      ctx.font="13px Galmuri11,sans-serif";ctx.fillStyle="#cfd3ff";
-     ctx.fillText("벤치에서 쉬거나 자판기를 이용하세요",620,198);
+     ctx.fillText("벤치에 앉아 잠시 쉬어 가세요",620,198);
      /* 층 안내판·엘리베이터 */
      px(ctx,300,146,104,64,"#f5f7fa");
      for(let i=0;i<4;i++){px(ctx,310,156+i*13,34,6,"#8d939e");px(ctx,352,156+i*13,42,6,"#c9ccd4");}
      px(ctx,836,146,120,110,"#9aa0aa");px(ctx,842,152,52,104,"#c9cfda");px(ctx,898,152,52,104,"#b4bac4");
      px(ctx,892,152,5,104,"#5d646f");px(ctx,882,132,28,14,"#141824");
      ctx.fillStyle="#2ee66b";ctx.font="bold 11px Galmuri11,sans-serif";ctx.fillText("▲ 1",896,143);
-     /* 벤치 쿠션·자판기 음료·화분 */
+     /* 벤치 쿠션·음료 진열·화분 */
      px(ctx,240,540,120,26,"#96603f");px(ctx,240,540,120,8,"#b07a4e");
      for(let i=0;i<3;i++)px(ctx,248+i*38,544,32,16,"#7a9bb5");
      px(ctx,916,500,72,96,"#b84a52");px(ctx,926,512,52,44,"#bfe6f5");
@@ -7438,12 +6120,11 @@ function saveGame(show){
  if(mode!=="play"||player.dead)return false;
  stashActive();
  const data={
-  v:1,savedAt:Date.now(),selChar,weatherMode,goldBonus1b:goldBonusGranted,
+  v:1,savedAt:Date.now(),selChar,goldBonus1b:goldBonusGranted,
   player:{x:Math.round(player.x),y:Math.round(player.y),face:player.face,
    hp:Math.round(player.hp),maxhp:player.maxhp,mp:Math.round(player.mp),maxmp:player.maxmp,
-   st:Math.round(player.st),clean:Math.round(player.clean||82),money:player.money,level:player.level,exp:Math.floor(player.exp),
-   jailed:!!player.jailed},
-  wanted:0,crimePoints:0,sentenceT:0,sentenceTotal:0,extraSentence:0,timeOffsetH,
+   money:player.money,level:player.level,exp:Math.floor(player.exp)},
+  timeOffsetH,
   caught:[...caught],followerNos:followers.map(f=>f.d.no),
   party:party.map(m=>({no:m.no,lv:m.lv,exp:Math.floor(m.exp),hp:Math.round(m.hp),maxhp:m.maxhp,mp:Math.round(m.mp),maxmp:m.maxmp})),
   box:pokeBox.map(m=>({no:m.no,lv:m.lv,exp:Math.floor(m.exp),hp:Math.round(m.hp),maxhp:m.maxhp,mp:Math.round(m.mp),maxmp:m.maxmp})),
@@ -7479,15 +6160,13 @@ const num=(v,lo,hi,def)=>{v=+v;return isFinite(v)?clamp(v,lo,hi):def;};
 function applySave(d){
  resetWorld();
  selChar=clamp(d.selChar|0,0,CHARS.length-1);
- weatherMode=["auto","clear","rain","snow"].includes(d.weatherMode)?d.weatherMode:"auto";
  const pl=d.player;
  player.level=clamp(pl.level|0,1,999);
  player.maxhp=Math.max(160+(player.level-1)*14,num(pl.maxhp,100,100000,160+(player.level-1)*14)); /* 옛 저장도 넉넉한 체력으로 */
  player.maxmp=num(pl.maxmp,50,100000,50+(player.level-1)*8);
  player.hp=clamp(num(pl.hp,1,player.maxhp,player.maxhp),1,player.maxhp);
  player.mp=clamp(num(pl.mp,0,player.maxmp,player.maxmp),0,player.maxmp);
- player.st=clamp(num(pl.st,0,100,100),0,100);
- player.clean=clamp(num(pl.clean,0,100,82),0,100);player.pose=null;
+ player.pose=null;
  timeOffsetH=num(d.timeOffsetH,0,24,0)%24;_phaseCache=null;
  player.money=Math.max(0,Math.floor(num(pl.money,0,1e12,10000000000)));
  goldBonusGranted=!!d.goldBonus1b;
@@ -7495,8 +6174,6 @@ function applySave(d){
  if(!goldBonusGranted){player.money+=10000000000;goldBonusGranted=true;window._goldBonusJust=true;} /* 기존 저장에 100억 딱 한 번 */
  player.exp=Math.max(0,Math.floor(num(pl.exp,0,1e9,0)));
  player.face=num(pl.face,0,Math.PI*2,Math.PI/2);
- player.jailed=!!pl.jailed;
- crimePoints=0;wanted=0;sentenceT=0;sentenceTotal=0;extraSentence=0;player.jailed=false;helicopter=null;
  (Array.isArray(d.caught)?d.caught:[]).forEach(no=>{
    if(no>=1&&no<=151)caught.add(no|0);});
  /* Pokémon Resonance: 파티·PC 박스 복원 (옛 저장 followerNos 호환) */
@@ -7548,8 +6225,7 @@ function applySave(d){
  (Array.isArray(d.ownedHomes)?d.ownedHomes:[]).forEach(id=>{
    if(PROPERTIES.some(h=>h.id===id))ownedHomes.add(id);});
  kills={wild:Math.max(0,(d.kills&&d.kills.wild)|0),
-        capture:Math.max(0,(d.kills&&d.kills.capture)|0),
-        city:Math.max(0,(d.kills&&d.kills.city)|0)};
+        capture:Math.max(0,(d.kills&&d.kills.capture)|0)};
  destroyCount=Math.max(0,d.destroyCount|0);
  objectiveIdx=clamp(d.objectiveIdx|0,0,OBJECTIVES.length-1);
  window._ate=!!d.ate;
@@ -7575,23 +6251,10 @@ function applySave(d){
    inStation=true;stationPaid=!!d.stationPaid;makeStationNPCs();indoorZoom=true;resize();
    player.x=clamp(px0,36,ST.w-36);player.y=clamp(py0,120,632);
    $("minimap").style.display="none";
- }else if(player.jailed){
-   player.x=clamp(px0,JAIL.x+24,JAIL.x+JAIL.w-24);
-   player.y=clamp(py0,JAIL.y+30,JAIL.y+JAIL.h-44);
-   const wall=PROPS.find(q=>q.type==="jailwall");
-   if(wall){wall.dead=false;wall.hp=wall.maxhp;}
  }else{player.x=px0;player.y=py0;indoorZoom=false;resize();}
- player.vx=player.vy=0;player.inCar=null;player.dead=false;player.arrest=0;
+ player.vx=player.vy=0;player.dead=false;
  followers.forEach((fo,i)=>{fo.x=player.x-44-i*38;fo.y=player.y+34;fo.face=player.face;});
  cam.x=player.x;cam.y=player.y;
- recycleTraffic(); /* 불러온 위치 근처 차선으로 교통 재배치 */
- /* 날씨 복원 */
- document.querySelectorAll("#weatherRow button").forEach(b=>
-   b.classList.toggle("sel",b.dataset.w===weatherMode));
- if(weatherMode==="auto")fetchWeather();
- else{weather=weatherMode;
-   weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
-   $("weatherTxt").textContent=weatherLabel;}
  updateHUD();
 }
 function placeLabelFor(d){
@@ -7653,10 +6316,6 @@ function startPlay(msg){
 }
 function startNewGame(){
  resetWorld();indoorZoom=false;resize();
- /* 타이틀에서 고른 날씨 적용 */
- if(weatherMode!=="auto"){weather=weatherMode;
-   weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
-   $("weatherTxt").textContent=weatherLabel;}
  /* Pokémon Resonance: 스타팅 3마리 중 하나를 골라 받고 출발 */
  openStarter(no=>{
    giveStarter(no);
@@ -7703,12 +6362,6 @@ if(isTouch()){ /* 타이틀 도움말도 터치 버튼 안내로 */
   .replace("<b>도감</b> Tab","<b>도감</b> ☰ 메뉴")
   .replace("<b>포켓몬 스킬1</b> F (또는 우클릭)","<b>포켓몬 스킬1</b> 스킬 버튼");
 }
-document.querySelectorAll("#weatherRow button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#weatherRow button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
- weatherMode=b.dataset.w;
- if(weatherMode==="auto")fetchWeather();
- else{weather=weatherMode;weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");$("weatherTxt").textContent=weatherLabel;}
-});
 $("startBtn").onclick=()=>{
  const d=loadSaveData();
  if(d){ /* 저장 삭제는 확인 후에만 */
@@ -7739,7 +6392,7 @@ $("continueBtn").onclick=()=>{
 $("demonTag").style.pointerEvents="auto";$("demonTag").style.cursor="pointer";
 $("demonTag").onclick=()=>{openPartnerPanel();};
 $("minimap").addEventListener("click",()=>{
- $("mapSub").textContent="· "+placeName()+" · "+weatherLabel;
+ $("mapSub").textContent="· "+placeName();
  $("mapOverlay").style.display="flex";drawMinimap($("bigmap"));beep(660,.07,"triangle",.04);});
 $("mapOverlay").addEventListener("click",()=>{$("mapOverlay").style.display="none";});
 $("objective").addEventListener("click",()=>$("objective").classList.toggle("open"));
@@ -7749,16 +6402,6 @@ $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
 $("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
-$("btnExitCar").onclick=()=>exitCar();
-function bindHold(id,key){const b=$(id);
- const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
-   driveHeld[key]=true;b.classList.add("held");};
- const off=e=>{driveHeld[key]=false;b.classList.remove("held");};
- b.addEventListener("pointerdown",on);
- b.addEventListener("pointerup",off);
- b.addEventListener("pointercancel",off);
- b.addEventListener("lostpointercapture",off);}
-bindHold("btnGas","gas");bindHold("btnBrake","brake");
 refreshSaveBox();
 /* ================= 루프 ================= */
 let last=performance.now(),acc=0;
