@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1014">
+<title>Seventy-Two — 봉인된 고에티아</title>
+<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message||e));});window.addEventListener('unhandledrejection',function(e){window.__errs.push(String(e.reason||e));});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE ============ -->
+  <section id="title-screen" class="screen">
+    <div class="title-bg-blur" aria-hidden="true"></div>
+    <div class="title-stage">
+      <img class="title-art" src="assets/title_bg.webp" alt="Seventy-Two" onerror="this.onerror=null;this.src='assets/title_bg.jpg'">
+      <button id="btn-title-start" class="title-hotspot" aria-label="START — 게임 시작"></button>
+    </div>
+    <div class="title-bottom">
+      <div id="title-continue-wrap" class="hidden">
+        <button id="btn-title-continue" class="btn-title-continue"></button>
+        <button id="btn-title-new" class="btn-text-link">처음부터 시작</button>
+      </div>
+      <div id="title-new-hint" class="title-new-hint">화면의 <b>START</b>를 눌러 봉인의 여관으로</div>
+      <div class="title-meta">
+        <span>CHAPTER 1 · 재의 여관</span>
+        <button id="btn-title-sound" class="icon-btn small" aria-label="소리 켜기/끄기">♪</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game-screen" class="screen hidden">
+    <canvas id="scene"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- HUD top -->
+    <header id="hud-top">
+      <div class="hud-row">
+        <div class="hud-plate hud-left">
+          <div class="hud-name-row">
+            <span id="hud-name">계약자</span>
+            <span id="hud-lv" class="tag-gold">Lv.1</span>
+          </div>
+          <div class="bar hp"><i id="hp-fill"></i><span id="hp-text">100 / 100</span></div>
+          <div class="bar mp"><i id="mp-fill"></i><span id="mp-text">40 / 40</span></div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-plate gold-plate"><i class="coin"></i><span id="gold-text">100억 G</span></div>
+          <button id="btn-sound" class="icon-btn" aria-label="소리">♪</button>
+          <button id="btn-settings-top" class="icon-btn" aria-label="설정">⚙</button>
+        </div>
+      </div>
+      <div class="hud-sub">
+        <span id="hud-loc">재의 여관</span>
+        <span id="hud-quest">첫 계약 — 학자 올드린과 대화하세요</span>
+      </div>
+      <div id="hud-status" class="hud-status hidden"></div>
+    </header>
+
+    <!-- floating context prompt -->
+    <button id="btn-context" class="hidden"></button>
+
+    <!-- controls -->
+    <div id="controls">
+      <div id="joystick" aria-label="이동 조이스틱"><div id="joy-knob"></div></div>
+      <button id="btn-potion" class="round-btn potion" aria-label="회복약"><span class="ico">✚</span><b id="potion-count">3</b></button>
+
+      <div id="action-cluster">
+        <button id="btn-auto" class="pill-btn" aria-label="자동사냥 토글">AUTO</button>
+        <button id="btn-skill1" class="skill-btn" aria-label="스킬 1"><span class="sk-key">1</span><span class="sk-name">—</span><i class="cd"></i></button>
+        <button id="btn-skill2" class="skill-btn" aria-label="스킬 2"><span class="sk-key">2</span><span class="sk-name">—</span><i class="cd"></i></button>
+        <button id="btn-skill3" class="skill-btn" aria-label="스킬 3"><span class="sk-key">3</span><span class="sk-name">—</span><i class="cd"></i></button>
+        <button id="btn-dash" class="round-btn dash" aria-label="회피"><span class="ico">»</span></button>
+        <button id="btn-attack" class="round-btn attack" aria-label="공격"><span class="ico">⚔</span></button>
+      </div>
+    </div>
+
+    <!-- bottom nav -->
+    <nav id="bottom-nav">
+      <button data-nav="quests"><span class="ni">✦</span><span>임무</span></button>
+      <button data-nav="stats"><span class="ni">◈</span><span>능력</span></button>
+      <button data-nav="party"><span class="ni">⛧</span><span>편성</span></button>
+      <button data-nav="bag"><span class="ni">▣</span><span>가방</span></button>
+      <button data-nav="codex"><span class="ni">☰</span><span>도감</span></button>
+    </nav>
+
+    <div id="toast-wrap" aria-live="polite"></div>
+    <div id="banner" class="hidden"><span id="banner-main"></span><span id="banner-sub"></span></div>
+  </section>
+
+  <!-- ============ MODAL ============ -->
+  <div id="modal-root" class="hidden" role="dialog" aria-modal="true">
+    <div class="backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">제목</h2>
+        <button id="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ DIALOG ============ -->
+  <div id="dialog-root" class="hidden" role="dialog" aria-modal="true">
+    <div class="backdrop" data-close-dialog></div>
+    <div class="dialog-panel">
+      <div class="dialog-main">
+        <div class="dialog-portrait"><img id="dialog-img" alt=""><span id="dialog-badge" class="hidden"></span></div>
+        <div class="dialog-side">
+          <div id="dialog-name" class="dialog-name">이름</div>
+          <div id="dialog-text" class="dialog-text"></div>
+        </div>
+      </div>
+      <div id="dialog-choices" class="dialog-choices"></div>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRM ============ -->
+  <div id="confirm-root" class="hidden" role="alertdialog" aria-modal="true">
+    <div class="backdrop" data-confirm-cancel></div>
+    <div class="confirm-panel">
+      <h3 id="confirm-title">확인</h3>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn-ghost">취소</button>
+        <button id="confirm-ok" class="btn-gold">확인</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/sprites_data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
