@@ -1010,7 +1010,7 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
   <button id="titleMoreBtn" type="button" aria-expanded="false" aria-controls="titleMore">설명·사진 펼치기 ▼</button>
   <div id="titleMore">
     <div class="sub">광화문에서 강남·잠실·하남·과천·성남까지, 면적 10배로 넓어진 서울 오픈월드.<br>산·들·밭·터널·고속도로까지 전부 갈 수 있다. 악마는 드물게 나타난다. 만나는 순간을 잡아 계약해라.</div>
-    <img id="titleLineup" data-src="assets/castle-lineup-20261226v6.png" alt="확정 캐릭터 6명 픽셀 라인업">
+    <img id="titleLineup" data-src="assets/castle-lineup-20261226v25.png" alt="확정 캐릭터 6명 픽셀 라인업">
     <div class="sub" style="margin:14px 0 2px">고른 캐릭터 8방향 모습</div>
     <div id="dirPreview"></div>
   <div class="sub" style="margin-bottom:2px">날씨 — 기본은 서울 실시간 날씨 그대로</div>
@@ -3398,47 +3398,54 @@ function drawGreaterDemon(c,x,y,d,face,walk,ent){
  c.save();c.translate(snapB(x),snapB(y+bob));
  if(flip)c.scale(-1,1);
  pxEllipse(c,0,4-bob,46,12,"rgba(12,10,22,.4)",3);
+ /* 전체 키는 그대로, 머리끝~턱 50 : 전체 126 = 2.5등신 */
  /* 여섯 날개 (3쌍) */
  [-1,1].forEach(s2=>{
    for(let i=0;i<3;i++){
-     const wy=-104+i*30+flap*(i===1?-0.6:0.8),len=86-i*16;
+     const wy=-84+i*23+flap*(i===1?-0.6:0.8),len=78-i*15;
      for(let j=0;j<5;j++){
-       const wx=s2*(16+j*(len/5)),ww=len/5+6;
-       px(c,s2>0?wx:wx-ww,wy+j*(7+i*2),ww,17-i*2.4,j%2?wing:shade(wing,18));}
-     px(c,s2>0?16:-16-len,wy,len,4,col);}});
+       const wx=s2*(14+j*(len/5)),ww=len/5+6;
+       px(c,s2>0?wx:wx-ww,wy+j*(6+i*2),ww,15-i*2.4,j%2?wing:shade(wing,18));}
+     px(c,s2>0?14:-14-len,wy,len,4,col);}});
+ /* 다리·신발 */
+ [-11,2].forEach(xx=>{px(c,xx,-22,9,18,"#0f0c17");px(c,xx-1,-5,11,5,"#2b2636");});
  /* 로브 몸통 */
- px(c,-19,-96,38,58,body);
- px(c,-25,-44,50,42,bodyD);
- for(let i=0;i<5;i++)px(c,-25+i*11,-8-((i%2)*7),9,10,bodyD); /* 찢긴 밑단 */
- px(c,-19,-96,38,7,shade(body,26));
- px(c,-4,-96,8,52,col);                       /* 가슴 장식 */
- pxEllipse(c,0,-78,9,11,col,3);
- px(c,-19,-52,38,6,"#c9a227");                /* 황금 벨트 */
+ px(c,-16,-78,32,44,body);px(c,-16,-78,4,44,shade(body,14));
+ px(c,-20,-36,40,22,bodyD);
+ for(let i=0;i<5;i++)px(c,-20+i*8.75,-15,6,5+(i%2)*5,bodyD); /* 찢긴 밑단 */
+ px(c,-19,-78,38,6,shade(body,26));
+ if(!back){px(c,-3.5,-74,7,34,col);pxEllipse(c,0,-64,7,8,shade(col,30),2.4);}
+ px(c,-16,-41,32,5,"#c9a227");                /* 황금 벨트 */
  /* 팔 */
- const armY=atkT>0?-96:-78,armX=atkT>0?44:27;
- px(c,-armX-8,armY,10,34,body);px(c,armX-2,armY,10,34,body);
- px(c,-armX-8,armY+32,10,9,"#e8d5c0");px(c,armX-2,armY+32,10,9,"#e8d5c0");
+ const armY=atkT>0?-78:-73,armX=atkT>0?34:21;
+ px(c,-armX-5,armY,9,26,body);px(c,armX-4,armY,9,26,body);
+ px(c,-armX-5,armY+24,9,7,"#e8d5c0");px(c,armX-4,armY+24,9,7,"#e8d5c0");
  if(atkT>0){ /* 검은 불꽃이 손에서 피어오른다 */
-   for(let i=0;i<7;i++){const fx=armX+3+Math.sin(timeNow*14+i*2.2)*7;
+   for(let i=0;i<7;i++){const fx=armX+1+Math.sin(timeNow*14+i*2.2)*7;
      px(c,fx-4,armY-16-i*8,9,13,i%2?"#14101e":"#3b2a5e");}
-   px(c,armX-1,armY-24,8,10,col);}
- /* 머리 */
- px(c,-14,-126,28,30,back?body:"#e8d5c0");
- px(c,-14,-126,28,9,"#171321");               /* 머리칼 */
- if(!back){
-   px(c,-9,-112,5.4,5.4,col);px(c,4,-112,5.4,5.4,col); /* 빛나는 눈 */
-   px(c,-4,-102,8,3,"#8a5a4a");}
- /* 뿔·왕관 */
- px(c,-24,-146,8,24,"#171321");px(c,16,-146,8,24,"#171321");
- px(c,-27,-152,7,10,"#171321");px(c,20,-152,7,10,"#171321");
- px(c,-13,-140,26,8,"#c9a227");
- [-11,-4,3].forEach(xx=>px(c,xx,-150,6,11,"#ffd60a"));
- pxEllipse(c,0,-134,5,6,col,2.4);
+   px(c,armX-3,armY-24,8,10,col);}
+ /* 뿔 */
+ [-1,1].forEach(s2=>{px(c,s2>0?18:-26,-130,8,14,"#5a4a63");px(c,s2>0?22:-30,-140,8,13,"#6e5c78");px(c,s2>0?22:-28,-147,6,9,shade(col,-30));});
+ /* 머리: 둥근 머리칼 + 얼굴 */
+ const hair="#171321",hairL="#2c2540",skin="#e8d5c0",skinD="#c9a994";
+ px(c,-15,-126,30,5,hair);px(c,-21,-122,42,7,hair);px(c,-24.5,-116,49,28,hair);px(c,-21,-89,42,7,hair);
+ px(c,-12,-123,17,3.5,hairL);px(c,-19,-117,9,3.5,hairL);
+ if(!back){const fx=side?5:0; /* 옆을 볼 땐 얼굴이 앞쪽으로 치우친다 */
+   px(c,-17+fx,-106,34,21,skin);px(c,-14+fx,-86,28,6,skin);px(c,-9+fx,-81,18,5,skin);
+   px(c,-14+fx,-82,5,2,skinD);px(c,9+fx,-82,5,2,skinD);px(c,-9+fx,-77.5,18,2,skinD);
+   px(c,-17+fx,-110,34,7,hair);[-17,-7,5].forEach((xx,i)=>px(c,xx+fx,-105,8,5+i%2*3.5,hair)); /* 앞머리 */
+   (side?[7]:[-13,5]).forEach(xx=>{px(c,xx+fx,-99,9,3,"#3a1f2a");px(c,xx+fx,-96,9,7,"#fff4ea");px(c,xx+2+fx,-96,5.4,7,col);px(c,xx+3.5+fx,-94,2,3.5,"#171321");});
+   px(c,-3+fx,-84,6,2,"#8a5a4a");}
+ else px(c,-10,-83,20,6,hair);
+ /* 왕관 */
+ px(c,-15,-131,30,7,"#c9a227");
+ [-15,-3.5,8].forEach(xx=>px(c,xx,-140,7,10,"#ffd60a"));
+ pxEllipse(c,0,-128,3.5,3.5,col,1.75);
  /* 깨진 후광 */
  c.globalAlpha=0.85;
  for(let i=0;i<10;i++){if(i===3||i===7)continue;
    const a=i/10*Math.PI*2+timeNow*0.7;
-   px(c,Math.cos(a)*24-2.4,-160+Math.sin(a)*6-2.4,4.8,4.8,col);}
+   px(c,Math.cos(a)*26-2.4,-154+Math.sin(a)*6-2.4,4.8,4.8,col);}
  c.globalAlpha=1;
  c.restore();}
 function drawDemon(c,x,y,d,face,walk,pxDelta,ent){
@@ -3981,16 +3988,16 @@ function loadSheetSet(prefix,ver,diag){
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
 const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-"};
-const HERO_VER={0:"20261226v7",1:"20261226v1",3:"20261226v1",4:"20261226v1",5:"20261226v7"};
+const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v25",4:"20261226v25",5:"20261226v25"}; /* v25 = 전원 2.5등신 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
-0:{src:"assets/hero1-preview-sheet.png",w:964,h:768,cells:{nw:[0,0,240,384],n:[241,0,229,384],ne:[482,0,228,384],w:[723,0,241,384],e:[0,384,240,384],sw:[241,384,226,384],s:[482,384,225,384],se:[723,384,229,384]}},
-1:{src:"assets/hero2-preview-sheet.png",w:1116,h:768,cells:{nw:[0,0,262,384],n:[279,0,278,384],ne:[558,0,262,384],w:[837,0,249,384],e:[0,384,247,384],sw:[279,384,274,384],s:[558,384,277,384],se:[837,384,279,384]}},
-2:{src:"assets/hero3-preview-sheet.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
-3:{src:"assets/hero4-preview-sheet.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
-4:{src:"assets/hero5-preview-sheet.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
-5:{src:"assets/hero6-preview-sheet-v7.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
+0:{src:"assets/hero1-preview-sheet-v25.png",w:964,h:768,cells:{nw:[0,0,240,384],n:[241,0,229,384],ne:[482,0,228,384],w:[723,0,241,384],e:[0,384,240,384],sw:[241,384,226,384],s:[482,384,225,384],se:[723,384,229,384]}},
+1:{src:"assets/hero2-preview-sheet-v25.png",w:1116,h:768,cells:{nw:[0,0,262,384],n:[279,0,278,384],ne:[558,0,262,384],w:[837,0,249,384],e:[0,384,247,384],sw:[279,384,274,384],s:[558,384,277,384],se:[837,384,279,384]}},
+2:{src:"assets/hero3-preview-sheet-v25.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
+3:{src:"assets/hero4-preview-sheet-v25.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
+4:{src:"assets/hero5-preview-sheet-v25.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
+5:{src:"assets/hero6-preview-sheet-v25.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -4002,7 +4009,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new6p-"+i,"",true));
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new25-"+i,"",true));
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>im._isChar6Base=true)); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{set[k]._dirType=k;set[k]._prio=true;}));
 /* 기본 액세서리 분리: 사각형으로 덮지 않는다. 액세서리 픽셀만 골라 마스킹하고
@@ -4174,17 +4181,17 @@ function variantFrames(im,th,off){
  return set;} /* 공격 프레임: 팔을 당겼다 주먹을 방향으로 뻗는 시트 */
 const NPC_SHEETS={};
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","con0","con1","demon","less0","less1","less2","less3","less4","less5","less6","less7","less8"]
- .forEach(n=>NPC_SHEETS[n]=loadSheetSet("npc-"+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
+ .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc25-":"npc-")+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc25-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
 const CIT_HEIGHTS=[82,82,82,82,82,82,82,82]; /* 루시퍼·플레이어와 같은 비율 */
 /* 확정 악마 이미지: 원본 픽셀을 그대로 6마리씩 시트에 붙였다
    (demon-orig-sheet-0~11 / demon-hi-sheet-0~11). 파일은 144개에서 24개로
    줄었지만 그림은 한 픽셀도 줄이지 않았다. 게임용 원본은 만난 악마가 속한
    묶음만 풀어 잘라 쓰고, 시트 자체는 바로 버려 메모리를 남기지 않는다. */
-const DEMON_ORIG_W=[174,136,123,134,136,139,209,130,132,194,170,129,122,110,103,79,108,125,85,133,130,97,127,165,142,171,95,88,138,133,98,175,116,93,99,89,76,98,98,110,117,111,112,60,116,92,117,139,105,107,122,107,91,122,104,105,112,104,105,164,123,85,140,126,132,85,126,107,148,142,97,100];
-const DEMON_HI_W=[165,132,120,130,132,134,196,126,128,183,162,126,119,109,103,82,107,122,87,129,126,97,124,157,137,162,96,89,133,129,98,166,114,94,99,90,79,98,98,109,115,110,111,65,114,93,115,134,104,106,119,106,92,119,104,104,111,104,104,156,120,87,135,123,128,87,123,106,142,137,97,100];
+const DEMON_ORIG_W=[174,136,139,134,136,139,209,130,132,194,170,129,122,110,103,79,108,125,85,133,130,109,127,165,142,171,95,88,138,133,139,175,116,93,99,89,76,108,98,110,128,111,123,60,116,106,117,139,128,107,122,126,91,122,104,138,112,104,105,164,123,85,140,126,132,85,126,107,148,142,97,134];
+const DEMON_HI_W=[165,132,136,130,132,134,196,126,128,183,162,126,119,109,103,82,107,122,87,129,126,109,124,157,137,162,96,89,133,129,139,166,114,94,99,90,79,108,98,109,125,110,122,65,114,107,115,134,127,106,119,125,92,119,104,137,111,104,104,156,120,87,135,123,128,87,123,106,142,137,97,134];
 const DEMON_IMGS={},_demonSheetLoading={};
 function _loadDemonSheet(g){
  if(_demonSheetLoading[g])return;
@@ -4198,7 +4205,7 @@ function _loadDemonSheet(g){
    cv.naturalWidth=cv.width;cv.naturalHeight=200;cv._ready=true;cv._usedAt=performance.now();}
   sheet.removeAttribute("src");};
  sheet.onerror=()=>{_demonSheetLoading[g]=false;};
- sheet.src="assets/demon-orig-sheet-"+g+".png";}
+ sheet.src="assets/demon-orig25-sheet-"+g+".png";}
 for(let i=1;i<=72;i++){const cv=document.createElement("canvas");
  cv.width=0;cv.height=0;cv.naturalWidth=DEMON_ORIG_W[i-1];cv.naturalHeight=200;
  cv._ready=false;cv._usedAt=0;
@@ -4211,7 +4218,7 @@ function demonHiHtml(no,style,extra,lazy){
  const x=(j%3)*196,y=Math.floor(j/3)*188;
  return '<svg class="demonHi" viewBox="'+x+' '+y+' '+w+' 188" preserveAspectRatio="xMidYMid meet" '+
   'style="'+style+(extra||"")+'" role="img" aria-label="">'+
-  '<image '+(lazy?'data-href':'href')+'="assets/demon-hi-sheet-'+g+'.png" width="588" height="376"></image></svg>';}
+  '<image '+(lazy?'data-href':'href')+'="assets/demon-hi25-sheet-'+g+'.png" width="588" height="376"></image></svg>';}
 /* 루시퍼: 사용자가 확정한 이미지(검은 날개·금색 왕관·검은 정장·검은 불꽃)를
    배경만 지워 그대로 쓴다. 거미 다리처럼 보이던 절차적 그림은 루시퍼에 쓰지 않는다 */
 {const im=new Image();im.onload=()=>{im._ready=true;};im._ensure=()=>{};
@@ -5416,7 +5423,7 @@ function punchBase(img,cut,ch){
  const med=a=>{a=a.filter(v=>v>=0).sort((p,q)=>p-q);return a[a.length>>1]||0;};
  const L=[],R=[];for(let y=Y(.60);y<Y(.70);y++){const s=span(y);if(s[1]-s[0]>w*.2){L.push(s[0]);R.push(s[1]);}}
  /* 머리카락이 등을 다 덮으면 몸통 너비를 어림한다 */
- const x0=L.length>4?med(L):Math.round(W2/2-w*.17),x1=L.length>4?med(R):Math.round(W2/2+w*.17),armW=9,sh=Y(.565),lo=Y(.80);
+ const x0=L.length>4?med(L):Math.round(W2/2-w*.17),x1=L.length>4?med(R):Math.round(W2/2+w*.17),armW=9,sh=Y(.55),lo=Y(.80);
  const light=jk[0]>150;
  /* 소매 색: 실제 그림에서 뽑는다 */
  const sm=[];const c0=(cut===0||Math.abs(cut)===9)?Math.round((x0+x1)/2):cut<0?x0+5:x1-5;
@@ -5517,7 +5524,7 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  const crouch=snapB((wind*.8+ext*1.2)*k);
  const leanAt=y=>lean*clamp(1-(y-top)/(hip*unit),0,1)*unit;
  /* 어깨·주먹 위치 (발밑이 0,0) */
- const shY=top+h*(side||back?.575:.545)*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
+ const shY=top+h*(side||back?.56:.525)*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
  const S={x:(side?-sx*1.5*k+(far?sx*2*k:0):(edge-arm*(side?5:diag&&!back?10:9))*unit)+leanAt(shY),y:shY};
  /* 주먹이 나가는 거리 */
  const UP=9*k,LO=9*k,LEN=(UP+LO)*1.75;
@@ -5556,7 +5563,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  let frame,atkPr=-1;
  if(attackT>0){const dur=opts.atkDur||0.26;atkPr=clamp(1-attackT/dur,0,0.999);
   /* 플레이어는 정지 자세 + 어깨에서 뻗는 맨주먹(drawPunch), NPC는 시트 프레임 */
-  frame=ent===player?8:(atkPr<0.22?9:atkPr<0.45?10:atkPr<0.78?11:12);}
+  frame=ent===player||set.partWalk?8:(atkPr<0.22?9:atkPr<0.45?10:atkPr<0.78?11:12);}
  else if(moving){const ph=((walk%(Math.PI*2))+Math.PI*2)%(Math.PI*2);frame=Math.floor(ph/(Math.PI*2)*8)%8;}
  else frame=8; /* 정지 자세. 걷기는 원래 시트 프레임 0~7을 방향별(정면·뒷모습·옆모습,
     왼쪽은 반전)로 그대로 재생한다 — 시선·팔·다리 움직임이 프레임에 들어 있다 */
@@ -5589,6 +5596,11 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  const drawFr=(img)=>{if(img&&img.width&&img.height)
    ctx.drawImage(img,0,0,img.width,img.height,offX,top,drawW,drawH);};
  const punch=ent===player&&atkPr>=0;
+ /* 시민·경찰·계약자: 옷이 잘리던 공격 그림 대신 서 있는 그림 + 주먹만 툭 (주인공과 같은 방식) */
+ const npcFist=ent!==player&&set.partWalk&&atkPr>.26&&atkPr<.7,fistUp=dirBack(dir)||dir==="backL"||dir==="backR";
+ const fistNow=()=>{const side0=dirSide(dir),k=height/82,q=Math.sin((atkPr-.26)/.44*Math.PI),n=Math.hypot(fx,fy)||1;
+   drawFist(ctx,(fx/n)*(15+13*q)*k,-(fistUp?36:side0?35:43)*k+(fy/n)*(fistUp?16:4)*q*k,fx/n,fy/n*.6,artSkin(set2.frames[8],[250,208,170]),q);};
+ if(npcFist&&fistUp)fistNow();
  if(punch)drawPunchPose(ctx,set2.frames[8],dir,face,atkPr,player.combo,top,unit,height);
  ctx.save();ctx.scale(sheetFlip(dir)?-1:1,1); /* 회전·눌림 없음 — 돌리면 네모 점이 뭉개진다 */
  const isDiag=dir==="frontR"||dir==="frontL"||dir==="backR"||dir==="backL";
@@ -5607,6 +5619,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  if(opts.tint){ctx.globalAlpha=opts.tintA||0.45;
   drawFr(set2.dark[frame]);ctx.globalAlpha=1;}
  ctx.restore();
+ if(npcFist&&!fistUp)fistNow();
  /* 옷 오버레이는 절차적 그림이라 왼쪽 방향(dirFlip) 기준으로 반전한다 —
     시트 반전(sheetFlip)과 섞으면 남동·서남에서 옷이 반대쪽으로 기운다 */
  if(ITEM_APPEARANCE&&ent===player&&!opts.noOutfit){const _o=equippedOutfit();
@@ -5701,7 +5714,7 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){
  if(back){legs(-1);legs(1);body(S.cv);}
  else{if(side)legs(-1);body(S.cv);if(!side)legs(-1);legs(1);
    if(side&&ent===player&&e>.35){ /* 손을 무릎에 얹는다 */
-     const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.585*u+drop+breath,skin=hexRgb(ch.skin);
+     const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.57*u+drop+breath,skin=hexRgb(ch.skin);
      const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin.map(v=>v*.93|0),-1);}}
  if(ITEM_APPEARANCE&&ent===player){const _o=equippedOutfit();
    ctx.save();ctx.scale(dirFlip(P.dir)?-1:1,1);drawOutfit(ctx,_o,P.dir,0,false,BLOCK*(HUMAN_H/72),e);ctx.restore();}
@@ -9518,7 +9531,7 @@ function storySpot(){ /* 스토리에서 지금 가야 할 곳 */
  return null;}
 function storyDlg(o){ /* 대화 창: 한 장씩 넘긴다 */
  let i=0;const draw=()=>{const last=i>=o.lines.length-1,bt=last&&o.btns?o.btns:[{t:last?"알겠어":"다음 ≫",fn:last?()=>{closePanel();if(o.end)o.end();}:()=>{i++;draw();}}];
-  openPanel('<div class="dlg"><div class="dlgPortrait" style="background-image:url(assets/npc-'+o.sprite+'-sheet.png);background-size:1300% 100%;background-position:66.666% 0"></div><div class="dlgBody"><span class="dlgName">'+o.name+'</span>'+
+  openPanel('<div class="dlg"><div class="dlgPortrait" style="background-image:url(assets/npc25-'+o.sprite+'-sheet.png);background-size:1300% 100%;background-position:66.666% 0"></div><div class="dlgBody"><span class="dlgName">'+o.name+'</span>'+
    (o.sub?'<div class="dlgSub">'+o.sub+'</div>':'')+'<div class="dlgText">'+o.lines[i]+'</div>'+bt.map((b,k)=>'<button class="dBtn'+(k?"":" gold")+'" data-sb="'+k+'">'+b.t+'</button>').join("")+'</div></div>');
   $("uiCard").querySelectorAll("[data-sb]").forEach(b=>b.onclick=()=>{beep(620,.06,"triangle",.04);bt[+b.dataset.sb].fn();});};
  draw();}
@@ -10882,7 +10895,7 @@ function openTalkPanel(c){
  const greet=named?named.flavor:talkLines(c,"daily");
  floater(c.x,c.y-92,"👋 안녕하세요!","#fff");
  const render=(line)=>{
-   openPanel('<div class="dlg"><div class="dlgPortrait" style="background-image:url(assets/npc-'+(c.sprite||"cit0")+'-sheet.png);background-size:1300% 100%;background-position:66.666% 0"></div>'+
+   openPanel('<div class="dlg"><div class="dlgPortrait" style="background-image:url(assets/npc25-'+(c.sprite||"cit0")+'-sheet.png);background-size:1300% 100%;background-position:66.666% 0"></div>'+
     '<div class="dlgBody"><span class="dlgName">'+showName(c)+'</span>'+
     (named?'<div class="dlgSub">'+named.role+'</div>':'')+
     '<div class="dlgText">'+line+'</div>'+
@@ -20175,7 +20188,7 @@ const charRow=$("charRow");
 CHARS.forEach((ch,i)=>{
  const b=document.createElement("button");b.className="charCard"+(i===selChar?" sel":"");
  /* 카드 그림은 확정 원본 그대로(배경만 제거, 비율·색감·디테일 원본 유지) */
- b.innerHTML='<img class="charImg" src="'+(HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new6-hi-"+i+".png")+'" alt="'+ch.desc+'"><div class="ds">'+ch.desc.split(" · ")[0]+'</div>';
+ b.innerHTML='<img class="charImg" src="'+(HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new25-hi-"+i+".png")+'" alt="'+ch.desc+'"><div class="ds">'+ch.desc.split(" · ")[0]+'</div>';
  b.onclick=()=>{selChar=i;document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===i));renderDirPreview();beep(660,.08,"triangle",.05);};
  charRow.appendChild(b);
 });
@@ -20196,7 +20209,7 @@ function renderDirPreview(){
   fig('backD9','↖ 서북',true,1)+fig('back','↑ 위')+fig('backD9','↗ 동북',false,1)+
   fig('side','← 왼쪽',true)+'<div class="dirCenter">8방향<small>대각선 포함</small></div>'+fig('side','→ 오른쪽')+
   fig('frontD10','↙ 서남',false,1)+
-  '<figure><img src="assets/new6-hi-'+i+'.png" alt="↓ 아래"><figcaption>↓ 아래</figcaption></figure>'+
+  '<figure><img src="assets/new25-hi-'+i+'.png" alt="↓ 아래"><figcaption>↓ 아래</figcaption></figure>'+
   fig('frontD10','↘ 남동',true,1); /* 원본 그림이 서남을 본다 — 남동만 반전 */
 }
 renderDirPreview();
