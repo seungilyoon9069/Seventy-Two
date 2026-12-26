@@ -256,9 +256,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 .dbtn:active,.dbtn.held{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.55);filter:brightness(1.25)}
 #driveMid{display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto}
 #speedo{background:rgba(10,12,28,.85);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);padding:6px 14px;font-size:17px;white-space:nowrap}
-#btnDown{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top,0px));z-index:9;display:none;background:#ffd60a;color:#111;border:3px solid #000;box-shadow:0 4px 0 #000;font-size:16px;font-weight:bold;padding:10px 20px;min-height:48px}
-@media(max-width:640px){#btnDown{top:calc(236px + env(safe-area-inset-top,0px))}}
-@media(max-height:520px){#btnDown{top:calc(84px + env(safe-area-inset-top,0px));min-height:42px;padding:6px 16px;font-size:14px}}
+@media(max-width:640px){#wrap.onRoof #toast{translate:0 44px}}
+#btnDown{position:absolute;z-index:6;display:none;background:rgba(10,12,28,.85);color:#ffd60a;border:2px solid #000;box-shadow:0 0 0 2px rgba(255,214,10,.55);font-size:12.5px;font-weight:bold;padding:0;height:36px;white-space:nowrap}
 #btnExitCar{background:#ffd60a;color:#111;border:3px solid #000;box-shadow:0 4px 0 #000;font-size:15px;font-weight:bold;padding:12px 20px;min-height:50px}
 #btnFire{display:none;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ff8a5c,#d92b1f 62%,#8f130c);font-size:17px;font-weight:bold;line-height:1.25;position:relative;overflow:hidden}
 #btnFire small{display:block;font-size:11px;font-weight:normal}
@@ -15790,7 +15789,7 @@ function updateCityEnemy(e,d,t,dt){
  }
  checkObjective();
  /* 운전 UI 동기화 */
- {const up=!!(inInterior&&inInterior.roof&&!player.jailed);if(update._up!==up){update._up=up;$("btnDown").style.display=up?"block":"none";}} /* 옥상 어디서든 바로 내려가는 버튼 */
+ {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const k=up?VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up?"block":"none";$("wrap").classList.toggle("onRoof",up);if(up)placeDown(b);}} /* 옥상 어디서든 바로 내려가는 버튼 */
  const driving=!!player.inCar;
  const inTank=driving&&player.inCar.kind==="tank";
  if(update._driving!==driving||update._inTank!==inTank){
@@ -17740,7 +17739,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
+ {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 집 버튼 옆에 작은 내려가기 버튼이 떠 있어 어디서든 바로 내려간다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
  {date:"2026-12-27",title:"🎄 크리스마스 이벤트: 루돌프카와 루돌프 펫",items:["펫 가게(작은 동물)에 최고 등급 펫 루돌프가 왔다. 1,500만 원이고, 무는 힘이 가장 세며 능력이 다섯 가지다.","모든 플레이어에게 루돌프카를 선물한다. 가장 빠르고, 절대 부서지지 않으며, 수리비도 없다.","지붕이 없는 썰매라 운전하는 내 모습이 보이고, 달리면 눈가루가 날린다. 메뉴의 내 차에서 찾거나 부를 수 있다.","쫓아오는 경찰차 속도를 조금 줄였다. 일반 승용차보다 살짝 빠른 정도다.","옥상에서는 화면에 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다."]},
  {date:"2026-12-27",title:"골든캐슬 9층 새 펜트하우스",items:["골든캐슬 9층이 완전히 새 집이 됐다. 침실 둘, 옷방, 욕실, 큰 주방, 그랜드 피아노가 있는 거실, 모닥불 테라스와 수영장까지 걸어 다닐 수 있다.","길을 넓히고 막힌 곳을 텄다. 침대·의자·소파도 캐릭터에 맞는 크기다.","부가티 같은 슈퍼카는 경찰차가 더는 못 따라온다. 스틱을 끝까지 안 밀어도 최고속도가 난다.","게임 시계가 한국 현실 시간과 똑같다. 자거나 알바를 해도 시계가 앞서가지 않는다. 날씨도 서울 현실 날씨 그대로다."]},
  {date:"2026-12-26",title:"경찰차 사이렌",items:["경찰차가 쫓아오면 사이렌이 울린다. 가까울수록 크게 들리고, 따돌리면 작아지다 꺼진다. 소리 버튼으로 끌 수 있다.","펫 가게에서 서로 바뀌어 있던 말티즈와 비숑 그림을 바로잡고, 말티즈 얼굴이 잘리던 것을 고쳤다.","펫 32종을 모두 사람과 같은 크기의 네모 픽셀로 다시 만들었다. 도베르만은 조금 더 커졌다."]},
@@ -22750,6 +22749,11 @@ $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");
 $("btnPet").onclick=()=>{openPetPanel("mine");$("topBtns").classList.remove("open");};
 $("btnSummon").onclick=()=>{summonDemon(true);$("topBtns").classList.remove("open");};
 $("btnExitCar").onclick=()=>exitCar();
+function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, 자리가 없으면 왼쪽에 작게 */
+ const w=$("wrap").getBoundingClientRect(),h=$("btnHome").getBoundingClientRect(),m=$("btnMenu").getBoundingClientRect(),tb=$("topBtns").getBoundingClientRect(),R=Math.max(h.right,m.width?m.right:0);
+ const wd=Math.max(80,m.width?R-h.left:0);let x=R-wd,y=Math.max(h.bottom,m.width?m.bottom:0)+8;
+ if(tb.width&&tb.height&&y<tb.bottom&&y+36>tb.top&&x+wd>tb.left&&x<tb.right){x=h.left-wd-8;y=h.top;}
+ b.style.left=(x-w.left)+"px";b.style.top=(y-w.top)+"px";b.style.width=wd+"px";b.style.height=Math.round(h.height)+"px";}
 $("btnDown").onclick=()=>{if(inInterior&&inInterior.roof)goRoof(false);};
 {let lastFireBtn=0;
  const fireBtn=e=>{e.preventDefault();const now=performance.now();
@@ -22798,7 +22802,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-59";
+const BUILD="20261227-60";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
