@@ -2,7 +2,7 @@
    주의: 이 파일은 assets/ 아래에 있어 기본 scope가 assets/다.
    서버가 Service-Worker-Allowed 헤더를 주면 페이지 전체(scope ./)를
    제어해 오프라인 실행까지 되지만, 아니면 자산 캐시만 돕는다. */
-const CACHE = "castle-cache-v12-20261226fix"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castle-cache-v13-20261226polish"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "../",
   "../index.html",
@@ -13,6 +13,7 @@ const CORE = [
   "castle-lineup-20261226v6.png",
   "hero6-base-20261226v6.png",
   "hero6-front-sheet-20261226v6.png",
+  "hero6-preview-sheet-v7.png",
   "hero1-base-20261226v6.png",
   "hero1-front-sheet-20261226v6.png",
   "vehicles-sheet.png",

@@ -362,7 +362,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 .clothTabs button.on small{color:#5a4a00}
 .eqChip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,214,10,.14);border:1.5px solid #8a6d2f;color:#ffe9a8;border-radius:14px;padding:3px 9px;margin:2px 3px 2px 0;font-size:12px;font-weight:bold}
 .eqChip button{background:#7c2233;color:#fff;border:1px solid #ff8fab;border-radius:50%;width:20px;height:20px;line-height:1;font-size:11px;padding:0}
-.clothGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:12px}
+.clothGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:max-content;gap:8px;margin-top:12px}
 /* 아이템창·옷가게: 머리말과 하단 버튼은 고정, 아이템 목록만 따로 스크롤한다.
    목록이 하단 버튼 뒤로 숨어 가려지지 않는다 */
 #uiCard.clothMode{display:flex;flex-direction:column;height:min(92dvh,920px);max-height:92dvh;overflow:hidden}
@@ -370,15 +370,15 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 #uiCard.clothMode .clothHead{position:static;flex:0 0 auto;margin:0;padding:2px 0 8px}
 #uiCard.clothMode .clothGrid{flex:1 1 auto;min-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;align-content:start;padding:2px 2px 16px;margin-top:10px}
 #uiCard.clothMode .shopBar{position:static;flex:0 0 auto;margin-top:8px;padding:10px 0 2px}
-.clothCard{display:flex;gap:9px;align-items:flex-start;width:100%;background:rgba(0,0,0,.38);border:1.5px solid #565d75;padding:9px;margin:0;text-align:left;border-radius:4px;color:#fff;font:inherit;min-height:76px}
+.clothCard{display:flex;gap:10px;align-items:flex-start;width:100%;background:rgba(0,0,0,.38);border:1.5px solid #565d75;padding:10px 11px;margin:0;text-align:left;border-radius:4px;color:#fff;font:inherit;min-height:84px;min-width:0}
 .clothCard.sel{border-color:#ffd60a;background:rgba(255,214,10,.13);box-shadow:0 0 0 1.5px #ffd60a}
 .clothCard .sw{flex:0 0 42px;width:42px;height:52px;border:2px solid rgba(255,255,255,.35);border-radius:3px}
 .clothCard canvas.sw{display:block;background:linear-gradient(180deg,#3a3f5e,#191b2a)}
 .clothCard .tx{flex:1;min-width:0}
-.clothCard .nm{font-size:14.5px;font-weight:bold;line-height:1.35;word-break:keep-all}
-.clothCard .ds{font-size:11px;color:#b9bee8;line-height:1.45;margin-top:2px;word-break:keep-all}
-.clothCard .pr{font-size:13px;font-weight:bold;color:#ffd60a;margin-top:3px}
-.clothCard .st{font-size:11px;color:#a7f3c9;line-height:1.45;margin-top:2px;word-break:keep-all}
+.clothCard .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:bold;line-height:1.4;word-break:keep-all}
+.clothCard .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;color:#b9bee8;line-height:1.5;margin-top:3px;word-break:keep-all}
+.clothCard .pr{display:block;font-size:13px;font-weight:bold;color:#ffd60a;margin-top:3px}
+.clothCard .st{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;color:#a7f3c9;line-height:1.5;margin-top:2px;word-break:keep-all}
 .clothCard .bd{display:inline-block;font-size:10.5px;font-weight:bold;padding:1px 6px;border-radius:8px;margin-left:5px;vertical-align:1px}
 .clothCard .bd.own{background:#2e4a7a;color:#bfe0ff}
 .clothCard .bd.eq{background:#1e6b3a;color:#b8ffd2}
@@ -401,7 +401,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
  .shopBar .buyBtn{min-height:52px;font-size:15px}
  .clothInfo .selName{font-size:15.5px}
  .clothInfo .eqLine{font-size:11px}
- .clothGrid{grid-template-columns:1fr 1fr}
+ .clothGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .clothCard{padding:8px;gap:7px;min-height:84px}
  .clothCard .sw{flex-basis:34px;width:34px;height:46px}
  .clothCard .nm{font-size:13px}
@@ -684,7 +684,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 }
 
 /* ===== 시작 화면 단순화: 이어하기·캐릭터·이름만 한 화면에, 설명·사진은 펼치기 ===== */
-#titleScr{padding:12px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:flex-start;justify-content:safe center}
+#titleScr{padding:12px 12px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:flex-start;justify-content:safe center}
 #titleScr .titleKicker{font-size:11px;color:#ffd60a;letter-spacing:3px;text-align:center}
 #titleScr h1{font-size:clamp(28px,6vw,40px);margin:2px 0 8px}
 #saveBox{margin:0 0 10px;padding:10px 12px}
@@ -822,13 +822,13 @@ svg.demonHi{display:inline-block;vertical-align:middle}
  .clothTabs{margin-top:5px;gap:4px}
  .clothTabs button{min-height:34px;padding:2px 1px;font-size:11.5px}
  .clothTabs button small{font-size:9px}
- .clothGrid{gap:6px;margin-top:8px}
- .clothCard{padding:6px;min-height:58px;gap:7px}
- .clothCard .sw{flex:0 0 34px;width:34px;height:42px;border-radius:4px}
- .clothCard .nm{font-size:12.5px}
- .clothCard .ds{font-size:10.5px;line-height:1.3}
- .clothCard .st{font-size:10.5px}
- .clothCard .pr{font-size:12px;margin-top:1px}
+ .clothGrid{gap:8px;margin-top:8px}
+ .clothCard{padding:8px 9px;min-height:96px;gap:8px}
+ .clothCard .sw{flex:0 0 36px;width:36px;height:44px;border-radius:4px}
+ .clothCard .nm{font-size:12.5px;line-height:1.45}
+ .clothCard .ds{font-size:10.5px;line-height:1.5;margin-top:3px}
+ .clothCard .st{font-size:10.5px;line-height:1.5;margin-top:2px}
+ .clothCard .pr{font-size:12px;margin-top:2px}
 }
 @media(max-width:560px){
  #uiCard.clothMode{height:96dvh;max-height:96dvh}
@@ -846,10 +846,10 @@ svg.demonHi{display:inline-block;vertical-align:middle}
  .clothGrades button{min-height:28px;font-size:10.5px;padding:2px 2px}
  .clothTabs{margin-top:4px;gap:3px}
  .clothTabs button{min-height:32px;font-size:11px;padding:2px 0}
- .clothCard{padding:6px;min-height:58px;gap:6px}
+ .clothCard{padding:7px;min-height:84px;gap:7px}
  .clothCard .sw{flex-basis:30px;width:30px;height:40px}
- .clothCard .nm{font-size:12px}
- .clothCard .ds{font-size:10px;line-height:1.3}
+ .clothCard .nm{font-size:12px;line-height:1.4}
+ .clothCard .ds{font-size:10px;line-height:1.45;margin-top:2px}
  #uiCard.clothMode .shopBar{padding:4px 0 0;margin-top:4px}
  .shopBar .bagBtn{min-height:46px;padding:0 10px;font-size:12px}
  .shopBar .buyBtn{min-height:46px;font-size:13.5px}
@@ -3902,7 +3902,7 @@ const PREVIEW_SHEETS={
 2:{src:"assets/hero3-preview-sheet.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
 3:{src:"assets/hero4-preview-sheet.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
 4:{src:"assets/hero5-preview-sheet.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
-5:{src:"assets/hero6-preview-sheet-v6.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
+5:{src:"assets/hero6-preview-sheet-v7.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -13782,6 +13782,10 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"6번 캐릭터 목걸이·옷장 카드·타이틀 하단 여백 정리",items:[
+  "6번(붉은 눈 남자) 8방향 미리보기 앞 3방향(서남·아래·남동)의 목걸이를 손봤다 — 턱까지 올라와 씨익 웃는 입처럼 보이던 검은 V자 목걸이 줄을 지우고, 목선 아래 쇄골 자리의 가는 목걸이와 십자가 펜던트로 다시 그렸다. 아래 방향 왼쪽 눈 아래 잡점과 남동 방향 소매의 흰 점 2개도 정리했다.",
+  "옷장·옷가게 카드의 제목·설명·능력치 줄이 서로 겹쳐 보이던 것을 고쳤다 — 카드 높이와 줄 간격을 넉넉히 잡고 제목·설명은 두 줄, 능력치는 한 줄 말줄임으로 정리했다. 모바일 2열에서도 카드가 화면 밖으로 넘치지 않는다.",
+  "타이틀 화면 맨 아래 여백을 넉넉히 늘렸다 — 설명을 펼친 상태에서도 변경 내역·홈 화면 추가 버튼이 휴대폰 하단 내비게이션 바에 가리지 않는다."]},
  {date:"2026-12-26",title:"또 튕기던 것 수정 · 파일 169개로 축소 · 아이템 등급 필터",items:[
   "그림 퀄리티는 그대로 두고 메모리 상한을 더 낮췄다 — 캐릭터 프레임·시트 보관량을 절반 가까이 줄이고, 실제로 만든 그림만 세어 상한이 실제 메모리와 맞게 했다. 오래 안 쓴 그림은 더 빨리 비우고 필요할 때 다시 불러온다.",
   "오래 플레이해도 계속 늘던 것들을 막았다 — 죽은 적·경찰, 반복 출동 차량, 전투 효과, 도감 악마 그림, 아이템 썸네일이 상한 안에서만 남는다. 서울시장·AI 계약자 3명·이름 있는 NPC·내 부가티는 지우지 않는다.",
@@ -14203,7 +14207,7 @@ function clothCardHtml(it){
   '<span class="tx"><span class="nm">'+it.name+itemGradeBadge(it)+
   (it.lux?'<span class="bd lux" style="background:'+it.accent+'">✨ '+it.brandName+'</span>':"")+
   (eq?'<span class="bd eq">착용 중</span>':owned?'<span class="bd own">보유</span>':"")+'</span>'+
-  (clothUI.mode==="items"?"":'<span class="ds" style="display:block">'+it.desc+'</span>')+
+  (clothUI.mode==="items"?"":'<span class="ds">'+it.desc+'</span>')+
   '<span class="st" style="display:block">'+clothStatText(it)+'</span>'+
   (owned?"":'<span class="pr">'+it.price.toLocaleString()+'원</span>')+'</span></button>';}
 function clothBindCards(){
@@ -14229,7 +14233,7 @@ function clothRenderList(){
  const noneCard='<button class="clothCard'+(clothUI.sel===null?" sel":"")+'" data-clothsel="">'+
   clothIconSvg({id:"none",cat:cat,c1:"#2c3148",c2:"#3d4462",accent:"#7f86a8"})+
   '<span class="tx"><span class="nm">기본 모습</span>'+
-  '<span class="ds" style="display:block">이 종류 장착 해제</span></span></button>';
+  '<span class="ds">이 종류 장착 해제</span></span></button>';
  if(!items.length&&(clothUI.grade||clothUI.mode==="wardrobe"||clothUI.mode==="items")){
    const gname=clothUI.grade?ITEM_GRADES.find(g=>g.key===clothUI.grade).name:null;
    box.innerHTML='<div class="quest" style="grid-column:1/-1;background:rgba(0,0,0,.4);border:2px solid #454b7d;padding:16px;line-height:1.7">'+
@@ -14248,7 +14252,7 @@ function clothRenderList(){
     clothIconSvg({id:"baseacc",cat:"acc",c1:"#4a3a2a",c2:"#6d4c28",accent:"#c9a227"})+
     '<span class="tx"><span class="nm">기본 액세서리'+
     (ACC_SLOTS.some(sl=>ensureAccSlots()[sl.key]==="base")?'<span class="bd eq">착용 중</span>':"")+'</span>'+
-    '<span class="ds" style="display:block">'+Object.values(BASE_ACC[selChar]).join(" · ")+'</span>'+
+    '<span class="ds">'+Object.values(BASE_ACC[selChar]).join(" · ")+'</span>'+
     '</span></button>':"";
    box.innerHTML=noneCard+baseCard+items.slice(0,CLOTH_PAGE).map(clothCardHtml).join("");
  }
