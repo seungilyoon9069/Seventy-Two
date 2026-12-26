@@ -5424,13 +5424,21 @@ if(Math.abs(cut)===9){} /* 반대편 팔로 칠 땐 가까운 팔을 그대로 �
  return cache[key]={cv:cv2,x0:x0-PP_PAD-w/2,x1:x1-PP_PAD-w/2,pal,wp:walkParts(cv2)};}
 /* 어깨 S → 팔꿈치 E → 주먹 F 를 칸 단위로 그린다 */
 const _armCv=document.createElement("canvas"),_armCx=_armCv.getContext("2d");
+/* 손 색은 캐릭터 얼굴 색을 그대로 뽑아 쓴다 */
+function artSkin(img,def){
+ if(img._skin)return img._skin;
+ const w=img.width,h=img.height,s=[];
+ try{const d=img.getContext("2d").getImageData(0,Math.round(h*.3),w,Math.round(h*.25)).data;
+   for(let i=0;i<d.length;i+=4)if(d[i+3]>200&&d[i]>225&&d[i+1]>165&&d[i+1]<228&&d[i]-d[i+2]>50&&d[i]-d[i+2]<130)s.push([d[i],d[i+1],d[i+2]]);}catch(e){}
+ s.sort((a,b)=>a[1]-b[1]);
+ return img._skin=s.length>30?s[Math.floor(s.length*.6)]:def;}
 function drawPunchArm(c,S,E,F,pal,skin,big){
- const B=BLOCK,sit=big===-1,fr=(sit?1.75:big?2.5:2.15)*B,tk=sit?0:.7,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
+ const B=BLOCK,sit=big===-1,fr=(sit?1.75:big?2.15:2.05)*B,tk=sit?0:1,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
    return{d:Math.hypot(p.x-a.x-vx*u,p.y-a.y-vy*u),u};};
  const xs=[S.x,E.x,F.x],ys=[S.y,E.y,F.y],a0=Math.floor((Math.min(...xs)-9)/B),a1=Math.ceil((Math.max(...xs)+9)/B),
    b0=Math.floor((Math.min(...ys)-9)/B),b1=Math.ceil((Math.max(...ys)+9)/B);
  const rgb=q=>"rgb("+q[0]+","+q[1]+","+q[2]+")",mul=(q,k)=>q.map(v=>Math.round(v*k));
- const col={o:rgb(pal.o),d:rgb(pal.d),m:rgb(pal.m),l:rgb(pal.l)},sk={o:sit?"rgb(88,44,38)":rgb(mul(skin,.52)),d:rgb(mul(skin,.80)),m:rgb(skin),l:rgb(skin.map(v=>Math.min(255,v+14)))};
+ const col={o:rgb(pal.o),d:rgb(pal.d),m:rgb(pal.m),l:rgb(pal.l)},sk={o:sit?"rgb(88,44,38)":rgb([skin[0]*.62,skin[1]*.36,skin[2]*.34].map(Math.round)),d:sit?rgb(mul(skin,.80)):rgb([skin[0]*.96,skin[1]*.76,skin[2]*.66].map(Math.round)),m:rgb(skin),l:rgb(skin.map(v=>Math.min(255,v+14)))};
  const L=Math.hypot(F.x-E.x,F.y-E.y)||1,ux=(F.x-E.x)/L,uy=(F.y-E.y)/L;
  const W1={x:F.x-ux*fr*.9,y:F.y-uy*fr*.9};
  const kind=(i,j)=>{const p={x:(i+.5)*B,y:(j+.5)*B},f=Math.max(Math.abs(p.x-F.x),Math.abs(p.y-F.y))*.62+Math.hypot(p.x-F.x,p.y-F.y)*.5;
@@ -5443,7 +5451,7 @@ function drawPunchArm(c,S,E,F,pal,skin,big){
    if(!k){const n=[kind(i-1,j),kind(i+1,j),kind(i,j-1),kind(i,j+1)].filter(Boolean);if(n.length)q=n.includes("f")?sk.o:col.o;}
    else{const up=kind(i,j-1),dn=kind(i,j+1);
      if(k==="f"){const kx=Math.floor((((i+.5)*B-F.x)*-uy+((j+.5)*B-F.y)*ux)/B+20),front=((i+.5)*B-F.x)*ux+((j+.5)*B-F.y)*uy;
-       q=!dn||dn==="c"?sk.d:!up?sk.l:(front>fr*.05&&kx%2===0)?sk.d:sk.m;}
+       q=!dn||dn==="c"?sk.d:!up?sk.l:(sit&&front>fr*.05&&kx%2===0)?sk.d:sk.m;}
      else if(k==="c")q=col.d;
      else q=!up?col.l:!dn?col.d:col.m;}
    if(q){_armCx.fillStyle=q;_armCx.fillRect(i-a0,j-b0,1,1);}}
@@ -5459,9 +5467,9 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  if(A.ph===0)wind=ease(A.t);
  else if(A.ph===1){ext=ease(Math.min(1,A.t*1.25));wind=1-ext;}
  else{const t=clamp((A.t-.28)/.72,0,1);ext=1-ease(t);}
- const show=A.ph===2?ext:1; /* 끝나면 원래 자세로 */
+ const show=ext>.3; /* 치는 순간에만 팔을 뻗고, 앞뒤로는 원래 그림 그대로 둔다 */
  const lightTop=hexRgb(ch.jacket)[0]>150; /* 밝은 옷은 뒤쪽 팔이 몸에 가려 지울 게 없다 */
- const P=punchBase(img,(side&&far)||(lightTop&&behind)?(arm?arm*flip*9:9):arm*flip,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
+ const P=punchBase(img,!show||(side&&far)||lightTop?(arm?arm*flip*9:9):arm*flip,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
  /* 몸 기울이기 */
  const lean=(side?1:diag?.7:0)*sx*(ext*5-wind*2),hip=Math.round(h*.745);
  if(_ppCv.width!==W2||_ppCv.height!==h){_ppCv.width=W2;_ppCv.height=h;}
@@ -5473,26 +5481,26 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  const crouch=snapB((wind*.8+ext*1.2)*k);
  const leanAt=y=>lean*clamp(1-(y-top)/(hip*unit),0,1)*unit;
  /* 어깨·주먹 위치 (발밑이 0,0) */
- const shY=top+h*.575*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
- const S={x:(side?-sx*1.5*k+(far?sx*2*k:0):(edge-arm*5)*unit)+leanAt(shY),y:shY};
+ const shY=top+h*(side||back?.575:.545)*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
+ const S={x:(side?-sx*1.5*k+(far?sx*2*k:0):(edge-arm*(side?5:diag&&!back?10:9))*unit)+leanAt(shY),y:shY};
  /* 팔은 늘어나지 않는다: 위팔·아래팔 길이가 늘 같고, 주먹은 그 길이 안에서만 움직인다 */
  const UP=9*k,LO=9*k,LEN=(UP+LO)*.98;
  let tip; /* 다 뻗었을 때 주먹 */
  if(side)tip={x:S.x+sx*LEN,y:S.y+1*k};
- else if(diag)tip={x:S.x+sx*LEN*.90,y:S.y+(back?-.34:.36)*LEN};
+ else if(diag)tip={x:S.x+sx*LEN*.90,y:S.y+(back?-.34:.50)*LEN};
  else if(back)tip={x:S.x+arm*3*k,y:S.y-11*k};
- else tip={x:S.x*.35,y:S.y+8*k};
+ else tip={x:S.x*.45,y:S.y+11*k};
  const pull=side?{x:S.x+sx*1*k,y:S.y+9*k}:{x:S.x+(diag?sx*1:arm*2)*k,y:S.y+10*k}; /* 옆구리에서 준비 */
  const rest={x:S.x+(side?sx*1.5:arm*1.5)*k,y:S.y+16*k};
  const from=A.ph===0?rest:A.ph===1?pull:rest,to=A.ph===0?pull:tip,q=A.ph===0?wind:ext;
  let Fp={x:from.x+(to.x-from.x)*q,y:from.y+(to.y-from.y)*q};
  {const d=Math.hypot(Fp.x-S.x,Fp.y-S.y);if(d>LEN)Fp={x:S.x+(Fp.x-S.x)/d*LEN,y:S.y+(Fp.y-S.y)/d*LEN};}
- const dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.max(1,Math.hypot(dx,dy)),hh=Math.sqrt(Math.max(0,UP*UP-D*D/4))*(side||diag?.8:.55);
+ const dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.max(1,Math.hypot(dx,dy)),hh=Math.sqrt(Math.max(0,UP*UP-D*D/4))*(side?.6:diag?.3:.12);
  const bend=side||diag?-sx:arm;let nx=-dy/D,ny=dx/D;if(nx*bend+ny*.35<0){nx=-nx;ny=-ny;}
  const E={x:S.x+dx/2+nx*hh,y:S.y+dy/2+ny*hh};
  const armDraw=()=>{
-   drawPunchArm(c,S,E,Fp,P.pal,hexRgb(ch.skin),!back&&!side&&ext>.6);};
- if(behind)armDraw();
+   drawPunchArm(c,S,E,Fp,P.pal,artSkin(img,hexRgb(ch.skin)),!back&&!side);};
+ if(show&&behind)armDraw();
  c.save();c.scale(flip,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
  const amp=(side?.7:diag?.6:0)*ext;
  c.translate(0,crouch);
@@ -5500,7 +5508,7 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  if(amp>.05)drawWalkParts(c,_ppCv,-W2/2*unit,top-crouch*.4,unit,(sx*flip>0)===(far)?0:Math.PI,amp,dir);
  else c.drawImage(_ppCv,0,0,W2,h,-W2/2*unit,top,W2*unit,h*unit-crouch);
  c.restore();
- if(!behind)armDraw();
+ if(show&&!behind)armDraw();
  /* 맞는 순간만 작은 반짝임 */
  if(ext>.85&&(A.ph===1||A.t<.2||hitstopT>0)){
    const ix=Fp.x+(side||diag?sx*6*k:0),iy=Fp.y+(back?-6:side?0:5)*k;
@@ -19862,7 +19870,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-22";
+const BUILD="20261226-23";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
