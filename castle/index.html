@@ -3317,7 +3317,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
  wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c,gift:true});const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});} /* 처음 받는 승용차와 포르쉐 */
@@ -9382,7 +9382,7 @@ const myPos=()=>inInterior?interiorReturn:inStation?surfaceReturn:player;
 const carFar=c=>Math.round(Math.hypot(c.x-myPos().x,c.y-myPos().y)/10);
 function carKeyChirp(c){c.alarmT=Math.max(c.alarmT||0,1.3);beep(1180,.07,"square",.04);setTimeout(()=>beep(1180,.07,"square",.04),140);}
 function tickMyCars(dt){
- xmasTick(dt);
+ xmasTick(dt);cineTick(dt);
  for(const c of cars){if(!(c.alarmT>0))continue;const a=Math.floor(c.alarmT*2);c.alarmT-=dt;if(c.alarmT>1.3&&a!==Math.floor(c.alarmT*2)&&Math.hypot(c.x-player.x,c.y-player.y)<1100)beep(a%2?820:620,.2,"square",.03);}
  if(carFind){if(!cars.includes(carFind)||player.inCar===carFind)carFind=null;
    else if(!inInterior&&!inStation&&Math.hypot(carFind.x-player.x,carFind.y-player.y)<110&&!carFind.dead){carKeyChirp(carFind);floater(carFind.x,carFind.y-96,"🔑 여기 있다!","#ffd60a");carFind=null;}}}
@@ -9435,6 +9435,27 @@ function xmasTick(dt){ /* 차는 접속하자마자 준다. 공지는 바쁠 때
  $("uiCard").querySelectorAll("[data-carm]").forEach(drawCarPic);sCoin();
  const ok=()=>{closePanel();if(cars.includes(c)){carKeyChirp(c);if(!inInterior&&!inStation)burst(c.x,c.y-20,"#ffffff",40,260);}toast("🎄 <b>메리 크리스마스!</b> 화살표를 따라가면 루돌프카가 있다",4600);};
  $("uiClose").onclick=ok;$("xmasOk").onclick=ok;}
+/* ===== 골든캐슬 영화관 개관 이벤트: 공지 한 번 + 영화를 보면 최대 체력이 영구히 오른다 (하루 한 번, 열 번까지) ===== */
+const CINE_HP=10,CINE_MAX=10,CINE_SEC=20,cineDay=()=>Math.floor((Date.now()+324e5)/864e5);
+const newCine=()=>({n:0,d:0,s:0});
+let cineEv=newCine(),cineW=0,cineNT=0;
+function cineLoad(d){cineEv=newCine();cineW=0;cineNT=0;if(d&&typeof d==="object")cineEv={n:clamp(d.n|0,0,CINE_MAX),d:clamp(d.d|0,0,cineDay()),s:d.s?1:0};}
+const cineCan=()=>cineEv.n<CINE_MAX&&cineEv.d<cineDay();
+const cineTxt=()=>cineEv.n>=CINE_MAX?"💪 개관 이벤트 완료 · 최대 체력 +"+CINE_HP*CINE_MAX+"을 모두 받았다":cineCan()?"🎁 개관 이벤트: "+CINE_SEC+"초 보면 최대 체력 +"+CINE_HP+" 영구 상승 ("+cineEv.n+"/"+CINE_MAX+")":"🎁 오늘 보상은 받았다 · 내일 또 받을 수 있다 ("+cineEv.n+"/"+CINE_MAX+")";
+function cineTick(dt){
+ if(!filmOn())cineW=0;
+ else if(cineCan()&&$("uiPanel").style.display!=="flex"&&(cineW+=dt)>=CINE_SEC){cineW=0;cineEv.n++;cineEv.d=cineDay();player.maxhp+=CINE_HP;player.hp=Math.min(player.maxhp,player.hp+CINE_HP);sCoin();
+   floater(player.x,player.y-88,"💪 최대 체력 +"+CINE_HP,"#ffd60a");toast("🎬 <b>영화 관람 보상!</b> 최대 체력이 영구히 +"+CINE_HP+" 올랐다 ("+cineEv.n+"/"+CINE_MAX+")"+(cineEv.n<CINE_MAX?"<br>내일 또 보면 다시 오른다":""),5200);updateHUD();saveGame(false);}
+ if(cineEv.s||!xmasSeen||player.dead||trial||skillAim||$("uiPanel").style.display==="flex"||introOpen())return;
+ const busy=wanted>0||joy.active||player.inCar||ride||player.jailed||player.pose||elevatorRide;
+ if((cineNT+=dt)<(busy?20:5))return;cineEv.s=1;joy.active=false;joy.x=joy.y=0;saveGame(false);
+ const mine=ownedHomes.has("home8"),h=PROPERTIES.find(h=>h.id==="home8");
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div style="background:#b3121d;color:#fff;font-weight:bold;padding:5px 10px;display:inline-block">📺 서울 뉴스 속보</div><h2>🎬 골든캐슬 5층 영화관 오픈!</h2>'+
+  '<img src="'+ROOMS.lobby.img+'" alt="영화관 대기실" style="display:block;margin:4px auto 8px;max-width:100%;max-height:min(200px,28vh);image-rendering:pixelated;border:2px solid #c9a227">'+
+  '<div class="sk" style="line-height:1.8">청담동 <b>골든캐슬 5층</b>에 영화관이 문을 열었습니다. '+(mine?"":"<b>누구나 무료</b>로 들어갈 수 있습니다. ")+'<br>🍿 대기실에서 팝콘을 먹고, 상영관 소파에 앉아 영화를 보세요.<br>💪 <b style="color:#ffd60a">개관 이벤트</b>: 영화를 '+CINE_SEC+'초 보면 <b>최대 체력 +'+CINE_HP+' 영구 상승</b><br>하루 한 번, '+CINE_MAX+'번까지 (모두 +'+CINE_HP*CINE_MAX+')</div>'+
+  (mine?"":'<button class="dBtn gold" id="cineGo">🧭 골든캐슬로 길 안내</button>')+'<button class="dBtn'+(mine?" gold":"")+'" id="cineOk">확인</button>');
+ beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
+ if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 function openMyCars(){
  const l=myCars().sort((a,b)=>carFar(a)-carFar(b));
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔑 내 차 찾기</h2><div class="sk"><b>내리면 차키로 저절로 잠긴다.</b> 훔친 차는 차키가 없어 도둑맞을 수 있다.</div>'+
@@ -15994,6 +16015,8 @@ const GOLDEN_FLOORS=[null,
  {name:"파티룸",icon:"🎉",wall:"#46304e",floor:"#5e4066",accent:"#ff9e4d",staff:"파티룸 직원",
   act:"🎉 파티 즐기기 (기력·마력 회복)",msg:"🎉 <b>파티룸</b>에서 신나게 놀았다",st:36,mp:24},
  {name:"펜트하우스",icon:"🏰",wall:"#f2ead8",floor:"#c9a87c",accent:"#c9a227",staff:""}];
+/* 골든캐슬 1층 카페와 5층 영화관은 주인이 아니어도 들어갈 수 있다 */
+const GUEST_FLOORS=[1,5],goldGuest=d=>!!d&&d.homeId==="home8"&&!ownedHomes.has("home8"),floorOk=(d,f)=>!goldGuest(d)||GUEST_FLOORS.includes(f);
 function homeDesc(h,floor){
  if(h.id==="home8")return{kind:"home",name:"골든캐슬",homeId:"home8",tier:3,
    golden:true,floor:floor||9,floors:9};
@@ -18354,8 +18377,11 @@ function openProperty(h){
   (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#ffd60a">'+wonKo(h.price)+'</b> · 보유 '+wonKo(player.money))+'</div>'+
   (owned?'<button class="dBtn gold" id="uiEnter">🏠 집 들어가기</button>'
         :'<button class="dBtn gold" id="uiBuy" '+(player.money<h.price?"disabled":"")+'>💰 '+
-          wonKo(h.price)+'에 사기'+(player.money<h.price?" (돈 부족)":"")+'</button>')); /* 닫기는 우상단 X만 */
+          wonKo(h.price)+'에 사기'+(player.money<h.price?" (돈 부족)":"")+'</button>'+
+          (h.id==="home8"?'<button class="dBtn" data-visit="5">🎬 5층 영화관 구경 가기 (누구나 무료)</button><button class="dBtn" data-visit="1">☕ 1층 카페 들어가기</button>':""))); /* 닫기는 우상단 X만 */
  $("uiClose").onclick=closePanel;
+ document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>{closePanel();if(wanted>0){toast("🚨 <b>경찰에 쫓기는 손님은 들어올 수 없다</b><br>별을 없앤 뒤 다시 오자",3600);return;}
+   interiorReturn={x:player.x,y:player.y};enterInterior(homeDesc(h,+b.dataset.visit));});
  const eb=$("uiEnter");if(eb)eb.onclick=()=>{closePanel();
    interiorReturn={x:player.x,y:player.y};
    enterInterior(homeDesc(h,h.id==="home8"?1:undefined));};
@@ -18571,7 +18597,8 @@ function enterInterior(desc,quiet){
  cam.x=player.x;cam.y=player.y;$("minimap").style.display="block"; /* 집 안에서도 지도 크게 보기 가능 */
  beep(587,.12,"triangle",.05);setTimeout(()=>beep(880,.14,"triangle",.05),110);
  if(!quiet&&wanted<=0){
-   toast(desc.golden?((desc.floor||1)>=9
+   toast(goldGuest(desc)?"🏰 <b>골든캐슬 "+(desc.floor||1)+"층 "+floorLabel(desc)+"</b>에 손님으로 들어왔다<br>손님은 1층 카페와 5층 영화관을 쓸 수 있다"
+     :desc.golden?((desc.floor||1)>=9
      ?"🏰 <b>골든캐슬 9층 펜트하우스</b>에 들어왔다 · 현관문 🔒 잠김<br>냉장고엔 캐비어부터 고급 요리, 옷방엔 모든 옷과 시계, 도베르만이 기다린다<br>거실 위쪽 벽 엘리베이터로 1~8층도 갈 수 있다"
      :"🏰 <b>골든캐슬 "+(desc.floor||1)+"층 "+floorLabel(desc)+"</b>에 들어왔다<br>건물 전체가 내 소유다. 왼쪽 벽 엘리베이터로 층을 오가자")
      :desc.kind==="home"?(isPenthouse(desc)?"🏠 <b>"+desc.name+"</b>에 들어왔다 · 현관문 🔒 잠김<br>넓은 거실·주방·침실·욕실·옷방, 위쪽 <b>테라스</b>까지 나가보자 (미닫이문으로 나간다)":"🏠 <b>"+desc.name+"</b>에 들어왔다 · 현관문 🔒 잠김<br>침대에 눕고, 샤워하고, 소파·의자에 앉아보자<br>🛡 "+(homeRoomKey(desc)?ROOM_KIND[homeRoomKey(desc)][0]+" — ":"")+"별 <b>"+homeDef(desc)+"개</b>까지는 경찰이 문을 못 부순다")
@@ -18609,11 +18636,11 @@ function openElevator(){
  const top=buildingFloors(desc),cur=desc.floor||1;
  let btns="";
  for(let f=1;f<=top;f++)
-   btns+='<button class="dBtn'+(f===cur?" gold":"")+'" data-floor="'+f+'" '+(f===cur?"disabled":"")+'>'+
-     f+"층 · "+floorLabel(desc,f)+(f===cur?" (현재)":"")+"</button>";
+   btns+='<button class="dBtn'+(f===cur?" gold":"")+'" data-floor="'+f+'" '+(f===cur||!floorOk(desc,f)?"disabled":"")+'>'+
+     f+"층 · "+floorLabel(desc,f)+(f===cur?" (현재)":floorOk(desc,f)?"":" 🔒 주인만")+"</button>";
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
    "<h2>🛗 엘리베이터</h2><div class=\"sk\">"+desc.name+" · 총 "+top+"층 · 지금 "+cur+"층 "+floorLabel(desc,cur)+
-   "<br>층당 1초씩 이동한다. 타는 걸 본 경비·경찰은 따라올 수 있지만, 못 봤으면 수색만 한다</div>"+(desc.golden&&!wanted&&!interiorNPCs.some(n=>!n.dead&&n.hostileKind)?'<button class="dBtn" id="liftOut">🚪 건물 밖으로 나가기</button>':"")+btns);
+   "<br>"+(desc.golden?"⚡ 초고속 엘리베이터 — 몇 층이든 2초면 도착한다":"층당 1초씩 이동한다")+". 타는 걸 본 경비·경찰은 따라올 수 있지만, 못 봤으면 수색만 한다</div>"+(desc.golden&&!wanted&&!interiorNPCs.some(n=>!n.dead&&n.hostileKind)?'<button class="dBtn" id="liftOut">🚪 건물 밖으로 나가기</button>':"")+(desc.golden&&cur>1?'<button class="dBtn gold" data-floor="1">⚡ 1층으로 바로 내려가기</button>':"")+btns);
  $("uiClose").onclick=closePanel;if($("liftOut"))$("liftOut").onclick=()=>{closePanel();exitInterior();};
  document.querySelectorAll("[data-floor]").forEach(b=>b.onclick=()=>{
    const f=+b.dataset.floor;closePanel();startElevator(f,"elev");});
@@ -18636,7 +18663,7 @@ function renderElevBtns(){
  const r=elevatorRide;if(!r)return;
  const top=buildingFloors(r.desc);let h="";
  for(let f=1;f<=top;f++)
-   h+='<button data-ef="'+f+'" class="'+(f===r.dest?"on":"")+'">'+f+'층</button>';
+   if(floorOk(r.desc,f))h+='<button data-ef="'+f+'" class="'+(f===r.dest?"on":"")+'">'+f+'층</button>';
  h+='<button class="cancel" id="elevCancel">'+(r.phase==="closing"?"취소 (문 열기)":"다음 층에서 내리기")+'</button>';
  $("elevBtns").innerHTML=h;
  document.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{
@@ -18674,6 +18701,7 @@ function finishElevator(){
    toast((r.mode==="stairs"?"🪜 ":"🛗 ")+"<b>"+f+"층 "+floorLabel(desc,f)+"</b>에 도착했다",3400);}
  saveGame(false);updateHUD();
 }
+const liftDoor=d=>d&&d.golden?.4:.9; /* 문 여닫는 시간: 골든캐슬은 초고속 */
 function updateElevator(dt){
  const r=elevatorRide;if(!r)return;
  /* 엘베 안에서도 캐릭터를 직접 움직인다 (키보드·조이스틱) */
@@ -18688,19 +18716,19 @@ function updateElevator(dt){
     r.px=clamp((r.px||0)+ix*72*dt,-148,148);
     r.py=clamp((r.py||0)+iy*40*dt,-50,28);}}
  r.t+=dt;
- if(r.phase==="closing"){r.door=Math.max(0,1-r.t/0.9);
-   if(r.t>=0.9){r.phase=r.dest===r.from?"opening":"travel";r.t=0;renderElevBtns();}}
+ if(r.phase==="closing"){r.door=Math.max(0,1-r.t/liftDoor(r.desc));
+   if(r.t>=liftDoor(r.desc)){r.phase=r.dest===r.from?"opening":"travel";r.t=0;renderElevBtns();}}
  else if(r.phase==="travel"){
    const dir=Math.sign(r.dest-r.cur)||1;
-   r.cur+=dir*dt; /* 층당 1초 */
+   r.cur+=dir*dt*(r.desc.golden?Math.max(1,Math.abs(r.dest-r.from)/.8):1); /* 보통 층당 1초 */
    const shown=clamp(Math.round(r.cur),1,buildingFloors(r.desc));
    if(shown!==r.lastFloorShown){r.lastFloorShown=shown;beep(880,.07,"sine",.035);}
    if((dir>0&&r.cur>=r.dest)||(dir<0&&r.cur<=r.dest)){
      r.cur=r.dest;r.phase="opening";r.t=0;
      beep(1046,.22,"sine",.06);setTimeout(()=>beep(784,.26,"sine",.05),180);
      renderElevBtns();}}
- else if(r.phase==="opening"){r.door=Math.min(1,r.t/0.9);
-   if(r.t>=0.9)finishElevator();}
+ else if(r.phase==="opening"){r.door=Math.min(1,r.t/liftDoor(r.desc));
+   if(r.t>=liftDoor(r.desc))finishElevator();}
 }
 /* 엘리베이터: 사용자가 준 그림 두 장(골든캐슬·일반). 문이 열리면 걸어 들어와 서고, 도착하면 걸어 나간다 */
 const LIFT_IMG="assets/elevator-gold-v2.webp",LIFT_IMG2="assets/elevator-v2.webp"; /* 벽과 문이 높고 바닥이 얕은, 앞에서 보는 구도 */
@@ -18729,8 +18757,8 @@ function drawLiftRide(r){
  ctx.globalAlpha=1;
  /* 사람: 들어올 때는 문에서 가운데로, 나갈 때는 문으로 */
  const cy=168,dy=102;let py=cy,face=Math.PI/2,mv=false,offK=1;
- if(r.phase==="closing"){const t=clamp(r.t/.75,0,1);py=dy+(cy-dy)*t;mv=t<1;}
- else if(r.phase==="opening"){const t=clamp((r.t-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;offK=1-t;}
+ const rt=r.t*.9/liftDoor(r.desc);if(r.phase==="closing"){const t=clamp(rt/.75,0,1);py=dy+(cy-dy)*t;mv=t<1;}
+ else if(r.phase==="opening"){const t=clamp((rt-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;offK=1-t;}
  const pxOff=(r.px||0)*offK,pyOff=(r.py||0)*offK;
  if(r.moving){face=r.face;mv=true;}
  const z=1/BLOCK,man=(x,y,f)=>{ctx.save();ctx.translate(x,y);ctx.scale(z,z);f();ctx.restore();};
@@ -19129,7 +19157,7 @@ function ytPlay(id){ytNext="";ytOn=true;closePanel();try{localStorage.setItem("c
 function ytStop(){if(!ytOn)return;ytOn=false;$("ytView").replaceChildren();$("ytBox").style.display="none";$("wrap").classList.remove("yt");}
 $("ytOff").onclick=ytStop;$("ytPick").onclick=()=>openFilmPanel();addEventListener("resize",()=>{if(ytOn)ytPlace();});
 function openFilmPanel(){
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎬 영화 고르기</h2><div class="sk">내 건물이라 공짜다. 게임 속 영화는 상영관 소파에 앉으면 스크린에 나온다</div>'+
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎬 영화 고르기</h2><div class="sk">'+(goldGuest(inInterior)?'골든캐슬 손님은 공짜다.':'내 건물이라 공짜다.')+' <b style="color:#ffd60a">'+cineTxt()+'</b>. 게임 속 영화는 상영관 소파에 앉으면 스크린에 나온다</div>'+
   '<a class="dBtn gold" id="goNetflix" href="'+NETFLIX+'" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-decoration:none;text-align:center;background:#b20710;border-color:#ff8a8a;color:#fff;font-weight:bold">📺 넷플릭스로 진짜 영화 보기<br><small>넷플릭스가 따로 열린다 · 다 보고 돌아오면 게임이 그대로 있다</small></a>'+
   (NETFLIX===NETFLIX_WEB?'':'<a href="'+NETFLIX_WEB+'" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;color:#ffb3b3;font-size:13px;padding:8px">앱이 안 열리면 여기를 눌러 인터넷으로 열기</a>')+
   '<div class="sk" style="margin-top:8px">▶ 유튜브 — 게임 안 스크린에서 바로 나온다</div><div style="display:flex;gap:6px"><input id="ytIn" class="vdIn" style="flex:1;min-width:0;margin:0" type="url" inputmode="url" placeholder="유튜브 링크 붙여넣기" autocomplete="off"><button class="dBtn gold" id="ytGo" style="flex:0 0 76px;width:76px;margin:0;padding:6px;text-align:center">▶ 틀기</button></div>'+
@@ -22010,7 +22038,7 @@ function saveGame(show){
   v:101,gift1:1,savedAt:Date.now(),selChar,charVer:2,playerName,goldenReset:1,weatherMode,goldBonus1b:goldBonusGranted,
   greaterContract:greaterContract,greaterSeen:[...greaterSeen],
   pet:(M=>({name:M.name,intimacy:Math.round(M.intimacy),follow:M.follow,kind:M.kind,own:petKeep()}))(petMain()),
-  garage:garageSave(),xm:xmasSeen?1:0,
+  garage:garageSave(),xm:xmasSeen?1:0,cine:cineEv,
   bugatti:(()=>{const bc=cars.find(c=>c.bugatti);
     return bc?{x:Math.round(bc.x),y:Math.round(bc.y),angle:bc.angle}:null;})(),
   leopard:(()=>{const lc=cars.find(c=>c.leopard);
@@ -22102,7 +22130,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
- garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;
+ garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -22245,7 +22273,7 @@ function applySave(d){
  /* 위치 복원: 실내 > 역 > 감옥 > 거리 */
  const px0=num(pl.x,40,W-40,1300),py0=num(pl.y,60,H-30,1400);
  if(d.inInterior&&["home","shop","food","conv","lobby","bank","police","hospital","fire","army"].includes(d.inInterior.kind)&&
-    (d.inInterior.kind!=="home"||ownedHomes.has(d.inInterior.homeId))){
+    (d.inInterior.kind!=="home"||ownedHomes.has(d.inInterior.homeId)||d.inInterior.homeId==="home8"&&!d.inInterior.roof&&GUEST_FLOORS.includes(d.inInterior.floor|0))){
    enterInterior({kind:d.inInterior.kind,
      name:d.inInterior.homeId==="home8"?"골든캐슬":String(d.inInterior.name||"실내"),
      homeId:d.inInterior.homeId,shopKey:d.inInterior.shopKey,
@@ -22696,7 +22724,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p49";
+const BUILD="20261227-p50";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
