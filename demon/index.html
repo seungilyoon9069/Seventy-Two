@@ -7819,30 +7819,49 @@ function arrestPlayer(indoor){
  toast("🚔 <b>"+(indoor?"건물 안에서 ":"")+"체포됐다!</b><br>돈 "+seized.toLocaleString()+"원 압수 · 곧 재판이 열린다",4600);
  news(indoor?"속보: 경찰이 건물 안에서 용의자를 체포해 유치장에 수감했습니다.":"속보: 광화문 소동의 피의자가 체포돼 유치장에 수감됐습니다.");
  updateHUD();saveGame(true);}
+/* 법정 인물 그림 (한 칸 = 3px, 화면 배율 4). 아직 그림이 없는 사람은 네모 픽셀로 그린다 */
+const COURT_IMGS={};
+["judge","lawyer","lawyer2"].forEach(n=>{const im=COURT_IMGS[n]=new Image();
+ im.onload=()=>{if($("courtCv"))drawCourt();};im.src="assets/court-"+n+".png";});
+/* 게임 캐릭터 시트에서 정면 그림을 빌려 앉힌다. 아직 불러오는 중이면 잠시 뒤 다시 그린다 */
+function courtFrame(ent,set){
+ const f=set&&frameParts(ent,set,Math.PI/2,HUMAN_H);
+ if(!f&&!courtFrame.t)courtFrame.t=setTimeout(()=>{courtFrame.t=0;if($("courtCv"))drawCourt();},250);
+ return f;}
 /* 법정 그림: 네모 픽셀로 직접 그린다 (판사석 가운데, 왼쪽 검사, 오른쪽 나와 변호사) */
 function drawCourt(){
  const cv=$("courtCv");if(!cv)return;const c=cv.getContext("2d"),R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
- R(0,0,160,56,"#3a2a22");for(let x=0;x<160;x+=16){R(x,0,15,38,"#4a352a");R(x+2,4,11,30,"#543d30");}
+ c.setTransform(4,0,0,4,0,48);c.imageSmoothingEnabled=false; /* 위쪽 12칸은 큰 인물 머리가 들어갈 벽 */
+ R(0,-12,160,68,"#3a2a22");for(let x=0;x<160;x+=16){R(x,-12,15,50,"#4a352a");R(x+2,-8,11,42,"#543d30");}
  R(0,38,160,18,"#6b5140");for(let x=0;x<160;x+=20)R(x,46,19,1,"#5c4536");
- R(72,2,16,10,"#d9c27a");R(79,3,2,8,"#7a5a1e");R(74,5,12,1,"#7a5a1e");R(73,6,4,2,"#7a5a1e");R(83,6,4,2,"#7a5a1e");
+ R(72,-10,16,10,"#d9c27a");R(79,-9,2,8,"#7a5a1e");R(74,-7,12,1,"#7a5a1e");R(73,-6,4,2,"#7a5a1e");R(83,-6,4,2,"#7a5a1e");
  if(trial)drawCourt.t=trial;const T=trial||drawCourt.t; /* 판결 화면에서도 같은 사람들이 앉아 있다 */
  const who=(x,y,hair,robe,shirt,long)=>{R(x+1,y,8,3,hair);R(x,y+2,10,4,hair);R(x+2,y+3,6,5,"#ffd9b3");R(x+3,y+5,1,1,"#1d1d24");R(x+6,y+5,1,1,"#1d1d24");
    if(long){R(x,y+5,2,8,hair);R(x+8,y+5,2,8,hair);}R(x+1,y+8,8,9,robe);R(x+4,y+8,2,5,shirt);};
- who(75,13,"#b9b9c4","#17171e","#f2f2f2");R(56,27,48,15,"#7a4e2c");R(56,27,48,2,"#a87442");R(60,31,40,8,"#6a4224");
- R(92,24,6,2,"#c99a5b");R(97,25,5,1,"#8a6234");
- who(26,24,"#2a2020","#7c2233","#f2f2f2");R(18,40,28,9,"#7a4e2c");R(18,40,28,2,"#a87442");
+ /* 책상 위로 상반신만 보인다: cx=가운데, by=책상 윗선 */
+ const bust=(n,cx,by)=>{const im=COURT_IMGS[n];if(!im||!im.complete||!im.naturalWidth)return false;
+   c.drawImage(im,0,0,im.width,92,cx-im.width/8,by-23,im.width/4,23);return true;};
+ const sheet=(ent,set,cx,by)=>{const f=courtFrame(ent,set);if(!f)return false;
+   const w=f.bx1-f.bx0+1,sh=Math.round(f.th*.64),k=23/sh;
+   c.drawImage(f.fr,f.bx0,0,w,sh,cx-w*k/2,by-23,w*k,23);return true;};
+ const crown=(cx,y)=>{const x=cx-4;R(x,y,8,2,"#ffd60a");R(x,y-2,2,2,"#ffd60a");R(x+3,y-3,2,3,"#ffd60a");R(x+6,y-2,2,2,"#ffd60a");};
+ if(!bust("judge",80,27))who(75,13,"#b9b9c4","#17171e","#f2f2f2");
+ R(56,27,48,15,"#7a4e2c");R(56,27,48,2,"#a87442");R(60,31,40,8,"#6a4224");R(92,24,6,2,"#c99a5b");R(97,25,5,1,"#8a6234");
+ const pr=citizens.find(q=>q.npcId==="prosecutor");
+ if(!sheet({},NPC_SHEETS[(pr&&pr.sprite)||"cit1"],32,40))who(27,24,"#2a2020","#7c2233","#f2f2f2");
+ R(18,40,28,9,"#7a4e2c");R(18,40,28,2,"#a87442");
  const p=CHAR_PAL(),lw=T&&T.lawyer&&T.lawyer!=="none";
- who(116,24,p.hair,p.jacket,p.shirt,p.long);if(lw)who(132,24,T.lawyer==="mine"?"#5a3a22":T.lawyer==="top"?"#caa45a":"#1c2b4a",T.lawyer==="top"?"#24304a":"#4a4f5e","#fff");
- const crown=(x,y)=>{R(x,y,8,2,"#ffd60a");R(x,y-2,2,2,"#ffd60a");R(x+3,y-3,2,3,"#ffd60a");R(x+6,y-2,2,2,"#ffd60a");};
- if(thrallIn("judge")){crown(76,11);R(78,18,1,1,"#c084fc");R(81,18,1,1,"#c084fc");}
- if(thrallIn("prosecutor"))crown(27,22);
- if(T&&T.lawyer==="mine")crown(133,22);
- R(110,40,38,9,"#7a4e2c");R(110,40,38,2,"#a87442");}
+ if(!sheet(player,CHAR_SHEETS[selChar],117,40))who(112,24,p.hair,p.jacket,p.shirt,p.long);
+ if(lw&&!bust(T.topLaw?"lawyer2":"lawyer",139,40))who(134,24,"#1c2b4a","#4a4f5e","#fff");
+ R(106,40,46,9,"#7a4e2c");R(106,40,46,2,"#a87442");
+ if(thrallIn("judge"))crown(80,3);
+ if(thrallIn("prosecutor"))crown(32,16);
+ if(T&&T.lawyer==="mine")crown(139,16);}
 function CHAR_PAL(){const p=(typeof CHARS!=="undefined"&&CHARS[selChar])||{};
  return{hair:p.hair||"#e88a9a",jacket:p.jacket||"#f2f2f2",shirt:p.shirt||"#2e2e38",long:!/short|messy|cap/.test(p.style||"long")};}
 function trialPanel(html){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+
-  '<canvas id="courtCv" width="160" height="56" style="width:100%;max-width:520px;display:block;margin:0 auto 10px;image-rendering:pixelated;border:2px solid #0c0d13"></canvas>'+html);
+  '<canvas id="courtCv" width="640" height="272" style="width:100%;max-width:520px;display:block;margin:0 auto 10px;image-rendering:pixelated;border:2px solid #0c0d13"></canvas>'+html);
  $("uiClose").onclick=closePanel;drawCourt();}
 function openTrial(){
  const t=trial;if(!t||!player.jailed)return;t.openT=0;
@@ -7856,7 +7875,7 @@ function openTrial(){
     courtBtns(t));bindCourtBtns();
    $("uiCard").querySelectorAll("[data-lw]").forEach(b=>b.onclick=()=>{
      const k=b.dataset.lw,fee=LAWYERS[k].fee(t.stars);if(trial!==t||t.lawyer||player.money<fee)return;
-     player.money-=fee;t.lawyer=k;beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});
+     player.money-=fee;t.lawyer=k;t.topLaw=k==="top";beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});
    return;}
  if(t.step>=3){finishTrial();return;}
  const q=t.qs[t.step],Q=TRIAL_QS[q.i],best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0);
@@ -7899,7 +7918,7 @@ function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간
  if(!t.qs.every(q=>q&&TRIAL_QS[q.i]&&Array.isArray(q.o)&&[0,1,2].every(x=>q.o.includes(x))))return;
  trial={stars:clamp(t.stars|0,0,7),base:clamp(+t.base||6,5,200),seized:clamp(+t.seized||0,0,200000),
   charges:t.charges.filter(c=>Array.isArray(c)).slice(0,4).map(c=>[String(c[0]),c[1]|0]),
-  pros:!!t.pros,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:clamp(t.step|0,0,3),score:clamp(t.score|0,0,6),last:"",qs:t.qs,openT:1};}
+  pros:!!t.pros,topLaw:!!t.topLaw,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:clamp(t.step|0,0,3),score:clamp(t.score|0,0,6),last:"",qs:t.qs,openT:1};}
 function standDownAll(){ /* 수배 종료: 추격조·경찰차·헬기 전부 철수, 수색 기억도 지운다 */
  police.forEach(q=>{q.chase=false;q.swat=false;q.soldierSF=false;q.searchPt=null;});
  cars.forEach(c=>{if(c.kind==="tank"&&c!==player.inCar&&!c.parked)c.dead=true;});
@@ -14437,6 +14456,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"법정 새 그림",items:["판사와 변호사 두 명이 새 그림으로 나온다. 보통 변호사와 최고 로펌 변호사의 모습이 다르다.","법정에 앉은 내 모습과 검사도 거리에서 보던 모습 그대로 나온다."]},
  {date:"2026-12-26",title:"새 버전으로 바로 이어지기",items:[
   "플레이 중에 새 버전이 나오면 1분 안에 위쪽에 버튼이 뜬다. 누르면 저장하고 새 버전으로 바뀐 뒤, 시작 화면 없이 하던 자리에서 이어진다."]},
  {date:"2026-12-26",title:"루시퍼 옆모습·뒷모습도 새 날개로",items:[
@@ -19306,7 +19326,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-6";
+const BUILD="20261226-7";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
