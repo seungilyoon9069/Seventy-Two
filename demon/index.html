@@ -791,7 +791,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
  #weatherTxt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px;color:#dfe6ff;line-height:1.4}
  #skillBar{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:calc(12px + env(safe-area-inset-right,0px));gap:9px}
  .skillSlot{width:74px;height:74px;min-height:74px;padding:24px 4px 6px;font-size:9.5px;line-height:1.1}
- .skillSlot .key{top:5px;font-size:10px}
+ .skillSlot .key{top:5px;font-size:16px}
  .skillSlot b{font-size:10px;line-height:1.12;letter-spacing:-.2px}
  #keyHint{position:absolute;right:0;bottom:84px;width:min(540px,94vw)}
 }
@@ -905,12 +905,12 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬1</b> F · <b>스킬2</b> G · <b>상호작용</b> E · <b>도감</b> Tab · <b>장착품</b> I</div>
-  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (F)"><span class="key">F</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (G)"><span class="key">G</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (H)"><span class="key">H</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (V)"><span class="key">V</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (T)"><span class="key">T</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
+  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1~4 · <b>악마 현현</b> 5 · <b>상호작용</b> E · <b>도감</b> Tab · <b>장착품</b> I</div>
+  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (1)"><span class="key">1</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (2)"><span class="key">2</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (3)"><span class="key">3</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (4)"><span class="key">4</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (5)"><span class="key">5</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
 </div>
 <button id="prompt" type="button" aria-label="상호작용"></button>
 <div id="toast" class="panel"></div>
@@ -984,8 +984,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
   <div id="installNote" style="font-size:12px;color:#b9bee8;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
     <b>이동</b> WASD / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
-    <b>루시퍼 스킬</b> F 검은 불꽃 폭발 · G 정신지배 · H 은신 · V 검은 불꽃 난사 &nbsp; <b>악마 소환</b> R &nbsp; <b>악마 현현</b> T<br>
-    <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
+    <b>루시퍼 스킬</b> 1 검은 불꽃 폭발 · 2 정신지배 · 3 은신 · 4 검은 불꽃 난사 &nbsp; <b>악마 소환</b> R &nbsp; <b>악마 현현</b> 5<br>
+    <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>5</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
     악마는 마법진에 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
     <b>👑 서울시장 한도윤</b>은 강력한 빌런이다 — 왕급 악마와 계약했고, 자기 이윤을 위해 경찰·강도·시민·다른 계약자까지 이용한다. 시청·서울광장을 대놓고 오가며 영향력과 돈을 키우니 지도 👑 표시를 보고 찾아가라.<br>
@@ -9024,7 +9024,7 @@ function playerAttack(){
 }
 /* ================= 악마 스킬 =================
    누르는 동안 실제 적용 동그라미가 보이고, 움직여서 놓으면 그 자리에 나간다.
-   톡 누르면 가까운 대상 자동 (매혹은 시민·경찰 포함). PC는 F/G를 누른 채 마우스로 옮긴다 */
+   톡 누르면 가까운 대상 자동 (매혹은 시민·경찰 포함). PC는 1~4를 누른 채 마우스로 옮긴다 */
 function mouseWorld(){return{x:cam.x+(mouse.x-VW/2)/ZOOM,y:cam.y+(mouse.y-VH/2)/ZOOM};}
 function nearestEnemyFrom(from,maxD){let best=null,bd=maxD||460;
  if(inInterior||inStation){(inInterior?interiorNPCs:stationNPCs).forEach(e=>{
@@ -9227,7 +9227,7 @@ function playerSkill(slot,aimOverride){
  else{aim=aimTarget();pt=aimPoint(aim,range);}
  if(Math.hypot(player.vx,player.vy)<35)player.face=aim.angle;
  const col=skillAimColor(type,d);
- floater(player.x,player.y-92,(isTouch()?"":"["+["F","G","H","V"][slot-1]+"] ")+(demonForm?d.name+" 본연의 힘 · ":d.name+" · ")+meta.icon+" "+meta.name,col);
+ floater(player.x,player.y-92,(isTouch()?"":"["+slot+"] ")+(demonForm?d.name+" 본연의 힘 · ":d.name+" · ")+meta.icon+" "+meta.name,col);
  if(type!=="fan"&&type!=="snipe"&&type!=="teleport"){
    /* 커서 위치까지 날아가는 빛줄기 + 착탄 고리: 어디로 나갔는지 눈으로 보인다 */
    for(let i=0;i<16;i++){const t=i/16;
@@ -10240,9 +10240,9 @@ function openDemonPanel(cl){
   '<div class="dlgBody"><span class="dlgName" style="color:'+d.g.color+'">'+d.g.name+' '+d.name+'</span>'+
   '<div class="dlgSub">솔로몬의 악마 No.'+d.no+' · '+d.g.name+'급</div>'+
   '<div class="sk">특징: <b>'+d.skill+'</b><br>'+
-  (isTouch()?'스킬1 버튼':'<b>F</b> 스킬1')+': '+skillDesc(d,1)+'<br>'+
-  (isTouch()?'스킬2 버튼':'<b>G</b> 스킬2')+': '+skillDesc(d,2)+'<br>'+
-  (isTouch()?'스킬 누르면 실제 범위 표시 · 움직여서 놓으면 그곳에 사용':'F/G 누른 채 마우스로 범위 이동 · 놓으면 사용')+'<br>계약은 <b>한 마리만</b> 가능하다. '+
+  (isTouch()?'스킬1 버튼':'<b>1</b> 스킬1')+': '+skillDesc(d,1)+'<br>'+
+  (isTouch()?'스킬2 버튼':'<b>2</b> 스킬2')+': '+skillDesc(d,2)+'<br>'+
+  (isTouch()?'스킬 누르면 실제 범위 표시 · 움직여서 놓으면 그곳에 사용':'1/2 누른 채 마우스로 범위 이동 · 놓으면 사용')+'<br>계약은 <b>한 마리만</b> 가능하다. '+
   (blocked?'지금은 <b style="color:#ff8fab">'+cur.g.name+' '+cur.name+'</b>와 계약 중이라 이 악마와는 계약할 수 없다. 먼저 파기해라.'
           :'거래하면 바로 쉽게 계약한다. 어려운 미션을 완수하면 큰 보상을 준다.')+'</div>'+
   '<div class="quest">📜 <b>퀘스트</b><br>'+(q?q.desc:questFor(d).desc)+
@@ -10287,8 +10287,8 @@ function openBreakPanel(){
     :cur.greater?'<div style="font-size:74px;text-align:center">'+cur.icon+'</div>'
     :demonHiHtml(cur.no,"height:"+demonImgPx(cur)+"px;width:"+Math.round(demonImgPx(cur)*DEMON_HI_W[cur.no-1]/188)+"px;max-width:92%"))+
   '<h2 style="color:'+cur.g.color+'">'+cur.g.name+' '+cur.name+'와 계약 중</h2>'+
-  '<div class="sk">'+(isTouch()?'스킬1 버튼':'<b>F</b>')+' '+skillDesc(cur,1)+'<br>'+(isTouch()?'스킬2 버튼':'<b>G</b>')+' '+skillDesc(cur,2)+
-  (cur.greater?'<br>'+(isTouch()?'스킬3 버튼':'<b>H</b>')+' '+skillDesc(cur,3)+'<br>'+(isTouch()?'스킬4 버튼':'<b>V</b>')+' '+skillDesc(cur,4)+
+  '<div class="sk">'+(isTouch()?'스킬1 버튼':'<b>1</b>')+' '+skillDesc(cur,1)+'<br>'+(isTouch()?'스킬2 버튼':'<b>2</b>')+' '+skillDesc(cur,2)+
+  (cur.greater?'<br>'+(isTouch()?'스킬3 버튼':'<b>3</b>')+' '+skillDesc(cur,3)+'<br>'+(isTouch()?'스킬4 버튼':'<b>4</b>')+' '+skillDesc(cur,4)+
     '<br>평소에는 오라만 몸에서 피어오르고, 소환하면 모습이 나타난다':"")+
   '<br>계약은 한 마리만 가능하다. 다른 악마와 계약하려면 먼저 이 계약을 파기해야 한다.</div>'+
   '<button class="dBtn" id="uiBreak" style="background:#ff4d6d;color:#fff">💔 계약 파기하기</button>'+
@@ -10311,7 +10311,7 @@ function contract(cl,via){const d=cl.d;
  burst(cl.x,cl.y-30,d.g.color,60,320);shake=8;sContract();
  toast("🔮 <b>"+escHtml(displayName())+"</b>, <b>"+d.g.name+" "+d.name+"</b>와 계약 완료! ("+(via||"계약")+")<br>"+
   (isTouch()?"스킬1 버튼 <b>"+skillLabel(d,1)+"</b> · 스킬2 버튼 <b>"+skillLabel(d,2)+"</b><br>누르면 실제 동그라미 범위 · 움직여서 놓으면 그곳에 사용"
-           :"<b>F</b> "+skillLabel(d,1)+" · <b>G</b> "+skillLabel(d,2)+"<br>F/G 누른 채 마우스로 범위 이동 · 놓으면 사용")+
+           :"<b>1</b> "+skillLabel(d,1)+" · <b>2</b> "+skillLabel(d,2)+"<br>숫자 키를 누른 채 마우스로 범위 이동 · 놓으면 사용")+
   "<br>평소에는 오라만 피어오르고, 소환하면 모습이 나타난다",5600);
  demonSummonT=25;
  gainMagi(25,"악마 계약",player.x,player.y,true);
@@ -12685,7 +12685,7 @@ function gainMagi(n,why,x,y,silent){
    beep(196,.3,"sawtooth",.06);setTimeout(()=>beep(392,.26,"triangle",.06),150);
    setTimeout(()=>beep(587,.3,"triangle",.06),300);
    if(!silent)toast("🖤 <b>마기가 가득 찼다!</b><br>"+
-     (isTouch()?"<b>악마 현현</b> 버튼":"<b>T</b> 키나 <b>악마 현현</b> 버튼")+
+     (isTouch()?"<b>악마 현현</b> 버튼":"<b>5</b> 키나 <b>악마 현현</b> 버튼")+
      "을 누르면 "+(followers.length?"<b>"+followers[0].d.name+"</b> 본체":"악마 본체")+"로 변신한다",5600);
    else floater(player.x,player.y-128,"🖤 마기 가득! 악마 현현 가능","#f5d76e");}
  updateHUD();}
@@ -12732,7 +12732,7 @@ function toggleDemonForm(){
  toast("😈 <b>악마 현현!</b> "+d.g.name+" <b>"+d.name+"</b> 본체가 됐다<br>"+
    "빌리는 스킬이 아닌 <b>본연의 힘</b> — 스킬·공격이 훨씬 강하고 빠르고 단단하다<br>"+
    "마기가 계속 소모된다 (약 "+Math.round(MAGI_MAX/MAGI_DRAIN)+"초) · "+
-   (isTouch()?"<b>인간으로</b> 버튼":"<b>T</b>")+"을 다시 누르면 인간으로 돌아온다",6200);
+   (isTouch()?"<b>인간으로</b> 버튼":"<b>5</b>")+"을 다시 누르면 인간으로 돌아온다",6200);
  /* 본 모습을 본 시민은 겁먹어 도망친다 */
  let wit=0;
  citizens.forEach(c=>{if(c.dead||Math.hypot(c.x-player.x,c.y-player.y)>420)return;
@@ -13127,7 +13127,7 @@ function render(){
    ctx.moveTo(tx,ty-26);ctx.lineTo(tx,ty-9);ctx.moveTo(tx,ty+9);ctx.lineTo(tx,ty+26);ctx.stroke();
    px(ctx,tx-2.5,ty-2.5,5,5,"#fff");ctx.globalAlpha=1;
    ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
-   const aimTxt=!followers.length?"계약 악마 없음 — 스킬 불가":"F/G 누른 채 범위 이동 · 놓으면 사용";
+   const aimTxt=!followers.length?"계약 악마 없음 — 스킬 불가":"숫자 키를 누른 채 범위 이동 · 놓으면 사용";
    const tw3=ctx.measureText(aimTxt).width;
    px(ctx,tx-tw3/2-6,ty+24,tw3+12,18,"rgba(8,6,20,.78)");ctx.fillStyle="#fff";ctx.fillText(aimTxt,tx,ty+37);
  }
@@ -13446,11 +13446,11 @@ function updateHUD(){
      (demonForm?" <span style='color:#f5d76e'>(악마 현현 중 — 내가 본체 · 마기 "+Math.floor(magi)+")</span>"
        :demonSummonT>0?" <span style='color:#f5d76e'>(소환 중 "+Math.ceil(demonSummonT)+"초)</span>":" <span style='color:#b9bee8'>(오라만 보임 · R 소환)</span>")+
      "<br><span style='color:#b9bee8'>특징: "+followers[0].d.skill+"</span>"+
-     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬1 버튼":"F")+"</b></span> "+skillLabel(followers[0].d,1)+
-     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"G")+"</b></span> "+skillLabel(followers[0].d,2)+
-     (followers[0].d.greater?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬3":"H")+"</b></span> "+skillLabel(followers[0].d,3)+
-       "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬4":"V")+"</b></span> "+skillLabel(followers[0].d,4):"")+
-     (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>F/G 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
+     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬1 버튼":"1")+"</b></span> "+skillLabel(followers[0].d,1)+
+     "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"2")+"</b></span> "+skillLabel(followers[0].d,2)+
+     (followers[0].d.greater?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬3":"3")+"</b></span> "+skillLabel(followers[0].d,3)+
+       "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬4":"4")+"</b></span> "+skillLabel(followers[0].d,4):"")+
+     (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>숫자 키를 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
      "<br><span style='color:#ff8fab'>"+(isTouch()?"탭해서":"클릭해서")+" 계약 파기</span>"
    :"계약한 악마 없음<br><span style='color:#b9bee8'>마법진에서 "+actPhrase()+(isTouch()?"으로":"로")+" 계약 (한 마리만)</span>";
  dt.style.display="block";
@@ -13463,7 +13463,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>공격</b> 공격 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> F/G/H/V 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -13698,7 +13698,7 @@ function toggleCodex(){const c=$("codex");
        :'<div style="font-size:64px;line-height:1.25;'+(seen?"":"filter:brightness(.45) saturate(.4)")+'">'+d.icon+'</div>')+
      '<b style="color:'+d.color+'">'+d.name+'</b> · '+d.sin+(cur?" ✓ 계약 중":seen?" · 징조를 봤다":" · 희귀 등장")+
      '<div class="sk">'+d.desc+'<br>'+d.skill+'<br>'+
-     [1,2,3,4].map(slot=>["F","G","H","V"][slot-1]+" "+skillLabel(d,slot)).join("<br>")+
+     [1,2,3,4].map(slot=>slot+" "+skillLabel(d,slot)).join("<br>")+
      (d.key==="lucifer"?"<br>시작부터 계약 중 · 평소엔 오라만, 소환하면 모습이 보인다":"<br>도감/희귀 등장으로만 만날 수 있다")+
      '</div></div>';}).join("")+"</div>"+
   GRADES.filter(g=>g.key!=="greater").map(g=>{
@@ -13708,7 +13708,7 @@ function toggleCodex(){const c=$("codex");
      demonHiHtml(d.no,"height:112px;width:"+Math.round(112*DEMON_HI_W[d.no-1]/188)+"px;max-width:100%",
       contracted.has(d.no)?"":";filter:brightness(.72) saturate(.75)",true)+'<br>'+
      d.no+'. <b>'+d.name+'</b>'+(contracted.has(d.no)?" ✓ 계약 중":"")+
-     '<div class="sk">'+d.skill+'<br>'+(isTouch()?"스킬1":"F")+" "+skillLabel(d,1)+"<br>"+(isTouch()?"스킬2":"G")+" "+skillLabel(d,2)+'</div></div>').join("")+"</div>";
+     '<div class="sk">'+d.skill+'<br>'+(isTouch()?"스킬1":"1")+" "+skillLabel(d,1)+"<br>"+(isTouch()?"스킬2":"2")+" "+skillLabel(d,2)+'</div></div>').join("")+"</div>";
  }).join("");
  c.style.display="block";c.scrollTop=0;
  /* 보이는 악마 칸의 시트만 불러온다 — 72마리를 한 번에 디코딩하지 않는다 */
@@ -13725,7 +13725,7 @@ $("codexClose").onclick=toggleCodex;$("codexClose2").onclick=toggleCodex;
 $("btnSound").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 소리":"🔇 무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>공격</b> 공격 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> WASD/방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> F/우클릭 · <b>악마 스킬2</b> G · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ :"<b>이동</b> WASD/방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> 1/우클릭 · <b>악마 스킬2</b> 2 · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>5</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -13804,6 +13804,8 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"PC 스킬 키를 숫자 1~5로",items:[
+  "PC에서 스킬은 1·2·3·4, 악마 현현은 5로 쓴다. 스킬 버튼과 조작 안내도 숫자로 바꾸고 버튼의 숫자를 키웠다. 예전 키(F·G·H·V·T)도 그대로 쓸 수 있다."]},
  {date:"2026-12-26",title:"입력칸 단축키 · 알바 · 저장 복원 · 지도 위치 수정",items:[
   "이름·펫 이름·주식 수량을 입력할 때 스킬이나 악마 현현이 같이 나가던 것을 고쳤다. 띄어쓰기도 입력된다.",
   "병원·소방서·군부대 안에서 저장하고 이어하면 그 건물 안에서 다시 시작한다.",
