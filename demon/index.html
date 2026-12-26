@@ -1056,6 +1056,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>광장 비둘기</b>는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
     <b>도시 생활</b> — 시민이 적당히 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고 빨리 걷고, 출퇴근 시간엔 바삐 움직인다. 차 사고가 나면 시민이 모여 촬영하고 경찰이 조사하러 오며 구급차가 출동한다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
     <b>🕵 수사와 신고</b> — 경찰이 눈앞에서 보면 바로 쫓기지만, <b>시민이 보면 머리 위에 🚨 표시가 뜨고 약 20초 뒤에 신고</b>한다. 그 전에 홀리거나 입을 막으면 아무도 너인 줄 모른다. 신고가 쌓이면 <b>사건 조사(20%) → 몽타주(45%, 검문) → 이름 확보(75%) → 체포영장(100%)</b> 순서로 좁혀 온다. 거리에서 악마 능력을 쓰는 모습도 들키면 의심받는다. 조용히 지내면 식고, 붙잡혀 죗값을 치르면 사라진다. 서울시장은 <b>네 이름을 알아낸 뒤</b>에야 경찰을 보낸다.<br>
+    <b>🔪 1번 연쇄 살인마</b> — 평범한 시민처럼 다니다가 경찰과 목격자가 없을 때 아무나 덮치고 사라진다. 플레이어도 노린다. <b>2번 우의 살인마</b>는 비 오는 날에만 나온다. 쓰러뜨리면 현상금 2,000만원이고 죄가 아니다. 이런 NPC가 사건을 일으키면 경찰·기자의 관심이 나뉘어 네 의심도 조금 줄어든다.<br>
     <b>📺 취재진·파파라치</b> — 수배 3단계부터 기자와 카메라맨이 따라온다. 얼굴이 찍히면 12초 뒤 <b>전광판 뉴스</b>에 나온다. 바로 범인이 되는 것은 아니고 <b>기자들의 의심</b>이 쌓인다. <b>파파라치</b>는 유명인사와 큰 사건 근처를 맴돌다가 범죄 장면을 찍고, 의심이 20%를 넘으면 별이 없어도 몰래 따라다닌다. 찍히면 화면이 살짝 번쩍한다. 이상한 힘을 쓰다 찍히면 <b>감시대상</b>이 되어 시장과 경찰이 지켜본다. 100%가 되면 특종으로 이름이 나온다. 뉴스가 나가기 전에 찍은 사람을 쓰러뜨리거나 홀리면 사라진다. 은신하거나 건물 뒤로 숨으면 찍히지 않는다.<br>
     <b>출동 규모</b> — 1성은 경찰 1명, 2성은 경찰 2명+경찰차 1대, 3성은 경찰 2명+경찰차 1대, 4성은 경찰 3명+경찰차 1대+군인 2명, 5성은 경찰 4명+경찰차 2대+군인 3명(군 특수부대 포함), 6성은 헬기까지, 7성은 탱크까지 온다. <b>계속 죽이고 부수면 범죄가 쌓여 별이 단계별로 오른다</b> — 짧은 시간에 많이 저지른 범죄도 버려지지 않고 쌓였다가 다음 별로 붙으니, 공원에서 계속 죽이면 3~4성까지 금방 간다. 헬기는 6성이 된 뒤 조금 지나 도착한다.<br>
     <b>수색 구역</b> — 경찰은 마지막 목격 지점을 기억하고 미니맵에 <b>붉은 원</b>으로 수색 구역이 뜬다. 시야에서 벗어나도 <b>원 안에 있으면 별이 식지 않고</b> 경찰이 그 일대를 수색한다. 원 밖으로 나가 숨어 있어야 별이 깜빡이며 하나씩 풀리고, <b>풀리기 전에 원 안으로 다시 들어가면 추격이 재개된다.</b> 별이 내려가면 출동 규모도 줄어든다.<br>
@@ -2231,7 +2232,8 @@ const CITY_TYPES={
  rat:   {name:"하수구 쥐",  h:34,hp:26, speed:104,dmg:4, aggro:235,cool:0.9,exp:12,money:[300,900],   col:"#aeb6bf"},
  pigeon:{name:"광장 비둘기",h:42,hp:30, speed:96, dmg:5, aggro:265,cool:1.7,exp:14,money:[400,1100],  col:"#a8c8ec"},
  robber:{name:"강도",       h:72,hp:115,speed:97, dmg:11,aggro:345,cool:1.35,exp:42,money:[9000,22000],col:"#ff8a8a"},
- drunk: {name:"취객",       h:72,hp:98, speed:47, dmg:8, aggro:255,cool:2.6,exp:34,money:[3000,9000], col:"#ffd166"}
+ drunk: {name:"취객",       h:72,hp:98, speed:47, dmg:8, aggro:255,cool:2.6,exp:34,money:[3000,9000], col:"#ffd166"},
+ killer:{name:"연쇄 살인마",h:72,hp:900,speed:176,dmg:24,aggro:0,cool:0.75,exp:600,money:[20000000,20000000],col:"#ff5c6c"}
 };
 /* 이름 있는 NPC 8명: 고정 거점 근처에서 생활하며 말을 걸면 일상·소문을 들려준다 */
 const NAMED_NPCS=[
@@ -2303,7 +2305,7 @@ function makeCityEnemy(sub,x,y){
  const t=CITY_TYPES[sub];
  return{kind:"city",sub:sub,x:x,y:y,homeX:x,homeY:y,vx:0,vy:0,angle:rand(0,6.28),face:rand(0,6.28),walk:rand(0,6),
  hp:t.hp,maxhp:t.hp,speed:t.speed,dead:false,hurtT:0,attackT:0,cool:rand(.4,1.4),blink:3,
- sprite:sub==="robber"?"cit6":sub==="drunk"?"cit1":null,spriteH:72,variant:0,aggro:false,look:irand(0,7),acc:null,
+ sprite:sub==="robber"?"cit6":sub==="drunk"?"cit1":sub==="killer"?"killer1":null,kno:sub==="killer"?1:undefined,spriteH:72,variant:0,aggro:false,look:irand(0,7),acc:null,
  mtype:t,lungeT:0,wt:rand(0,2),wx:x,wy:y,seed:rand(0,20),flyH:0,flyT:0,diveT:0,peckT:rand(0,2),
  fleeT:0,stealCd:0,shouted:false,stumbleT:0,
  pal:{hair:"#14101e",hairD:"#090610",style:"messy",jacket:"#241a38",shirt:"#3b2a5e",pants:"#171221",shoes:"#000",skin:"#e8d5c0"},demon:null};}
@@ -3555,6 +3557,10 @@ function drawCityHuman(c,e){
  }
  drawSheet(e,NPC_SHEETS[e.sprite],x,y,e.face,e.walk,moving,e.attackT,e.hurtT,HUMAN_H,
    e.sub==="robber"?{tint:"#101828",tintA:0.34}:{}); /* 강도는 어두운 옷차림 */
+ if(e.sub==="killer"){ /* 덮치기 전에는 평범한 사람처럼 보인다. 공격할 때만 칼이 번뜩인다 */
+   if(atk>0.25){const kx=x+fx*(26+atk*12),ky=y-44-atk*6;px(c,fx<0?kx-17.5:kx,ky,17.5,3.5,"#dfe6ee");
+     for(let i=0;i<6;i++){const a=-0.9+i*0.34;px(c,x+fx*Math.cos(a)*42-2,y-46+Math.sin(a)*30-2,5.25,5.25,"rgba(255,90,100,"+(0.85-i*0.12)+")");}}
+   return;}
  c.save();c.translate(x,y);c.scale(HUMAN_H/72,HUMAN_H/72);c.translate(-x,-y);
  if(e.sub==="robber"){
    /* 후드: 머리 양옆으로 늘어진 천 + 끈 */
@@ -3670,10 +3676,11 @@ function drawCityEnemy(c,e){
  else drawCityHuman(c,e);
  const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h;
  const near=dist(e,player)<460;
+ if(e.sub==="killer"&&!e.outed)return; /* 정체를 들키기 전에는 이름표도 없다 */
  if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
    hpBar(e.x,topY-9,e.hp/e.maxhp,e.sub==="rat"||e.sub==="pigeon"?30:38,t.col);
    c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
-   const label=t.name+((e.aggro||e.provoked)?" !":""),tw=c.measureText(label).width;
+   const label=(e.sub==="killer"?killerName(e):t.name)+((e.aggro||e.provoked)?" !":""),tw=c.measureText(label).width;
    const lx2=clampLabelX(e.x,tw/2+5);
    px(c,lx2-tw/2-5,topY-26,tw+10,15,e.aggro?"rgba(60,8,16,.85)":"rgba(8,10,20,.75)");
    c.fillStyle=e.aggro?"#ffb3b3":t.col;c.fillText(label,lx2,topY-14.5);});
@@ -4154,7 +4161,7 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png");NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png");
 const npcArt=n=>"assets/npc26-"+n+"-sheet.png"; /* 대화창 얼굴 그림 */
@@ -7846,7 +7853,7 @@ function drawStation(){
  }
  /* 전광판 */
  const expB=exposedBillboard&&timeNow<exposedBillboard.until?exposedBillboard:null;
- const msg=expB&&expB.me?"📺 뉴스 속보 — "+(expB.power?"정체불명의 힘을 쓴 인물?":"현장에 있던 의문의 인물")+" ("+expB.name+") 제보를 기다립니다":expB?"🚨 악마 계약자 신상공개 — "+expB.name+"("+expB.age+") 목격 시 신고하세요":
+ const msg=expB&&expB.crook?"🚨 공개수배 — "+expB.name+" (피해자 "+expB.n+"명) 목격 시 신고하세요":expB&&expB.me?"📺 뉴스 속보 — "+(expB.power?"정체불명의 힘을 쓴 인물?":"현장에 있던 의문의 인물")+" ("+expB.name+") 제보를 기다립니다":expB?"🚨 악마 계약자 신상공개 — "+expB.name+"("+expB.age+") 목격 시 신고하세요":
    tr.doors?"열차 문이 열렸습니다 — 문 앞에서 "+actPhrase()+(isTouch()?"을":"를")+" 눌러 타세요":
    tr.phase==="arrive"?"열차가 들어오고 있습니다. 한 걸음 물러서세요":
    tr.phase==="stop"?"곧 출발합니다":"다음 열차 도착까지 약 "+tr.wait+"초";
@@ -8630,7 +8637,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);
+ tickCrew(dt);tickKiller(dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
  else if(!(story.watch>0))story.sus=Math.max(0,(story.sus||0)-dt/15); /* 감시받는 동안에는 식지 않는다 */
@@ -8678,6 +8685,82 @@ function probeHud(){
 function drawTip(c,y){ /* 신고하려는 목격자 머리 위 전화 표시 */
  const p=c._tip;if(!p||!tips.includes(p))return;const w=46,b=Math.floor(timeNow*4)%2;
  px(ctx,c.x-w/2,y-20,w,19,b?"#c1121f":"#7a0c14");ctx.font="bold 12px Galmuri11, sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText("🚨 "+Math.ceil(p.t),c.x,y-6);ctx.textAlign="left";}
+/* ===== 1번 연쇄 살인마 =====
+   평소에는 평범한 시민처럼 걷는다. 이유 없이 아무나 고르고, 경찰과 목격자가 없을 때만 순식간에 덮친 뒤 빠르게 사라진다.
+   플레이어도 노린다. 들키면 정체가 드러나 경찰이 쫓고, 크게 다치면 달아났다가 다친 채로 다시 나타난다. */
+const KILLERS={1:{sprite:"killer1",name:"연쇄 살인마",t0:200},2:{sprite:"killer2",name:"우의 살인마",t0:30,rain:true}}; /* 우의 살인마는 비가 올 때만 */
+let killerT={1:200,2:30},killerHp={},playerMoveT=-99;
+function theKiller(k){return enemies.find(e=>e.sub==="killer"&&!e.dead&&(!k||e.kno===k))||null;}
+function killerName(e){return KILLERS[e.kno||1].name;}
+function outKiller(e){if(e.outed)return;e.outed=true;const n=(story.kl||{})[e.kno]||0;if(n&&!(exposedBillboard&&timeNow<exposedBillboard.until))exposedBillboard={crook:true,sprite:e.sprite,name:killerName(e),n,until:timeNow+80};floater(e.x,e.y-112,"🔪 …들켰네","#ff8fab");
+ if(dist(e,player)<700)toast("🔪 <b>저 사람이 "+killerName(e)+"다!</b><br>아주 빠르고 강하다. 쓰러뜨리면 현상금 <b>2,000만원</b>, 죄가 되지 않는다",5000);}
+function killerDown(e,mine){const k=e.kno||1,kl=story.kl||(story.kl={}),n=kl[k]||0;(story.ko||(story.ko={}))[k]=Date.now();killerHp[k]=0;kl[k]=0;
+ news("속보: "+(n?"시민 "+n+"명을 해친 ":"")+killerName(e)+" "+trueName(e)+"("+ageOf(e)+")이(가) "+(mine?"한 시민의 손에":"현장에서")+" 제압됐습니다. 시민들이 안도하고 있습니다.");
+ if(mine)toast("🏅 <b>"+killerName(e)+"를 쓰러뜨렸다!</b><br>현상금 <b>2,000만원</b>을 받았다. 거리가 한동안 안전하다",6000);}
+function tickKiller(dt){ /* 종류마다 한 명뿐이다 */
+ if(inInterior||inStation||player.jailed||player.dead)return;
+ for(const k of [1,2]){const K=KILLERS[k];
+  if(K.rain&&weather!=="rain"){killerT[k]=Math.min(killerT[k],K.t0);const e=theKiller(k);if(e&&!e._ran&&!(e.charmedT>0)){e._gone=true;e._run=Math.max(e._run||0,2);}continue;} /* 비가 그치면 사라진다 */
+  if(theKiller(k)||thralls.some(o=>o.sub==="killer"&&o.kno===k)||Date.now()-((story.ko||{})[k]||0)<RESPAWN_MS)continue;
+  killerT[k]-=dt;if(killerT[k]>0)continue;killerT[k]=20;
+  for(let i=0;i<24;i++){const a=rand(0,6.28),x=clamp(player.x+Math.cos(a)*rand(620,900),110,W-110),y=clamp(player.y+Math.sin(a)*rand(500,740),150,H-150);
+   if(inView(x,y,80)||onRoad(x,y,16)||BUILDINGS.some(b=>x>b.x-14&&x<b.x+b.w+14&&y>b.y-8&&y<b.y+b.h+14))continue;
+   enemies.push(makeKiller(k,x,y));killerT[k]=rand(150,260);break;}}}
+function makeKiller(k,x,y){const e=makeEnemy("city",x,y,"killer");e.kno=k;e.sprite=KILLERS[k].sprite;if(killerHp[k]>0)e.hp=Math.min(e.maxhp,killerHp[k]+350);e.kcd=rand(12,25);return e;}
+function killerAlone(e,v){ /* 경찰이 없고 보는 사람이 거의 없을 때만 */
+ return !police.some(q=>!q.dead&&dist(q,v)<300)&&citizens.filter(c=>c!==v&&!c.dead&&dist(c,v)<190&&lineOfSight(c.x,c.y,v.x,v.y)).length<=1;}
+function updateKiller(e,d,t,dt,finish){
+ const meOk=!player.jailed&&!player.dead&&stealthT<=0&&!player.inCar&&!ride&&!player.pose;
+ e.kcd=Math.max(0,(e.kcd||0)-dt);e._run=Math.max(0,(e._run||0)-dt);e.aggro=false;
+ if(Math.hypot(player.vx,player.vy)>30||player.attackT>0)playerMoveT=timeNow;
+ if(e._tgt===player&&e.outed&&(e._fightT=(e._fightT||0)+dt)>22&&e.hp>e.maxhp*.3||e._tgt===player&&timeNow-playerMoveT>20){e._fightT=0;e._tgt=null;e._run=10;e._meT=timeNow;floater(e.x,e.y-100,"…재미없군","#ff8fab");} /* 오래 끌지 않고 사라진다 */
+ const copHit=police.find(q=>!q.dead&&dist(q,e)<64);
+ if(e.outed&&e.hp<e.maxhp*.3&&!e._ran){e._ran=true;e._run=9;floater(e.x,e.y-100,"다음에 또 보자…","#ff8fab");}
+ if(e._ran)e._run=Math.max(e._run,1); /* 크게 다치면 끝까지 달아난다 */
+ if(e._run>0){ /* 달아난다 */
+   if(e._ran||e._gone)e._runT=(e._runT||0)+dt;
+   const f=e.outed||d<500?player:{x:e.homeX,y:e.homeY};e._esT=(e._esT||0)-dt;
+   if(e._esT<=0||!e._es){e._esT=.9;let bs=-1e9; /* 막히지 않은 길 가운데 가장 멀어지는 쪽으로 */
+     for(let k=0;k<14;k++){const a=k/14*6.283+rand(0,.3),x=clamp(e.x+Math.cos(a)*260,90,W-90),y=clamp(e.y+Math.sin(a)*260,130,H-90);
+       const s=Math.hypot(x-f.x,y-f.y)+(lineOfSight(e.x,e.y-10,x,y)?0:-400)+rand(0,60)-(e._stk||0)*rand(0,300);if(s>bs){bs=s;e._es={x,y};}}
+     e._stk=e._ox!==undefined&&Math.hypot(e.x-e._ox,e.y-e._oy)<50?1:0;e._ox=e.x;e._oy=e.y;}
+   steer(e,e._es.x,e._es.y,e._ran?232:205,dt);
+   if((d>860||e._runT>12)&&!inView(e.x,e.y,60)&&(e.outed||e._ran||e._gone)){killerHp[e.kno]=e.hp;e.dead=true;killerT[e.kno]=e._gone&&!e._ran?25:rand(150,240);
+     if(e._ran)toast("🌫 <b>"+killerName(e)+"가 사라졌다</b><br>다친 몸으로 어딘가에 숨었다. 다시 나타날 것이다",4200);return;}
+   finish(14);return;}
+ if(copHit&&e.outed&&e.cool<=0){e.cool=t.cool*1.3;e.attackT=.26;e.face=Math.atan2(copHit.y-e.y,copHit.x-e.x);damageEntity(copHit,26,e.face,"police",false,e);}
+ let v=e._tgt;
+ if(v&&(v.dead||v===player&&(!meOk||d>720)||v!==player&&(dist(e,v)>900||!citizens.includes(v))))v=e._tgt=null;
+ if(!v&&!e.outed&&!e.kcd){ /* 묻지마: 이유 없이 아무나 고른다 */
+   const l=citizens.filter(c=>!c.dead&&!c.npcId&&!c.press&&!isThrall(c)&&!(c.charmedT>0)&&dist(c,e)<620);
+   v=e._tgt=meOk&&d<620&&timeNow-(e._meT||-999)>150&&timeNow-playerMoveT<20&&!enemies.some(o=>o!==e&&o.sub==="killer"&&!o.dead&&o._tgt===player)&&player.hp>player.maxhp*.5&&Math.random()<.3?player:l.length?l.map(c=>[c,citizens.filter(o=>o!==c&&!o.dead&&dist(o,c)<220).length+police.filter(q=>!q.dead&&dist(q,c)<340).length*3+Math.random()]).sort((a,b)=>a[1]-b[1])[0][0]:null;e._st=0; /* 가장 외딴 사람 */
+   if(v===player)e._meT=timeNow;if(!v)e.kcd=6;}
+ if(v){const vd=dist(e,v),me=v===player;e._st=(e._st||0)+dt;
+   const go=e._dash>0||(e.outed&&me)||e._st>3&&vd<260&&killerAlone(e,v);
+   if(go){
+     if(!(e._dash>0)){e._dash=5;if(me&&!e.outed){floater(e.x,e.y-100,"…","#ff8fab");toast("🩸 <b>등 뒤에서 살기가 느껴진다!</b>",2200);beep(92,.3,"sawtooth",.06);}}
+     e._dash-=dt;if(vd>44)steer(e,v.x,v.y,t.speed*(me?.94:1.15),dt);else{e.vx*=.7;e.vy*=.7;}
+     if(vd<58&&e.cool<=0){e.cool=me?t.cool*1.25:t.cool;e.attackT=.26;e.face=Math.atan2(v.y-e.y,v.x-e.x);
+       if(me){e.outed||outKiller(e);hurtPlayer(Math.min(t.dmg,Math.max(6,player.maxhp*.11)),e.face,e);}
+       else{damageEntity(v,999,e.face,"citizen",false,e);killerDid(e,v);}}
+     if(e._dash<=0&&!(e.outed&&me)){e._tgt=null;e.kcd=rand(20,35);}
+   }else{ /* 눈에 띄지 않게 뒤를 밟는다 */
+     if(vd>170)steer(e,v.x,v.y,vd>330?96:62,dt);else{e.vx*=.85;e.vy*=.85;e.face=angLerp(e.face,Math.atan2(v.y-e.y,v.x-e.x),dt*3);}
+     if(e._st>16){e._tgt=null;e.kcd=rand(3,8);}}
+ }else{ /* 평범한 시민처럼 걷는다 */
+   e.wt-=dt;if(e.wt<=0){e.wt=rand(3,7);const far=d>820?.3:0;e.wx=clamp(e.x+rand(-260,260)+(player.x-e.x)*far,110,W-110);e.wy=clamp(e.y+rand(-200,200)+(player.y-e.y)*far,150,H-150);}
+   if(Math.hypot(e.wx-e.x,e.wy-e.y)>26)steer(e,e.wx,e.wy,52,dt);else{e.vx*=.85;e.vy*=.85;}
+   if(e.outed&&d>600&&(e._cold=(e._cold||0)+dt)>25){e._run=12;e._cold=0;}}
+ finish(14);}
+function killerDid(e,v){ /* 사건 발생: 플레이어 죄가 아니다. 경찰과 기자의 관심이 그쪽으로 나뉜다 */
+ if((story.sus||0)>3||(story.press||0)>3){story.sus=Math.max(0,(story.sus||0)-8);story.press=Math.max(0,(story.press||0)-10);floater(player.x,player.y-118,"📰 관심이 다른 사건으로 나뉘었다","#a7f3c9");updateHUD();}
+ const kl=story.kl||(story.kl={}),n=kl[e.kno]=(kl[e.kno]||0)+1,rn=e.kno===2;e._tgt=null;e._dash=0;e._run=rand(5,7);e.kcd=rand(50,85);e.homeX=v.x;e.homeY=v.y;
+ const w=citizens.filter(c=>!c.dead&&c!==v&&dist(c,v)<240&&lineOfSight(c.x,c.y,v.x,v.y)),cop=police.some(q=>!q.dead&&dist(q,v)<360&&lineOfSight(q.x,q.y,v.x,v.y));
+ w.forEach(c=>{c.panic=Math.max(c.panic||0,6);});if(w[0])floater(w[0].x,w[0].y-100,"꺄악! 사람이 쓰러졌어!","#ffd9d9");
+ if(cop||w.length>1||dist(player,v)<200&&lineOfSight(player.x,player.y,v.x,v.y))outKiller(e);
+ police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((a,b)=>dist(a,v)-dist(b,v)).slice(0,2).forEach(q=>{q.investigate={x:v.x+rand(-50,50),y:v.y+rand(-40,40),t:16};});
+ news("속보: "+placeName()+" 인근에서 시민이 숨진 채 발견됐습니다."+(n>1?" 같은 수법의 "+n+"번째 사건입니다. "+(rn?"모두 비 오는 날 일어났습니다. 노란 우의를 본 사람을 찾습니다.":"경찰은 묻지마 연쇄 살인으로 보고 있습니다."):" 피해자와 범인은 모르는 사이로 보입니다."));
+ if(n===1||n%3===0)toast("🩸 <b>"+(rn?"빗속에서 사람이 죽었다":"근처에서 묻지마 살인이 일어났다")+"</b> ("+n+"번째)<br>"+(rn?"노란 우의를 입은 사람을 조심해라.":"평범해 보이는 누군가가 범인이다.")+" 등 뒤를 조심해라",5000);}
 /* ===== 취재진: 별 3개부터 기자와 카메라맨, 기자들이 의심하면 파파라치 =====
    찍혔다고 바로 범인이나 계약자가 되지 않는다. 기자들의 의심(story.press 0~100)이 먼저 쌓인다.
    20부터 파파라치가 몰래 따라다니고, 악마의 힘이 찍히면 감시대상(story.watch초), 100이면 특종으로 이름이 나온다.
@@ -9281,7 +9364,7 @@ function drawBillboard(b){
      ctx.drawImage(im._comp,8*fw+(fw-sw)/2,fh*0.02,sw,fh*0.46,b.x-82,b.y-80,54,72);
      ctx.imageSmoothingEnabled=true;}
    const tx2=b.x+32,twMax=100; /* 얼굴 칸 오른쪽 영역 안에만 쓴다 */
-   const h1=exp.me?"📺 뉴스 속보":"🚨 계약자",h2=exp.me?(exp.power?"감시대상":"의문의 인물"):"신상공개",h3=exp.me?exp.name:exp.name+" ("+exp.age+")",h4=exp.me?(exp.power?"정체불명의 힘?":exp.crime?"사건 현장 목격":"현장에서 포착"):exp.demon+"와 계약";
+   const h1=exp.me||exp.crook?"📺 뉴스 속보":"🚨 계약자",h2=exp.crook?"공개수배":exp.me?(exp.power?"감시대상":"의문의 인물"):"신상공개",h3=exp.me||exp.crook?exp.name:exp.name+" ("+exp.age+")",h4=exp.crook?"피해자 "+exp.n+"명":exp.me?(exp.power?"정체불명의 힘?":exp.crime?"사건 현장 목격":"현장에서 포착"):exp.demon+"와 계약";
    ctx.fillStyle="#ff8fab";fitFont(ctx,h1,twMax,16);
    ctx.fillText(h1,tx2,b.y-70);
    fitFont(ctx,h2,twMax,16);
@@ -9519,6 +9602,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
    e.provoked=true;e.provokedT=14;
    enemies.forEach(o=>{if(o!==e&&!o.dead&&o.kind==="city"&&o.sub===e.sub&&dist(o,e)<260&&!o.provoked)o.scaredT=rand(1.6,2.8);});
  }else if(kind==="city"||kind==="lesser")e.aggro=true;
+ if(e.sub==="killer"&&!e.dead&&!isThrall(e)){outKiller(e);if(byPlayer||src===player)e._tgt=player;}
  if(kind==="possessed"&&!e.revealed)revealPossessed(e);
  if(kind==="contractor"&&(byPlayer||(src&&src.kind==="contractor"))){
    if(e._wasExposed===undefined)e._wasExposed=e.exposed;
@@ -9595,10 +9679,11 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
    floater(e.x,e.y-92,t.name+" 처치!",t.col);witnessThanks(e.x,e.y,kind);checkObjective();}
  /* 도시형 적 처치는 범죄가 아니다 — 강도·취객은 먼저 공격해온 적이라 정당방위다.
     신고·수배·살인 뉴스가 절대 뜨지 않는다. */
+ if(e.sub==="killer")killerDown(e,byPlayer);
  if(kind==="city"&&byPlayer){const t=e.mtype;
    kills.city++;storyHit(e.sub,e);gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);
    if(e.sub==="robber"||e.sub==="drunk")dropOrbs(e.x,e.y,3);
-   floater(e.x,e.y-92,t.name+(e.sub==="robber"||e.sub==="drunk"?" 제압! (정당방위)":" 처치!"),t.col);
+   floater(e.x,e.y-92,(e.sub==="killer"?killerName(e):t.name)+(e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"?" 제압! (정당방위)":" 처치!"),t.col);
    if(e.sub==="robber"){kills.robber=(kills.robber||0)+1;witnessThanks(e.x,e.y,kind);
      news("속보: "+placeName()+"에서 강도 "+trueName(e)+"이(가) 시민의 도움으로 제압됐습니다. 경찰이 감사 인사를 전했습니다.");
      setTimeout(()=>sns("📱 SNS: 강도 잡는 시민 영상이 화제다 #광화문 #정의구현"),7000);}
@@ -9736,17 +9821,21 @@ function nameId(e){return e.npcId||(e.rival&&!e.mayor?"r"+e.rivalIdx:null);}
 function trueName(e){
  if(e.npcName)return e.npcName;if(e.cname)return e.cname;
  return e.pname||(e.pname=SURNAMES[irand(0,SURNAMES.length-1)]+pick(GIVENS));}
+function ageOf(e){ /* 나이도 모두에게 있다 */
+ const v=e.cage||e.age||(e.npcId&&NAMED_COPS[e.npcId]?NAMED_COPS[e.npcId].age:0);if(v)return v;
+ if(e.npcId==="boksun")return 78;if(e.npcId){let h=7;for(const c of e.npcId)h=(h*31+c.charCodeAt(0))%997;return(/^(judge|prosecutor|lawyer)/.test(e.npcId)?38:21)+h%16;}
+ return e.page||(e.page=irand(19,67));}
 function nameKnown(e){const id=nameId(e);return !!(e.mayor||(id?nameKnownIds.has(id):e.known));}
-function plainName(e){return e.mayor?"서울시장":e.kind==="contractor"?"이름 모를 계약자":e.title?e.title:police.includes(e)?(e.soldier?"군인":e.swat?"특공대원":e.role||"경찰"):e.sub==="robber"?"강도":e.sub==="drunk"?"취객":"시민";}
+function plainName(e){return e.mayor?"서울시장":e.kind==="contractor"?"이름 모를 계약자":e.title?e.title:police.includes(e)?(e.soldier?"군인":e.swat?"특공대원":e.role||"경찰"):e.sub==="robber"?"강도":e.sub==="drunk"?"취객":e.sub==="killer"&&e.outed?killerName(e):"시민";}
 function roleName(e){if(e.press)return{reporter:"방송 기자",cameraman:"카메라맨",paparazzi:"파파라치"}[e.press];const w=e.npcName&&e.npcName.split(" ");return w&&w.length>1&&w[0]!=="복순"?w[0]:plainName(e);}
 function showName(e){return nameKnown(e)?trueName(e):roleName(e);}
 function learnName(e,how){
  if(nameKnown(e))return;const id=nameId(e);if(id)nameKnownIds.add(id);else e.known=true;
- floater(e.x,e.y-112,"📇 "+trueName(e),"#ffd60a");
- if(how)toast("📇 이름을 알아냈다: <b>"+trueName(e)+"</b><br>"+how,3200);}
+ floater(e.x,e.y-112,"📇 "+trueName(e)+" ("+ageOf(e)+")","#ffd60a");
+ if(how)toast("📇 이름을 알아냈다: <b>"+trueName(e)+"</b> ("+ageOf(e)+"세)<br>"+how,3200);}
 function drawNameTag(e,topY){if(isThrall(e))return; /* 수하는 왕관 이름표가 따로 있다 */ 
  ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.textAlign="center";
- const label=trueName(e),tw=ctx.measureText(label).width;
+ const label=trueName(e)+" ("+ageOf(e)+")",tw=ctx.measureText(label).width;
  px(ctx,e.x-tw/2-6,topY,tw+12,16,"rgba(30,10,26,.78)");px(ctx,e.x-tw/2-6,topY,tw+12,BLOCK,"#ffd60a");
  ctx.fillStyle="#fff3c4";ctx.fillText(label,e.x,topY+12);}
 function drawKnownNames(){ /* 시민은 자기 그림에서 그린다. 여기는 경찰·군인·강도·취객 */
@@ -9755,9 +9844,9 @@ function drawKnownNames(){ /* 시민은 자기 그림에서 그린다. 여기는
 function askName(c,paid){ /* 돌려주는 말. 가끔은 알려 주지 않는다 */
  if(!paid&&c.nameNo===undefined)c.nameNo=!c.npcId&&Math.random()<0.35;
  if(c.nameNo&&!paid)return pick(["초면에 이름은 좀 그런데요…","이름요? 그건 왜 물어보세요?","모르는 사람한테 이름 알려 주지 말랬어요."]);
- c.nameNo=false;learnName(c);return pick(["저요? "+trueName(c)+"예요.","제 이름은 "+trueName(c)+"입니다.",trueName(c)+"라고 해요. 반가워요."]);}
+ c.nameNo=false;learnName(c);return pick(["저요? "+trueName(c)+", "+ageOf(c)+"살이에요.","제 이름은 "+trueName(c)+"입니다. "+ageOf(c)+"살이고요.",trueName(c)+"라고 해요. 올해 "+ageOf(c)+"살이에요. 반가워요."]);}
 function nameRumor(c){ /* 소문으로 근처 사람의 이름을 듣는다 */
- const near=citizens.filter(q=>q!==c&&!q.dead).concat(police.filter(q=>!q.dead),enemies.filter(q=>!q.dead&&(q.rival||q.sub==="robber")))
+ const near=citizens.filter(q=>q!==c&&!q.dead).concat(police.filter(q=>!q.dead),enemies.filter(q=>!q.dead&&(q.rival||q.sub==="robber"||q.sub==="killer")))
    .filter(q=>!nameKnown(q)&&dist(q,player)<(q.rival?2600:560)).sort((a,b)=>(b.rival?1:0)-(a.rival?1:0)||dist(a,player)-dist(b,player))[0];
  if(!near||Math.random()<0.4)return null;
  learnName(near);
@@ -9836,11 +9925,12 @@ const STORY=[
 ];
 let story={i:0,cur:0,on:false,end:null},side=null,sideCool={},bookPend=null;
 function storyNow(){return STORY[story.i]||null;}
-function resetStory(){tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,known:[...nameKnownIds]};}
+function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
  resetStory();if(!d||typeof d!=="object")return;
- story={i:clamp(d.i|0,0,STORY.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),press:clamp(+d.press||0,0,99),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
+ story={i:clamp(d.i|0,0,STORY.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),press:clamp(+d.press||0,0,99),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
 function storyNpc(id){const c=citizens.find(c=>c.npcId===id);return c&&!c.dead&&!isThrall(c)?c:null;}
 function storyWho(id){return NAMED_NPCS.find(n=>n.id===id);}
@@ -9958,28 +10048,30 @@ const VERDICT_FX=[[/교통|차|버스|트럭|택시|오토바이|뺑소니/,"�
 const VERDICT_BAN=/자살|자해|목을|투신|스스로|극단/;
 let graves=[]; /* 최근에 죽은 사람 {e,kind,mine} */
 function realName(e){return trueName(e).split(" ").filter(w=>!["판사","검사","변호사","할머니"].includes(w)).join("");}
-function verdictFind(q){
+function verdictFind(q,age){
+ const m=q.match(/\d+/);if(m){age=age||+m[0];q=q.replace(/[(]?\s*\d+\s*(세|살)?\s*[)]?/g,"");} /* "김지안 34"처럼 한 칸에 적어도 된다 */
  q=q.replace(/\s+/g,"").replace(/^(판사|검사|변호사|서울시장|경찰청장|강력계형사|기동대장|특공대장|특공대원)|(할머니|씨|님)$/g,"");if(!q)return null;
- if(q==="강태호")return chiefTarget();
- return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"))
-  .filter(e=>!e.dead&&!isThrall(e)&&(e.pname||e.npcName||e.cname)&&realName(e)===q).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;}
+ if(q==="강태호"){const c=chiefTarget();return c&&(!age||ageOf(c)===age)?c:null;}
+ return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"))
+  .filter(e=>!e.dead&&!isThrall(e)&&realName(e)===q&&(!age||ageOf(e)===age)).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;}
 function verdictKnown(){return citizens.concat(police,enemies,chiefTarget()||[]).filter(e=>!e.dead&&!isThrall(e)&&!e.mtype?.animal&&nameKnown(e)).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,12);}
 function openVerdict(skill){
  const free=()=>skill?Math.max(0,skill5Cool):story.cd||0;
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+(skill?"🖋 사망 선고":"📕 검은 명부")+'</h2><div class="sk">진짜 이름을 적으면 그 사람이 죽는다. 사유를 적으면 그 사고로, <b>적지 않으면 심장마비</b>로 죽는다.<br>계약자는 악마가 지켜 줘 체력만 크게 잃는다. 검사의 의심 '+Math.round(story.sus||0)+'% — 심장마비는 의심이 크고 사고는 작다.</div>'+
-  '<input id="vdName" class="vdIn" maxlength="12" placeholder="이름 (예: 김지안)" autocomplete="off"><input id="vdWhy" class="vdIn" maxlength="20" placeholder="사고 사유 (비우면 심장마비)" autocomplete="off">'+
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+(skill?"🖋 사망 선고":"📕 검은 명부")+'</h2><div class="sk">진짜 이름만 적어도, 이름과 나이만 적어도 그 사람이 죽는다. 이름이 같은 사람이 있으면 나이로 가린다. 사유를 적으면 그 사고로, <b>적지 않으면 심장마비</b>로 죽는다.<br>계약자는 악마가 지켜 줘 체력만 크게 잃는다. 검사의 의심 '+Math.round(story.sus||0)+'% — 심장마비는 의심이 크고 사고는 작다.</div>'+
+  '<input id="vdName" class="vdIn" maxlength="12" placeholder="이름 (예: 김지안)" autocomplete="off"><input id="vdAge" class="vdIn" maxlength="3" inputmode="numeric" placeholder="나이 (몰라도 된다)" autocomplete="off"><input id="vdWhy" class="vdIn" maxlength="20" placeholder="사고 사유 (비우면 심장마비)" autocomplete="off">'+
   '<div class="dgrid">'+["교통사고","벼락","화재","간판 추락","식중독"].map(w=>'<button class="dBtn" data-vw="'+w+'">'+w+'</button>').join("")+'</div><button class="dBtn gold" id="vdGo">✒ 이름을 적는다</button><div class="sk" id="vdMsg"></div>'+
-  '<div class="gradeTitle" style="color:#ffd60a">📇 내가 아는 이름</div><div class="dgrid">'+(verdictKnown().map(e=>'<button class="dBtn" data-vn="'+escHtml(realName(e))+'">'+escHtml(trueName(e))+(e.npcName&&e.npcName.includes(" ")?"":' <small>'+roleName(e).replace("이름 모를 ","")+'</small>')+'</button>').join("")||'<div class="sk">아직 없다. 사람에게 말을 걸어 이름을 물어보자.</div>')+'</div>');
+  '<div class="gradeTitle" style="color:#ffd60a">📇 내가 아는 이름</div><div class="dgrid">'+(verdictKnown().map(e=>'<button class="dBtn" data-vn="'+escHtml(realName(e))+'" data-va="'+ageOf(e)+'">'+escHtml(trueName(e))+" "+ageOf(e)+(e.npcName&&e.npcName.includes(" ")?"":' <small>'+roleName(e).replace("이름 모를 ","")+'</small>')+'</button>').join("")||'<div class="sk">아직 없다. 사람에게 말을 걸어 이름을 물어보자.</div>')+'</div>');
  $("uiClose").onclick=closePanel;const msg=m=>{$("vdMsg").innerHTML=m;beep(220,.15,"square",.04);};
  $("uiCard").querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{$("vdWhy").value=b.dataset.vw;});
- $("uiCard").querySelectorAll("[data-vn]").forEach(b=>b.onclick=()=>{$("vdName").value=b.dataset.vn;});
+ $("uiCard").querySelectorAll("[data-vn]").forEach(b=>b.onclick=()=>{$("vdName").value=b.dataset.vn;$("vdAge").value=b.dataset.va;});
  $("vdGo").onclick=()=>{
-  const q=$("vdName").value.trim(),why=$("vdWhy").value.trim(),e=verdictFind(q);
+  const q=$("vdName").value.trim(),why=$("vdWhy").value.trim(),age=parseInt($("vdAge").value,10)||0,e=verdictFind(q,age);
   if(!q)return msg("이름을 적어야 한다.");
   if(bookPend)return msg("먼저 적은 이름이 아직 처리되지 않았다.");
   if(free()>0)return msg("다시 쓰기까지 "+Math.ceil(free())+"초 남았다.");
   if(q===displayName())return msg("자기 이름은 적을 수 없다.");
   if(VERDICT_BAN.test(why))return msg("그런 사유는 받지 않는다. 다른 사고를 적어라.");
+  if(!e&&age&&verdictFind(q))return msg("이름은 맞지만 나이가 다르다. 나이를 모르면 비워 둬도 된다.");
   if(!e)return msg("그런 이름을 가진 사람이 지금 서울에 없다. <b>진짜 이름</b>을 알아내야 한다.");
   if(skill){const c=Math.ceil(SKILL_META.verdict.mp*(demonForm?0.5:1));if(player.mp<c)return msg("마력이 부족하다 ("+c+" 필요).");player.mp-=c;skill5Cool=skill5CoolMax=SKILL_META.verdict.cd;}
   else story.cd=90;
@@ -10440,7 +10532,7 @@ const THRALL_JOBS={
  errand:{icon:"🛒",name:"심부름",sec:25,human:true},
  steal:{icon:"🕶",name:"소매치기",sec:60},
  hunt:{icon:"⚔️",name:"악당 사냥",sec:75}};
-function thrallIsHuman(){const t=thrall;return !!t&&(thrallKind!=="enemy"||t.kind==="possessed"||(t.kind==="city"&&(t.sub==="robber"||t.sub==="drunk")));}
+function thrallIsHuman(){const t=thrall;return !!t&&(thrallKind!=="enemy"||t.kind==="possessed"||(t.kind==="city"&&(t.sub==="robber"||t.sub==="drunk"||t.sub==="killer")));}
 function thrallWage(){return 30000+player.level*1000;}
 function thrallJobLabel(){const j=thrallJob;if(!j)return"";const d=THRALL_JOBS[j.kind];
  return d.icon+" "+(j.kind==="errand"?j.item+" 심부름":d.name.replace(" 보내기",""))+" "+Math.max(1,Math.ceil(d.sec-j.t))+"초";}
@@ -10636,7 +10728,7 @@ function bindThrall(t){
  if(thralls.length>=THRALL_MAX||isThrall(t))return;
  thrallArmT=-99;thrallCur=thrallBlank();
  thrallKind=police.includes(t)?"police":enemies.includes(t)?"enemy":"citizen";
- if(!t.mtype||t.sub==="robber"||t.sub==="drunk")learnName(t); /* 영혼을 묶으면 이름도 안다 */
+ if(!t.mtype||t.sub==="robber"||t.sub==="drunk"||t.sub==="killer")learnName(t); /* 영혼을 묶으면 이름도 안다 */
  thrall=t;thralls.push(thrallCur);t.thrallFollow=false;t._roam=null;t._roamT=rand(1,2);
  if(!t.boss){t.maxhp=Math.round(Math.max((t.maxhp||40)*2,200+player.level*10));}t.hp=t.maxhp;
  if(t.chatWith){t.chatWith.act=null;t.chatWith.chatWith=null;t.chatWith=null;}
@@ -13358,7 +13450,7 @@ function update(dt){
  const phase=hourPhase();
  const citSpeedMul=(phase.rush?1.32:1)*(weather==="rain"?1.16:weather==="snow"?0.78:1)*(phase.night?0.92:1);
  const threatDemons=enemies.filter(e=>!e.dead&&(e.kind==="lesser"||(e.kind==="possessed"&&e.revealed)||(e.kind==="contractor"&&e.revealed)));
- const threatRobbers=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber");
+ const threatRobbers=enemies.filter(e=>!e.dead&&e.kind==="city"&&(e.sub==="robber"||e.sub==="killer"&&e.outed&&!(e.charmedT>0)));
  const threatDrunks=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk");
  const threatRats=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="rat");
  citizens.forEach(c=>{
@@ -13623,7 +13715,7 @@ function update(dt){
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const exposedP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="contractor"&&e.exposed&&!(e.mayor&&p.mayorGuardT>0)&&dist(p,e)<560)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
-   const robberP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="robber"&&dist(p,e)<460)
+   const robberP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="city"&&(e.sub==="robber"||e.sub==="killer"&&e.outed&&!(e.charmedT>0))&&dist(p,e)<460)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const drunkP=!p.chase&&!robberP?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk"&&dist(p,e)<240)[0]:null;
    if(possP){ /* 빙의 사건 대응: 출동해서 빙의 존재를 제압한다 (숙주는 살린다) */
@@ -13648,10 +13740,10 @@ function update(dt){
    }else if(robberP){ /* 강도는 경찰이 쫓아 제압한다 */
      p.path=null;p.patrol=null;p.investigate=null;
      steer(p,robberP.x,robberP.y,112,dt);
-     if(Math.random()<dt*0.5)floater(p.x,p.y-92,pick(["강도, 멈춰라!","경찰이다!","거기 서!"]),"#bfe0ff");
+     if(Math.random()<dt*0.5)floater(p.x,p.y-92,pick([(robberP.sub==="killer"?"살인범이다! 멈춰!":"강도, 멈춰라!"),"경찰이다!","거기 서!"]),"#bfe0ff");
      if(dist(p,robberP)<54&&p.attackT<=0){p.attackT=1.1;robberP.attackT=0.26;
        damageEntity(robberP,45,p.face,"city",false);
-       if(robberP.dead)news("속보: 경찰이 "+placeName()+"에서 강도를 현장에서 검거했습니다.");}
+       if(robberP.dead)news("속보: 경찰이 "+placeName()+"에서 "+(robberP.sub==="killer"?killerName(robberP)+"를":"강도를")+" 현장에서 검거했습니다.");}
    }else if(drunkP){ /* 취객은 경찰이 말리고, 취객은 비틀거리며 물러난다 */
      p.path=null;p.patrol=null;
      if(dist(p,drunkP)>86)steer(p,drunkP.x,drunkP.y,76,dt);
@@ -13746,7 +13838,7 @@ function update(dt){
    if(nearSub("robber")<(night?3:2)&&Math.random()<0.75)spawnAt2("robber",1,true);
    if(nearSub("drunk")<(night?4:2)&&Math.random()<0.8)spawnAt2("drunk",1,true);
    /* 너무 멀어진 도시형 적은 정리 (다음 보충 때 근처에 다시 나타난다) */
-   enemies=enemies.filter(e=>e.dead||e.kind!=="city"||e.aggro||e.charmedT>0||e._enemyOfPlayer||dist(e,player)<1900); /* 지배된 동물·기억된 적은 멀어도 사라지지 않는다 */
+   enemies=enemies.filter(e=>e.dead||e.kind!=="city"||e.aggro||e.charmedT>0||e._enemyOfPlayer||isThrall(e)||dist(e,player)<1900); /* 지배된 동물·기억된 적은 멀어도 사라지지 않는다 */
  }
  enemies.forEach(e=>{if(e.dead||thrallWalkOff(e,dt))return;if(!e.rival&&!e.aggro&&!(e.charmedT>0)&&dist(e,player)>1350&&!(e._enemyOfPlayer&&timeNow-(e._lastHitT||-99)<4)){e.vx=e.vy=0;return;}
    e.hurtT=Math.max(0,e.hurtT-dt);e.cool-=dt;e.attackT=Math.max(0,e.attackT-dt);
@@ -13899,6 +13991,7 @@ function updateCityEnemy(e,d,t,dt){
    e.x+=e.vx*dt*slowF;e.y+=e.vy*dt*slowF;
    e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE*(e.sub==="rat"?2.1:e.sub==="pigeon"?1.7:1);
    if(radius)collide(e,radius);};
+ if(e.sub==="killer"){updateKiller(e,d,t,dt,finish);return;}
  if(e.sub==="rat"){
    if(e.provoked&&canAggro&&!player.inCar){
      if(e.hp<e.maxhp*0.3){ /* 약해지면 도망 */
@@ -15455,6 +15548,7 @@ function drawMinimap(target){
      c.fillStyle="#ffd60a";c.fillText("👑",e.x*sx,e.y*sy-4);
      if(target){c.font="bold 9px Galmuri11,sans-serif";c.fillStyle="#ffe9a8";
        c.fillText("서울시장 Lv."+e.rivalLv,e.x*sx,e.y*sy+9);}return;}
+   if(e.sub==="killer"&&!e.outed)return;
    c.fillStyle=e.kind==="city"?e.mtype.col:e.kind==="possessed"?"#e879f9":"#c084fc";
    const sz2=e.rival?6.4:detectT>0?8:4.6;
    c.fillRect(e.x*sx-sz2/2,e.y*sy-sz2/2,sz2,sz2);
@@ -16099,6 +16193,11 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"1번 연쇄 살인마 · 2번 우의 살인마",items:[
+  "비 오는 날에만 노란 우의를 입은 살인마가 나타난다. 비가 그치면 사라진다.",
+  "모든 사람에게 이름과 나이가 있다. 사망 선고와 검은 명부에 이름만, 또는 이름과 나이만 적어도 된다.",
+  "평범한 시민처럼 다니다가 아무나 노리는 묻지마 살인범이 거리에 나타난다. 빠르고 강하며, 쓰러뜨리면 현상금 2,000만원을 받는다.",
+  "다른 사람이 큰 사건을 일으키면 경찰과 기자의 관심이 나뉜다. 내 의심이 줄고, 정체를 들킨 살인마는 전광판에 얼굴이 나온다."]},
  {date:"2026-12-26",title:"기자·카메라맨·파파라치",items:[
   "수배 3단계부터 방송국 기자와 카메라맨이 따라붙는다. 얼굴이 찍히면 전광판 뉴스에 나온다.",
   "찍혔다고 바로 범인이 되지는 않는다. 기자들의 의심이 쌓이고, 의심하면 파파라치가 몰래 따라다니며 찍는다.",
@@ -21046,7 +21145,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-41";
+const BUILD="20261226-42";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
