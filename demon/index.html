@@ -15842,7 +15842,7 @@ function updateCityEnemy(e,d,t,dt){
  }
  checkObjective();
  /* 운전 UI 동기화 */
- {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const fm0=filmOn(),fm=fm0&&!ytOn;if(ytOn&&!fm0)ytStop();const k=up||fm?(fm?"m":"")+VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up||fm?"block":"none";b.textContent=fm?"🎟 다른 영화 · 📺 넷플릭스":"🪜 내려가기";$("wrap").classList.toggle("onRoof",up);if(up)placeDown(b);else if(fm){const y=VH/2+(415*CTK-cam.y)*ZOOM;Object.assign(b.style,{width:"190px",height:"38px",left:(VW/2+(800*CTK-cam.x)*ZOOM-95)+"px",top:clamp(y-19,60,VH-60)+"px"});}}} /* 옥상 어디서든 바로 내려가는 버튼 */
+ {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const fm0=filmOn(),fm=fm0&&!ytOn;if(ytOn&&!fm0)ytStop();const lf=!up&&!fm0&&!!(inInterior&&inInterior.golden&&!player.jailed&&!elevatorRide);const k=up||fm||lf?(fm?"m":lf?"l":"")+VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up||fm||lf?"block":"none";b.textContent=fm?"🎟 다른 영화 · 📺 넷플릭스":lf?"🛗 층 이동":"🪜 내려가기";$("wrap").classList.toggle("onRoof",up||lf);if(up||lf)placeDown(b);else if(fm){const y=VH/2+(415*CTK-cam.y)*ZOOM;Object.assign(b.style,{width:"190px",height:"38px",left:(VW/2+(800*CTK-cam.x)*ZOOM-95)+"px",top:clamp(y-19,60,VH-60)+"px"});}}} /* 옥상 어디서든 바로 내려가는 버튼 */
  const driving=!!player.inCar;
  const inTank=driving&&player.inCar.kind==="tank";
  if(update._driving!==driving||update._inTank!==inTank){
@@ -17809,6 +17809,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"골든캐슬 층 이동 버튼",items:["골든캐슬 안 어디서든 집 버튼 아래의 층 이동을 누르면 원하는 층으로 가거나 밖으로 나갈 수 있다."]},
  {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["유튜브 링크를 붙여넣으면 상영관 스크린에서 바로 볼 수 있다.","영화 보기를 누르면 넷플릭스와 게임 속 영화 가운데 바로 고를 수 있다.","연쇄 살인마가 더 빨리 나타나고, 근처에서 사람을 노리면 낌새가 느껴진다.","상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
  {date:"2026-12-27",title:"악마 선택창 버튼 위치",items:["걸어 다닐 때 순간순간 끊기던 렉을 줄였다. 바닥은 새로 보이는 부분만 그린다.","악마가 말을 걸 때 뜨는 선택창의 버튼을 크게 떼어 놓았다. 상호작용을 누른 손가락에 거절이나 생각한다가 같이 눌리지 않는다."]},
  {date:"2026-12-27",title:"골든캐슬 5층 영화관 개편",items:["5층이 팝콘 매점이 있는 대기실과 황금 상영관으로 바뀌었다.","대기실 왼쪽 문으로 들어가 소파에 앉으면 화면이 멀어지며 스크린에서 영화가 움직인다. 영화는 세 편 중에 고른다.","영화 고르기 창에서 넷플릭스를 열 수 있다.","집 앞을 지키던 계약자 강유나가 다른 동네로 옮겼고, 계약자는 내 집 앞에서 먼저 덤비지 않는다."]},
@@ -18933,8 +18934,8 @@ function openElevator(){
      f+"층 · "+floorLabel(desc,f)+(f===cur?" (현재)":"")+"</button>";
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
    "<h2>🛗 엘리베이터</h2><div class=\"sk\">"+desc.name+" · 총 "+top+"층 · 지금 "+cur+"층 "+floorLabel(desc,cur)+
-   "<br>층당 1초씩 이동한다. 타는 걸 본 경비·경찰은 따라올 수 있지만, 못 봤으면 수색만 한다</div>"+btns);
- $("uiClose").onclick=closePanel;
+   "<br>층당 1초씩 이동한다. 타는 걸 본 경비·경찰은 따라올 수 있지만, 못 봤으면 수색만 한다</div>"+(desc.golden&&!wanted&&!interiorNPCs.some(n=>!n.dead&&n.hostileKind)?'<button class="dBtn" id="liftOut">🚪 건물 밖으로 나가기</button>':"")+btns);
+ $("uiClose").onclick=closePanel;if($("liftOut"))$("liftOut").onclick=()=>{closePanel();exitInterior();};
  document.querySelectorAll("[data-floor]").forEach(b=>b.onclick=()=>{
    const f=+b.dataset.floor;closePanel();startElevator(f,"elev");});
 }
@@ -19405,7 +19406,7 @@ const CLK=.8,CTK=1.05;
 {const S=(k,a)=>a.map(q=>({x:q[0]*k,y:q[1]*k,w:(q[2]-q[0])*k,h:(q[3]-q[1])*k})),P=(k,x,y)=>({x:x*k,y:y*k}),
  slope=(x0,y0,x1,y1,up)=>{const o=[],n=Math.ceil((x1-x0)/28),w=(x1-x0)/n;for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+.5)/n,x=x0+i*w;o.push(up?[x,y-190,x+w,y]:[x,y,x+w,y+190]);}return o;};
  ROOMS.lobby={img:"assets/cinema-lobby-v1.webp",k:CLK,w:1280,h:1280,cinema:true,box:{x0:20*CLK,x1:1570*CLK,y0:300*CLK,y1:1575*CLK},door:P(CLK,1098,522),lift:P(CLK,1098,522),hall:P(CLK,165,735),
-  signs:[[128,640,"🎬 상영관 입구"],[1125,440,"🛗"]],
+  signs:[[128,640,"🎬 상영관 입구"],[250,1075,"🛗 내려가기"],[1125,440,"🛗"]],
   search:[[400,760],[700,700],[600,1000],[900,1150],[1250,1000],[1100,700],[900,430],[1400,1250],[1000,1500],[300,860],[1450,820],[600,560]].map(q=>[q[0]*CLK,q[1]*CLK]),
   solids:S(CLK,[...slope(0,728,300,585,true),...slope(285,508,480,398,true),...slope(480,398,800,552,true),[745,340,832,552],[0,0,830,330],[820,200,925,340],...slope(925,372,1600,722,true),
    [990,380,1065,446],[1172,480,1286,588],[1428,600,1508,690],
@@ -19473,7 +19474,7 @@ function lobbyPoints(act){
  return[P(620,520,84,"E 🍿 팝콘 먹기 (체력 회복)",snack("_popCool",34,["버터 팝콘","캐러멜 팝콘","치즈 팝콘"],"🍿")),
   P(880,420,74,"E 🥤 콜라 마시기 (체력 회복)",snack("_colaCool",18,["콜라","사이다","오렌지 주스"],"🥤")),
   P(545,1262,84,"E 🎟 영화 고르기",openFilmPanel),
-  P(165,735,74,"E 🎬 상영관 들어가기",()=>goHall(true)),
+  P(165,735,74,"E 🎬 상영관 들어가기",()=>goHall(true)),P(270,1005,80,"E 🛗 엘리베이터 타고 내려가기",openElevator),
   ...[[1288,612,1236,664],[1232,858,1262,968],[1368,885,1330,960]].map(q=>P(q[2],q[3],54,"E 🪑 대기 의자에 앉기",()=>{
     sitPose(q[0]*K,q[1]*K,Math.PI/2,q[2]*K,q[3]*K,"의자에 앉았다");player.hp=Math.min(player.maxhp,player.hp+10);toast("🪑 <b>대기실</b>에 앉았다 · 움직이면 일어난다",2800);updateHUD();}))];}
 function theaterPoints(act){
@@ -22966,9 +22967,10 @@ $("btnExitCar").onclick=()=>exitCar();
 function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, 자리가 없으면 왼쪽에 작게 */
  const w=$("wrap").getBoundingClientRect(),h=$("btnHome").getBoundingClientRect(),m=$("btnMenu").getBoundingClientRect(),tb=$("topBtns").getBoundingClientRect(),R=Math.max(h.right,m.width?m.right:0);
  const wd=Math.max(80,m.width?R-h.left:0);let x=R-wd,y=Math.max(h.bottom,m.width?m.bottom:0)+8;
- if(tb.width&&tb.height&&y<tb.bottom&&y+36>tb.top&&x+wd>tb.left&&x<tb.right){x=h.left-wd-8;y=h.top;}
- b.style.left=(x-w.left)+"px";b.style.top=(y-w.top)+"px";b.style.width=wd+"px";b.style.height=Math.round(h.height)+"px";}
-$("btnDown").onclick=()=>{if(filmOn())openFilmPanel();else if(inInterior&&inInterior.roof)goRoof(false);};
+ if(VH<520&&VW>VH){x=h.left-Math.min(wd,92)-8;y=h.top;} /* 가로 폰: 스킬 버튼에 가리지 않게 집 버튼 왼쪽 */
+ else if(tb.width&&tb.height&&y<tb.bottom&&y+36>tb.top&&x+wd>tb.left&&x<tb.right){x=h.left-wd-8;y=h.top;}
+ b.style.left=(x-w.left)+"px";b.style.top=(y-w.top)+"px";b.style.width=(VH<520&&VW>VH?Math.min(wd,92):wd)+"px";b.style.height=Math.round(h.height)+"px";}
+$("btnDown").onclick=()=>{if(filmOn())openFilmPanel();else if(inInterior&&inInterior.roof)goRoof(false);else if(inInterior&&inInterior.golden&&!elevatorRide)openElevator();};
 {let lastFireBtn=0;
  const fireBtn=e=>{e.preventDefault();const now=performance.now();
    if(now-lastFireBtn<600)return; /* pointerdown+click 중복 발사 방지 */
@@ -23016,7 +23018,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-68";
+const BUILD="20261227-69";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
