@@ -4192,7 +4192,7 @@ const LUC_HI=2; /* 루시퍼는 화면 크기는 그대로, 점만 두 배 촘�
  sheet.onload=()=>{LUC_DIR_IMGS.forEach((cv,k)=>{
    cv.width=170;cv.height=108;cv.getContext("2d").drawImage(sheet,k*170,0,170,108,0,0,170,108);cv._ready=true;});
   sheet.removeAttribute("src");};
- sheet.src="assets/lucifer-dirs-v3.png";}
+ sheet.src="assets/lucifer-dirs-v4.png";}
 /* 등급별 키(블록). 동행 악마는 작게(기사 41~왕 55), 마법진에서는 +26블록으로
    크게 띄워 모바일 화면에서도 날개·머리·꼬리 실루엣이 읽히게 한다.
    루시퍼만 예외: 왕관·발밑 검은불꽃까지 포함해 50블록으로 그린다.
@@ -14455,7 +14455,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-26",title:"루시퍼 8방향 새 그림",items:["루시퍼가 앞·옆·뒤·대각선 여덟 방향 모두 새로 그린 모습으로 걷는다."]},
+ {date:"2026-12-26",title:"루시퍼 8방향 새 그림",items:["루시퍼가 앞·옆·뒤·대각선 여덟 방향 모두 새로 그린 모습으로 걷는다.","오른쪽을 볼 때 이마가 비어 보이던 문제를 고쳤다."]},
  {date:"2026-12-26",title:"거리를 걷는 판사·검사·변호사",items:[
   "판사 정태성, 검사 강무진, 변호사 윤세아가 새 모습으로 8방향을 보며 거리를 돌아다닌다.",
   "최고 로펌 변호사 서도윤이 새로 등장했다. 재판에서 최고 로펌을 선임하면 직접 변호한다."]},
@@ -19329,7 +19329,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-9";
+const BUILD="20261226-10";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -19372,7 +19372,7 @@ $("btnJobs").onclick=()=>openJobs();
 $("btnStocks").onclick=()=>openStocks();
 function loop(now){
  requestAnimationFrame(loop);
- let dt=Math.min(0.05,(now-last)/1000);last=now; /* 백그라운드 복귀·터치 폭주로 dt가 커지지 않게 0.05초 상한 */
+ let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now; /* 백그라운드 복귀·터치 폭주로 dt가 커지지 않게 0.05초 상한 */
  loop.fpsN=(loop.fpsN||0)+1;loop.fpsT=(loop.fpsT||0)+dt;
  if(loop.fpsT>=0.5){window._fps=Math.round(loop.fpsN/loop.fpsT);loop.fpsN=0;loop.fpsT=0;}
  const paused=$("mapOverlay").style.display==="flex"||$("codex").style.display==="block"||$("destScr").style.display==="block"||
