@@ -431,6 +431,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #mapTitle span{color:#b9bee8;font-size:12px}
 #bigmap{width:min(92vw,560px,calc((100dvh - 210px)*1.25));height:auto;image-rendering:pixelated;border:3px solid #000;background:#223;display:block;margin:0 auto}
 #newBuild{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:40;display:none;max-width:92vw;background:#ffd60a;color:#111;border:3px solid #000;box-shadow:0 4px 0 #000;font-size:14px;font-weight:bold;padding:10px 16px;min-height:44px}
+.lfT{text-align:left;margin:6px 0}.lfR{padding:5px 9px;margin:3px 0;border-left:4px solid #3a3d55;color:#8b90ad;font-size:12px;line-height:1.5}.lfR b{font-size:13px}.lfR.ok{border-color:#4ade80;color:#a7cdb4}.lfR.on{border-color:#ffd60a;color:#fff;background:rgba(255,214,10,.08)}.lfR.nx{border-color:#7dd3fc;color:#dbeafe;background:rgba(125,211,252,.08)}.lfI{text-align:left;font-size:14px;line-height:1.75;padding:6px 4px 12px}
 .hgT{text-align:center;clear:both}.hgR{display:flex;justify-content:center;gap:6px}.hgR.two{gap:18%}.hgL{position:relative;width:52%;max-width:300px;height:9px;margin:14px auto 3px;border:3px solid #c23a52;border-bottom:0}.hgL:before{content:"";position:absolute;left:50%;top:-12px;width:3px;height:10px;background:#c23a52}@media(max-height:480px){.hgC{font-size:11px;line-height:1.2}.hgP{height:62px!important;width:55px!important}}.hgC{flex:0 1 92px;min-width:0;font-size:12px;line-height:1.35}.hgC b,.hgC span,.hgC small{display:block}.hgC span{color:#ffe9a8}.hgC small{color:#b9bee8;font-size:11px}.hgP{height:84px;width:75px;margin:0 auto;background-size:1300% 100%;background-position:66.666% 0;background-repeat:no-repeat;image-rendering:pixelated}
 #mapFind{display:none;width:min(560px,calc(96vw - 34px));margin:0 auto 8px;text-align:left}
 #mapQ{width:100%;box-sizing:border-box;font:16px Galmuri11,sans-serif;padding:9px 12px;min-height:44px;background:#0d1026;color:#fff;border:2px solid #7c3aed;border-radius:0}
@@ -1040,7 +1041,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
     <b>😈 악마의 접근</b> — 악마는 <b>사람이나 물건에 깃들어</b> 말을 걸어온다(미니맵 보라 점). <b>5레벨마다</b>, 그리고 <b>3·10·20·35명…</b>을 죽일 때마다 악마가 직접 찾아온다. 계약할지 말지는 내가 정한다. 레벨 25에는 루시퍼, 10명을 죽이면 사탄이 온다.<br>
     악마는 마법진에도 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
-    <b>📖 스토리·퀘스트</b> — 1번 스토리 「검은 명부」는 화면 왼쪽 위 안내를 따라간다. 이름이 적히면 영혼이 묶이는 책을 쫓아 최종 보스 서울시장까지 간다. 2번 퀘스트는 사람에게 말을 걸어 <b>도울 일 있나요?</b>로 받는다.<br>
+    <b>🎯 이 게임의 목표</b> — 힘·돈·동료를 키워 서울시장을 무너뜨리고 <b>서울의 주인</b>이 되는 것. 이름 없는 시민 → 동네 해결사 → 악마의 계약자 → 서울의 실력자 → 세력의 동료 → 서울의 주인, 다섯 번 올라간다. 단계마다 할 일과 보상이 메뉴 📖 스토리·퀘스트에 나온다.<br>
+    <b>📖 스토리·퀘스트</b> — 1번 스토리 「검은 명부」는 화면 왼쪽 위 안내를 따라간다. 이름이 적히면 영혼이 묶이는 책을 쫓아 최종 보스 서울시장까지 간다. <b>시즌 2 「세 개의 깃발」</b>은 메뉴 📖 스토리·퀘스트에서 언제든 시작한다. 한강파·경찰·군부대 가운데 한 편을 골라 함께 싸우고, 편마다 결말과 보상이 다르다. 2번 퀘스트는 사람에게 말을 걸어 <b>도울 일 있나요?</b>로 받는다.<br>
     <b>📇 이름</b> — 시민도 경찰도 모두 진짜 이름이 있지만 처음에는 보이지 않는다. 직접 묻거나 소문을 들어 알아내면 머리 위에 뜬다. 악마 계약자의 이름도 마찬가지다.<br>
     <b>🖋 사망 선고</b>(메피스토펠레스) — 진짜 이름과 사고 사유를 적으면 그대로 죽는다. 사유가 없으면 심장마비. <b>🌅 영면에서 깨우기</b>(벨페고르) — 최근에 죽은 사람을 되살린다. 두 악마는 레벨 30과 35에 찾아온다.<br>
     <b>🚩 한강파</b> — 한강공원 옆 <b>한강물산</b>에 본거지를 둔 서울의 큰 조직이다. 규율이 있어 시민도 나도 먼저 건드리지 않고, 맡은 구역의 강도를 쫓아내며 구역을 넓힌다. 한 번 때리면 경고하고, 또 때리거나 간부 차를 뺏으면 다 같이 맞선다. 전투등급은 7단계까지 있고 보스는 5단계, 흰머리 행동대장은 7단계이며 메피스토펠레스의 계약자다. 보스·부보스는 롤스로이스, 행동대장·조장은 포르쉐를 탄다. 말을 걸면 조직도를 볼 수 있고, 지도에서 “한강파”로 찾는다.<br>
@@ -4186,7 +4188,7 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,ART_R,true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,ART_R,true);NPC_SHEETS[n].ownWalk=true;});
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png"+ART_R);
 const npcArt=n=>"assets/npc26-"+n+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
@@ -6022,7 +6024,7 @@ function drawCitizenLife(c){
  if(nameKnown(c))drawNameTag(c,c.y-(seated?92:104)-(weather==="rain"&&c.umbrella?14:0));
 }
 function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
- const set=NPC_SHEETS[e.swat&&/^pol[01]$/.test(e.sprite)?"pol"+(+e.sprite[3]+2):e.sprite||"cit0"]; /* 일반 특공대원은 검은 제복, 특공대장만 전용 그림 */
+ const set=NPC_SHEETS[e.soldier&&/^pol/.test(e.sprite)?(e.soldierSF?"army-sf":"army-maj"):e.swat&&/^pol[01]$/.test(e.sprite)?"pol"+(+e.sprite[3]+2):e.sprite||"cit0"]; /* 일반 특공대원은 검은 제복, 특공대장만 전용 그림 */
  const h=HUMAN_H; /* 시민·경찰·계약자 전부 루시퍼·플레이어와 같은 키·비율 */
  drawSheet(e,set,x,y,face,walk,moving,attackT,hurt,h,
    {look:e.swat?0:e.look||0});
@@ -8722,7 +8724,7 @@ function dgCopGame(){const m=dgameNow();return !!m&&["copcar","stealcop","chase"
 function clearProbe(){tips.forEach(p=>{if(p.c)p.c._tip=null;});tips=[];hotSpot=null;story.sus=0;story.case=0;story.watch=0;story.press=Math.min(story.press||0,15);footage=null;story.named=false;story.log={};}
 function logCrime(why){story.log=story.log||{};story.log[why]=Math.min(99,(story.log[why]||0)+1);}
 function suspect(n){
- const a=probeStage();story.sus=clamp((story.sus||0)+n,0,100);const b=probeStage();
+ const a=probeStage();story.sus=clamp((story.sus||0)+(story.e2==="cop"&&n>0?n/2:n),0,100);const b=probeStage();
  if(b>a){beep(300+b*90,.2,"square",.04);
    toast(b===1?"🕵 <b>형사들이 사건을 조사하기 시작했다</b><br>아직 누가 했는지는 모른다. 목격자를 남기지 말고 조용히 지내면 식는다"
      :b===2?"🖼 <b>네 얼굴 몽타주가 나왔다</b><br>이름은 아직 모른다. 순찰 경찰이 불러 세울 수 있다"
@@ -8812,7 +8814,7 @@ function killerDown(e,mine){const k=e.kno||1,kl=story.kl||(story.kl={}),n=kl[k]|
  news("속보: "+(n?"시민 "+n+"명을 해친 ":"")+killerName(e)+" "+trueName(e)+"("+ageOf(e)+")이(가) "+(mine?"한 시민의 손에":"현장에서")+" 제압됐습니다. 시민들이 안도하고 있습니다.");
  if(mine)toast("🏅 <b>"+killerName(e)+"를 쓰러뜨렸다!</b><br>현상금 <b>2,000만원</b>을 받았다. 거리가 한동안 안전하다",6000);}
 function tickKiller(dt){ /* 종류마다 한 명뿐이다 */
- if(inInterior||inStation||player.jailed||player.dead)return;
+ if(inInterior||inStation||player.jailed||player.dead||stBusy())return;
  for(const k of [1,2]){const K=KILLERS[k];
   if(K.rain&&weather!=="rain"){killerT[k]=Math.min(killerT[k],K.t0);const e=theKiller(k);if(e&&!e._ran&&!(e.charmedT>0)){e._gone=true;e._run=Math.max(e._run||0,2);}continue;} /* 비가 그치면 사라진다 */
   if(theKiller(k)||thralls.some(o=>o.sub==="killer"&&o.kno===k)||Date.now()-((story.ko||{})[k]||0)<RESPAWN_MS)continue;
@@ -8973,7 +8975,7 @@ function hgSave(o){const h={z:3,t:0,ko:{},mk:0};if(o&&typeof o==="object"){h.z=c
 const gangRest=id=>Date.now()-(hgOf().ko[id]||0)<GANG_REST;
 const gangThrall=id=>thralls.some(s=>s.t&&!s.t.dead&&s.t.npcId===id);
 const gangOut=id=>enemies.find(e=>e.sub==="gang"&&!e.dead&&e.npcId===id);
-const gangCalm=e=>(e.sub==="gang"||e.sub==="guard")&&!e._foe; /* 싸우지 않는 조직원은 자동 조준에 걸리지 않는다 */
+const gangCalm=e=>e._st?e._st!=="foe":(e.sub==="gang"||e.sub==="guard")&&!e._foe; /* 싸우지 않는 조직원은 자동 조준에 걸리지 않는다 */
 function gangMeph(){return greaterContract!=="mephisto"&&!(dgame&&dgame.d&&dgame.d.key==="mephisto")&&!gangRest("hg-ace");} /* 같은 악마는 한 명하고만 계약한다 */
 const gangHasMeph=e=>e.npcId==="hg-ace"&&gangMeph();
 function gangZone(x,y){let b=-1,bd=950;GANG_ZONES.slice(0,hgOf().z).forEach((z,i)=>{const q=Math.hypot(z[1]-x,z[2]-y);if(q<bd){bd=q;b=i;}});return b;}
@@ -8988,7 +8990,7 @@ function gangSpot(cx,cy,r0,r1){
 /* 한강물산 안: 밖에서 싸우지 않는 사람은 건물 안에서 만날 수 있다 */
 const isGangHQ=d=>!!d&&/한강물산/.test(d.name||"");
 function makeGangHQNPCs(mk,floor){
- const put=(id,x,y)=>{const o=gangOut(id);if(gangRest(id)||gangThrall(id)||gangDriving(id)||o&&o._foe)return;
+ const put=(id,x,y)=>{const o=gangOut(id);if(gangRest(id)||gangThrall(id)||gangDriving(id)||stTwin(id)||o&&o._foe)return;
   if(o)enemies.splice(enemies.indexOf(o),1);const d=GANG[id],T=GANG_TIER[d.tier];
   Object.assign(mk(x,y,{role:d.title,stay:true,look:0,acc:null,sprite:id,hp:T.hp}),{npcId:id,npcName:d.name,age:d.age,title:d.title,tier:d.tier});};
  if(floor===1){mk(620,266,{clerk:true,stay:true,look:0,acc:null,role:"안내원"});put("hg-n1",470,400);put("hg-n2",790,400);mk(960,560,{role:"거래처 손님"});}
@@ -9005,7 +9007,7 @@ function gangIndoorHit(n,ang){ /* 건물 안에서는 싸우지 않는다. 두 �
 function tickGang(dt){
  tickGuards(dt);
  if(player.dead||player.jailed)return;const h=hgOf();
- h.t+=dt;if(h.t>=GANG_GROW){h.t=0;if(h.z<GANG_ZONES.length){h.z++;news("속보: "+GANG_ZONES[h.z-1][0]+" 상인회가 한강파와 보호 계약을 맺었습니다. 강도 신고가 줄었다는 반응이 나옵니다.");}}
+ h.t+=dt;if(h.t>=GANG_GROW){h.t=0;if(story.e2==="gang"){const m=h.z*1000000;player.money+=m;sCoin();toast("🚩 <b>한강파 구역 배당금</b> +"+wonKo(m)+" ("+h.z+"곳)",3800);}if(h.z<GANG_ZONES.length){h.z++;news("속보: "+GANG_ZONES[h.z-1][0]+" 상인회가 한강파와 보호 계약을 맺었습니다. 강도 신고가 줄었다는 반응이 나옵니다.");}}
  if(inInterior||inStation||(gangT-=dt)>0)return;gangT=2;
  if(Math.hypot(player.x-GANG_HQ.x,player.y-GANG_HQ.y)<1400){ /* 본거지: 보스 곁에 부보스와 행동대장 */
   ["hg-boss","hg-shadow","hg-ace"].forEach((id,i)=>{if(!gangFree(id))return;const x=GANG_HQ.x+(i?i*2-3:0)*62,y=GANG_HQ.y+(i?20:0);
@@ -9092,10 +9094,12 @@ function drawGangFx(c,e,x,y,fx,atk){ /* 옷차림 위에 덧그리지 않는다.
  if(e._pen>0){px(c,x-26,y-104,52,7,"rgba(10,6,16,.85)");px(c,x-24.5,y-102.4,49*(1-e._pen/3.4),3.8,"#ff4d6d");}}
 function gangSub(e){return e.title+" · 전투등급 "+e.tier+"/7"+(nameKnown(e)?" · "+e.age+"세":"")+(gangHasMeph(e)&&hgOf().mk?"<br>🎩 메피스토펠레스의 계약자":"");}
 function openGangPanel(e){
- e.vx=e.vy=0;if(GUARDS[e.npcId]){openGuardPanel(e);return;}const D=GANG[e.npcId],h=hgOf();
+ e.vx=e.vy=0;if(e._st){openStoryFolk(e);return;}if(GUARDS[e.npcId]){openGuardPanel(e);return;}const D=GANG[e.npcId],h=hgOf();
  const say=l=>storyDlg({sprite:e.sprite,name:showName(e),sub:gangSub(e)+"<br>"+gangStars(e.tier),lines:[l],btns:[
   ...(nameKnown(e)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(e);say(e.title+" <b>"+trueName(e)+"</b>. 기억해 두십시오.");}}]),
   {t:"💬 이야기하기",fn:()=>say(pick(D.say))},
+  ...(SIDE[e.npcId]?[{t:"🙋 도울 일 있나요?",fn:()=>openSidePanel(e,SIDE[e.npcId])}]:[]),
+  ...(storyNow()&&storyNow().npc===e.npcId?[{t:"📖 스토리 이야기",fn:storyTalk}]:[]),
   {t:"🚩 한강파는 어떤 곳?",fn:()=>say("시민은 건드리지 않습니다. 먼저 맞지 않으면 싸우지 않고, 맡은 구역의 강도는 저희가 내보냅니다.<br>지금 맡은 구역 <b>"+h.z+"곳</b>: "+GANG_ZONES.slice(0,h.z).map(z=>z[0]).join(", "))},
   {t:"📋 조직도 보기",fn:openGangChart},{t:"대화 끝내기",fn:closePanel}]});
  say(D.hello);}
@@ -9112,7 +9116,7 @@ const GUARDS={
  "mg-2":{name:"마태건",age:47,title:"시장 경호원",tier:7,hello:"용건을 말하고, 손은 보이게 두시오.",say:["흉터? 시장님을 지키다 얻은 거요.","스무 해 동안 한 번도 놓친 적 없소.","한강파 행동대장이 세다던데, 언젠가 붙어 보고 싶군."]}};
 let guardT=1;
 const guardOut=id=>enemies.find(e=>e.sub==="guard"&&!e.dead&&e.npcId===id);
-const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
+const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
 function makeGuard(id,x,y){const d=GUARDS[id],T=GANG_TIER[d.tier],e=makeEnemy("city",x,y,"guard");
  e.mtype={...CITY_TYPES.guard,name:d.title};
  return Object.assign(e,{npcId:id,npcName:d.name,age:d.age,title:d.title,tier:d.tier,sprite:id,hp:T.hp,maxhp:T.hp,speed:T.sp,wt:0});}
@@ -9128,25 +9132,20 @@ function tickGuards(dt){
 function guardRage(foe){let n=0,g0=null;for(const id in GUARDS){const g=guardOut(id);if(g&&!isThrall(g)&&!(g.charmedT>0)&&g._foe!==foe&&dist(g,foe)<900){g._foe=foe;g._foeT=0;n++;g0=g;}}
  if(n&&foe===player){floater(g0.x,g0.y-112,"🕶 시장님을 지켜라","#ffe9a8");toast("🕶 <b>시장 경호원이 나섰다!</b> (전투등급 7단계)<br>경호원이 곁에 있으면 시장은 거의 다치지 않는다",4200);beep(98,.35,"sawtooth",.05);}}
 function guardHit(e,src,by){
+ if(e._st)return;
  e.aggro=e._foe===player;if(isThrall(e)||e.charmedT>0||e.hp<=0)return;
  const foe=by||src===player||isThrall(src)?player:src&&!src.dead&&!src.mayor&&src.sub!=="guard"&&(citizens.includes(src)||police.includes(src)||enemies.includes(src))?src:null;
  if(foe&&e._foe!==foe&&e._foe!==player)guardRage(foe);}
-function guardDown(e,mine){hgOf().ko[e.npcId]=Date.now();if(!mine)return;
+function guardDown(e,mine){if(e._st){stDown(e,mine);return;}hgOf().ko[e.npcId]=Date.now();if(!mine)return;
  news("속보: 서울시장 경호원이 "+placeName()+"에서 쓰러졌습니다.");
  toast("🕶 <b>시장 경호원을 쓰러뜨렸다!</b> (전투등급 7단계)<br>"+(Object.keys(GUARDS).some(guardOut)?"아직 한 명이 남았다":"시장 곁이 비었다. 30분 뒤 돌아온다"),5000);}
-function updateGuard(e,d,t,dt,finish){
- const m=getMayor();let f=e._foe;
- if(f!==player&&m&&timeNow-(m._playerHitT===undefined?-99:m._playerHitT)<2&&dist(m,player)<900){guardRage(player);f=e._foe;}
- const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt);
- if(f){const fd=dist(e,f);
-  if(f.dead||me&&(player.jailed||stealthT>0)||fd>(me?1000:700)||m&&dist(e,m)>1100||!me&&(e._foeT=(e._foeT||0)+dt)>14){if(me&&!player.dead)floater(e.x,e.y-108,"시장님 곁으로 복귀한다","#cfd8ff");gangStand(e);f=null;}}
- if(f){
-  const fd=dist(e,f),kind=me?"":kindOfEnt(f),ang=Math.atan2(f.y-e.y,f.x-e.x),gun=e.npcId==="mg-2",bite=Math.min(t.dmg,Math.max(6,player.maxhp*(.05+.013*e.tier)));
+function fightMove(e,f,t,dt,finish){
+  const fd=dist(e,f),kind=f===player?"":kindOfEnt(f),ang=Math.atan2(f.y-e.y,f.x-e.x),me=f===player,gun=e.gun||e.npcId==="mg-2",bite=Math.min(t.dmg,Math.max(6,player.maxhp*(.05+.013*e.tier)));
   if(e._dash>0){e._dash-=dt;e.vx=Math.cos(e._da)*560;e.vy=Math.sin(e._da)*560;e.face=e._da;
    if(fd<58){e._dash=0;e.vx=e.vy=0;e.x=f.x-Math.cos(ang)*48;e.y=f.y-Math.sin(ang)*48;e.cool=.7;e.attackT=.26;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
    finish(14);return;}
   if(!gun&&e._blCd<=0&&fd>140&&fd<430&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=rand(3.2,4.6);e._dash=.55;e._da=ang;floater(e.x,e.y-112,"!","#ff8fa3");beep(240,.12,"square",.04);finish(14);return;}
-  if(gun&&e._blCd<=0&&fd>66&&fd<460&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=rand(1.2,1.7);e.attackT=.26;e._shotT=timeNow;e.face=ang;
+  if(gun&&e._blCd<=0&&fd>66&&fd<460&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=e._st?rand(1.7,2.5):rand(1.2,1.7);e.attackT=.26;e._shotT=timeNow;e.face=ang;
    for(const o of [-.05,.05])projectiles.push({x:e.x,y:e.y-28,vx:Math.cos(ang+o)*560,vy:Math.sin(ang+o)*560,t:0,maxT:1,dmg:Math.max(5,bite*.45),col:"#ffe9a8",friendly:false,srcEnt:e});
    if(!me)damageEntity(f,t.dmg,ang,kind,false,e);beep(880,.07,"square",.035);}
   if(gun&&fd<190)steer(e,e.x-(f.x-e.x)*3,e.y-(f.y-e.y)*3,t.speed*.7,dt); /* 물러서며 거리를 벌린다 */
@@ -9154,7 +9153,15 @@ function updateGuard(e,d,t,dt,finish){
   else if(fd>50)steer(e,f.x,f.y,t.speed,dt);else{e.vx*=.7;e.vy*=.7;}
   if(fd<330)e.face=angLerp(e.face,ang,dt*10);
   if(fd<60&&e.cool<=0){e.cool=t.cool*rand(.95,1.25);e.attackT=.26;e.face=ang;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
-  finish(14);return;}
+  finish(14);}
+function updateGuard(e,d,t,dt,finish){
+ if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}
+ const m=getMayor();let f=e._foe;
+ if(f!==player&&m&&timeNow-(m._playerHitT===undefined?-99:m._playerHitT)<2&&dist(m,player)<900){guardRage(player);f=e._foe;}
+ const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt);
+ if(f){const fd=dist(e,f);
+  if(f.dead||me&&(player.jailed||stealthT>0)||fd>(me?1000:700)||m&&dist(e,m)>1100||!me&&(e._foeT=(e._foeT||0)+dt)>14){if(me&&!player.dead)floater(e.x,e.y-108,"시장님 곁으로 복귀한다","#cfd8ff");gangStand(e);f=null;}}
+ if(f){fightMove(e,f,t,dt,finish);return;}
  e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.02*dt);
  if(d<70&&!player.inCar){e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);finish(14);return;}
  if(m){const q=guardPost(m,e.npcId),w=Math.hypot(q.x-e.x,q.y-e.y);if(w>24)steer(e,q.x,q.y,w>130?Math.max(150,m.speed+30):Math.max(70,Math.hypot(m.vx,m.vy)+20),dt);else{e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,m.face||0,dt*4);}}
@@ -9170,7 +9177,7 @@ const GANG_CAR={"hg-boss":9,"hg-shadow":9,"hg-ace":8,"hg-red":8,"hg-gold":8,"hg-
 const GANG_LOT=[["hg-boss",3560,5640],["hg-ace",3840,5640]];
 let gangCarT=2,gangLotT={};
 const gangDriving=id=>cars.some(c=>c.gang===id&&c.driver&&!c.dead&&c!==player.inCar);
-const gangFree=id=>!gangOut(id)&&!gangRest(id)&&!gangThrall(id)&&!gangDriving(id);
+const gangFree=id=>!gangOut(id)&&!gangRest(id)&&!gangThrall(id)&&!gangDriving(id)&&!stTwin(id);
 function gangEject(c,mad){const id=c.gang;c.gang=null;if(!id||gangOut(id))return;const e=makeGang(id,c.x+54,c.y+12);collide(e,14);enemies.push(e);if(mad){gangRage(e,player);floater(e.x,e.y-112,"내 차에서 내려라","#ffd9d9");}}
 function tickGangCars(dt){
  cars.forEach(c=>{if(c.gang&&c.driver&&(c.burning||c.dead)){c.driver=false;c.traffic=false;c.lane=null;gangEject(c,timeNow-(c._dmgFloaterT||-99)<12);}});
@@ -9445,7 +9452,7 @@ function spawnPolice(){
  }
  chasers.forEach((q,i)=>{const sw=!q.boss&&wanted>=5&&i<wanted-3;if(sw&&q.maxhp<320)q.hp=q.maxhp=320;q.swat=sw;}); /* 경찰특공대: 5성부터 2~4명 */
  /* 군대: 4성부터만 출동. 5성부터 군 특수부대가 섞인다. 3성 이하에선 절대 안 뜬다 */
- const wantSoldiers=DISPATCH_SOLDIERS[wanted]||0,wantSF=DISPATCH_ARMY_SF[wanted]||0;
+ const noArmy=story.e2==="army",wantSoldiers=noArmy?0:DISPATCH_SOLDIERS[wanted]||0,wantSF=noArmy?0:DISPATCH_ARMY_SF[wanted]||0;
  let soldierChasers=police.filter(q=>!q.dead&&q.soldier&&q.chase);
  if(wanted<4){soldierChasers.forEach(q=>{q.chase=false;q.soldierSF=false;});soldierChasers=[];}
  while(soldierChasers.length>wantSoldiers){
@@ -10154,6 +10161,7 @@ function witnessThanks(x,y,kind){
 }
 function damageEntity(e,dmg,ang,kind,byPlayer,src){
  if(byPlayer===undefined)byPlayer=true; /* NPC 차가 친 건 플레이어 범죄가 아니다 */
+ if(e._st&&e._st!=="foe"&&(byPlayer||src===player||isThrall(src)||e._st!=="ally"))return; /* 이야기 속 사람과 우리 편은 다치게 하지 않는다 */
  if(byPlayer&&isThrall(e))return; /* 내 공격·스킬은 수하를 다치게 하지 않는다 */
  if(isThrall(src))dmg*=2;
  if(byPlayer&&wrathT>0)dmg*=1.6;
@@ -10437,7 +10445,7 @@ const CHIEF={npcId:"cop-chief",npcName:"강태호",age:52,title:"경찰청장",s
 let copDead={};
 const copSprite=id=>id==="cop-swat"?"swat":id;
 const copOut=id=>police.find(q=>q.npcId===id&&!q.dead); /* 지금 거리에 나와 있는가 */
-const copReady=id=>!((copDead[id]||0)>Date.now())&&!copOut(id)&&!thralls.some(s=>s.t.npcId===id);
+const copReady=id=>!stTwin(id)&&!((copDead[id]||0)>Date.now())&&!copOut(id)&&!thralls.some(s=>s.t.npcId===id);
 function chiefTarget(){return copReady("cop-chief")?Object.assign({virtual:true,x:2050,y:1900,hp:1,maxhp:1},CHIEF):null;}
 function makeNamedCop(id,x,y){
  const d=NAMED_COPS[id],q=makePolice(x,y,false);
@@ -10467,11 +10475,13 @@ function openPolicePanel(p){
   p.vx=p.vy=0;p.face=Math.atan2(player.y-p.y,player.x-p.x);const d=NAMED_COPS[p.npcId]||CHIEF;
   const say=l=>storyDlg({sprite:p.sprite,name:showName(p),sub:p.title+(nameKnown(p)?" · "+d.age+"세":""),lines:[l],btns:[
    ...(nameKnown(p)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(p);say(p.title+" <b>"+trueName(p)+"</b>. 기억해 두시죠.");}}]),
+   ...(SIDE[p.npcId]?[{t:"🙋 도울 일 있나요?",fn:()=>openSidePanel(p,SIDE[p.npcId])}]:[]),
    {t:"💬 이야기하기",fn:()=>say(pick(COP_LINES[p.npcId]()))},{t:"대화 끝내기",fn:closePanel}]});
   say({"cop-detective":"강력계입니다. 잠깐 여쭤봐도 될까요?","cop-captain":"무슨 일인가. 용건만 말하게.","cop-swat":"…무슨 일이십니까.","cop-chief":"여기까지 올라오다니, 무슨 용건인가?"}[p.npcId]);return;}
  p.vx=p.vy=0;p.face=Math.atan2(player.y-p.y,player.x-p.x);
- const say=(line)=>storyDlg({sprite:p.sprite,name:showName(p),sub:p.soldier?"수도방위 군인":"광화문 경찰서 경찰",lines:[line],btns:[
+ const say=(line)=>storyDlg({sprite:p.soldier&&/^pol/.test(p.sprite)?(p.soldierSF?"army-sf":"army-maj"):p.sprite,name:showName(p),sub:p.soldier?"수도방위 군인":"광화문 경찰서 경찰",lines:[line],btns:[
    ...(nameKnown(p)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(p);say((p.soldier?"근무 중 이상 무! ":"수고하십니다. ")+trueName(p)+(p.soldier?" 상병입니다.":" 순경입니다. 무슨 일이시죠?"));}}]),
+   ...(p.soldier?[{t:"🙋 도울 일 있나요?",fn:()=>openSidePanel(p,SIDE.soldier)}]:[]),
    {t:"👮 요즘 어때요?",fn:()=>say(pick(["시장님 지시로 순찰이 늘었습니다. 이유는… 저희도 모릅니다.","이름만 알려지면 그 사람이 사라지는 사건이 있습니다. 함부로 이름을 말하지 마세요.","밤에는 강도를 조심하십시오."]))},
    {t:"대화 끝내기",fn:closePanel}]});
  say(pick(["무슨 일이십니까?","네, 시민님. 도와드릴까요?"]));}
@@ -10496,20 +10506,217 @@ const STORY=[
  {c:4,k:"mayor",t:"최종 보스 <b>서울시장 한태석</b>을 쓰러뜨려라",r:50000000},
  {c:4,k:"final",t:"<b>검은 명부</b>를 어떻게 할지 정하라",r:0},
 ];
+/* ================= 시즌 2 「세 개의 깃발」 =================
+   한강파 · 시장과 경찰 · 악마 계약자 · 군부대 · 연쇄 살인마, 그리고 나. 마지막에 한 편을 골라 함께 싸운다.
+   스토리에만 나오는 사람은 sub "guard"에 _st를 붙인다: talk(대화) · foe(적) · ally(우리 편) · gone(떠나는 중) */
+const STORY2_CH=["1장 · 누명","2장 · 우의 속의 얼굴","3장 · 문을 열어 준 사람","4장 · 군홧발","5장 · 세 개의 깃발"];
+const ST_SF={title:"군 특수부대원",sprite:"army-sf",tier:3,gun:1};
+const SFOLK={
+ "st-det":{id:"cop-detective",name:"윤서연",age:34,title:"강력계 형사",sprite:"cop-detective",tier:3,gun:1,line:"소리 내지 말고 따라오세요. 뒤는 제가 볼게요."},
+ "st-capt":{id:"cop-captain",name:"박준혁",age:41,title:"기동대장",sprite:"cop-captain",tier:5,gun:1,line:"내가 앞을 막겠네. 자네는 옆을 치게."},
+ "st-swat":{id:"cop-swat",name:"최민준",age:29,title:"특공대장",sprite:"swat",tier:6,gun:1,line:"…신호만 주십시오."},
+ "st-cmd":{name:"백승호",age:55,title:"수도방위 사령관",sprite:"army-cmd",tier:6,gun:1,line:"작전대로 움직인다."},
+ "st-maj":{name:"서강민",age:38,title:"특수부대 중대장",sprite:"army-maj",tier:4,gun:1,line:"중대, 전방 주시."},
+ "st-sf1":ST_SF,"st-sf2":ST_SF,"st-sf3":ST_SF,"st-sf4":ST_SF,
+ "st-rain":{title:"우의 살인마",sprite:"killer2",tier:5},"st-kill":{title:"연쇄 살인마",sprite:"killer1",tier:6},
+ "st-th1":{title:"시장이 부른 용역",sprite:"cit6",tier:2},"st-th2":{title:"시장이 부른 용역",sprite:"cit1",tier:2},"st-th3":{title:"시장이 부른 용역",sprite:"cit4",tier:2},
+ "st-hr":{title:"동대문의 계약자",name:"최하린",age:27,id:"r2",sprite:"cit3",tier:4,line:"빚은 갚는다고 했잖아."}};
+for(const k of ["ace","shadow","red","gold","pink","blue"])SFOLK["st-"+k]={...GANG["hg-"+k],id:"hg-"+k,sprite:"hg-"+k,line:{ace:"한강파는 빚을 잊지 않습니다.",red:"오늘은 내가 옆에 있을게!",gold:"이 싸움, 장부에 달아 두겠습니다."}[k]||"가시죠."};
+const ST_ALLY={gang:["st-ace","st-red","st-gold"],cop:["st-det","st-capt","st-swat"],army:["st-maj","st-sf1","st-sf2"]};
+const ST_SIDE={gang:"한강파",cop:"경찰",army:"군부대"};
+const STORY2=[
+ {c:0,k:"talk",npc:"prosecutor",t:"검사 <b>강무진</b>을 만나라",r:1000000,say:["또 뵙는군요. 밤마다 사람이 죽습니다. 벌써 여섯 명째예요.","시장은 <b>한강파</b> 짓이라고 발표했습니다. 그런데 너무 빨라요. 시신이 발견되기도 전에 발표문이 나왔습니다.","현장 세 곳을 직접 봐 주세요. 경찰이 놓친 게 있을 겁니다."]},
+ {c:0,k:"visit",t:"사건 <b>현장 세 곳</b>을 조사하라",r:3000000,pts:[[3800,2380,"청계천","💧 비도 안 온 날인데 바닥에 <b>노란 우의 조각</b>이 떨어져 있다"],[4460,3480,"명동","👣 발자국이 하나다. 조직이 아니라 <b>혼자</b> 저지른 일이다"],[860,5150,"서울역","📄 <b>교도소 출소증</b>이 찢겨 있다. 그런데 출소 날짜가 비어 있다"]],after:"범인은 조직이 아니다. 누군가 살인범을 몰래 내보냈다."},
+ {c:0,k:"talk",npc:"hg-boss",t:"한강물산의 <b>한강파 보스</b>를 만나라",r:2000000,say:["자네가 현장을 뒤지고 다닌다는 사람이군. 나는 <b>한강철</b>이다.","우리는 시민을 건드리지 않아. 그런데 시장은 우리 구역을 밀고 <b>재개발</b>을 하고 싶어 하지. 살인범이라는 딱지가 딱 필요했던 거야.","진범을 잡아 주게. 그러면 한강파 전체가 자네에게 <b>빚</b>을 지는 걸세."]},
+ {c:1,k:"foe",at:[860,5200],place:"서울역",waves:[["st-rain"]],allies:["st-red"],t:"서울역에 숨은 <b>우의 살인마</b>를 쓰러뜨려라. 한강파 1조장이 돕는다",r:5000000,hi:"🌧 <b>노란 우의가 보인다!</b> 놈이 칼을 꺼냈다",after:"우의 주머니에서 <b>시청 출입증</b>이 나왔다."},
+ {c:1,k:"foe",at:[5750,1300],place:"대학로",waves:[["st-kill"]],allies:["st-red"],t:"대학로에서 <b>연쇄 살인마</b>를 막아라",r:7000000,hi:"🔪 <b>연쇄 살인마가 기다리고 있었다!</b> 아주 빠르다",after:"“크크… 정장 입은 둘이 문을 열어 줬지. 마음껏 놀라고 하더군.”"},
+ {c:1,k:"talk",npc:"hg-boss",t:"<b>한강파 보스</b>에게 돌아가라",r:3000000,say:["정장 입은 둘이라… 팔짱 끼고 선글라스 쓴 놈들 말인가. <b>시장 곁의 두 놈</b>이군.","증거가 필요해. 경찰 안에도 시장을 못 믿는 사람이 있네. <b>강력계 형사</b>를 찾아가 보게.","약속은 지키지. 한강파는 자네 편이야."]},
+ {c:2,k:"talk",npc:"st-det",at:[2290,1810],place:"광화문 경찰서 앞",t:"경찰서 앞에서 <b>강력계 형사</b>를 만나라",r:2000000,say:["목소리 낮추세요. 윗선이 듣습니다. 강력계 <b>윤서연</b>이에요.","두 살인범의 수감 기록이 통째로 지워졌어요. 지운 계정은… <b>시장실</b>입니다.","원본은 청담의 계약자가 가지고 있어요. 돈이면 뭐든 파는 사람이죠."]},
+ {c:2,k:"deal",idx:0,cost:30000000,t:"청담의 <b>계약자</b>에게서 원본을 얻어라 (3,000만원에 사거나 쓰러뜨리기)",r:0,after:"원본을 얻었다. 이제 시장실 서버와 맞춰 보면 된다."},
+ {c:2,k:"hold",at:[1300,2960],place:"서울광장",n:30,foes:["st-th1","st-th2","st-th3"],t:"서울광장에서 <b>시장실 자료</b>를 내려받아라. 파란 원 안에서 30초",r:8000000,hi:"💻 <b>내려받는 중…</b> 시장이 용역을 보냈다. 원 안에서 버텨라",after:"자료가 맞는다. 살인범을 풀어 준 사람은 <b>서울시장</b>이다."},
+ {c:3,k:"talk",npc:"prosecutor",t:"증거를 검사 <b>강무진</b>에게 넘겨라",r:3000000,say:["이거면 시장을 잡을 수… 잠깐, 밖을 보세요.","<b>군</b>이 들어왔습니다. 연쇄 살인을 핑계로 서울에 통제가 걸렸어요.","군이 찾는 건 범인이 아닙니다. <b>악마와 계약한 사람</b>이에요. 당신도 포함해서요."]},
+ {c:3,k:"foe",waves:[["st-sf1","st-sf2"]],t:"너를 노리는 <b>군 특수부대</b>를 막아라",r:6000000,hi:"🪖 <b>“계약자 확인. 확보한다.”</b> 특수부대가 다가온다",after:"무전이 들린다. “종로에서 여자 계약자 하나를 확보했다.”"},
+ {c:3,k:"foe",at:[3400,1960],place:"종로",waves:[["st-sf1","st-sf2"],["st-maj","st-sf3"]],t:"종로에서 끌려가는 <b>동대문의 계약자</b>를 구하라",r:9000000,hi:"🪖 <b>호송대다!</b> 계약자를 끌고 간다",after:"“…네가 날 구해? 웃기네. 최하린이야. <b>빚은 갚는다.</b>”",learn:"r2"},
+ {c:3,k:"talk",npc:"st-cmd",at:[1500,1330],place:"광화문 임시 지휘소",t:"광화문 지휘소의 <b>사령관</b>과 담판하라",r:3000000,say:["내 부하들을 때려눕힌 게 자네군. 수도방위사령관 <b>백승호</b>다.","악마의 힘은 무기다. 시장 같은 자가 쥐느니 <b>군이 관리</b>하는 게 낫지.","내 편에 서면 자네는 쫓기지 않아. 아니라면… 광화문에서 다시 보세."]},
+ {c:4,k:"pick",t:"어느 <b>편</b>에 설지 정하라",r:0},
+ {c:4,k:"foe",by:{
+   gang:{at:[1300,1300],place:"광화문광장",waves:[["st-sf1","st-sf2","st-sf3"],["st-cmd","st-maj"]],t:"한강파와 함께 광화문의 <b>군부대</b>를 물리쳐라",hi:"🚩 <b>“한강파, 앞으로!”</b> 행동대장과 조장들이 함께 싸운다",after:"사령관이 물러났다. 남은 건 시청뿐이다."},
+   cop:{at:[1300,1300],place:"광화문광장",waves:[["st-th1","st-th2","st-th3"],["st-cmd","st-sf1","st-sf2"]],t:"경찰과 함께 시장이 부른 <b>용역</b>과 <b>군부대</b>를 물리쳐라",hi:"🚔 <b>“시민을 지켜라!”</b> 형사, 기동대장, 특공대장이 함께 싸운다",after:"경찰이 광화문을 되찾았다. 남은 건 시청뿐이다."},
+   army:{at:[1300,1300],place:"광화문광장",waves:[["st-red","st-gold","st-pink"],["st-shadow","st-ace"]],t:"군부대와 함께 광화문의 <b>한강파</b>를 물리쳐라",hi:"🪖 <b>“작전 개시.”</b> 특수부대가 함께 싸운다",after:"한강파가 물러났다. 남은 건 시청뿐이다."}},r:20000000},
+ {c:4,k:"mayor",t:"모든 일의 뒤에 있던 <b>서울시장</b>을 쓰러뜨려라. 우리 편이 함께 간다",r:50000000},
+ {c:4,k:"end2",t:"싸움이 끝났다. 잠시 숨을 고르자",r:0},
+];
+STORY2.forEach(s=>{if(s.by)for(const k in s.by)Object.assign(s.by[k],{c:s.c,k:s.k,r:s.r});});
+STORY2.forEach(s=>[s,...Object.values(s.by||{})].forEach(q=>{if(q.waves)q.n=q.waves.length;if(q.pts)q.n=q.pts.length;}));
+const STORY2_PICK=STORY2.findIndex(s=>s.k==="pick");
+let stLeft=null,stWave=-1,stT=0,stAllyT={},stDlgT=0,stSeen=false,stFor=null,stHi=null;
+function stReset(){stLeft=null;stWave=-1;stT=0;stAllyT={};stDlgT=0;stSeen=false;stFor=null;stHi=null;}
+const storyList=()=>story.sn===2?STORY2:STORY,storyChs=()=>story.sn===2?STORY2_CH:STORY_CH,storyTitle=()=>story.sn===2?"시즌 2 「세 개의 깃발」":"1번 스토리 「검은 명부」";
+const stOut=id=>enemies.find(e=>e._st&&e._st!=="gone"&&!e.dead&&e.stId===id);
+const stTwin=id=>enemies.some(e=>e._st&&!e.dead&&e.npcId===id); /* 스토리에 나와 있는 사람은 다른 곳에 또 나타나지 않는다 */
+const stBusy=()=>{const s=storyNow();return story.sn===2&&!!s&&(s.k==="foe"||s.k==="hold"||s.k==="mayor");};
+function storySwitch(n){ /* 시즌마다 진행을 따로 기억한다 */
+ if((story.sn||1)===n)return;const pk=story.pk||(story.pk={});pk[story.sn||1]={i:story.i};
+ story.sn=n;story.i=clamp((pk[n]&&pk[n].i)|0,0,storyList().length);story.on=false;story.cur=0;stLeave();stReset();
+ const s=storyNow();toast("📖 <b>"+storyTitle()+"</b><br>"+(s?storyChs()[s.c]+"<br>"+s.t:"이미 끝낸 이야기다")+(n===2&&player.level<8&&story.i<1?"<br>적이 강하다. 레벨 8 이상을 권한다":""),6200);
+ storyBegin();updateHUD();saveGame(true);}
+function makeStory(id,x,y,role){
+ const d=SFOLK[id],T=GANG_TIER[d.tier],e=makeEnemy("city",x,y,"guard"),k=role==="foe"?clamp(.35+player.level*.04,.45,1.15):1;
+ e.mtype={...CITY_TYPES.guard,name:d.title,hp:Math.round(T.hp*k),speed:T.sp,dmg:T.dm,exp:40+d.tier*45,money:[d.tier*300000,d.tier*450000],col:role==="ally"?"#8fe3a8":role==="talk"?"#ffd60a":"#ff9a9a"};
+ return Object.assign(e,{npcId:d.id||id,stId:id,_st:role,npcName:d.name||undefined,age:d.age,title:d.title,tier:d.tier,sprite:d.sprite,gun:!!d.gun,hp:e.mtype.hp,maxhp:e.mtype.hp,speed:T.sp,acc:d.acc||null,accCol:d.accCol,look:d.look||0,wt:0,wx:x,wy:y});}
+function stPut(id,cx,cy,role,near){
+ const d=SFOLK[id];if(d.id&&(gangThrall(d.id)||role!=="foe"&&copDead[d.id]>Date.now()))return null;
+ let p=null;for(let i=0;i<40&&!p;i++){const a=rand(0,6.28),r=near?rand(20,60):rand(260,430),o={x:clamp(cx+Math.cos(a)*r,110,W-110),y:clamp(cy+Math.sin(a)*r*.8,150,H-150)},q={x:o.x,y:o.y};collide(q,16);
+  if(Math.hypot(q.x-o.x,q.y-o.y)<2&&(i>28||near||!inView(o.x,o.y,20))&&(near||lineOfSight(o.x,o.y,cx,cy)||i>20))p=o;}
+ if(!p)p={x:cx,y:cy};
+ if(d.id)enemies=enemies.filter(e=>!(e.sub==="gang"&&!e.dead&&!e._foe&&e.npcId===d.id&&!isThrall(e))); /* 같은 사람이 둘이 되지 않게 */
+ const e=makeStory(id,p.x,p.y,role);collide(e,14);enemies.push(e);return e;}
+function stLeave(){enemies.forEach(e=>{if(e._st&&e._st!=="gone"&&!e.dead){e._st="gone";e._foe=null;e._goT=0;}});}
+function stDown(e,mine){
+ if(e._st==="foe"&&stLeft)stLeft=stLeft.filter(id=>id!==e.stId);
+ if(e._st==="ally"){stAllyT[e.stId]=timeNow+30;toast("💫 <b>"+showName(e)+"</b>이(가) 쓰러졌다. 30초 뒤 다시 돕는다",3000);}
+ else floater(e.x,e.y-116,pick(["여기까지인가…","후퇴한다!","크윽…"]),"#ffd9d9");}
+const stAllies=s=>s.k==="mayor"?ST_ALLY[story.side]||[]:s.allies||(s.k==="foe"&&s.c===4?ST_ALLY[story.side]:[])||[];
+function stCheckAllies(s){
+ const l=stAllies(s);
+ l.forEach(id=>{if(stOut(id)||(stAllyT[id]||0)>timeNow)return;stAllyT[id]=timeNow+4;stPut(id,player.x,player.y,"ally",false);});}
+function stTick(dt){
+ const s=storyNow();if(story.sn!==2||!s){if(stFor){stFor=null;stLeave();}return;}
+ if(stFor!==s){const keep=stAllies(s); /* 새 단계: 지난 사람들은 걸어서 떠난다 */
+  enemies.forEach(e=>{if(e._st&&!e.dead&&!(e._st==="ally"&&keep.includes(e.stId))){e._st="gone";e._foe=null;e._goT=0;}});stReset();stFor=s;}
+ if(player.dead||player.jailed||inInterior||inStation)return;
+ stT-=dt;const at=s.at,near=!at||Math.hypot(player.x-at[0],player.y-at[1]),panel=$("uiPanel").style.display==="flex";
+ if(s.k==="talk"){if(at&&SFOLK[s.npc]&&near<1500&&!stOut(s.npc)&&stT<=0){stT=2;if(near>520||!inView(at[0],at[1],40)||stSeen){stPut(s.npc,at[0],at[1],"talk",true);}stSeen=true;}return;}
+ if(s.k==="visit"){const p=s.pts[Math.floor(story.cur)];if(p&&Math.hypot(player.x-p[0],player.y-p[1])<(player.inCar?130:84)){story.cur++;sCoin();burst(p[0],p[1]-10,"#ffd60a",26,200);toast("🔎 <b>"+p[2]+" 현장</b><br>"+p[3],5200);if(story.cur>=s.n)setTimeout(()=>{if(storyNow()===s)storyDone();},2600);updateHUD();}return;}
+ if(s.k==="deal"){
+  const e=enemies.find(e=>e.rival&&!e.mayor&&e.rivalIdx===s.idx);if(!e)return;
+  if(e.dead){if(stSeen){stDlgT+=dt;if(stDlgT>2)storyDone();}else e.defeatedUntil=0;return;}
+  stSeen=true;stDlgT=Math.max(0,stDlgT-dt);
+  if(!panel&&stDlgT<=0&&!player.inCar&&dist(e,player)<150&&!e.aggro&&!autoNav){stDlgT=12;
+   storyDlg({sprite:e.sprite,name:showName(e),sub:"청담의 계약자",lines:["수감 기록 원본? 있지. 난 시장 편도 네 편도 아니야. <b>돈</b> 편이지."],btns:[
+    {t:"💰 "+wonKo(s.cost)+"에 산다",fn:()=>{closePanel();if(storyNow()!==s)return;if(player.money<s.cost){toast("💰 돈이 부족하다. 쓰러뜨리고 뺏는 방법도 있다",3000);return;}player.money-=s.cost;toast("🤝 “거래 끝. 다음엔 더 비싸.”",2600);storyDone();}},
+    {t:"⚔ 힘으로 뺏는다",fn:()=>{closePanel();e._playerHitT=timeNow;e.goal="fight";e.aggro=true;floater(e.x,e.y-110,"후회할 텐데?","#ffd9d9");}},{t:"나중에",fn:closePanel}]});}
+  return;}
+ if(s.k==="pick"){stDlgT+=dt;if(stDlgT>3&&!panel){stDlgT=-20;stPick(s);}return;}
+ if(s.k==="end2"){stDlgT+=dt;if(stDlgT>4&&!panel){stDlgT=-12;stEnd(s);}return;}
+ if(s.k==="mayor"){const m=getMayor();if(!m)return;
+  if(m.dead){if(stSeen){stDlgT+=dt;if(stDlgT>1.5)storyDone();}else m.defeatedUntil=0;return;} /* 우리 편이 쓰러뜨려도 끝난다 */
+  stSeen=true;if(dist(m,player)<1300)stCheckAllies(s);
+  if(!story.met2&&dist(m,player)<430&&!player.inCar&&!panel){story.met2=true;
+   storyDlg({sprite:m.sprite,name:"서울시장 한태석",sub:"👑 모든 일의 뒤에 있던 사람",lines:["살인마도, 군도, 내가 불렀지. 사람들은 겁이 나면 <b>강한 시장</b>을 찾거든.",{gang:"건달들을 데리고 정의 놀이인가? 우습군.",cop:"내 월급을 받는 경찰이 감히 나에게 총을 겨눠?",army:"사령관은 너를 무기로 쓸 거다. 나처럼 말이야."}[story.side]||"","좋아. 이번엔 책이 아니라 <b>내 손</b>으로 끝내 주지."],end:()=>{m._playerHitT=timeNow;m.goal="fight";m.aggro=true;}});}
+  return;}
+ if(s.k==="foe"){
+  if(near!==true&&near>1500)return;stCheckAllies(s);
+  if(near!==true&&near>560)return;
+  const w=Math.floor(story.cur);if(stWave!==w){if(near===true&&!stSeen){stDlgT+=dt;if(stDlgT<5||player.inCar)return;stSeen=true;} /* 습격은 잠깐 뒤에 */
+   stWave=w;stLeft=s.waves[w].slice();stT=0;if(stHi!==s){stHi=s;if(s.hi)toast(s.hi,4400);}else toast("⚔ <b>다음 무리가 온다!</b>",2600);beep(110,.35,"sawtooth",.05);}
+  if(stT<=0){stT=1.5;const c=at||[player.x,player.y];stLeft.forEach(id=>{if(!stOut(id))stPut(id,c[0],c[1],"foe",false);});}
+  if(!stLeft.length&&stWave===w){story.cur++;sCoin();if(story.cur>=s.n){if(s.learn)nameKnownIds.add(s.learn);storyDone();}updateHUD();}
+  return;}
+ if(s.k==="hold"){
+  if(near<150&&!player.inCar){if(!stSeen){stSeen=true;toast(s.hi,4400);stT=3;}story.cur+=dt;if(story.cur>=s.n){storyDone();return;}}
+  if(stSeen&&near<900&&stT<=0){stT=7;const id=s.foes.find(id=>!stOut(id));if(id)stPut(id,s.at[0],s.at[1],"foe",false);}}}
+/* 싸움 동작: 시장 경호원과 스토리 인물이 함께 쓴다 */
+function updateStoryFolk(e,d,t,dt,finish){
+ const T=e._st;e._blCd=Math.max(0,(e._blCd||0)-dt);
+ if(T==="gone"){e.aggro=false;e._goT=(e._goT||0)+dt;if(!inView(e.x,e.y,50)||e._goT>14&&dist(e,player)>380){enemies=enemies.filter(o=>o!==e);return;}
+  steer(e,e.x+(e.x-player.x||1)*2,e.y+(e.y-player.y)*2,150,dt);finish(14);return;}
+ if(T==="talk"){e.aggro=false;e.hp=e.maxhp;e.vx*=.8;e.vy*=.8;if(d<240)e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);finish(14);return;}
+ e._tT=(e._tT||0)-dt;const ok=o=>o&&!o.dead&&dist(o,e)<950;
+ if(e._tT<=0||e._foe&&(e._foe===player?player.dead||player.jailed||stealthT>0:!ok(e._foe))){e._tT=.7;let b=null,bd=950;
+  if(T==="foe"){if(!player.dead&&!player.jailed&&stealthT<=0&&!inInterior){b=player;bd=d*.95;}if(bd>950){b=null;bd=950;}
+   enemies.forEach(o=>{if(o._st==="ally"&&!o.dead){const q=dist(o,e);if(q<bd){bd=q;b=o;}}});}
+  else{const s=storyNow(),m=s&&s.k==="mayor"?getMayor():null;enemies.forEach(o=>{if(o.dead||isThrall(o)||!(o._st==="foe"||m&&m.aggro&&(o===m||o.sub==="guard"&&!o._st)))return;const q=dist(o,e)+(o===m?160:0);if(q<bd){bd=q;b=o;}});}
+  e._foe=b;}
+ const f=e._foe;e.aggro=T==="foe"&&!!f;
+ if(f){fightMove(e,f,t,dt,finish);return;}
+ if(T==="ally"){ /* 곁에서 함께 걷는다 */
+  e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.03*dt);
+  if(d>900&&!inView(e.x,e.y,60)){const a=(player.face||0)+Math.PI+rand(-.8,.8),q={x:player.x+Math.cos(a)*560,y:player.y+Math.sin(a)*440};collide(q,16);if(!inView(q.x,q.y,20)){e.x=q.x;e.y=q.y;}}
+  const l=enemies.filter(o=>o._st==="ally"&&!o.dead),i=Math.max(0,l.indexOf(e)),a=(player.face||0)+Math.PI+(i-(l.length-1)/2)*.9,x=player.x+Math.cos(a)*92,y=player.y+Math.sin(a)*76,q=Math.hypot(x-e.x,y-e.y);
+  if(q>40)steer(e,x,y,q>200?235:Math.max(80,Math.hypot(player.vx,player.vy)+20),dt);else{e.vx*=.8;e.vy*=.8;}
+ }else{e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.01*dt);const q=Math.hypot(e.homeX-e.x,e.homeY-e.y);if(q>60)steer(e,e.homeX,e.homeY,70,dt);else{e.vx*=.8;e.vy*=.8;}}
+ finish(14);}
+function openStoryFolk(e){
+ const s=storyNow();if(e._st==="talk"&&s&&s.npc===e.stId){storyTalk();return;}
+ storyDlg({sprite:e.sprite,name:showName(e),sub:e.title+" · 전투등급 "+e.tier+"/7"+(e._st==="ally"?" · 우리 편":""),lines:[(SFOLK[e.stId]||{}).line||"…"],btns:[{t:"가자",fn:closePanel}]});}
+function stPick(s){
+ storyDlg({sprite:"prosecutor",name:"검사 강무진",sub:"서울중앙지검 검사",lines:["이제 숨을 곳이 없습니다. 세 깃발이 모두 당신을 부르고 있어요.","고르면 그 편이 <b>끝까지 함께 싸웁니다.</b> 끝난 뒤 얻는 것도 다르고요. 누구 편에 서시겠습니까?"],btns:[
+  ["gang","🚩 한강파 — 구역 배당금을 받는다"],["cop","🚔 경찰 — 수사 의심이 절반만 오른다"],["army","🪖 군부대 — 수배가 높아도 군인이 오지 않는다"]].map(([k,t])=>({t,fn:()=>{closePanel();if(storyNow()!==s)return;story.side=k;toast("🏴 <b>"+ST_SIDE[k]+"</b> 편에 섰다",3000);storyDone();}}))});}
+const ST_END={
+ gang:["st-ace",["보스가 전하랍니다. <b>한강파는 이제 당신을 가족으로 여긴다고.</b>","재개발은 멈췄습니다. 구역 여덟 곳 상인들이 다시 불을 켰습니다.","배당금은 8분마다 들어갑니다. …수고하셨습니다."]],
+ cop:["st-det",["시장실 자료, 전부 공개됐어요. <b>한강파 누명도 벗겨졌고요.</b>","당신 이름은 보고서에서 뺐어요. 앞으로도 의심은 제가 조금 막아 볼게요.","다음엔… 경찰서 말고 카페에서 봐요."]],
+ army:["st-cmd",["통제를 푼다. 자네 덕에 <b>피를 덜 흘렸군.</b>","약속대로 내 부하들은 자네를 쫓지 않는다.","다만 기억하게. 힘은 쥔 사람을 바꾸는 법이야."]]};
+function stEnd(s){
+ const k=story.side||"cop",[id,lines]=ST_END[k],w=SFOLK[id];
+ storyDlg({sprite:w.sprite,name:w.name,sub:w.title,lines,end:()=>{if(storyNow()!==s)return;if(w.id||id)nameKnownIds.add(w.id||id);
+  const sd=story.sd||(story.sd={}),first=!sd[k];sd[k]=1;story.e2=k;story.re=0;
+  if(first){player.money+=100000000;player.maxhp+=40;player.hp=player.maxhp;}
+  if(k==="gang")hgOf().z=GANG_ZONES.length;if(k==="cop"){story.sus=0;story.case=0;story.named=false;wanted=0;crimePoints=0;standDownAll();}
+  if(k==="army"){wanted=0;crimePoints=0;standDownAll();}
+  storyDone();burst(player.x,player.y-30,"#ffd60a",80,360);
+  news("속보: 서울시장의 비밀 자료가 공개됐습니다. 도시 곳곳에서 불이 다시 켜지고 있습니다.");
+  toast("🏁 <b>시즌 2 「세 개의 깃발」 끝 — "+ST_SIDE[k]+" 결말</b>"+(first?"<br>보상 1억원 · 최대 체력 +40":"")+"<br>메뉴 📖 스토리·퀘스트에서 다른 편으로 다시 해 볼 수 있다",9000);saveGame(true);}});}
+function storyReplay(){ /* 다른 편 결말 보기: 편을 고르는 곳부터. 돈은 다시 주지 않는다 */
+ if(story.sn!==2)storySwitch(2);story.i=STORY2_PICK;story.on=false;story.cur=0;story.re=1;story.met2=false;stReset();storyBegin();updateHUD();saveGame(true);}
+/* ================= 이 게임의 목표: 서울의 주인 =================
+   처음 하는 사람도 왜 커야 하는지, 지금 무엇을 하면 되는지 알 수 있게 다섯 단계로 나눈다 */
+const s1At=()=>story.sn===2?((story.pk||{})[1]||{}).i|0:story.i,s2At=()=>story.sn===2&&!story.re?story.i:story.re?STORY2.length:((story.pk||{})[2]||{}).i|0;
+const LIFE=[{n:"이름 없는 시민",m:"🚶",w:"서울에 막 도착했다. 아무도 나를 모른다."},
+ {n:"동네 해결사",m:"🙋",w:"사람들을 도우며 돈과 믿음을 얻는다.",r:3000000,need:[["레벨 3",()=>player.level>=3],["서연 만나기",()=>s1At()>=1||s2At()>=1],["퀘스트 1개 끝내기",()=>(story.q||0)>=1]]},
+ {n:"악마의 계약자",m:"😈",w:"시장과 맞서려면 악마의 힘이 필요하다.",r:10000000,need:[["레벨 6",()=>player.level>=6],["악마와 계약하기",()=>!!currentDemon()],["스토리 2장까지 끝내기",()=>s1At()>=7||s2At()>=6]]},
+ {n:"서울의 실력자",m:"💪",w:"집과 돈을 갖추고 다른 계약자들을 꺾는다.",r:30000000,need:[["레벨 10",()=>player.level>=10],["내 집 갖기",()=>ownedHomes.size>0],["악마 계약자 1명 쓰러뜨리기",()=>kills.contractor>=1||s1At()>=8]]},
+ {n:"세력의 동료",m:"🏴",w:"한강파, 경찰, 군부대 가운데 내 편을 정한다.",r:50000000,need:[["레벨 14",()=>player.level>=14],["모은 돈 1억 원",()=>player.money>=100000000],["시즌 2에서 내 편 고르기",()=>!!story.side]]},
+ {n:"서울의 주인",m:"👑",w:"시장을 무너뜨리고 이 도시의 앞날을 정한다.",r:300000000,need:[["레벨 20",()=>player.level>=20],["서울시장 쓰러뜨리기",()=>(kills.mayor||0)>=1||!!story.end||!!story.e2],["시즌 2 결말 보기",()=>!!story.e2]]}];
+const lifeNow=()=>clamp(story.rk|0,0,LIFE.length-1);
+let lifeT=2;
+function lifeTick(dt){
+ if((lifeT-=dt)>0||player.dead||player.jailed)return;lifeT=2;const i=lifeNow()+1,L=LIFE[i];
+ if(!L||!L.need.every(q=>q[1]()))return;
+ story.rk=i;player.money+=L.r;player.maxhp+=10;player.hp=player.maxhp;sCoin();burst(player.x,player.y-34,"#ffd60a",70,320);[523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.16,"triangle",.05),k*110));
+ const N=LIFE[i+1];toast(L.m+" <b>이제 나는 「"+L.n+"」</b><br>보상 +"+wonKo(L.r)+" · 최대 체력 +10"+(N?"<br>다음 목표: "+N.m+" "+N.n:"<br>서울의 이야기는 이제 네 손에 있다"),7000);updateHUD();saveGame(true);}
+function lifeHud(){const N=LIFE[lifeNow()+1];if(!N)return"";const q=N.need.find(q=>!q[1]());return q?"<br>🎯 「"+N.n+"」까지: "+q[0]:"";}
+function lifeHtml(){const now=lifeNow();
+ return'<div class="gradeTitle" style="color:#ffd60a">🎯 이 게임의 목표 — 서울의 주인 되기</div><div class="sk" style="text-align:left">서울시장이 사람들의 <b>이름</b>을 검은 책에 적어 도시를 지배한다. <b>힘 · 돈 · 동료</b>를 키워 시장을 무너뜨리고, 서울의 앞날을 정하라.</div><div class="lfT">'+
+  LIFE.map((L,i)=>'<div class="lfR'+(i<now?" ok":i===now?" on":i===now+1?" nx":"")+'"><b>'+(i<now?"✅":L.m)+" "+L.n+(i===now?" · 지금 나":"")+'</b>'+(i===now||i===now+1?'<div>'+L.w+'</div>':"")+(i===now+1?L.need.map(q=>'<div>'+(q[1]()?"✅ ":"⬜ ")+q[0]+'</div>').join("")+'<div>보상 '+wonKo(L.r)+' · 최대 체력 +10</div>':"")+'</div>').join("")+'</div>';}
+function showIntro(){ /* 새로 시작할 때 한 번 */
+ const pg=[["🏙 여기는 서울, 이름이 힘인 도시","밤마다 사람이 사라진다. 사라진 사람은 모두, 전날 누군가에게 <b>이름</b>을 알려 줬다.<br><br>그 이름을 검은 책에 적는 사람은 <b>서울시장</b>이다. 아직 아무도 모른다."],
+  ["🎯 무엇을 하는 게임인가","너는 이 도시에 막 나타난 사람이다. 목표는 하나, 시장을 무너뜨리고 <b>서울의 주인</b>이 되는 것.<br><br>💪 <b>힘</b> — 싸워서 레벨을 올리고 악마와 계약한다<br>💰 <b>돈</b> — 퀘스트와 일로 벌어 집과 차를 산다<br>🤝 <b>동료</b> — 한강파, 경찰, 군부대 중 내 편을 만든다"],
+  ["👣 지금 할 일","왼쪽 위 <b>📖 안내</b>를 따라가면 된다. 첫 번째는 카페 세종 앞의 <b>서연</b>.<br><br>길을 잃으면 메뉴의 <b>📖 스토리·퀘스트</b>에서 목표와 다음 할 일을 볼 수 있다."]];
+ let i=0;const draw=()=>{openPanel('<h2>'+pg[i][0]+'</h2><div class="sk lfI">'+pg[i][1]+'</div><button class="dBtn gold" id="lfN">'+(i<2?"다음 ≫":"시작하기")+'</button>'+(i<2?'<button class="dBtn" id="lfS">건너뛰기</button>':""));
+  $("lfN").onclick=()=>{beep(620,.06,"triangle",.04);if(++i<3)draw();else closePanel();};if($("lfS"))$("lfS").onclick=closePanel;};draw();}
+/* ===== 세력 조직도 ===== */
+const ORG={army:["🪖 군부대 조직도",[["st-cmd"],["st-maj"],["st-sf1","st-sf2","st-sf3","st-sf4"]],"수도방위사령관 아래 특수부대 중대가 움직인다. 수배가 높으면 군인이, 더 높으면 특수부대가 나온다. 시즌 2에서 군부대 편에 서면 쫓기지 않는다."],
+ cop:["🚔 시장 · 경찰 조직도",[["mayor"],["mg-1","mg-2"],["cop-chief"],["cop-swat","cop-captain","cop-detective"]],"시장이 경찰을 움직이지만, 경찰 모두가 시장 편은 아니다."]};
+function orgWho(id){
+ if(id==="mayor")return{t:"서울시장",n:MAYOR_DEF.name,k:true,s:MAYOR_DEF.sprite,g:"Lv."+((getMayor()||{}).rivalLv||MAYOR_DEF.lv)};
+ const c=NAMED_COPS[id],d=c||GUARDS[id]||SFOLK[id];return{t:d.title,n:d.name||"",k:!!d.name&&nameKnownIds.has(id),s:c?copSprite(id):d.sprite||id,g:"전투등급 "+(c?{"cop-detective":3,"cop-captain":5,"cop-swat":6,"cop-chief":6}[id]:d.tier)+"/7"};}
+function openOrg(k){
+ if(k==="gang"){openGangChart();return;}const o=ORG[k];
+ const card=id=>{const w=orgWho(id);return'<div class="hgC"><div class="hgP" style="background-image:url('+npcArt(w.s)+')"></div><b>'+w.t+'</b><span>'+(w.k?w.n:w.n?"이름 모름":"")+'</span><small>'+w.g+'</small></div>';};
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+o[0]+'</h2><div class="hgT">'+o[1].map(l=>'<div class="hgR'+(l.length===2?" two":"")+'">'+l.map(card).join("")+'</div>').join('<div class="hgL"></div>')+'</div><div class="sk">'+o[2]+'</div>');
+ $("uiClose").onclick=closePanel;}
 let story={i:0,cur:0,on:false,end:null},side=null,sideCool={},bookPend=null;
-function storyNow(){return STORY[story.i]||null;}
-function resetStory(){bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function storyNow(){const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
+function resetStory(){stReset();bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
  resetStory();if(!d||typeof d!=="object")return;
- story={i:clamp(d.i|0,0,STORY.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
+ const sn=d.sn===2?2:1,pk={};if(d.pk&&typeof d.pk==="object")for(const k of [1,2])if(d.pk[k])pk[k]={i:clamp(d.pk[k].i|0,0,99)};const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
+ story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===2?STORY2:STORY).length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
-function storyNpc(id){const c=citizens.find(c=>c.npcId===id);return c&&!c.dead&&!isThrall(c)?c:null;}
-function storyWho(id){return NAMED_NPCS.find(n=>n.id===id);}
+function storyNpc(id){
+ if(GANG[id]){const g=gangOut(id);return g&&!g._foe&&!isThrall(g)?g:null;}if(SFOLK[id])return stOut(id)||null;
+ const c=citizens.find(c=>c.npcId===id);return c&&!c.dead&&!isThrall(c)?c:null;}
+function storyWho(id){const g=GANG[id]||SFOLK[id];return g?{sprite:g.sprite||id,name:nameKnownIds.has(g.id||id)?g.name:g.title,role:g.title}:NAMED_COPS[id]?{sprite:copSprite(id),name:NAMED_COPS[id].title,role:NAMED_COPS[id].title}:id==="soldier"?{sprite:"army-maj",name:"군인",role:"수도방위 군부대"}:NAMED_NPCS.find(n=>n.id===id);}
 function storySpot(){ /* 스토리에서 지금 가야 할 곳 */
  const s=storyNow();if(!s||inInterior||inStation)return null;
- if(s.npc)return storyNpc(s.npc);
+ if(s.npc){const e=storyNpc(s.npc);if(e)return e;if(GANG[s.npc])return gangRest(s.npc)||gangThrall(s.npc)?null:{x:GANG_HQ.x,y:GANG_HQ.y,flag:true};return s.at?{x:s.at[0],y:s.at[1],flag:true}:null;}
+ if(s.k==="visit"){const p=s.pts[Math.floor(story.cur)];return p?{x:p[0],y:p[1],flag:true}:null;}
+ if(s.k==="deal")return enemies.find(e=>e.rival&&!e.dead&&!e.mayor&&e.rivalIdx===s.idx)||null;
+ if(s.k==="foe"){let b=null,bd=1000;enemies.forEach(e=>{if(e._st==="foe"&&!e.dead){const d=dist(e,player);if(d<bd){bd=d;b=e;}}});if(b)return b;}
+ if(s.at)return{x:s.at[0],y:s.at[1],flag:true};
  if(s.k==="rival"||s.k==="mayor")return enemies.find(e=>e.rival&&!e.dead&&(s.k==="mayor"?e.mayor:!e.mayor&&e.rivalIdx===s.idx))||null;
  if(s.k==="demon"){let b=null,bd=1700;enemies.forEach(e=>{if(e.dead||!(e.kind==="possessed"||e.kind==="lesser")||e.owner)return;const d=dist(e,player);if(d<bd){bd=d;b=e;}});return b;}
  return null;}
@@ -10521,20 +10728,21 @@ function storyDlg(o){ /* 대화 창: 한 장씩 넘긴다 */
  draw();}
 function storyBegin(){
  const s=storyNow();if(!s||story.on)return;story.on=true;story.cur=0;story.base=kills.demon;
- if(s.npc)nameKnownIds.add(s.npc);if(s.k==="rival")nameKnownIds.add("r"+s.idx);
+ if(s.npc&&!GANG[s.npc]&&!SFOLK[s.npc])nameKnownIds.add(s.npc);if(s.k==="rival")nameKnownIds.add("r"+s.idx);
  if(s.k==="chase"){addCrime(8,"시장의 지명수배");wanted=Math.max(wanted,s.w);sSiren();}
  updateHUD();}
 function storyDone(){
  const s=storyNow();if(!s)return;
  const oldC=s.c;story.i++;story.on=false;story.cur=0;
- if(s.r){player.money+=s.r;gainExp(20+story.i*8);sCoin();}
- const n=storyNow(),lead=n&&n.c!==oldC?"📖 <b>"+STORY_CH[n.c]+"</b><br>":"📖 ";
- toast(lead+(s.after?s.after+"<br>":"")+(s.r?"보상 +"+wonKo(s.r)+(n?"<br>":""):"")+(n?"다음: "+n.t:""),6200);
+ if(story.sn===2&&story.i>=STORY2.length){updateHUD();saveGame(true);return;}const pay=s.r&&!(story.sn===2&&story.re);
+ if(pay){player.money+=s.r;gainExp(20+story.i*8);sCoin();}
+ const n=storyNow(),lead=n&&n.c!==oldC?"📖 <b>"+storyChs()[n.c]+"</b><br>":"📖 ";
+ toast(lead+(s.after?s.after+"<br>":"")+(pay?"보상 +"+wonKo(s.r)+(n?"<br>":""):"")+(n?"다음: "+n.t:""),6200);
  storyBegin();saveGame(true);}
 function storyTalk(){
  const s=storyNow();if(!s||!s.npc)return;const w=storyWho(s.npc);
  const o={sprite:w.sprite,name:w.name,sub:w.role};
- if(s.k==="talk"){storyDlg({...o,lines:s.say,end:()=>{if(storyNow()===s)storyDone();}});return;}
+ if(s.k==="talk"){storyDlg({...o,lines:s.say,end:()=>{if(storyNow()!==s)return;const g=GANG[s.npc]||SFOLK[s.npc];if(g)nameKnownIds.add(g.id||s.npc);storyDone();}});return;}
  const ask=(line)=>storyDlg({...o,lines:line,btns:[["prosecutor","나, 검사 강무진"],["judge","판사 정태성"],["lawyer","변호사 윤세아"],["lawyer2","변호사 서정혁"]].map(([id,t])=>({t,fn:()=>{
    if(storyNow()!==s)return;
    if(id==="lawyer2"){storyDlg({...o,lines:["서정혁… 최고 로펌 대표. 법정에 드나들고, 죄를 묻지도 벌을 주지도 않고, 제일 비싼 사람.","맞습니다. 전부 들어맞아요. 가서 직접 물어보세요."],end:()=>{if(storyNow()===s)storyDone();}});return;}
@@ -10577,24 +10785,30 @@ const SIDE={
  youngsoo:{n:"조용한 산책길",k:"drunk",c:2,r:1000000,say:"취객들이 병을 던져서 산책을 못 하겠어요. 말려 주실래요?",end:"이제 물소리가 들리네요."},
  harin:{n:"번개 배달",k:"run",car:true,pts:[[5905,3000],[6805,3500],[6805,1500],[5905,900]],f:1,r:2000000,say:"배달이 네 건 밀렸어요! <b>차를 타고</b> 시간 안에 네 곳을 돌아 주세요.",end:"배달 별점 다섯 개! 저랑 일하실래요?"},
  yuna:{n:"주인공의 등장",k:"super",c:1,r:3000000,say:"오디션에 슈퍼카를 타고 내리면 멋질 텐데… 한 대만 몰고 와 줄래요?",end:"꺄, 진짜 가져왔네! 합격하면 다 당신 덕분이에요."},
+ "hg-red":{n:"우리 구역 지키기",w:"한강물산 3층·순찰 중",k:"robber",c:3,r:4000000,say:"우리 구역에 강도가 세 놈이나 기어들었어. 상인들이 겁먹었거든. 같이 좀 쫓아내 줄래?",end:"고맙다! 상인회에서도 너 얘기 하더라."},
+ "hg-gold":{n:"장부 배달",w:"한강물산 2층·순찰 중",k:"run",car:true,pts:[[860,5150],[1300,2560],[4460,3480]],f:1.2,r:5000000,say:"구역 장부를 세 곳에 전해야 합니다. <b>차로</b> 시간 안에 부탁드립니다. 내용은 보지 마시고요.",end:"정확하시군요. 다음에도 부탁드리겠습니다."},
+ "hg-pink":{n:"소란스러운 골목",w:"한강물산 5층·순찰 중",k:"drunk",c:3,r:2500000,say:"취객들이 가게마다 시비를 걸고 다닌대. 우리가 나서면 무서워하니까, 네가 좀 말려 줘!",end:"역시! 소문 좋게 내 줄게."},
+ "cop-detective":{n:"비공식 수사",w:"광화문 경찰서 2층",k:"contractor",c:1,r:8000000,say:"위에서 덮은 사건이에요. 악마 계약자 한 명을 멈춰 주세요. 저는 부탁한 적 없는 걸로요.",end:"보고서엔 ‘익명의 시민’이라고 쓸게요."},
+ "cop-captain":{n:"강도 집중 단속",w:"광화문 경찰서 3층",k:"robber",c:4,r:6000000,say:"인력이 모자라네. 강도 네 놈만 잡아 주면 포상금을 올려 주지.",end:"훌륭하군. 기동대에 들어올 생각은 없나?"},
+ soldier:{n:"군부대 보급 운송",w:"군인에게 말 걸기",k:"run",car:true,pts:[[1300,1300],[5750,1300],[6350,2380]],f:1.2,r:5000000,say:"보급 차량이 고장 났습니다! <b>차로</b> 초소 세 곳에 물자를 전해 주실 수 있습니까?",end:"충성! 정말 감사합니다."},
  judge:{n:"법이 못 닿는 자",k:"contractor",c:1,r:5000000,say:"법으로는 악마 계약자를 벌할 수 없습니다. 이건… 판사가 아니라 시민으로서 부탁입니다.",end:"오늘 일은 못 본 걸로 하지요."}};
 const SIDE_ANY=[{n:"골목 쥐 잡기",k:"rat",c:4,r:400000,say:"골목에 쥐가 너무 많아요. 네 마리만 잡아 주실래요?",end:"정말 고마워요!"},{n:"강도가 무서워요",k:"robber",c:1,r:700000,say:"요 앞에 강도가 돌아다녀요. 무서워서 집에 못 가겠어요.",end:"이제 집에 갈 수 있겠어요!"},{n:"술 취한 사람",k:"drunk",c:1,r:500000,say:"저 취객 좀 말려 주세요. 아까부터 시비를 걸어요.",end:"휴, 살았다. 감사합니다."}];
 function sideFor(c){return c.npcId?SIDE[c.npcId]||null:(c.sideQ===undefined&&(c.sideQ=Math.random()<0.45?pick(SIDE_ANY):null),c.sideQ);}
 function openSidePanel(c,q){
- const key=c.npcId||"any",wait=Math.ceil((sideCool[key]||0)-timeNow),dlg=(lines,btns)=>storyDlg({sprite:c.sprite||"cit0",name:showName(c),sub:"퀘스트 · "+q.n,lines:[lines],btns});
+ const key=c.npcId||(c.soldier?"soldier":"any"),wait=Math.ceil((sideCool[key]||0)-timeNow),dlg=(lines,btns)=>storyDlg({sprite:c.sprite||"cit0",name:showName(c),sub:"퀘스트 · "+q.n,lines:[lines],btns});
  if(side)return dlg("지금 하는 일부터 끝내고 와 주세요. (진행 중: "+side.n+")",[{t:"알겠어",fn:closePanel}]);
  if(wait>0)return dlg("지금은 괜찮아요. 나중에 또 부탁할게요!",[{t:"알겠어",fn:closePanel}]);
  dlg(q.say+"<br><br>📜 "+SIDE_KIND[q.k](q.c||q.pts.length)+"<br>💰 보상 "+wonKo(q.r),[{t:"✅ 맡는다",fn:()=>{closePanel();sideStart(c,q,key);}},{t:"다음에",fn:closePanel}]);}
 function sideStart(c,q,key){
  side={key,n:q.n,k:q.k,c:q.c||q.pts.length,cur:0,r:q.r,end:q.end,who:showName(c),npc:c.npcId||null,help:0};
- if(q.k==="run"){let x=player.x,y=player.y,len=0;
+ if(q.k==="run"){let x=player.x,y=player.y,len=0;if(inInterior){x=3700;y=5690;len=1500;} /* 건물 안에서 받으면 나가는 시간도 준다 */
   side.pts=q.pts.map(p=>{const o=q.car?nearestRoadPoint(p[0],p[1]):{x:p[0],y:p[1]};if(!q.car)collide(o,16);len+=Math.abs(o.x-x)+Math.abs(o.y-y);x=o.x;y=o.y;return[Math.round(o.x),Math.round(o.y)];});
   side.car=!!q.car;side.t=Math.round(len/(q.car?165:PLAYER_RUN)*q.f+12);}
  toast("📜 <b>퀘스트: "+q.n+"</b><br>"+SIDE_KIND[q.k](side.c)+(side.t?" · 제한 시간 "+side.t+"초":""),4200);beep(784,.12,"triangle",.05);updateHUD();}
 function sideHit(){
  if(!side)return;side.cur++;
  if(side.cur<side.c){floater(player.x,player.y-118,"📜 "+side.cur+"/"+side.c,"#ffd60a");sCoin();updateHUD();return;}
- const q=side;side=null;sideCool[q.key]=timeNow+(q.key==="any"?45:420);
+ const q=side;side=null;story.q=(story.q||0)+1;sideCool[q.key]=timeNow+(q.key==="any"?45:420);
  player.money+=q.r;gainExp(35+Math.round(q.r/80000));sCoin();burst(player.x,player.y-34,"#ffd60a",44,280);
  toast("📜 <b>퀘스트 완료: "+q.n+"</b><br>"+q.who+": “"+q.end+"”<br>보상 +"+wonKo(q.r),5200);updateHUD();saveGame(true);}
 function sideFail(why){if(!side)return;const q=side;side=null;sideCool[q.key]=timeNow+20;toast("📜 <b>"+q.n+"</b> 실패 — "+why+"<br>다시 부탁받을 수 있다",3600);updateHUD();}
@@ -10625,7 +10839,7 @@ function verdictFind(q,age){
  const m=q.match(/\d+/);if(m){age=age||+m[0];q=q.replace(/[(]?\s*\d+\s*(세|살)?\s*[)]?/g,"");} /* "김지안 34"처럼 한 칸에 적어도 된다 */
  q=q.replace(/\s+/g,"").replace(/^(판사|검사|변호사|서울시장|경찰청장|강력계형사|기동대장|특공대장|특공대원)|(할머니|씨|님)$/g,"");if(!q)return null;
  if(q==="강태호"){const c=chiefTarget();return c&&(!age||ageOf(c)===age)?c:null;}
- return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"))
+ return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"&&(!e._st||e._st==="foe")))
   .filter(e=>!e.dead&&!isThrall(e)&&realName(e)===q&&(!age||ageOf(e)===age)).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;}
 function verdictKnown(){return citizens.concat(police,enemies,chiefTarget()||[]).filter(e=>!e.dead&&!isThrall(e)&&!e.mtype?.animal&&nameKnown(e)).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,12);}
 function openVerdict(skill){
@@ -10657,7 +10871,7 @@ function bookTick(dt){
  const nm=escHtml(trueName(e)),fx=why&&VERDICT_FX.find(f=>f[0].test(why))||(why?["","💀","#e2e8f0",[90,.5,"sawtooth"]]:["","💔","#ff4d6d",[60,.7,"sine"]]);
  rings.push({x:e.x,y:e.y,r:10,max:130,t:0,col:fx[2]});burst(e.x,e.y-30,fx[2],50,300);floater(e.x,e.y-118,fx[1]+" "+(why||"심장마비"),fx[2]);beep(fx[3][0],fx[3][1],fx[3][2],.06);
  if(e.kind==="contractor"||gangHasMeph(e)){ /* 악마가 지켜 준다: 죽지는 않고 크게 다친다 */
-  const cut=Math.min(e.hp-1,e.maxhp*(e.mayor?.2:.5));e.hp-=cut;e.hurtT=.4;e._playerHitT=timeNow;e.aggro=true;if(e.sub==="gang"){gangReveal(e);gangRage(e,player);}else if(e.sub==="guard")guardRage(player);else e.goal="fight";
+  const cut=Math.min(e.hp-1,e.maxhp*(e.mayor?.2:.5));e.hp-=cut;e.hurtT=.4;e._playerHitT=timeNow;e.aggro=true;if(e.sub==="gang"){gangReveal(e);gangRage(e,player);}else if(e.sub==="guard"&&!e._st)guardRage(player);else e.goal="fight";
   toast("🖋 "+nm+"의 악마가 죽음을 막아섰다! 대신 체력 "+Math.round(cut)+"을 잃었다",4200);
  }else{
   if(e.virtual){copDead[e.npcId]=Date.now()+COP_REST;interiorNPCs.forEach(n=>{if(n.npcId===e.npcId)n.dead=true;});}
@@ -10691,13 +10905,13 @@ function doRevive(g){
 
 /* ===== 화면 표시 ===== */
 function storyTick(dt){
- checkObjective();tickNamedCops(dt);const s=storyNow();
+ checkObjective();tickNamedCops(dt);stTick(dt);const s=storyNow();
  if(s&&story.on&&s.k==="chase"&&!player.jailed&&!player.dead){if(wanted>0)story.cur+=dt;if(story.cur>=s.n||wanted<=0)storyDone();}
- else if(s&&s.k==="rival"||s&&s.k==="mayor"){const e=enemies.find(e=>e.rival&&e.dead&&(s.k==="mayor"?e.mayor:!e.mayor&&e.rivalIdx===s.idx));if(e&&e.defeatedUntil>Date.now()&&!story.hold){story.hold=true;setTimeout(()=>{story.hold=false;if(storyNow()===s)e.defeatedUntil=0;},4000);}
+ else if(story.sn!==2&&(s&&s.k==="rival"||s&&s.k==="mayor")){const e=enemies.find(e=>e.rival&&e.dead&&(s.k==="mayor"?e.mayor:!e.mayor&&e.rivalIdx===s.idx));if(e&&e.defeatedUntil>Date.now()&&!story.hold){story.hold=true;setTimeout(()=>{story.hold=false;if(storyNow()===s)e.defeatedUntil=0;},4000);}
   if(s.k==="mayor"&&!story.met){const m=getMayor();if(m&&dist(m,player)<430&&!player.inCar&&!player.dead&&!player.jailed&&$("uiPanel").style.display!=="flex"){story.met=true;
    storyDlg({sprite:m.sprite,name:"서울시장 한태석",sub:"👑 최종 보스 · 검은 명부의 주인",lines:["네가 "+escHtml(displayName())+"인가. 보고는 많이 받았지.","이 도시는 이름으로 움직여. 천만 개의 이름, 전부 내 책 안에 있다.","마지막 한 줄이 비었군. <b>네 이름</b>으로 채워 주지."],end:()=>{m._playerHitT=timeNow;m.goal="fight";m.aggro=true;}});}}}
  else if(s&&s.k==="final"){story.ft=(story.ft||0)+dt;if(story.ft>4&&!player.dead&&!player.jailed&&$("uiPanel").style.display!=="flex"){story.ft=-8;storyFinal();}}
- sideTick(dt);bookTick(dt);
+ sideTick(dt);bookTick(dt);lifeTick(dt);
  story.hud=(story.hud||0)-dt;if(story.hud<=0){story.hud=.5;updateHUD();}
  const m=getMayor(),bb=$("bossBar"),show=!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
  if(bb._on!==show){bb._on=show;bb.style.display=show?"block":"none";}
@@ -10705,13 +10919,14 @@ function storyTick(dt){
 function spotTxt(s){return s?"["+devilWay(s.x,s.y)+" "+Math.round(Math.hypot(s.x-player.x,s.y-player.y)/10)+"m] ":"";}
 function storyHud(){
  const s=storyNow(),nav=(w,p)=>p?" <button type='button' class='dgQuit' data-nav='"+w+"'>길안내</button>":"";let out="";
- if(s){const p=storySpot();out="📖 "+spotTxt(p)+s.t+(s.n?" <b>"+Math.min(s.n,Math.floor(story.cur))+"/"+s.n+(s.k==="chase"?"초":"")+"</b>":"")+
+ if(s){const p=storySpot();out="📖 "+spotTxt(p)+s.t+(s.n?" <b>"+Math.min(s.n,Math.floor(story.cur))+"/"+s.n+(s.k==="chase"||s.k==="hold"?"초":"")+"</b>":"")+
    (s.npc&&!p&&!inInterior&&!inStation?" <button type='button' class='dgQuit' data-nav='call'>📞 전화로 듣기</button>":nav("story",p));}
- else out="📖 「검은 명부」 끝 — 자유롭게 살아가라"+"";
+ else out=story.sn===2?"📖 시즌 2 끝 — 자유롭게 살아가라":"📖 「검은 명부」 끝 <button type='button' class='dgQuit' data-nav='s2'>시즌 2 시작</button>";
+ out+=lifeHud();
  if(side){const p=sideSpot();out+="<br>📜 "+(side.t!==undefined?"⏱"+Math.ceil(side.t)+"초 ":"")+spotTxt(p)+SIDE_KIND[side.k](side.c)+" <b>"+side.cur+"/"+side.c+"</b>"+nav("side",side.t===undefined?p:null)+" <button type='button' class='dgQuit' data-nav='quit'>그만두기</button>";}
  return out;}
 function storyNav(w){
- if(w==="call"){storyTalk();return;}
+ if(w==="call"){storyTalk();return;}if(w==="s2"){storySwitch(2);return;}
  if(w==="quit"){if(side)sideFail("그만뒀다");return;}
  const p=w==="side"?sideSpot():storySpot();if(p)startAutoNav({x:p.x,y:p.y+(p.flag?0:44),label:w==="side"?side.n:p.rival?trueName(p):p.npcName||"목적지"});}
 function drawStoryMarks(){
@@ -10720,15 +10935,18 @@ function drawStoryMarks(){
   const x=snapB(s.x),y=snapB(s.y-(s.flag?60:s.rival?152:126)+Math.sin(timeNow*5)*4);
   ["kkkkk","kccck","kccck","kccck","kccck","kkkkk","kccck","kkkkk"].forEach((row,j)=>{for(let i=0;i<5;i++)px(ctx,x+(i-2.5)*BLOCK*2,y+(j-7)*BLOCK*2,BLOCK*2+.15,BLOCK*2+.15,row[i]==="k"?"#1a1424":col);});});}
 function openQuestPanel(){
- const s=storyNow(),ch=s?s.c:STORY_CH.length,near=Object.keys(SIDE).map(id=>({id,q:SIDE[id],w:storyWho(id),c:storyNpc(id)}));
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📖 스토리 · 퀘스트</h2>'+
-  '<div class="gradeTitle" style="color:#ffd60a">1번 스토리 「검은 명부」 '+Math.round(story.i/STORY.length*100)+'%</div><div class="sk" style="text-align:left">'+
-  STORY_CH.map((n,i)=>i<ch?"✅ "+n:i===ch?"▶ <b>"+n+"</b><br>　"+s.t:"🔒 "+n.split(" · ")[0]+" · ???").join("<br>")+'</div>'+
+ const s=storyNow(),ch=s?s.c:storyChs().length,near=Object.keys(SIDE).map(id=>({id,q:SIDE[id],w:storyWho(id),c:storyNpc(id)}));
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📖 스토리 · 퀘스트</h2>'+lifeHtml()+
+  '<div class="gradeTitle" style="color:#ffd60a">'+storyTitle()+' '+Math.round(story.i/storyList().length*100)+'%</div><div class="sk" style="text-align:left">'+
+  storyChs().map((n,i)=>i<ch?"✅ "+n:i===ch?"▶ <b>"+n+"</b><br>　"+s.t:"🔒 "+n.split(" · ")[0]+" · ???").join("<br>")+'</div>'+
   (s&&(storySpot()||s.npc)?'<button class="dBtn gold" id="stGo">'+(storySpot()?"🧭 스토리 장소로 길안내":"📞 전화로 듣기")+'</button>':"")+
+  '<button class="dBtn" id="stSw">'+(story.sn===2?"📖 1번 스토리 「검은 명부」 보기":"🏴 시즌 2 「세 개의 깃발」 하기")+'</button>'+(story.sn===2&&!s||story.e2&&story.sn===2&&!story.re?'<button class="dBtn gold" id="stRe">🔁 다른 편으로 다시 하기 ('+Object.keys(story.sd||{}).length+'/3 결말)</button>':"")+
   (story.end==="keep"?'<button class="dBtn gold" id="stBook">📕 검은 명부 펼치기 · 수사 '+Math.round(story.sus||0)+'%</button>':"")+
+  '<div class="gradeTitle" style="color:#ff9a9a">🏴 서울의 세력</div><div class="dgrid"><button class="dBtn" data-org="gang">🚩 한강파 조직도</button><button class="dBtn" data-org="cop">🚔 시장·경찰 조직도</button><button class="dBtn" data-org="army">🪖 군부대 조직도</button></div>'+
   '<div class="gradeTitle" style="color:#7dd3fc">2번 퀘스트</div><div class="sk">'+(side?"진행 중: <b>"+side.n+"</b> "+side.cur+"/"+side.c:"사람에게 말을 걸고 <b>도울 일 있나요?</b>를 누르면 받는다. 거리의 시민도 부탁할 때가 있다.")+'</div><div class="dgrid">'+
-  near.map(({id,q,w,c})=>'<div class="dcell"><b>'+q.n+'</b><div class="sk">'+w.role+'<br>'+SIDE_KIND[q.k](q.c||q.pts.length)+'<br>💰 '+wonKo(q.r)+'</div><button class="dBtn" data-qn="'+id+'" '+(c&&!side?"":"disabled")+'>'+(c?"🧭 "+Math.round(dist(c,player)/10)+"m":"지금 없음")+'</button></div>').join("")+'</div>');
+  near.map(({id,q,w,c})=>'<div class="dcell"><b>'+q.n+'</b><div class="sk">'+w.role+'<br>'+SIDE_KIND[q.k](q.c||q.pts.length)+'<br>💰 '+wonKo(q.r)+'</div><button class="dBtn" data-qn="'+id+'" '+(c&&!side?"":"disabled")+'>'+(c?"🧭 "+Math.round(dist(c,player)/10)+"m":q.w||"지금 없음")+'</button></div>').join("")+'</div>');
  $("uiClose").onclick=closePanel;if($("stBook"))$("stBook").onclick=()=>openVerdict(false);
+ $("uiCard").querySelectorAll("[data-org]").forEach(b=>b.onclick=()=>openOrg(b.dataset.org));$("stSw").onclick=()=>{closePanel();storySwitch(story.sn===2?1:2);};if($("stRe"))$("stRe").onclick=()=>{closePanel();storyReplay();};
  if($("stGo"))$("stGo").onclick=()=>{if(storySpot())storyNav("story");else storyTalk();};
  $("uiCard").querySelectorAll("[data-qn]").forEach(b=>b.onclick=()=>{const c=storyNpc(b.dataset.qn);if(c)startAutoNav({x:c.x,y:c.y+44,label:SIDE[b.dataset.qn].n});});
 }
@@ -11284,7 +11502,7 @@ function thrallTalk(e,txt){return isThrall(e)?pick(["👑 끝까지 따르겠습
 function thrallCandidate(x,y,r){ /* 동그라미 중심에서 가장 가까운 한 명. 악마 계약자는 제외 */
  let best=null,bd=r;
  [citizens,police,enemies].forEach(list=>list.forEach(e=>{
-   if(e.dead||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
+   if(e.dead||e._st||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
    const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e;}}));
  return best;}
 function uniqueCastFail(d){ /* 고유 스킬을 지금 쓸 수 없는 이유 (쓸 수 있으면 빈 글자) */
@@ -12628,8 +12846,8 @@ function nearestInteract(){
  if(player.inCar)return{label:player.inCar.kind==="tank"?"E 🛡 탱크에서 내리기":"E 차에서 내리기",
    x:player.x,y:player.y-30,fn:exitCar};
  {const dv=devilTouch();if(dv)return dv;}
- {const s=storyNow(),c=s&&s.npc&&storyNpc(s.npc);if(c&&dist(c,player)<84)return{label:"E 📖 "+trueName(c)+"에게 말 걸기 (스토리)",x:c.x,y:c.y,by:c.y-150,fn:storyTalk};}
- {const g=enemies.find(e=>gangCalm(e)&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,player)<62);
+ {const s=storyNow(),c=s&&s.npc&&storyNpc(s.npc);if(c&&dist(c,player)<84)return{label:"E 📖 "+showName(c)+"에게 말 걸기 (스토리)",x:c.x,y:c.y,by:c.y-150,fn:storyTalk};}
+ {const g=enemies.find(e=>gangCalm(e)&&e._st!=="gone"&&!(e._st==="ally"&&(e._foe||stBusy()&&storyNow().k==="mayor"))&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,player)<62);
   if(g)return{label:"E 💬 "+(nameKnown(g)?trueName(g):g.title)+"에게 말 걸기",x:g.x,y:g.y,fn:()=>openGangPanel(g)};}
  for(const cl of CIRCLES){if(contracted.has(cl.d.no))continue;
    if(Math.hypot(cl.x-player.x,cl.y-player.y)<66){
@@ -13914,7 +14132,7 @@ function update(dt){
          walk:rand(0,6),blink:3,wait:999,tx:620,ty:400,clerk:false,
          role:soldierIn?"군인":"경찰관",hostileKind:soldierIn?"soldier":"police",
          hp:soldierIn?300:160,maxhp:soldierIn?300:160,dead:false,hurtT:0,attackT:0,
-         cool:rand(.4,1),charmedT:0,panic:0,sprite:"pol"+irand(0,1),spriteH:68,
+         cool:rand(.4,1),charmedT:0,panic:0,sprite:soldierIn?"army-maj":"pol"+irand(0,1),spriteH:68,
          look:soldierIn?5:0,acc:soldierIn?"cap":null,accCol:"#4a5d3a",
          pal:{hair:"#1c2b4a",hairD:"#101c30",style:"cap",jacket:"#24406e",shirt:"#9fc3e8",pants:"#1c2b4a",shoes:"#111",skin:"#ffd9b3"}};
        n.aiState="search";n.sawChase=true;n.pursuit=true;
@@ -16800,6 +17018,13 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"시즌 2 「세 개의 깃발」",items:[
+  "한강파 · 시장과 경찰 · 악마 계약자 · 군부대 · 연쇄 살인마가 얽힌 새 이야기 5장. 메뉴 📖 스토리·퀘스트에서 바로 시작한다.",
+  "마지막에 한강파 · 경찰 · 군부대 가운데 한 편을 고르고, 그 편과 함께 싸운다. 결말 세 가지와 보상이 다르다.",
+  "게임의 목표와 성장 6단계가 생겼다. 처음 시작하면 무슨 게임인지 알려 주고, 다음에 할 일이 늘 보인다.",
+  "군인과 특수부대가 경찰 옷이 아니라 군복을 입는다.",
+  "한강파·경찰·군인이 맡기는 퀘스트 6개, 시장·경찰 조직도와 군부대 조직도가 생겼다.",
+  "끝낸 뒤에는 다른 편으로 다시 할 수 있다. 1번 스토리 진행은 따로 남는다."]},
  {date:"2026-12-26",title:"한강파 등장 · 모든 캐릭터 그림 점검",items:[
   "서울시장 한태석이 새 모습으로 바뀌었다.",
   "서울시장에게 전투등급 7단계 경호원 두 명이 생겼다. 곁에 있는 동안 시장은 거의 다치지 않는다.",
@@ -17678,7 +17903,7 @@ function makeInteriorNPCs(kind,desc){
  const bossCop=(id,x,y)=>{const d=NAMED_COPS[id];if(!copReady(id))return null;
   return Object.assign(mk(x,y,{role:d.title,hostileKind:"chief",hp:d.hp,sprite:copSprite(id),look:0,acc:null,stay:true}),{npcId:id,npcName:d.name,age:d.age,title:d.title,bossDmg:d.melee});};
  const soldier=(x,y)=>mk(x,y,{role:"군인",hostileKind:"soldier",hp:300,
-   sprite:"pol"+irand(0,1),look:5,acc:"cap",accCol:"#4a5d3a",stay:true});
+   sprite:"army-maj",look:5,acc:"cap",accCol:"#4a5d3a",stay:true});
  const guest=(x,y,role)=>mk(x,y,{role:role||"손님"});
  if(desc.golden){
    if(floor>=9)return;
@@ -17721,11 +17946,11 @@ function makeInteriorNPCs(kind,desc){
  if(kind==="army"){
    const srow=(y,n,x0,x1,sf)=>{for(let i=0;i<n;i++){
      const x=n===1?620:x0+(x1-x0)*i/(n-1);
-     if(sf)mk(x,y,{role:"군 특수부대",hostileKind:"soldier",hp:520,sprite:"pol1",look:5,acc:"cap",accCol:"#2c3320",stay:true});
+     if(sf)mk(x,y,{role:"군 특수부대",hostileKind:"soldier",hp:520,sprite:"army-sf",look:5,acc:"cap",accCol:"#2c3320",stay:true});
      else soldier(x,y);}};
    if(floor===1){srow(330,4,300,940);srow(490,4,300,940);
-     const c=mk(620,266,{role:"위병",hostileKind:"soldier",hp:300,sprite:"pol0",look:5,acc:"cap",accCol:"#4a5d3a",stay:true});c.clerk=true;}
-   else if(floor===2){mk(620,250,{role:"부대장",hostileKind:"chief",hp:380,sprite:"pol0",look:5,acc:"cap",accCol:"#3a4428",stay:true});
+     const c=mk(620,266,{role:"위병",hostileKind:"soldier",hp:300,sprite:"army-maj",look:5,acc:"cap",accCol:"#4a5d3a",stay:true});c.clerk=true;}
+   else if(floor===2){mk(620,250,{role:"부대장",hostileKind:"chief",hp:380,sprite:"army-maj",look:5,acc:"cap",accCol:"#3a4428",stay:true});
      srow(400,3,380,860);srow(530,3,380,860);}
    else{srow(340,3,360,880,true);srow(500,3,360,880,true);}
    return;}
@@ -21607,7 +21832,7 @@ function capEntities(){
  const enemyCap=mob?44:64;
  let aliveEnemies=enemies.filter(e=>!e.rival);
  if(aliveEnemies.length>enemyCap){
-  const removable=aliveEnemies.filter(e=>!e.aggro&&!(e.charmedT>0)&&!e.owner&&
+  const removable=aliveEnemies.filter(e=>!e.aggro&&!e._st&&!(e.charmedT>0)&&!e.owner&&
     Math.hypot(e.x-player.x,e.y-player.y)>1400).sort(far);
   const drop=new Set(removable.slice(0,aliveEnemies.length-enemyCap));
   if(drop.size)enemies=enemies.filter(e=>!drop.has(e));}
@@ -21768,12 +21993,12 @@ $("startBtn").onclick=()=>{
    $("confirmNew").scrollIntoView({behavior:"smooth",block:"center"});
    beep(330,.16,"triangle",.05);return;
  }
- startNewGame();
+ startNewGame();showIntro();
 };
 $("confirmNo").onclick=()=>{$("confirmNew").style.display="none";};
 $("confirmYes").onclick=()=>{
  deleteSave();$("confirmNew").style.display="none";
- startNewGame();
+ startNewGame();showIntro();
 };
 $("continueBtn").onclick=()=>{
  const d=loadSaveData();
@@ -21884,7 +22109,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-47";
+const BUILD="20261226-48";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
