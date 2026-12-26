@@ -5456,6 +5456,14 @@ function drawPunchArm(c,S,E,F,pal,skin,big){
      else q=!up?col.l:!dn?col.d:col.m;}
    if(q){_armCx.fillStyle=q;_armCx.fillRect(i-a0,j-b0,1,1);}}
  const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(_armCv,a0*B,b0*B,aw*B,ah*B);c.imageSmoothingEnabled=sm;}
+/* 주먹만 툭 던진다: 5×5칸 둥근 주먹 + 뒤로 짧은 바람 줄 */
+const FIST=["_ooo_","olmmo","ommmo","ommdo","_ooo_"];
+function drawFist(c,x,y,ux,uy,skin,streak){
+ const B=BLOCK,col={o:[skin[0]*.62,skin[1]*.36,skin[2]*.34],m:skin,l:skin.map(v=>Math.min(255,v+16)),d:[skin[0]*.96,skin[1]*.76,skin[2]*.66]};
+ if(streak>0){const a0=c.globalAlpha;[-1.5,0,1.5].forEach((o,i)=>{for(let q=0;q<(i===1?6:4);q++){c.globalAlpha=a0*streak*(.75-q*.11);
+   px(c,x-ux*(5.5+q*B)-uy*o*B-B/2,y-uy*(5.5+q*B)+ux*o*B-B/2,B,B,"#ffffff");}});c.globalAlpha=a0;}
+ const X=snapB(x-2.5*B),Y=snapB(y-2.5*B);
+ FIST.forEach((row,j)=>{for(let i=0;i<5;i++){const k=row[i];if(k!=="_"){c.fillStyle="rgb("+col[k].map(Math.round).join(",")+")";c.fillRect(X+i*B,Y+j*B,B,B);}}});}
 function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  const A=atkPhase(pr,combo),ease=t=>t*t*(3-2*t),k=height/82,ch=CHARS[selChar];
  const fx=Math.cos(face),fy=Math.sin(face),flip=sheetFlip(dir)?-1:1,side=dirSide(dir),back=dirBack(dir)||dir==="backL"||dir==="backR",diag=!side&&dir!=="front"&&dir!=="back";
@@ -5467,9 +5475,9 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  if(A.ph===0)wind=ease(A.t);
  else if(A.ph===1){ext=ease(Math.min(1,A.t*1.25));wind=1-ext;}
  else{const t=clamp((A.t-.28)/.72,0,1);ext=1-ease(t);}
- const show=ext>.3; /* 치는 순간에만 팔을 뻗고, 앞뒤로는 원래 그림 그대로 둔다 */
+ const show=A.ph===1?ext>.3:A.ph===2&&A.t<.32; /* 치는 순간에만 주먹이 나가고, 앞뒤로는 원래 그림 그대로 둔다 */
  const lightTop=hexRgb(ch.jacket)[0]>150; /* 밝은 옷은 뒤쪽 팔이 몸에 가려 지울 게 없다 */
- const P=punchBase(img,!show||(side&&far)||lightTop?(arm?arm*flip*9:9):arm*flip,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
+ const P=punchBase(img,arm?arm*flip*9:9,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
  /* 몸 기울이기 */
  const lean=(side?1:diag?.7:0)*sx*(ext*5-wind*2),hip=Math.round(h*.745);
  if(_ppCv.width!==W2||_ppCv.height!==h){_ppCv.width=W2;_ppCv.height=h;}
@@ -5483,23 +5491,20 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  /* 어깨·주먹 위치 (발밑이 0,0) */
  const shY=top+h*(side||back?.575:.545)*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
  const S={x:(side?-sx*1.5*k+(far?sx*2*k:0):(edge-arm*(side?5:diag&&!back?10:9))*unit)+leanAt(shY),y:shY};
- /* 팔은 늘어나지 않는다: 위팔·아래팔 길이가 늘 같고, 주먹은 그 길이 안에서만 움직인다 */
+ /* 주먹은 팔 길이 안에서만 나간다 */
  const UP=9*k,LO=9*k,LEN=(UP+LO)*.98;
  let tip; /* 다 뻗었을 때 주먹 */
  if(side)tip={x:S.x+sx*LEN,y:S.y+1*k};
- else if(diag)tip={x:S.x+sx*LEN*.90,y:S.y+(back?-.34:.50)*LEN};
+ else if(diag)tip={x:sx*(far?17:15)*k,y:S.y+(back?-.30:.50)*LEN};
  else if(back)tip={x:S.x+arm*3*k,y:S.y-11*k};
- else tip={x:S.x*.45,y:S.y+11*k};
- const pull=side?{x:S.x+sx*1*k,y:S.y+9*k}:{x:S.x+(diag?sx*1:arm*2)*k,y:S.y+10*k}; /* 옆구리에서 준비 */
+ else tip={x:S.x*.6,y:S.y+8.5*k};
+ const pull=side?{x:S.x+sx*1*k,y:S.y+9*k}:diag?{x:sx*3*k,y:S.y+(back?3:4)*k}:{x:tip.x,y:S.y+(back?3:-3)*k}; /* 가슴 앞에서 나간다 */
  const rest={x:S.x+(side?sx*1.5:arm*1.5)*k,y:S.y+16*k};
  const from=A.ph===0?rest:A.ph===1?pull:rest,to=A.ph===0?pull:tip,q=A.ph===0?wind:ext;
  let Fp={x:from.x+(to.x-from.x)*q,y:from.y+(to.y-from.y)*q};
- {const d=Math.hypot(Fp.x-S.x,Fp.y-S.y);if(d>LEN)Fp={x:S.x+(Fp.x-S.x)/d*LEN,y:S.y+(Fp.y-S.y)/d*LEN};}
- const dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.max(1,Math.hypot(dx,dy)),hh=Math.sqrt(Math.max(0,UP*UP-D*D/4))*(side?.6:diag?.3:.12);
- const bend=side||diag?-sx:arm;let nx=-dy/D,ny=dx/D;if(nx*bend+ny*.35<0){nx=-nx;ny=-ny;}
- const E={x:S.x+dx/2+nx*hh,y:S.y+dy/2+ny*hh};
- const armDraw=()=>{
-   drawPunchArm(c,S,E,Fp,P.pal,artSkin(img,hexRgb(ch.skin)),!back&&!side);};
+ {const d=Math.hypot(Fp.x-S.x,Fp.y-S.y);if(side&&d>LEN)Fp={x:S.x+(Fp.x-S.x)/d*LEN,y:S.y+(Fp.y-S.y)/d*LEN};}
+ const armDraw=()=>{const m=Math.hypot(tip.x-pull.x,tip.y-pull.y)||1;
+   drawFist(c,Fp.x,Fp.y,(tip.x-pull.x)/m,(tip.y-pull.y)/m,artSkin(img,hexRgb(ch.skin)),A.ph===1?1:A.t<.35?1-A.t/.35:0);};
  if(show&&behind)armDraw();
  c.save();c.scale(flip,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
  const amp=(side?.7:diag?.6:0)*ext;
@@ -15101,7 +15106,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
 const CHANGELOG=[
  {date:"2026-12-26",title:"더 부드럽게 · 새 주먹 공격",items:[
   "거리의 건물, 시민 걸음, 길 찾기를 가볍게 해서 게임이 전체적으로 덜 끊긴다.",
-  "주먹 공격을 새로 만들었다. 팔이 늘어나지 않고 짧고 곧게 좌우로 번갈아 친다."]},
+  "주먹 공격을 새로 만들었다. 팔이 늘어나지 않고 주먹만 빠르게 툭툭 나간다."]},
  {date:"2026-12-26",title:"골든캐슬 1층 카페",items:[
   "1층 카페를 새로 꾸몄다. 계산대에서 커피, 진열대에서 빵과 케이크를 먹고, 소파와 식탁 다섯 자리에 앉을 수 있다. 손님들도 자리에 앉아 있고, 시민이 알바로 일한다.",
   "계산대에는 커피를 든 카페 주인이 있다.",
@@ -19870,7 +19875,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-23";
+const BUILD="20261226-24";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
