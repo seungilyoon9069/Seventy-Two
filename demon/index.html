@@ -5893,8 +5893,9 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){
 function drawSitFront(f){ /* 앉은 사람 앞을 가리는 식탁·등받이를 방 그림에서 다시 그린다 */
  const R=roomMap(),rm=R&&pixelRoom(R.img);if(!rm)return;
  const k=roomK(R),s=rm.width*k/roomW(R),x=f[0]*k,y=f[1]*k,w=(f[2]-f[0])*k,h=(f[3]-f[1])*k,nf=nightFactor();
-     ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(rm,f[0]*s,f[1]*s,(f[2]-f[0])*s,(f[3]-f[1])*s,x,y,w,h);
-     if(nf>.05){ctx.globalAlpha=nf*.13;px(ctx,x,y,w,h,"#101a44");}ctx.restore();
+     ctx.save();if(f.length>4){ctx.beginPath();ctx.moveTo(x,y+f[4]*k);ctx.lineTo(x+w,y+f[5]*k);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.clip();} /* 비스듬한 등받이 */
+     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(rm,f[0]*s,f[1]*s,(f[2]-f[0])*s,(f[3]-f[1])*s,x,y,w,h);
+     if(R.seats&&cineT>=0)filmGlow(x,y,w,h);if(nf>.05){ctx.globalAlpha=nf*.13;px(ctx,x,y,w,h,"#101a44");}ctx.restore();
 }
 function drawPlayerSit(){
  const p=player.pose,mv=p.prog<.5;
@@ -15797,7 +15798,7 @@ function updateCityEnemy(e,d,t,dt){
  let tx=clamp(player.x+clamp(velX*(player.inCar?0.28:0.20),-115,115),VW/ZOOM/2,MW-VW/ZOOM/2);
  let ty=clamp(player.y+(player.inCar?clamp(velY*0.3,-140,140):clamp(velY*0.15,-82,82)),VH/ZOOM/2,MH-VH/ZOOM/2);
  if(inInterior&&inInterior.roof)ty=clamp(player.y-190,VH/ZOOM/2,Math.max(VH/ZOOM/2,MH-VH/ZOOM/2)); /* 옥상: 한강이 보이게 위를 더 본다 */
- if(filmOn()){tx=800*CTK;const h=VH/ZOOM/2;ty=Math.max(h-60,Math.min(player.y-h*.25,60+h));}
+ if(filmOn()){tx=800*CTK;const h=VH/ZOOM/2;ty=h-(VW<640?64:10)/ZOOM;}
  {const R=inInterior&&!inInterior.roof&&roomMap();if(R&&R.night&&player.y<R.nightH+90)ty=clamp(player.y-150,VH/ZOOM/2,Math.max(VH/ZOOM/2,MH-VH/ZOOM/2));} /* 베란다: 한강 쪽을 더 본다 */
  if(player.prison){const hw=VW/ZOOM/2,hh=VH/ZOOM/2; /* 감옥 그림 밖이 안 보이게. 화면이 더 크면 가운데에 둔다 */
    tx=hw*2>=PRISON.w?PRISON.x+PRISON.w/2:clamp(player.x,PRISON.x+hw,PRISON.x+PRISON.w-hw);
@@ -15833,7 +15834,7 @@ function updateCityEnemy(e,d,t,dt){
  }
  checkObjective();
  /* 운전 UI 동기화 */
- {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const k=up?VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up?"block":"none";$("wrap").classList.toggle("onRoof",up);if(up)placeDown(b);}} /* 옥상 어디서든 바로 내려가는 버튼 */
+ {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const fm=filmOn(),k=up||fm?(fm?"m":"")+VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up||fm?"block":"none";b.textContent=fm?"🎟 다른 영화 · 📺 넷플릭스":"🪜 내려가기";$("wrap").classList.toggle("onRoof",up);if(up)placeDown(b);else if(fm){const y=VH/2+(415*CTK-cam.y)*ZOOM;Object.assign(b.style,{width:"190px",height:"38px",left:(VW/2+(800*CTK-cam.x)*ZOOM-95)+"px",top:clamp(y-19,60,VH-60)+"px"});}}} /* 옥상 어디서든 바로 내려가는 버튼 */
  const driving=!!player.inCar;
  const inTank=driving&&player.inCar.kind==="tank";
  if(update._driving!==driving||update._inTank!==inTank){
@@ -17800,6 +17801,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
  {date:"2026-12-27",title:"악마 선택창 버튼 위치",items:["걸어 다닐 때 순간순간 끊기던 렉을 줄였다. 바닥은 새로 보이는 부분만 그린다.","악마가 말을 걸 때 뜨는 선택창의 버튼을 크게 떼어 놓았다. 상호작용을 누른 손가락에 거절이나 생각한다가 같이 눌리지 않는다."]},
  {date:"2026-12-27",title:"골든캐슬 5층 영화관 개편",items:["5층이 팝콘 매점이 있는 대기실과 황금 상영관으로 바뀌었다.","대기실 왼쪽 문으로 들어가 소파에 앉으면 화면이 멀어지며 스크린에서 영화가 움직인다. 영화는 세 편 중에 고른다.","영화 고르기 창에서 넷플릭스를 열 수 있다.","집 앞을 지키던 계약자 강유나가 다른 동네로 옮겼고, 계약자는 내 집 앞에서 먼저 덤비지 않는다."]},
  {date:"2026-12-27",title:"잠실 한강뷰 아파트에 한강 베란다",items:["잠실 한강뷰 아파트 안방 유리문을 나가면 한강이 한눈에 보이는 베란다가 있다. 낮과 밤 풍경이 다르고 의자에 앉아 볼 수 있다."]},
@@ -18764,7 +18766,7 @@ function makeInteriorNPCs(kind,desc){
      [[440,250],[1460,300],[640,430]].forEach(q=>{const n=guest(pX(q[0]),pX(q[1]),"손님");n.wait=rand(1,6);});
      return;}
    if(floor===5){const k=desc.hall?CTK:CLK;
-     if(desc.hall)ROOMS.theater.seats.forEach(q=>{if(Math.random()<.7)return;const n=mk(q.x*k,q.y*k,{role:"관객",stay:true,acc:null});n.face=-Math.PI/2;n.sit={face:-Math.PI/2,front:q.f};});
+     if(desc.hall)ROOMS.theater.seats.forEach(q=>{if(Math.random()<.78)return;const n=mk(q.x*k,q.y*k,{role:"관객",stay:true,acc:null});n.face=-Math.PI/2;n.sit={face:-Math.PI/2,front:q.f};});
      else{[[655,338,[590,322,722,440]],[410,300,[340,284,480,400]]].forEach(q=>{const n=mk(q[0]*k,q[1]*k,{clerk:true,stay:true,look:0,acc:null,role:"영화관 직원"});n.front=q[2];});
        [[700,760],[520,900],[1080,820],[900,1200],[1300,1180]].forEach(q=>{const n=guest(q[0]*k,q[1]*k,"관객");n.wait=rand(1,6);});}
      return;}
@@ -19404,11 +19406,13 @@ const CLK=.8,CTK=1.05;
   posts:[[[[833,668],[898,627],[966,672],[962,700],[962,925],[908,977],[833,925]],925],[[[1047,995],[1103,955],[1185,1005],[1182,1030],[1180,1290],[1130,1350],[1088,1325],[1084,1230],[1052,1200]],1290],
    [[[616,1245],[694,1185],[766,1238],[762,1260],[762,1500],[690,1580],[620,1540]],1520],[[[1421,760],[1478,722],[1550,770],[1546,800],[1546,1010],[1500,1075],[1432,1040]],1020]]};
  const row=[],A0=[318,295,277,260,243,235],A1=[395,390,385,375,365,350],B0=[445,435,420,415,400,385],B1=[555,550,545,540,530,520],C0=[612,608,606,602,602,585],C1=[738,738,738,736,730,726],
-  TA=[530,630,738,848,960,1075],TB=[550,650,755,862,975,1097],TC=[582,682,788,898,1012,1127],seats=[];
+  TA=[530,630,738,848,960,1075],TB=[550,650,755,862,975,1097],TC=[582,682,788,898,1012,1127],
+  /* 좌석 한 칸씩: 가운데 x, 등받이 윗선 y, 등받이 왼쪽 끝(x,y)·오른쪽 끝(x,y) */
+  seats=[[351,541,316,533,386,549],[316,638,296,635,337,640],[357,643,337,640,378,646],[301,750,278,747,324,754],[347,757,324,754,370,760],[286,861,262,858,310,864],[334,868,310,864,358,871],[268,974,244,971,292,977],[316,980,292,977,341,983],[260,1090,235,1087,285,1094],[310,1098,285,1094,335,1101],[465,564,441,561,490,568],[515,571,490,568,540,575],[459,668,433,666,485,671],[511,673,485,671,538,676],[451,778,423,776,479,780],[507,783,479,780,535,785],[446,890,418,888,474,892],[502,894,474,892,530,896],[433,1006,405,1003,461,1008],[489,1010,461,1008,517,1013],[423,1123,395,1121,452,1126],[481,1128,452,1126,510,1131],[643,586,617,585,670,588],[696,590,670,588,723,591],[639,686,612,685,666,688],[693,689,666,688,720,690],[634,793,606,792,662,794],[690,796,662,794,719,797],[630,906,602,905,659,907],[688,909,659,907,717,910],[624,1026,595,1025,654,1026],[683,1026,654,1026,713,1027],[618,1141,588,1140,648,1142],[678,1143,648,1142,708,1144],[906,587,880,588,932,586],[958,585,932,586,985,584],[909,687,881,688,937,686],[965,686,937,686,993,685],[911,795,883,796,939,794],[967,793,939,794,996,792],[911,909,883,910,940,908],[969,906,940,908,998,905],[916,1025,887,1026,946,1024],[976,1023,946,1024,1006,1022],[921,1145,891,1146,951,1144],[981,1143,951,1144,1012,1142],[1088,569,1063,572,1114,566],[1140,563,1114,566,1166,560],[1090,672,1063,675,1118,670],[1145,668,1118,670,1173,665],[1094,781,1067,783,1122,779],[1149,777,1122,779,1177,775],[1100,893,1071,895,1130,892],[1160,890,1130,892,1190,888],[1107,1009,1079,1010,1136,1008],[1165,1006,1136,1008,1194,1005],[1114,1128,1084,1130,1144,1125],[1174,1122,1144,1125,1204,1120],[1255,538,1224,543,1286,533],[1244,645,1224,648,1265,642],[1285,638,1265,642,1306,635],[1256,754,1234,756,1278,751],[1300,748,1278,751,1322,746],[1264,865,1240,867,1288,862],[1312,860,1288,862,1336,858],[1281,980,1257,983,1306,978],[1330,975,1306,978,1355,972],[1287,1100,1262,1103,1312,1096],[1337,1093,1312,1096,1362,1090]].map(q=>({x:q[0],y:q[1]+44,at:q[1]-14,f:[q[2],Math.min(q[3],q[5])-1,q[4],q[1]+72,q[3]-Math.min(q[3],q[5]),q[5]-Math.min(q[3],q[5])]}));
  for(let i=0;i<6;i++)[[A0,A1,TA,80],[B0,B1,TB,88],[C0,C1,TC,80]].forEach(([a,b,y,h],j)=>{const x0=a[i],x1=b[i]+(j===0?B0[i]-A1[i]:j===1?C0[i]-B1[i]:0);
-   row.push([x0,y[i]+36,x1,y[i]+h-10],[1600-x1,y[i]+36,1600-x0,y[i]+h-10]);[[x0,b[i]],[1600-b[i],1600-x0]].forEach(q=>seats.push({x:(q[0]+q[1])/2+(j<2?(q[0]<800?-22:22):28),y:y[i]+34,f:[q[0]-4,y[i]+38,q[1]+4,y[i]+h+8]}));});
+   row.push([x0,y[i]+22,x1,y[i]+h-10],[1600-x1,y[i]+22,1600-x0,y[i]+h-10]);});
  const M=a=>[...a,...a.map(q=>[1600-q[2],q[1],1600-q[0],q[3]])];
- ROOMS.theater={img:"assets/cinema-hall-v1.webp",k:CTK,w:1680,h:1680,cinema:true,seats,box:{x0:110*CTK,x1:1490*CTK,y0:380*CTK,y1:1548*CTK},door:P(CTK,800,1505),lift:P(CTK,800,1505),
+ ROOMS.theater={img:"assets/cinema-hall-v2.webp",k:CTK,w:1680,h:1680,cinema:true,seats,box:{x0:110*CTK,x1:1490*CTK,y0:380*CTK,y1:1548*CTK},door:P(CTK,800,1505),lift:P(CTK,800,1505),
   signs:[[800,1572,"▼ 대기실로 나가기"]],
   search:[[800,1450],[800,900],[230,900],[1370,900],[800,560],[500,700],[1100,920],[250,1440],[1350,1440],[480,1220],[1120,1220]].map(q=>[q[0]*CTK,q[1]*CTK]),
   solids:S(CTK,[...row,[0,0,1600,372],[385,372,1215,455],[450,455,1150,492],[600,492,1000,520],
@@ -19443,8 +19447,8 @@ function lobbyPoints(act){
 function theaterPoints(act){
  const K=CTK,R=ROOMS.theater;
  return[{x:R.door.x,y:R.door.y+18,r:66,label:"E 🚪 대기실로 나가기",fn:()=>goHall(false)},{x:800*K,y:1240*K,r:60,label:"E 🎟 영화 고르기",fn:openFilmPanel},
-  ...R.seats.filter(q=>!interiorNPCs.some(n=>n.sit&&Math.hypot(n.x-q.x*K,n.y-q.y*K)<30)).map(q=>({x:q.x*K,y:(q.y-46)*K,r:46,label:"E 🎬 앉아서 영화 보기",fn:()=>{
-    sitPose(q.x*K,q.y*K,-Math.PI/2,q.x*K,(q.y-46)*K,"소파에 앉았다");if(player.pose)player.pose.front=q.f;cineT=-1;
+  ...R.seats.filter(q=>!interiorNPCs.some(n=>n.sit&&Math.hypot(n.x-q.x*K,n.y-q.y*K)<30)).map(q=>({x:q.x*K,y:q.at*K,r:34,label:"E 🎬 앉아서 영화 보기",fn:()=>{
+    sitPose(q.x*K,q.y*K,-Math.PI/2,q.x*K,q.at*K,"소파에 앉았다");if(player.pose)player.pose.front=q.f;cineT=-1;
     if(timeNow>=(window._goldenActCool||0)){window._goldenActCool=timeNow+20;player.mp=Math.min(player.maxmp,player.mp+40);player.st=clamp((player.st||0)+10,0,100);}
     toast(FILMS[filmNo][0]+" <b>상영 시작</b> · 움직이면 일어난다",3200);updateHUD();saveGame(false);}}))];}
 function drawFilm(){ /* 스크린: 앉으면 고른 영화가 도트로 움직인다 */
@@ -19476,7 +19480,8 @@ function drawFilm(){ /* 스크린: 앉으면 고른 영화가 도트로 움직�
    if(T%6>3.4)for(let i=0;i<12;i++){const u=(T*2+i/12)%1;ctx.globalAlpha=1-u;b(dx+di*(74+u*120)-6,dy-10+u*46+Math.sin(i*5)*u*22,15,12.5,i%3?"#ff8a2a":"#ffe08a");ctx.globalAlpha=1;}
    for(let i=0;i<16;i++){const u=(T*.2+hash2(i,1))%1;ctx.globalAlpha=(1-u)*.8;b(560+hash2(i,2)*480,290-u*150,5,5,"#ffd27a");ctx.globalAlpha=1;}}
  ctx.restore();
- ctx.save();ctx.globalAlpha=.07+.03*Math.sin(timeNow*5);ctx.fillStyle=filmNo===0?"#7fa0ff":filmNo===1?"#9fb4ff":"#ffc46a";ctx.fillRect(230*K,330*K,1140*K,900*K);ctx.restore();}
+ filmGlow(230*K,330*K,1140*K,900*K);}
+function filmGlow(x,y,w,h){ctx.save();ctx.globalAlpha=.07+.03*Math.sin(timeNow*5);ctx.fillStyle=filmNo===0?"#7fa0ff":filmNo===1?"#9fb4ff":"#ffc46a";ctx.fillRect(x,y,w,h);ctx.restore();} /* 스크린 빛 */
 function drawCinemaPosts(R,drawables){ /* 대기실 기둥: 뒤로 가면 가려진다 (내 캐릭터가 뒤에 있으면 비친다) */
  const im=pixelRoom(R.img),k=R.k;if(!im)return;const s=im.width/1600;
  R.posts.forEach(([g,y])=>drawables.push({y:y*k,f:()=>{const xs=g.map(p=>p[0]),ys=g.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -22931,7 +22936,7 @@ function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, �
  const wd=Math.max(80,m.width?R-h.left:0);let x=R-wd,y=Math.max(h.bottom,m.width?m.bottom:0)+8;
  if(tb.width&&tb.height&&y<tb.bottom&&y+36>tb.top&&x+wd>tb.left&&x<tb.right){x=h.left-wd-8;y=h.top;}
  b.style.left=(x-w.left)+"px";b.style.top=(y-w.top)+"px";b.style.width=wd+"px";b.style.height=Math.round(h.height)+"px";}
-$("btnDown").onclick=()=>{if(inInterior&&inInterior.roof)goRoof(false);};
+$("btnDown").onclick=()=>{if(filmOn())openFilmPanel();else if(inInterior&&inInterior.roof)goRoof(false);};
 {let lastFireBtn=0;
  const fireBtn=e=>{e.preventDefault();const now=performance.now();
    if(now-lastFireBtn<600)return; /* pointerdown+click 중복 발사 방지 */
@@ -22979,7 +22984,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-65";
+const BUILD="20261227-66";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
