@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castle-cache-v14-20261226fix"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castle-cache-v15-20261226"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -15,7 +15,8 @@ const CORE = [
   "assets/hero1-base-20261226v6.png",
   "assets/hero1-front-sheet-20261226v6.png",
   "assets/vehicles-sheet.png",
-  "assets/lucifer-dir-sheet.png",
+  "assets/lucifer-dirs-v2.png",
+  "assets/lucifer-front-v2.png",
   "assets/fonts/fonts.css"
 ];
 
@@ -39,9 +40,11 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/version.json")) return; /* 새 버전 확인은 항상 서버에 묻는다 */
+  const isPage = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
   e.respondWith(
     caches.match(e.request).then((hit) => {
-      const net = fetch(e.request)
+      const net = fetch(e.request, isPage ? { cache: "no-cache" } : undefined) /* 페이지는 브라우저에 남은 옛 파일을 쓰지 않는다 */
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -51,7 +54,6 @@ self.addEventListener("fetch", (e) => {
         })
         .catch(() => hit);
       /* 페이지는 최신 우선(업데이트 반영), 자산은 캐시 우선 */
-      const isPage = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
       return isPage ? net.then((r) => r || hit) : (hit || net);
     })
   );
