@@ -4310,7 +4310,7 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,ART_R,true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,ART_R,true);NPC_SHEETS[n].ownWalk=true;});
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png"+ART_R);
 Object.keys(NPC_SHEETS).forEach(n=>{const s=NPC_SHEETS[n];["front","back","side","frontR","backR","altL","altR"].forEach(k=>{if(s[k]){if(s.ownWalk)s[k]._nine=true;else if(s.partWalk)s[k]._one=true;}});});
@@ -9156,7 +9156,7 @@ const GANG_ZONES=[["한강공원",3700,5690],["서울역",860,5150],["광화문"
 let gangT=4,gangPair=0,gangWarnT=-99,gangMercyT=-99;
 function hgOf(){return story.hg||(story.hg={z:3,t:0,ko:{},mk:0});}
 function hgSave(o){const h={z:3,t:0,ko:{},mk:0};if(o&&typeof o==="object"){h.z=clamp((+o.z|0)||3,1,GANG_ZONES.length);h.t=clamp(+o.t||0,0,GANG_GROW);h.mk=o.mk?1:0;
-  if(o.ko&&typeof o.ko==="object")for(const k of Object.keys(GANG).concat("mg-1","mg-2"))if(+o.ko[k]>0)h.ko[k]=Math.min(Date.now(),+o.ko[k]);}return h;}
+  if(o.ko&&typeof o.ko==="object")for(const k of Object.keys(GANG).concat("mg-1","mg-2","ic-boss","ic-1","ic-2"))if(+o.ko[k]>0)h.ko[k]=Math.min(Date.now(),+o.ko[k]);}return h;}
 const gangRest=id=>Date.now()-(hgOf().ko[id]||0)<GANG_REST;
 const gangThrall=id=>thralls.some(s=>s.t&&!s.t.dead&&s.t.npcId===id);
 const gangOut=id=>enemies.find(e=>e.sub==="gang"&&!e.dead&&e.npcId===id);
@@ -9298,32 +9298,67 @@ function openGangChart(){ /* 이름은 알아낸 사람만 보인다 */
    곁에 있는 동안 시장이 받는 피해가 크게 준다. 류건호는 순식간에 파고들고, 마태건은 거리를 두고 권총을 쏜다 */
 const GUARDS={
  "mg-1":{name:"류건호",age:31,title:"시장 경호원",tier:7,hello:"시장님께 볼일 있으십니까. 거리를 지켜 주십시오.",say:["세 걸음 안으로는 들어오지 마십시오.","팔짱을 끼고 있어도 보고 있습니다. 전부.","시장님이 밤마다 무슨 책을 쓰시는지는… 묻지 않습니다."]},
- "mg-2":{name:"마태건",age:47,title:"시장 경호원",tier:7,hello:"용건을 말하고, 손은 보이게 두시오.",say:["흉터? 시장님을 지키다 얻은 거요.","스무 해 동안 한 번도 놓친 적 없소.","한강파 행동대장이 세다던데, 언젠가 붙어 보고 싶군."]}};
+ "mg-2":{name:"마태건",age:47,title:"시장 경호원",tier:7,hello:"용건을 말하고, 손은 보이게 두시오.",say:["흉터? 시장님을 지키다 얻은 거요.","스무 해 동안 한 번도 놓친 적 없소.","한강파 행동대장이 세다던데, 언젠가 붙어 보고 싶군."]},
+ /* 장천: 인천 항구 조직의 보스. 시장과는 상관없이 혼자 서울역에 돈을 받으러 온다. 먼저 때리지 않으면 싸우지 않고, 체력이 반 아래로 내려가면 빨라진다 */
+ "ic-boss":{solo:1,name:"장천",age:41,title:"흑조파 보스",tier:6,hello:"…뭘 보니. 돈 빌리러 왔니, 갚으러 왔니.",nm:"장천이다. 다른 사람이랑 헷갈리지 마라.",say:["어디서 많이 봤다고? 사람 잘못 봤다. 나 장천이다.","인천 항구에 들어오는 배는 전부 내 허락을 받는다.","빌린 돈은 바다 밑까지 쫓아가서 받는다. 그게 흑조파다.","한강철이? 점잖은 척하는 늙은이지. 서울도 곧 내 거다.","서울역은 참 좋다. 도망가는 놈들이 다 여기로 오거든."]},
+ "ic-1":{solo:1,name:"왕두칠",age:28,title:"흑조파 행동대원",tier:4,hello:"뭐야, 형님한테 볼일 있어?",nm:"왕두칠. 외워 둬.",say:["형님 보고 누구 닮았다고 하지 마라. 진짜 화내신다.","이 추리닝 금줄 보이지? 인천에 딱 한 벌이다.","돈 안 갚은 놈 찾으러 왔다. 너는 아니지?"]},
+ "ic-2":{solo:1,name:"피용구",age:26,title:"흑조파 행동대원",tier:3,hello:"어… 길 막지 말아 줄래요?",nm:"피용구요. 형님들은 그냥 용구라고 불러요.",say:["서울은 차가 너무 많아. 항구가 편한데.","형님 뒤에 서 있는 게 제 일입니다. 다리 아파요.","한강파 애들은 정장 입고 안 더운가?"]}};
+const IC_POST={x:900,y:5240};
+function icTick(){ /* 서울역 근처에 가면 만날 수 있다 */
+ if(Math.hypot(player.x-IC_POST.x,player.y-IC_POST.y)>1500)return;const b=guardOut("ic-boss");let at=b;
+ for(const id of ["ic-boss","ic-1","ic-2"]){const g=guardOut(id);
+  if(g||gangRest(id)||gangThrall(id)){at=at||g;continue;}
+  let p=null;if(at){const a=rand(0,6.28);p={x:at.x+Math.cos(a)*60,y:at.y+Math.sin(a)*44};if(inView(p.x,p.y,60)&&!at._new)continue;}
+  else p=gangSpot(IC_POST.x,IC_POST.y,0,420)||gangSpot(IC_POST.x,IC_POST.y,420,1000);
+  if(!p)return;const e=makeGuard(id,p.x,p.y);collide(e,14);enemies.push(e);if(!at){at=e;e._new=1;}}
+ if(at)at._new=0;}
+const isIc=e=>/^ic-/.test(e.npcId||"");
+function icRage(e,foe){ /* 한 명을 건드리면 셋이 같이 나선다 */
+ let n=0;enemies.forEach(o=>{if(!isIc(o)||o._st||o.dead||isThrall(o)||o.charmedT>0||o._foe===foe||dist(o,e)>800)return;if(o._foe===player&&foe!==player)return;o._foe=foe;o._foeT=0;n++;});if(!n)return;
+ floater(e.x,e.y-112,e.npcId==="ic-boss"?"오늘 집에 못 간다":"형님, 이놈 보십시오!","#ff8fa3");
+ if(foe===player){toast("⚔ <b>인천 흑조파가 덤빈다!</b> ("+n+"명)<br>순식간에 파고든다. 멀리 벗어나면 더 쫓지 않는다",4200);beep(98,.35,"sawtooth",.05);}}
+function updateIc(e,d,t,dt,finish){
+ let f=e._foe;const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt*(e._mad?1.6:1));
+ if(f&&(f.dead||me&&(player.jailed||stealthT>0)||dist(e,f)>(me?900:700)||!me&&(e._foeT=(e._foeT||0)+dt)>14)){if(me&&!player.dead)e.npcId==="ic-boss"&&floater(e.x,e.y-108,"도망가라. 또 보자","#ffd9d9");gangStand(e);f=null;}
+ if(f){if(e.npcId==="ic-boss"&&!e._mad&&e.hp<e.maxhp*.5){e._mad=1;floater(e.x,e.y-118,"이제 진짜로 간다","#ff4d6d");burst(e.x,e.y-34,"#ff4d6d",34,240);shake=Math.max(shake,5);}
+  fightMove(e,f,e._mad?{...t,speed:t.speed*1.22,cool:t.cool*.7}:t,dt,finish);return;}
+ e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.02*dt);if(e.hp>=e.maxhp)e._mad=0;
+ if(d<70&&!player.inCar){e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);finish(14);return;}
+ const L=e.npcId==="ic-boss"?null:guardOut("ic-boss");
+ if(L&&!L._foe&&!isThrall(L)&&dist(L,e)<900){ /* 형님 한 걸음 뒤 양옆 */
+  const s=e.npcId==="ic-1"?1:-1,a=L.face,x=L.x-Math.cos(a)*40-Math.sin(a)*74*s,y=L.y-Math.sin(a)*30+Math.cos(a)*58*s,q=Math.hypot(x-e.x,y-e.y);
+  if(q>26)steer(e,x,y,q>140?120:66,dt);else{e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,a,dt*4);}finish(14);return;}
+ if((e.wt-=dt)<=0||e.wx===undefined){e.wt=rand(4,9);e.wx=e.x;e.wy=e.y;for(let i=0;i<8;i++){const x=clamp(IC_POST.x+rand(-380,380),110,W-110),y=clamp(IC_POST.y+rand(-260,260),150,H-150);if(!onRoad(x,y,10)){e.wx=x;e.wy=y;break;}}
+  if(d<420&&Math.random()<.3)floater(e.x,e.y-108,pick(["내 돈 들고 튄 놈 어디 있니","서울 공기 답답하다","다음 기차가 몇 시지"]),"#ffe9a8");}
+ if(Math.hypot(e.wx-e.x,e.wy-e.y)>26)steer(e,e.wx,e.wy,54,dt);else{e.vx*=.85;e.vy*=.85;}
+ finish(14);}
 let guardT=1;
 const guardOut=id=>enemies.find(e=>e.sub==="guard"&&!e.dead&&e.npcId===id);
-const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
+const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!isIc(e)&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
 function makeGuard(id,x,y){const d=GUARDS[id],T=GANG_TIER[d.tier],e=makeEnemy("city",x,y,"guard");
- e.mtype={...CITY_TYPES.guard,name:d.title};
+ e.mtype=d.solo?{...CITY_TYPES.guard,name:d.title,hp:T.hp,speed:T.sp,dmg:T.dm,exp:80+d.tier*90,money:[d.tier*1000000,d.tier*1500000],col:"#ff8fa3"}:{...CITY_TYPES.guard,name:d.title};
  return Object.assign(e,{npcId:id,npcName:d.name,age:d.age,title:d.title,tier:d.tier,sprite:id,hp:T.hp,maxhp:T.hp,speed:T.sp,wt:0});}
 const guardSide=id=>id==="mg-1"?1:-1;
 function guardPost(m,id){const s=guardSide(id),a=m.face||0;return{x:m.x-Math.cos(a)*22-Math.sin(a)*58*s,y:m.y-Math.sin(a)*16+Math.cos(a)*46*s};}
 function tickGuards(dt){
- if((guardT-=dt)>0||inInterior||inStation)return;guardT=1;const m=getMayor();if(!m)return;
- for(const id in GUARDS){const g=guardOut(id),q=guardPost(m,id);
+ if((guardT-=dt)>0||inInterior||inStation)return;guardT=1;icTick();const m=getMayor();if(!m)return;
+ for(const id in GUARDS){if(GUARDS[id].solo)continue;const g=guardOut(id),q=guardPost(m,id);
   if(g){if(!g._foe&&!isThrall(g)&&dist(g,m)>700&&!inView(g.x,g.y,80)&&!inView(q.x,q.y,60)){g.x=q.x;g.y=q.y;g.vx=g.vy=0;}continue;}
   if(gangRest(id)||gangThrall(id)||dist(m,player)>1500||m._gOnce&&inView(q.x,q.y,60))continue;
   const e=makeGuard(id,q.x,q.y);collide(e,14);enemies.push(e);}
  if(dist(m,player)<1500)m._gOnce=1;}
-function guardRage(foe){let n=0,g0=null;for(const id in GUARDS){const g=guardOut(id);if(g&&!isThrall(g)&&!(g.charmedT>0)&&g._foe!==foe&&dist(g,foe)<900){g._foe=foe;g._foeT=0;n++;g0=g;}}
+function guardRage(foe){let n=0,g0=null;for(const id in GUARDS){const g=guardOut(id);if(g&&!GUARDS[id].solo&&!isThrall(g)&&!(g.charmedT>0)&&g._foe!==foe&&dist(g,foe)<900){g._foe=foe;g._foeT=0;n++;g0=g;}}
  if(n&&foe===player){floater(g0.x,g0.y-112,"🕶 시장님을 지켜라","#ffe9a8");toast("🕶 <b>시장 경호원이 나섰다!</b> (전투등급 7단계)<br>경호원이 곁에 있으면 시장은 거의 다치지 않는다",4200);beep(98,.35,"sawtooth",.05);}}
 function guardHit(e,src,by){
  if(e._st)return;
  e.aggro=e._foe===player;if(isThrall(e)||e.charmedT>0||e.hp<=0)return;
  const foe=by||src===player||isThrall(src)?player:src&&!src.dead&&!src.mayor&&src.sub!=="guard"&&(citizens.includes(src)||police.includes(src)||enemies.includes(src))?src:null;
- if(foe&&e._foe!==foe&&e._foe!==player)guardRage(foe);}
+ if(foe&&e._foe!==foe&&e._foe!==player){if(isIc(e))icRage(e,foe);else guardRage(foe);}}
 function guardDown(e,mine){if(e._st){stDown(e,mine);return;}hgOf().ko[e.npcId]=Date.now();if(!mine)return;
+ if(isIc(e)&&e.npcId!=="ic-boss"){toast("⚔ <b>흑조파 행동대원을 쓰러뜨렸다!</b> (전투등급 "+e.tier+"단계)<br>30분 뒤 다시 나타난다",4200);return;}
+ if(e.npcId==="ic-boss"){news("속보: 인천 항구 조직의 보스가 서울역에서 쓰러졌습니다.");toast("⚓ <b>인천 흑조파 보스를 쓰러뜨렸다!</b> (전투등급 6단계)<br>“…인천에서 보자.” 30분 뒤 다시 나타난다",5200);return;}
  news("속보: 서울시장 경호원이 "+placeName()+"에서 쓰러졌습니다.");
- toast("🕶 <b>시장 경호원을 쓰러뜨렸다!</b> (전투등급 7단계)<br>"+(Object.keys(GUARDS).some(guardOut)?"아직 한 명이 남았다":"시장 곁이 비었다. 30분 뒤 돌아온다"),5000);}
+ toast("🕶 <b>시장 경호원을 쓰러뜨렸다!</b> (전투등급 7단계)<br>"+(["mg-1","mg-2"].some(guardOut)?"아직 한 명이 남았다":"시장 곁이 비었다. 30분 뒤 돌아온다"),5000);}
 function fightMove(e,f,t,dt,finish){
   const fd=dist(e,f),kind=f===player?"":kindOfEnt(f),ang=Math.atan2(f.y-e.y,f.x-e.x),me=f===player,gun=e.gun||e.npcId==="mg-2",bite=Math.min(t.dmg,Math.max(6,player.maxhp*(.05+.013*e.tier)));
   if(e._dash>0){e._dash-=dt;e.vx=Math.cos(e._da)*560;e.vy=Math.sin(e._da)*560;e.face=e._da;
@@ -9340,7 +9375,7 @@ function fightMove(e,f,t,dt,finish){
   if(fd<60&&e.cool<=0){e.cool=t.cool*rand(.95,1.25);e.attackT=.26;e.face=ang;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
   finish(14);}
 function updateGuard(e,d,t,dt,finish){
- if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}
+ if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}if(isIc(e)){updateIc(e,d,t,dt,finish);return;}
  const m=getMayor();let f=e._foe;
  if(f!==player&&m&&timeNow-(m._playerHitT===undefined?-99:m._playerHitT)<2&&dist(m,player)<900){guardRage(player);f=e._foe;}
  const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt);
@@ -9354,7 +9389,7 @@ function updateGuard(e,d,t,dt,finish){
  finish(14);}
 function openGuardPanel(e){const D=GUARDS[e.npcId];
  const say=l=>storyDlg({sprite:e.sprite,name:showName(e),sub:gangSub(e)+"<br>"+gangStars(e.tier),lines:[l],btns:[
-  ...(nameKnown(e)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(e);say("<b>"+trueName(e)+"</b>. 그 이상은 답하지 않겠습니다.");}}]),
+  ...(nameKnown(e)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(e);say(D.nm||"<b>"+trueName(e)+"</b>. 그 이상은 답하지 않겠습니다.");}}]),
   {t:"💬 이야기하기",fn:()=>say(pick(D.say))},{t:"대화 끝내기",fn:closePanel}]});
  say(D.hello);}
 /* 간부 차: 보스와 부보스는 롤스로이스, 행동대장과 조장은 포르쉐 911 */
@@ -11413,7 +11448,7 @@ function bookTick(dt){
  const nm=escHtml(trueName(e)),fx=why&&VERDICT_FX.find(f=>f[0].test(why))||(why?["","💀","#e2e8f0",[90,.5,"sawtooth"]]:["","💔","#ff4d6d",[60,.7,"sine"]]);
  rings.push({x:e.x,y:e.y,r:10,max:130,t:0,col:fx[2]});burst(e.x,e.y-30,fx[2],50,300);floater(e.x,e.y-118,fx[1]+" "+(why||"심장마비"),fx[2]);beep(fx[3][0],fx[3][1],fx[3][2],.06);
  if(e.kind==="contractor"||gangHasMeph(e)){ /* 악마가 지켜 준다: 죽지는 않고 크게 다친다 */
-  const cut=Math.min(e.hp-1,e.maxhp*(e.mayor?.2:.5));e.hp-=cut;e.hurtT=.4;e._playerHitT=timeNow;e.aggro=true;if(e.sub==="gang"){gangReveal(e);gangRage(e,player);}else if(e.sub==="guard"&&!e._st)guardRage(player);else e.goal="fight";
+  const cut=Math.min(e.hp-1,e.maxhp*(e.mayor?.2:.5));e.hp-=cut;e.hurtT=.4;e._playerHitT=timeNow;e.aggro=true;if(e.sub==="gang"){gangReveal(e);gangRage(e,player);}else if(isIc(e))icRage(e,player);else if(e.sub==="guard"&&!e._st)guardRage(player);else e.goal="fight";
   toast("🖋 "+nm+"의 악마가 죽음을 막아섰다! 대신 체력 "+Math.round(cut)+"을 잃었다",4200);
  }else{
   if(e.virtual){copDead[e.npcId]=Date.now()+COP_REST;interiorNPCs.forEach(n=>{if(n.npcId===e.npcId)n.dead=true;});}
@@ -17830,6 +17865,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"새 인물: 인천 흑조파 보스",items:["서울역에 인천 항구 조직의 보스와 부하 두 명이 나타났다. 말을 걸 수 있고, 먼저 때리지 않으면 싸우지 않는다.","한 명을 건드리면 셋이 같이 덤빈다. 보스는 전투등급 6단계로 순식간에 파고들고, 체력이 반 아래로 내려가면 더 빨라진다."]},
  {date:"2026-12-27",title:"살인마 알림 삭제",items:["연쇄 살인마가 근처에 있어도 알림이 뜨지 않는다. 직접 눈치채야 한다."]},
  {date:"2026-12-27",title:"영화관 개관 이벤트",items:["골든캐슬 5층 영화관이 문을 열었다. 누구나 무료로 들어갈 수 있다.","영화를 20초 보면 최대 체력이 영구히 10 오른다. 한 번만 받을 수 있다.","골든캐슬 엘리베이터가 초고속으로 바뀌었다. 몇 층이든 2초면 도착한다."]},
  {date:"2026-12-27",title:"골든캐슬 층 이동 버튼",items:["골든캐슬 안 어디서든 집 버튼 아래의 층 이동을 누르면 원하는 층으로 가거나 밖으로 나갈 수 있다."]},
@@ -23046,7 +23082,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-72";
+const BUILD="20261227-73";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
