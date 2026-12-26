@@ -3152,7 +3152,7 @@ function resetWorld(){
  projectiles=[];particles=[];orbs=[];floaters=[];spirits=[];contracted.clear();
  greaterContract=null;greaterSeen=new Set();greaterOmenT=300;followers=[]; /* 계약 없이 시작한다 — 악마가 먼저 다가온다 */
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
- Object.assign(player,{x:11380,y:8440,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000,level:1,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
+ Object.assign(player,{x:1300,y:1416,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:10000000,level:1,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
  goldBonusGranted=true;
  wanted=0;crimePoints=0;starPoints=0;starCooldownUntil=0;heliAt=0;unseenT=0;sentenceT=0;extraSentence=0;helicopter=null;destroyCount=0;
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
@@ -9322,7 +9322,7 @@ function updateCastleSeen(){
  else if(!inStation&&cars.some(c=>c.owned&&(c===player.inCar||Math.hypot(c.x-player.x,c.y-player.y)<170)))castleSeen.car=true;
  checkObjective();}
 const OBJECTIVES=[
- {txt:"골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
+ {txt:"<b>🏠 집</b> 버튼으로 골든캐슬 9층 펜트하우스에 가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
  {txt:"빙의 존재 <b>3명</b>의 빙의를 풀어라 (눈빛이 이상한 시민·동물을 찾아라)",done:()=>kills.demon>=3,reward:8000},
  {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
  {txt:"대놓고 돌아다니는 <b>악마 계약자</b>를 찾아 쓰러뜨려라 (계약자끼리는 서로 알아본다. 능력은 써봐야 안다)",done:()=>kills.contractor>=1,reward:15000},
@@ -19540,13 +19540,16 @@ function startNewGame(){
  const ni=$("nameInput");
  playerName=ni?ni.value.trim().slice(0,12):"";
  resetWorld();indoorZoom=false;resize();
+ if(MY_GAME){ /* 내 게임은 루시퍼와 함께 시작한다 (공개용은 악마 없이) */
+  greaterContract="lucifer";greaterSeen.add("lucifer");
+  followers=[{d:devilById("lucifer"),x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];}
  bestHomeGranted=false;grantBestHome(true);
  /* 타이틀에서 고른 날씨 적용 */
  if(weatherMode!=="auto"){weather=weatherMode;
    weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
    $("weatherTxt").textContent=weatherLabel;}
- startPlay("🏰 <b>"+escHtml(displayName())+"</b>, 골든캐슬 앞에서 새로 시작한다!<br>"+
-   "Lv.1 · 💰 <b>1,000만 원</b> · 아직 계약한 악마 없음<br>"+
+ startPlay("🏰 <b>"+escHtml(displayName())+"</b>, 광화문 이순신 동상 앞에서 새로 시작한다!<br>"+
+   "Lv.1 · 💰 <b>1,000만 원</b> · "+(MY_GAME?"👑 <b>루시퍼</b>와 계약 중":"아직 계약한 악마 없음")+"<br>"+
    "👑 서울시장 한도윤과 AI 계약자 3명이 대놓고 성장 중 — 지도 👑·🟪 표시를 봐라. 능력은 써봐야 안다");
  setTimeout(()=>news("속보: 서울시장 한도윤이 대규모 개발 사업을 발표했습니다. 강남·명동·동대문에서는 악마 계약자들의 세력 다툼이 이어지고 있습니다."),3500);
  saveGame(true);
@@ -19838,7 +19841,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p4";
+const BUILD="20261226-p5";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

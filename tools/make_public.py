@@ -26,6 +26,10 @@ t = t.replace("<b>500억 원</b>", f"<b>{MONEY_TXT}</b>").replace("Lv.20 · 💰
 r("시작은 <b>Lv.20 · 500억 원</b>", f"시작은 <b>Lv.{LEVEL} · {MONEY_TXT}</b>")
 r(" /* 리셋 시작: Lv.20 · 500억 · 골든캐슬 앞 */", "")
 r("const MY_GAME=true; /* 공개용(castle/)에서는 false */", "const MY_GAME=false;")
+# 시작 위치: 광화문 이순신 동상 앞 (내 게임은 골든캐슬 앞 그대로)
+r("Object.assign(player,{x:11380,y:8440,", "Object.assign(player,{x:1300,y:1416,")
+r("</b>, 골든캐슬 앞에서 새로 시작한다!", "</b>, 광화문 이순신 동상 앞에서 새로 시작한다!")
+r('{txt:"골든캐슬 9층 펜트하우스에 들어가 보고,', '{txt:"<b>🏠 집</b> 버튼으로 골든캐슬 9층 펜트하우스에 가 보고,')
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
 r("return d&&d.v===1&&d.player", "return d&&d.v===101&&d.player")
