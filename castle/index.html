@@ -9435,24 +9435,24 @@ function xmasTick(dt){ /* 차는 접속하자마자 준다. 공지는 바쁠 때
  $("uiCard").querySelectorAll("[data-carm]").forEach(drawCarPic);sCoin();
  const ok=()=>{closePanel();if(cars.includes(c)){carKeyChirp(c);if(!inInterior&&!inStation)burst(c.x,c.y-20,"#ffffff",40,260);}toast("🎄 <b>메리 크리스마스!</b> 화살표를 따라가면 루돌프카가 있다",4600);};
  $("uiClose").onclick=ok;$("xmasOk").onclick=ok;}
-/* ===== 골든캐슬 영화관 개관 이벤트: 공지 한 번 + 영화를 보면 최대 체력이 영구히 오른다 (하루 한 번, 열 번까지) ===== */
-const CINE_HP=10,CINE_MAX=10,CINE_SEC=20,cineDay=()=>Math.floor((Date.now()+324e5)/864e5);
+/* ===== 골든캐슬 영화관 개관 이벤트: 공지 한 번 + 영화를 보면 최대 체력이 영구히 오른다 (한 사람에 한 번만) ===== */
+const CINE_HP=10,CINE_MAX=1,CINE_SEC=20,cineDay=()=>Math.floor((Date.now()+324e5)/864e5);
 const newCine=()=>({n:0,d:0,s:0});
 let cineEv=newCine(),cineW=0,cineNT=0;
 function cineLoad(d){cineEv=newCine();cineW=0;cineNT=0;if(d&&typeof d==="object")cineEv={n:clamp(d.n|0,0,CINE_MAX),d:clamp(d.d|0,0,cineDay()),s:d.s?1:0};}
-const cineCan=()=>cineEv.n<CINE_MAX&&cineEv.d<cineDay();
-const cineTxt=()=>cineEv.n>=CINE_MAX?"💪 개관 이벤트 완료 · 최대 체력 +"+CINE_HP*CINE_MAX+"을 모두 받았다":cineCan()?"🎁 개관 이벤트: "+CINE_SEC+"초 보면 최대 체력 +"+CINE_HP+" 영구 상승 ("+cineEv.n+"/"+CINE_MAX+")":"🎁 오늘 보상은 받았다 · 내일 또 받을 수 있다 ("+cineEv.n+"/"+CINE_MAX+")";
+const cineCan=()=>cineEv.n<CINE_MAX;
+const cineTxt=()=>cineCan()?"🎁 개관 이벤트: "+CINE_SEC+"초 보면 최대 체력 +"+CINE_HP+" 영구 상승 (1회)":"💪 개관 이벤트 보상을 받았다 (최대 체력 +"+CINE_HP+")";
 function cineTick(dt){
  if(!filmOn())cineW=0;
  else if(cineCan()&&$("uiPanel").style.display!=="flex"&&(cineW+=dt)>=CINE_SEC){cineW=0;cineEv.n++;cineEv.d=cineDay();player.maxhp+=CINE_HP;player.hp=Math.min(player.maxhp,player.hp+CINE_HP);sCoin();
-   floater(player.x,player.y-88,"💪 최대 체력 +"+CINE_HP,"#ffd60a");toast("🎬 <b>영화 관람 보상!</b> 최대 체력이 영구히 +"+CINE_HP+" 올랐다 ("+cineEv.n+"/"+CINE_MAX+")"+(cineEv.n<CINE_MAX?"<br>내일 또 보면 다시 오른다":""),5200);updateHUD();saveGame(false);}
+   floater(player.x,player.y-88,"💪 최대 체력 +"+CINE_HP,"#ffd60a");toast("🎬 <b>영화 관람 보상!</b> 최대 체력이 영구히 +"+CINE_HP+" 올랐다",5200);updateHUD();saveGame(false);}
  if(cineEv.s||!xmasSeen||player.dead||trial||skillAim||$("uiPanel").style.display==="flex"||introOpen())return;
  const busy=wanted>0||joy.active||player.inCar||ride||player.jailed||player.pose||elevatorRide;
  if((cineNT+=dt)<(busy?20:5))return;cineEv.s=1;joy.active=false;joy.x=joy.y=0;saveGame(false);
  const mine=ownedHomes.has("home8"),h=PROPERTIES.find(h=>h.id==="home8");
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div style="background:#b3121d;color:#fff;font-weight:bold;padding:5px 10px;display:inline-block">📺 서울 뉴스 속보</div><h2>🎬 골든캐슬 5층 영화관 오픈!</h2>'+
   '<img src="'+ROOMS.lobby.img+'" alt="영화관 대기실" style="display:block;margin:4px auto 8px;max-width:100%;max-height:min(200px,28vh);image-rendering:pixelated;border:2px solid #c9a227">'+
-  '<div class="sk" style="line-height:1.8">청담동 <b>골든캐슬 5층</b>에 영화관이 문을 열었습니다. '+(mine?"":"<b>누구나 무료</b>로 들어갈 수 있습니다. ")+'<br>🍿 대기실에서 팝콘을 먹고, 상영관 소파에 앉아 영화를 보세요.<br>💪 <b style="color:#ffd60a">개관 이벤트</b>: 영화를 '+CINE_SEC+'초 보면 <b>최대 체력 +'+CINE_HP+' 영구 상승</b><br>하루 한 번, '+CINE_MAX+'번까지 (모두 +'+CINE_HP*CINE_MAX+')</div>'+
+  '<div class="sk" style="line-height:1.8">청담동 <b>골든캐슬 5층</b>에 영화관이 문을 열었습니다. '+(mine?"":"<b>누구나 무료</b>로 들어갈 수 있습니다. ")+'<br>🍿 대기실에서 팝콘을 먹고, 상영관 소파에 앉아 영화를 보세요.<br>💪 <b style="color:#ffd60a">개관 이벤트</b>: 영화를 '+CINE_SEC+'초 보면 <b>최대 체력 +'+CINE_HP+' 영구 상승</b> (1회만)</div>'+
   (mine?"":'<button class="dBtn gold" id="cineGo">🧭 골든캐슬로 길 안내</button>')+'<button class="dBtn'+(mine?" gold":"")+'" id="cineOk">확인</button>');
  beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
@@ -22724,7 +22724,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p50";
+const BUILD="20261227-p51";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
