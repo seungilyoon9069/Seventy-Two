@@ -1047,7 +1047,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 E로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
     <b>👑 수하 명령</b> — 루시퍼의 <b>영혼 종속</b>으로 만든 수하가 있을 때 <b>6번</b>(모바일 👑 버튼)을 누르면 알바·심부름·소매치기·악당 사냥을 시킬 수 있다. 일하는 동안에는 나를 지키지 못한다.<br>
-    <b>⚖️ 재판</b> — 체포되면 재판이 열린다. 변호사를 선임할지 고르고 질문 3개에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
+    <b>⚖️ 재판</b> — 절도·폭행 같은 가벼운 죄는 경찰서에서 벌금을 내고 풀려난다. 살인·파괴 같은 큰 죄로 체포되면 재판이 열린다. 변호사를 선임할지 고르고 질문 3개에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
     <b>🏠 집 버튼</b> — 화면 오른쪽 위 <b>🏠 집</b> 버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동 이동한다. 경찰이 쫓는 중(3성 이상 추격)에는 못 간다. 지도에 내 집이 노란 집 표시로 뜬다.<br>
     <b>🚖 택시</b> — 택시에 가까이 가서 타기를 고르면 <b>지도에서 목적지를 찍어</b> 요금(기본 4,800원+거리)을 확인하고 자동으로 이동한다. 이동 중 화면에서 남은 거리·요금이 보이고, 중간에 내리면 남은 거리만큼 환불된다. 훔쳐 타기도 여전히 가능하다.<br>
     <b>🚌 버스</b> — 정류장에서 <b>노선·정류장을 고르거나 지도에서 정류장을 찍으면</b> 요금 1,500원으로 버스가 차도를 달려 데려다준다.<br>
@@ -3948,7 +3948,7 @@ function loadSheetSet(prefix,ver,diag){
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
 const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-"};
-const HERO_VER={0:"20261226v6",1:"20261226v1",3:"20261226v1",4:"20261226v1",5:"20261226v6"};
+const HERO_VER={0:"20261226v7",1:"20261226v1",3:"20261226v1",4:"20261226v1",5:"20261226v7"};
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
@@ -4142,6 +4142,7 @@ function variantFrames(im,th,off){
 const NPC_SHEETS={};
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","con0","con1","demon","less0","less1","less2","less3","less4","less5","less6","less7","less8"]
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet("npc-"+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
+["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
 ["judge","prosecutor","lawyer","lawyer2"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
 const CIT_HEIGHTS=[82,82,82,82,82,82,82,82]; /* 루시퍼·플레이어와 같은 비율 */
@@ -5356,33 +5357,71 @@ function drawPunch(c,face,pr,height,combo){
    px(c,sx+Math.cos(a)*len-1.8*k,sy+Math.sin(a)*len-1.8*k,3.6*k,3.6*k,cols[i%2]);}
   px(c,sx-2.6*k,sy-2.6*k,5.2*k,5.2*k,"#ffffff");}
 }
-/* 대각선 걷기: 대각선 시트 프레임은 다리 움직임이 작아 미끄러져 보였다.
-   정지 프레임을 머리/몸통/팔/다리로 나눠 걸음 위상에 맞춰 크게 움직인다.
-   다리는 번갈아 들고 나가고 팔은 반대로 흔들리며, amp가 줄면(멈출 때)
-   진폭이 잦아들어 정지 자세로 자연스럽게 녹아든다. 오프셋은 프레임 픽셀 단위 */
-function drawDiagWalkParts(c,img,offX,top,unit,walk,amp){
+/* 걷기: 정지 그림 한 장으로 여덟 방향 걸음을 만든다.
+   다리를 한가운데서 뚝 자르면 벌어질 때 가랑이가 뚫려 바닥이 하얗게 보였다.
+   그래서 두 다리를 서로 겹치게 떼고(허벅지는 붙어 있고 무릎 아래만 벌어진다)
+   뒤쪽 다리는 어둡게 먼저, 앞쪽 다리를 위에, 몸을 맨 위에 올린다.
+   작은 판에 점 단위로 맞춰 다 그린 뒤 한 번에 옮겨 이음새 줄이 생기지 않는다. */
+const _walkCv=document.createElement("canvas"),_walkCx=_walkCv.getContext("2d");
+function walkParts(img){
+ if(img._wp)return img._wp;
+ const w=img.width,h=img.height,e0=[],e1=[];let x0=0,x1=w-1,mid=w>>1,bot=h-1;
+ try{const d=img.getContext("2d").getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>60;
+   const row=y=>{let n=0;for(let x=0;x<w;x++)if(on(x,y))n++;return n;};
+   while(bot>h*0.8&&row(bot)<5)bot--;
+   /* 발이 있는 너비만 다리로 본다. 그 바깥의 긴 머리·가방은 몸에 붙어 있다 */
+   const fy=bot-Math.round(h*0.05);let best=null,run=null;const runs=[];
+   for(let x=0;x<=w;x++){let n=0;if(x<w)for(let y=fy;y<=bot;y++)if(on(x,y))n++;
+     if(n>=3){if(!run)run=[x,x];run[1]=x;}else if(run){if(run[1]-run[0]>=5)runs.push(run);run=null;}}
+   if(runs.length){const m=Math.round(h*0.012);x0=Math.max(0,runs[0][0]-m);x1=Math.min(w-1,runs[runs.length-1][1]+m);}
+   /* 두 다리의 경계: 가운데 근처에서 가장 빈 세로줄 */
+   const c=(x0+x1)>>1,r=Math.round((x1-x0)*0.12);let bn=1e9;
+   for(let x=c-r;x<=c+r;x++){let n=Math.abs(x-c)*0.4;for(let y=Math.round(h*0.8);y<=bot;y++)if(on(x,y))n++;if(n<bn){bn=n;mid=x;}}
+   /* 줄마다 바지 끝까지 다리로 잡는다. 머리카락·가방에 붙어 끝이 안 나오면 -1 */
+   const lim=Math.round(h*0.09);
+   for(let y=0;y<h;y++){let a=x0,b=x1;
+     while(a>0&&x0-a<=lim&&on(a-1,y))a--;while(b<w-1&&b-x1<=lim&&on(b+1,y))b++;
+     e0[y]=x0-a>lim?-1:a;e1[y]=b-x1>lim?-1:b;}
+ }catch(e){}
+ return img._wp={x0,x1,mid,bot,e0,e1};}
+function drawWalkParts(c,img,offX,top,unit,walk,amp,dir){
  if(!img||!img.width||!img.height)return{x:0,y:0};
- const tw=img.width,fh=img.height,ph=walk||0,s=Math.sin(ph);
- const headB=Math.round(fh*0.42),hip=Math.round(fh*0.66),legY=hip-3,legH=fh-legY,half=Math.floor(tw/2);
- const bob=-(0.5-0.5*Math.cos(2*ph))*3.2*amp,sway=s*3.4*amp;
- const part=(sx,sy,sw,sh,dx,dy)=>{
-   c.drawImage(img,sx,sy,sw,sh,offX+(sx+dx)*unit,top+(sy+dy)*unit,sw*unit,(sh+0.6)*unit);};
- [-1,1].forEach(sd=>{ /* 다리 좌·우 교차: 앞으로 나갈 때 들고, 뒤로 갈 때 민다 */
-   const p2=ph+(sd<0?0:Math.PI),swing=-Math.cos(p2)*amp,lift=Math.max(0,Math.sin(p2))*amp;
-   const sx0=sd<0?0:half,sw0=sd<0?half:tw-half;
-   for(let ry=0;ry<legH;ry++){
-     const t=ry/Math.max(1,legH-1),tw2=Math.pow(t,1.35);
-     part(sx0,legY+ry,sw0,1,sd*1.2*amp+swing*7.2*tw2,-lift*9.5*Math.pow(t,1.3));}});
- part(0,headB-2,tw,hip-headB+4,sway*0.7,bob*0.75); /* 몸통 들썩임·좌우 흔들림 */
- const armY=headB+2,armH=hip-armY+2,armW=Math.round(tw*0.17),axL=Math.round(tw*0.15),axR=tw-axL-armW;
- [[axL,-1],[axR,1]].forEach(([ax,sd])=>{ /* 팔은 같은 쪽 다리와 반대로 */
-   const p2=ph+(sd<0?0:Math.PI),armSwing=Math.cos(p2)*amp;
-   for(let ry=0;ry<armH;ry++){
-     const t=ry/Math.max(1,armH-1),tw2=Math.pow(t,1.3);
-     part(ax,armY+ry,armW,1,sway*0.7+sd*1.1*amp,bob*0.75+armSwing*8.2*tw2);}});
- const headBob=-(0.5-0.5*Math.cos(2*ph-0.65))*3.6*amp; /* 머리는 한 박자 늦게 */
- part(0,0,tw,headB+2,sway*0.45,headBob);
- return{x:sway*0.7,y:bob*0.75};}
+ const w=img.width,h=img.height,P=walkParts(img),ph=walk||0,pad=16;
+ const side=dirSide(dir),diag=!side&&dir!=="front"&&dir!=="back";
+ const fwd=dir==="frontL"||dir==="frontR"?-1:1; /* 정면 대각선 그림만 왼쪽을 본다 */
+ const hip=Math.round(h*0.745),legTop=hip-5,legH=Math.max(1,P.bot-legTop);
+ const stride=h*(side?0.062:diag?0.042:0.006)*amp,lift=h*(side?0.04:0.05)*amp;
+ if(_walkCv.width<w+pad*2||_walkCv.height<h+pad){_walkCv.width=Math.max(_walkCv.width,w+pad*2);_walkCv.height=Math.max(_walkCv.height,h+pad);}
+ const g=_walkCx;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,_walkCv.width,_walkCv.height);
+ g.imageSmoothingEnabled=false;
+ const leg=sd=>{ /* sd -1: 그림 왼쪽 다리, 1: 오른쪽 다리 */
+   const p2=ph+(sd<0?0:Math.PI),sw=-Math.cos(p2)*stride*fwd,up=Math.max(0,Math.sin(p2))*lift;
+   for(let y=legTop;y<h;y++){
+     const t=clamp((y-legTop)/legH,0,1),keep=side?1:clamp((0.8-t)/0.35,0,1);
+     /* 위로 갈수록 반대쪽 다리까지 넓게 겹친다 */
+     const over=Math.round((x=>x*keep)(side?(P.x1-P.x0)*0.5:(P.x1-P.x0)*0.42));
+     const L0=P.e0[y]>=0?P.e0[y]:P.x0,R0=(P.e1[y]>=0?P.e1[y]:P.x1)+1;
+     const a=side||sd<0?L0:Math.max(L0,P.mid-over),b=side||sd>0?R0:Math.min(R0,P.mid+over);
+     if(b<=a)continue;
+     g.drawImage(img,a,y,b-a,1,a+pad+Math.round(sw*Math.pow(t,1.15)),y+pad-8-Math.round(up*t),b-a,1);}};
+ const far=side?-1:(diag?(fwd>0?-1:1):(Math.sin(ph)>0?-1:1)); /* 뒤쪽(또는 든) 다리 먼저 */
+ /* 머리카락·가방과 맞닿은 줄은 다리가 비켜도 바닥이 비치지 않게 밑에 깔아 둔다 */
+ const pads=Math.ceil(stride)+2;
+ for(let y=hip;y<h;y++){
+   if(P.e0[y]<0)g.drawImage(img,P.x0,y,pads,1,P.x0+pad,y+pad-8,pads,1);
+   if(P.e1[y]<0)g.drawImage(img,P.x1+1-pads,y,pads,1,P.x1+1-pads+pad,y+pad-8,pads,1);}
+ leg(far);
+ if(side||diag){g.globalCompositeOperation="source-atop";g.fillStyle="rgba(6,6,16,"+(0.30*Math.min(1,amp)).toFixed(2)+")";
+   g.fillRect(0,0,_walkCv.width,_walkCv.height);g.globalCompositeOperation="source-over";}
+ leg(-far);
+ const bob=-Math.round((0.5-0.5*Math.cos(2*ph))*2.4*amp),sway=side?0:Math.round(Math.sin(ph)*1.3*amp);
+ const put=(sx,sy,sw2,sh,dx,dy)=>{if(sw2>0&&sh>0)g.drawImage(img,sx,sy,sw2,sh,sx+pad+dx,sy+pad-8+dy,sw2,sh);};
+ for(let y=hip;y<h;y++){ /* 다리 옆 머리카락·가방 */
+   const a=P.e0[y]>=0?P.e0[y]:P.x0,b=(P.e1[y]>=0?P.e1[y]:P.x1)+1;
+   put(0,y,a,1,sway,bob);put(b,y,w-b,1,sway,bob);}
+ put(0,0,w,hip,sway,bob);
+ c.drawImage(_walkCv,0,0,w+pad*2,h+pad,offX-pad*unit,top-(pad-8)*unit,(w+pad*2)*unit,(h+pad)*unit);
+ return{x:sway,y:bob};}
 function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  opts=opts||{};
  const dir=entDir(ent,face);
@@ -5426,10 +5465,10 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  if(arcBack)drawPunch(ctx,face,atkPr,height,player.combo); /* 뒷방향 주먹은 몸 뒤 어깨에서 뻗는다 */
  ctx.save();ctx.scale(sheetFlip(dir)?-1:1,1); /* 회전·눌림 없음 — 돌리면 네모 점이 뭉개진다 */
  const isDiag=dir==="frontR"||dir==="frontL"||dir==="backR"||dir==="backL";
- if(moving&&atkPr<0&&isDiag&&!set.ownWalk){ /* 대각선은 다리·팔 교차 모션을 크게 — 멈출 땐 amp가 줄어 자연히 멈춘다 */
+ if(moving&&atkPr<0&&(isDiag||ent===player||set.partWalk)&&!set.ownWalk){ /* 멈출 땐 amp가 줄어 자연히 멈춘다 */
    const amp=ent===player?clamp(ent.walkAmp||0,0,1.3)
      :clamp(Math.hypot(ent.vx||0,ent.vy||0)/130,0.35,1);
-   if(amp>0.04)bodyOff=drawDiagWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp);
+   if(amp>0.04)bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir);
    else drawFr(set2.frames[8]);
  }else drawFr(set2.frames[frame]);
  if(hurt>0.24&&set2.white){ctx.globalAlpha=0.95; /* 피격 1프레임 하얀 플래시 */
@@ -7805,14 +7844,31 @@ function releaseFromJail(){
  player.x=2020;player.y=1830;player.vx=player.vy=0;player.face=Math.PI/2;
  followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;});
  cam.x=player.x;cam.y=player.y;}
+/* 사람을 죽이거나 건물·차를 부순 큰 죄는 법정으로, 절도·폭행 같은 가벼운 죄는 경찰서 벌금으로 끝난다.
+   수배 4단계 이상이거나 집행유예 중이면 가벼운 죄라도 법정에 선다 */
+const isBigCrime=why=>why!=="기물 파손"&&/살해|살인|파괴|파손|방화|화재|폭발|포격|격추|탱크|탈옥/.test(why);
+function settleAtStation(indoor,pts){
+ const what=Object.entries(crimeLog).sort((a,b)=>b[1]-a[1]).slice(0,3).map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")||"소란";
+ const fine=Math.round(100000+pts*20000),paid=Math.min(player.money,fine),short=paid<fine;
+ player.money-=paid;wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;player.arrest=0;
+ if(indoor){inInterior=null;inStation=false;interiorNPCs=[];stationNPCs=[];indoorZoom=false;resize();$("minimap").style.display="block";}
+ releaseFromJail();
+ if(short){ /* 돈이 모자라면 잠깐 유치장에 있다 나온다 */
+   player.jailed=true;player.jailT=0;sentenceTotal=sentenceT=Math.round(clamp(5+pts*0.6,6,15));
+   const wall=PROPS.find(p=>p.type==="jailwall");if(wall){wall.dead=false;wall.hp=wall.maxhp;}
+   player.x=JAIL.x+120;player.y=JAIL.y+90;cam.x=player.x;cam.y=player.y;}
+ toast("🚔 <b>체포됐다!</b> 혐의: "+what+"<br>"+(short?"벌금 "+fine.toLocaleString()+"원을 다 낼 돈이 없어 유치장에 <b>"+sentenceT+"초</b> 갇힌다"
+   :"가벼운 죄라 경찰서에서 <b>벌금 "+fine.toLocaleString()+"원</b>을 내고 풀려났다"),6500);
+ beep(330,.14,"square",.05);updateHUD();saveGame(true);}
 function arrestPlayer(indoor){
  const st=wanted,pts=crimePoints;
+ if(st<4&&!(extraSentence>0)&&!Object.keys(crimeLog).some(isBigCrime)){settleAtStation(indoor,pts);return;}
  player.arrest=0;player.jailed=true;player.jailT=0;
  /* 구형: 범죄 심각도에 비례 (경범죄 짧게, 경찰 살해·건물 파괴 길게) + 탈옥·집행유예 추가분 */
  sentenceTotal=sentenceT=Math.round(clamp(5+pts*1.6,6,45))+extraSentence;
  const seized=Math.min(player.money,200000,Math.max(500,Math.floor(player.money*0.08)));
  player.money-=seized;
- const charges=Object.entries(crimeLog).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const charges=Object.entries(crimeLog).sort((a,b)=>isBigCrime(b[0])-isBigCrime(a[0])||b[1]-a[1]).slice(0,4); /* 큰 죄부터 읽는다 */
  trial={stars:st,base:sentenceT,seized,charges:charges.length?charges:[["소란",1]],lawyer:null,step:0,score:0,last:"",
   qs:shuffleArr(TRIAL_QS.map((q,i)=>i)).slice(0,3).map(i=>({i,o:shuffleArr([0,1,2])})),openT:1.6};
  wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;
@@ -14533,6 +14589,9 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"자연스러운 걸음과 경찰서 벌금",items:[
+  "걸을 때 가랑이가 하얗게 벌어지던 문제를 고치고 여덟 방향 걸음을 새로 만들었다.",
+  "절도·폭행 같은 가벼운 죄는 경찰서에서 벌금만 내고 풀려난다. 살인·파괴 같은 큰 죄나 수배 4단계부터는 법정에서 벌금 또는 감옥행 판결을 받는다."]},
  {date:"2026-12-26",title:"마우스 오른쪽 클릭으로 이동",items:[
   "마우스 오른쪽을 누르면 공격 대신 그 자리로 걸어간다. 건물은 알아서 돌아가고, 누르고 있으면 커서를 따라간다. 차에서는 그쪽으로 운전한다.",
   "왼쪽의 악마 설명 창은 이름만 작게 접어 둔다. 누르면 펼쳐지고 다시 누르면 접힌다."]},
@@ -14812,9 +14871,9 @@ function drawClothPreview(now){
       옷 오버레이는 아래에서 dirFlip 기준으로 따로 그린다 */
    const fu=u/SPRITE_RES; /* 프레임 1px의 미리보기 크기 */
    c.save();c.translate(ox,oy);c.scale(sheetFlip(dir)?-1:1,1);
-   if(clothUI.walking&&!clothUI.attacking&&(dir==="frontR"||dir==="frontL"||dir==="backR"||dir==="backL")){
+   if(clothUI.walking&&!clothUI.attacking){
      const idle=set2.frames[8];
-     drawDiagWalkParts(c,idle,-idle.width*fu/2,-(idle.height-SPRITE_RES)*fu,fu,walk,1);
+     drawWalkParts(c,idle,-idle.width*fu/2,-(idle.height-SPRITE_RES)*fu,fu,walk,1,dir);
    }else if(fr.width)c.drawImage(fr,-fr.width*fu/2,-(fr.height-SPRITE_RES)*fu,fr.width*fu,fr.height*fu);
    c.restore();}
  }else{
@@ -19415,7 +19474,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-13";
+const BUILD="20261226-14";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
