@@ -9699,7 +9699,7 @@ function resetHomeDoor(){
  hideDoorBellUI();}
 function refreshDoorBellUI(){
  const el=$("doorBell");if(!el)return;
- if(!atHomeNow()||!["ringing","waiting","forcing"].includes(homeDoor.phase)){hideDoorBellUI();return;}
+ if(!atHomeNow()||!["ringing","forcing"].includes(homeDoor.phase)||homeDoor.quiet===true||homeDoor.quiet===homeDoor.phase){hideDoorBellUI();return;} /* 숨기를 누르면 창은 꺼진다. 상황은 왼쪽 위 안내에 나온다 */
  el.style.display="block";$("wrap").classList.add("doorbell-on");
  el.className=homeDoor.phase==="ringing"?"ringing":homeDoor.phase==="forcing"?"forcing":"waiting";
  const title=$("doorBellTitle"),txt=$("doorBellTxt"),ig=$("doorIgnore");
@@ -9710,17 +9710,10 @@ function refreshDoorBellUI(){
      (homeBreach()?"<span class=\"danger\">⚠️ 이 집은 별 "+homeDef()+"개까지만 막는다. 계속 무시하면 약 "+toBreak+"초 뒤 문을 부순다.</span>"
               :"<span class=\"safe\">🛡 별 "+homeDef()+"개까지 막는 집이라 문을 부수지 못한다.</span> 무시하면 밖에서 기다리며 수색하고, 별이 식으면 돌아간다.");
    ig.disabled=false;ig.textContent="🙈 무시하고 숨기";
- }else if(homeDoor.phase==="waiting"){
-   title.textContent="🚔 경찰이 잠긴 문 앞에서 기다리는 중";
-   txt.innerHTML=homeBreach()
-     ?"<span class=\"danger\">⚠️ 약 "+Math.ceil((homeDoor.forceIn||0)+(HOME_BREAK_TIME[wanted]||6))+"초 뒤 강제 진입한다.</span> 지금 열어주면 문은 부서지지 않는다."
-     :"<span class=\"safe\">🛡 별 "+homeDef()+"개까지 막는 집이라 강제 진입은 없다</span> — 초인종·대기·수색만 한다. 별이 식으면 돌아간다."+
-       (wanted<=2&&homeDoor.phaseT>28?"<br>조금 더 버티면 문 앞을 떠나 주변을 수색한다.":"");
-   ig.disabled=true;ig.textContent="🙈 숨는 중…";
  }else{
    title.textContent="💥 경찰이 문을 부수고 있다!";
    txt.innerHTML="<span class=\"danger\">쾅! 쾅! 약 "+Math.ceil(homeDoor.breakIn)+"초 뒤 문이 부서진다.</span><br>지금 열어주면 부서짐은 막을 수 있다.";
-   ig.disabled=true;ig.textContent="🙈 숨는 중…";
+   ig.disabled=false;ig.textContent="✕ 창 닫기";
  }
  ig.style.opacity=ig.disabled?"0.55":"1";}
 function ringDoorbell(){
@@ -9734,7 +9727,9 @@ function ringDoorbell(){
  doorFloater("🔔 딩동! 경찰입니다, 문 여세요!","#ffd60a");
  refreshDoorBellUI();updateHUD();}
 function ignoreHomeDoor(auto){
+ if(homeDoor.phase==="forcing"){homeDoor.quiet="forcing";hideDoorBellUI();return;}
  if(homeDoor.phase!=="ringing")return;
+ homeDoor.quiet=homeBreach()?"ringing":true;
  homeDoor.phase="waiting";homeDoor.phaseT=0;homeDoor.ringT=0;
  homeDoor.forceIn=homeBreach()?(HOME_FORCE_WAIT[wanted]||14):null;
  sKnock();doorFloater("🚔 …대답이 없네. 문 앞에서 대기한다","#bfe0ff");
@@ -9782,7 +9777,7 @@ function breakHomeDoor(){
  updateHUD();saveGame(false);}
 function policeLeaveHomeDoor(reschedule){
  const wasArrived=homeDoor.arrived;
- homeDoor.phase="locked";homeDoor.arrived=false;homeDoor.rings=0;
+ homeDoor.phase="locked";homeDoor.arrived=false;homeDoor.rings=0;homeDoor.quiet=null;
  homeDoor.phaseT=0;homeDoor.forceIn=null;
  hideDoorBellUI();
  homePoliceEnterAt=reschedule&&wanted>0?timeNow+rand(35,55):0;
@@ -16733,6 +16728,8 @@ function render(){
    px(ctx,autoNav.x-tw/2-7,autoNav.y-118+bob,tw+14,20,"rgba(10,14,30,.8)");
    ctx.fillStyle="#fff";ctx.fillText("📍 "+autoNav.name,autoNav.x,autoNav.y-103+bob);}});
  if(petVisible())drawables.push({y:pet.y+3,f:()=>drawPet()});
+ if(inInterior&&roomMap()===ROOMS.pent){const im=pixelRoom("assets/pent-plant-v1.png"),u=1360/583; /* 거실 화분: 막지 않고 앞뒤로 지나갈 수 있다 */
+  if(im&&(im.naturalWidth||im.width))drawables.push({y:978,f:()=>ctx.drawImage(im,319*u,376*u,38*u,48*u)});}
  if(petPals.length)eachPal(q=>{if(petVisible())drawables.push({y:q.y+3,f:()=>{const M=pet;pet=q;try{drawPet();}finally{pet=M;}}});});
  if(!player.inCar&&!ride)drawables.push({y:player.y+2,f:()=>{ /* 이동 중엔 차 안에 탄 상태 */
    if(player.dead){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(Math.PI/2.3);ctx.translate(-player.x,-player.y);}
@@ -17743,7 +17740,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 길을 막던 화분도 치웠다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
+ {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
  {date:"2026-12-27",title:"🎄 크리스마스 이벤트: 루돌프카와 루돌프 펫",items:["펫 가게(작은 동물)에 최고 등급 펫 루돌프가 왔다. 1,500만 원이고, 무는 힘이 가장 세며 능력이 다섯 가지다.","모든 플레이어에게 루돌프카를 선물한다. 가장 빠르고, 절대 부서지지 않으며, 수리비도 없다.","지붕이 없는 썰매라 운전하는 내 모습이 보이고, 달리면 눈가루가 날린다. 메뉴의 내 차에서 찾거나 부를 수 있다.","쫓아오는 경찰차 속도를 조금 줄였다. 일반 승용차보다 살짝 빠른 정도다.","옥상에서는 화면에 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다."]},
  {date:"2026-12-27",title:"골든캐슬 9층 새 펜트하우스",items:["골든캐슬 9층이 완전히 새 집이 됐다. 침실 둘, 옷방, 욕실, 큰 주방, 그랜드 피아노가 있는 거실, 모닥불 테라스와 수영장까지 걸어 다닐 수 있다.","길을 넓히고 막힌 곳을 텄다. 침대·의자·소파도 캐릭터에 맞는 크기다.","부가티 같은 슈퍼카는 경찰차가 더는 못 따라온다. 스틱을 끝까지 안 밀어도 최고속도가 난다.","게임 시계가 한국 현실 시간과 똑같다. 자거나 알바를 해도 시계가 앞서가지 않는다. 날씨도 서울 현실 날씨 그대로다."]},
  {date:"2026-12-26",title:"경찰차 사이렌",items:["경찰차가 쫓아오면 사이렌이 울린다. 가까울수록 크게 들리고, 따돌리면 작아지다 꺼진다. 소리 버튼으로 끌 수 있다.","펫 가게에서 서로 바뀌어 있던 말티즈와 비숑 그림을 바로잡고, 말티즈 얼굴이 잘리던 것을 고쳤다.","펫 32종을 모두 사람과 같은 크기의 네모 픽셀로 다시 만들었다. 도베르만은 조금 더 커졌다."]},
@@ -22801,7 +22798,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-58";
+const BUILD="20261227-59";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
