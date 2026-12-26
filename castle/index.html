@@ -3933,7 +3933,7 @@ function loadSheetSet(prefix,ver,diag){
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
 const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-"};
-const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v25",4:"20261226v25",5:"20261226v25"}; /* v25 = 전원 2.5등신 */
+const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v25",4:"20261226v25",5:"20261226v26"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
@@ -3942,7 +3942,7 @@ const PREVIEW_SHEETS={
 2:{src:"assets/hero3-preview-sheet-v25.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
 3:{src:"assets/hero4-preview-sheet-v25.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
 4:{src:"assets/hero5-preview-sheet-v25.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
-5:{src:"assets/hero6-preview-sheet-v25.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
+5:{src:"assets/hero6-preview-sheet-v26.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -20387,7 +20387,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p13";
+const BUILD="20261226-p14";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
