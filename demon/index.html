@@ -897,6 +897,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #objective.dg{max-width:min(360px,60vw)}
 #demonCard .dvBtns{display:flex;flex-wrap:wrap;gap:6px}
 #demonCard .dvBtns .dBtn{flex:1 1 110px;min-width:0;word-break:keep-all}
+.myCars .dBtn{padding:6px 8px!important;margin:4px 0 0!important;min-height:0!important;text-align:center!important;line-height:1.35!important}
 </style>
 </head>
 <body>
@@ -934,6 +935,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <div id="topBtns">
   <button id="btnSave">💾 저장</button>
   <button id="btnBag">🎒 가방</button>
+  <button id="btnMyCar">🔑 내 차</button>
   <button id="btnWardrobe">👕 옷장</button>
   <button id="btnItems">🕶 장착품</button>
   <button id="btnName">✏️ 이름</button>
@@ -1068,6 +1070,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
     <b>🏎 슈퍼카</b> — 애스턴마틴·벤틀리·부가티·사이버트럭·페라리·G바겐·람보르기니·맥라렌·포르쉐 911·롤스로이스 10종이 위에서 본 네모 픽셀 모습으로 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 골든캐슬 앞 사파이어 블루 부가티와 그 옆 화이트 부가티는 내 차로, 둘 다 부서지지 않는다.<br>
+    <b>🔑 내 차 찾기·차키</b> — 메뉴의 <b>🔑 내 차</b>(PC는 <b>K</b>)를 누르면 화살표로 찾거나, 자동으로 걸어가거나, 3만 원에 곁으로 부를 수 있다. 내 차는 내리면 저절로 잠겨 도둑맞지 않는다.<br>
+    <b>🦹 범죄자들</b> — 강도·취객·악마 계약자는 스스로 소매치기, 차 절도, 강도, 폭행, 살인을 저지른다. 들키면 경찰이 쫓는다. 범인을 잡으면 사례금을 받고, 그들이 한 일은 내 죄가 되지 않는다.<br>
     <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.<br>
     <b>🛡 탱크 타기·포격</b> — 7성 탱크에 가까이 가서 타면 직접 운전할 수 있다. 포탑은 조준 대상을 따라 돌고, 모바일은 <b>💥 포격 버튼</b>, PC는 <b>클릭·Space·F</b>로 발사한다 (재장전 약 2.4초, 반동 있음). 포탄이 터지면 사람·차·시설이 범위 피해를 입고, 차가 폭발하면 옆 차까지 연쇄로 터질 수 있다. 포격으로 사람을 해치거나 차를 부수면 신고·수배가 크게 오른다.<br>
     <b>🔥 스킬로 차 공격</b> — 악마 공격 스킬(폭발·난사·저격·지진·번개·냉기·독안개 등)은 차에도 닿는다. 차는 튼튼해서 여러 번 맞아야 하고(일반차 1250·경찰차 1800·슈퍼카 1550·트럭 2400·버스 3200·탱크 8000), 체력이 다하면 바로 터지지 않고 연기→불길 단계 뒤 잠시 후 폭발한다. 왕급 악마 스킬은 중심 직격 3회 안팎, 낮은 등급은 훨씬 여러 번 맞아야 불이 붙는다. 폭발하면 주변 사람·차에 연쇄 피해를 주고 신고·수배 반응이 따른다. 타고 있는 차는 내 스킬에 맞지 않는다.<br>
@@ -3202,7 +3206,7 @@ function resetWorld(){
  enemies.push(makeEnemy("city",6350,2380,"drunk"));
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",4460+rand(-90,90),3560+rand(-70,70),"pigeon"));
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",2480+rand(-60,60),3560+rand(-60,60),"rat"));
- projectiles=[];particles=[];orbs=[];floaters=[];spirits=[];contracted.clear();
+ projectiles=[];particles=[];orbs=[];floaters=[];spirits=[];contracted.clear();carFind=null;crookGap=8;crookKillGap=60;
  greaterContract=null;greaterSeen=new Set();greaterOmenT=300;followers=[]; /* 계약 없이 시작한다 — 악마가 먼저 다가온다 */
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
  Object.assign(player,{x:11380,y:8440,vx:0,vy:0,face:Math.PI/2,hp:426,maxhp:426,mp:202,maxmp:202,st:100,money:50000000000,level:20,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
@@ -6920,20 +6924,36 @@ function carLights(R,W,H){
  R(5,1,5,2,"#fff3c4");R(W-10,1,5,2,"#fff3c4");
  R(5,H-3,5,2,"#c22f3d");R(W-10,H-3,5,2,"#c22f3d");
  R(Math.floor(W/2)-3,H-2,6,1,"#eef0f4");}
+/* 승용차·택시: 슈퍼카와 같은 굵기의 점마다 명암을 넣어 그린다 (빛은 왼쪽 위에서) */
 function sedanSprite(col,kind){return chunkySprite(kind+"_"+col,27,52,(R,W,H)=>{
- carWheels(R,W,H,7,H-15);
- carBody(R,W,H,col,false);
- carGlass(R,W,14,39,shade(col,16));
- R(10,0,7,2,"#22262e"); /* 그릴 */
- carLights(R,W,H);
- R(0,19,3,3,shade(col,-30));R(W-3,19,3,3,shade(col,-30)); /* 미러 */
+ const hw=y=>y<1?7:y<2?9:y<3?10:y<5?11:y>50?8:y>49?10:y>47?11:(y>8&&y<17)||(y>35&&y<45)?12:11.4;
+ for(const y0 of[8,36])for(const x of[0,W-2]){R(x,y0+1,2,8,"#14161c");R(x,y0+3,1,1,"#3a3f48");R(x,y0+6,1,1,"#3a3f48");}
+ const tone=n=>shade(col,Math.round(n/9)*9),glass=["#0f1822","#182635","#24394d","#38566f","#6d93ad","#b9d8e6"];
+ for(let y=0;y<H;y++){const h=hw(y);for(let x=0;x<W;x++){const d=x-13,a=Math.abs(d);if(a>h)continue;
+  const edge=a>h-1||a>hw(Math.max(0,y-1))&&y<4||y<1||y>50;
+  let n=d<0?12-Math.max(0,a-7)*7:2-a*3.4;                       /* 옆면으로 갈수록 어둡게 */
+  if(y<15)n+=a<6?8-Math.abs(d+3)*1.2:0;                         /* 보닛 가운데가 볼록 */
+  if(y>41)n-=8;
+  if((a===6||a===7)&&y>3&&y<14)n+=a===6?-20:9;                  /* 보닛 주름 */
+  let c=edge?shade(col,-78):tone(n);
+  const wt=15-Math.round(a*a/45),wb=21,rt=35,rb=41+Math.round(-a*a/60); /* 유리 모양 */
+  const gh=y<21?8.6-(y-15)*.18:y>34?7.4+(y-34)*.2:7.4;
+  if(y>=wt&&y<wb&&a<=gh){const k=(x+y)%9;c=y===wt?glass[0]:glass[k===2||k===3?4:d<-1?3:y>18?2:1];if(k===2&&d<0)c=glass[5];}
+  else if(y>=rt&&y<rb&&a<=gh)c=y===rb-1?glass[0]:y%2&&a<6?glass[1]:glass[d<-3?3:2];
+  else if(y>=21&&y<35&&a<=7.4)c=tone(a>6?(d<0?20:-24):y===21?30:y===34?-18:22-Math.abs(d+3)*2.6); /* 지붕 */
+  else if(y>17&&y<39&&a>7.4&&a<9.5){c=y===27||y===28||y===18||y===38?shade(col,-46):glass[d<0?(y%10<3?4:3):(y%10<3?2:1)];} /* 옆 창문과 기둥 */
+  else if(!edge&&a>=9.5&&(y===18||y===28||y===38))c=shade(col,-44);                     /* 문 틈 */
+  else if(a>=10&&a<11&&(y===25||y===35))c=shade(col,46);                               /* 손잡이 */
+  else if(y===43&&a<9)c=shade(col,-34);else if(y===2&&a<8)c=shade(col,-40);             /* 트렁크·보닛 틈 */
+  if(y<2&&a<5)c=y?(x%2?"#0f1218":"#3b414c"):"#0f1218";                                 /* 그릴 */
+  if(y>1&&y<5&&a>6.5&&a<10.5)c=y===2?"#ffffff":y===3?"#fff0b0":"#c9b46a";               /* 전조등 */
+  if(y>47&&y<51&&a>4.5&&a<10.5)c=y===48?"#ff6b72":y===49?"#d21f33":"#7d101d";           /* 후미등 */
+  if(y>48&&y<51&&a<3.5)c=y===49?"#eef0f4":"#b9bec8";                                   /* 번호판 */
+  R(x,y,1,1,c);}}
+ for(const x of[0,W-3]){R(x,17,3,3,shade(col,-70));R(x+(x?0:1),17,2,2,shade(col,x?-20:14));} /* 거울 */
  if(kind==="taxi"){for(let y=22;y<33;y+=2){
    R(2,y,2,2,y%4?"#14161c":"#ffffff");R(W-4,y,2,2,y%4?"#ffffff":"#14161c");}
-  R(9,24,9,5,"#fff7d6");R(9,24,9,1,"#f59e0b");R(9,28,9,1,"#f59e0b");R(11,26,5,1,"#7a4a00");}
- if(kind==="police"){R(2,20,3,14,"#f2f4f8");R(W-5,20,3,14,"#f2f4f8");
-  R(5,20,W-10,14,"#f2f4f8");R(7,21,2,12,"#d8dde6");
-  R(6,17,7,3,"#e02b3c");R(W-13,17,7,3,"#2456d6");
-  R(6,17,7,1,"#ff8a96");R(W-13,17,7,1,"#8ab8ff");}
+  R(8,24,11,6,"#7a4a00");R(9,24,9,5,"#fff7d6");R(9,24,9,1,"#f59e0b");R(9,28,9,1,"#f59e0b");}
 });}
 function busSprite(col){return chunkySprite("bus_"+col,32,78,(R,W,H)=>{
  carWheels(R,W,H,10,H-18);
@@ -7391,6 +7411,10 @@ function garageBring(g,fee){ /* 매장 앞으로 가져온다. 부서졌으면 �
  const old=g.car,p=garageSpot();if(old===player.inCar)return false;
  cars=cars.filter(c=>c!==old);g.car=garageCar(g.m,p.x,p.y,Math.PI/2);cars.push(g.car);return true;}
 function carShopPic(m,w,h){return '<canvas data-carm="'+m+'" width="'+w+'" height="'+h+'" style="image-rendering:pixelated;width:100%;max-width:'+w*2+'px"></canvas>';}
+function drawCarPic(cv){const m=+cv.dataset.carm,g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if(m<0){const im=sedanSprite(m===-2?"#8d8f86":"#4f7fb8","sedan");g.save();g.translate(35,18);g.rotate(Math.PI/2);g.drawImage(im,-13.5,-26,27,52);g.restore();return;} /* 길에서 보는 차와 똑같은 그림 */
+  const im=SUPER_MODELS[m].imgs[pngDir(0).dir];
+  if(im)g.drawImage(im,Math.round((70-(im.naturalWidth||im.width))/2),Math.round((36-(im.naturalHeight||im.height))/2));}
 function openCarShop(){
  const won=wonKo;
  const where=c=>Math.round(Math.hypot(c.x-player.x,c.y-player.y)/10);
@@ -7405,11 +7429,7 @@ function openCarShop(){
    '<br><b>'+garageName(m)+'</b><div class="sk">속도 '+(m===-2?"보통 · 약하다":m<0?"보통":SUPER_MODELS[m].speed>=1.08?"아주 빠름":SUPER_MODELS[m].speed>=1?"빠름":"조금 빠름")+'</div>'+
    '<button class="dBtn gold" data-buycar="'+m+'" '+(player.money<garagePrice(m)||garage.length>=20?"disabled":"")+'>💰 '+won(garagePrice(m))+'</button></div>').join("")+'</div>');
  $("uiClose").onclick=closePanel;
- document.querySelectorAll("[data-carm]").forEach(cv=>{const m=+cv.dataset.carm,g=cv.getContext("2d");g.imageSmoothingEnabled=false;
-  if(m<0){[["#1a1f2a",4,4,58,28],[m===-2?"#8d8f86":"#4f7fb8",6,6,54,24],[m===-2?"#73756d":"#3d6797",20,8,26,20],["#bfe0ee",16,9,5,18],["#bfe0ee",45,9,5,18],["#ffe9a8",57,7,3,5],["#ffe9a8",57,24,3,5],["#d9212d",6,7,3,5],["#d9212d",6,24,3,5]]
-    .forEach(q=>{g.fillStyle=q[0];g.fillRect(q[1],q[2],q[3],q[4]);});return;}
-  const im=SUPER_MODELS[m].imgs[pngDir(0).dir];
-  if(im)g.drawImage(im,Math.round((70-(im.naturalWidth||im.width))/2),Math.round((36-(im.naturalHeight||im.height))/2));});
+ document.querySelectorAll("[data-carm]").forEach(drawCarPic);
  document.querySelectorAll("[data-buycar]").forEach(b=>b.onclick=()=>{
   const m=+b.dataset.buycar,price=garagePrice(m);if(player.money<price||garage.length>=20)return;
   player.money-=price;const p=garageSpot(),c=garageCar(m,p.x,p.y,Math.PI/2);cars.push(c);garage.push({m,car:c});
@@ -8646,7 +8666,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);tickKiller(dt);tickBank(dt);
+ tickCrew(dt);tickKiller(dt);tickBank(dt);tickCrooks(dt);tickMyCars(dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
  else if(!(story.watch>0))story.sus=Math.max(0,(story.sus||0)-dt/15); /* 감시받는 동안에는 식지 않는다 */
@@ -8770,6 +8790,129 @@ function killerDid(e,v){ /* 사건 발생: 플레이어 죄가 아니다. 경찰
  police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((a,b)=>dist(a,v)-dist(b,v)).slice(0,2).forEach(q=>{q.investigate={x:v.x+rand(-50,50),y:v.y+rand(-40,40),t:16};});
  news("속보: "+placeName()+" 인근에서 시민이 숨진 채 발견됐습니다."+(n>1?" 같은 수법의 "+n+"번째 사건입니다. "+(rn?"모두 비 오는 날 일어났습니다. 노란 우의를 본 사람을 찾습니다.":"경찰은 묻지마 연쇄 살인으로 보고 있습니다."):" 피해자와 범인은 모르는 사이로 보입니다."));
  if(n===1||n%3===0)toast("🩸 <b>"+(rn?"빗속에서 사람이 죽었다":"근처에서 묻지마 살인이 일어났다")+"</b> ("+n+"번째)<br>"+(rn?"노란 우의를 입은 사람을 조심해라.":"평범해 보이는 누군가가 범인이다.")+" 등 뒤를 조심해라",5000);}
+/* ===== AI 범죄자의 자율 범죄: 절도 · 차량 절도 · 강도 · 폭행 · 살인 =====
+   강도·취객·악마 계약자가 주변을 보고 스스로 고른다. 들키면 경찰이 쫓고, 플레이어의 죄가 되지 않는다. */
+let crookGap=8,crookKillGap=60,crookNewsT=0,crookLog={theft:0,car:0,rob:0,hit:0,kill:0};
+const CROOK_ODDS={robber:{theft:32,car:18,rob:30,hit:11,kill:9},drunk:{hit:100},탐욕:{theft:25,rob:55,hit:15,kill:5},영역:{theft:5,rob:35,hit:45,kill:15},전투:{rob:10,hit:60,kill:30},계약자:{theft:25,rob:35,hit:25,kill:15}};
+function tickCrooks(dt){crookGap-=dt;crookKillGap-=dt;crookNewsT-=dt;}
+const crookVictim=c=>!c.dead&&!c.npcId&&!c.press&&!c.courtSit&&!isThrall(c)&&!(c.charmedT>0);
+const crookCar=c=>c.parked&&!c.dead&&!c.burning&&!c.driver&&!c.police&&c!==player.inCar&&c!==carFind&&(c.kind==="sedan"||c.kind==="super"||c.taxi);
+function crookOpen(e){return e.sub==="robber"&&(e.aggro||e.heat>0||e.fleeT>0||e.mayorHireT>0)||e.sub==="killer"&&e.outed&&!(e.charmedT>0);}
+function crookPick(e){ /* 무엇을 할지 스스로 정한다 */
+ const o=CROOK_ODDS[e.kind==="city"?e.sub:e.person||"계약자"]||CROOK_ODDS.계약자,near=citizens.filter(c=>crookVictim(c)&&dist(c,e)<430),pk=cars.filter(c=>crookCar(c)&&Math.hypot(c.x-e.x,c.y-e.y)<520);
+ const cop=police.some(q=>!q.dead&&dist(q,e)<330&&lineOfSight(q.x,q.y,e.x,e.y));if(cop)return null; /* 경찰이 보면 참는다 */
+ const alone=near.filter(c=>killerAlone(e,c)),w={...o};if(!near.length)w.theft=w.rob=w.hit=0;if(!alone.length||crookKillGap>0)w.kill=0;if(!pk.length)w.car=0;
+ let s=0;for(const k in w)s+=w[k]||0;if(!s)return null;let r=Math.random()*s,k;for(k in w)if((r-=w[k]||0)<0)break;
+ const l=k==="car"?pk:k==="kill"?alone:near,v=l.sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[irand(0,Math.min(3,l.length)-1)];
+ return v?{k,v,t:0,n:0}:null;}
+function crookSeen(e,v,heat,txt){ /* 목격자가 있으면 얼굴이 알려져 경찰이 쫓는다 */
+ const w=citizens.filter(c=>!c.dead&&c!==v&&dist(c,v)<260&&lineOfSight(c.x,c.y,v.x,v.y)),cop=police.some(q=>!q.dead&&dist(q,v)<380&&lineOfSight(q.x,q.y,v.x,v.y));
+ w.slice(0,5).forEach(c=>c.panic=Math.max(c.panic||0,4));if(w[0]&&txt)floater(w[0].x,w[0].y-100,txt,"#ffd9d9");
+ if(!w.length&&!cop&&heat<99)return false;
+ e.heat=Math.max(e.heat||0,Math.min(heat,45));
+ police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((a,b)=>dist(a,v)-dist(b,v)).slice(0,2).forEach(q=>{q.investigate={x:v.x+rand(-50,50),y:v.y+rand(-40,40),t:14};});
+ return true;}
+function crookNews(s){if(crookNewsT>0)return;crookNewsT=50;news("속보: "+placeName()+" 인근에서 "+s);}
+function crookDone(e,run,from){e.crime=null;e.crimeRun=run;e.crimeFrom={x:from.x,y:from.y};e.ccd=e.sub==="drunk"?rand(45,90):rand(22,48);}
+function crookAct(e,d,dt){ /* true면 이번 걸음은 범죄 행동이 정했다 */
+ const city=e.kind==="city";
+ e.ccd=(e.ccd===undefined?rand(4,20):e.ccd)-dt;e.heat=Math.max(0,(e.heat||0)-dt);
+ if(!city&&(e.mayor||e.aggro||e.charmedT>0||e.hp<e.maxhp*.5||e.mode&&e.mode!=="live"||e.rival&&!["earn","patrol","expand"].includes(e.goal))){e.crime=null;e.crimeRun=0;return false;}
+ if(!city&&e.heat>0&&!(e.crimeRun>0)){const q=police.find(q=>!q.dead&&dist(q,e)<240);if(q){e.crimeRun=1.6;e.crimeFrom=q;}}
+ if(e.crimeRun>0){e.crimeRun-=dt;const f=e.crimeFrom;steer(e,e.x+(e.x-f.x)*1.7+Math.sin(e.seed)*60,e.y+(e.y-f.y)*1.7+Math.cos(e.seed)*60,e.sub==="drunk"?62:138,dt);return true;}
+ if(!e.crime){if(e.ccd>0||crookGap>0||d>1300)return false;
+   e.crime=crookPick(e);e.ccd=e.crime?rand(22,48):rand(4,9);if(!e.crime)return false;crookGap=rand(6,12);}
+ const q=e.crime,v=q.v,vd=Math.hypot(v.x-e.x,v.y-e.y);q.t+=dt;
+ if(q.t>20||vd>820||(q.k==="car"?!crookCar(v)||!cars.includes(v):v.dead||!citizens.includes(v))){e.crime=null;return false;}
+ const near=q.k==="car"?100:q.k==="theft"?44:56,who=!city?plainName(e):e.sub==="drunk"?"취객":"강도";
+ if(vd>near){steer(e,v.x,v.y,q.k==="theft"?92:q.k==="car"?84:e.sub==="drunk"?70:q.n?150:118,dt);return true;}
+ e.vx*=.7;e.vy*=.7;e.face=Math.atan2(v.y-e.y,v.x-e.x);
+ if(q.k==="car"){
+   if(!q.n){q.n=1;q.w=2.6;floater(e.x,e.y-98,"🔧 철컥… 철컥…","#ffd9d9");}
+   if((q.w-=dt)>0)return true;
+   if(v.owned){ /* 차키로 잠긴 내 차: 경보가 울리고 도둑은 달아난다 */
+     v.alarmT=6;e.heat=30;crookSeen(e,v,99,"도둑이다!");crookDone(e,6,v);floater(e.x,e.y-98,"뭐야, 잠겼잖아!","#ffd9d9");crookLog.lock=(crookLog.lock||0)+1;
+     toast("🚨 <b>도둑이 내 "+myCarName(v)+"에 손을 댔다!</b><br>차키로 잠가 둬서 못 훔쳤다. "+spotTxt(v)+"경보가 울린다",4800);return true;}
+   crookLog.car++;v.parked=false;v.driver=true;v.traffic=false;v.lane=null;v._path=null;v.braking=false;v.crook={sprite:e.sprite,hp:e.hp};
+   beep(196,.18,"sawtooth",.05);if(d<700)floater(v.x,v.y-90,"🚗 도둑이 차를 훔쳐 달아난다!","#ffd9d9");crookNews("주차된 차량이 도난당했습니다. 경찰은 차를 잠그고 다닐 것을 당부했습니다.");
+   e.crime=null;enemies=enemies.filter(o=>o!==e);return true;}
+ if(q.k==="theft"){ /* 소매치기 */
+   const m=irand(2,12)*10000;crookLog.theft++;e.attackT=.26;e.loot=(e.loot||0)+m;if(!city)e.money=(e.money||0)+m;
+   if(Math.random()<.5){v.panic=5;floater(v.x,v.y-96,"어? 내 지갑! 도둑이야!","#ffd9d9");crookSeen(e,v,24,"소매치기다!");e.heat=Math.max(e.heat,18);crookDone(e,5,v);}
+   else{floater(e.x,e.y-96,"…슬쩍","#cbd5e1");crookDone(e,2.4,v);}
+   return true;}
+ if(q.k==="rob"){
+   if(!q.n){q.n=1;q.w=1.7;v.stunT=Math.max(v.stunT||0,1.8);e.heat=20;floater(e.x,e.y-98,pick(["🔪 돈 내놔!","🔪 지갑 꺼내! 조용히 해!","🔪 소리 지르면 다친다"]),"#ffb3b3");floater(v.x,v.y-96,"사, 살려주세요…","#ffd9d9");beep(196,.14,"sawtooth",.04);}
+   if((q.w-=dt)>0)return true;
+   if(Math.random()<.2){q.k="hit";q.n=0;floater(v.x,v.y-96,"싫어! 놔!","#ffd9d9");return true;}
+   const m=irand(6,32)*10000;crookLog.rob++;e.loot=(e.loot||0)+m;if(!city)e.money=(e.money||0)+m;v.panic=8;floater(v.x,v.y-96,"💸 -"+m.toLocaleString()+"원","#ffd60a");
+   crookSeen(e,v,34,"강도야! 경찰 불러!");crookNews("시민이 흉기를 든 "+who+"에게 금품을 빼앗겼습니다. 경찰이 뒤를 쫓고 있습니다.");crookDone(e,6.5,v);return true;}
+ if(q.k==="hit"){
+   if(e.cool>0)return true;e.cool=.85;e.attackT=.26;if(!q.n)floater(e.x,e.y-98,e.sub==="drunk"?pick(["🍾 뭘 봐!","hic! 너 이리 와!"]):pick(["뭘 쳐다봐?","길 비켜!","오늘 기분 안 좋거든"]),"#ffb3b3");
+   const dm=Math.min(irand(7,12),v.hp-1);if(dm>0)damageEntity(v,dm,e.face,"citizen",false,e);v.panic=7;v.stunT=.7; /* 폭행으로는 죽지 않는다 */
+   if(++q.n>=3){crookLog.hit++;crookSeen(e,v,26,"사람을 때린다!");e.heat=Math.max(e.heat,16);crookNews("길을 가던 시민이 "+who+"에게 폭행당했습니다.");crookDone(e,5,v);}
+   return true;}
+ /* 살인: 보는 사람이 거의 없을 때만 */
+ if(!killerAlone(e,v)){e.crime=null;return false;}
+ crookLog.kill++;crookKillGap=rand(150,260);e.attackT=.26;damageEntity(v,999,e.face,"citizen",false,e);
+ const seen=crookSeen(e,v,45,"꺄악! 사람이 쓰러졌어!");if((story.sus||0)>3){story.sus=Math.max(0,story.sus-5);updateHUD();}
+ crookNewsT=0;crookNews("시민이 숨진 채 발견됐습니다. "+(seen?"목격자는 범인이 "+who+"였다고 말했습니다.":"범인은 아직 알려지지 않았습니다."));
+ if(d<900)toast("🩸 <b>근처에서 살인 사건이 일어났다</b><br>"+(seen?"범인은 "+who+"다. 경찰이 쫓고 있다":"아무도 범인을 보지 못했다"),4600);
+ crookDone(e,8,v);return true;}
+/* ===== 내 차 찾기 · 차키 =====
+   내 차에는 전부 차키가 있어 내리면 저절로 잠긴다. 차키로 위치를 찾고, 삑 소리로 알아보고, 곁으로 부른다. */
+let carFind=null;const CAR_CALL_FEE=30000;
+const myCars=()=>cars.filter(c=>c.owned);
+function myCarName(c){return c.bought?garageName(c.gm):c.leopard?"화이트 부가티":c.bugatti?"블루 부가티":"차";}
+const myPos=()=>inInterior?interiorReturn:inStation?surfaceReturn:player;
+const carFar=c=>Math.round(Math.hypot(c.x-myPos().x,c.y-myPos().y)/10);
+function carKeyChirp(c){c.alarmT=Math.max(c.alarmT||0,1.3);beep(1180,.07,"square",.04);setTimeout(()=>beep(1180,.07,"square",.04),140);}
+function tickMyCars(dt){
+ for(const c of cars){if(!(c.alarmT>0))continue;const a=Math.floor(c.alarmT*2);c.alarmT-=dt;if(c.alarmT>1.3&&a!==Math.floor(c.alarmT*2)&&Math.hypot(c.x-player.x,c.y-player.y)<1100)beep(a%2?820:620,.2,"square",.03);}
+ if(carFind){if(!cars.includes(carFind)||player.inCar===carFind)carFind=null;
+   else if(!inInterior&&!inStation&&Math.hypot(carFind.x-player.x,carFind.y-player.y)<110&&!carFind.dead){carKeyChirp(carFind);floater(carFind.x,carFind.y-96,"🔑 여기 있다!","#ffd60a");carFind=null;}}}
+function drawCarFind(){
+ if(inInterior||inStation)return;const on=Math.floor(timeNow*7)%2;
+ for(const c of cars)if(c.alarmT>0&&on){const k=Math.cos(c.angle),s=Math.sin(c.angle),h=(c.h||88)*.44,w=(c.w||46)*.36;[[h,w],[h,-w],[-h,w],[-h,-w]].forEach(q=>px(ctx,c.x+k*q[0]-s*q[1]-5,c.y+s*q[0]+k*q[1]-5,10,10,"#ffb703"));}
+ const c=carFind;if(!c)return;
+ const hw=VW/2/ZOOM,hh=VH/2/ZOOM,dx=c.x-cam.x,dy=c.y-cam.y,see=Math.abs(dx)<hw-60&&dy>-hh+130&&dy<hh-60,bob=Math.round(Math.sin(timeNow*6)*2)*BLOCK*2;
+ const a=Math.atan2(c.y-player.y,c.x-player.x),R=Math.min(hw,hh)*.62,x=see?c.x:player.x+Math.cos(a)*(R+bob),y=see?c.y-92+bob:player.y-30+Math.sin(a)*(R+bob),t=see?Math.PI/2:a;
+ ctx.save();ctx.translate(snapB(x),snapB(y));ctx.rotate(t);
+ [[0,"#1a1424"],[1,"#ffd60a"]].forEach(([i,col])=>{ctx.fillStyle=col;const u=5,g=i?0:3;for(let n=0;n<5;n++)ctx.fillRect(-12+n*u-g,-(4-n)*u-u/2-g,u+g*2+(i&&n<4?1:0),(4-n)*2*u+u+g*2);});
+ ctx.restore();
+ ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const s="🔑 "+myCarName(c)+" "+carFar(c).toLocaleString()+"m",w=ctx.measureText(s).width+14,ty=y+(see?-46:30);
+ px(ctx,x-w/2,ty,w,20,"rgba(16,14,28,.86)");ctx.fillStyle="#ffd60a";ctx.fillText(s,x,ty+15);ctx.textAlign="left";}
+function carCallSpot(me){ /* 내 곁의 빈 주차칸, 없으면 가까운 길가. 건물에 가린 자리는 피한다 */
+ const free=p=>!cars.some(c=>c!==me&&!c.dead&&Math.hypot(c.x-p.x,c.y-p.y)<104),see=p=>lineOfSight(player.x,player.y,p.x,p.y),b=PARKING_BAYS.map(p=>({x:p[0]+p[2]/2,y:p[1]+p[3]/2,a:p[3]>p[2]?Math.PI/2:0})).filter(p=>Math.hypot(p.x-player.x,p.y-player.y)<420&&free(p)&&see(p)).sort((a,b)=>dist(a,player)-dist(b,player))[0];
+ if(b)return b;
+ let best=null;for(const r of ROADS){const v=r.h>r.w,L=v?[r.x+34,r.x+r.w-34]:[r.y+34,r.y+r.h-34];
+  for(const e of L)for(const o of[0,110,-110,220,-220]){const p=v?{x:e,y:clamp(player.y+o,r.y+60,r.y+r.h-60),a:Math.PI/2}:{x:clamp(player.x+o,r.x+60,r.x+r.w-60),y:e,a:0},d0=Math.hypot(p.x-player.x,p.y-player.y),d=d0+(d0<1500&&!see(p)?700:0)+(p.y<player.y-130?260:0);if(d>60&&(!best||d<best.d)&&free(p))best={...p,d};}}
+ return best;}
+function callMyCar(c){
+ const g=garage.find(g=>g.car===c),fee=CAR_CALL_FEE+(g?garageFee(c):0),no=m=>toast("🚗 "+m,3200);
+ if(inInterior||inStation)return no("밖에 나가야 차를 부를 수 있다");
+ if(player.jailed||player.dead||ride)return no("지금은 부를 수 없다");
+ if(player.inCar)return no("타고 있는 차에서 먼저 내려라");
+ if(wanted>0)return no("경찰에 쫓기는 중에는 대리기사가 오지 않는다");
+ if(player.money<fee)return no("돈이 모자란다 ("+wonKo(fee)+")");
+ const p=carCallSpot(c);if(!p)return no("근처에 차를 세울 길이 없다");
+ player.money-=fee;let n=c;
+ if(g&&garageFee(c)){cars=cars.filter(q=>q!==c);n=g.car=garageCar(g.m,p.x,p.y,p.a);cars.push(n);}
+ else Object.assign(c,{x:p.x,y:p.y,angle:p.a,speed:0,vx:0,vy:0,parked:true,driver:false,traffic:false,lane:null,_path:null,crook:null});
+ closePanel();carFind=n;carKeyChirp(n);sCoin();toast("🚗 대리기사가 <b>내 "+myCarName(n)+"</b>을(를) 근처에 세워 뒀다 (-"+wonKo(fee)+")",4200);updateHUD();saveGame(true);}
+function openMyCars(){
+ const l=myCars().sort((a,b)=>carFar(a)-carFar(b));
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔑 내 차 찾기</h2><div class="sk"><b>내리면 차키로 저절로 잠긴다.</b> 훔친 차는 차키가 없어 도둑맞을 수 있다.</div>'+
+  (l.length?'<div class="dgrid myCars">'+l.map((c,i)=>{const g=garage.find(g=>g.car===c),fix=g?garageFee(c):0,bad=c.dead||c.burning,me=c===player.inCar;
+   return '<div class="dcell got" style="text-align:center;padding:6px">'+(c.bought?carShopPic(c.gm,70,36)+"<br>":"")+'<b>'+myCarName(c)+'</b><div class="sk">'+(me?"🚗 지금 타고 있다":(bad?"💥 터졌다 · ":"🔒 잠김 · ")+escHtml(expPlaceOf(c))+" · "+carFar(c).toLocaleString()+"m")+'</div>'+
+    (me?"":'<button class="dBtn gold" data-cf="'+i+'">🔑 '+(carFind===c?"그만 찾기":"찾기")+'</button><button class="dBtn" data-cn="'+i+'">🧭 자동 이동</button><button class="dBtn" data-cc="'+i+'" style="white-space:nowrap">🚗 부르기 '+wonKo(CAR_CALL_FEE+fix)+'</button>')+'</div>';}).join("")+'</div>'
+   :'<div class="sk">아직 내 차가 없다. 광화문 <b>자동차 매장</b>에서 살 수 있다.</div>'));
+ $("uiClose").onclick=closePanel;
+ $("uiCard").querySelectorAll("[data-carm]").forEach(cv=>drawCarPic(cv));
+ const on=(k,f)=>$("uiCard").querySelectorAll("[data-"+k+"]").forEach(b=>b.onclick=()=>f(l[+b.dataset[k]]));
+ on("cf",c=>{closePanel();if(carFind===c){carFind=null;return;}carFind=c;carKeyChirp(c);toast("🔑 <b>삑삑!</b> 화살표를 따라가라 · 내 "+myCarName(c)+(inInterior||inStation?"<br>밖으로 나가면 화살표가 보인다":" · "+carFar(c).toLocaleString()+"m"),3800);});
+ on("cn",c=>{closePanel();if(player.inCar){toast("🚗 타고 있는 차에서 먼저 내려라",3000);return;}carFind=c;startAutoNav({x:c.x,y:c.y,fare:0,dist:carFar(c)*10,label:"내 "+myCarName(c)});});
+ on("cc",callMyCar);}
 /* ===== 한강은행: 예금·이자·대출·ATM·금고 털기 ===== */
 const BANK_TICK=600,BANK_CAP=1e9; /* 10분마다 정산, 이자는 10억 원까지만 붙는다 */
 const newBank=()=>({dep:0,loan:0,t:0,late:0,shut:0,rob:0});
@@ -9784,6 +9927,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
    kills.city++;storyHit(e.sub,e);gainExp(t.exp);player.money+=irand(t.money[0],t.money[1]);
    if(e.sub==="robber"||e.sub==="drunk")dropOrbs(e.x,e.y,3);
    floater(e.x,e.y-92,(e.sub==="killer"?killerName(e):t.name)+(e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"?" 제압! (정당방위)":" 처치!"),t.col);
+   if(e.loot>0){const m=Math.round(e.loot*.3);e.loot=0;player.money+=m;toast("🙏 뺏긴 돈을 시민들에게 돌려줬다. 사례금 <b>+"+wonKo(m)+"</b>",3800);}
    if(e.sub==="robber"){kills.robber=(kills.robber||0)+1;witnessThanks(e.x,e.y,kind);
      news("속보: "+placeName()+"에서 강도 "+trueName(e)+"이(가) 시민의 도움으로 제압됐습니다. 경찰이 감사 인사를 전했습니다.");
      setTimeout(()=>sns("📱 SNS: 강도 잡는 시민 영상이 화제다 #광화문 #정의구현"),7000);}
@@ -11388,6 +11532,8 @@ function playerSkill(slot,aimOverride){
 
 function enterCar(c){
  if(demonForm)revertDemonForm("car");
+ const crook=c.crook;if(crook){ /* 차 도둑을 끌어내린다 */
+   c.crook=null;c.driver=false;c.speed*=.3;const o=makeEnemy("city",c.x+54,c.y+12,"robber");o.hp=crook.hp||o.hp;o.heat=30;o._mine=true;o._mineT=20;o.loot=irand(8,20)*10000;enemies.push(o);floater(c.x,c.y-84,"에잇, 들켰다!","#ffd9d9");}
  const hadDriver=c.driver,wasParked=c.parked;
  if(c.burning){toast("🔥 불붙은 차에는 탈 수 없다 — 곧 폭발한다!",3200);return;}
  if(hadDriver&&!c.owned){dgameHit("steal",c);storyHit("steal");}
@@ -11425,6 +11571,7 @@ function enterCar(c){
    msg=(r==="seen"||r==="unseen")
      ?"🚔 <b>경찰차를 훔쳤다!</b> 아직 신고는 안 됐다 — 조용히 벗어나자"
      :"🚔 <b>경찰차를 훔쳤다!</b> 신고당했다 — 경찰이 온다";}
+ else if(crook){msg="🚗 <b>차 도둑을 끌어내리고 도난 차를 되찾았다!</b> 죄가 되지 않는다";}
  else if(c.bought){msg="🚗 <b>내 "+garageName(c.gm)+"</b>에 탔다! 매장에서 산 내 차다";}
  else if(c.leopard){
    msg="🤍 <b>화이트 부가티</b>에 탔다! 화이트 컬러 · 내 차다<br>부서지지 않으니 마음껏 달려라";}
@@ -11459,7 +11606,8 @@ function exitCar(){
  player.y=c.y+Math.sin(c.angle+Math.PI/2)*side;
  collide(player,15);
  player.inCar=null;player.vx=player.vy=0;c.speed*=0.3;c.vx=c.vy=0;c.parked=true;c.chaseCar=false;c.traffic=false;c.lane=null;
- toast(c.kind==="tank"?"🛡 탱크에서 내렸다 — 탱크는 여기 주차돼 있다":"🚗 차에서 내렸다");
+ if(c.owned)carKeyChirp(c);
+ toast(c.kind==="tank"?"🛡 탱크에서 내렸다 — 탱크는 여기 주차돼 있다":c.owned?"🔑 삑삑! 차에서 내리자 <b>차키로 잠겼다</b>":"🚗 차에서 내렸다. 차키가 없는 차라 도둑맞을 수 있다");
  saveGame(false);
 }
 
@@ -11854,9 +12002,10 @@ function openMapPick(mode,ctx){
  beep(660,.07,"triangle",.04);}
 /* ---- 지도 검색: 낱말 → 장소 목록 → 지도 핀 ---- */
 let mapHits=[];
-const MAP_CHIPS=[["🏠","매물"],["🏎","자동차"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🏦","은행"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
+const MAP_CHIPS=[["🔑","내 차"],["🏠","매물"],["🏎","자동차"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🏦","은행"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
 /* 찾는 말 → 어떤 장소인가. 앞에서부터 처음 맞는 줄을 쓴다 */
 const MAP_WORDS=[
+ [/내차|내자동차|차키|차열쇠/,p=>p.k==="mycar"],
  [/매물|부동산|^집$|집구|아파트|주택|펜트|원룸|투룸|오피스텔|이사/,p=>p.k==="house"],
  [/은행|에이티엠|atm|대출|예금|적금|저축|금고/i,p=>p.k==="bank"],
  [/정류장|버스/,p=>p.k==="bus"],
@@ -11881,9 +12030,10 @@ const MAP_WORDS=[
  [/서점|^책$/,p=>/서점|문고/.test(p.n)],
  [/마법진|악마|계약|소환/,p=>p.k==="circle"],
  [/알바|일자리|직업/,p=>["food","conv","hospital","police","fire"].includes(p.k)&&!/케이블카|비닐|정미소|농기구|회관/.test(p.n)||/약국/.test(p.n)]];
-const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢",bank:"🏦"};
+const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢",bank:"🏦",mycar:"🔑"};
 function mapPlaces(){
  const L=[];
+ myCars().forEach(c=>{if(c!==player.inCar)L.push({k:"mycar",n:"내 "+myCarName(c),x:c.x,y:c.y,d:c.dead?"터졌다":"잠겨 있다"});});
  PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+wonKo(h.price)}));
  BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home")return;
    if(b.carshop){L.push({k:"carshop",n:b.name,x:b.x+b.w+30,y:b.y+60,d:"차 사기 · 24시간"});return;}
@@ -12156,10 +12306,10 @@ function nearestInteract(){
  for(const c of cars){if(c.dead||c.burning||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?250:c.kind==="tank"?120:190))continue;
    if(Math.hypot(c.x-player.x,c.y-player.y)<(c.kind==="tank"?104:88))
    return{label:c.kind==="tank"?(c.parked?"E 🛡 탱크 타기 (포격 가능)":"E 🛡 탱크 탈취하기! (포격 가능)")
-     :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":c.bought?"E 🚗 내 "+garageName(c.gm)+" 타기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 슈퍼카 훔치기 · "+superModel(c).name+(c.driver?" (운전자 있음!)":"")
+     :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":c.bought?"E 🚗 내 "+garageName(c.gm)+" 타기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 "+(c.crook?"차 도둑 끌어내리기 · ":"슈퍼카 훔치기 · ")+superModel(c).name+(c.driver&&!c.crook?" (운전자 있음!)":"")
      :c.kind==="bus"&&c.driver?"E 🚌 버스 훔치기 (운전자 있음!)":c.kind==="truck"?"E 🚚 트럭 훔치기"+(c.driver?" (운전자 있음!)":"")
      :c.kind==="taxi"&&c.driver?"E 🚖 택시 타기 · 지도에서 목적지 찍기"
-     :c.driver?"E 🚗 차 훔치기 (운전자 있음!)":"E 🚗 주차된 차 타기",
+     :c.crook?"E 🚗 차 도둑 끌어내리기":c.driver?"E 🚗 차 훔치기 (운전자 있음!)":"E 🚗 주차된 차 타기",
      x:c.x,y:c.y,fn:()=>(c.kind==="taxi"&&c.driver)?openTaxiPanel(c):enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
@@ -13551,7 +13701,7 @@ function update(dt){
  const phase=hourPhase();
  const citSpeedMul=(phase.rush?1.32:1)*(weather==="rain"?1.16:weather==="snow"?0.78:1)*(phase.night?0.92:1);
  const threatDemons=enemies.filter(e=>!e.dead&&(e.kind==="lesser"||(e.kind==="possessed"&&e.revealed)||(e.kind==="contractor"&&e.revealed)));
- const threatRobbers=enemies.filter(e=>!e.dead&&e.kind==="city"&&(e.sub==="robber"||e.sub==="killer"&&e.outed&&!(e.charmedT>0)));
+ const threatRobbers=enemies.filter(e=>!e.dead&&(e.kind==="city"?crookOpen(e):e.kind==="contractor"&&e.heat>0)); /* 정체를 드러낸 범죄자만 피한다 */
  const threatDrunks=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk");
  const threatRats=enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="rat");
  citizens.forEach(c=>{
@@ -13816,7 +13966,7 @@ function update(dt){
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const exposedP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="contractor"&&e.exposed&&!(e.mayor&&p.mayorGuardT>0)&&dist(p,e)<560)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
-   const robberP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="city"&&(e.sub==="robber"||e.sub==="killer"&&e.outed&&!(e.charmedT>0))&&dist(p,e)<460)
+   const robberP=!p.chase?enemies.filter(e=>!e.dead&&(e.kind==="city"?crookOpen(e)||e.sub==="drunk"&&e.heat>0:e.kind==="contractor"&&e.heat>0&&!e.mayor)&&dist(p,e)<460)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const drunkP=!p.chase&&!robberP?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk"&&dist(p,e)<240)[0]:null;
    if(possP){ /* 빙의 사건 대응: 출동해서 빙의 존재를 제압한다 (숙주는 살린다) */
@@ -13841,10 +13991,10 @@ function update(dt){
    }else if(robberP){ /* 강도는 경찰이 쫓아 제압한다 */
      p.path=null;p.patrol=null;p.investigate=null;
      steer(p,robberP.x,robberP.y,112,dt);
-     if(Math.random()<dt*0.5)floater(p.x,p.y-92,pick([(robberP.sub==="killer"?"살인범이다! 멈춰!":"강도, 멈춰라!"),"경찰이다!","거기 서!"]),"#bfe0ff");
+     if(Math.random()<dt*0.5)floater(p.x,p.y-92,pick([(robberP.sub==="killer"?"살인범이다! 멈춰!":robberP.sub==="robber"?"강도, 멈춰라!":"폭행범, 멈춰라!"),"경찰이다!","거기 서!"]),"#bfe0ff");
      if(dist(p,robberP)<54&&p.attackT<=0){p.attackT=1.1;robberP.attackT=0.26;
-       damageEntity(robberP,45,p.face,"city",false);
-       if(robberP.dead)news("속보: 경찰이 "+placeName()+"에서 "+(robberP.sub==="killer"?killerName(robberP)+"를":"강도를")+" 현장에서 검거했습니다.");}
+       damageEntity(robberP,45,p.face,robberP.kind,false);
+       if(robberP.dead)news("속보: 경찰이 "+placeName()+"에서 "+(robberP.sub==="killer"?killerName(robberP)+"를":robberP.sub==="robber"?"강도를":"폭행범을")+" 현장에서 검거했습니다.");}
    }else if(drunkP){ /* 취객은 경찰이 말리고, 취객은 비틀거리며 물러난다 */
      p.path=null;p.patrol=null;
      if(dist(p,drunkP)>86)steer(p,drunkP.x,drunkP.y,76,dt);
@@ -13968,7 +14118,7 @@ function update(dt){
    if(e.kind==="possessed"){updatePossessed(e,d,t,dt);return;}
    if(e.homeX===undefined){e.homeX=e.x;e.homeY=e.y;e.wx=e.x;e.wy=e.y;e.wt=1;}
    const aggroR=e.kind==="contractor"?300:(t?t.aggro:280);
-   if(e.kind==="contractor"&&contractorAI(e,d,dt)){
+   if(e.kind==="contractor"&&(crookAct(e,d,dt)||contractorAI(e,d,dt))){
      const sf=(e.slowT>0?0.42:1)*(timeSlowT>0?0.5:1);
      e.x+=e.vx*dt*sf;e.y+=e.vy*dt*sf;
      e.walk+=dt*Math.hypot(e.vx,e.vy)*WALK_RATE;collide(e,14);return;}
@@ -14082,7 +14232,10 @@ function updateCityEnemy(e,d,t,dt){
  e.fleeT=Math.max(0,(e.fleeT||0)-dt);
  const canAggro=!player.jailed&&!player.dead&&stealthT<=0; /* 투명하면 강도·취객·쥐·비둘기도 감지 못 한다 */
  /* 선제 공격은 강도·취객만. 쥐·비둘기는 provoked(맞았을 때)일 때만 덤빈다 */
- if((e.sub==="robber"||e.sub==="drunk")&&d<t.aggro&&canAggro)e.aggro=true;
+ if(e.sub==="robber"||e.sub==="drunk"){ /* 누구를 노릴지 스스로 정한다: 나를 덮칠 때도, 그냥 지나갈 때도 있다 */
+   e._mineT=(e._mineT||0)-dt;if(e._mineT<=0){e._mineT=rand(16,28);e._mine=Math.random()<.4;if(!e._mine&&e.aggro&&d>90&&timeNow-(e._lastHitT||-99)>12&&!(e.mayorHireT>0)&&!e._enemyOfPlayer){e.aggro=false;e.shouted=false;}} /* 흥미를 잃으면 다른 사람을 노린다 */
+   if(d<t.aggro&&canAggro&&e._mine&&!e.crime&&!(e.crimeRun>0))e.aggro=true;
+   if(e.aggro)e.crime=null;}
  if(e.sub==="robber"&&e.mayorHireT>0&&canAggro)e.aggro=true;
  if(d>980&&!(e.sub==="robber"&&e.mayorHireT>0))e.aggro=false;
  e.scaredT=Math.max(0,(e.scaredT||0)-dt);
@@ -14176,6 +14329,7 @@ function updateCityEnemy(e,d,t,dt){
          floater(player.x,player.y-104,"💸 강도가 "+stolen.toLocaleString()+"원 뺏어갔다!"+(e.mayorHireT>0?" 시장에게 간다":""),"#ffd60a");
          toast("💸 <b>강도에게 "+stolen.toLocaleString()+"원을 뺏겼다!</b><br>쫓아가서 제압하면 더 크게 되찾는다",4600);
          updateHUD();}}
+   }else if(crookAct(e,d,dt)){e.shouted=false; /* 스스로 고른 범죄를 저지르는 중 */
    }else{ /* 평소: 골목·거리에서 어슬렁거리며 기회를 본다 */
      e.shouted=false;e.wt-=dt;
      if(e.wt<=0){e.wt=rand(2.6,5);e.wx=e.homeX+rand(-170,170);e.wy=e.homeY+rand(-130,130);}
@@ -14206,6 +14360,7 @@ function updateCityEnemy(e,d,t,dt){
      floater(e.x,e.y-92,"🍾 병 던진다!","#ffd166");beep(520,.09,"square",.03);}
    else if(d<56&&e.cool<=0.4){e.cool=1.5;e.attackT=0.26;hurtPlayer(t.dmg,e.face,e);
      floater(e.x,e.y-92,"병 휘두르기!","#ffd166");}
+ }else if(crookAct(e,d,dt)){e.shouted=false;
  }else{
    e.shouted=false;e.wt-=dt;
    if(e.wt<=0){e.wt=rand(2.4,4.6);e.wx=e.homeX+rand(-180,180);e.wy=e.homeY+rand(-140,140);}
@@ -15413,6 +15568,7 @@ function render(){
    }
    ctx.restore();});
  labelQueue.forEach(f=>f());labelQueue.length=0; /* 이름표 최상단 */
+ drawCarFind();
  if(!inStation&&!inInterior)drawHelicopter();
  /* 영혼 구슬 */
  orbs.forEach(o=>{const p=1+Math.sin(o.t*7)*0.25;
@@ -15936,6 +16092,7 @@ addEventListener("keydown",e=>{
  if(k==="5")toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
  if(k==="e"&&window._inter)window._inter.fn();
  if(k==="tab")toggleCodex();
+ if(k==="k"){if($("uiPanel").style.display==="flex")closePanel();else openMyCars();} /* 차키: 내 차 찾기 */
  if(k==="i"||k==="b"){if($("uiPanel").style.display==="flex")closePanel();else openItemWindow();} /* 아이템창은 언제든 */
 });
 addEventListener("keyup",e=>{const k=physKey(e);keyReleased[k]=true;
@@ -16294,6 +16451,12 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"내 차 찾기 · 차키 · 스스로 움직이는 범죄자",items:[
+  "🔑 내 차 버튼(PC는 K)이 생겼다. 화살표로 찾기, 자동 이동, 3만 원에 곁으로 부르기를 할 수 있다.",
+  "내 차에는 차키가 있어 내리면 저절로 잠긴다. 도둑이 손대면 경보가 울리고 훔쳐 가지 못한다. 차키가 없는 훔친 차는 도둑맞을 수 있다.",
+  "강도·취객·악마 계약자가 스스로 판단해 소매치기, 차 절도, 강도, 폭행, 살인을 저지른다. 들키면 경찰이 쫓는다.",
+  "승용차와 택시를 새로 그렸다. 유리·문·전조등에 명암이 들어가 훨씬 또렷하다.",
+  "차 도둑을 끌어내려 도난 차를 되찾을 수 있고, 강도를 잡으면 뺏긴 돈의 사례금을 받는다."]},
  {date:"2026-12-26",title:"7번째 캐릭터 · 한강은행",items:[
   "7번째 캐릭터(흑발 단발 · 검은 점퍼)가 추가됐다. 시작 화면에서 고를 수 있다.",
   "한강은행이 광화문, 강남, 잠실 세 곳에 문을 열었다. 은행원, 지점장, 경비원이 일하고 지도에서 “은행”으로 찾을 수 있다.",
@@ -21216,6 +21379,7 @@ $("btnSave").onclick=()=>{
 $("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
 $("btnChangelog").onclick=()=>{openChangelog();$("topBtns").classList.remove("open");};
 $("btnChangelogTitle").onclick=()=>openChangelog();
+$("btnMyCar").onclick=()=>{openMyCars();$("topBtns").classList.remove("open");};
 $("btnWardrobe").onclick=()=>{openClothingShop("wardrobe");$("topBtns").classList.remove("open");};
 $("btnItems").onclick=()=>{openItemWindow();$("topBtns").classList.remove("open");};
 $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");};
@@ -21269,7 +21433,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-43";
+const BUILD="20261226-44";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
