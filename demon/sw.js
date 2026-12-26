@@ -15,7 +15,7 @@ const CORE = [
   "assets/hero1-base-20261226v25.png",
   "assets/hero1-front-sheet-20261226v25.png?r2",
   "assets/vehicles-sheet-v2.png",
-  "assets/lucifer-dirs-v8.png","assets/courtroom.webp","assets/prison-v3.webp","assets/prison-gate.png","assets/penthouse-v3.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe.webp","assets/bank.webp","assets/home-semi.webp","assets/home-one.webp","assets/home-two.webp","assets/home-three.webp","assets/courtroom-scale.png",
+  "assets/lucifer-dirs-v8.png","assets/courtroom.webp","assets/prison-v3.webp","assets/prison-gate.png","assets/penthouse-v3.webp","assets/rudolph-v2.png","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe.webp","assets/bank.webp","assets/home-semi.webp","assets/home-one.webp","assets/home-two.webp","assets/home-three.webp","assets/courtroom-scale.png",
   "assets/lucifer-front-v6.png",
   "assets/fonts/fonts.css"
 ];
