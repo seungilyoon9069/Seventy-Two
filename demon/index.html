@@ -16123,6 +16123,19 @@ function openPetPanel(){
 function petSetTarget(t){
  if(!pet.follow||!t||t.dead)return;
  pet.target=t;}
+/* 그림 방 안에서는 벽·가구를 돌아서 걷는다. 다음에 갈 지점을 돌려준다 */
+function petRoute(tx,ty){
+ if(!pet._pp||timeNow>pet._ppT||Math.hypot(pet._ppx-tx,pet._ppy-ty)>40){
+   pet._pp=clickPath(tx,ty,pet);pet._ppT=timeNow+1;pet._ppx=tx;pet._ppy=ty;}
+ while(pet._pp.length>1&&Math.hypot(pet._pp[0].x-pet.x,pet._pp[0].y-pet.y)<5)pet._pp.shift();
+ return pet._pp[0]||{x:tx,y:ty};}
+/* 그래도 끼어서 제자리면 주인 옆(집에 있을 때는 거실)으로 빼낸다 */
+function petUnstick(dt,want){
+ if(!want||pet._sx===undefined||Math.hypot(pet.x-pet._sx,pet.y-pet._sy)>10){pet._sx=pet.x;pet._sy=pet.y;pet._st=0;return;}
+ pet._st+=dt;if(pet._st<1.2)return;
+ pet._st=0;pet._pp=null;pet.wait=0;
+ if(pet.follow){pet.x=player.x;pet.y=player.y;}else{pet.x=pX(700);pet.y=pX(760);}
+ pet._sx=pet.x;pet._sy=pet.y;}
 function updatePet(dt){
  if(!pet)return;
  pet.biteCool=Math.max(0,pet.biteCool-dt);
@@ -16153,6 +16166,7 @@ function updatePet(dt){
    if(pet.follow){
      tx=player.x-Math.cos(player.face)*58+Math.cos(player.face+Math.PI/2)*44;
      ty=player.y-Math.sin(player.face)*40+Math.sin(player.face+Math.PI/2)*30+14;
+     if(inInterior&&roomMap()&&!clickClear(player.x,player.y,tx,ty)){tx=player.x;ty=player.y;} /* 옆자리가 벽 너머면 주인에게 바로 간다 */
      const d=Math.hypot(tx-pet.x,ty-pet.y);
      speed=d>260?340:d>120?240:150;
      if(d>900){pet.x=tx;pet.y=ty;} /* 너무 멀면 순간이동으로 따라붙는다 */
@@ -16171,13 +16185,15 @@ function updatePet(dt){
  const stopD=(t&&pet.follow)?40:(pet.follow?34:8);
  if(d>stopD){
    const sp=Math.min(speed,Math.max(60,d*3));
-   const mx=dx/d*sp*dt,my=dy/d*sp*dt;
+   const room=inInterior&&roomMap(),q=room?petRoute(tx,ty):{x:tx,y:ty};
+   const qx=q.x-pet.x,qy=q.y-pet.y,qd=Math.hypot(qx,qy)||1,go=Math.min(sp*dt,qd);
+   const mx=qx/qd*go,my=qy/qd*go;
    pet.x+=mx;pet.y+=my;
    pet.walk+=Math.hypot(mx,my)/15; /* 실제 이동 거리로 다리 위상을 돌린다 — 미끄러지지 않는다 */
-   pet.face=angLerp(pet.face,Math.atan2(dy,dx),1-Math.pow(0.0005,dt));
+   pet.face=angLerp(pet.face,Math.atan2(qy,qx),1-Math.pow(0.0005,dt));
    pet.moving=true;
  }else pet.moving=false;
- if(inInterior){if(roomMap())collideInterior(pet,12);else{pet.x=clamp(pet.x,76,interiorW()-76);pet.y=clamp(pet.y,152,696);}}
+ if(inInterior){if(roomMap()){collideInterior(pet,15);petUnstick(dt,d>stopD);}else{pet.x=clamp(pet.x,76,interiorW()-76);pet.y=clamp(pet.y,152,696);}}
 }
 /* 확정 도베르만 원본 이미지 왼쪽의 도베르만을 픽셀 그대로 잘라 만든 8방향 시트.
    얼굴·쫑긋 선 귀·몸 비율·검은 몸과 갈색 무늬는 원본 그대로이고, 방향마다
