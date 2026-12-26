@@ -9361,15 +9361,18 @@ function callMyCar(c){
  else Object.assign(c,{x:p.x,y:p.y,angle:p.a,speed:0,vx:0,vy:0,parked:true,driver:false,traffic:false,lane:null,_path:null,crook:null});
  closePanel();carFind=n;carKeyChirp(n);sCoin();toast("🚗 대리기사가 <b>내 "+myCarName(n)+"</b>을(를) 근처에 세워 뒀다 (-"+wonKo(fee)+")",4200);updateHUD();saveGame(true);}
 /* ===== 크리스마스 이벤트: 공지 한 번 + 루돌프카 선물 (새 게임·이어하기 모두) ===== */
-let xmasT=0;
+let xmasT=0,xmasSeen=true;
 const introOpen=()=>["storyDlg","introPanel","intro"].some(id=>{const e=$(id);return e&&getComputedStyle(e).display!=="none";});
 function giveRudolph(){
  if(garage.some(g=>g.m===RUDOLPH))return garage.find(g=>g.m===RUDOLPH).car;
  const o=player.x,q=player.y,at=myPos();player.x=at.x;player.y=at.y;const s=carCallSpot(null)||{...garageSpot(),a:Math.PI/2};player.x=o;player.y=q;
  const c=garageCar(RUDOLPH,s.x,s.y,s.a);cars.push(c);garage.push({m:RUDOLPH,car:c,gift:true});return c;}
-function xmasTick(dt){ /* 싸우거나 바쁠 때는 기다렸다가 띄운다 */
- if(garage.some(g=>g.m===RUDOLPH)||wanted>0||player.dead||player.jailed||player.pose||player.inCar||ride||trial||skillAim||joy.active||$("uiPanel").style.display==="flex"||introOpen()){xmasT=0;return;}
- if((xmasT+=dt)<2.5)return;xmasT=0;const c=giveRudolph();carFind=c;saveGame(false);
+function xmasTick(dt){ /* 차는 접속하자마자 준다. 공지는 바쁠 때 잠깐 기다렸다가 꼭 한 번 띄운다 */
+ if(!garage.some(g=>g.m===RUDOLPH)){carFind=giveRudolph();xmasSeen=false;xmasT=0;saveGame(false);
+   toast("🎄 <b>크리스마스 선물 도착!</b> 🦌 루돌프카가 근처에 있다<br>메뉴의 <b>내 차</b>에서 부를 수 있다",6000);return;}
+ if(xmasSeen||player.dead||trial||skillAim||$("uiPanel").style.display==="flex"||introOpen())return;
+ const busy=wanted>0||joy.active||player.inCar||ride||player.jailed||player.pose;
+ if((xmasT+=dt)<(busy?14:2.5))return;xmasT=0;xmasSeen=true;joy.active=false;joy.x=joy.y=0;const c=garage.find(g=>g.m===RUDOLPH).car;saveGame(false);
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2 style="color:#ff6b7a">🎄 크리스마스 이벤트 🎄</h2>'+
   '<div style="text-align:center">'+carShopPic(RUDOLPH,70,36)+'<br><b style="color:#ffd60a;font-size:18px">🦌 루돌프카 선물!</b></div>'+
   '<div class="sk" style="text-align:center;line-height:1.8">메리 크리스마스! 모든 플레이어에게 <b>루돌프카</b>를 드립니다.<br>⚡ <b>세상에서 가장 빠른 차</b><br>🛡 <b>절대 부서지지 않고 수리비도 없다</b><br>🔑 '+(inInterior||inStation?"밖으로 나가면":"지금")+' 가까운 곳에 세워 뒀다. 메뉴의 <b>내 차</b>에서 언제든 부를 수 있다.<br>🦌 펫 가게(작은 동물)에 <b>최고 등급 펫 루돌프</b>도 왔다!</div>'+
@@ -16849,7 +16852,7 @@ function render(){
  if(interNow&&interNow.x!==undefined&&!arresting&&mode==="play"){
    const tx=interNow.x,ty=interNow.y;
    const ringR=24+Math.sin(timeNow*5)*3;
-   if(!player.pose)for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2;
+   if(!player.pose&&!player.inCar&&!cars.some(c=>c.x===tx&&c.y===ty))for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2; /* 차 위에는 고리를 그리지 않는다 */
      px(ctx,tx+Math.cos(a)*ringR-2,ty+4+Math.sin(a)*ringR*0.36-2,4,4,i%2?"#ffd60a":"#ffffff");}
    if(isTouch()){ /* 말풍선은 하나만, 작게 — 행동 이름까지 */
    const label="👆 "+shortAct(interNow.label);
@@ -21851,7 +21854,7 @@ function saveGame(show){
   v:101,gift1:1,savedAt:Date.now(),selChar,charVer:2,playerName,goldenReset:1,weatherMode,goldBonus1b:goldBonusGranted,
   greaterContract:greaterContract,greaterSeen:[...greaterSeen],
   pet:{name:pet.name,intimacy:Math.round(pet.intimacy),follow:pet.follow,kind:pet.kind,own:petKeep()},
-  garage:garageSave(),
+  garage:garageSave(),xm:xmasSeen?1:0,
   bugatti:(()=>{const bc=cars.find(c=>c.bugatti);
     return bc?{x:Math.round(bc.x),y:Math.round(bc.y),angle:bc.angle}:null;})(),
   leopard:(()=>{const lc=cars.find(c=>c.leopard);
@@ -21943,7 +21946,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
- garageLoad(d.garage);
+ garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -22530,7 +22533,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p36";
+const BUILD="20261227-p37";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
