@@ -5267,9 +5267,9 @@ function drawWalkParts(c,img,offX,top,unit,dir,walk,amp){
    어깨에서 팔이 뻗고 체중이 실리는 게 보이게, 정적 스프라이트 통짜 흔들기는 없다.
    타격 순간 작은 흰색·연노랑 별 임팩트 스파크 2프레임, 주먹 궤적 흰 잔상 1~2프레임,
    발끝 회색 먼지 2~3px만 네모 픽셀로 표시한다 */
-const ATK_PHASES=[{wind:.040,strike:.040,rec:.070,fwd:1,reach:27},
-                  {wind:.050,strike:.045,rec:.080,fwd:3,reach:32},
-                  {wind:.080,strike:.060,rec:.130,fwd:5,reach:34}];
+const ATK_PHASES=[{wind:.040,strike:.040,rec:.130,fwd:1,reach:27},
+                  {wind:.050,strike:.045,rec:.140,fwd:3,reach:32},
+                  {wind:.080,strike:.060,rec:.190,fwd:5,reach:34}];
 const ATK_DUR=0.27;
 let hitstopT=0,hitstopDelay=0;
 function atkPhase(pr,combo){
@@ -5285,79 +5285,6 @@ function attackOffset(pr,combo){
   return{along:-(combo===2?3:2)+(A.P.fwd+(combo===2?3:2))*t,down:(combo===2?1:0.5)*(1-t)};}
  const t=A.t,peak=A.P.fwd;
  return{along:t<0.4?peak-(peak+1.5)*(t/0.4):-1.5*(1-(t-0.4)/0.6),down:0};}
-function drawPunch(c,face,pr,height,combo){
- const k=height/82,A=atkPhase(pr,combo);
- const fx=Math.cos(face),fy=Math.sin(face);
- const side=Math.abs(fx)>0.72,back=fy<-0.35;
- const armSide=combo===1?-1:1; /* 1타 오른팔, 2타 왼팔, 3타 오른팔 */
- /* 어깨 앵커: 얼굴·목이 아니라 몸통 옆 어깨 높이 */
- const shx=(side?fx*4:armSide*13)*k,shy=-42*k;
- /* 주먹 위치: 선딜에 당기고 타격에 곧게 뻗고 회수에 돌아온다 */
- const ease=t=>t*t*(3-2*t);
- let ext; /* 0=당김 1=최대 뻗기 */
- if(A.ph===0)ext=0.25-0.25*ease(A.t);
- else if(A.ph===1)ext=ease(A.t);
- else ext=Math.max(0,1-ease(Math.min(1,A.t*1.4)));
- const hookLift=combo===2?Math.sin(Math.min(1,ext)*Math.PI)*10*k:0; /* 훅/어퍼: 아래서 위로 */
- const fistX=shx+fx*A.P.reach*k*ext+(side?0:armSide*-4*k*ext);
- const fistY=shy+fy*A.P.reach*0.62*k*ext+hookLift*-1+(combo===2?(1-ext)*6*k:0);
- const outfit=ITEM_APPEARANCE?equippedOutfit():{accs:[]}; /* 외형 없음: 소매·장갑·시계도 원래 모습 그대로 */
- const sleeve=(outfit.top?outfit.top.c1:CHARS[selChar].jacket);
- const cuffCol=outfit.top?outfit.top.c2:null;
- const shortSleeve=outfit.top&&outfit.top.type===0; /* 티셔츠는 짧은 소매 */
- const punchWatch=(armSide<0)?outfit.watch:null; /* 시계는 왼손목 — 2타(왼팔)에 같이 보인다 */
- const glove=(outfit.accs||[]).find(a=>a.type===7);
- const fistCol=glove?glove.c1:CHARS[selChar].skin;
- /* 발끝 먼지: 타격 순간 회색 2~3px */
- if(A.ph===1&&A.t>0.4){
-  c.globalAlpha=0.55*(1-A.t);
-  for(let i=0;i<5;i++){const d=(4+i*3)*k;
-   px(c,-fx*d+(i%2?5:-5)*k,-2*k,2.6*k,2.6*k,"#9aa0aa");}
-  c.globalAlpha=1;}
- /* 주먹 궤적 흰 잔상 1~2프레임 */
- if(A.ph===1){
-  for(let g=1;g<=2;g++){const ge=Math.max(0,ext-g*0.22);
-   const gx=shx+fx*A.P.reach*k*ge+(side?0:armSide*-4*k*ge);
-   const gy=shy+fy*A.P.reach*0.62*k*ge-(combo===2?Math.sin(Math.min(1,ge)*Math.PI)*10*k:0)+(combo===2?(1-ge)*6*k:0);
-   c.globalAlpha=0.35-g*0.13;
-   px(c,gx-4*k,gy-4*k,8*k,8*k,"#ffffff");}
-  c.globalAlpha=1;}
- /* 팔: 어깨→주먹 소매, 상체 비틀림은 어깨 위치 이동으로 보인다 */
- const steps=10;
- for(let i=0;i<=steps;i++){const u=i/steps;
-  const ax=shx+(fistX-shx)*u,ay=shy+(fistY-shy)*u;
-  const sz=(8.5-u*1.5)*k;
-  px(c,ax-sz/2-0.8*k,ay-sz/2-0.8*k,sz+1.6*k,sz+1.6*k,"rgba(18,14,20,.85)");
-  px(c,ax-sz/2,ay-sz/2,sz,sz,u>0.82?fistCol:(shortSleeve&&u>0.45?CHARS[selChar].skin:sleeve));
-  if(cuffCol&&u>0.68&&u<=0.82&&!shortSleeve)px(c,ax-sz/2,ay-sz/2,sz,sz*0.45,cuffCol); /* 소매단 무늬색 */
-  if(punchWatch&&u>0.7&&u<=0.82){px(c,ax-sz/2-1*k,ay-sz/2-1*k,sz+2*k,sz*0.55,punchWatch.c3);
-   px(c,ax-3*k,ay-sz/2-2.2*k,6*k,5*k,punchWatch.c1);px(c,ax-2*k,ay-sz/2-1.2*k,4*k,3*k,punchWatch.c2);}}
- /* 주먹: 네모 픽셀 덩어리 + 손가락 마디 */
- const fr=4.6*k;
- px(c,fistX-fr-0.8*k,fistY-fr*0.9-0.8*k,fr*2+1.6*k,fr*1.8+1.6*k,"rgba(18,14,20,.9)");
- px(c,fistX-fr,fistY-fr*0.9,fr*2,fr*1.8,fistCol);
- px(c,fistX-fr,fistY+fr*0.25,fr*2,fr*0.65,"rgba(120,60,40,.35)");
- px(c,fistX-fr*0.35,fistY-fr*0.9,1.1*k,fr*1.1,"rgba(90,45,30,.5)");
- px(c,fistX+fr*0.3,fistY-fr*0.9,1.1*k,fr*1.1,"rgba(90,45,30,.5)");
- px(c,fistX-fr*0.72,fistY-fr*1.12,fr*0.5,fr*0.42,fistCol);
- px(c,fistX-fr*0.08,fistY-fr*1.16,fr*0.5,fr*0.46,fistCol);
- px(c,fistX+fr*0.52,fistY-fr*1.1,fr*0.46,fr*0.4,fistCol);
- /* 짧은 직선 충격선 (1타 잽) */
- if(combo===0&&A.ph===1){
-  c.globalAlpha=0.8*(1-A.t);
-  for(let i=1;i<=3;i++)px(c,fistX+fx*i*6*k-1.5*k,fistY+fy*i*6*k-1.5*k,3*k,3*k,"#ffffff");
-  c.globalAlpha=1;}
- /* 임팩트 스파크: 타격 끝~역경직, 별 모양 2프레임 */
- const impact=(A.ph===1&&A.t>0.75)||(A.ph===2&&A.t<0.35)||hitstopT>0;
- if(impact&&ext>0.7){
-  const sx=fistX+fx*7*k,sy=fistY+fy*7*k;
-  const frame=(A.ph===1)?0:1,rad=(frame?11:8)*k*(combo===2?1.35:1);
-  const cols=["#ffffff","#fff3b0"];
-  for(let i=0;i<8;i++){const a=i*Math.PI/4+(frame?Math.PI/8:0);
-   const len=rad*(i%2?0.55:1);
-   px(c,sx+Math.cos(a)*len-1.8*k,sy+Math.sin(a)*len-1.8*k,3.6*k,3.6*k,cols[i%2]);}
-  px(c,sx-2.6*k,sy-2.6*k,5.2*k,5.2*k,"#ffffff");}
-}
 /* 걷기: 정지 그림 한 장으로 여덟 방향 걸음을 만든다.
    다리를 한가운데서 뚝 자르면 벌어질 때 가랑이가 뚫려 바닥이 하얗게 보였다.
    그래서 두 다리를 서로 겹치게 떼고(허벅지는 붙어 있고 무릎 아래만 벌어진다)
@@ -5423,6 +5350,153 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir){
  put(0,0,w,hip,sway,bob);
  c.drawImage(_walkCv,0,0,w+pad*2,h+pad,offX-pad*unit,top-(pad-8)*unit,(w+pad*2)*unit,(h+pad)*unit);
  return{x:sway,y:bob};}
+/* ===== 맨주먹 공격 자세 =====
+   정지 그림에서 때리는 쪽 팔을 지우고, 같은 옷 색으로 어깨→팔꿈치→주먹이 이어진 팔을 새로 그린다.
+   (예전엔 원래 팔을 둔 채 어깨에 주먹을 하나 더 얹어 손이 세 개로 보였다)
+   몸은 때리는 쪽으로 기울고 다리는 벌려 디딘다. 모든 점은 BLOCK 한 칸. */
+const PP_PAD=24;
+const _ppCv=document.createElement("canvas"),_ppCx=_ppCv.getContext("2d",{willReadFrequently:true});
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
+/* 팔을 지운 몸. cut: 그림에서 지울 쪽(-1 왼쪽, 1 오른쪽, 0 옆모습이라 손만 지움) */
+function punchBase(img,cut,ch){
+ const cache=img._pp||(img._pp={}),key="c"+cut;if(cache[key])return cache[key];
+ const w=img.width,h=img.height,W2=w+PP_PAD*2,cv2=document.createElement("canvas");cv2.width=W2;cv2.height=h;
+ const g=cv2.getContext("2d");g.drawImage(img,PP_PAD,0);
+ const id=g.getImageData(0,0,W2,h),d=id.data,at=(x,y)=>(y*W2+x)*4,Y=v=>Math.round(h*v);
+ const near=(i,c,q)=>Math.abs(d[i]-c[0])+Math.abs(d[i+1]-c[1])+Math.abs(d[i+2]-c[2])<q;
+ const jk=hexRgb(ch.jacket),hr=hexRgb(ch.hair),longHair=ch.style==="long"||ch.style==="pony";
+ const isSkin=i=>d[i]>170&&d[i+1]>105&&d[i+1]<232&&d[i]-d[i+2]>38&&d[i]-d[i+1]>14;
+ const isHair=i=>{return longHair&&d[i+3]>=60&&d[i]-d[i+1]>46;};
+ const isBody=i=>d[i+3]>60&&!isHair(i);
+ /* 어깨줄의 몸통 양끝(머리카락 제외) */
+ const span=y=>{let a=-1,b=-1,mid=W2>>1;for(let x=0;x<W2;x++)if(isBody(at(x,y))&&Math.abs(x-mid)<w*.34){if(a<0)a=x;b=x;}return[a,b];};
+ const med=a=>{a=a.filter(v=>v>=0).sort((p,q)=>p-q);return a[a.length>>1]||0;};
+ const L=[],R=[];for(let y=Y(.60);y<Y(.70);y++){const s=span(y);if(s[1]-s[0]>w*.2){L.push(s[0]);R.push(s[1]);}}
+ /* 머리카락이 등을 다 덮으면 몸통 너비를 어림한다 */
+ const x0=L.length>4?med(L):Math.round(W2/2-w*.17),x1=L.length>4?med(R):Math.round(W2/2+w*.17),armW=9,sh=Y(.565),lo=Y(.80);
+ const light=jk[0]>150;
+ /* 소매 색: 실제 그림에서 뽑는다 */
+ const sm=[];const c0=(cut===0||Math.abs(cut)===9)?Math.round((x0+x1)/2):cut<0?x0+5:x1-5;
+ for(let y=Y(.58);y<Y(.70);y++)for(let x=c0-4;x<=c0+4;x++){const i=at(x,y);if(isBody(i)&&(light||!isSkin(i)))sm.push([d[i],d[i+1],d[i+2]]);}
+ sm.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]));
+ const base=sm.length>20?sm[Math.floor(sm.length*(light?.62:.6))]:jk;
+ const mul=(c,k,add)=>c.map(v=>clamp(Math.round(v*k+(add||0)),0,255));
+ const pal={o:light?[122,88,72]:[9,8,13],d:mul(base,.74),m:base,l:mul(base,1.12,light?4:16)};
+if(Math.abs(cut)===9){} /* 반대편 팔로 칠 땐 가까운 팔을 그대로 둔다 */
+ else if(cut!==0){
+   for(let y=sh;y<lo;y++){
+     const sp=span(y);if(sp[0]<0)continue;
+     const grow=clamp((y-sh)/6,0,1),edge=cut<0?x0+Math.round(armW*grow):x1-Math.round(armW*grow);
+     const pants=y>Y(.745);
+     for(let x=cut<0?0:edge;cut<0?x<edge:x<W2;x++){const i=at(x,y);if(d[i+3]>0&&!isHair(i)&&Math.abs(x-(W2>>1))<w*.40){
+       if(pants&&!isSkin(i)&&Math.abs(x-edge)<5)continue; /* 바지는 남긴다 */
+       d[i+3]=0;}}
+     if(grow>.9&&!pants)for(let q=0;q<3;q++){const i=at(edge+(cut<0?q:-q-1),y);if(d[i+3]>60&&!isHair(i)){d[i]=pal.o[0];d[i+1]=pal.o[1];d[i+2]=pal.o[2];}}}
+   /* 떨어져 남은 부스러기 지우기 */
+   const z0=cut<0?0:x1-armW-2,z1=cut<0?x0+armW+2:W2-1,seen=new Uint8Array(W2*h);
+   for(let y=sh;y<lo;y++)for(let x=z0;x<=z1;x++){if(seen[y*W2+x]||d[at(x,y)+3]<20)continue;
+     const st=[[x,y]],all=[];seen[y*W2+x]=1;let open=false;
+     while(st.length){const[a,b]=st.pop();all.push([a,b]);if(a===(cut<0?z1:z0)||b<=sh||b>=lo-1)open=true;
+       [[1,0],[-1,0],[0,1],[0,-1]].forEach(q=>{const m=a+q[0],n=b+q[1];if(m<z0||m>z1||n<sh||n>=lo||seen[n*W2+m]||d[at(m,n)+3]<20)return;seen[n*W2+m]=1;st.push([m,n]);});}
+     if(!open&&all.length<70)all.forEach(q=>d[at(q[0],q[1])+3]=0);}
+ }else if(!light){ /* 옆모습: 늘어뜨린 손만 옷 색으로 덮는다 */
+   for(let y=Y(.68);y<Y(.86);y++)for(let x=x0-4;x<=x1+4;x++){const i=at(x,y);
+     let hit=false;for(let q=-3;q<=3&&!hit;q++)for(let p=-3;p<=3;p++){const j=at(clamp(x+p,0,W2-1),clamp(y+q,0,h-1));if(d[j+3]>60&&isSkin(j)){hit=true;break;}}
+     if(hit&&d[i+3]>60)d[i]=d[i]|0,cv2._m=(cv2._m||[]),cv2._m.push(i);}
+   (cv2._m||[]).forEach(i=>{const y=Math.floor(i/4/W2),c=y<Y(.745)?pal.m:hexRgb(ch.pants);d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];});cv2._m=null;
+ }
+ g.putImageData(id,0,0);
+ return cache[key]={cv:cv2,x0:x0-PP_PAD-w/2,x1:x1-PP_PAD-w/2,pal,wp:walkParts(cv2)};}
+/* 어깨 S → 팔꿈치 E → 주먹 F 를 칸 단위로 그린다 */
+const _armCv=document.createElement("canvas"),_armCx=_armCv.getContext("2d");
+function drawPunchArm(c,S,E,F,pal,skin,big){
+ const B=BLOCK,fr=(big?3.1:2.6)*B,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
+   return{d:Math.hypot(p.x-a.x-vx*u,p.y-a.y-vy*u),u};};
+ const xs=[S.x,E.x,F.x],ys=[S.y,E.y,F.y],a0=Math.floor((Math.min(...xs)-9)/B),a1=Math.ceil((Math.max(...xs)+9)/B),
+   b0=Math.floor((Math.min(...ys)-9)/B),b1=Math.ceil((Math.max(...ys)+9)/B);
+ const rgb=q=>"rgb("+q[0]+","+q[1]+","+q[2]+")",mul=(q,k)=>q.map(v=>Math.round(v*k));
+ const col={o:rgb(pal.o),d:rgb(pal.d),m:rgb(pal.m),l:rgb(pal.l)},sk={o:"rgb(88,44,38)",d:rgb(mul(skin,.80)),m:rgb(skin),l:rgb(skin.map(v=>Math.min(255,v+14)))};
+ const L=Math.hypot(F.x-E.x,F.y-E.y)||1,ux=(F.x-E.x)/L,uy=(F.y-E.y)/L;
+ const W1={x:F.x-ux*fr*.9,y:F.y-uy*fr*.9};
+ const kind=(i,j)=>{const p={x:(i+.5)*B,y:(j+.5)*B},f=Math.max(Math.abs(p.x-F.x),Math.abs(p.y-F.y))*.62+Math.hypot(p.x-F.x,p.y-F.y)*.5;
+   if(f<fr)return"f";
+   const s1=seg(p,S,E),s2=seg(p,E,W1);
+   if(s1.d<4.3-s1.u*.6||s2.d<3.8-s2.u*.5)return s2.u>.84&&s2.d<4&&s2.d<s1.d?"c":"s";return"";};
+ const aw=a1-a0+1,ah=b1-b0+1;_armCv.width=aw;_armCv.height=ah; /* 한 칸 1픽셀 판에 그린 뒤 키워서 칸 사이 줄이 안 보이게 */
+ for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){
+   const k=kind(i,j);let q=null;
+   if(!k){const n=[kind(i-1,j),kind(i+1,j),kind(i,j-1),kind(i,j+1)].filter(Boolean);if(n.length)q=n.includes("f")?sk.o:col.o;}
+   else{const up=kind(i,j-1),dn=kind(i,j+1);
+     if(k==="f"){const kx=Math.floor((((i+.5)*B-F.x)*-uy+((j+.5)*B-F.y)*ux)/B+20),front=((i+.5)*B-F.x)*ux+((j+.5)*B-F.y)*uy;
+       q=!dn||dn==="c"?sk.d:!up?sk.l:(front>fr*.05&&kx%2===0)?sk.d:sk.m;}
+     else if(k==="c")q=col.d;
+     else q=!up?col.l:!dn?col.d:col.m;}
+   if(q){_armCx.fillStyle=q;_armCx.fillRect(i-a0,j-b0,1,1);}}
+ const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(_armCv,a0*B,b0*B,aw*B,ah*B);c.imageSmoothingEnabled=sm;}
+function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
+ const A=atkPhase(pr,combo),ease=t=>t*t*(3-2*t),k=height/82,ch=CHARS[selChar];
+ const fx=Math.cos(face),fy=Math.sin(face),flip=sheetFlip(dir)?-1:1,side=dirSide(dir),back=dirBack(dir)||dir==="backL"||dir==="backR",diag=!side&&dir!=="front"&&dir!=="back";
+ const sx=fx<0?-1:1,far=combo===1;
+ /* 화면에서 어느 쪽 팔인가. 1·3타는 가까운 팔, 2타는 반대 팔 */
+ const arm=side?0:diag?(back?sx:-sx)*(far?-1:1):(back?1:-1)*(far?-1:1);
+ const behind=back||(far&&(side||diag));
+ let ext=0,wind=0; /* 뻗은 정도, 당긴 정도 */
+ if(A.ph===0)wind=ease(A.t);
+ else if(A.ph===1){ext=ease(Math.min(1,A.t*1.25));wind=1-ext;}
+ else{const t=clamp((A.t-.28)/.72,0,1);ext=1-ease(t);}
+ const show=A.ph===2?ext:1; /* 끝나면 원래 자세로 */
+ const lightTop=hexRgb(ch.jacket)[0]>150; /* 밝은 옷은 뒤쪽 팔이 몸에 가려 지울 게 없다 */
+ const P=punchBase(img,(side&&far)||(lightTop&&behind)?(arm?arm*flip*9:9):arm*flip,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
+ /* 몸 기울이기 */
+ const lean=(side?1:diag?.7:0)*sx*(ext*(combo===2?9:7)-wind*5),hip=Math.round(h*.745);
+ if(_ppCv.width!==W2||_ppCv.height!==h){_ppCv.width=W2;_ppCv.height=h;}
+ _ppCx.clearRect(0,0,W2,h);
+ const row=(y,n)=>Math.round(lean*flip*clamp(1-y/hip,0,1)/3)*3;
+ for(let y=0;y<h;){let e=y+1;while(e<h&&row(e)===row(y))e++;
+   _ppCx.drawImage(P.cv,0,y,W2,e-y,row(y),y,W2,e-y);y=e;}
+ _ppCv._wp=P.wp;
+ const crouch=snapB((combo===2?(wind*3.5-ext*1.2):wind*1.75+ext*1.2)*k);
+ const leanAt=y=>lean*clamp(1-(y-top)/(hip*unit),0,1)*unit;
+ /* 어깨·주먹 위치 (발밑이 0,0) */
+ const shY=top+h*.575*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
+ const S={x:(side?-sx*1.5*k+(far?sx*4*k:0):(edge-arm*5)*unit)+leanAt(shY),y:shY};
+ let tip; /* 다 뻗었을 때 주먹 */
+ const rc=A.P.reach*k;
+ if(side)tip={x:S.x+sx*rc,y:S.y+(combo===2?-9:0)*k};
+ else if(diag)tip={x:S.x+fx*rc*1.12,y:S.y+(back?-.42:.40)*rc+(combo===2?-6*k:0)};
+ else if(back)tip={x:S.x+arm*(lightTop?15:7)*k,y:S.y-(combo===2?26:21)*k};
+ else tip={x:S.x*.30,y:S.y+(combo===2?3:8)*k};
+ /* 당긴 자세: 주먹을 옆구리(어퍼컷은 허리)까지 뒤로 */
+ const pull=side?{x:S.x-sx*5*k,y:S.y+(combo===2?17:10)*k}:{x:S.x+(diag?-fx*4*k:arm*3*k),y:S.y+(combo===2?17:12)*k};
+ const rest={x:S.x+(side?sx*2*k:arm*2*k),y:S.y+17*k};
+ let Fp;
+ if(A.ph===0)Fp={x:rest.x+(pull.x-rest.x)*wind,y:rest.y+(pull.y-rest.y)*wind};
+ else if(A.ph===1){const arc=combo===2?Math.sin(ext*Math.PI)*5*k:0;Fp={x:pull.x+(tip.x-pull.x)*ext,y:pull.y+(tip.y-pull.y)*ext+arc};}
+ else Fp={x:rest.x+(tip.x-rest.x)*ext,y:rest.y+(tip.y-rest.y)*ext};
+ /* 팔꿈치: 두 마디 길이로 굽힌다 */
+ const l1=Math.max(12*k,Math.hypot(Fp.x-S.x,Fp.y-S.y)*.5),dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.hypot(dx,dy)||1,hh=Math.sqrt(Math.max(0,l1*l1-D*D/4))*(side||diag?.75:.5);
+ const bend=side||diag?-sx:arm;let nx=-dy/D,ny=dx/D;if(nx*bend+ny*.35<0){nx=-nx;ny=-ny;}
+ const E={x:S.x+dx/2+nx*hh,y:S.y+dy/2+ny*hh};
+ const armDraw=()=>{ /* 움직임 자국: 주먹 뒤로 짧은 옅은 줄 */
+   if(A.ph===1&&ext>.25){const m=Math.hypot(tip.x-pull.x,tip.y-pull.y)||1,ax=(tip.x-pull.x)/m,ay=(tip.y-pull.y)/m;
+     c.globalAlpha=.30;for(let i=0;i<3;i++)for(let q=0;q<4+i;q++)px(c,Fp.x-ax*(8+q*BLOCK)-ay*(i-1)*4,Fp.y-ay*(8+q*BLOCK)+ax*(i-1)*4,BLOCK,BLOCK,"#ffffff");c.globalAlpha=1;}
+   drawPunchArm(c,S,E,Fp,P.pal,hexRgb(ch.skin),!back&&!side&&ext>.6);};
+ if(behind)armDraw();
+ c.save();c.scale(flip,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+ const amp=(side?1.05:diag?.95:0)*Math.max(ext,wind*.6);
+ c.translate(0,crouch);
+ /* 다리는 바닥에 두고 디딘다 */
+ if(amp>.05)drawWalkParts(c,_ppCv,-W2/2*unit,top-crouch*.4,unit,(sx*flip>0)===(far)?0:Math.PI,amp,dir);
+ else c.drawImage(_ppCv,0,0,W2,h,-W2/2*unit,top,W2*unit,h*unit-crouch);
+ c.restore();
+ if(!behind)armDraw();
+ /* 맞는 순간 반짝임 */
+ if(((A.ph===1&&A.t>.7)||(A.ph===2&&A.t<.22)||hitstopT>0)&&ext>.7){
+   const ix=Fp.x+(side||diag?sx*7*k*Math.max(.6,Math.abs(fx)):0),iy=Fp.y+(back?-7:side?0:diag?3:6)*k,rad=(A.ph===1?7:10)*(combo===2?1.3:1)*k;
+   for(let i=0;i<8;i++){const a=i*Math.PI/4+(A.ph===1?0:.39),l=rad*(i%2?.6:1);px(c,ix+Math.cos(a)*l-BLOCK/2,iy+Math.sin(a)*l-BLOCK/2,BLOCK,BLOCK,i%2?"#fff3b0":"#ffffff");}
+   px(c,ix-BLOCK,iy-BLOCK,BLOCK*2,BLOCK*2,"#ffffff");}
+ if(A.ph===1&&A.t>.4){c.globalAlpha=.5;for(let i=0;i<4;i++)px(c,-fx*(6+i*4)*k,(-1-i%2*2)*k,BLOCK,BLOCK,"#b9bec8");c.globalAlpha=1;}
+}
 function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  opts=opts||{};
  const dir=entDir(ent,face);
@@ -5462,8 +5536,8 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  let bodyOff={x:0,y:0};
  const drawFr=(img)=>{if(img&&img.width&&img.height)
    ctx.drawImage(img,0,0,img.width,img.height,offX,top,drawW,drawH);};
- const arcBack=ent===player&&atkPr>=0&&(dirBack(dir)||dir==="backL"||dir==="backR");
- if(arcBack)drawPunch(ctx,face,atkPr,height,player.combo); /* 뒷방향 주먹은 몸 뒤 어깨에서 뻗는다 */
+ const punch=ent===player&&atkPr>=0;
+ if(punch)drawPunchPose(ctx,set2.frames[8],dir,face,atkPr,player.combo,top,unit,height);
  ctx.save();ctx.scale(sheetFlip(dir)?-1:1,1); /* 회전·눌림 없음 — 돌리면 네모 점이 뭉개진다 */
  const isDiag=dir==="frontR"||dir==="frontL"||dir==="backR"||dir==="backL";
  if(moving&&atkPr<0&&(isDiag||ent===player||set.partWalk)&&!set.ownWalk){ /* 멈출 땐 amp가 줄어 자연히 멈춘다 */
@@ -5471,7 +5545,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
      :clamp(Math.hypot(ent.vx||0,ent.vy||0)/130,0.35,1);
    if(amp>0.04)bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir);
    else drawFr(set2.frames[8]);
- }else drawFr(set2.frames[frame]);
+ }else if(!punch)drawFr(set2.frames[frame]);
  if(hurt>0.24&&set2.white){ctx.globalAlpha=0.95; /* 피격 1프레임 하얀 플래시 */
   drawFr(set2.white[frame]);ctx.globalAlpha=1;}
  else if(hurt>0){ctx.globalAlpha=Math.min(.6,hurt*2.2);
@@ -5488,7 +5562,6 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
      ctx.save();ctx.scale(dirFlip(dir)?-1:1,1);
      ctx.translate(Math.round(bodyOff.x*2)/2*BLOCK,Math.round(bodyOff.y*2)/2*BLOCK);
      drawOutfit(ctx,_o,dir,walk,moving,BLOCK*(height/72),0,atkPr>=0?{pr:atkPr,dir,combo:player.combo}:null);ctx.restore();}}
- if(ent===player&&atkPr>=0&&!arcBack)drawPunch(ctx,face,atkPr,height,player.combo);
  ctx.restore();
  return true;
 }
@@ -9429,7 +9502,7 @@ function playerAttack(){
  const dmg=(player.combo===2?21:14)*power, reach=(player.combo===2?86:72)+(demonForm?18:0);
  player.vx+=Math.cos(player.face)*(player.combo===2?210:130);
  player.vy+=Math.sin(player.face)*(player.combo===2?210:130);
- /* 주먹 궤적·스파크·먼지는 drawPunch가 그린다 (마법·검기 없음) */
+ /* 주먹 궤적·스파크·먼지는 drawPunchPose가 그린다 (마법·검기 없음) */
  const knock=player.combo===2?8:3; /* 넉백 1·2타 3px, 3타 8px */
  const onHit=(list)=>{if(!list.length)return;
   hitstopDelay=_P.wind+_P.strike;hitstopT=player.combo===2?0.075:0.045; /* 역경직 */
@@ -14731,6 +14804,8 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"새 공격 동작",items:[
+  "공격할 때 손이 따로 튀어나오지 않는다. 주머니의 팔을 빼서 어깨·팔꿈치까지 이어진 팔로 뻗고, 몸이 기울며 다리를 벌려 디딘다."]},
  {date:"2026-12-26",title:"새 펜트하우스",items:[
   "펜트하우스를 새로 꾸몄다. 거실·주방·침실·욕실·옷방·테라스가 있고, 소파는 TV를 바라본다. 길을 막던 가구를 빼서 넓게 걸을 수 있다.",
   "방과 감옥 그림의 픽셀 크기를 캐릭터와 똑같이 맞췄다.",
@@ -15024,16 +15099,15 @@ function drawClothPreview(now){
    if(clothUI.walking&&!clothUI.attacking){
      const idle=set2.frames[8];
      drawWalkParts(c,idle,-idle.width*fu/2,-(idle.height-SPRITE_RES)*fu,fu,walk,1,dir);
+   }else if(clothUI.attacking){
+     const fm={right:0,frontR:Math.PI/4,front:Math.PI/2,frontL:Math.PI*3/4,left:Math.PI,backL:-Math.PI*3/4,back:-Math.PI/2,backR:-Math.PI/4};
+     c.restore();c.save();c.translate(ox,oy);c.scale(u/BLOCK,u/BLOCK);
+     drawPunchPose(c,fr,dir,fm[dir]??Math.PI/2,clothUI.atkPr||0,clothUI.atkCombo||0,-(fr.height-SPRITE_RES)*BLOCK/SPRITE_RES,BLOCK/SPRITE_RES,44*BLOCK);
    }else if(fr.width)c.drawImage(fr,-fr.width*fu/2,-(fr.height-SPRITE_RES)*fu,fr.width*fu,fr.height*fu);
    c.restore();}
  }else{
    c.fillStyle="#b9bee8";c.font="bold 15px Galmuri11,sans-serif";c.textAlign="center";
    c.fillText("캐릭터 불러오는 중…",ox,H2/2);}
- /* 미리보기에서도 아이템 외형은 그리지 않는다 — 원래 캐릭터 모습만 보인다 */
- c.save();c.translate(ox,oy);
- if(clothUI.attacking){const faceMap={right:0,frontR:Math.PI/4,front:Math.PI/2,frontL:Math.PI*3/4,left:Math.PI,backL:-Math.PI*3/4,back:-Math.PI/2,backR:-Math.PI/4};
-   drawPunch(c,faceMap[dir]??Math.PI/2,clothUI.atkPr||0,44*u,clothUI.atkCombo||0);}
- c.restore();
 }
 function clothEqLine(){ /* 착용 중인 것만 짧은 칩으로 */
  const slots=ensureAccSlots(),parts=[];
@@ -19437,7 +19511,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-16";
+const BUILD="20261226-17";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
