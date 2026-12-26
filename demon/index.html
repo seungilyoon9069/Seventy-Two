@@ -419,6 +419,9 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 /* ===== 모바일정리 v5: HUD 최소화 · 버튼 통일 · 큰 지도 ===== */
 #btnAct.ready{transform:scale(1.12)}
 #minimap{cursor:pointer}
+#camFlash{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.35),#fff)}
+#camFlash.on{animation:camFl .45s ease-out}
+@keyframes camFl{0%{opacity:0}12%{opacity:var(--fl,.3)}100%{opacity:0}}
 #wrap.prison #minimap{display:none!important}
 .thrGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 8px;margin-bottom:6px}
 .thrGrid .dBtn{width:100%}
@@ -1053,6 +1056,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>광장 비둘기</b>는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
     <b>도시 생활</b> — 시민이 적당히 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고 빨리 걷고, 출퇴근 시간엔 바삐 움직인다. 차 사고가 나면 시민이 모여 촬영하고 경찰이 조사하러 오며 구급차가 출동한다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
     <b>🕵 수사와 신고</b> — 경찰이 눈앞에서 보면 바로 쫓기지만, <b>시민이 보면 머리 위에 🚨 표시가 뜨고 약 20초 뒤에 신고</b>한다. 그 전에 홀리거나 입을 막으면 아무도 너인 줄 모른다. 신고가 쌓이면 <b>사건 조사(20%) → 몽타주(45%, 검문) → 이름 확보(75%) → 체포영장(100%)</b> 순서로 좁혀 온다. 거리에서 악마 능력을 쓰는 모습도 들키면 의심받는다. 조용히 지내면 식고, 붙잡혀 죗값을 치르면 사라진다. 서울시장은 <b>네 이름을 알아낸 뒤</b>에야 경찰을 보낸다.<br>
+    <b>📺 취재진·파파라치</b> — 수배 3단계부터 기자와 카메라맨이 따라온다. 얼굴이 찍히면 12초 뒤 <b>전광판 뉴스</b>에 나온다. 바로 범인이 되는 것은 아니고 <b>기자들의 의심</b>이 쌓인다. <b>파파라치</b>는 유명인사와 큰 사건 근처를 맴돌다가 범죄 장면을 찍고, 의심이 20%를 넘으면 별이 없어도 몰래 따라다닌다. 찍히면 화면이 살짝 번쩍한다. 이상한 힘을 쓰다 찍히면 <b>감시대상</b>이 되어 시장과 경찰이 지켜본다. 100%가 되면 특종으로 이름이 나온다. 뉴스가 나가기 전에 찍은 사람을 쓰러뜨리거나 홀리면 사라진다. 은신하거나 건물 뒤로 숨으면 찍히지 않는다.<br>
     <b>출동 규모</b> — 1성은 경찰 1명, 2성은 경찰 2명+경찰차 1대, 3성은 경찰 2명+경찰차 1대, 4성은 경찰 3명+경찰차 1대+군인 2명, 5성은 경찰 4명+경찰차 2대+군인 3명(군 특수부대 포함), 6성은 헬기까지, 7성은 탱크까지 온다. <b>계속 죽이고 부수면 범죄가 쌓여 별이 단계별로 오른다</b> — 짧은 시간에 많이 저지른 범죄도 버려지지 않고 쌓였다가 다음 별로 붙으니, 공원에서 계속 죽이면 3~4성까지 금방 간다. 헬기는 6성이 된 뒤 조금 지나 도착한다.<br>
     <b>수색 구역</b> — 경찰은 마지막 목격 지점을 기억하고 미니맵에 <b>붉은 원</b>으로 수색 구역이 뜬다. 시야에서 벗어나도 <b>원 안에 있으면 별이 식지 않고</b> 경찰이 그 일대를 수색한다. 원 밖으로 나가 숨어 있어야 별이 깜빡이며 하나씩 풀리고, <b>풀리기 전에 원 안으로 다시 들어가면 추격이 재개된다.</b> 별이 내려가면 출동 규모도 줄어든다.<br>
     시민과 순찰 경찰은 횡단보도로만 길을 건너고 보행 신호를 지킨다. 추격 중일 때만 차도를 가로질러 쫓아온다.<br>
@@ -2909,13 +2913,13 @@ function rivalShopPoint(e){
 function rivalRecognize(e,d){
  e.recognizeCd=Math.max(0,(e.recognizeCd||0)-0.016);
  if(!hasContract()||stealthT>0||player.dead||player.jailed||d>390||e.recognizeCd>0)return;
- if(e.mayor&&!story.named&&!demonForm)return; /* 시장은 이름을 알거나 악마 모습을 봐야 나를 알아본다 */
+ if(e.mayor&&!story.named&&!demonForm&&!(story.watch>0))return; /* 시장은 이름을 알거나 악마 모습을 봐야 나를 알아본다 */
  e.recognizeCd=18;
  e.face=Math.atan2(player.y-e.y,player.x-e.x);
  if(e.mayor){
    if(!e._metPlayer){
      e._metPlayer=true;
-     floater(e.x,e.y-112,"👑 너도 계약자군. 능력은 모르겠지만, 서울은 내 거다","#ffd60a");
+     floater(e.x,e.y-112,story.watch>0?"👑 뉴스에서 본 얼굴이군. 수상한데…":"👑 너도 계약자군. 능력은 모르겠지만, 서울은 내 거다","#ffd60a");
      toast("👑 <b>서울시장 한태석이 너를 알아봤다</b><br>계약자라는 것만 안다 — 서로 능력은 모른다<br>"+(story.named?"수사 기록에서 네 이름을 봤다. 이제 경찰을 보낸다":"아직 이름은 모른다. 먼저 때리지 않으면 경호만 한다"),5600);
      mayorScheme(e,"police",true);
    }else floater(e.x,e.y-108,pick(["👑 또 왔군, 계약자","👑 내 도시에서 사라져라","👑 네 악마가 뭔지 보여줘라"]),"#ffd60a");
@@ -4150,7 +4154,7 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png");NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png");
 const npcArt=n=>"assets/npc26-"+n+"-sheet.png"; /* 대화창 얼굴 그림 */
@@ -5933,7 +5937,7 @@ function drawCitizenLife(c){
    px(ctx,c.x+fx*19+wob-3.4,c.y-78+dy,8,9,"#ffd9b3");}
  if(c.hp<40)hpBar(c.x,c.y-92,c.hp/40,30,"#4ade80");
  /* 이름 있는 NPC: 이름표 */
- drawTip(c,c.y-108);
+ drawTip(c,c.y-108);if(c.press)drawRec(c,c.y-108);
  if(nameKnown(c))drawNameTag(c,c.y-(seated?92:104)-(weather==="rain"&&c.umbrella?14:0));
 }
 function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
@@ -7842,7 +7846,7 @@ function drawStation(){
  }
  /* 전광판 */
  const expB=exposedBillboard&&timeNow<exposedBillboard.until?exposedBillboard:null;
- const msg=expB?"🚨 악마 계약자 신상공개 — "+expB.name+"("+expB.age+") 목격 시 신고하세요":
+ const msg=expB&&expB.me?"📺 뉴스 속보 — "+(expB.power?"정체불명의 힘을 쓴 인물?":"현장에 있던 의문의 인물")+" ("+expB.name+") 제보를 기다립니다":expB?"🚨 악마 계약자 신상공개 — "+expB.name+"("+expB.age+") 목격 시 신고하세요":
    tr.doors?"열차 문이 열렸습니다 — 문 앞에서 "+actPhrase()+(isTouch()?"을":"를")+" 눌러 타세요":
    tr.phase==="arrive"?"열차가 들어오고 있습니다. 한 걸음 물러서세요":
    tr.phase==="stop"?"곧 출발합니다":"다음 열차 도착까지 약 "+tr.wait+"초";
@@ -8548,6 +8552,7 @@ function reportCrime(points,why,opts){
    if(!opts.quiet&&timeNow-_noReportT>3.5){_noReportT=timeNow;
      floater(player.x,player.y-92,"👻 투명 상태 — 아무도 못 봤다","#c4b5fd");}
    return "unseen";}
+ if(!opts.indoor)papaCrime(points,why);
  const x=opts.x!==undefined?opts.x:player.x, y=opts.y!==undefined?opts.y:player.y;
  if(opts.indoor){ /* 건물 안 범죄: 같은 층 사람들이 본다 */
    const l=(inInterior?interiorNPCs:stationNPCs).filter(n=>!n.dead&&n!==opts.victim&&!isThrall(n)&&!(n.charmedT>0)&&interiorLOS(n.x,n.y,player.x,player.y));
@@ -8593,7 +8598,7 @@ let tips=[],hotSpot=null,_powT=-99,_tipToastT=-99;
 const PROBE=[["",0],["🕵 사건 조사 중",20],["🖼 몽타주 나옴",45],["📇 용의자로 지목",75]];
 function probeStage(){const s=story.sus||0;return s>=75?3:s>=45?2:s>=20?1:0;}
 function dgCopGame(){const m=dgameNow();return !!m&&["copcar","stealcop","chase"].includes(m.type);} /* 경찰을 불러야 하는 악마의 놀이는 바로 출동한다 */
-function clearProbe(){tips.forEach(p=>{if(p.c)p.c._tip=null;});tips=[];hotSpot=null;story.sus=0;story.case=0;story.named=false;story.log={};}
+function clearProbe(){tips.forEach(p=>{if(p.c)p.c._tip=null;});tips=[];hotSpot=null;story.sus=0;story.case=0;story.watch=0;story.press=Math.min(story.press||0,15);footage=null;story.named=false;story.log={};}
 function logCrime(why){story.log=story.log||{};story.log[why]=Math.min(99,(story.log[why]||0)+1);}
 function suspect(n){
  const a=probeStage();story.sus=clamp((story.sus||0)+n,0,100);const b=probeStage();
@@ -8613,6 +8618,7 @@ function addTips(l,pts,why,x,y){
    toast("👁 <b>목격자가 봤다!</b> 🚨 표시가 뜬 사람이 곧 신고한다<br>그 전에 홀리거나 입을 막으면 아무도 너인 줄 모른다",4600);}
  updateHUD();}
 function powerSeen(){ /* 거리에서 악마 능력을 쓰는 모습 */
+ const cm=camSees();if(cm&&timeNow-_camPowT>4){_camPowT=timeNow;if(Math.random()<.75){shoot4("power",cm);return;}}
  if(stealthT>0||inInterior||inStation||player.jailed||wanted>0||timeNow-_powT<8)return;
  const see=(q,rr)=>!q.dead&&!isThrall(q)&&!(q.charmedT>0)&&dist(q,player)<rr&&lineOfSight(q.x,q.y,player.x,player.y);
  const cop=police.find(q=>see(q,300)),m=getMayor();
@@ -8624,9 +8630,10 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
+ tickCrew(dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
- else story.sus=Math.max(0,(story.sus||0)-dt/15);
+ else if(!(story.watch>0))story.sus=Math.max(0,(story.sus||0)-dt/15); /* 감시받는 동안에는 식지 않는다 */
  if(story.named&&story.sus<35&&!wanted){story.named=false;toast("📁 <b>사건이 미궁에 빠졌다</b><br>경찰도 시장도 더는 네 이름을 확신하지 못한다",4600);}
  if(story.sus<=0&&!tips.length)story.log={};
  tips=tips.filter(p=>{const c=p.c;p.t-=dt;
@@ -8648,11 +8655,11 @@ function tickProbe(dt){
  if(story.sus>=99&&!wanted){story.sus=60;story.case=0;const n=story.end==="keep"?4:3;probeCrime(20,story.end==="keep"?"이름 연쇄 사건 용의자":"연쇄 사건 용의자",n);sSiren();
    toast("⚖️ <b>"+escHtml(displayName())+"에게 체포영장이 나왔다!</b><br>검사: “찾았다. 너였군.” 수배 "+wanted+"단계",6000);}
  story.ask=Math.max(0,(story.ask||0)-dt);
- if(probeStage()>=2&&!story.ask&&!wanted&&mode==="play"&&stealthT<=0&&!demonForm&&!inInterior&&!inStation&&!player.inCar&&!ride&&!player.pose&&!skillAim&&$("uiPanel").style.display!=="flex"){
+ if((probeStage()>=2||story.watch>0)&&!story.ask&&!wanted&&mode==="play"&&stealthT<=0&&!demonForm&&!inInterior&&!inStation&&!player.inCar&&!ride&&!player.pose&&!skillAim&&$("uiPanel").style.display!=="flex"){
    const q=police.find(q=>!q.dead&&!q.boss&&!q.soldier&&!q.swat&&!q.chase&&!isThrall(q)&&!(q.charmedT>0)&&!(q.stunT>0)&&dist(q,player)<115&&lineOfSight(q.x,q.y,player.x,player.y));
    if(q)probeAsk(q);}}
 function probeAsk(q){ /* 검문: 얼굴은 비슷한데 이름을 모른다 */
- story.ask=100;const o={sprite:q.sprite,name:"경찰",sub:"불심 검문"};
+ story.ask=story.watch>0?55:100;const o={sprite:q.sprite,name:"경찰",sub:"불심 검문"};
  const end=(l,n,f)=>()=>{suspect(n);storyDlg({...o,lines:[l],end:f});saveGame(false);};
  const roll=(p,a,b)=>Math.random()<p?a:b;
  storyDlg({...o,lines:["잠깐만요. 찾고 있는 사람과 얼굴이 비슷하신데… 성함이 어떻게 되시죠?"],btns:[
@@ -8660,11 +8667,101 @@ function probeAsk(q){ /* 검문: 얼굴은 비슷한데 이름을 모른다 */
   {t:"🎭 가짜 이름을 댄다",fn:()=>roll(.6,end("조회해 보니 깨끗하네요. 협조 감사합니다.",-16),end("그런 이름은 없는데요? 신분증 좀 보여 주시죠.",18))()},
   {t:"🏃 도망친다",fn:end("거기 서!",6,()=>{if(!wanted)probeCrime(3,"검문 도주",1);})}]});}
 function probeHud(){
- if(player.jailed||wanted>0||!story)return"";const s=Math.round(story.sus||0),n=tips.length?Math.ceil(Math.min(...tips.map(p=>p.t))):0;
- return(s>=1?"<br>"+(PROBE[probeStage()][0]||"🕵 수상한 소문")+" "+s+"%"+(story.named?" · 이름 들킴":""):"")+(n?"<br>🚨 목격자 "+tips.length+"명 · "+n+"초 뒤 신고":"");}
+ if(player.jailed||!story)return"";
+ const pl=[]; /* 휴대폰 화면을 가리지 않게 한 줄로 */
+ if(footage)pl.push("📹 <b>"+Math.ceil(footage.t)+"초</b> 뒤 뉴스");
+ if(story.press>=5)pl.push("📰 의심 "+Math.round(story.press)+"%");
+ if(story.watch>0)pl.push("👁 <b>감시대상</b> "+Math.ceil(story.watch)+"초");
+ const pr=pl.length?"<br>"+pl.join(" · "):"";
+ if(wanted>0)return pr;const s=Math.round(story.sus||0),n=tips.length?Math.ceil(Math.min(...tips.map(p=>p.t))):0;
+ return(s>=1?"<br>"+(PROBE[probeStage()][0]||"🕵 수상한 소문")+" "+s+"%"+(story.named?" · 이름 들킴":""):"")+(n?"<br>🚨 목격자 "+tips.length+"명 · "+n+"초 뒤 신고":"")+pr;}
 function drawTip(c,y){ /* 신고하려는 목격자 머리 위 전화 표시 */
  const p=c._tip;if(!p||!tips.includes(p))return;const w=46,b=Math.floor(timeNow*4)%2;
  px(ctx,c.x-w/2,y-20,w,19,b?"#c1121f":"#7a0c14");ctx.font="bold 12px Galmuri11, sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText("🚨 "+Math.ceil(p.t),c.x,y-6);ctx.textAlign="left";}
+/* ===== 취재진: 별 3개부터 기자와 카메라맨, 기자들이 의심하면 파파라치 =====
+   찍혔다고 바로 범인이나 계약자가 되지 않는다. 기자들의 의심(story.press 0~100)이 먼저 쌓인다.
+   20부터 파파라치가 몰래 따라다니고, 악마의 힘이 찍히면 감시대상(story.watch초), 100이면 특종으로 이름이 나온다.
+   방송·기사가 나가기 전에 찍은 사람을 쓰러뜨리거나 홀리면 영상과 사진은 사라진다. */
+function camFlash(k){ /* 찍히는 순간 화면이 살짝 번쩍한다 (눈이 아프지 않게 약하고 짧게) */
+ let f=$("camFlash");if(!f){f=document.createElement("div");f.id="camFlash";$("wrap").appendChild(f);}
+ f.style.setProperty("--fl",k||.3);f.classList.remove("on");void f.offsetWidth;f.classList.add("on");}
+function celebNear(){ /* 유명인사: 서울시장, 이름난 사람들 */
+ const m=getMayor();if(m&&dist(m,player)<800)return m;
+ return citizens.find(c=>c.npcId&&!c.dead&&!isThrall(c)&&dist(c,player)<520)||null;}
+function papaCrime(pts,why){ /* 파파라치가 근처에서 사건을 보면 찍는다 */
+ if(pts<4||/탈옥/.test(why))return;if(pts>=9)papaT=Math.max(papaT,8);
+ const p=camEye("paparazzi");if(!p||timeNow-(p._crimeSnap||-99)<6)return;p._crimeSnap=timeNow;
+ if(Math.random()<.8)shoot4("crime",p);}
+let crewT=0,crewCd=0,papaT=0,papaCd=0,filmT=0,footage=null,_camPowT=-99,_tailT=0;
+function pressUp(n){
+ const a=story.press||0;story.press=clamp(a+n,0,100);const b=story.press;
+ if(a<20&&b>=20)toast("📰 <b>기자들이 너를 수상하게 여긴다</b><br>아직 의심일 뿐이다. 하지만 파파라치가 몰래 따라다니기 시작한다",5000);
+ if(b>=100){story.press=45;exposedBillboard={me:true,power:true,name:displayName(),until:timeNow+90};story.watch=180;suspect(Math.max(20,75-(story.sus||0)));
+  news("속보: 한 언론사가 연쇄 사건과 관련된 의혹의 인물을 단독 보도했습니다. 경찰이 사실 확인에 나섰습니다.");
+  toast("🗞 <b>특종! 네 이름이 신문에 나왔다</b><br>“"+escHtml(displayName())+", 그 사람은 누구인가” 이제 경찰도 시장도 이름을 안다",6200);}
+ updateHUD();}
+function camMan(k){return citizens.find(c=>c.press===(k||"cameraman")&&!c.dead&&!isThrall(c)&&!(c.charmedT>0))||null;}
+function camSees(){return camEye("cameraman")||camEye("paparazzi");}
+function camEye(k){const c=camMan(k);return c&&stealthT<=0&&!inInterior&&!inStation&&!player.jailed&&!player.dead&&!(c.stunT>0)&&dist(c,player)<(k==="paparazzi"?460:360)&&lineOfSight(c.x,c.y,player.x,player.y)?c:null;}
+function spawnCrew(only){
+ for(let i=0;i<30;i++){const a=rand(0,6.28),x=clamp(player.x+Math.cos(a)*rand(560,760),90,W-90),y=clamp(player.y+Math.sin(a)*rand(420,560),130,H-90);
+  if(inView(x,y,40)&&i<24||BUILDINGS.some(b=>x>b.x-20&&x<b.x+b.w+20&&y>b.y-14&&y<b.y+b.h+20))continue;
+  (only?[only]:["reporter","cameraman"]).forEach((k,n)=>citizens.push(Object.assign(makeCitizen(),{x:x+n*40,y,sprite:k,spriteH:HUMAN_H,press:k,look:0,acc:null,umbrella:false,hp:60,_pa:rand(0,6.28)})));
+  if(!only)toast("📺 <b>방송국 취재진이 떴다!</b><br>카메라에 얼굴이 찍히면 전광판 뉴스에 나오고 기자들이 의심한다. 시야에서 벗어나라",4600);return true;}
+ return false;}
+function shoot4(kind,c){ /* 찍혔다: 곧 방송(카메라맨)되거나 기사(파파라치)로 나온다 */
+ const rank={face:0,crime:1,power:2};if(footage&&rank[footage.kind]>=rank[kind])return;
+ const pp=c.press==="paparazzi";
+ footage={kind,c,pp,t:footage?Math.min(footage.t,10):12};beep(1250,.08,"square",.05);if(pp)c._flash=.3;camFlash(.32);floater(player.x,player.y-118,"📸 찍혔다!","#fff");floater(c.x,c.y-112,kind==="power"?"📹 방금 그거 찍었어?!":"📸 얼굴 잡혔다!","#ff8fab");
+ toast((kind==="power"?"📹 <b>이상한 힘을 쓰는 모습이 찍혔다!</b>":kind==="crime"?"📸 <b>사건 현장에 있는 모습이 찍혔다!</b>":"📸 <b>카메라에 얼굴이 찍혔다!</b>")+"<br>12초 안에 "+(pp?"파파라치":"카메라맨")+"를 막지 못하면 뉴스에 나온다",4400);updateHUD();}
+function broadcast(kind){ /* 뉴스에 나와도 아직 범인이 아니다: 기자들의 의심이 크게, 경찰의 의심은 조금 오른다 */
+ const pw=kind==="power",cr=kind==="crime";
+ exposedBillboard={me:true,power:pw,crime:cr,name:story.named?displayName():"이름 미상",until:timeNow+80};
+ if(pw)story.watch=180;
+ news(pw?"속보: 현장에서 정체를 알 수 없는 힘이 카메라에 잡혔습니다. 조작이라는 의견도 나옵니다.":"속보: 사건 현장에서 의문의 인물이 카메라에 포착됐습니다.");
+ beep(700,.25,"square",.04);toast(pw?"👁 <b>감시대상이 됐다</b><br>전광판에 네 모습이 나왔다. 계약자라는 증거는 아직 없지만 기자·시장·경찰이 의심하며 지켜본다":"📺 <b>전광판 뉴스에 네 얼굴이 나왔다</b><br>“"+(cr?"사건 직후 현장에 있던 인물":"현장에 있던 의문의 인물")+"” 아직 범인은 아니지만 기자들이 의심하기 시작했다",6000);
+ suspect(pw?12:cr?14:7);pressUp(pw?40:cr?30:22);saveGame(false);}
+function tickCrew(dt){
+ if(citizens.some(c=>c.press&&(c.dead||c._gone))){citizens.forEach(c=>{if(!c.press||!c.dead)return;if(c.press==="paparazzi")papaCd=100;else crewCd=Math.max(crewCd,75);});citizens=citizens.filter(c=>!(c.press&&(c.dead||c._gone)));}
+ crewCd=Math.max(0,crewCd-dt);
+ const on=wanted>=3&&!player.jailed&&!player.dead&&!inInterior&&!inStation,any=citizens.some(c=>(c.press==="reporter"||c.press==="cameraman")&&!isThrall(c));
+ if(on&&!any&&!crewCd){crewT+=dt;if(crewT>7){crewT=spawnCrew()?0:5;filmT=0;}}else crewT=0;
+ /* 파파라치: 기자들이 의심하면 별이 없어도 멀찍이 따라다닌다 */
+ papaCd=Math.max(0,papaCd-dt);story.press=Math.max(0,(story.press||0)-dt/(story.watch>0?60:14));
+ const pa=citizens.find(q=>q.press==="paparazzi"&&!isThrall(q));
+ const cel=!pa&&celebNear();
+ if((story.press>=20||story.watch>0||cel||wanted>=2||papaT>=8)&&!pa&&!papaCd&&!player.jailed&&!player.dead&&!inInterior&&!inStation){papaT+=dt;if(papaT>14){papaT=spawnCrew("paparazzi")?0:9;if(!papaT){const np=citizens[citizens.length-1];np._cel=cel||null;np._stay=70;}}}
+ if(pa){pa._stay=Math.max(0,(pa._stay||0)-dt);pa._flash=Math.max(0,(pa._flash||0)-dt);pa._snap=(pa._snap===undefined?8:pa._snap)-dt;
+  if(pa._snap<=0&&camEye("paparazzi")){pa._snap=rand(9,14);pa._flash=.3;beep(1500,.04,"square",.03);floater(pa.x,pa.y-104,"📸 찰칵!","#fff");
+   if(demonForm)shoot4("power",pa);else if(wanted>0&&Math.random()<.4)shoot4("face",pa);else if(story.press>=20||story.watch>0){camFlash(.16);pressUp(3);}}}
+ const c=camEye("cameraman"),cm=camMan();if(cm)cm._rec=!!c;
+ if(c&&wanted>0){filmT+=dt;if(filmT>=5){filmT=0;if(demonForm?Math.random()<.6:Math.random()<(disguiseT>0?.08:.24))shoot4(demonForm?"power":"face",c);}}
+ if(footage){const q=footage.c;footage.t-=dt;
+   if(q.dead||isThrall(q)||q.charmedT>0||!citizens.includes(q)&&!q._gone){footage=null;floater(player.x,player.y-116,"📼 영상이 사라졌다","#a7f3c9");toast("📼 <b>제때 막았다</b> — 찍힌 것은 뉴스에 나오지 않는다",3200);updateHUD();}
+   else if(footage.t<=0){const k=footage.kind;footage=null;broadcast(k);}}
+ if(story.watch>0&&!player.jailed){story.watch=Math.max(0,story.watch-dt);_tailT-=dt;
+   if(!story.watch)toast("👁 <b>감시가 풀렸다</b><br>한동안 조용히 지내자 뒤를 밟던 사람들이 물러갔다",4000);
+   else if(_tailT<=0&&!wanted&&stealthT<=0&&!inInterior&&!inStation){_tailT=9; /* 미행: 순찰 경찰이 조용히 따라온다 */
+     const q=police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)&&!(q.charmedT>0)&&dist(q,player)<1300).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,2);
+     q.forEach((o,i)=>{const a=player.face+Math.PI+(i?.6:-.6);o.investigate={x:player.x+Math.cos(a)*170,y:player.y+Math.sin(a)*120,t:10,tail:true};});
+     if(q[0]&&dist(q[0],player)<500)floater(q[0].x,q[0].y-96,pick(["👀 감시대상 확인","👀 뒤를 밟는 중","📻 대상 이동 중"]),"#bfe0ff");}}}
+function tickPress(c,dt){ /* 취재진 움직임. 홀렸거나 수하면 보통 사람처럼 움직인다 */
+ if(c.charmedT>0||isThrall(c)||c.fightT>0)return false;
+ const d=dist(c,player),pap=c.press==="paparazzi",cam=c.press==="cameraman";c.counterTarget=null;c.act=null;c.chatWith=null;c.panic=0;
+ if(c.hp<30||(pap?story.press<8&&!(story.watch>0)&&!(c._stay>0):wanted<3)&&!(footage&&footage.c===c))c._leave=(c._leave||0)+dt;else c._leave=0;
+ if(c._leave>3||player.jailed){steer(c,c.x*2-player.x,c.y*2-player.y,150,dt);if(d>820||c._leave>25&&!inView(c.x,c.y,60)||player.jailed)c._gone=true;}
+ else if(pap&&c._cel&&!c._cel.dead&&story.press<20&&!(story.watch>0)&&!wanted&&dist(c._cel,player)<1100){ /* 유명인사 옆을 맴돈다 */
+   const q=c._cel,e=dist(c,q);if(e>190)steer(c,q.x,q.y,e>400?150:84,dt);
+   else{c.vx*=.78;c.vy*=.78;c.face=angLerp(c.face,Math.atan2(q.y-c.y,q.x-c.x),dt*6);if(Math.random()<dt*.12){c._flash=.3;floater(c.x,c.y-100,"📸 여기 좀 봐 주세요!","#fff");}}}
+ else{const rr=pap?330:cam?215:165,a=Math.atan2(c.y-player.y,c.x-player.x)+(cam?.35:-.35)*(d<330?1:0);
+   if(d>rr+75||d<rr-70)steer(c,player.x+Math.cos(a)*rr,player.y+Math.sin(a)*rr*.8,d>330?168:112,dt);
+   else{c.vx*=.78;c.vy*=.78;c.face=angLerp(c.face,Math.atan2(player.y-c.y,player.x-c.x),dt*8);}
+   if(Math.random()<dt*(pap?.03:cam?.05:.2)&&d<520)floater(c.x,c.y-100,pick(pap?["🤫 분명 뭔가 있어…","🤫 한 장만 더…"]:cam?["📹 계속 찍고 있어요","📹 초점 맞췄습니다"]:["🎤 지금 현장에 나와 있습니다!","🎤 한 말씀만 해 주세요!","🎤 경찰이 용의자를 쫓고 있습니다!","🎤 시민 여러분은 대피해 주세요!"]),"#fff");}
+ c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);return true;}
+function drawRec(c,y){ /* 촬영 중 표시 */
+ if(c.press==="paparazzi"&&c._flash>0){ctx.globalAlpha=Math.min(1,c._flash*3);const fx=c.x+Math.cos(c.face||0)*34,fy=c.y-42;px(ctx,fx-14,fy-3.5,28,7,"#fff");px(ctx,fx-3.5,fy-14,7,28,"#fff");px(ctx,fx-7,fy-7,14,14,"#fffbe0");ctx.globalAlpha=1;}
+ if(!c._rec||c.press!=="cameraman"||isThrall(c))return;px(ctx,c.x-24,y-20,48,19,"#101216");if(Math.floor(timeNow*2)%2)px(ctx,c.x-19,y-14,7,7,"#ff2244");
+ ctx.font="bold 12px Galmuri11, sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText("LIVE",c.x+6,y-6);ctx.textAlign="left";}
 /* 시설 파괴는 한 번에 부순 개수만큼 심각해진다 (광역 기술로 한꺼번에 부숴도 판정은 한 번) */
 function propertyCrime(count,x,y){
  if(count<=0)return "none";
@@ -8976,6 +9073,7 @@ function detectRangeMul(){
  let m=1;
  if(crowdBlend())m*=0.45;                 /* 군중 속에 섞이면 잘 못 찾는다 */
  else if(playerHidden())m*=0.6;           /* 골목·숲 */
+ if(story.watch>0)m*=1.25; /* 감시대상은 더 멀리서도 알아본다 */
  if(disguiseT>0)m*=0.55;                 /* 옷 갈아입음 */
  if(player.pose&&player.pose.type==="hide")m*=0.3;
  return m;}
@@ -9174,25 +9272,27 @@ function drawBillboard(b){
  const exp=exposedBillboard&&timeNow<exposedBillboard.until?exposedBillboard:null;
  ctx.textAlign="center";
  if(exp){ /* 신상공개: 얼굴 + 이름 + 계약 악마 */
-   const set=NPC_SHEETS[exp.sprite],im=set&&sheetReady(set,"front");
+   const set=exp.me?CHAR_SHEETS[selChar]:NPC_SHEETS[exp.sprite],im=set&&sheetReady(set,"front");
    px(ctx,b.x-86,b.y-84,62,96,"#2a0f1e");
    if(im&&im._comp&&im._comp.width){
      const fw=im._comp.width/13,fh=im._comp.height;
      ctx.imageSmoothingEnabled=false;
-     ctx.drawImage(im._comp,8*fw+fw*0.14,fh*0.02,fw*0.72,fh*0.46,b.x-82,b.y-80,54,72);
+     const sw=exp.me?fh*0.345:fw*0.72; /* 플레이어 그림은 칸이 넓어 비율을 지켜 자른다 */
+     ctx.drawImage(im._comp,8*fw+(fw-sw)/2,fh*0.02,sw,fh*0.46,b.x-82,b.y-80,54,72);
      ctx.imageSmoothingEnabled=true;}
    const tx2=b.x+32,twMax=100; /* 얼굴 칸 오른쪽 영역 안에만 쓴다 */
-   ctx.fillStyle="#ff8fab";fitFont(ctx,"🚨 계약자",twMax,16);
-   ctx.fillText("🚨 계약자",tx2,b.y-70);
-   fitFont(ctx,"신상공개",twMax,16);
-   ctx.fillText("신상공개",tx2,b.y-50);
-   ctx.fillStyle="#fff";fitFont(ctx,exp.name+" ("+exp.age+")",twMax,21);
-   ctx.fillText(exp.name+" ("+exp.age+")",tx2,b.y-24);
-   ctx.fillStyle="#e9d5ff";fitFont(ctx,exp.demon+"와 계약",twMax,12.5);
-   ctx.fillText(exp.demon+"와 계약",tx2,b.y-6);
-   ctx.fillStyle="#ffd60a";fitFont(ctx,"목격 시 신고하세요",twMax,12.5);
+   const h1=exp.me?"📺 뉴스 속보":"🚨 계약자",h2=exp.me?(exp.power?"감시대상":"의문의 인물"):"신상공개",h3=exp.me?exp.name:exp.name+" ("+exp.age+")",h4=exp.me?(exp.power?"정체불명의 힘?":exp.crime?"사건 현장 목격":"현장에서 포착"):exp.demon+"와 계약";
+   ctx.fillStyle="#ff8fab";fitFont(ctx,h1,twMax,16);
+   ctx.fillText(h1,tx2,b.y-70);
+   fitFont(ctx,h2,twMax,16);
+   ctx.fillText(h2,tx2,b.y-50);
+   ctx.fillStyle="#fff";fitFont(ctx,h3,twMax,21);
+   ctx.fillText(h3,tx2,b.y-24);
+   ctx.fillStyle="#e9d5ff";fitFont(ctx,h4,twMax,12.5);
+   ctx.fillText(h4,tx2,b.y-6);
+   ctx.fillStyle="#ffd60a";fitFont(ctx,exp.me?"제보를 기다립니다":"목격 시 신고하세요",twMax,12.5);
    const blink=Math.floor(timeNow*2)%2===0;
-   if(blink)ctx.fillText("목격 시 신고하세요",tx2,b.y+12);
+   if(blink)ctx.fillText(exp.me?"제보를 기다립니다":"목격 시 신고하세요",tx2,b.y+12);
  }else{ /* 평소: 뉴스·안내가 돌아간다 */
    const msgs=[["📰 서울 뉴스","광화문 일대 악마 출몰 주의"],["🌤 오늘의 서울",weatherLabel+" · "+gameClockStr()],
      ["🚔 경찰청 안내","악마 계약자 목격 시 신고"],["🎉 광화문광장","시민 여러분 환영합니다"]];
@@ -9638,7 +9738,7 @@ function trueName(e){
  return e.pname||(e.pname=SURNAMES[irand(0,SURNAMES.length-1)]+pick(GIVENS));}
 function nameKnown(e){const id=nameId(e);return !!(e.mayor||(id?nameKnownIds.has(id):e.known));}
 function plainName(e){return e.mayor?"서울시장":e.kind==="contractor"?"이름 모를 계약자":e.title?e.title:police.includes(e)?(e.soldier?"군인":e.swat?"특공대원":e.role||"경찰"):e.sub==="robber"?"강도":e.sub==="drunk"?"취객":"시민";}
-function roleName(e){const w=e.npcName&&e.npcName.split(" ");return w&&w.length>1&&w[0]!=="복순"?w[0]:plainName(e);}
+function roleName(e){if(e.press)return{reporter:"방송 기자",cameraman:"카메라맨",paparazzi:"파파라치"}[e.press];const w=e.npcName&&e.npcName.split(" ");return w&&w.length>1&&w[0]!=="복순"?w[0]:plainName(e);}
 function showName(e){return nameKnown(e)?trueName(e):roleName(e);}
 function learnName(e,how){
  if(nameKnown(e))return;const id=nameId(e);if(id)nameKnownIds.add(id);else e.known=true;
@@ -9736,11 +9836,11 @@ const STORY=[
 ];
 let story={i:0,cur:0,on:false,end:null},side=null,sideCool={},bookPend=null;
 function storyNow(){return STORY[story.i]||null;}
-function resetStory(){tips=[];hotSpot=null;story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,known:[...nameKnownIds]};}
 function storyLoad(d){
  resetStory();if(!d||typeof d!=="object")return;
- story={i:clamp(d.i|0,0,STORY.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
+ story={i:clamp(d.i|0,0,STORY.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),press:clamp(+d.press||0,0,99),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
 function storyNpc(id){const c=citizens.find(c=>c.npcId===id);return c&&!c.dead&&!isThrall(c)?c:null;}
 function storyWho(id){return NAMED_NPCS.find(n=>n.id===id);}
@@ -13279,6 +13379,7 @@ function update(dt){
      if(c._poisonTick>0.5){c._poisonTick=0;
        damageEntity(c,(c.poisonDps||6)*0.5,0,"citizen",false);if(c.dead)return;}}
    if(c.stunT>0){c.vx*=0.8;c.vy*=0.8;c.x+=c.vx*dt;c.y+=c.vy*dt;collide(c,13);return;}
+   if(c.press&&tickPress(c,dt))return;
    c.thanksT=Math.max(0,(c.thanksT||0)-dt);
    c.waveT=Math.max(0,(c.waveT||0)-dt);c.nodT=Math.max(0,(c.nodT||0)-dt);
    const pd=dist(c,player);
@@ -13560,7 +13661,9 @@ function update(dt){
    }else if(p.investigate&&!p.chase){ /* 사고 현장 조사 */
      p.investigate.t-=dt;
      const id2=Math.hypot(p.investigate.x-p.x,p.investigate.y-p.y);
-     if(id2>64)steer(p,p.investigate.x,p.investigate.y,96,dt);
+     if(id2>64&&p.investigate.tail)steer(p,p.investigate.x,p.investigate.y,118,dt);
+     else if(p.investigate.tail){p.vx*=.8;p.vy*=.8;p.face=angLerp(p.face,Math.atan2(player.y-p.y,player.x-p.x),dt*5);}
+     else if(id2>64)steer(p,p.investigate.x,p.investigate.y,96,dt);
      else{p.vx*=0.85;p.vy*=0.85;
        if(Math.random()<dt*0.3)floater(p.x,p.y-92,pick(["사고 경위 확인 중","다친 분 계세요?","차량 이동하세요"]),"#bfe0ff");}
      if(p.investigate.t<=0)p.investigate=null;
@@ -15996,6 +16099,11 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"기자·카메라맨·파파라치",items:[
+  "수배 3단계부터 방송국 기자와 카메라맨이 따라붙는다. 얼굴이 찍히면 전광판 뉴스에 나온다.",
+  "찍혔다고 바로 범인이 되지는 않는다. 기자들의 의심이 쌓이고, 의심하면 파파라치가 몰래 따라다니며 찍는다.",
+  "파파라치는 유명인사와 큰 사건 근처에 있다가 범죄 장면을 찍는다. 찍히는 순간 화면이 살짝 번쩍한다.",
+  "이상한 힘을 쓰다 찍히면 감시대상이 되어 시장과 경찰이 지켜본다. 뉴스가 나가기 전에 찍은 사람을 막으면 사라진다."]},
  {date:"2026-12-26",title:"바로 의심받지 않는다: 목격자와 수사",items:[
   "범죄를 저질러도 경찰이 직접 보지 않았으면 바로 수배가 붙지 않는다. 목격자가 신고해야 수사가 시작되고, 신고 전에 홀리거나 입을 막으면 아무도 모른다.",
   "수사는 사건 조사 → 몽타주 → 이름 확보 → 체포영장 순서로 좁혀 온다. 몽타주가 나오면 경찰이 불러 세워 이름을 묻는다.",
@@ -20938,7 +21046,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-40";
+const BUILD="20261226-41";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

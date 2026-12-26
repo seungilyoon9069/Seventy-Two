@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlepublic-cache-20261226-p20"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlepublic-cache-20261226-p21"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
