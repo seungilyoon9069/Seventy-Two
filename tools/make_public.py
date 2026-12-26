@@ -35,7 +35,6 @@ r(' ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */\n', " {co
 r("wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),", "wardrobe={owned:new Set(),")
 r(" bestHomeGranted=false;grantBestHome(true);\n", "")
 r(" grantBestHome(true); /* 최고가 집 소유 추가 (다른 진행 유지) */\n", "")
-r('{txt:"골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,', '{txt:"근처 도로에 세워 둔 <b>내 승용차</b>를 찾아가라 (지도의 초록 점)",done:()=>castleSeen.car,')
 r("9층 건물 전체가 내 소유다. 1층 카페", "9층 건물 전체를 통째로 판다. 1층 카페"); r("9층 펜트하우스가 내 집이다. 엘리베이터로", "9층 펜트하우스까지 있다. 엘리베이터로")
 r("골든캐슬 앞 사파이어 블루 부가티와 그 옆 화이트 부가티는 내 차로, 둘 다 부서지지 않는다.", "시작할 때 승용차 한 대를 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.")
 r("버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동 이동한다.", "버튼을 누르면 내가 산 집으로 자동 이동한다. 집은 출입구에서 매물을 보고 산다.")
