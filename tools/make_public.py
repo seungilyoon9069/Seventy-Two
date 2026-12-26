@@ -25,6 +25,7 @@ r("hp:426,maxhp:426,mp:202,maxmp:202,st:100,money:50000000000,level:20,",
 t = t.replace("<b>500억 원</b>", f"<b>{MONEY_TXT}</b>").replace("Lv.20 · 💰", f"Lv.{LEVEL} · 💰").replace("<b>Lv.20</b>", f"<b>Lv.{LEVEL}</b>")
 r("시작은 <b>Lv.20 · 500억 원</b>", f"시작은 <b>Lv.{LEVEL} · {MONEY_TXT}</b>")
 r(" /* 리셋 시작: Lv.20 · 500억 · 골든캐슬 앞 */", "")
+r("const MY_GAME=true; /* 공개용(castle/)에서는 false */", "const MY_GAME=false;")
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
 r("return d&&d.v===1&&d.player", "return d&&d.v===101&&d.player")

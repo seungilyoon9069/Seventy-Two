@@ -5505,6 +5505,7 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  else if(back)tip={x:S.x+arm*13*k,y:S.y-19*k};
  else tip={x:S.x*.75,y:S.y+13*k};
  const pull=side?{x:S.x+sx*1*k,y:S.y+9*k}:diag?{x:sx*3*k,y:S.y+(back?3:4)*k}:{x:tip.x,y:S.y+(back?3:-3)*k}; /* 가슴 앞에서 나간다 */
+ tip.y-=(back&&!diag?4:7)*k;pull.y-=7*k; /* 가슴 위쪽 높이에서 나간다 */
  const rest={x:S.x+(side?sx*1.5:arm*1.5)*k,y:S.y+16*k};
  const from=A.ph===0?rest:A.ph===1?pull:rest,to=A.ph===0?pull:tip,q=A.ph===0?wind:ext;
  let Fp={x:from.x+(to.x-from.x)*q,y:from.y+(to.y-from.y)*q};
@@ -11289,16 +11290,26 @@ const DEVIL_SAY={
  mammon:"돈 냄새가 나는군. 그런데 아직 모자라 보여. 내가 더 불려 주지.",
  belphegor:"귀찮은 놈들은 다 재워 버리면 돼. 하암… 어때, 편하게 살래?",
  mephisto:"반갑습니다. 좋은 조건을 가져왔습니다. 서명은 아주 간단하죠."};
+const MY_GAME=true; /* 공개용(castle/)에서는 false */
+let luciBack=true; /* 떠난 루시퍼를 한 번 돌려줬나 */
 let dgame=null,devilFirst=false; /* dgame=악마가 시킨 놀이(계약 조건), devilFirst=레벨 3 첫 악마가 다녀갔나 */
 let devil=null,devilT=75,devilLv=0,devilMurders=0,devilKi=0,devilQueue=[]; /* devil=지금 와 있는 악마 */
-function resetDevil(){devil=null;dgame=null;devilFirst=player.level>=5;devilT=75;devilLv=Math.floor(player.level/5)*5;devilMurders=0;devilKi=0;devilQueue=[];}
-function devilSave(){return{f:devilFirst?1:0,g:dgameSave(),lv:devilLv,m:devilMurders,ki:devilKi,t:Math.round(devilT),q:devilQueue.slice(0,6)
-  .concat(devil&&devil.type==="self"?[{d:devil.d.key||devil.d.no,why:devil.why}]:[])};}
-function devilLoad(s){resetDevil();if(!s||typeof s!=="object")return;
+function resetDevil(){luciBack=true;devil=null;dgame=null;devilFirst=player.level>=5;devilT=75;devilLv=Math.floor(player.level/5)*5;devilMurders=0;devilKi=0;devilQueue=[];}
+function devilSave(){return{lb:luciBack?1:0,f:devilFirst?1:0,g:dgameSave(),lv:devilLv,m:devilMurders,ki:devilKi,t:Math.round(devilT),q:devilQueue.slice(0,6)
+  .concat(devil&&devil.type==="self"?[{d:devil.d.key||devil.d.no,why:devil.why,free:devil.free}]:[])};}
+function devilLoad(s){resetDevil();luciBack=!MY_GAME||!!(s&&s.lb);if(!s||typeof s!=="object"){luciferReturn();return;}
  if(s.f!==undefined)devilFirst=!!s.f;dgame=dgameLoad(s.g);
  devilLv=clamp(s.lv|0,0,devilLv);devilMurders=Math.max(0,s.m|0);devilKi=clamp(s.ki|0,0,DEVIL_KILL.length);
  devilT=clamp(+s.t||75,20,900);
- devilQueue=(Array.isArray(s.q)?s.q:[]).filter(q=>q&&devilById(q.d)).slice(0,6).map(q=>({d:q.d,why:String(q.why||"").slice(0,60)}));}
+ devilQueue=(Array.isArray(s.q)?s.q:[]).filter(q=>q&&devilById(q.d)).slice(0,6).map(q=>({d:q.d,why:String(q.why||"").slice(0,60),free:!!q.free}));luciferReturn();}
+/* 예전 저장에서 루시퍼가 떠났으면 한 번 돌려준다: 계약한 악마가 없으면 바로, 있으면 찾아와서 묻는다 */
+function luciferReturn(){
+ if(luciBack)return;luciBack=true;
+ if(greaterContract==="lucifer")return;
+ if(!currentDemon()&&!dgame){const d=devilById("lucifer");greaterContract="lucifer";greaterSeen.add("lucifer");
+   followers=[{d,x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];
+   setTimeout(()=>toast("👑 <b>루시퍼</b>가 돌아왔다<br>“너를 고른 건 나다. 잊지 마라.”",5200),1800);}
+ else devilQueue.unshift({d:"lucifer",why:"나를 두고 다른 녀석과 놀고 있었나",free:true});}
 function devilById(id){return typeof id==="string"?GREATER_DEMONS.find(g=>g.key===id):DEMONS[(id|0)-1];}
 function devilFree(d){if(dgame&&dgame.d===d)return false;return d.greater?greaterContract!==d.key:!contracted.has(d.no)&&!quests[d.no]&&!claimedDemonNos().has(d.no);}
 function devilPick72(minPower,maxPower){
@@ -11337,7 +11348,7 @@ function spawnDevilSelf(q){
  if(!d||!devilFree(d))d=player.level<5?devilPick72(0,1.5):player.level<10?devilPick72(0,2.3):devilPick72(player.level>=30?3.4:2.3)||devilPick72(0);
  if(!d)return;
  const a=player.face+Math.PI/2*(Math.random()<.5?1:-1);
- devil={type:"self",d,why:q.why,x:player.x+Math.cos(a)*260,y:player.y+Math.sin(a)*180,face:a+Math.PI,walk:0,t:150,sayT:1.2};
+ devil={type:"self",d,why:q.why,free:!!q.free&&d.key===q.d,x:player.x+Math.cos(a)*260,y:player.y+Math.sin(a)*180,face:a+Math.PI,walk:0,t:150,sayT:1.2};
  burst(devil.x,devil.y-40,d.color||d.g.color,46,260);shake=6;beep(98,.6,"sawtooth",.05);
  toast("😈 <b>악마가 나에게 다가온다…</b><br>"+q.why,3400);}
 function endDevil(msg){
@@ -11406,18 +11417,18 @@ function openDevilPanel(){
    "나 "+d.name+"의 힘, "+d.skill+". 너라면 제대로 쓸 수 있겠지.","오래 기다렸다. "+d.skill+", 전부 네 것이 될 수 있다."][d.no%3];
  const from=v.type==="person"?"말을 걸던 사람의 눈이 까맣게 변하고, 다른 목소리가 흘러나온다."
    :v.type==="thing"?"손에 쥔 "+v.name+"에서 목소리가 울린다.":"악마가 바로 앞에 멈춰 섰다. “"+escHtml(v.why)+".”";
- if(!v.game)v.game=dgameMake(d);
+ if(!v.game)v.game=v.free?{d,list:[]}:dgameMake(d);
  const n=d.greater?[1,2,3,4,5]:[1,2];
  $("demonCard").innerHTML='<div class="dlg"><div class="dlgPortrait">'+
   (d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
   '</div><div class="dlgBody"><span class="dlgName" style="color:'+col+'">'+devilName(d)+'</span>'+
   '<div class="dlgSub">'+from+'</div><div class="quest">“'+say+'”</div>'+
   '<div class="sk">'+n.map(s=>(s===5?"고유 스킬":"스킬"+s)+": "+skillDesc(d,s)).join("<br>")+
-  '</div><div class="quest">😈 “힘은 주지. 대신 <b>나를 즐겁게 해 봐라.</b>”<br><b style="color:#ff8fab">'+
-  v.game.list.map((m,i)=>(v.game.list.length>1?(i+1)+". ":"")+dgameText(m)).join("<br>")+'</b><br>성공하면 바로 계약한다</div><div class="sk">'+
-  (cur?'⚠️ 성공하면 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thrall?' (수하도 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
-  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">😈 재밌겠네, 해 보자</button>'+
-  (v.re?'':'<button class="dBtn" id="dvRe">🎲 다른 걸로 하자</button>')+
+  '</div>'+(v.free?'<div class="quest">😈 “우리 사이에 조건은 필요 없다. <b>돌아와라.</b>”</div>':'<div class="quest">😈 “힘은 주지. 대신 <b>나를 즐겁게 해 봐라.</b>”<br><b style="color:#ff8fab">'+
+  v.game.list.map((m,i)=>(v.game.list.length>1?(i+1)+". ":"")+dgameText(m)).join("<br>")+'</b><br>성공하면 바로 계약한다</div>')+'<div class="sk">'+
+  (cur?'⚠️ '+(v.free?'계약':'성공')+'하면 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thrall?' (수하도 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
+  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">'+(v.free?'👑 다시 계약한다':'😈 재밌겠네, 해 보자')+'</button>'+
+  (v.re||v.free?'':'<button class="dBtn" id="dvRe">🎲 다른 걸로 하자</button>')+
   '<button class="dBtn" id="dvNo">✋ 거절한다</button>'+
   '<button class="dBtn" id="dvLater">⏳ 더 생각한다</button></div></div></div>';
  $("demonPanel").style.display="flex";
@@ -11427,7 +11438,9 @@ function openDevilPanel(){
  if($("dvRe"))$("dvRe").onclick=()=>{v.re=true;v.game=dgameMake(d,v.game);openDevilPanel();};
  $("dvYes").onclick=()=>{
    if(!devilFree(d)){close();toast("⛔ <b>"+d.name+"</b>은(는) 그사이 다른 계약자와 계약했다");endDevil("");return;}
-   close();const g=v.game;endDevil("기대하지");dgame=g;dgameStart();};
+   close();
+   if(v.free){const at={d,x:v.x,y:v.y};endDevil("");if(currentDemon())breakContract();contractGreater(d,at);return;}
+   const g=v.game;endDevil("기대하지");dgame=g;dgameStart();};
  beep(196,.3,"triangle",.06);}
 /* ===== 악마의 놀이: 악마가 재밌어할 사고를 치면 그 자리에서 계약한다 =====
    등급이 높을수록 놀이가 여러 개고 더 어렵다. */
@@ -15212,6 +15225,9 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"루시퍼 귀환",items:[
+  "떠났던 루시퍼가 돌아온다. 지금 계약한 악마가 있으면 찾아와서 다시 계약할지 묻는다.",
+  "주먹이 조금 더 높은 곳에서 나간다."]},
  {date:"2026-12-26",title:"악마의 놀이",items:[
   "악마가 체력 대신 재미를 요구한다. 차 빼앗기, 차 터뜨리기, 경찰차 부수기, 찍은 사람 없애기 같은 사고를 치면 그 자리에서 계약한다. 마음에 안 들면 한 번 바꿀 수 있다.",
   "등급이 높은 악마일수록 놀이가 어렵고 개수도 많다.",
@@ -19988,7 +20004,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-26";
+const BUILD="20261226-27";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
