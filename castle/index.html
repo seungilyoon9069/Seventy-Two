@@ -1860,6 +1860,9 @@ const ITEM_APPEARANCE=false;
 /* 옷장: 산 옷 id 집합 + 종류별 착용 id (저장됨) */
 let wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
 let demonSummonT=0; /* 악마 소환 남은 시간: 평소엔 안 보이고 오라만 피어오른다 */
+/* 내 게임의 루시퍼는 소환하지 않아도 늘 곁에 있다 (차·탈것에 탔을 때만 숨는다) */
+function demonAlways(){return MY_GAME&&!!followers.length&&followers[0].d.key==="lucifer";}
+function demonOut(){return demonSummonT>0||(demonAlways()&&!player.inCar&&!ride);}
 /* 마기·악마 현현: 죽이거나 악마를 잡으면 차고, 가득 차면 본체로 변신한다.
    현현 중에는 마기가 계속 소모돼 지속시간이 제한된다 */
 let magi=0,demonForm=false,formScareT=0,objClosed=false;
@@ -3479,6 +3482,7 @@ function drawDemon(c,x,y,d,face,walk,pxDelta,ent){
     아래의 임시 그림으로 대체하지 않는다 (모습이 달라지면 안 된다) */
  if(d.greater&&d.key!=="lucifer")drawGreaterDemon(c,x,y+2,d,face,walk,ent);
  else drawDemonImg(c,x,y+2,d,pxDelta,face,walk,ent);
+ if(followers.includes(ent))return; /* 내 악마는 이름표를 달지 않는다 */
  labelQueue.push(()=>{
    const topY=y-dH-16; /* 머리·뿔 위로 띄워 차·건물과 겹쳐도 읽히게 */
    c.font="bold 13.5px Galmuri11,sans-serif";c.textAlign="center";
@@ -14478,13 +14482,14 @@ function summonDemon(announce){
  if(!followers.length){
    if(announce)toast("🔮 계약한 악마가 없다 — 악마가 다가오면 계약해라",4200);
    return;}
+ if(announce&&demonAlways()&&!player.inCar&&!ride){followers[0].x=player.x-44;followers[0].y=player.y+30;followers[0].trail=null;toast("👑 <b>루시퍼</b>는 늘 네 곁에 있다",3000);return;}
  demonSummonT=25;
  const f=followers[0];
  burst(player.x,player.y-40,f.d.g.color,36,240);
  beep(196,.3,"sawtooth",.06);setTimeout(()=>beep(392,.26,"triangle",.06),140);
  if(announce)toast("🔮 <b>"+f.d.g.name+" "+f.d.name+"</b> 소환! 25초간 모습이 보인다<br>평소에는 오라만 몸에서 피어오른다",4200);}
 function drawDemonAura(){
- if(demonForm||!followers.length||demonSummonT>0||player.inCar||ride||player.dead)return;
+ if(demonForm||!followers.length||demonOut()||player.inCar||ride||player.dead)return;
  const f=followers[0],col=f.d.g.color;
  const power=clamp(f.d.g.power,0.6,2.4);
  /* 몸에서 살짝 피어오르는 등급 오라: 발밑 고리 + 위로 오르는 불꽃 픽셀 */
@@ -14587,7 +14592,7 @@ function render(){
      &&e.x>oc.x-6&&e.x<oc.x+oc.w+6&&e.y>oc.y+10&&e.y-h<oc.y+oc.h);
    if(!player.dead&&!player.inCar&&!player.pose&&hiddenBehind(player,80))
      interiorGhosts.push({kind:"player"});
-   if(demonSummonT>0&&!demonForm)followers.forEach(f=>{if(hiddenBehind(f,100))interiorGhosts.push({kind:"demon",f});});
+   if(demonOut()&&!demonForm)followers.forEach(f=>{if(hiddenBehind(f,100))interiorGhosts.push({kind:"demon",f});});
    occluders.forEach(oc=>{
      if(player.pose&&(player.pose.type==="sit"||player.pose.type==="sleep"||player.pose.type==="shower")
         &&player.x>oc.x-34&&player.x<oc.x+oc.w+34&&player.y>oc.y-10&&player.y<oc.base+34)return;
@@ -14705,7 +14710,7 @@ function render(){
      }
      else if(e.hp<e.maxhp)hpBar(e.x,e.y-58,e.hp/e.maxhp,30,"#4ade80");}}}));
  }
- if(demonSummonT>0&&!demonForm)followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawDemon(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
+ if(demonOut()&&!demonForm)followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawDemon(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
  if(clickGo&&!clickHeld)drawables.push({y:-1e9,f:()=>{ /* 오른쪽 클릭한 자리 표시 */
    const g=clickGo;if(!g)return;const k=(timeNow-g.mark)%0.9/0.9,rr=9+k*13;
    ctx.save();ctx.globalAlpha=1-k*0.8;
@@ -15203,7 +15208,7 @@ function updateHUD(){
      :demonHiHtml(followers[0].d.no,"height:56px;width:"+Math.round(56*DEMON_HI_W[followers[0].d.no-1]/188)+"px;max-width:96px;margin-right:6px"))+
      '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
      (demonForm?" <span style='color:#f5d76e'>(악마 현현 중 — 내가 본체 · 마기 "+Math.floor(magi)+")</span>"
-       :demonSummonT>0?" <span style='color:#f5d76e'>(소환 중 "+Math.ceil(demonSummonT)+"초)</span>":" <span style='color:#b9bee8'>(오라만 보임 · R 소환)</span>")+
+       :demonAlways()?" <span style='color:#f5d76e'>(늘 곁에 있음)</span>":demonSummonT>0?" <span style='color:#f5d76e'>(소환 중 "+Math.ceil(demonSummonT)+"초)</span>":" <span style='color:#b9bee8'>(오라만 보임 · R 소환)</span>")+
      "<br><span style='color:#b9bee8'>특징: "+followers[0].d.skill+"</span>"+
      "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬1 버튼":"1")+"</b></span> "+skillLabel(followers[0].d,1)+
      "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"2")+"</b></span> "+skillLabel(followers[0].d,2)+
@@ -15215,7 +15220,7 @@ function updateHUD(){
  const dtTxt=dtFull||(followers.length
    ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
      '<span style="color:'+followers[0].d.g.color+'">'+followers[0].d.name+"</span>"+
-     (demonForm?" <span style='color:#f5d76e'>현현 "+Math.floor(magi)+"</span>":demonSummonT>0?" <span style='color:#f5d76e'>"+Math.ceil(demonSummonT)+"초</span>":"")+
+     (demonForm?" <span style='color:#f5d76e'>현현 "+Math.floor(magi)+"</span>":demonSummonT>0&&!demonAlways()?" <span style='color:#f5d76e'>"+Math.ceil(demonSummonT)+"초</span>":"")+
      " <span style='color:#b9bee8'>▾</span>"
    :"계약한 악마 없음");
  dt.classList.toggle("mini",!dtFull);
@@ -16552,7 +16557,7 @@ function drawLiftRide(r){
  if(r.phase==="closing"){const t=clamp(r.t/.75,0,1);py=dy+(cy-dy)*t;mv=t<1;}
  else if(r.phase==="opening"){const t=clamp((r.t-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;}
  const z=1/BLOCK,man=(x,y,f)=>{ctx.save();ctx.translate(x,y);ctx.scale(z,z);f();ctx.restore();};
- if(followers.length&&demonSummonT>0&&!demonForm)man(M-62,py-8,()=>drawDemonImg(ctx,0,0,followers[0].d,0,face,timeNow*2,followers[0]));
+ if(followers.length&&demonOut()&&!demonForm)man(M-62,py-8,()=>drawDemonImg(ctx,0,0,followers[0].d,0,face,timeNow*2,followers[0]));
  if(thrall&&!thrall.dead&&!thrallStowed&&!thrallJob)man(M+44,py-4,()=>drawHuman(thrall,0,0,face,timeNow*10,mv,0,0));
  man(M,py,()=>{pxEllipse(ctx,0,2,18,6,"rgba(20,10,10,.35)",BLOCK);drawPlayerSprite(0,0,face,timeNow*10,mv,0,0);});
  ctx.restore();
@@ -20365,7 +20370,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p8";
+const BUILD="20261226-p9";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
