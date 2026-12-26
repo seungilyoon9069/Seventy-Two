@@ -42,6 +42,19 @@ button{font-family:inherit;cursor:pointer}
 #magiBar.formOn{box-shadow:0 0 0 2px #c084fc,0 0 14px rgba(192,132,252,.8)}
 .skillSlot.formSlot{background:linear-gradient(180deg,rgba(43,16,84,.92),rgba(16,8,34,.94));color:#e9d5ff}
 .skillSlot.uniqueSlot{background:linear-gradient(180deg,rgba(92,66,8,.94),rgba(38,26,4,.95));color:#ffe9a8}
+/* 회복 칸: 폰은 오른쪽 가장자리 세로 줄(가로 화면은 버튼 왼쪽), PC는 스킬 옆 */
+.hs{position:relative;flex:0 0 auto;width:42px;height:42px;padding:0;border:2px solid rgba(0,0,0,.65);border-radius:9px;background:rgba(12,40,26,.62);box-shadow:0 0 0 1px rgba(134,239,172,.55);color:#fff;touch-action:none;pointer-events:auto;cursor:pointer;font-family:inherit}
+.hsIn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.itPic{display:inline-block;width:32px;height:32px;background:url(assets/item-drinks-1.png) 0 0/600% 100% no-repeat;image-rendering:pixelated}.itEmo{font-style:normal;font-size:22px;line-height:1}
+.hs u{position:absolute;right:2px;bottom:0;font-size:11px;font-weight:bold;text-decoration:none;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000}
+.hs em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:bold;background:rgba(0,0,0,.6);border-radius:7px}
+.hs.off{opacity:.45}.hs.empty{opacity:.5}.hsPlus{font-size:20px;color:#bbf7d0}.hs:active{filter:brightness(1.3)}
+.hsKey{position:absolute;left:2px;top:0;font-size:11px;font-weight:bold;color:#ffd60a;text-shadow:1px 1px 0 #000;pointer-events:none}
+.hsPc{width:46px;height:46px;align-self:center}
+.hs.low{animation:healPulse .55s ease-in-out infinite alternate}@keyframes healPulse{to{box-shadow:0 0 0 2px #fff,0 0 12px rgba(74,222,128,.9)}}
+@media(prefers-reduced-motion:reduce){.hs.low{animation:none;outline:2px solid #fff}}
+.bagIc{flex:0 0 34px;display:flex;align-items:center;justify-content:center;margin-right:6px}
+.hsPick{display:flex;gap:3px;margin-right:5px}#uiCard .hsPick button{min-width:0;width:30px;padding:8px 0}#uiCard .hsPick button.on{background:#ffd60a;color:#111}
 .skillSlot.formSlot .key{background:#2a1650;color:#f5d76e;border-color:#f5d76e}
 .skillSlot.formSlot.ready{animation:formPulse .6s ease-in-out infinite alternate}
 .skillSlot.formSlot.on{background:linear-gradient(180deg,#5b21b6,#2a1650);color:#fff;box-shadow:0 0 0 2px #f5d76e,0 0 18px rgba(124,58,237,.75)}
@@ -711,9 +724,12 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  #btnSkill2{right:112px;bottom:56px;width:44px;height:44px}
  #btnSkill3{right:58px;bottom:114px;width:42px;height:42px}
  #btnSkill4{right:106px;bottom:106px;width:42px;height:42px}
+ .hs{position:absolute;right:0;width:40px;height:40px}#hs0{bottom:264px}#hs1{bottom:220px}#hs2{bottom:176px}
  #btnSkill5{right:8px;bottom:127px;width:42px;height:42px;background:#7a5a08;font-size:10px}
  #btnSkill,#btnSkill2,#btnSkill3,#btnSkill4{font-size:10px}
  #prompt{bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(pointer:coarse) and (max-height:520px){.hs{bottom:4px!important}#hs0{right:274px}#hs1{right:230px}#hs2{right:186px}
 }
 @media(max-width:760px){
  #objective{max-width:46vw;font-size:10.5px;line-height:1.4;padding:5px 27px 5px 8px}
@@ -955,13 +971,16 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1~4 · <b>악마 현현</b> 5 · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>장착품</b> I</div>
+  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1~4 · <b>악마 현현</b> 5 · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>회복 칸</b> 7·8·9 · <b>자동 회복</b> Q · <b>가방</b> I</div>
   <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (1)"><span class="key">1</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (2)"><span class="key">2</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (3)"><span class="key">3</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (4)"><span class="key">4</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (5)"><span class="key">5</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot uniqueSlot" id="slot5" style="display:none" aria-label="고유 스킬 발사 (6)"><span class="key">6</span><b>고유 스킬</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="hs hsPc" id="hsPc0"><span class="hsIn"></span><span class="hsKey">7</span></button>
+  <button type="button" class="hs hsPc" id="hsPc1"><span class="hsIn"></span><span class="hsKey">8</span></button>
+  <button type="button" class="hs hsPc" id="hsPc2"><span class="hsIn"></span><span class="hsKey">9</span></button>
 </div>
 <button id="prompt" type="button" aria-label="상호작용"></button>
 <div id="toast" class="panel"></div>
@@ -995,6 +1014,9 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <button class="tbtn" id="btnSkill2"><span class="skName">스킬2</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill3"><span class="skName">스킬3</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill4"><span class="skName">스킬4</span><span class="skCd"></span></button>
+    <button class="hs" id="hs0" type="button"><span class="hsIn"></span></button>
+    <button class="hs" id="hs1" type="button"><span class="hsIn"></span></button>
+    <button class="hs" id="hs2" type="button"><span class="hsIn"></span></button>
     <button class="tbtn" id="btnSkill5" style="display:none"><span class="skName">고유</span><span class="skCd"></span></button>
   </div>
 </div>
@@ -1042,6 +1064,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>😈 악마의 접근</b> — 악마는 <b>사람이나 물건에 깃들어</b> 말을 걸어온다(미니맵 보라 점). <b>5레벨마다</b>, 그리고 <b>3·10·20·35명…</b>을 죽일 때마다 악마가 직접 찾아온다. 계약할지 말지는 내가 정한다. 레벨 25에는 루시퍼, 10명을 죽이면 사탄이 온다.<br>
     악마는 마법진에도 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
     <b>🎯 이 게임의 목표</b> — 힘·돈·동료를 키워 서울시장을 무너뜨리고 <b>서울의 주인</b>이 되는 것. 이름 없는 시민 → 동네 해결사 → 악마의 계약자 → 서울의 실력자 → 세력의 동료 → 서울의 주인, 다섯 번 올라간다. 단계마다 할 일과 보상이 메뉴 📖 스토리·퀘스트에 나온다.<br>
+    <b>🩹 회복 칸</b> — 가방에서 1·2·3을 눌러 등록해 두면 화면의 칸을 눌러 바로 먹는다 (PC는 7·8·9, Q는 알아서 골라 먹기). 칸을 길게 누르면 바꾼다. 💊 약은 바로, 🥤 음료는 2초, 🍴 음식은 4초에 걸쳐 회복하고, 회복량은 최대 체력에 맞춰 커진다. 약은 10초, 나머지는 5초 뒤 다시 쓸 수 있다.<br>
     <b>📖 스토리·퀘스트</b> — 1번 스토리 「검은 명부」는 화면 왼쪽 위 안내를 따라간다. 이름이 적히면 영혼이 묶이는 책을 쫓아 최종 보스 서울시장까지 간다. <b>시즌 2 「세 개의 깃발」</b>은 메뉴 📖 스토리·퀘스트에서 언제든 시작한다. 한강파·경찰·군부대 가운데 한 편을 골라 함께 싸우고, 편마다 결말과 보상이 다르다. 2번 퀘스트는 사람에게 말을 걸어 <b>도울 일 있나요?</b>로 받는다.<br>
     <b>📇 이름</b> — 시민도 경찰도 모두 진짜 이름이 있지만 처음에는 보이지 않는다. 직접 묻거나 소문을 들어 알아내면 머리 위에 뜬다. 악마 계약자의 이름도 마찬가지다.<br>
     <b>🖋 사망 선고</b>(메피스토펠레스) — 진짜 이름과 사고 사유를 적으면 그대로 죽는다. 사유가 없으면 심장마비. <b>🌅 영면에서 깨우기</b>(벨페고르) — 최근에 죽은 사람을 되살린다. 두 악마는 레벨 30과 35에 찾아온다.<br>
@@ -3226,7 +3249,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();garage=[];inv={};inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
  wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
@@ -12902,7 +12925,7 @@ function nearestInteract(){
    if(f.type==="subway"&&d<104)return{label:"E "+f.name+" — 지하철 타러 들어가기",x:cx,y:cy,fn:()=>enterStation(f)};
    if(f.type==="bus"&&d<96)return{label:"E 🚌 버스 타기 — 노선·정류장 선택 (1,500원)",x:cx,y:cy,
      fn:()=>openBusPanel(f)};
-   if(f.type==="stall"&&d<104)return{label:"E "+f.name+" "+f.price.toLocaleString()+"원"+(f.kind==="flower"?" (마력 회복)":" (체력+"+f.heal+")")+
+   if(f.type==="stall"&&d<104)return{label:"E "+f.name+" "+f.price.toLocaleString()+"원"+(f.kind==="flower"?" (마력 회복)":" (체력+"+healAmt(f.heal)+")")+
      ((gameHour()>=8&&gameHour()<23)?"":" · 영업 종료 (8~23시)"),x:cx,y:cy,fn:()=>{
      if(!(gameHour()>=8&&gameHour()<23)){
        toast("🔒 <b>"+f.name+"</b>은(는) 영업이 끝났다 (8~23시)<br>편의점은 24시간 열려 있다",4200);return;}
@@ -12927,7 +12950,7 @@ function nearestInteract(){
  return null;
 }
 function eat(price,heal,name,item){if(player.money<price){toast("돈이 부족하다");return;}
- player.money-=price;player.hp=Math.min(player.maxhp,player.hp+heal);player.mp=Math.min(player.maxmp,player.mp+10);
+ heal=healAmt(heal);player.money-=price;player.hp=Math.min(player.maxhp,player.hp+heal);player.mp=Math.min(player.maxmp,player.mp+10);
  if(item){addItem(item,1);floater(player.x,player.y-96,"🎒 "+item+" 획득", "#ffd60a");}
  window._ate=true;sCoin();floater(player.x,player.y-80,name+" 체력+"+heal,"#4ade80");
  checkQuests();checkObjective();updateHUD();}
@@ -13903,7 +13926,7 @@ function update(dt){
      toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감");updateHUD();saveGame(true);}}
  player.attackT=Math.max(0,player.attackT-dt);player.hurtT=Math.max(0,player.hurtT-dt);
  player.comboT-=dt;player.blink-=dt;if(player.blink<-0.14)player.blink=rand(2.2,4.6);
- player.mp=Math.min(player.maxmp,player.mp+dt*(demonForm?7:2.4));
+ player.mp=Math.min(player.maxmp,player.mp+dt*(demonForm?7:2.4));tickHeal(dt);
  if(!player.dead&&player.hurtT<=0&&player.hp<player.maxhp)
    player.hp=Math.min(player.maxhp,player.hp+dt*(demonForm?9:3)); /* 체력 자연 회복 (현현 중엔 본체라 빠르다) */
  /* 수배 감소: 경찰 시야 밖에서 안 들키면 별이 하나씩 줄고, 숨으면 더 빠르다 */
@@ -16579,7 +16602,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>공격</b> 공격 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> WASD/방향키/마우스 오른쪽 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> WASD/방향키/마우스 오른쪽 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>고유 스킬</b> 6 · <b>회복 칸</b> 7·8·9 · <b>자동 회복</b> Q · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -16655,11 +16678,13 @@ addEventListener("keydown",e=>{
    if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true);
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
  if(k==="r")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
+ if(k==="7"||k==="8"||k==="9")useSlot(+k-7); /* 회복 칸 */
+ if(k==="q")quickHeal(); /* 회복 아이템 바로 쓰기 */
  if(k==="5")toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
  if(k==="e"&&window._inter)window._inter.fn();
  if(k==="tab")toggleCodex();
  if(k==="k"){if($("uiPanel").style.display==="flex")closePanel();else openMyCars();} /* 차키: 내 차 찾기 */
- if(k==="i"||k==="b"){if($("uiPanel").style.display==="flex")closePanel();else openItemWindow();} /* 아이템창은 언제든 */
+ if(k==="i"||k==="b"){if($("uiPanel").style.display==="flex")closePanel();else openInventory();} /* 아이템창은 언제든 */
 });
 addEventListener("keyup",e=>{const k=physKey(e);keyReleased[k]=true;
  if(performance.now()>=(keyHold[k]||0))keys[k]=false;
@@ -16884,6 +16909,14 @@ bindSkillBtn("slot3",3);
 bindSkillBtn("slot4",4);
 bindBtn("btnForm",()=>toggleDemonForm());
 bindBtn("slotForm",()=>toggleDemonForm());
+
+for(let i=0;i<3;i++)for(const id of ["hs"+i,"hsPc"+i]){const b=$(id);let t=0; /* 톡 누르면 쓰고, 길게(또는 오른쪽 클릭) 누르면 바꾼다 */
+ const end=()=>{clearTimeout(t);t=0;};
+ b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(e.button)return;end();t=setTimeout(()=>{t=0;if(mode==="play"&&!player.dead)openInventory(i);},480);});
+ b.addEventListener("pointerup",e=>{e.stopPropagation();if(t){end();useSlot(i);}});
+ b.addEventListener("pointercancel",end);b.addEventListener("pointerleave",end);
+ b.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();if(id.includes("Pc")&&mode==="play"&&!player.dead)openInventory(i);});
+ b.addEventListener("click",e=>{if(e.detail===0)useSlot(i);});}
 bindBtn("btnAct",()=>{if(window._inter)window._inter.fn();});
 bindBtn("btnDash",()=>btnHeld.dash=true,()=>btnHeld.dash=false);
 /* ================= 도감 ================= */
@@ -16991,33 +17024,89 @@ const ITEM_DEFS={
  "삼각김밥":{heal:25},"컵라면":{heal:30},"음료":{heal:18,mp:10},"도시락":{heal:45},
  "초콜릿":{heal:8,st:45},"상비약":{heal:42},"비타민":{heal:15,st:30},"떡볶이":{heal:32},
  "붕어빵":{heal:20},"꽃다발":{mp:60},"한상차림":{heal:58},"국밥":{heal:52},"버거세트":{heal:46},
- "커피":{mp:22,st:32},"케이크":{heal:30,mp:10},"디저트":{heal:28},"선크림":{st:22},"립밤":{mp:12},
- "소설책":{exp:18},"만화책":{exp:12},"티셔츠":{st:26},"운동화":{st:36},"기념품":{exp:9},
+ "커피":{heal:16,mp:22,st:32},"생수":{heal:15},"오렌지주스":{heal:26},"에너지드링크":{heal:18,st:60},"우유":{heal:24},"케이크":{heal:30,mp:10},"디저트":{heal:28},"선크림":{st:22},"립밤":{mp:12},
+ "구급상자":{heal:100},"소설책":{exp:18},"만화책":{exp:12},"티셔츠":{st:26},"운동화":{st:36},"기념품":{exp:9},
  "우산":{st:16},"냉장고 반찬":{heal:26},"과일":{heal:16},"한약":{heal:36,mp:14},"향수":{mp:18}
 };
 function itemDef(n){return ITEM_DEFS[n]||{heal:24};}
+/* ===== 회복 아이템 =====
+   회복량은 최대 체력에 맞춰 커진다. 약은 바로, 음료는 2초, 음식은 4초에 걸쳐 회복한다.
+   회복 칸 3개에 등록해 두고 누르면 바로 쓴다 (PC 7·8·9). Q는 다친 만큼 알맞은 것을 알아서 고른다 */
+const MEDS={"상비약":1,"한약":1,"구급상자":1};
+const DRINKS={"생수":0,"음료":1,"오렌지주스":2,"에너지드링크":3,"커피":4,"우유":5}; /* item-drinks 그림 순서 */
+const ITEM_EMO={"상비약":"💊","한약":"🍵","구급상자":"🧰","비타민":"💊","삼각김밥":"🍙","컵라면":"🍜","도시락":"🍱","초콜릿":"🍫","떡볶이":"🍢","붕어빵":"🐟","한상차림":"🍚","국밥":"🍲",
+ "버거세트":"🍔","케이크":"🍰","디저트":"🍮","과일":"🍎","냉장고 반찬":"🥗","꽃다발":"💐"};
+const itemIcon=n=>DRINKS[n]!==undefined?'<i class="itPic" style="background-position:'+DRINKS[n]*20+'% 0"></i>':'<i class="itEmo">'+(ITEM_EMO[n]||"🎁")+'</i>';
+const healSec=n=>MEDS[n]?0:DRINKS[n]!==undefined?2:4;
+let healSlots=null,healCd=0,healCdMax=1,healOver=[],healBtnT=0;
+const healAmt=h=>Math.max(h,Math.round(player.maxhp*h*.006));
+function resetHeal(){healSlots=null;healCd=0;healCdMax=1;healOver=[];}
+const slotOk=n=>{const d=ITEM_DEFS[n];return !!d&&(d.heal>=15||d.mp>=20||d.st>=30&&!/운동화/.test(n));};
+function healItems(){return Object.keys(inv).filter(n=>inv[n]>0&&itemDef(n).heal>=15);}
+function getSlots(){ /* 처음에는 가진 회복 아이템으로 채운다 */
+ if(!healSlots){healSlots=healItems().filter(slotOk).sort((a,b)=>(MEDS[b]||0)-(MEDS[a]||0)||itemDef(b).heal-itemDef(a).heal).slice(0,3);while(healSlots.length<3)healSlots.push(null);}
+ return healSlots;}
+function slotFill(n){if(!healSlots||healSlots.includes(n)||!slotOk(n)||!(ITEM_DEFS[n].heal>=15))return;const i=healSlots.indexOf(null);if(i>=0)healSlots[i]=n;}
+function setSlot(i,n){const s=getSlots(),old=s.indexOf(n);if(old===i)s[i]=null;else{if(old>=0)s[old]=s[i];s[i]=n;}healHud();saveGame(true);}
+function useSlot(i){
+ if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex")return;
+ const n=getSlots()[i];
+ if(!n){openInventory(i);return;}
+ if(!inv[n]){toast("<b>"+n+"</b>이(가) 다 떨어졌다<br>"+(isTouch()?"칸을 길게 누르면":"칸을 오른쪽 클릭하면")+" 다른 것으로 바꾼다",2200);return;}
+ useItem(n,true);}
+function pickHeal(){ /* 칸에 등록한 것부터 본다. 모자란 만큼 채우는 가장 작은 것, 위급하면 약부터 */
+ let l=getSlots().filter(n=>n&&inv[n]>0&&itemDef(n).heal>=15);if(!l.length)l=healItems();if(!l.length)return null;const miss=player.maxhp-player.hp;
+ if(player.hp<player.maxhp*.35){const m=l.filter(n=>MEDS[n]);if(m.length)l=m;}
+ l.sort((a,b)=>itemDef(a).heal-itemDef(b).heal);return l.find(n=>healAmt(itemDef(n).heal)>=miss)||l[l.length-1];}
+function quickHeal(){
+ if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex")return;
+ const n=pickHeal();
+ if(!n){toast("🩹 <b>회복 아이템이 없다</b><br>약국의 상비약·구급상자나 편의점 음료·도시락을 사 두자",3000);return;}
+ useItem(n,true);}
+function tickHeal(dt){
+ healCd=Math.max(0,healCd-dt);
+ if(healOver.length){if(player.dead){healOver=[];return;}
+  healOver=healOver.filter(o=>{const k=Math.min(o.left,o.amt/o.sec*dt);o.left-=k;player.hp=Math.min(player.maxhp,player.hp+k);return o.left>.01&&player.hp<player.maxhp;});}
+ healBtnT-=dt;if(healBtnT<=0){healBtnT=.2;healHud();}}
+function healHud(){
+ const low=!player.dead&&player.hp<player.maxhp*.35&&healCd<=0;
+ getSlots().forEach((n,i)=>{const c=n&&inv[n]||0,cd=n&&itemDef(n).heal?Math.ceil(healCd):0,lw=low&&c>0&&itemDef(n).heal>=15,key=n+"|"+c+"|"+cd+"|"+lw;
+  for(const b of [$("hs"+i),$("hsPc"+i)]){if(b._k===key)continue;b._k=key;
+   b.querySelector(".hsIn").innerHTML=n?itemIcon(n)+'<u>'+c+'</u>'+(cd?'<em>'+cd+'</em>':""):'<span class="hsPlus">+</span>';
+   b.setAttribute("aria-label","회복 칸 "+(i+1)+" "+(n?n+" "+c+"개":"비어 있음"));b.title=n?n+" · "+effectText(n):"눌러서 등록";
+   b.classList.toggle("off",!!n&&!c);b.classList.toggle("empty",!n);b.classList.toggle("low",lw);}});}
 function effectText(n){const d=itemDef(n),parts=[];
- if(d.heal)parts.push("체력+"+d.heal);if(d.mp)parts.push("마력+"+d.mp);
+ if(d.heal)parts.push("체력+"+healAmt(d.heal)+(healSec(n)?" ("+healSec(n)+"초)":" 바로"));if(d.mp)parts.push("마력+"+d.mp);
  if(d.st)parts.push("기력+"+d.st);if(d.exp)parts.push("경험치+"+d.exp);
  return parts.join(" · ")||"소장용";}
-function addItem(name,n){inv[name]=(inv[name]||0)+(n||1);items.add(name);}
-function useItem(name){
+function addItem(name,n){inv[name]=(inv[name]||0)+(n||1);items.add(name);slotFill(name);}
+function useItem(name,quick){
  if(!inv[name])return;
- const d=itemDef(name);
+ const d=itemDef(name),med=!!MEDS[name];
+ if(d.heal){
+  if(healCd>0){toast("🩹 아직 먹을 수 없다 ("+Math.ceil(healCd)+"초)",1400);return;}
+  if(player.hp>=player.maxhp-.5&&!(d.mp&&player.mp<player.maxmp-1)&&!(d.st&&player.st<99)){toast("💚 체력이 이미 가득하다. 아껴 두자",1600);return;}}
  inv[name]--;if(inv[name]<=0){delete inv[name];items.delete(name);}
- if(d.heal)player.hp=Math.min(player.maxhp,player.hp+d.heal);
+ if(d.heal){const h=healAmt(d.heal);healCd=healCdMax=med?10:5;
+  if(med){player.hp=Math.min(player.maxhp,player.hp+h);burst(player.x,player.y-34,"#4ade80",26,190);}else healOver.push({amt:h,left:h,sec:healSec(name)});}
  if(d.mp)player.mp=Math.min(player.maxmp,player.mp+d.mp);
  if(d.st)player.st=clamp(player.st+d.st,0,100);
- floater(player.x,player.y-84,"🎒 "+name+" 사용 · "+effectText(name),"#4ade80");
- beep(740,.12,"triangle",.05);window._ate=true;
+ floater(player.x,player.y-92,(d.heal?(med?"💊 ":DRINKS[name]!==undefined?"🥤 ":"🍴 "):"🎒 ")+name+" · "+effectText(name),"#4ade80");
+ beep(med?880:740,.12,"triangle",.05);window._ate=true;
  if(d.exp)gainExp(d.exp);
- checkQuests();checkObjective();updateHUD();saveGame(false);openInventory();
+ checkQuests();checkObjective();updateHUD();saveGame(false);if(!quick)openInventory();
 }
 function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(); /* 옛 패널 캔버스·그림부터 비운다 */
  $("uiCard").classList.remove("clothMode");
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"회복 아이템 새 방식",items:[
+  "화면에 회복 칸 3개가 생겼다. 가방에서 등록해 두면 가방을 열지 않고 칸만 눌러 바로 먹는다 (PC는 7·8·9).",
+  "칸을 길게 누르면 다른 것으로 바꾼다. PC에서 Q를 누르면 다친 만큼 알맞은 것을 알아서 먹는다.",
+  "생수·음료·오렌지주스·에너지드링크·커피·우유가 새 그림으로 나온다. 편의점과 카페에서 판다.",
+  "회복량이 최대 체력에 맞춰 커진다. 약은 바로, 음료는 2초, 음식은 4초에 걸쳐 회복한다. 체력이 가득하면 쓰지 않는다.",
+  "약국에서 구급상자를 팔고, 가게에서 5개씩 살 수 있다. 새로 시작하면 상비약 3개와 도시락 2개를 갖고 시작한다."]},
  {date:"2026-12-26",title:"시즌 2 「세 개의 깃발」",items:[
   "한강파 · 시장과 경찰 · 악마 계약자 · 군부대 · 연쇄 살인마가 얽힌 새 이야기 5장. 메뉴 📖 스토리·퀘스트에서 바로 시작한다.",
   "마지막에 한강파 · 경찰 · 군부대 가운데 한 편을 고르고, 그 편과 함께 싸운다. 결말 세 가지와 보상이 다르다.",
@@ -17301,15 +17390,26 @@ function closePanel(){$("uiPanel").style.display="none";$("uiPanel").classList.r
   card.querySelectorAll("canvas").forEach(cv=>{cv.width=0;cv.height=0;});
   card.querySelectorAll("img").forEach(im=>im.removeAttribute("src"));
   card.innerHTML="";}}
-function openInventory(){
- const names=Object.keys(inv);
- openPanel('<h2>🎒 가방</h2><div class="sk">💰 '+player.money.toLocaleString()+'원 · 🚿 청결 '+Math.round(player.clean||0)+'/100 · 물건을 눌러 먹거나 사용할 수 있다</div>'+
-  (names.length?names.map(n=>'<div class="shopRow"><div class="grow"><div class="nm">'+n+' × '+inv[n]+
-    '</div><div class="ds">'+effectText(n)+'</div></div><button data-use="'+n+'">먹기·사용</button></div>').join("")
-   :'<div class="quest" style="background:rgba(0,0,0,.4);border:2px solid #454b7d;padding:14px;margin:14px 0">가방이 비었다.<br>편의점·가게·음식점에 들어가서 물건을 사보자.</div>')+
+function openInventory(slot){
+ const pickMode=slot===0||slot>0,sl=getSlots();
+ const card=$("uiCard"),top=$("uiPanel").style.display==="flex"&&card.querySelector("[data-use]")?card.scrollTop:0;
+ const names=Object.keys(inv).filter(n=>inv[n]>0),hl=names.filter(n=>itemDef(n).heal>=15).sort((a,b)=>itemDef(b).heal-itemDef(a).heal),et=names.filter(n=>!hl.includes(n));
+ const row=(n,h)=>'<div class="shopRow"><span class="bagIc">'+itemIcon(n)+'</span><div class="grow"><div class="nm">'+n+' × '+inv[n]+'</div><div class="ds">'+effectText(n)+'</div></div>'+
+  (pickMode?'<button data-put="'+n+'">'+(sl[slot]===n?"빼기":"넣기")+'</button>':
+  (slotOk(n)?'<span class="hsPick">'+[0,1,2].map(i=>'<button class="'+(sl[i]===n?"on":"")+'" data-hs="'+i+'" data-n="'+n+'" aria-label="'+n+' '+(i+1)+'번 칸에 등록">'+(i+1)+'</button>').join("")+'</span>':"")+'<button data-use="'+n+'">'+(h?"먹기":"사용")+'</button>')+'</div>';
+ if(pickMode){
+  const l=names.filter(slotOk).sort((a,b)=>(itemDef(b).heal||0)-(itemDef(a).heal||0));
+  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>회복 칸 '+(slot+1)+'</h2><div class="sk">이 칸에 넣어 두고 쓸 것을 고르자.</div>'+
+   (l.map(n=>row(n,1)).join("")||'<div class="sk">넣을 것이 없다. 편의점·약국·음식점에서 사 두자.</div>'));
+  $("uiClose").onclick=closePanel;
+  document.querySelectorAll("[data-put]").forEach(b=>b.onclick=()=>{setSlot(slot,b.dataset.put);closePanel();});return;}
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎒 가방</h2><div class="sk">❤️ 체력 '+Math.ceil(player.hp)+'/'+player.maxhp+' · 💰 '+wonKo(player.money)+' · 🚿 청결 '+Math.round(player.clean||0)+'</div>'+
+  '<div class="gradeTitle" style="color:#4ade80">💚 회복</div><div class="sk" style="text-align:left">'+(isTouch()?"숫자 <b>1·2·3</b>을 누르면 화면의 회복 칸에 등록된다. 그다음부터는 칸만 누르면 바로 먹는다.":"숫자 <b>1·2·3</b>을 누르면 아래 회복 칸에 등록된다. <b>7·8·9</b> 키로 바로 먹고, <b>Q</b>는 알아서 골라 먹는다.")+'</div>'+
+  (hl.map(n=>row(n,1)).join("")||'<div class="sk">없다. 약국·편의점·음식점에서 사 두자.</div>')+
+  (et.length?'<div class="gradeTitle" style="color:#7dd3fc">🎁 그 밖의 물건</div>'+et.map(n=>row(n,0)).join(""):"")+
   '<button class="dBtn gold" id="uiItems">🕶 장착품 — 선글라스·가방 착용/해제</button>'+
-  '<button class="dBtn" id="uiWardrobe">👕 옷장 — 산 옷 갈아입기 ('+wardrobe.owned.size+'벌)</button>'+
-  '<button class="dBtn" id="uiClose">닫기</button>');
+  '<button class="dBtn" id="uiWardrobe">👕 옷장 — 산 옷 갈아입기 ('+wardrobe.owned.size+'벌)</button>');
+ card.scrollTop=top;document.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>{setSlot(+b.dataset.hs,b.dataset.n);openInventory();});
  $("uiClose").onclick=closePanel;
  $("uiWardrobe").onclick=()=>openClothingShop("wardrobe");
  $("uiItems").onclick=()=>openItemWindow();
@@ -17318,14 +17418,14 @@ function openInventory(){
 }
 function catalogFor(desc){
  const name=desc.name||"";
- if(desc.kind==="conv")return[["삼각김밥",1500],["컵라면",1800],["음료",1500],["도시락",5500],["초콜릿",1200],["상비약",5000]];
+ if(desc.kind==="conv")return[["삼각김밥",1500],["컵라면",1800],["생수",1000],["음료",1500],["우유",1800],["오렌지주스",2500],["에너지드링크",2500],["도시락",5500],["초콜릿",1200],["상비약",5000]];
  if(desc.kind==="food"){
    const base=desc.price||6000;
    const dish=/국밥/.test(name)?"국밥":/버거/.test(name)?"버거세트":/카페|커피/.test(name)?"커피":/디저트|케이크/.test(name)?"케이크":"한상차림";
-   return[[dish,base],["음료",2000],["디저트",3500],["도시락",5500]];}
+   return[[dish,base],...(dish==="커피"?[["오렌지주스",3500],["우유",2500]]:[["생수",1000]]),["음료",2000],["디저트",3500],["도시락",5500]];}
  if(/화장품/.test(name))return[["선크림",9000],["립밤",6000],["향수",24000]];
  if(/서점/.test(name))return[["소설책",14000],["만화책",9000]];
- if(/약국/.test(name))return[["상비약",5000],["비타민",8000],["한약",15000]];
+ if(/약국/.test(name))return[["상비약",5000],["한약",9000],["구급상자",25000],["비타민",8000]];
  if(/옷|패션|운동화|한복|아동복/.test(name))return[["티셔츠",19000],["운동화",59000]];
  if(/꽃/.test(name))return[["꽃다발",5000]];
  return[["기념품",8000],["우산",7000],["음료",2000],["초콜릿",1500]];
@@ -17341,24 +17441,24 @@ function openShop(selName){
   ' · “어서 오세요!”<br>💰 보유 '+player.money.toLocaleString()+
   '원 · 물건을 고르고 아래 큰 버튼으로 사자. 사면 가방에 들어간다.</div>'+
   list.map(([n,pr])=>'<button class="shopPick'+(sel&&n===sel[0]?" sel":"")+'" data-pick="'+n+'">'+
-   '<span class="grow"><span class="nm">'+n+
+   '<span class="bagIc">'+itemIcon(n)+'</span><span class="grow"><span class="nm">'+n+
    (inv[n]?' <span style="color:#ffd60a">보유 '+inv[n]+'</span>':"")+
    '</span><span class="ds" style="display:block">'+effectText(n)+'</span></span>'+
    '<span class="pr">'+pr.toLocaleString()+'원</span></button>').join("")+
   '<div class="shopBar"><button class="bagBtn" id="uiBag">🎒 가방</button>'+
   '<button class="buyBtn" id="uiBuy" '+(sel&&player.money<sel[1]?"disabled":"")+'>🛒 '+
-  (sel?sel[0]+" "+sel[1].toLocaleString()+"원 사기":"살 물건 없음")+'</button></div>');
+  (sel?sel[0]+" "+sel[1].toLocaleString()+"원 사기":"살 물건 없음")+'</button><button class="buyBtn" id="uiBuy5" style="flex:0 0 74px" '+(!sel||player.money<sel[1]*5?"disabled":"")+'>5개</button></div>');
  $("uiClose").onclick=closePanel;
  $("uiBag").onclick=openInventory;
  document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>openShop(b.dataset.pick));
- const buyBtn=$("uiBuy");
- if(buyBtn)buyBtn.onclick=()=>{
+ const buy=q=>{
    if(!sel)return;
-   const n=sel[0],pr=sel[1];
+   const n=sel[0],pr=sel[1]*q;
    if(player.money<pr){toast("돈이 부족하다");return;}
-   player.money-=pr;addItem(n,1);sCoin();window._ate=true;
-   floater(player.x,player.y-84,"🎒 "+n+" 구매!","#ffd60a");
+   player.money-=pr;addItem(n,q);sCoin();window._ate=true;
+   floater(player.x,player.y-84,"🎒 "+n+(q>1?" "+q+"개":"")+" 구매!","#ffd60a");
    checkQuests();updateHUD();saveGame(false);openShop(n);};
+ $("uiBuy").onclick=()=>buy(1);$("uiBuy5").onclick=()=>buy(5);
  beep(880,.1,"triangle",.05);
 }
 /* ================= 옷가게 · 옷장 화면 =================
@@ -21446,7 +21546,7 @@ function saveGame(show){
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
   wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},
   ...jobsStocksSaveData(),
-  devil:devilSave(),kills,destroyCount,story:storySave(),ate:!!window._ate,thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
+  devil:devilSave(),kills,destroyCount,story:storySave(),ate:!!window._ate,hs:getSlots(),thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
   circles:CIRCLES.map(cl=>cl.d.no),
   demonNextAt,demonSeen,
@@ -21640,7 +21740,7 @@ function applySave(d){
    .map(r=>({role:r.role,at:+r.at})); /* 새로고침해도 환생 타이머 유지 */
  processRespawns();
  storyLoad(d.story);bankLoad(d.bank);
- window._ate=!!d.ate;
+ window._ate=!!d.ate;resetHeal();if(Array.isArray(d.hs))healSlots=[0,1,2].map(i=>slotOk(d.hs[i])?d.hs[i]:null);
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
    CIRCLES.forEach((cl,i)=>cl.d=DEMONS[d.circles[i]-1]);
@@ -21804,7 +21904,7 @@ function startNewGame(){
  window._saveOverwriteOk=true; /* 확인을 거친 명시적 새 시작만 덮어쓰기 허용 */
  const ni=$("nameInput");
  playerName=ni?ni.value.trim().slice(0,12):"";
- resetWorld();indoorZoom=false;resize();
+ resetWorld();indoorZoom=false;resize();addItem("상비약",3);addItem("도시락",2);
  if(MY_GAME){ /* 내 게임은 루시퍼와 함께 시작한다 (공개용은 악마 없이) */
   greaterContract="lucifer";greaterSeen.add("lucifer");
   followers=[{d:devilById("lucifer"),x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];}
@@ -22109,7 +22209,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-48";
+const BUILD="20261226-49";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
