@@ -1335,7 +1335,10 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/변기/.test(label))return"변기";
  if(/욕조/.test(label))return"목욕";
  if(/전망/.test(label))return"전망 보기";
- if(/테라스/.test(label))return"테라스";
+ if(/밥·놀이/.test(label))return"돌보기";
+ if(/한 잔/.test(label))return"마시기";
+ if(/게임 한 판/.test(label))return"게임하기";
+ if(/테라스/.test(label)&&!/앉기/.test(label))return"테라스";
  if(/TV/.test(label))return"TV";
  if(/근무하기|알바/.test(label))return"알바";
  if(/불 끄기/.test(label))return"물 뿌리기";
@@ -1352,6 +1355,8 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/벤치/.test(label))return"앉기";
  if(/쓰레기통/.test(label))return"뒤지기";
  if(/지상/.test(label))return"나가기";
+ const s=label.replace(/\([^)]*\)/g,""),m=s.match(/[가-힣]{1,4}기(?![가-힣])/g); /* 하는 일을 그대로 적는다: 마시기·고르기·보기 */
+ if(m){const w=m[m.length-1];return w==="기기"?"상호작용":w;}
  return"상호작용";}
 const rand=(a,b)=>a+Math.random()*(b-a), irand=(a,b)=>Math.floor(rand(a,b+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -16881,7 +16886,7 @@ function render(){
  ctx.globalAlpha=1;
  /* 상호작용 대상 표시: 발밑 고리 + 머리 위 터치 말풍선 (말풍선 자체를 눌러도 된다) */
  const interNow=window._inter;
- if(interNow&&interNow.x!==undefined&&!arresting&&mode==="play"){
+ if(interNow&&!interNow.quiet&&interNow.x!==undefined&&!arresting&&mode==="play"){
    const tx=interNow.x,ty=interNow.y;
    const ringR=24+Math.sin(timeNow*5)*3;
    if(!player.pose&&!player.inCar&&!cars.some(c=>c.x===tx&&c.y===ty))for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2; /* 차 위에는 고리를 그리지 않는다 */
@@ -17739,7 +17744,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 집 버튼 옆에 작은 내려가기 버튼이 떠 있어 어디서든 바로 내려간다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
+ {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 집 버튼 옆에 작은 내려가기 버튼이 떠 있어 어디서든 바로 내려간다.","큰 노란 버튼에 상호작용 대신 마시기·고르기처럼 실제로 하는 일이 적힌다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
  {date:"2026-12-27",title:"🎄 크리스마스 이벤트: 루돌프카와 루돌프 펫",items:["펫 가게(작은 동물)에 최고 등급 펫 루돌프가 왔다. 1,500만 원이고, 무는 힘이 가장 세며 능력이 다섯 가지다.","모든 플레이어에게 루돌프카를 선물한다. 가장 빠르고, 절대 부서지지 않으며, 수리비도 없다.","지붕이 없는 썰매라 운전하는 내 모습이 보이고, 달리면 눈가루가 날린다. 메뉴의 내 차에서 찾거나 부를 수 있다.","쫓아오는 경찰차 속도를 조금 줄였다. 일반 승용차보다 살짝 빠른 정도다.","옥상에서는 화면에 내려가기 버튼이 늘 떠 있어 어디서든 바로 내려간다."]},
  {date:"2026-12-27",title:"골든캐슬 9층 새 펜트하우스",items:["골든캐슬 9층이 완전히 새 집이 됐다. 침실 둘, 옷방, 욕실, 큰 주방, 그랜드 피아노가 있는 거실, 모닥불 테라스와 수영장까지 걸어 다닐 수 있다.","길을 넓히고 막힌 곳을 텄다. 침대·의자·소파도 캐릭터에 맞는 크기다.","부가티 같은 슈퍼카는 경찰차가 더는 못 따라온다. 스틱을 끝까지 안 밀어도 최고속도가 난다.","게임 시계가 한국 현실 시간과 똑같다. 자거나 알바를 해도 시계가 앞서가지 않는다. 날씨도 서울 현실 날씨 그대로다."]},
  {date:"2026-12-26",title:"경찰차 사이렌",items:["경찰차가 쫓아오면 사이렌이 울린다. 가까울수록 크게 들리고, 따돌리면 작아지다 꺼진다. 소리 버튼으로 끌 수 있다.","펫 가게에서 서로 바뀌어 있던 말티즈와 비숑 그림을 바로잡고, 말티즈 얼굴이 잘리던 것을 고쳤다.","펫 32종을 모두 사람과 같은 크기의 네모 픽셀로 다시 만들었다. 도베르만은 조금 더 커졌다."]},
@@ -19035,8 +19040,6 @@ function interiorPoints(){
    [1262,1160,0,1225,1150,48,"🍸 바 의자에 앉기","🍸 <b>옥상 바에 앉았다.</b>"],
    [535,970,Math.PI/2,535,1030,52,"🪑 텃밭 벤치에 앉기","🌱 <b>텃밭 옆에 앉았다.</b>"]].map(q=>({x:q[3]*RFK,y:q[4]*RFK,r:q[5],label:"E "+q[6],fn:()=>{
     sitPose(q[0]*RFK,q[1]*RFK,q[2],q[3]*RFK,q[4]*RFK,"옥상에 앉았다");player.mp=Math.min(player.maxmp,player.mp+16);toast(q[7]+" · 움직이면 일어난다",3600);updateHUD();saveGame(false);}})),
-  {x:1012*RFK,y:690*RFK,r:58,label:"E 🌉 난간에서 한강 보기",fn:()=>{player.face=-Math.PI/2;player._dir="back";
-    toast(isNight()?"🌉 <b>한강 다리에 불빛이 흐른다.</b> 유람선도 지나간다":"🌉 <b>한강이 반짝인다.</b> 유람선이 지나간다",4600);player.mp=Math.min(player.maxmp,player.mp+10);updateHUD();}},
   {x:1370*RFK,y:1200*RFK,r:60,label:"E 🍹 옥상 바에서 한 잔 마시기",fn:()=>{player.hp=Math.min(player.maxhp,player.hp+30);player.mp=Math.min(player.maxmp,player.mp+20);floater(player.x,player.y-92,"🍹 시원하다!","#7dd3fc");updateHUD();}}];
  if(k==="home"&&isPenthouse(inInterior)){
   const P=(x,y,r,label,fn)=>({x:hX(x),y:hX(y),r:hX(r),label,fn});
@@ -19220,7 +19223,7 @@ function interiorInteract(){
  pts.forEach(pt=>{const d=Math.hypot(pt.x-player.x,pt.y-player.y);
    if(d<pt.r&&d<bd){bd=d;best=pt;}});
  if(best)return{label:best.label,x:best.x,y:best.y,fn:best.fn};
- if(inInterior.roof)return{label:"E 🪜 집 안으로 내려가기",x:player.x,y:player.y,fn:()=>goRoof(false)}; /* 옥상 어디서든 */
+ if(inInterior.roof)return{label:"E 🪜 집 안으로 내려가기",quiet:true,x:player.x,y:player.y,fn:()=>goRoof(false)}; /* 옥상 어디서든 */
  if(player.y>644&&!roomMap()){
    /* 위층에서는 바로 밖으로 못 나간다. 엘베/계단으로 1층까지 내려가야 한다. */
    if((inInterior.floor||1)>1)
@@ -22802,7 +22805,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-60";
+const BUILD="20261227-61";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

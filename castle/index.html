@@ -1335,7 +1335,10 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/변기/.test(label))return"변기";
  if(/욕조/.test(label))return"목욕";
  if(/전망/.test(label))return"전망 보기";
- if(/테라스/.test(label))return"테라스";
+ if(/밥·놀이/.test(label))return"돌보기";
+ if(/한 잔/.test(label))return"마시기";
+ if(/게임 한 판/.test(label))return"게임하기";
+ if(/테라스/.test(label)&&!/앉기/.test(label))return"테라스";
  if(/TV/.test(label))return"TV";
  if(/근무하기|알바/.test(label))return"알바";
  if(/불 끄기/.test(label))return"물 뿌리기";
@@ -1352,6 +1355,8 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/벤치/.test(label))return"앉기";
  if(/쓰레기통/.test(label))return"뒤지기";
  if(/지상/.test(label))return"나가기";
+ const s=label.replace(/\([^)]*\)/g,""),m=s.match(/[가-힣]{1,4}기(?![가-힣])/g); /* 하는 일을 그대로 적는다: 마시기·고르기·보기 */
+ if(m){const w=m[m.length-1];return w==="기기"?"상호작용":w;}
  return"상호작용";}
 const rand=(a,b)=>a+Math.random()*(b-a), irand=(a,b)=>Math.floor(rand(a,b+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -16877,7 +16882,7 @@ function render(){
  ctx.globalAlpha=1;
  /* 상호작용 대상 표시: 발밑 고리 + 머리 위 터치 말풍선 (말풍선 자체를 눌러도 된다) */
  const interNow=window._inter;
- if(interNow&&interNow.x!==undefined&&!arresting&&mode==="play"){
+ if(interNow&&!interNow.quiet&&interNow.x!==undefined&&!arresting&&mode==="play"){
    const tx=interNow.x,ty=interNow.y;
    const ringR=24+Math.sin(timeNow*5)*3;
    if(!player.pose&&!player.inCar&&!cars.some(c=>c.x===tx&&c.y===ty))for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2; /* 차 위에는 고리를 그리지 않는다 */
@@ -18719,8 +18724,6 @@ function interiorPoints(){
    [1262,1160,0,1225,1150,48,"🍸 바 의자에 앉기","🍸 <b>옥상 바에 앉았다.</b>"],
    [535,970,Math.PI/2,535,1030,52,"🪑 텃밭 벤치에 앉기","🌱 <b>텃밭 옆에 앉았다.</b>"]].map(q=>({x:q[3]*RFK,y:q[4]*RFK,r:q[5],label:"E "+q[6],fn:()=>{
     sitPose(q[0]*RFK,q[1]*RFK,q[2],q[3]*RFK,q[4]*RFK,"옥상에 앉았다");player.mp=Math.min(player.maxmp,player.mp+16);toast(q[7]+" · 움직이면 일어난다",3600);updateHUD();saveGame(false);}})),
-  {x:1012*RFK,y:690*RFK,r:58,label:"E 🌉 난간에서 한강 보기",fn:()=>{player.face=-Math.PI/2;player._dir="back";
-    toast(isNight()?"🌉 <b>한강 다리에 불빛이 흐른다.</b> 유람선도 지나간다":"🌉 <b>한강이 반짝인다.</b> 유람선이 지나간다",4600);player.mp=Math.min(player.maxmp,player.mp+10);updateHUD();}},
   {x:1370*RFK,y:1200*RFK,r:60,label:"E 🍹 옥상 바에서 한 잔 마시기",fn:()=>{player.hp=Math.min(player.maxhp,player.hp+30);player.mp=Math.min(player.maxmp,player.mp+20);floater(player.x,player.y-92,"🍹 시원하다!","#7dd3fc");updateHUD();}}];
  if(k==="home"&&isPenthouse(inInterior)){
   const P=(x,y,r,label,fn)=>({x:hX(x),y:hX(y),r:hX(r),label,fn});
@@ -18904,7 +18907,7 @@ function interiorInteract(){
  pts.forEach(pt=>{const d=Math.hypot(pt.x-player.x,pt.y-player.y);
    if(d<pt.r&&d<bd){bd=d;best=pt;}});
  if(best)return{label:best.label,x:best.x,y:best.y,fn:best.fn};
- if(inInterior.roof)return{label:"E 🪜 집 안으로 내려가기",x:player.x,y:player.y,fn:()=>goRoof(false)}; /* 옥상 어디서든 */
+ if(inInterior.roof)return{label:"E 🪜 집 안으로 내려가기",quiet:true,x:player.x,y:player.y,fn:()=>goRoof(false)}; /* 옥상 어디서든 */
  if(player.y>644&&!roomMap()){
    /* 위층에서는 바로 밖으로 못 나간다. 엘베/계단으로 1층까지 내려가야 한다. */
    if((inInterior.floor||1)>1)
@@ -22485,7 +22488,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p40";
+const BUILD="20261227-p41";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
