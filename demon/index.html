@@ -204,7 +204,7 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .petTabs{display:flex;gap:6px}.petTabs .dBtn{flex:1;margin:4px 0;padding:6px 4px;min-height:44px;text-align:center}
 .petRow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}.petRow>div{flex:1;min-width:0}.petRow b{display:block}.petRow small{display:block;color:#c9cde0;font-size:13px;line-height:1.45}
 .petRow .dBtn{width:auto;flex:0 0 auto;margin:0;padding:6px 10px;min-height:44px;font-size:14px;text-align:center}.petRow .dBtn:disabled,.petTabs .dBtn:disabled{opacity:.5}
-.petTh{flex:0 0 62px;height:60px;background:url(assets/pet-shop-v1.png) no-repeat;background-size:620px 180px}
+.petTh{flex:0 0 62px;height:60px;background:url(assets/pet-shop-v2.png) no-repeat;background-size:620px 240px}
 .dBtn.gold{background:linear-gradient(90deg,#2e4a7a,#243a61);color:#fff;border-color:#7fb3d5}
 .dBtn:disabled{opacity:.45}
 /* 대화창: 초상 + 이름표 + 대사 + 선택지 */
@@ -13208,7 +13208,7 @@ function startAutoNav(pick){
  closePanel();
  const car=player.inCar||null;if(pick.who&&pick.who.homeX!==undefined||pick.who&&pick.who.rival){nvFix(pick.who);pick.x=pick.who.x;pick.y=pick.who.y+44;}
  const dest=car?nearestRoadPoint(pick.x,pick.y):{x:pick.x,y:pick.y};
- autoNav={x:dest.x,y:dest.y,name:pick.label||"목적지",car:car,t:0,
+ autoNav={goal:pick,x:dest.x,y:dest.y,name:pick.label||"목적지",car:car,t:0,
    dist0:Math.max(1,Math.hypot(dest.x-player.x,dest.y-player.y)),
    path:null,pathI:0,stuckT:0,lastX:player.x,lastY:player.y};
  if(car){car._path=null;car._pathI=0;}
@@ -13234,11 +13234,17 @@ function finishAutoNav(arrived,why){
  }else toast("🧭 자동 이동을 취소했다"+(why?" — "+why:""),3200);
  updateHUD();saveGame(true);
 }
+/* 차로 갈 수 없는 곳이면 가까운 길에 세우고 내려서 끝까지 걸어간다 */
+function navOnFoot(a){const g=a.goal,x=g.who?g.who.x:g.x,y=g.who?g.who.y+44:g.y;
+ if(player.jailed||player.dead||Math.hypot(x-player.x,y-player.y)<130||g.who&&g.who.dead)return false;
+ if(player.inCar){player.inCar.speed=0;exitCar();}
+ autoNav=null;startAutoNav(g);toast("🚶 여기서부터는 차가 못 들어간다. <b>"+(g.label||"목적지")+"</b>까지 걸어간다",3600);return true;}
 function updateAutoNav(dt){
  if(!autoNav)return;
  const a=autoNav;a.t+=dt;
  if(player.dead||player.jailed){finishAutoNav(false);return;}
  if(a.car){
+   if(a.car.dead&&!player.dead&&!player.jailed&&!player.inCar&&navOnFoot(a))return;
    if(player.inCar!==a.car||a.car.dead){finishAutoNav(false,"차에서 내렸다");return;}
    const cap=Math.min(460,carCap(a.car))*.92;
    const remain=driveOnRoad(a.car,dt,a.x,a.y,cap,320);
@@ -13248,10 +13254,10 @@ function updateAutoNav(dt){
    player.vy=Math.sin(a.car.angle)*a.car.speed;
    player.face=a.car.angle;
    updateRideUI(remain);
-   if(remain<86){a.car.speed=Math.min(a.car.speed,40);finishAutoNav(true);}
+   if(remain<86){if(navOnFoot(a))return;a.car.speed=Math.min(a.car.speed,40);finishAutoNav(true);}
    else if(a.t>Math.max(60,a.dist0/75)){ /* 오래 막히면 목적지 근처로 마무리 */
      a.car.x=a.x;a.car.y=a.y;a.car.speed=0;player.x=a.x;player.y=a.y;
-     finishAutoNav(true);}
+     if(!navOnFoot(a))finishAutoNav(true);}
    return;
  }
  /* 도보 */
@@ -13284,7 +13290,7 @@ function updateAutoNav(dt){
      a.av=a.av||new Set();const cx=player.x+Math.cos(player.face)*30,cy=player.y+Math.sin(player.face)*30;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)a.av.add((Math.round(cy/NV)+j)*NVX+Math.round(cx/NV)+i);
      a.q=navSearch(player.x,player.y,a.x,a.y,a.av);return;}
  }else{a.stuckT=0;a.lastX=player.x;a.lastY=player.y;}
- if(a.t>a.lim)finishAutoNav(false,"길이 막혀 멈췄다");
+ if(a.t>a.lim){if((a.re=(a.re||0)+1)<3){a.lim=undefined;a.av=null;nvFix(player);a.t=0;a.q=navSearch(player.x,player.y,a.x,a.y);}else finishAutoNav(false,"길이 막혀 멈췄다");}
 }
 
 function nearestInteract(){
@@ -13784,7 +13790,7 @@ function contractGreater(d,at){
  contracted.clear();greaterContract=d.key;greaterSeen.add(d.key);
  followers=[{d,x:player.x,y:player.y+40,face:player.face,walk:0,trail:[]}];
  burst(at.x,at.y-30,d.color,70,340);shake=10;sContract();demonSummonT=25;
- toast("🔮 <b>위대한 악마 "+d.name+"</b>와(과) 계약 완료!<br>스킬 1·2·3·4와 고유 스킬 6을 쓸 수 있다",5600);
+ toast("🔮 <b>위대한 악마 "+d.name+"</b>와(과) 계약 완료!<br>"+(isTouch()?"스킬 네 개와 고유 스킬을 쓸 수 있다":"스킬 Q·W·E·R과 고유 스킬 Y를 쓸 수 있다"),5600);
  gainMagi(25,"악마 계약",player.x,player.y,true);gainExp(18);checkObjective();updateHUD();saveGame(true);}
 function currentDemon(){return followers.length?followers[0].d:
  contracted.size?DEMONS[[...contracted][0]-1]:null;}
@@ -14461,7 +14467,8 @@ function update(dt){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
  const run=(keys.shift||keys[" "]||btnHeld.dash)&&player.st>1&&il>0.1;
  player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
- if(autoNav&&(il>0.35||clickGo))finishAutoNav(false,"직접 조작했다");
+ if(autoNav&&il>0.35)autoNav.jt=(autoNav.jt||0)+dt;else if(autoNav)autoNav.jt=0; /* 스치듯 닿은 것으로는 취소하지 않는다 */
+ if(autoNav&&(autoNav.jt>.22||clickGo))finishAutoNav(false,"직접 조작했다");
  if(ride){updateRide(dt);} /* 택시·버스·집 이동 중: 입력 잠금, 차량이 차도로 운전 */
  else if(autoNav){updateAutoNav(dt);} /* 지도 자동 이동: 도보/차량 길 따라 */
  else if(player.inCar){updateDriving(dt,ix,iy);}
@@ -16118,12 +16125,12 @@ function openLuxFridge(){
 /* [이름, 무리, 값(만 원), 무는 힘, 능력] — 능력: spd 이동 % · def 방어 · charm 매력 · hp·mp 초당 회복 · coin 전리품 % · exp 경험치 % · hide 덜 들킴 % · find 1분마다 물어오는 돈(만 원) */
 const PETS={
  dober:["도베르만","dog",600,1,{def:6}],shepherd:["저먼 셰퍼드","dog",700,1.1,{hide:15}],husky:["시베리안 허스키","dog",500,.85,{spd:6}],golden:["골든 리트리버","dog",400,.7,{hp:1.2}],french:["프렌치 불도그","dog",380,.75,{def:10}],
- shiba:["시바견","dog",350,.7,{exp:8}],poodle:["푸들","dog",350,.4,{charm:15}],corgi:["웰시코기","dog",320,.6,{spd:5}],beagle:["비글","dog",300,.6,{coin:12}],pome:["포메라니안","dog",300,.35,{charm:12}],
+ shiba:["시바견","dog",350,.7,{exp:8}],poodle:["푸들","dog",350,.4,{charm:15}],corgi:["웰시코기","dog",320,.6,{spd:5}],maltese:["말티즈","dog",280,.35,{charm:8,hp:.6}],bichon:["비숑 프리제","dog",320,.35,{charm:10,mp:.6}],beagle:["비글","dog",300,.6,{coin:12}],pome:["포메라니안","dog",300,.35,{charm:12}],
  bengal:["벵골","cat",650,.7,{spd:8}],maine:["메인쿤","cat",600,.8,{mp:1.2}],sphynx:["스핑크스","cat",550,.5,{exp:10}],persian:["페르시안","cat",500,.4,{charm:20}],ragdoll:["랙돌","cat",480,.4,{hp:1.5}],
  black:["검은 고양이","cat",450,.55,{hide:20}],fold:["스코티시 폴드","cat",450,.45,{charm:12,mp:.6}],british:["브리티시 쇼트헤어","cat",350,.5,{def:8}],siam:["샴","cat",250,.5,{mp:1}],cheese:["치즈 고양이","cat",100,.5,{coin:8}],
  deer:["아기 사슴","etc",1200,.3,{hp:2,charm:10}],penguin:["펭귄","etc",900,.35,{mp:1.5,exp:6}],corgibaby:["아기 코기","etc",250,.35,{spd:3,charm:6}],lizard:["초록 도마뱀","etc",90,.45,{def:5}],kitten:["하얀 아기 고양이","etc",80,.3,{mp:.6}],
  chin:["친칠라","etc",70,.25,{hp:.8}],pig:["아기 돼지","etc",60,.35,{find:3}],squirrel:["다람쥐","etc",50,.25,{find:2}],rabbit:["토끼","etc",30,.25,{spd:4}],pigeon:["비둘기","etc",20,.2,{find:1}]};
-const PET_SHOP=["dober","golden","corgi","husky","french","shiba","pome","beagle","poodle","shepherd","siam","maine","british","cheese","black","persian","bengal","fold","sphynx","ragdoll","corgibaby","kitten","pig","rabbit","pigeon","lizard","squirrel","chin","penguin","deer"]; /* 가게 그림 순서 */
+const PET_SHOP=["dober","golden","corgi","husky","french","shiba","pome","beagle","poodle","shepherd","siam","maine","british","cheese","black","persian","bengal","fold","sphynx","ragdoll","corgibaby","kitten","pig","rabbit","pigeon","lizard","squirrel","chin","penguin","deer","maltese","bichon"]; /* 가게 그림 순서 */
 const PET_AB={spd:v=>"이동 속도 +"+v+"%",def:v=>"방어 +"+v,charm:v=>"매력 +"+v,hp:v=>"체력 회복 초당 "+v,mp:v=>"마력 회복 초당 "+v,coin:v=>"전리품 +"+v+"%",exp:v=>"경험치 +"+v+"%",hide:v=>"경찰 눈에 "+v+"% 덜 띔",find:v=>"1분마다 "+v+"만 원 물어옴"};
 const petAbText=k=>"무는 힘 "+Math.round(PETS[k][3]*100)+" · "+Object.entries(PETS[k][4]).map(([a,v])=>PET_AB[a](v)).join(" · ");
 const petIcon=k=>{const g=PETS[k]&&PETS[k][1];return g==="cat"?"🐈":g==="etc"?"🐾":"🐕";};
@@ -16278,7 +16285,7 @@ if(d>(pet.path?4:stopD)){
 let PET_IMG=null;
 function petArt(){const k=pet&&pet.kind;if(!k)return null;if(PET_IMG&&PET_IMG._k===k)return PET_IMG;
  if(PET_IMG){PET_IMG.onload=null;PET_IMG.removeAttribute("src");}
- PET_IMG=new Image();PET_IMG._k=k;PET_IMG.src="assets/pet-"+k+"-v1.png";if(PET_IMG.decode)PET_IMG.decode().catch(()=>{});return PET_IMG;}
+ PET_IMG=new Image();PET_IMG._k=k;PET_IMG.src="assets/pet-"+k+"-v2.png";if(PET_IMG.decode)PET_IMG.decode().catch(()=>{});return PET_IMG;}
 const PET_ROW=[2,1,0,1,2,3,4,3],PET_FLIP=[1,1,0,0,0,0,0,1];
 function drawPet(){
  if(!petVisible())return;
@@ -17648,14 +17655,15 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-26",title:"펫 30종과 빨라진 차",items:[
+ {date:"2026-12-26",title:"펫 32종과 빨라진 차",items:[
   "차가 두 배 가까이 빨라졌다. 전에는 승용차가 달리기와 거의 같은 속도였다.",
   "차로 하는 길안내도 새로 만들었다. 먼 동네까지 길에서 멈추지 않고 간다.",
   "차마다 속도가 다르다. 버스와 트럭은 느리고, 승용차, 경찰차, 슈퍼카 순서로 빠르다. 자동 운전도 함께 빨라졌다.",
   "강 남쪽 동네의 세로 큰길이 그려지지 않던 것을 고쳤다. 한강 다리 끝에서 끊겨 있던 길도 이었다.",
+  "차로 길안내를 받으면 차가 못 들어가는 곳은 내려서 끝까지 걸어간다. 화면을 살짝 스친 정도로는 길안내가 꺼지지 않는다.",
   "왼쪽 위 상태창 글자가 겹치거나 상자 밖으로 나가던 것과 집 안에서 빈 지도 상자가 뜨던 것을 고쳤다.",
   "집 안에서 펫이 벽이나 가구에 끼던 것을 고쳤다.",
-  "펫이 30종으로 늘었다. 메뉴의 펫 버튼에서 강아지, 고양이, 작은 동물을 살 수 있고 저마다 능력이 다르다. 한 마리를 골라 데리고 다닌다.",
+  "펫이 32종으로 늘었다. 말티즈와 비숑도 있고, 모두 머리가 큰 2.5등신이다. 메뉴의 펫 버튼에서 강아지, 고양이, 작은 동물을 살 수 있고 저마다 능력이 다르다. 한 마리를 골라 데리고 다닌다.",
   "시민이 깜빡거리고 렉이 걸리던 원인을 고쳤다. 화면에 보이는 사람 그림을 지웠다가 다시 읽는 일이 없다.",
   "경찰차가 승용차보다 빠르게 쫓아온다. 따돌리려면 슈퍼카를 타거나 골목으로 숨어야 한다. 부딪혔을 때 피해는 전과 같다."]},
  {date:"2026-12-26",title:"본편 스토리 20장",items:[
@@ -22798,7 +22806,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-52";
+const BUILD="20261226-53";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
