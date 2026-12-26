@@ -8983,8 +8983,8 @@ function drawTip(c,y){ /* 신고하려는 목격자 머리 위 전화 표시 */
 /* ===== 1번 연쇄 살인마 =====
    평소에는 평범한 시민처럼 걷는다. 이유 없이 아무나 고르고, 경찰과 목격자가 없을 때만 순식간에 덮친 뒤 빠르게 사라진다.
    플레이어도 노린다. 들키면 정체가 드러나 경찰이 쫓고, 크게 다치면 달아났다가 다친 채로 다시 나타난다. */
-const KILLERS={1:{sprite:"killer1",name:"연쇄 살인마",t0:200},2:{sprite:"killer2",name:"우의 살인마",t0:30,rain:true}}; /* 우의 살인마는 비가 올 때만 */
-let killerT={1:200,2:30},killerHp={},playerMoveT=-99;
+const KILLERS={1:{sprite:"killer1",name:"연쇄 살인마",t0:80},2:{sprite:"killer2",name:"우의 살인마",t0:30,rain:true}}; /* 우의 살인마는 비가 올 때만 */
+let killerHintT=-999,killerT={1:80,2:30},killerHp={},playerMoveT=-99;
 function theKiller(k){return enemies.find(e=>e.sub==="killer"&&!e.dead&&(!k||e.kno===k))||null;}
 function killerName(e){return KILLERS[e.kno||1].name;}
 function outKiller(e){if(e.outed)return;e.outed=true;const n=(story.kl||{})[e.kno]||0;if(n&&!(exposedBillboard&&timeNow<exposedBillboard.until))exposedBillboard={crook:true,sprite:e.sprite,name:killerName(e),n,until:timeNow+80};floater(e.x,e.y-112,"🔪 …들켰네","#ff8fab");
@@ -9029,7 +9029,10 @@ function updateKiller(e,d,t,dt,finish){
  if(!v&&!e.outed&&!e.kcd){ /* 묻지마: 이유 없이 아무나 고른다 */
    const l=citizens.filter(c=>!c.dead&&!c.npcId&&!c.press&&!isThrall(c)&&!(c.charmedT>0)&&dist(c,e)<620);
    v=e._tgt=meOk&&d<620&&timeNow-(e._meT||-999)>150&&timeNow-playerMoveT<20&&!enemies.some(o=>o!==e&&o.sub==="killer"&&!o.dead&&o._tgt===player)&&player.hp>player.maxhp*.5&&Math.random()<.3?player:l.length?l.map(c=>[c,citizens.filter(o=>o!==c&&!o.dead&&dist(o,c)<220).length+police.filter(q=>!q.dead&&dist(q,c)<340).length*3+Math.random()]).sort((a,b)=>a[1]-b[1])[0][0]:null;e._st=0; /* 가장 외딴 사람 */
-   if(v===player)e._meT=timeNow;if(!v)e.kcd=6;}
+   if(v===player)e._meT=timeNow;if(!v)e.kcd=6;
+   }
+ if(v&&v!==player&&!e.outed&&d<560&&timeNow-killerHintT>120){killerHintT=timeNow; /* 가까이에서 누군가를 노릴 때 낌새 */
+     toast("👁 <b>근처에서 누군가 사람 뒤를 밟고 있다…</b><br>평범한 시민처럼 보인다. 혼자 있는 사람 뒤를 따라가는 사람을 찾아라",4600);}
  if(v){const vd=dist(e,v),me=v===player;e._st=(e._st||0)+dt;
    const go=e._dash>0||(e.outed&&me)||e._st>3&&vd<260&&killerAlone(e,v);
    if(go){
@@ -11203,7 +11206,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){stReset();bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){stReset();bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,v:4,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -17801,7 +17804,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
+ {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["영화 보기를 누르면 넷플릭스와 게임 속 영화 가운데 바로 고를 수 있다.","연쇄 살인마가 더 빨리 나타나고, 근처에서 사람을 노리면 낌새가 느껴진다.","상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
  {date:"2026-12-27",title:"악마 선택창 버튼 위치",items:["걸어 다닐 때 순간순간 끊기던 렉을 줄였다. 바닥은 새로 보이는 부분만 그린다.","악마가 말을 걸 때 뜨는 선택창의 버튼을 크게 떼어 놓았다. 상호작용을 누른 손가락에 거절이나 생각한다가 같이 눌리지 않는다."]},
  {date:"2026-12-27",title:"골든캐슬 5층 영화관 개편",items:["5층이 팝콘 매점이 있는 대기실과 황금 상영관으로 바뀌었다.","대기실 왼쪽 문으로 들어가 소파에 앉으면 화면이 멀어지며 스크린에서 영화가 움직인다. 영화는 세 편 중에 고른다.","영화 고르기 창에서 넷플릭스를 열 수 있다.","집 앞을 지키던 계약자 강유나가 다른 동네로 옮겼고, 계약자는 내 집 앞에서 먼저 덤비지 않는다."]},
  {date:"2026-12-27",title:"잠실 한강뷰 아파트에 한강 베란다",items:["잠실 한강뷰 아파트 안방 유리문을 나가면 한강이 한눈에 보이는 베란다가 있다. 낮과 밤 풍경이 다르고 의자에 앉아 볼 수 있다."]},
@@ -19425,10 +19428,15 @@ function goHall(on){ /* 대기실 ↔ 상영관 */
  toast(on?"🎬 <b>상영관</b>에 들어왔다 · 빈 소파에 앉으면 영화가 시작된다":"🍿 <b>대기실</b>로 나왔다",3200);saveGame(false);updateHUD();}
 const FILMS=[["🚀 별의 전쟁","로켓을 타고 우주 함대와 싸운다"],["🚓 한밤의 추격","서울 밤거리, 경찰차를 따돌려라"],["🐉 황금성의 용","황금성에 검은 용이 날아온다"]];
 let filmNo=0,cineT=-1;
+const NETFLIX_WEB="https://www.netflix.com/kr/";
+/* 안드로이드는 넷플릭스 앱을 바로 열고, 앱이 없으면 인터넷으로 연다 */
+const NETFLIX=/Android/i.test(navigator.userAgent)?"intent://www.netflix.com/browse#Intent;scheme=https;package=com.netflix.mediaclient;S.browser_fallback_url="+encodeURIComponent(NETFLIX_WEB)+";end":NETFLIX_WEB;
 function openFilmPanel(){
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎬 영화 고르기</h2><div class="sk">고른 영화는 상영관 소파에 앉으면 시작된다. 내 건물이라 공짜다</div>'+
-  FILMS.map((f,i)=>'<button class="dBtn'+(i===filmNo?" gold":"")+'" data-film="'+i+'">'+f[0]+(i===filmNo?" (고름)":"")+'<br><small>'+f[1]+'</small></button>').join("")+
-  '<a class="dBtn" id="goNetflix" href="https://www.netflix.com/kr/" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-decoration:none;text-align:center;color:#fff">📺 넷플릭스 열기<br><small>진짜 영화 보기 · 게임 밖에서 열린다 (넷플릭스 가입 필요)</small></a>');
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎬 영화 고르기</h2><div class="sk">내 건물이라 공짜다. 게임 속 영화는 상영관 소파에 앉으면 스크린에 나온다</div>'+
+  '<a class="dBtn gold" id="goNetflix" href="'+NETFLIX+'" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-decoration:none;text-align:center;background:#b20710;border-color:#ff8a8a;color:#fff;font-weight:bold">📺 넷플릭스로 진짜 영화 보기<br><small>넷플릭스가 따로 열린다 · 다 보고 돌아오면 게임이 그대로 있다</small></a>'+
+  (NETFLIX===NETFLIX_WEB?'':'<a href="'+NETFLIX_WEB+'" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;color:#ffb3b3;font-size:13px;padding:8px">앱이 안 열리면 여기를 눌러 인터넷으로 열기</a>')+
+  '<div class="sk" style="margin-top:8px">🎬 게임 속 영화</div>'+
+  FILMS.map((f,i)=>'<button class="dBtn'+(i===filmNo?" gold":"")+'" data-film="'+i+'">'+f[0]+(i===filmNo?" (고름)":"")+'<br><small>'+f[1]+'</small></button>').join(""));
  $("uiClose").onclick=closePanel;$("goNetflix").onclick=()=>{saveGame(false);};
  document.querySelectorAll("[data-film]").forEach(b=>b.onclick=()=>{filmNo=+b.dataset.film;cineT=-1;closePanel();beep(784,.14,"triangle",.05);
    toast(FILMS[filmNo][0]+" <b>표를 끊었다</b><br>"+(inInterior&&inInterior.hall?"소파에 앉으면 시작된다":"왼쪽 문으로 상영관에 들어가자"),3400);});}
@@ -19450,7 +19458,7 @@ function theaterPoints(act){
   ...R.seats.filter(q=>!interiorNPCs.some(n=>n.sit&&Math.hypot(n.x-q.x*K,n.y-q.y*K)<30)).map(q=>({x:q.x*K,y:q.at*K,r:34,label:"E 🎬 앉아서 영화 보기",fn:()=>{
     sitPose(q.x*K,q.y*K,-Math.PI/2,q.x*K,q.at*K,"소파에 앉았다");if(player.pose)player.pose.front=q.f;cineT=-1;
     if(timeNow>=(window._goldenActCool||0)){window._goldenActCool=timeNow+20;player.mp=Math.min(player.maxmp,player.mp+40);player.st=clamp((player.st||0)+10,0,100);}
-    toast(FILMS[filmNo][0]+" <b>상영 시작</b> · 움직이면 일어난다",3200);updateHUD();saveGame(false);}}))];}
+    updateHUD();saveGame(false);setTimeout(()=>{if(inInterior&&inInterior.hall&&player.pose&&!player.pose.leaving&&$("uiPanel").style.display!=="flex")openFilmPanel();},900);}}))];}
 function drawFilm(){ /* 스크린: 앉으면 고른 영화가 도트로 움직인다 */
  const R=ROOMS.theater,K=CTK,on=filmOn();if(!on){cineT=-1;return;}if(cineT<0)cineT=timeNow;
  const T=(timeNow-cineT)%44,X0=427,Y0=93,W0=750,H0=217,D=2.5,q=v=>Math.round(v/D)*D,b=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(q(x),q(y),q(w),q(h));};
@@ -22984,7 +22992,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-66";
+const BUILD="20261227-67";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
