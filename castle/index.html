@@ -729,7 +729,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  #btnSkill,#btnSkill2,#btnSkill3,#btnSkill4{font-size:10px}
  #prompt{bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
-@media(pointer:coarse) and (max-height:520px){.hs{bottom:4px!important}#hs0{right:274px}#hs1{right:230px}#hs2{right:186px}
+@media(pointer:coarse) and (max-height:520px){.hs{bottom:4px!important}#hs0{right:310px}#hs1{right:266px}#hs2{right:222px}
 }
 @media(max-width:760px){
  #objective{max-width:46vw;font-size:10.5px;line-height:1.4;padding:5px 27px 5px 8px}
@@ -916,6 +916,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #demonCard .dvBtns{display:flex;flex-wrap:wrap;gap:6px}
 #demonCard .dvBtns .dBtn{flex:1 1 110px;min-width:0;word-break:keep-all}
 .myCars .dBtn{padding:6px 8px!important;margin:4px 0 0!important;min-height:0!important;text-align:center!important;line-height:1.35!important}
+/* 가로로 든 폰: 메뉴는 ☰를 눌러야 열리고, 집 버튼은 미니맵 왼쪽으로 옮겨 스킬 버튼과 겹치지 않는다 */
+@media(pointer:coarse) and (max-height:520px){#wrap.playing #topBtns:not(.open){display:none}#btnHome{top:calc(54px + env(safe-area-inset-top,0px));right:calc(90px + env(safe-area-inset-right,0px));width:46px;height:36px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -971,16 +973,18 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1~4 · <b>악마 현현</b> 5 · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>회복 칸</b> 7·8·9 · <b>자동 회복</b> Q · <b>가방</b> I</div>
-  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (1)"><span class="key">1</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (2)"><span class="key">2</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (3)"><span class="key">3</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (4)"><span class="key">4</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (5)"><span class="key">5</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot uniqueSlot" id="slot5" style="display:none" aria-label="고유 스킬 발사 (6)"><span class="key">6</span><b>고유 스킬</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
-  <button type="button" class="hs hsPc" id="hsPc0"><span class="hsIn"></span><span class="hsKey">7</span></button>
-  <button type="button" class="hs hsPc" id="hsPc1"><span class="hsIn"></span><span class="hsKey">8</span></button>
-  <button type="button" class="hs hsPc" id="hsPc2"><span class="hsIn"></span><span class="hsKey">9</span></button>
+  <div id="keyHint"><b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>공격</b> 클릭/J · <b>스킬</b> Q W E R · <b>악마 현현</b> T · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I</div>
+  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (Q)"><span class="key">Q</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (W)"><span class="key">W</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (E)"><span class="key">E</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (R)"><span class="key">R</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (T)"><span class="key">T</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot uniqueSlot" id="slot5" style="display:none" aria-label="고유 스킬 발사 (Y)"><span class="key">Y</span><b>고유 스킬</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
+  <button type="button" class="hs hsPc" id="hsPc0"><span class="hsIn"></span><span class="hsKey">1</span></button>
+  <button type="button" class="hs hsPc" id="hsPc1"><span class="hsIn"></span><span class="hsKey">2</span></button>
+  <button type="button" class="hs hsPc" id="hsPc2"><span class="hsIn"></span><span class="hsKey">3</span></button>
+  <button type="button" class="hs hsPc" id="hsPc3"><span class="hsIn"></span><span class="hsKey">4</span></button>
+  <button type="button" class="hs hsPc" id="hsPc4"><span class="hsIn"></span><span class="hsKey">5</span></button>
 </div>
 <button id="prompt" type="button" aria-label="상호작용"></button>
 <div id="toast" class="panel"></div>
@@ -1057,14 +1061,14 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="btnChangelogTitle" style="background:#1c2b4a;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px;min-height:48px">📝 변경 내역</button><button id="installBtn" style="background:#1c2b4a;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px">📱 홈 화면에 추가하기</button></div>
   <div id="installNote" style="font-size:12px;color:#b9bee8;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
-    <b>이동</b> WASD / 방향키 / 마우스 오른쪽 클릭 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
-    <b>루시퍼 스킬</b> 1 검은 불꽃 폭발 · 2 정신지배 · 3 은신 · 4 검은 불꽃 난사 &nbsp; <b>악마 소환</b> R &nbsp; <b>악마 현현</b> 5 &nbsp; <b>고유 스킬</b> 6 영혼 종속 (고른 사람을 죽을 때까지 수하로, 10명까지)<br>
-    <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>5</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
-    스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
+    <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
+    <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 정신지배 · E 은신 · R 검은 불꽃 난사 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 10명까지)<br>
+    <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
+    스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> F &nbsp; <b>도감</b> Tab<br>
     <b>😈 악마의 접근</b> — 악마는 <b>사람이나 물건에 깃들어</b> 말을 걸어온다(미니맵 보라 점). <b>5레벨마다</b>, 그리고 <b>3·10·20·35명…</b>을 죽일 때마다 악마가 직접 찾아온다. 계약할지 말지는 내가 정한다. 레벨 25에는 루시퍼, 10명을 죽이면 사탄이 온다.<br>
     악마는 마법진에도 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
     <b>🎯 이 게임의 목표</b> — 힘·돈·동료를 키워 서울시장을 무너뜨리고 <b>서울의 주인</b>이 되는 것. 이름 없는 시민 → 동네 해결사 → 악마의 계약자 → 서울의 실력자 → 세력의 동료 → 서울의 주인, 다섯 번 올라간다. 단계마다 할 일과 보상이 메뉴 📖 스토리·퀘스트에 나온다.<br>
-    <b>🩹 회복 칸</b> — 가방에서 1·2·3을 눌러 등록해 두면 화면의 칸을 눌러 바로 먹는다 (PC는 7·8·9, Q는 알아서 골라 먹기). 칸을 길게 누르면 바꾼다. 💊 약은 바로, 🥤 음료는 2초, 🍴 음식은 4초에 걸쳐 회복하고, 회복량은 최대 체력에 맞춰 커진다. 약은 10초, 나머지는 5초 뒤 다시 쓸 수 있다.<br>
+    <b>🩹 회복 칸</b> — 가방에서 숫자를 눌러 등록해 두면 화면의 칸을 눌러 바로 먹는다 (PC는 1~5). 칸을 길게 누르거나 오른쪽 클릭하면 바꾼다. 💊 약은 바로, 🥤 음료는 2초, 🍴 음식은 4초에 걸쳐 회복하고, 회복량은 최대 체력에 맞춰 커진다. 약은 10초, 나머지는 5초 뒤 다시 쓸 수 있다.<br>
     <b>📖 스토리·퀘스트</b> — 1번 스토리 「검은 명부」는 화면 왼쪽 위 안내를 따라간다. 이름이 적히면 영혼이 묶이는 책을 쫓아 최종 보스 서울시장까지 간다. <b>시즌 2 「세 개의 깃발」</b>은 메뉴 📖 스토리·퀘스트에서 언제든 시작한다. 한강파·경찰·군부대 가운데 한 편을 골라 함께 싸우고, 편마다 결말과 보상이 다르다. 2번 퀘스트는 사람에게 말을 걸어 <b>도울 일 있나요?</b>로 받는다.<br>
     <b>📇 이름</b> — 시민도 경찰도 모두 진짜 이름이 있지만 처음에는 보이지 않는다. 직접 묻거나 소문을 들어 알아내면 머리 위에 뜬다. 악마 계약자의 이름도 마찬가지다.<br>
     <b>🖋 사망 선고</b>(메피스토펠레스) — 진짜 이름과 사고 사유를 적으면 그대로 죽는다. 사유가 없으면 심장마비. <b>🌅 영면에서 깨우기</b>(벨페고르) — 최근에 죽은 사람을 되살린다. 두 악마는 레벨 30과 35에 찾아온다.<br>
@@ -1108,7 +1112,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
     <b>🏦 은행</b> — 광화문·강남·잠실의 <b>한강은행</b>에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자 0.2%가 붙는다. 지점장에게 레벨에 맞는 대출을 받고, 금고를 털 수도 있다(수배 4단계).<br>
     <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 100곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
-    <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 E로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
+    <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 F로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
     <b>👑 수하 명령</b> — 루시퍼의 <b>영혼 종속</b>으로 만든 수하가 있을 때 <b>6번</b>(모바일 👑 버튼)을 누르면 수하 목록이 열리고 알바·심부름·소매치기·악당 사냥을 시킬 수 있다. 수하는 <b>10명까지</b> 둘 수 있고, 다른 사람에게 마우스를 대고 6을 누르면(휴대폰은 👑 버튼을 꾹 눌러 조준하거나 목록에서 ➕) 새로 들인다. 일하는 동안에는 나를 지키지 못한다.<br>
     <b>⚖️ 재판</b> — 절도·폭행 같은 가벼운 죄는 경찰서에서 벌금을 내고 풀려난다. 살인·파괴 같은 큰 죄로 체포되면 재판이 열린다. 변호사를 선임할지 고르고 질문 3개에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
@@ -1284,9 +1288,9 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 /* 모바일(터치)에는 E키가 없다 — 모든 상호작용 안내를 터치 버튼 안내로 바꾼다 */
 const touchMQ=matchMedia("(pointer:coarse)");
 const isTouch=()=>touchMQ.matches;
-const actSign=()=>isTouch()?"👆 터치":"E";               /* 간판·말풍선용 짧은 표기 */
-const actPhrase=()=>isTouch()?"노란 상호작용 버튼":"E"; /* 문장 속 표기 */
-function promptLabel(label){return isTouch()?"👆 터치! "+label.replace(/^E\s+/,""):label;}
+const actSign=()=>isTouch()?"👆 터치":"F";               /* 간판·말풍선용 짧은 표기 */
+const actPhrase=()=>isTouch()?"노란 상호작용 버튼":"F"; /* 문장 속 표기 */
+function promptLabel(label){return isTouch()?"👆 터치! "+label.replace(/^E\s+/,""):player.inCar?label:label.replace(/^E(?=\s)/,"F");}
 function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이름 */
  if(/퀘스트|거래|계약/.test(label))return"거래·계약";
  if(/자판기|먹기/.test(label))return"먹기";
@@ -8599,7 +8603,7 @@ function prisonInteract(){
      if(prisonCopNear(230)&&Math.random()<0.6){prisonKit.spoon=false;prisonKit.dig=Math.max(0,prisonKit.dig-20);addSentence(20);
        toast("👮 <b>땅 파는 소리를 들켰다!</b> 숟가락을 빼앗겼다 · 형량 +20초",4200);beep(180,.2,"square",.06);return;}
      prisonKit.dig=Math.min(100,prisonKit.dig+10);burst(prX(404),prY(440),"#8a6a4a",10,120);shake=Math.max(shake,2);beep(140,.08,"square",.05);
-     if(prisonKit.dig>=100)toast("🕳 <b>땅굴이 뚫렸다!</b> 다시 E를 누르면 빠져나간다",4200);saveGame(false);});}
+     if(prisonKit.dig>=100)toast("🕳 <b>땅굴이 뚫렸다!</b> 다시 F를 누르면 빠져나간다",4200);saveGame(false);});}
  if(near(700,335,150)||near(900,335,80)){const bail=3000000+Math.ceil(sentenceT)*50000,wait=Math.ceil(sentenceT-sentenceTotal*0.6);
    if(wait>0)return at(700,250,"⚖️ 보석 심사 — 형을 "+wait+"초 더 살아야 신청할 수 있다",()=>toast("👮 형량의 40%를 살아야 보석을 신청할 수 있다",3000));
    return at(700,250,"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",()=>{
@@ -13361,7 +13365,7 @@ function contract(cl,via){const d=cl.d;
  burst(cl.x,cl.y-30,d.g.color,60,320);shake=8;sContract();
  toast("🔮 <b>"+escHtml(displayName())+"</b>, <b>"+d.g.name+" "+d.name+"</b>와 계약 완료! ("+(via||"계약")+")<br>"+
   (isTouch()?"스킬1 버튼 <b>"+skillLabel(d,1)+"</b> · 스킬2 버튼 <b>"+skillLabel(d,2)+"</b><br>누르면 실제 동그라미 범위 · 움직여서 놓으면 그곳에 사용"
-           :"<b>1</b> "+skillLabel(d,1)+" · <b>2</b> "+skillLabel(d,2)+"<br>숫자 키를 누른 채 마우스로 범위 이동 · 놓으면 사용")+
+           :"<b>Q</b> "+skillLabel(d,1)+" · <b>W</b> "+skillLabel(d,2)+"<br>키를 누른 채 마우스로 범위 이동 · 놓으면 사용")+
   "<br>평소에는 오라만 피어오르고, 소환하면 모습이 나타난다",5600);
  demonSummonT=25;
  gainMagi(25,"악마 계약",player.x,player.y,true);
@@ -13958,7 +13962,7 @@ function update(dt){
  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
  if(il>0.08&&player.attackT>0&&player.attackT<(ATK_PHASES[player.combo]||ATK_PHASES[0]).rec){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
- const run=(keys.shift||btnHeld.dash)&&player.st>1&&il>0.1;
+ const run=(keys.shift||keys[" "]||btnHeld.dash)&&player.st>1&&il>0.1;
  player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
  if(autoNav&&(il>0.35||clickGo))finishAutoNav(false,"직접 조작했다");
  if(ride){updateRide(dt);} /* 택시·버스·집 이동 중: 입력 잠금, 차량이 차도로 운전 */
@@ -15773,7 +15777,7 @@ function drawPet(){
 
 /* ================= 악마 소환·오라 =================
    평소에는 계약 악마가 보이지 않고, 등급 색 오라만 몸에서 살짝 피어오른다.
-   소환하면(R 키·메뉴·스킬 사용) 25초간 모습이 나타난다. */
+   소환하면(G 키·메뉴·스킬 사용) 25초간 모습이 나타난다. */
 /* ===== 마기·악마 현현 =====
    밸런스: 마기는 쉽게 차지 않는다. 일반 처치는 조금(시민 5·경찰 7·강도/취객 6·쥐/비둘기 2),
    악마 처치는 더(하급 16·빙의 해제 14·계약자 26·계약 25). 가득(100) 차야 현현할 수 있고,
@@ -15791,7 +15795,7 @@ function gainMagi(n,why,x,y,silent){
    beep(196,.3,"sawtooth",.06);setTimeout(()=>beep(392,.26,"triangle",.06),150);
    setTimeout(()=>beep(587,.3,"triangle",.06),300);
    if(!silent)toast("🖤 <b>마기가 가득 찼다!</b><br>"+
-     (isTouch()?"<b>악마 현현</b> 버튼":"<b>5</b> 키나 <b>악마 현현</b> 버튼")+
+     (isTouch()?"<b>악마 현현</b> 버튼":"<b>T</b> 키나 <b>악마 현현</b> 버튼")+
      "을 누르면 "+(followers.length?"<b>"+followers[0].d.name+"</b> 본체":"악마 본체")+"로 변신한다",5600);
    else floater(player.x,player.y-128,"🖤 마기 가득! 악마 현현 가능","#f5d76e");}
  updateHUD();}
@@ -16578,7 +16582,7 @@ function updateHUD(){
      "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬2 버튼":"2")+"</b></span> "+skillLabel(followers[0].d,2)+
      (followers[0].d.greater?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬3":"3")+"</b></span> "+skillLabel(followers[0].d,3)+
        "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬4":"4")+"</b></span> "+skillLabel(followers[0].d,4)+(followers[0].d.sk5?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"고유":"6")+"</b></span> "+skillLabel(followers[0].d,5):""):"")+
-     (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>숫자 키를 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
+     (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>키를 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
      '<br><span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> <span style="display:inline-block;padding:4px 8px;color:#b9bee8;border:1px solid #b9bee855">▴ 접기</span>';
  /* 평소에는 이름만 작게 접어 둔다. 누르면 펼쳐진다 */
  const dtTxt=dtFull||(followers.length
@@ -16598,7 +16602,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>공격</b> 공격 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> WASD/방향키/마우스 오른쪽 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>고유 스킬</b> 6 · <b>회복 칸</b> 7·8·9 · <b>자동 회복</b> Q · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>공격</b> 클릭/J · <b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -16644,7 +16648,8 @@ function physKey(e){const c=e.code||"";
 /* 이름·주문 수량 같은 입력칸에 글자를 치는 중인가 — 이때는 게임 단축키를 쓰지 않는다 */
 function isTypingKey(e){const t=e.target;
  return !!t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);}
-const SKILL_KEYS={"1":1,"2":2,"3":3,"4":4,"6":5}; /* 5는 악마 현현 */
+/* PC 키: 스킬 Q W E R · 악마 현현 T · 고유 스킬 Y · 물약 1~5 · 상호작용 F · 악마 소환 G · 이동은 마우스 오른쪽·방향키 (WASD는 차에서만) */
+const SKILL_KEYS={q:1,w:2,e:3,r:4,y:5};
 addEventListener("keydown",e=>{
  const k=physKey(e);
  if(e.isComposing||(isTypingKey(e)&&k!=="escape"))return;
@@ -16653,7 +16658,7 @@ addEventListener("keydown",e=>{
    if([" ","tab","arrowup","arrowdown","arrowleft","arrowright"].includes(k)&&
      !(e.target&&e.target.tagName==="BUTTON"))e.preventDefault();
    return;}
- keys[k]=true;keyReleased[k]=false;
+ if(!/^[wasd]$/.test(k)||player.inCar){keys[k]=true;keyReleased[k]=false;}
  keyHold[k]=performance.now()+140; /* 톡 눌러도 한 걸음은 움직이되, 뗀 뒤 오래 끌지 않는다 */
  if(["arrowup","arrowdown","arrowleft","arrowright"," ","tab"].includes(k))e.preventDefault();
  if(k==="escape"){ /* 패널·지도 닫기 */
@@ -16669,15 +16674,14 @@ addEventListener("keydown",e=>{
    if(!e.repeat)fireTank();e.preventDefault();return;}
  if(k==="j"||k==="z")playerAttack();
  if(e.repeat)return;
- const skSlot=SKILL_KEYS[k]||0;
+ const skSlot=player.inCar?0:SKILL_KEYS[k]||0;
  if(skSlot){ /* 누른 동안 마우스 자리에 실제 동그라미, 놓으면 그 자리에 사용 */
    if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true);
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
- if(k==="r")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
- if(k==="7"||k==="8"||k==="9")useSlot(+k-7); /* 회복 칸 */
- if(k==="q")quickHeal(); /* 회복 아이템 바로 쓰기 */
- if(k==="5")toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
- if(k==="e"&&window._inter)window._inter.fn();
+ if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
+ if(/^[1-5]$/.test(k))useSlot(+k-1); /* 회복 칸 */
+ if(k==="t"&&!player.inCar)toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
+ if((k==="f"||k==="e"&&player.inCar)&&window._inter)window._inter.fn();
  if(k==="tab")toggleCodex();
  if(k==="k"){if($("uiPanel").style.display==="flex")closePanel();else openMyCars();} /* 차키: 내 차 찾기 */
  if(k==="i"||k==="b"){if($("uiPanel").style.display==="flex")closePanel();else openInventory();} /* 아이템창은 언제든 */
@@ -16906,7 +16910,7 @@ bindSkillBtn("slot4",4);
 bindBtn("btnForm",()=>toggleDemonForm());
 bindBtn("slotForm",()=>toggleDemonForm());
 
-for(let i=0;i<3;i++)for(const id of ["hs"+i,"hsPc"+i]){const b=$(id);let t=0; /* 톡 누르면 쓰고, 길게(또는 오른쪽 클릭) 누르면 바꾼다 */
+for(let i=0;i<5;i++)for(const id of ["hs"+i,"hsPc"+i]){const b=$(id);if(!b)continue;let t=0; /* 톡 누르면 쓰고, 길게(또는 오른쪽 클릭) 누르면 바꾼다 */
  const end=()=>{clearTimeout(t);t=0;};
  b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(e.button)return;end();t=setTimeout(()=>{t=0;if(mode==="play"&&!player.dead)openInventory(i);},480);});
  b.addEventListener("pointerup",e=>{e.stopPropagation();if(t){end();useSlot(i);}});
@@ -16964,7 +16968,7 @@ $("codexClose").onclick=toggleCodex;$("codexClose2").onclick=toggleCodex;
 $("btnSound").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 소리":"🔇 무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>공격</b> 공격 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> WASD/방향키 · 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> 1 · <b>악마 스킬2</b> 2 · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>5</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -17027,37 +17031,29 @@ const ITEM_DEFS={
 function itemDef(n){return ITEM_DEFS[n]||{heal:24};}
 /* ===== 회복 아이템 =====
    회복량은 최대 체력에 맞춰 커진다. 약은 바로, 음료는 2초, 음식은 4초에 걸쳐 회복한다.
-   회복 칸 3개에 등록해 두고 누르면 바로 쓴다 (PC 7·8·9). Q는 다친 만큼 알맞은 것을 알아서 고른다 */
+   회복 칸 3개에 등록해 두고 누르면 바로 쓴다 (PC 1~5 다섯 칸, 폰은 화면이 좁아 세 칸) */
 const MEDS={"상비약":1,"한약":1,"구급상자":1};
 const DRINKS={"생수":0,"음료":1,"오렌지주스":2,"에너지드링크":3,"커피":4,"우유":5}; /* item-drinks 그림 순서 */
 const ITEM_EMO={"상비약":"💊","한약":"🍵","구급상자":"🧰","비타민":"💊","삼각김밥":"🍙","컵라면":"🍜","도시락":"🍱","초콜릿":"🍫","떡볶이":"🍢","붕어빵":"🐟","한상차림":"🍚","국밥":"🍲",
  "버거세트":"🍔","케이크":"🍰","디저트":"🍮","과일":"🍎","냉장고 반찬":"🥗","꽃다발":"💐"};
 const itemIcon=n=>DRINKS[n]!==undefined?'<i class="itPic" style="background-position:'+DRINKS[n]*20+'% 0"></i>':'<i class="itEmo">'+(ITEM_EMO[n]||"🎁")+'</i>';
 const healSec=n=>MEDS[n]?0:DRINKS[n]!==undefined?2:4;
+const slotN=()=>isTouch()?3:5;
 let healSlots=null,healCd=0,healCdMax=1,healOver=[],healBtnT=0;
 const healAmt=h=>Math.max(h,Math.round(player.maxhp*h*.006));
 function resetHeal(){healSlots=null;healCd=0;healCdMax=1;healOver=[];}
 const slotOk=n=>{const d=ITEM_DEFS[n];return !!d&&(d.heal>=15||d.mp>=20||d.st>=30&&!/운동화/.test(n));};
 function healItems(){return Object.keys(inv).filter(n=>inv[n]>0&&itemDef(n).heal>=15);}
 function getSlots(){ /* 처음에는 가진 회복 아이템으로 채운다 */
- if(!healSlots){healSlots=healItems().filter(slotOk).sort((a,b)=>(MEDS[b]||0)-(MEDS[a]||0)||itemDef(b).heal-itemDef(a).heal).slice(0,3);while(healSlots.length<3)healSlots.push(null);}
+ if(!healSlots){healSlots=healItems().filter(slotOk).sort((a,b)=>(MEDS[b]||0)-(MEDS[a]||0)||itemDef(b).heal-itemDef(a).heal).slice(0,slotN());while(healSlots.length<5)healSlots.push(null);}
  return healSlots;}
-function slotFill(n){if(!healSlots||healSlots.includes(n)||!slotOk(n)||!(ITEM_DEFS[n].heal>=15))return;const i=healSlots.indexOf(null);if(i>=0)healSlots[i]=n;}
+function slotFill(n){if(!healSlots||healSlots.includes(n)||!slotOk(n)||!(ITEM_DEFS[n].heal>=15))return;const i=healSlots.indexOf(null);if(i>=0&&i<slotN())healSlots[i]=n;}
 function setSlot(i,n){const s=getSlots(),old=s.indexOf(n);if(old===i)s[i]=null;else{if(old>=0)s[old]=s[i];s[i]=n;}healHud();saveGame(true);}
 function useSlot(i){
  if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex")return;
  const n=getSlots()[i];
  if(!n){openInventory(i);return;}
  if(!inv[n]){toast("<b>"+n+"</b>이(가) 다 떨어졌다<br>"+(isTouch()?"칸을 길게 누르면":"칸을 오른쪽 클릭하면")+" 다른 것으로 바꾼다",2200);return;}
- useItem(n,true);}
-function pickHeal(){ /* 칸에 등록한 것부터 본다. 모자란 만큼 채우는 가장 작은 것, 위급하면 약부터 */
- let l=getSlots().filter(n=>n&&inv[n]>0&&itemDef(n).heal>=15);if(!l.length)l=healItems();if(!l.length)return null;const miss=player.maxhp-player.hp;
- if(player.hp<player.maxhp*.35){const m=l.filter(n=>MEDS[n]);if(m.length)l=m;}
- l.sort((a,b)=>itemDef(a).heal-itemDef(b).heal);return l.find(n=>healAmt(itemDef(n).heal)>=miss)||l[l.length-1];}
-function quickHeal(){
- if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex")return;
- const n=pickHeal();
- if(!n){toast("🩹 <b>회복 아이템이 없다</b><br>약국의 상비약·구급상자나 편의점 음료·도시락을 사 두자",3000);return;}
  useItem(n,true);}
 function tickHeal(dt){
  healCd=Math.max(0,healCd-dt);
@@ -17067,7 +17063,7 @@ function tickHeal(dt){
 function healHud(){
  const low=!player.dead&&player.hp<player.maxhp*.35&&healCd<=0;
  getSlots().forEach((n,i)=>{const c=n&&inv[n]||0,cd=n&&itemDef(n).heal?Math.ceil(healCd):0,lw=low&&c>0&&itemDef(n).heal>=15,key=n+"|"+c+"|"+cd+"|"+lw;
-  for(const b of [$("hs"+i),$("hsPc"+i)]){if(b._k===key)continue;b._k=key;
+  for(const b of [$("hs"+i),$("hsPc"+i)]){if(!b||b._k===key)continue;b._k=key;
    b.querySelector(".hsIn").innerHTML=n?itemIcon(n)+'<u>'+c+'</u>'+(cd?'<em>'+cd+'</em>':""):'<span class="hsPlus">+</span>';
    b.setAttribute("aria-label","회복 칸 "+(i+1)+" "+(n?n+" "+c+"개":"비어 있음"));b.title=n?n+" · "+effectText(n):"눌러서 등록";
    b.classList.toggle("off",!!n&&!c);b.classList.toggle("empty",!n);b.classList.toggle("low",lw);}});}
@@ -17125,7 +17121,7 @@ function openInventory(slot){
  const names=Object.keys(inv).filter(n=>inv[n]>0),hl=names.filter(n=>itemDef(n).heal>=15).sort((a,b)=>itemDef(b).heal-itemDef(a).heal),et=names.filter(n=>!hl.includes(n));
  const row=(n,h)=>'<div class="shopRow"><span class="bagIc">'+itemIcon(n)+'</span><div class="grow"><div class="nm">'+n+' × '+inv[n]+'</div><div class="ds">'+effectText(n)+'</div></div>'+
   (pickMode?'<button data-put="'+n+'">'+(sl[slot]===n?"빼기":"넣기")+'</button>':
-  (slotOk(n)?'<span class="hsPick">'+[0,1,2].map(i=>'<button class="'+(sl[i]===n?"on":"")+'" data-hs="'+i+'" data-n="'+n+'" aria-label="'+n+' '+(i+1)+'번 칸에 등록">'+(i+1)+'</button>').join("")+'</span>':"")+'<button data-use="'+n+'">'+(h?"먹기":"사용")+'</button>')+'</div>';
+  (slotOk(n)?'<span class="hsPick">'+Array.from({length:slotN()},(_,i)=>'<button class="'+(sl[i]===n?"on":"")+'" data-hs="'+i+'" data-n="'+n+'" aria-label="'+n+' '+(i+1)+'번 칸에 등록">'+(i+1)+'</button>').join("")+'</span>':"")+'<button data-use="'+n+'">'+(h?"먹기":"사용")+'</button>')+'</div>';
  if(pickMode){
   const l=names.filter(slotOk).sort((a,b)=>(itemDef(b).heal||0)-(itemDef(a).heal||0));
   openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>회복 칸 '+(slot+1)+'</h2><div class="sk">이 칸에 넣어 두고 쓸 것을 고르자.</div>'+
@@ -17133,7 +17129,7 @@ function openInventory(slot){
   $("uiClose").onclick=closePanel;
   document.querySelectorAll("[data-put]").forEach(b=>b.onclick=()=>{setSlot(slot,b.dataset.put);closePanel();});return;}
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎒 가방</h2><div class="sk">❤️ 체력 '+Math.ceil(player.hp)+'/'+player.maxhp+' · 💰 '+wonKo(player.money)+' · 🚿 청결 '+Math.round(player.clean||0)+'</div>'+
-  '<div class="gradeTitle" style="color:#4ade80">💚 회복</div><div class="sk" style="text-align:left">'+(isTouch()?"숫자 <b>1·2·3</b>을 누르면 화면의 회복 칸에 등록된다. 그다음부터는 칸만 누르면 바로 먹는다.":"숫자 <b>1·2·3</b>을 누르면 아래 회복 칸에 등록된다. <b>7·8·9</b> 키로 바로 먹고, <b>Q</b>는 알아서 골라 먹는다.")+'</div>'+
+  '<div class="gradeTitle" style="color:#4ade80">💚 회복</div><div class="sk" style="text-align:left">'+(isTouch()?"숫자 <b>1·2·3</b>을 누르면 화면의 회복 칸에 등록된다. 그다음부터는 칸만 누르면 바로 먹는다.":"숫자 <b>1~5</b>를 누르면 아래 물약 칸에 등록된다. 그다음부터는 키보드 <b>1~5</b>로 바로 먹는다.")+'</div>'+
   (hl.map(n=>row(n,1)).join("")||'<div class="sk">없다. 약국·편의점·음식점에서 사 두자.</div>')+
   (et.length?'<div class="gradeTitle" style="color:#7dd3fc">🎁 그 밖의 물건</div>'+et.map(n=>row(n,0)).join(""):"")+
   '<button class="dBtn gold" id="uiItems">🕶 장착품 — 선글라스·가방 착용/해제</button>'+
@@ -17674,7 +17670,7 @@ function buildingKind(b){
 }
 function enterBuilding(b){
  initBuildingState(b);
- if(b.fire>0){toast("🔥 <b>"+b.name+"</b>에 불이 났다! 들어갈 수 없다<br>가까이서 E로 물을 뿌리거나 소방차를 기다리자",4400);return;}
+ if(b.fire>0){toast("🔥 <b>"+b.name+"</b>에 불이 났다! 들어갈 수 없다<br>가까이서 F로 물을 뿌리거나 소방차를 기다리자",4400);return;}
  if(b.repairT>0&&b.hp<b.maxhp*0.55){toast("🏗 <b>"+b.name+"</b> 복구 중이다 (약 "+Math.ceil(b.repairT/60)+"분 남음)",4200);return;}
  const kind=buildingKind(b);
  if(!shopOpen(kind,b.name)){const hh=shopHours(kind,b.name);
@@ -21469,7 +21465,7 @@ function applySave(d){
    .map(r=>({role:r.role,at:+r.at})); /* 새로고침해도 환생 타이머 유지 */
  processRespawns();
  storyLoad(d.story);bankLoad(d.bank);
- window._ate=!!d.ate;resetHeal();if(Array.isArray(d.hs))healSlots=[0,1,2].map(i=>slotOk(d.hs[i])?d.hs[i]:null);
+ window._ate=!!d.ate;resetHeal();if(Array.isArray(d.hs))healSlots=[0,1,2,3,4].map(i=>slotOk(d.hs[i])?d.hs[i]:null);
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
    CIRCLES.forEach((cl,i)=>cl.d=DEMONS[d.circles[i]-1]);
@@ -21797,13 +21793,13 @@ $("titleMoreBtn").onclick=()=>{
 if(isTouch()){ /* 타이틀 도움말도 터치 버튼 안내로 */
  const helpEl=document.querySelector(".help");
  helpEl.innerHTML=helpEl.innerHTML
-  .replace("<b>이동</b> WASD / 방향키 / 마우스 오른쪽 클릭 / 왼쪽 아래 아무 데나 눌러 스틱","<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱")
-  .replace("<b>달리기</b> Shift","<b>달리기</b> 달리기 버튼")
+  .replace("<b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱","<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱")
+  .replace("<b>달리기</b> Space · Shift","<b>달리기</b> 달리기 버튼")
   .replace("<b>공격</b> J · 클릭 · 공격 버튼","<b>공격</b> 공격 버튼 (가까운 적 자동 조준)")
   .replace("<b>악마 스킬1</b> F (또는 우클릭)","<b>악마 스킬1</b> 스킬 버튼")
   .replace("<b>악마 스킬2</b> G","<b>악마 스킬2</b> 아래쪽 스킬2 버튼")
   .replace("<b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향","<b>조준</b> 가까운 적 자동 조준")
-  .replace("<b>상호작용</b> E","<b>상호작용</b> 노란 버튼/말풍선 터치")
+  .replace("<b>상호작용</b> F","<b>상호작용</b> 노란 버튼/말풍선 터치")
   .replace("<b>도감</b> Tab","<b>도감</b> ☰ 메뉴")
   .replace("마법진에 서서 <b>E</b>를 누르면","마법진에 서서 <b>노란 상호작용 버튼</b>을 누르면");
 }
