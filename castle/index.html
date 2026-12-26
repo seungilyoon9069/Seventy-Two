@@ -11675,9 +11675,10 @@ function devilLoad(s){resetDevil();luciBack=!MY_GAME||!!(s&&s.lb);if(!s||typeof 
  devilLv=clamp(s.lv|0,0,devilLv);devilMurders=Math.max(0,s.m|0);devilKi=clamp(s.ki|0,0,DEVIL_KILL.length);
  devilT=clamp(+s.t||75,20,900);
  devilQueue=(Array.isArray(s.q)?s.q:[]).filter(q=>q&&devilById(q.d)).slice(0,6).map(q=>({d:q.d,why:String(q.why||"").slice(0,60),free:!!q.free}));luciferReturn();}
-/* 예전 저장에서 루시퍼가 떠났으면 한 번 돌려준다: 계약한 악마가 없으면 바로, 있으면 찾아와서 묻는다 */
+/* 내 게임은 이어할 때 계약한 악마가 없으면 언제나 루시퍼가 돌아온다.
+   다른 악마와 계약 중이거나 놀이를 하는 중이면 한 번만 찾아와서 묻는다 */
 function luciferReturn(){
- if(luciBack)return;luciBack=true;
+ if(!MY_GAME||(luciBack&&(currentDemon()||dgame)))return;luciBack=true;
  if(greaterContract==="lucifer")return;
  if(!currentDemon()&&!dgame){const d=devilById("lucifer");greaterContract="lucifer";greaterSeen.add("lucifer");
    followers=[{d,x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];
@@ -14417,6 +14418,7 @@ function toggleDemonForm(){
  updateHUD();saveGame(false);}
 function summonDemon(announce){
  if(demonForm){if(announce)toast("😈 <b>악마 현현 중</b>이다 — 따로 소환되지 않는다. 내가 곧 악마다",4200);return;}
+ if(announce&&MY_GAME&&!currentDemon()&&!dgame){luciferReturn();saveGame(false);return;} /* 내 게임은 소환하면 루시퍼가 온다 */
  if(!followers.length){
    if(announce)toast("🔮 계약한 악마가 없다 — 악마가 다가오면 계약해라",4200);
    return;}
@@ -20306,7 +20308,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p9";
+const BUILD="20261226-p10";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
