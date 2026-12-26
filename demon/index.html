@@ -727,7 +727,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #saveBox .svInfo{font-size:12.5px;line-height:1.5;margin:4px 0 8px}
 #continueBtn{font-size:19px;padding:11px 24px;min-height:52px}
 .charLabel{text-align:center;color:#cfd3ff;font-size:13px;margin:0 0 7px}
-#charRow{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:min(780px,96vw)}
+#charRow{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:min(900px,96vw)}
 .charCard{width:auto;max-width:none;padding:7px 4px 8px}
 .charCard img.charImg{height:92px}
 .charCard .ds{font-size:11px;line-height:1.35;min-height:2.7em}
@@ -742,7 +742,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #titleLineup{width:min(640px,94vw);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
 #titleMore .help{width:100%}
 @media(max-width:760px){
- #charRow{grid-template-columns:repeat(3,1fr);width:min(430px,96vw)}
+ #charRow{grid-template-columns:repeat(4,1fr);gap:6px;width:min(460px,96vw)}
+ .charCard .ds{font-size:11px;word-break:keep-all}
  .charCard{padding:6px 4px 7px}
  .charCard img.charImg{height:66px}
  .charCard .ds{min-height:1.35em}
@@ -1017,7 +1018,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="titleMoreBtn" type="button" aria-expanded="false" aria-controls="titleMore">설명·사진 펼치기 ▼</button>
   <div id="titleMore">
     <div class="sub">광화문에서 강남·잠실·하남·과천·성남까지, 면적 10배로 넓어진 서울 오픈월드.<br>산·들·밭·터널·고속도로까지 전부 갈 수 있다. 악마는 드물게 나타난다. 만나는 순간을 잡아 계약해라.</div>
-    <img id="titleLineup" data-src="assets/castle-lineup-20261226v25.png" alt="확정 캐릭터 6명 픽셀 라인업">
+    <img id="titleLineup" data-src="assets/castle-lineup-20261226v27.png" alt="확정 캐릭터 7명 픽셀 라인업">
     <div class="sub" style="margin:14px 0 2px">고른 캐릭터 8방향 모습</div>
     <div id="dirPreview"></div>
   <div class="sub" style="margin-bottom:2px">날씨 — 기본은 서울 실시간 날씨 그대로</div>
@@ -1073,6 +1074,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>🎯 스킬 범위</b> — 보이는 동그라미가 곧 실제 맞는 범위다 (차도 중심이 원 안에 있을 때만 맞는다). 피해는 중심이 가장 세고 가장자리는 45%로 줄어들어, 왕급이라도 범위 전체가 한 번에 죽지는 않는다.<br>
     <b>💼 알바·직업</b> — 메뉴의 <b>알바·직업</b> 버튼에서 카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관 일을 볼 수 있다. 각 근무지(카페/편의점/약국/음식점 카운터, 오피스 로비, 병원 안내데스크, 경찰서 민원실, 광화문 소방서)에 들어가 근무를 시작하면 주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·타이밍 같은 장소별 업무 8개를 하고, 시급+팁+보너스를 받는다. 직업마다 숙련도·직급·시급이 따로 오르고, 근무하면 게임 시간 1시간과 피로도가 쌓인다 (자거나 샤워하면 풀린다).<br>
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
+    <b>🏦 은행</b> — 광화문·강남·잠실의 <b>한강은행</b>에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자 0.2%가 붙는다. 지점장에게 레벨에 맞는 대출을 받고, 금고를 털 수도 있다(수배 4단계).<br>
     <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 100곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 E로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
@@ -1209,7 +1211,8 @@ const CHARS=[
  {desc:"3번 흑발 남자 · 검은 재킷 · 체인",theme:"#a78bfa",hair:"#26222a",hairD:"#17141c",style:"messy",jacket:"#1e1e26",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffd9b3"},
  {desc:"4번 갈색 양갈래 · 크림 니트",theme:"#fb923c",hair:"#b06a3b",hairD:"#8a4f27",style:"pony",jacket:"#f3e9d7",shirt:"#f3e9d7",pants:"#26304d",shoes:"#222228",skin:"#ffe3c8"},
  {desc:"5번 갈색 머리 남자 · 크로스백",theme:"#2dd4bf",hair:"#4a3428",hairD:"#33241c",style:"messy",jacket:"#23232c",shirt:"#ffffff",pants:"#33363f",shoes:"#eeeeee",skin:"#ffd9b3"},
- {desc:"6번 붉은 눈 남자 · 검은 재킷",theme:"#e02b3c",hair:"#1d1d24",hairD:"#121218",style:"messy",jacket:"#17171e",shirt:"#ffffff",pants:"#141419",shoes:"#eeeeee",skin:"#ffd9b3"}
+ {desc:"6번 붉은 눈 남자 · 검은 재킷",theme:"#e02b3c",hair:"#1d1d24",hairD:"#121218",style:"messy",jacket:"#17171e",shirt:"#ffffff",pants:"#141419",shoes:"#eeeeee",skin:"#ffd9b3"},
+ {desc:"7번 흑발 단발 · 검은 점퍼 · 흰 탑",theme:"#c2486e",hair:"#26232a",hairD:"#121117",style:"bob",jacket:"#1b1a1f",shirt:"#f4f0f4",pants:"#1d1b20",shoes:"#eeeeee",skin:"#ffdcb4"}
 ];
 let playerName=""; /* 사용자가 정한 이름 (저장에 함께 보관) */
 function displayName(){return playerName||"계약자";}
@@ -1301,7 +1304,7 @@ const BUILDINGS=[
  {x:120,y:1460,w:380,h:300,name:"광화문 우체국",c:"#b8a48f",roof:"#937d63",sign:"#432"},
  {x:2100,y:420,w:380,h:300,name:"대한민국역사박물관",c:"#a8b39a",roof:"#7e8c6f",sign:"#232"},
  {x:2100,y:800,w:380,h:260,name:"교보문고 광화문점",c:"#9db3c7",roof:"#71869c",sign:"#123"},
- {x:2100,y:1140,w:380,h:240,name:"세종대로 오피스",c:"#8b93a8",roof:"#656d82",sign:"#223"},
+ {x:2100,y:1140,w:380,h:240,name:"🏦 한강은행 광화문점",c:"#cfc3ab",roof:"#2c3d6b",sign:"#1f2d55"},
  {x:2100,y:1460,w:380,h:300,name:"광화문 경찰서",c:"#5b7fa6",roof:"#405e7d",sign:"#fff",police:true},
  {x:150,y:4340,w:380,h:260,name:"서울병원",c:"#e8ecef",roof:"#9fb4c0",sign:"#c0392b",hospital:true},
  {x:20200,y:2800,w:560,h:380,name:"수도방위 군부대",c:"#6d7a52",roof:"#4c5738",sign:"#fff",army:true},
@@ -1592,6 +1595,11 @@ function expBlockBuildings(x0,y0,x1,y1){
    [13032,13968],[14232,15168],[15432,16368],[16632,17568],[17832,18160],[18440,18768],[19032,H-60]];
  xE.forEach(([a,b])=>yN.forEach(([c,d])=>expBlockBuildings(a,c,b,d)));
  xS.forEach(([a,b])=>yS.forEach(([c,d])=>expBlockBuildings(a,c,b,d)));
+ /* 한강은행은 서울에 세 곳: 광화문점 + 강남역·잠실역에서 가장 가까운 상가 한 채씩 */
+ const names=new Set(Object.values(EXP_SIGNS).flat());
+ [["강남점",11230,9300],["잠실점",16030,8460]].forEach(([n,x,y])=>{let best=null,bd=1e9;
+  BUILDINGS.forEach(b=>{if(b.w<300||b.h<200||!names.has(b.name)||/은행/.test(b.name))return;const d=Math.hypot(b.x+b.w/2-x,b.y+b.h-y);if(d<bd){bd=d;best=b;}});
+  if(best)Object.assign(best,{name:"🏦 한강은행 "+n,c:"#cfc3ab",roof:"#2c3d6b",sign:"#1f2d55"});});
 })();
 /* ===== 청담 명품거리: 브랜드별 명품샵 8곳 =====
    청담 아파트 북쪽 블록(x11136~12064, y7032~7968)을 비워두고
@@ -2271,7 +2279,7 @@ function hourPhaseCalc(h){
 function isNight(){return hourPhase().night;}
 /* 상점 영업시간 (현실 시간) */
 function shopHours(kind,name){
- if(kind==="conv"||kind==="police"||kind==="home"||kind==="army"||kind==="hospital"||kind==="fire")return{open:0,close:24,label:"24시간"};
+ if(kind==="bank"||kind==="conv"||kind==="police"||kind==="home"||kind==="army"||kind==="hospital"||kind==="fire")return{open:0,close:24,label:"24시간"};
  if(/카페|커피|디저트|찻집/.test(name||""))return{open:7,close:23,label:"7~23시"};
  if(kind==="food")return{open:9,close:24,label:"9~24시"};
  if(kind==="lobby")return{open:8,close:22,label:"8~22시"};
@@ -3964,8 +3972,8 @@ function loadSheetSet(prefix,ver,diag){
    (위줄 서북·위·동북, 가운데줄 왼쪽·오른쪽, 아래줄 서남·아래·남동)로 다시 추가했다.
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
-const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-"};
-const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
+const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-",6:"hero7-"};
+const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
@@ -3974,7 +3982,8 @@ const PREVIEW_SHEETS={
 2:{src:"assets/hero3-preview-sheet-v26.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
 3:{src:"assets/hero4-preview-sheet-v26.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
 4:{src:"assets/hero5-preview-sheet-v26.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
-5:{src:"assets/hero6-preview-sheet-v26.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}}};
+5:{src:"assets/hero6-preview-sheet-v26.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}},
+6:{src:"assets/hero7-preview-sheet-v27.png",w:960,h:768,cells:{nw:[0,0,163,384],n:[240,0,168,384],ne:[480,0,163,384],w:[720,0,155,384],e:[0,384,155,384],sw:[240,384,167,384],s:[480,384,176,384],se:[720,384,167,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -4161,7 +4170,7 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,"",true);NPC_SHEETS[n].ownWalk=true;});
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png");NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png");
 const npcArt=n=>"assets/npc26-"+n+"-sheet.png"; /* 대화창 얼굴 그림 */
@@ -8146,7 +8155,7 @@ function releaseFromJail(){
  cam.x=player.x;cam.y=player.y;}
 /* 사람을 죽이거나 건물·차를 부순 큰 죄는 법정으로, 절도·폭행 같은 가벼운 죄는 경찰서 벌금으로 끝난다.
    수배 4단계 이상이거나 집행유예 중이면 가벼운 죄라도 법정에 선다 */
-const isBigCrime=why=>why!=="기물 파손"&&/살해|살인|파괴|파손|방화|화재|폭발|포격|격추|탱크|탈옥/.test(why);
+const isBigCrime=why=>why!=="기물 파손"&&/살해|살인|파괴|파손|방화|화재|폭발|포격|격추|탱크|탈옥|은행/.test(why);
 function settleAtStation(indoor,pts){
  const what=Object.entries(crimeLog).sort((a,b)=>b[1]-a[1]).slice(0,3).map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")||"소란";
  const fine=Math.round(100000+pts*20000),can=player.money>=fine;
@@ -8637,7 +8646,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);tickKiller(dt);
+ tickCrew(dt);tickKiller(dt);tickBank(dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
  else if(!(story.watch>0))story.sus=Math.max(0,(story.sus||0)-dt/15); /* 감시받는 동안에는 식지 않는다 */
@@ -8761,6 +8770,97 @@ function killerDid(e,v){ /* 사건 발생: 플레이어 죄가 아니다. 경찰
  police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((a,b)=>dist(a,v)-dist(b,v)).slice(0,2).forEach(q=>{q.investigate={x:v.x+rand(-50,50),y:v.y+rand(-40,40),t:16};});
  news("속보: "+placeName()+" 인근에서 시민이 숨진 채 발견됐습니다."+(n>1?" 같은 수법의 "+n+"번째 사건입니다. "+(rn?"모두 비 오는 날 일어났습니다. 노란 우의를 본 사람을 찾습니다.":"경찰은 묻지마 연쇄 살인으로 보고 있습니다."):" 피해자와 범인은 모르는 사이로 보입니다."));
  if(n===1||n%3===0)toast("🩸 <b>"+(rn?"빗속에서 사람이 죽었다":"근처에서 묻지마 살인이 일어났다")+"</b> ("+n+"번째)<br>"+(rn?"노란 우의를 입은 사람을 조심해라.":"평범해 보이는 누군가가 범인이다.")+" 등 뒤를 조심해라",5000);}
+/* ===== 한강은행: 예금·이자·대출·ATM·금고 털기 ===== */
+const BANK_TICK=600,BANK_CAP=1e9; /* 10분마다 정산, 이자는 10억 원까지만 붙는다 */
+const newBank=()=>({dep:0,loan:0,t:0,late:0,shut:0,rob:0});
+let bank=newBank(),heist=null;
+function bankLoad(d){bank=newBank();if(!d||typeof d!=="object")return;
+ const n=(v,m)=>Number.isFinite(+v)?clamp(Math.floor(+v),0,m):0;
+ bank={dep:n(d.dep,1e14),loan:n(d.loan,1e12),t:n(d.t,BANK_TICK),late:n(d.late,99),shut:n(d.shut,900),rob:n(d.rob,Date.now())};}
+const loanMax=()=>Math.min(300000000,10000000*player.level);
+function bankSettle(){
+ const got=Math.floor(Math.min(bank.dep,BANK_CAP)*.002);bank.dep+=got;let msg=got?"예금 이자 <b>+"+wonKo(got)+"</b>":"";
+ if(bank.loan>0){let due=Math.max(1,Math.ceil(bank.loan*.005));const fee=due;
+  const a=Math.min(bank.dep,due);bank.dep-=a;due-=a;const b=Math.min(Math.max(0,player.money),due);player.money-=b;due-=b;
+  if(due>0){bank.loan+=due;bank.late=Math.min(99,bank.late+1);msg+=(msg?"<br>":"")+"대출 이자가 모자라 <b>"+wonKo(due)+"</b>이 빚에 더해졌다";}
+  else{bank.late=Math.max(0,bank.late-1);msg+=(msg?"<br>":"")+"대출 이자 -"+wonKo(fee);}}
+ if(msg){toast("🏦 <b>한강은행</b><br>"+msg,3600);updateHUD();saveGame(false);}}
+function tickBank(dt){
+ if(bank.dep>0||bank.loan>0){bank.t+=dt;if(bank.t>=BANK_TICK){bank.t=0;bankSettle();}}else bank.t=0;
+ bank.shut=Math.max(0,bank.shut-dt);
+ if(!heist)return;
+ if(!inInterior||inInterior.kind!=="bank"||player.dead||player.jailed){heist=null;return;}
+ const V=heistSpot();
+ if(Math.hypot(player.x-V.x,player.y-V.y)>62){heist=null;toast("🔐 금고에서 떨어져 손을 멈췄다. 처음부터 다시 돌려야 한다",3000);return;}
+ heist.t+=dt;if((heist.n-=dt)<=0){heist.n=1.6;floater(player.x,player.y-100,"🔓 "+Math.min(99,Math.floor(heist.t/heist.need*100))+"%","#ffd60a");beep(260+Math.random()*120,.05,"square",.03);}
+ if(heist.t<heist.need)return;
+ const quiet=heist.quiet,got=Math.round(rand(3000,8000))*10000;heist=null;bank.rob=Date.now();bank.shut=600;player.money+=got;
+ burst(player.x,player.y-40,"#ffd60a",60,300);sCoin();floater(player.x,player.y-120,"💰 +"+wonKo(got),"#ffd60a");
+ if(quiet)bankAlarm();
+ const i=STOCK_DEFS.findIndex(d=>d.name==="한강은행");if(i>=0)stockShock(i,-.06,"금고 강도");
+ toast("💰 <b>금고를 열었다!</b> "+wonKo(got)+"을 챙겼다<br>경찰이 몰려온다. 문으로 달아나라!",5000);updateHUD();saveGame(true);}
+const bkPt=(x,y)=>({x:pX(x),y:pX(y)});
+function heistSpot(){return bkPt(1560,212);}
+function bankBoss(){return interiorNPCs.find(n=>n.bank==="boss"&&!n.dead);}
+function bankAlarm(){
+ addCrime(40,"은행 강도");
+ if(wanted<4){wanted=4;spawnPolice();}
+ interiorCrimeT=timeNow;lastInteriorSeenT=timeNow;interiorNoise={x:player.x,y:player.y,t:timeNow};indoorPursuitT=6;sSiren();
+ interiorNPCs.forEach(n=>{if(n.dead||isThrall(n))return;
+  if(n.hostileKind){n.aiState="chase";n.sawChase=true;n.suspect=1;n.lastSeen={x:player.x,y:player.y};n.searchT=26;}
+  else if(!n.clerk)n.panic=9;
+  else floater(n.x,n.y-92,pick(["꺄악!","비상벨 눌러요!","쏘지 마세요!"]),"#fff");});
+ updateHUD();}
+function openVault(){
+ if(heist)return;
+ const wait=Math.ceil((bank.rob+1800000-Date.now())/60000),b=bankBoss(),mine=b&&(isThrall(b)||b.charmedT>0);
+ if(wait>0){toast("🔐 금고가 비어 있다. 현금이 다시 들어오기까지 <b>"+wait+"분</b>쯤 남았다",3600);return;}
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔐 은행 금고</h2><div class="sk">'+(mine
+  ?"지점장이 내 말을 듣는다. <b>비밀번호를 알려 줘서 9초</b>면 열리고, 다 열릴 때까지 비상벨이 울리지 않는다."
+  :"다이얼을 돌리는 데 <b>18초</b>가 걸린다. 손을 대는 순간 <b>비상벨</b>이 울리고 수배 4단계가 된다. 경비원과 경찰이 달려온다.")+
+  '<br>안에는 3,000만~8,000만 원쯤 들어 있다. 잡히면 재판을 받는다.</div><button class="dBtn gold" id="bkRob">💰 금고를 턴다</button><button class="dBtn" id="bkNo">그만둔다</button>');
+ $("uiClose").onclick=$("bkNo").onclick=closePanel;
+ $("bkRob").onclick=()=>{closePanel();const V=heistSpot();if(!inInterior||inInterior.kind!=="bank"||Math.hypot(player.x-V.x,player.y-V.y)>62)return;
+  heist={t:0,n:.4,need:mine?9:18,quiet:!!mine};player.vx=player.vy=0;player.face=-Math.PI/2;player._dir="back";
+  if(!mine)bankAlarm();toast(mine?"🤫 지점장이 비밀번호를 속삭인다. 금고 앞에서 떨어지지 마라":"🚨 <b>비상벨이 울렸다!</b> 금고 앞에서 버텨라",3800);};}
+function drawVault(){if(!heist)return;const p=bkPt(1464,4),w=96,k=Math.min(1,heist.t/heist.need);px(ctx,p.x,p.y,w,12,"#1a1424");px(ctx,p.x+2,p.y+2,(w-4)*k,8,"#ffd60a");}
+function bankClosed(){if(bank.shut<=0)return false;toast("🚧 강도 사건 수습 중이라 창구가 닫혔다. <b>"+Math.ceil(bank.shut/60)+"분</b> 뒤에 다시 연다. ATM은 쓸 수 있다",3600);return true;}
+function openBank(kind){ /* desk 창구 · atm · loan 지점장 */
+ if(kind!=="atm"&&bankClosed())return;
+ const loan=kind==="loan",mx=loanMax(),room=Math.max(0,mx-bank.loan),row=(t,v,c)=>'<div style="display:flex;justify-content:space-between;gap:10px"><span>'+t+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b></div>';
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+(loan?"💼 지점장 대출 상담":kind==="atm"?"🏧 ATM":"🏦 한강은행 창구")+'</h2><div class="sk">'+
+  row("가진 돈",wonKo(player.money))+row("맡긴 돈",wonKo(bank.dep),"#4ade80")+(loan||bank.loan?row("갚을 돈",wonKo(bank.loan),"#ff8fa3"):"")+(loan?row("더 빌릴 수 있는 돈",wonKo(room)):"")+
+  '<div style="margin-top:8px">'+(loan?"한도는 레벨마다 1,000만 원씩 늘어 3억 원까지다. 이자는 10분마다 0.5%이고 맡긴 돈, 가진 돈 순서로 저절로 빠진다.":"맡긴 돈은 강도도 못 뺏고 체포돼도 그대로다. 10분마다 이자 0.2%가 붙는다(10억 원까지).")+'</div></div>'+
+  '<input id="bkAmt" class="vdIn" inputmode="numeric" maxlength="16" placeholder="금액 (원)" autocomplete="off"><div class="dgrid">'+[["+10만",1e5],["+100만",1e6],["+1,000만",1e7],["+1억",1e8]].map(q=>'<button class="dBtn" data-bk="'+q[1]+'">'+q[0]+'</button>').join("")+'</div>'+
+  '<div class="dgrid"><button class="dBtn gold" id="bkIn">'+(loan?"💵 빌리기":"📥 맡기기")+'</button><button class="dBtn gold" id="bkOut">'+(loan?"✅ 갚기":"📤 찾기")+'</button><button class="dBtn" id="bkInAll">'+(loan?"한도까지 빌리기":"전부 맡기기")+'</button><button class="dBtn" id="bkOutAll">'+(loan?"전부 갚기":"전부 찾기")+'</button></div><div class="sk" id="bkMsg"></div>');
+ const amt=()=>Math.floor(+String($("bkAmt").value).replace(/[^0-9]/g,"")||0),bad=m=>{$("bkMsg").innerHTML=m;beep(220,.15,"square",.04);};
+ $("uiClose").onclick=closePanel;
+ $("bkAmt").oninput=()=>{const v=amt();$("bkAmt").value=v?v.toLocaleString():"";};
+ $("uiCard").querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>{$("bkAmt").value=(amt()+ +b.dataset.bk).toLocaleString();});
+ const go=(v,plus)=>{
+  v=Math.floor(v);if(!(v>0))return bad(v===0?"금액을 적거나 단추로 골라라.":"할 수 없다.");
+  if(loan&&plus){if(bank.late>=3)return bad("이자가 여러 번 밀려 더 빌려줄 수 없다.");if(v>room)return bad("지금은 "+wonKo(room)+"까지 빌릴 수 있다.");bank.loan+=v;player.money+=v;}
+  else if(loan){v=Math.min(v,bank.loan);if(!v)return bad("갚을 돈이 없다.");if(v>player.money)return bad("가진 돈이 모자란다.");bank.loan-=v;player.money-=v;if(!bank.loan)bank.late=0;}
+  else if(plus){if(v>player.money)return bad("가진 돈이 모자란다.");player.money-=v;bank.dep+=v;}
+  else{if(v>bank.dep)return bad("맡긴 돈이 모자란다.");bank.dep-=v;player.money+=v;}
+  sCoin();updateHUD();saveGame(true);openBank(kind);$("bkMsg").innerHTML="✅ "+wonKo(v)+"을 "+(loan?(plus?"빌렸다":"갚았다"):(plus?"맡겼다":"찾았다"));};
+ $("bkIn").onclick=()=>go(amt(),true);$("bkOut").onclick=()=>go(amt(),false);
+ $("bkInAll").onclick=()=>go(loan?room:player.money,true)||0;$("bkOutAll").onclick=()=>go(loan?Math.min(bank.loan,player.money):bank.dep,false)||0;}
+function bankPoints(){
+ const P=(x,y,r,label,fn)=>({...bkPt(x,y),r,label,fn}),live=k=>interiorNPCs.some(n=>n.bank===k&&!n.dead),L=[];
+ if(live("teller"))[738,915,1093,1270].forEach((x,i)=>L.push(P(x,425,46,"E 🏦 "+(i+1)+"번 창구 — 돈 맡기기·찾기",()=>openBank("desk"))));
+ [310,413,517].forEach(x=>L.push(P(x,250,32,"E 🏧 ATM — 돈 맡기기·찾기",()=>openBank("atm"))));
+ if(live("boss"))[1540,1880].forEach(x=>L.push(P(x,530,52,"E 💼 지점장 — 대출 상담",()=>openBank("loan"))));
+ if(!heist)L.push(P(1560,212,46,"E 🔐 금고 — 털기",openVault));
+ [[292,486,372,546],[628,640,726,706],[1632,838,1515,850]].forEach(q=>L.push(P(q[2],q[3],36,"E 🛋 소파에 앉기 (체력·기력 회복)",()=>{const a=bkPt(q[0],q[1]),b=bkPt(q[2],q[3]);sitPose(a.x,a.y,Math.PI/2,b.x,b.y,"소파에 앉았다");})));
+ return L;}
+function makeBankNPCs(mk){
+ const at=(x,y,o)=>{const p=bkPt(x,y);return mk(p.x,p.y,{acc:null,...o});};
+ [738,915,1270].forEach(x=>{const n=at(x,284,{clerk:true,stay:true,look:0,role:"은행원",sprite:"bteller"});n.bank="teller";n.front=[x-62,262,x+62,392];});
+ {const n=at(1705,424,{clerk:true,stay:true,look:0,role:"은행 지점장",sprite:"bmanager",hp:70});n.bank="boss";n.front=[1590,408,1812,500];}
+ {const n=at(1462,268,{stay:true,look:0,role:"은행 경비원",sprite:"bguard",hostileKind:"police",hp:280});n.bank="guard";}
+ [[190,486],[520,640],[1735,838]].forEach(q=>{if(Math.random()<.35)return;const n=at(q[0],q[1],{role:"손님",stay:true});n.face=Math.PI/2;n.sit={face:Math.PI/2};});
+ [[1093,430],[413,252],[700,790]].forEach((q,i)=>{const n=at(q[0],q[1],{role:"손님"});n.wait=i<2?rand(8,20):rand(1,5);n.face=-Math.PI/2;});}
 /* ===== 취재진: 별 3개부터 기자와 카메라맨, 기자들이 의심하면 파파라치 =====
    찍혔다고 바로 범인이나 계약자가 되지 않는다. 기자들의 의심(story.press 0~100)이 먼저 쌓인다.
    20부터 파파라치가 몰래 따라다니고, 악마의 힘이 찍히면 감시대상(story.watch초), 100이면 특종으로 이름이 나온다.
@@ -9925,7 +10025,7 @@ const STORY=[
 ];
 let story={i:0,cur:0,on:false,end:null},side=null,sideCool={},bookPend=null;
 function storyNow(){return STORY[story.i]||null;}
-function resetStory(){tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:200,2:30};killerHp={};story={i:0,cur:0,on:false,end:null};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -11754,10 +11854,11 @@ function openMapPick(mode,ctx){
  beep(660,.07,"triangle",.04);}
 /* ---- 지도 검색: 낱말 → 장소 목록 → 지도 핀 ---- */
 let mapHits=[];
-const MAP_CHIPS=[["🏠","매물"],["🏎","자동차"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
+const MAP_CHIPS=[["🏠","매물"],["🏎","자동차"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🏦","은행"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
 /* 찾는 말 → 어떤 장소인가. 앞에서부터 처음 맞는 줄을 쓴다 */
 const MAP_WORDS=[
  [/매물|부동산|^집$|집구|아파트|주택|펜트|원룸|투룸|오피스텔|이사/,p=>p.k==="house"],
+ [/은행|에이티엠|atm|대출|예금|적금|저축|금고/i,p=>p.k==="bank"],
  [/정류장|버스/,p=>p.k==="bus"],
  [/지하철|전철|^역$/,p=>p.k==="subway"],
  [/자동차|슈퍼카|^차$|차사|차매장|차구매|딜러|부가티|페라리|람보|포르쉐/,p=>p.k==="carshop"],
@@ -11780,7 +11881,7 @@ const MAP_WORDS=[
  [/서점|^책$/,p=>/서점|문고/.test(p.n)],
  [/마법진|악마|계약|소환/,p=>p.k==="circle"],
  [/알바|일자리|직업/,p=>["food","conv","hospital","police","fire"].includes(p.k)&&!/케이블카|비닐|정미소|농기구|회관/.test(p.n)||/약국/.test(p.n)]];
-const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢"};
+const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢",bank:"🏦"};
 function mapPlaces(){
  const L=[];
  PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+wonKo(h.price)}));
@@ -16193,6 +16294,12 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"7번째 캐릭터 · 한강은행",items:[
+  "7번째 캐릭터(흑발 단발 · 검은 점퍼)가 추가됐다. 시작 화면에서 고를 수 있다.",
+  "한강은행이 광화문, 강남, 잠실 세 곳에 문을 열었다. 은행원, 지점장, 경비원이 일하고 지도에서 “은행”으로 찾을 수 있다.",
+  "창구와 ATM에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자가 붙는다.",
+  "지점장에게 대출을 받을 수 있다. 한도는 레벨에 따라 커진다.",
+  "금고를 털 수도 있다. 비상벨이 울리고 경찰이 몰려오지만, 지점장을 홀리거나 수하로 만들면 조용히 열린다."]},
  {date:"2026-12-26",title:"집값 인하",items:["모든 집값을 10분의 1로 내렸다. 예: 원룸 3,200만 원, 명동 아파트 1억 6,000만 원, 한강뷰 펜트하우스 18억 원."]},
  {date:"2026-12-26",title:"1번 연쇄 살인마 · 2번 우의 살인마",items:[
   "비 오는 날에만 노란 우의를 입은 살인마가 나타난다. 비가 그치면 사라진다.",
@@ -16977,6 +17084,7 @@ function openProperty(h){
 }
 function buildingKind(b){
  if(b.cloth)return"shop";
+ if(/은행/.test(b.name))return"bank";
  if(b.fireStation||/소방서/.test(b.name))return"fire";
  if(b.police||/경찰서/.test(b.name))return"police";
  if(b.army||/군부대/.test(b.name))return"army";
@@ -17005,7 +17113,7 @@ function buildingFloors(desc){
  if(desc.kind==="police")return 5;
  if(desc.kind==="fire")return 2;
  if(desc.kind==="army"||desc.kind==="hospital")return 3;
- if(desc.kind==="home")return 1;
+ if(desc.kind==="home"||desc.kind==="bank")return 1;
  let h=0;for(const ch of (desc.name||""))h=(h*31+ch.charCodeAt(0))>>>0;
  if(desc.kind==="lobby")return 9+h%10;      /* 고층 건물 9~18층 */
  if(desc.kind==="shop")return 4+h%4;        /* 4~7층 */
@@ -17017,6 +17125,7 @@ function floorLabel(desc,f){
  if(desc.kind==="army")return["위병소·내무반","지휘실","특수부대 대기실"][f-1]||f+"층";
  if(desc.kind==="fire")return["소방서 차고·민원","대기실"][f-1]||f+"층";
  if(desc.kind==="hospital")return["접수·응급실","진료실","병동"][f-1]||f+"층";
+ if(desc.kind==="bank")return"영업장";
  if(f===top)return"옥상 전망대";
  if(desc.kind==="lobby")return f===1?"로비":f===top-1?"임원실":"사무실";
  if(desc.kind==="shop")return f===1?"매장":f===top-1?"사무실":"매장·창고";
@@ -17060,6 +17169,7 @@ function makeInteriorNPCs(kind,desc){
    const c=mk(620,266,{clerk:true,stay:true,look:0,acc:null,role:th.staff});
    guest(380,520,"손님");guest(880,540,"손님");guest(1560,520,"손님");
    return;}
+ if(kind==="bank"){makeBankNPCs(mk);return;}
  if(kind==="police"){
    /* 층마다 근무 경찰이 빽빽하게 보인다 (민원실·수사과·서장실·청장실 경호·옥상) */
    const row=(y,n,role,hp,x0,x1)=>{for(let i=0;i<n;i++)
@@ -17173,6 +17283,7 @@ function enterInterior(desc,quiet){
      :"🏰 <b>골든캐슬 "+(desc.floor||1)+"층 "+floorLabel(desc)+"</b>에 들어왔다<br>건물 전체가 내 소유다. 왼쪽 벽 엘리베이터로 층을 오가자")
      :desc.kind==="home"?(isPenthouse(desc)?"🏠 <b>"+desc.name+"</b>에 들어왔다 · 현관문 🔒 잠김<br>넓은 거실·주방·침실·욕실·옷방, 위쪽 <b>테라스</b>까지 나가보자 (미닫이문으로 나간다)":"🏠 <b>"+desc.name+"</b>에 들어왔다 · 현관문 🔒 잠김<br>침대에 눕고, 샤워하고, 소파·의자에 앉아보자 · 욕실 문은 주방 쪽 아래 벽에 있다")
      :desc.kind==="police"?"🚔 <b>"+desc.name+"</b> 민원실에 들어왔다<br>엘리베이터로 수사과·서장실·청장실까지 갈 수 있다. 건물 안도 안전지대는 아니다"
+     :desc.kind==="bank"?"🏦 <b>한강은행</b>에 들어왔다<br>창구에서 돈을 맡기면 이자가 붙고, 지점장에게 대출을 받을 수 있다"
      :desc.kind==="lobby"?"🚪 <b>"+desc.name+"</b> 로비에 들어왔다<br>고층 건물이다 — 엘리베이터로 "+desc.floors+"층까지 갈 수 있다"
      :desc.brand?"✨ <b>"+desc.name+"</b>에 들어왔다<br>청담 명품거리 브랜드 매장이다 — 상의·하의·모자·신발·액세서리를 <b>종류마다 3종</b>씩 미리 입어보고 살 수 있다"
      :isClothingShop(desc.name)?"👕 <b>"+desc.name+"</b>에 들어왔다<br>계산대·행거·피팅룸에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 미리 입어보고 살 수 있다. 위쪽 <b>✨ 명품샵 구역</b>에서 브랜드 상품도 볼 수 있다"
@@ -17183,7 +17294,7 @@ function enterInterior(desc,quiet){
 }
 function exitInterior(){
  player.pose=null;
- const name=inInterior?inInterior.name:"";
+ const name=inInterior?inInterior.name:"";heist=null;
  inInterior=null;interiorNPCs=[];indoorZoom=false;resize();
  player.x=interiorReturn.x;player.y=interiorReturn.y+8;
  player.vx=player.vy=0;player.face=Math.PI/2;player._dir="front";
@@ -17483,6 +17594,7 @@ function interiorPoints(){
     sitPose(773,642,-Math.PI/2,773,672,"식탁 의자에 앉았다");
     toast("🪑 <b>식탁 의자에 앉았다.</b> 움직이면 일어난다",2800);}}
  ];
+ if(k==="bank")return bankPoints();
  if(k==="police"&&(inInterior.floor||1)>1)return[
   {x:620,y:368,r:120,label:"E "+floorLabel(inInterior)+" 안내",fn:()=>toast("🚔 <b>"+(inInterior.floor)+"층 "+floorLabel(inInterior)+"</b><br>"+
     ((inInterior.floor)===3?"서장이 근무 중이다. 경호 경찰이 지키고 있다":
@@ -17554,7 +17666,8 @@ function interiorInteract(){
    else
      pts.push({x:D.x,y:D.y,r:104,label:"E 🔒 현관문 (잠김) — 열고 나가기",fn:exitInterior});
  }
- if((inInterior.floor||1)===1&&inInterior.kind!=="home"){
+ if(inInterior.kind==="bank")pts.push({x:D.x,y:D.y,r:52,label:"E 🚪 밖으로 나가기",fn:exitInterior});
+ if((inInterior.floor||1)===1&&inInterior.kind!=="home"&&inInterior.kind!=="bank"){
   const jid=jobForInterior(inInterior);
   if(jid&&jid!=="fire"&&jid!=="hospital")
    pts.push({x:430,y:438,r:118,label:"E "+JOB_DEFS[jid].icon+" "+JOB_DEFS[jid].name+" 근무하기 (시급 "+jobWage(jid).toLocaleString()+"원)",
@@ -17563,7 +17676,7 @@ function interiorInteract(){
    pts.push({x:812,y:438,r:118,label:"E 🛵 배달 라이더 근무하기 (시급 "+jobWage("delivery").toLocaleString()+"원)",
      fn:()=>openJobDetail("delivery")});
  }
- if(inInterior.kind!=="home"){
+ if(inInterior.kind!=="home"&&inInterior.kind!=="bank"){
    pts.push({x:896,y:300,r:104,label:"E 🛗 엘리베이터 ("+(inInterior.floor||1)+"층 "+floorLabel(inInterior)+" · 총 "+buildingFloors(inInterior)+"층)",fn:openElevator});
    /* 방동: 계단실·숨을 곳·옷 갈아입기 */
    pts.push({x:1406,y:540,r:120,label:"E 🪜 계단실 — 한 층씩 오르내리기",fn:()=>{
@@ -17665,9 +17778,17 @@ const ROOMS={
    [462,505,724,680],[820,508,1030,598],[1122,452,1430,632],[1306,752,1520,848],[1626,786,1846,884],
    [1188,790,1258,895],[1448,400,1550,524],[1562,330,1664,440],[1720,240,1938,460],[1626,390,1870,552],[1642,505,1786,614],
    [1846,490,1938,606],[1536,575,1646,690],[1764,612,1870,726],[1850,620,1938,784],[1868,805,1938,895]])}};
+ROOMS.bank={img:"assets/bank.webp",door:roomPt([1000,665]),lift:roomPt([1000,665]),lamps:[[846,780],[1154,780],[1836,380]],
+ search:[[220,280],[400,260],[640,290],[240,640],[640,560],[700,790],[330,820],[830,560],[1200,560],[1290,460],[1560,250],[1760,250],[1450,560],[1520,720],[1480,850]].map(q=>[pX(q[0]),pX(q[1])]),
+ solids:roomRects([[0,0,2000,180],[0,0,44,938],[1958,0,2000,938],[0,898,810,938],[1190,898,2000,938],[808,700,1192,938],
+  [637,160,703,197],[1387,160,1453,197],[1667,160,1735,197],[264,60,563,222],[682,170,1410,392],[1400,385,1468,432],[1818,125,1940,297],
+  [575,350,630,422],[115,420,373,512],[415,458,508,513],[170,520,317,587],[338,608,441,667],[447,575,706,667],[503,674,650,742],
+  [50,280,108,322],[48,470,106,512],[46,740,104,786],[736,835,795,880],[1210,835,1268,880],[1913,690,1968,732],[1890,835,1948,880],
+  [752,480,875,500],[1135,480,1255,500],[848,615,900,638],[1103,615,1156,638],
+  [1558,408,1855,500],[1662,340,1750,408],[1603,520,1675,597],[1735,520,1807,597],[1563,612,1863,677],[1328,735,1432,782],[1553,755,1845,868]])};
 const ROOM_FLOORS={1:"cafe"}; /* 골든캐슬 층 → 그림 방 */
 function roomMap(d){d=d||inInterior;if(!d||d.roof)return null;
- return pentMap(d)?ROOMS.pent:d.golden?ROOMS[ROOM_FLOORS[d.floor||1]]||null:null;}
+ return d.kind==="bank"?ROOMS.bank:pentMap(d)?ROOMS.pent:d.golden?ROOMS[ROOM_FLOORS[d.floor||1]]||null:null;}
 function interiorDoor(){const R=roomMap();return R?R.door:{x:620,y:664};}
 function interiorBox(){return roomMap()?{x0:30,x1:PENT.w-26,y0:30,y1:pX(908)}:{x0:76,x1:interiorW()-76,y0:152,y1:696};}
 function interiorH(){return roomMap()?PENT.h:ST.h;}
@@ -18440,6 +18561,7 @@ function interiorOccluders(desc){
  const kind=desc.kind,floor=desc.floor||1,top=buildingFloors(desc);
  const R=(x,y,w,h,base)=>({x,y,w,h,base:base===undefined?y+h:base});
  const list=[];
+ if(kind==="bank")return list; /* 은행도 그림 가구 전체가 막힌 영역이다 */
  if(kind!=="home")list.push(R(836,136,132,122,258));        /* 엘리베이터 */
  if(kind==="home"&&isPenthouse(desc)&&desc.roof){
    list.push(R(700,441,312,79,520),R(1080,441,212,79,520),
@@ -18667,6 +18789,7 @@ const PENT_TV=[[80,417],[108,462],[94,607],[64,555]];
 function drawInterior(){
  const desc=inInterior,kind=desc.kind;
  if(desc.golden&&(desc.floor||1)<9){drawGoldenFloor(desc);return;}
+ if(kind==="bank"){drawPicRoom(desc,ROOMS.bank);drawVault();return;}
  if(isPenthouse(desc)){drawPenthouse(desc);
    return;}
  const upperFloor=(desc.floor||1)>1&&(kind==="police"||kind==="lobby"); /* 위층은 1층 가구 없이 층 전용 실내만 */
@@ -20482,7 +20605,7 @@ function saveGame(show){
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,timeOffsetH,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
-  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},
+  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},
   ...jobsStocksSaveData(),
   devil:devilSave(),kills,destroyCount,story:storySave(),ate:!!window._ate,thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
@@ -20677,7 +20800,7 @@ function applySave(d){
    .filter(r=>r&&POP_CAPS[r.role]&&isFinite(r.at))
    .map(r=>({role:r.role,at:+r.at})); /* 새로고침해도 환생 타이머 유지 */
  processRespawns();
- storyLoad(d.story);
+ storyLoad(d.story);bankLoad(d.bank);
  window._ate=!!d.ate;
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
@@ -20701,7 +20824,7 @@ function applySave(d){
    {x:clamp(d.interiorReturn.x,40,W-40),y:clamp(d.interiorReturn.y,60,H-30)}:{x:1300,y:1400};
  /* 위치 복원: 실내 > 역 > 감옥 > 거리 */
  const px0=num(pl.x,40,W-40,1300),py0=num(pl.y,60,H-30,1400);
- if(d.inInterior&&["home","shop","food","conv","lobby","police","hospital","fire","army"].includes(d.inInterior.kind)&&
+ if(d.inInterior&&["home","shop","food","conv","lobby","bank","police","hospital","fire","army"].includes(d.inInterior.kind)&&
     (d.inInterior.kind!=="home"||ownedHomes.has(d.inInterior.homeId))){
    enterInterior({kind:d.inInterior.kind,
      name:d.inInterior.homeId==="home8"?"골든캐슬":String(d.inInterior.name||"실내"),
@@ -21146,7 +21269,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-42";
+const BUILD="20261226-43";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
