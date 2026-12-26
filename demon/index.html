@@ -4186,16 +4186,13 @@ const LUC_DIR_IMGS=[];
 for(let i=0;i<8;i++){const cv=document.createElement("canvas");
  cv.width=0;cv.height=0;cv.naturalWidth=170;cv.naturalHeight=108;cv._ready=false;
  LUC_DIR_IMGS.push(cv);}
-/* 정면은 사용자가 준 원본을 도트 한 칸 = 1픽셀로 뽑은 그림 (키 108칸) */
-const LUC_FRONT=new Image();LUC_FRONT.onload=()=>{LUC_FRONT._ready=true;};LUC_FRONT.src="assets/lucifer-front-v2.png";
 const LUC_HI=2; /* 루시퍼는 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
 {const sheet=new Image();
- /* 옆·뒤 5방향: 옆(동)·뒤(북)·뒤 대각선(북동)과 그 반대쪽. 몸은 옛 그림, 날개는 새 그림이다 */
- sheet.onload=()=>{[0,6,7,4,5].forEach((dir,k)=>{const cv=LUC_DIR_IMGS[dir];
-   cv.width=170;cv.height=108;cv.getContext("2d").drawImage(sheet,k*170,0,170,108,0,0,170,108);});
-  LUC_DIR_IMGS.forEach(cv=>cv._ready=true); /* 앞쪽 3방향(1·2·3)은 LUC_FRONT를 쓴다 */
+ /* 8방향 모두 사용자가 준 새 그림 (170x108칸씩, 동부터 시계 방향) */
+ sheet.onload=()=>{LUC_DIR_IMGS.forEach((cv,k)=>{
+   cv.width=170;cv.height=108;cv.getContext("2d").drawImage(sheet,k*170,0,170,108,0,0,170,108);cv._ready=true;});
   sheet.removeAttribute("src");};
- sheet.src="assets/lucifer-dirs-v2.png";}
+ sheet.src="assets/lucifer-dirs-v3.png";}
 /* 등급별 키(블록). 동행 악마는 작게(기사 41~왕 55), 마법진에서는 +26블록으로
    크게 띄워 모바일 화면에서도 날개·머리·꼬리 실루엣이 읽히게 한다.
    루시퍼만 예외: 왕관·발밑 검은불꽃까지 포함해 50블록으로 그린다.
@@ -4229,7 +4226,7 @@ function demonSprite(d,blocksH){
  const im=DEMON_IMGS[d.no];
  if(!im)return null;
  if(!im._ready){if(im._ensure)im._ensure();return null;} /* 로딩 중엔 이름표만 */
- if(d.key==="lucifer"&&!(LUC_FRONT._ready&&LUC_DIR_IMGS.every(x=>x._ready)))return null; /* 8방향 포즈 로딩 중 */
+ if(d.key==="lucifer"&&!LUC_DIR_IMGS.every(x=>x._ready))return null; /* 8방향 포즈 로딩 중 */
  const w=Math.max(8,Math.round(blocksH*im.naturalWidth/im.naturalHeight)),h=blocksH;
  const tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;
  const tc=tmp.getContext("2d");tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality="high";
@@ -4308,12 +4305,10 @@ function demonSprite(d,blocksH){
   const sc=blocksH/50,cx0=W2/2,halfW=(w+PAD*2)/2; /* 날개·팔·다리 구간은 몸 크기 기준 */
   /* 방향별 포즈를 같은 캔버스·같은 키(50블록 기준)로 굳힌다.
      옆모습은 좁고 정면은 넓은 원래 너비 그대로라 방향이 바로 읽힌다 */
-  const odDir=LUC_DIR_IMGS.map((dim0,di)=>{
-   const front=di>=1&&di<=3,dim=front?LUC_FRONT:dim0; /* 앞쪽 3방향은 새 그림. 남동은 좌우를 뒤집는다 */
+  const odDir=LUC_DIR_IMGS.map(dim=>{
    const dw=Math.max(8,Math.round(blocksH*dim.naturalWidth/dim.naturalHeight));
    const cv3=document.createElement("canvas");cv3.width=W2;cv3.height=H2;
    const c3=cv3.getContext("2d");c3.imageSmoothingEnabled=false;c3.imageSmoothingQuality="high";
-   if(di===1){c3.translate(W2,0);c3.scale(-1,1);}
    c3.drawImage(dim,Math.round((W2-dw)/2),PAD,dw,blocksH);
    let dat;try{dat=c3.getImageData(0,0,W2,H2);}catch(e){return od;}
    const dd3=dat.data;
@@ -14460,6 +14455,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"루시퍼 8방향 새 그림",items:["루시퍼가 앞·옆·뒤·대각선 여덟 방향 모두 새로 그린 모습으로 걷는다."]},
  {date:"2026-12-26",title:"거리를 걷는 판사·검사·변호사",items:[
   "판사 정태성, 검사 강무진, 변호사 윤세아가 새 모습으로 8방향을 보며 거리를 돌아다닌다.",
   "최고 로펌 변호사 서도윤이 새로 등장했다. 재판에서 최고 로펌을 선임하면 직접 변호한다."]},
@@ -19333,7 +19329,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-8";
+const BUILD="20261226-9";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
