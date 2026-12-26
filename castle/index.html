@@ -4168,7 +4168,7 @@ function demonHiHtml(no,style,extra,lazy){
    칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
    모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v6.png",cw:170,ch:108,blocks:50,front:"assets/lucifer-front-v4.png"}};
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v7.png",cw:184,ch:116,blocks:58,front:"assets/lucifer-front-v5.png"}};
 ["satan","beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 function greatFront(d){return GREAT_ART[d.key].front;}
 function greatDirs(d){const A=GREAT_ART[d.key];
@@ -20387,7 +20387,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p15";
+const BUILD="20261226-p16";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
