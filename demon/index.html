@@ -4362,7 +4362,7 @@ function demonHiHtml(no,style,extra,lazy){
    칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
    모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v8.png",cw:184,ch:114,blocks:57,front:"assets/lucifer-front-v6.png"}};
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v7.png"}};
 ["satan","beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -4495,7 +4495,7 @@ function trimDemonSprites(spr){
    다리는 좌·우가 번갈아 들고 나가며(벌어지지 않게 보폭은 작게), 팔은 반대쪽으로 흔들고,
    날개·꼬리는 작게 젓는다. 프레임은 처음 보일 때 한 장씩 만들어 끊기지 않게 한다 */
 function greatSprite(d,blocksH,dirs){
-  const A=artOf(d),bodyB=blocksH*50/A.blocks,PAD=3*LUC_HI,w=Math.round(bodyB*0.825);
+  const A=artOf(d),bodyB=blocksH*50/A.blocks,PAD=3*(A.hi||LUC_HI),w=Math.round(bodyB*0.825);
   const W2=Math.max(w,Math.ceil(blocksH*A.cw/A.ch/2)*2)+PAD*2,H2=blocksH+PAD*2,dy0=blocksH-bodyB; /* dy0: 모자·뿔 자리 */
   const sc=bodyB/50,cx0=W2/2,halfW=(w+PAD*2)/2; /* 날개·팔·다리 구간은 몸 크기 기준 */
   /* 방향별 포즈를 같은 캔버스·같은 키(50블록 기준)로 굳힌다.
@@ -4552,14 +4552,17 @@ function greatSprite(d,blocksH,dirs){
        const t=clamp((v-0.655)/0.345,0,1),tw=Math.pow(t,1.3);
        const sideS=sx<cx0?-1:1,legP=p+(sideS<0?0:Math.PI);
        const swing=-Math.cos(legP)*amp,lift=Math.max(0,Math.sin(legP))*amp;
-       const legMask=1-smooth(0.40,0.85,au)*0.72; /* 검은 불꽃은 늦게 따라온다 */
+       const legMask=1-smooth(A.flame?0.34:0.40,A.flame?0.62:0.85,au)*(A.flame?0.94:0.72); /* 검은 불꽃은 늦게 따라온다 */
        sx-=(D.fx*3.9*swing+sideS*(1-Math.abs(D.fx))*0.45*swing
             +D.fx*1.3*lift*Math.sin(t*Math.PI))*sc*tw*legMask;
        sy+=lift*(2.1+0.9*Math.abs(D.fy))*sc*Math.pow(t,1.55)*legMask;
        if(D.fx!==0&&sideS*D.fx<0)farLeg=1;}
      let isx=Math.round(sx),isy=Math.round(sy);
      if(isx<0||isy<0||isx>=W2||isy>=H2)continue;
-     const so=(isy*W2+isx)*4,o=(y*W2+x)*4;
+     let so=(isy*W2+isx)*4;const o=(y*W2+x)*4;
+     if(A.flame&&v>0.72){ /* 발밑 보라 불꽃: 그림 속 불꽃이 위로 날름거린다 */
+       const fy=isy+Math.round((0.5+0.5*Math.sin(p*2+x*0.42))*1.5*sc);
+       if(fy<H2){const q=(fy*W2+isx)*4;if(src[q+3]&&src[q+2]>src[q+1]*1.7&&src[q+2]>70&&(!src[so+3]||src[so+2]>src[so+1]*1.7&&src[so+2]>70))so=q;}}
      if(!src[so+3])continue;
      const farWing=opp&&au>0.42&&v<0.72?0.94:1;
      const dim=(farLeg?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
@@ -4620,7 +4623,7 @@ function drawLuciferFlames(c,x,y,drawW,front,moving,atkT){
  c.globalAlpha=baseAlpha;
 }
 function drawDemonImg(c,x,y,d,delta,face,walk,ent){
- const hi=dirArt(d)?LUC_HI:1,B=BLOCK/hi;
+ const A=artOf(d),hi=A?A.hi||LUC_HI:1,B=BLOCK/hi;
  const blocksH=demonBlocks(d,delta)*hi;
  const spr=demonSprite(d,blocksH);
  if(!spr)return false;
@@ -4676,13 +4679,13 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
  /* 루시퍼 발밑 검은 불꽃 뒤쪽 혀 (다리 뒤에서 크게 타오른다) */
- if(d.key==="lucifer")drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,false,moving,atkT);
+ if(d.key==="lucifer")drawLuciferFlames(c,x+lx-(lucOct===0?17:lucOct===4?-17:0),y+ly-3,drawH*(lucOct%4?0.6:0.36),false,moving,atkT);
  c.save();
  c.translate(snapB(x+lx+swayX),snapB(y+ly+bobB*BLOCK));
  if(flip)c.scale(-1,1);
  /* 네모 픽셀 그대로. 화면 1픽셀보다 점이 작아지는 저해상도 화면에서만 부드럽게 줄인다 */
  c.imageSmoothingEnabled=hi>1&&B*ZOOM*DPR<1;if(c.imageSmoothingEnabled)c.imageSmoothingQuality="high";
- const offX=-Math.round(spr.w/2)*B,top=-(spr.h-(spr.pad||2)-2*hi)*B;
+ const offX=-Math.round(spr.w/2)*B,top=-(spr.h-(spr.pad||2)-2*hi-(A&&A.foot?A.foot-2:0))*B;
  if(lean===0)c.drawImage(frame,offX,top,drawW,drawH);
  else{const strip=2; /* 가로 띠 단위로 기울여 점 크기는 그대로 둔다 */
    for(let ry=0;ry<spr.h;ry+=strip){
@@ -4690,8 +4693,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
      c.drawImage(frame,0,ry,spr.w,hh,
        offX+Math.round(lean*(1-v))*BLOCK,top+ry*BLOCK,drawW,hh*BLOCK);}}
  c.restore();
- /* 루시퍼 발밑 검은 불꽃 앞쪽 혀 (발 앞에서 작게 타올라 발을 감싼다) */
- if(d.key==="lucifer")drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,true,moving,atkT);
+ /* 앞쪽 불꽃은 그림에 들어 있다 */
  if(d.key==="belphegor"&&atkT<=0){ /* 졸음: Z가 머리 위로 떠오른다 */
    const Z=["###","..#",".#.","#..","###"];
    for(let i=0;i<3;i++){const p=(timeNow*0.35+i/3)%1,zx=snapB(x+14+p*12+Math.sin(p*7+i)*3),zy=snapB(y-visH*0.74-p*26);
@@ -18012,6 +18014,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"루시퍼 개편",items:["루시퍼가 새 모습으로 바뀌었다. 큰 검은 날개, 가시 왕관, 긴 머리를 8방향으로 새로 그렸다."]},
  {date:"2026-12-27",title:"한강희 발차기",items:["한강희는 이제 주먹 대신 발로 찬다. 두 번 앞차기를 하고 세 번째는 뛰어올라 찬다.","발차기는 주먹보다 조금 느리지만 더 멀리 닿고 더 아프다."]},
  {date:"2026-12-27",title:"시즌 3 「검은 날개」",items:["새 이야기 5장 13단계가 열렸다. 한강파 금고에서 돈이 새고 있다. 메뉴 📖 스토리·퀘스트에서 시작한다.","행동대장과 1조장이 함께 싸우고, 마지막에는 새 보스가 기다린다. 바닥에 원이 보이면 밖으로 피하자.","끝에서 고르는 답에 따라 결말과 보상이 다르다.","한강희의 한쪽 다리에 파도 무늬 컬러 문신을 넣고, 손에 은반지를 끼웠다."]},
  {date:"2026-12-27",title:"새 인물: 정보상",items:["인사동 골목에 정보상이 자리를 잡았다. 돈을 내면 지금 나타난 악마, 계약자와 시장, 연쇄 살인범이 있는 곳으로 길을 안내해 주고 조직 사람의 이름도 알려 준다."]},
@@ -23235,7 +23238,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-80";
+const BUILD="20261227-81";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
