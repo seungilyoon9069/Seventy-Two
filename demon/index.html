@@ -5412,7 +5412,7 @@ if(Math.abs(cut)===9){} /* 반대편 팔로 칠 땐 가까운 팔을 그대로 �
 /* 어깨 S → 팔꿈치 E → 주먹 F 를 칸 단위로 그린다 */
 const _armCv=document.createElement("canvas"),_armCx=_armCv.getContext("2d");
 function drawPunchArm(c,S,E,F,pal,skin,big){
- const B=BLOCK,fr=(big?3.1:2.6)*B,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
+ const B=BLOCK,fr=(big===-1?1.75:big?3.1:2.6)*B,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
    return{d:Math.hypot(p.x-a.x-vx*u,p.y-a.y-vy*u),u};};
  const xs=[S.x,E.x,F.x],ys=[S.y,E.y,F.y],a0=Math.floor((Math.min(...xs)-9)/B),a1=Math.ceil((Math.max(...xs)+9)/B),
    b0=Math.floor((Math.min(...ys)-9)/B),b1=Math.ceil((Math.max(...ys)+9)/B);
@@ -5647,7 +5647,7 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){
  else{if(side)legs(-1);body(S.cv);if(!side)legs(-1);legs(1);
    if(side&&ent===player&&e>.35){ /* 손을 무릎에 얹는다 */
      const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.585*u+drop+breath,skin=hexRgb(ch.skin);
-     const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin);}}
+     const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin.map(v=>v*.93|0),-1);}}
  if(ITEM_APPEARANCE&&ent===player){const _o=equippedOutfit();
    ctx.save();ctx.scale(dirFlip(P.dir)?-1:1,1);drawOutfit(ctx,_o,P.dir,0,false,BLOCK*(HUMAN_H/72),e);ctx.restore();}
  if(hurt>0){const im2=sheetReady(set,P.dir);
@@ -5658,7 +5658,12 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){
 /* 앉으러 걸어가기 → 돌아서 앉기 → 일어나 걸어 나오기 */
 function drawPlayerSit(){
  const p=player.pose,mv=p.prog<.5;
- if(!mv){drawSitting(player,CHAR_SHEETS[selChar],player.x,player.y,p.face,(p.prog-.5)*2,player.hurtT,/욕조/.test(p.label)?"bath":"");return;}
+ if(!mv){drawSitting(player,CHAR_SHEETS[selChar],player.x,player.y,p.face,(p.prog-.5)*2,player.hurtT,/욕조/.test(p.label)?"bath":"");
+   const f=p.front,rm=f&&pentMap()&&pixelRoom("assets/penthouse-v2.webp");
+   if(rm){const s=rm.width/2000,x=pX(f[0]),y=pX(f[1]),w=pX(f[2]-f[0]),h=pX(f[3]-f[1]),nf=nightFactor();
+     ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(rm,f[0]*s,f[1]*s,(f[2]-f[0])*s,(f[3]-f[1])*s,x,y,w,h);
+     if(nf>.05){ctx.globalAlpha=nf*(f[1]<188?.5:.13);px(ctx,x,y,w,h,"#101a44");}ctx.restore();}
+   return;}
  const ax=p.leaving?p.standX-p.x:p.x-p.fromX,ay=p.leaving?p.standY-p.y:p.y-p.fromY,far=Math.hypot(ax,ay)>6;
  drawPlayerSprite(player.x,player.y,far?Math.atan2(ay,ax):p.face,p.t*11,far,0,player.hurtT);}
 /* 침대에 누운 자세: 베개 위 머리 + 이불 덮은 몸 + 숨쉬는 이불 + Zzz */
@@ -14991,6 +14996,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
  {date:"2026-12-26",title:"앉는 자세 · 골든캐슬 엘리베이터",items:[
+  "의자마다 앉는 높이를 맞춰 떠 보이지 않는다. 식탁·등받이가 몸 앞을 자연스럽게 가린다.",
   "의자·소파로 걸어가 돌아서 앉는다. 무릎을 굽히고 손을 무릎에 얹는다. 일어날 때도 일어나서 걸어 나온다.",
   "골든캐슬은 금장 엘리베이터, 다른 건물은 은색 엘리베이터를 탄다. 문이 열리면 걸어 들어가고, 도착하면 걸어 나온다."]},
  {date:"2026-12-26",title:"가구 크기 조정",items:[
@@ -16098,24 +16104,24 @@ function interiorPoints(){
  ];
  if(k==="home"&&isPenthouse(inInterior)){
   const P=(x,y,r,label,fn)=>({x:pX(x),y:pX(y),r:r*.62,label,fn});
-  const seat=(sx,sy,face,ex,ey,msg)=>sitPose(pX(sx),pX(sy),face,pX(ex),pX(ey),msg);
+  const seat=(sx,sy,face,ex,ey,msg,front)=>{sitPose(pX(sx),pX(sy),face,pX(ex),pX(ey),msg);if(player.pose)player.pose.front=front||null;}; /* front: 몸 앞을 가리는 가구 */
   const UP=-Math.PI/2,DN=Math.PI/2;
   return[
   P(1615,460,96,"E 🛏 침대에 눕기 (6시간 자고 체력 회복)",()=>sleepInBed(pX(1865),pX(430),pX(1615),pX(460))),
   P(1262,806,64,"E 🚿 샤워하기 (청결·기력 회복)",()=>startShower(pX(1408),pX(890),pX(1255),pX(806))),
-  P(1165,735,62,"E 🚽 변기 사용하기",()=>useToilet(pX(1112),pX(756),pX(1165),pX(745))),
+  P(1165,735,62,"E 🚽 변기 사용하기",()=>useToilet(pX(1112),pX(766),pX(1165),pX(745))),
   P(1185,828,60,"E 🛁 욕조에 몸 담그기 (기력 회복)",()=>{
     seat(1185,893,DN,1185,826,"욕조에 몸을 담갔다");
     player.clean=clamp((player.clean||0)+18,0,100);
     toast("🛁 <b>욕조에 몸을 담갔다.</b> 따뜻하다 · 움직이면 나온다",3200);updateHUD();}),
   P(1590,370,70,"E 🪑 책상 의자에 앉기 (체력·기력 회복)",()=>{
-    seat(1645,360,UP,1600,378,"의자에 앉았다");
+    seat(1647,377,UP,1600,378,"의자에 앉았다",[1614,316,1684,380]);
     toast("🪑 <b>책상에 앉았다.</b> 움직이면 일어난다",2800);}),
   P(1482,470,72,"E 🪞 화장대에 앉기",()=>{
-    seat(1444,486,Math.PI,1484,480,"화장대에 앉았다");
+    seat(1446,492,Math.PI,1484,480,"화장대에 앉았다",[1366,414,1424,504]);
     toast("🪞 <b>거울을 본다.</b> 오늘도 완벽하다 · 움직이면 일어난다",2800);}),
   P(1705,600,66,"E 🪑 안락의자에 앉기",()=>{
-    seat(1780,618,DN,1702,606,"안락의자에 앉았다");
+    seat(1773,636,DN,1702,606,"안락의자에 앉았다");
     toast("🪑 <b>안락의자에 앉았다.</b> 푹신하다 · 움직이면 일어난다",2800);}),
   inInterior.golden
    ?P(1222,408,84,"E 🧊 냉장고 — 캐비어부터 고급 요리",openLuxFridge)
@@ -16125,25 +16131,25 @@ function interiorPoints(){
     openClothingShop("wardrobe");}),
   ...(inInterior.golden&&!pet.follow?[{x:pet.x,y:pet.y,r:80,label:"E 🐕 "+petName()+" — 밥·놀이·산책·이름",fn:openPetPanel}]:[]),
   P(480,768,84,"E 🛋 소파에 앉아 TV 보기",()=>{
-    tvOn=true;seat(548,762,Math.PI,478,768,"소파에 앉았다");
+    tvOn=true;seat(534,766,Math.PI,478,768,"소파에 앉았다");
     player.mp=Math.min(player.maxmp,player.mp+10);
     toast("📺 "+pick(["뉴스: 광화문에 악마 출몰… 시민들 주의","예능 재방송이 한창이다","날씨: 서울은 오늘도 계약하기 좋은 날","드라마 주인공이 악마와 계약했다"]),4200);
     beep(784,.14,"triangle",.05);updateHUD();saveGame(false);}),
   P(185,560,56,tvOn?"E 📺 TV 끄기":"E 📺 TV 켜기",()=>{tvOn=!tvOn;beep(tvOn?784:392,.12,"triangle",.05);}),
   P(913,712,84,"E 🍸 아일랜드 바 의자에 앉기 (체력·기력 회복)",()=>{
-    seat(913,668,UP,913,714,"바 의자에 앉았다");
+    seat(914,656,UP,913,714,"바 의자에 앉았다",[884,611,945,695]);
     toast("🍸 <b>아일랜드 바에 앉았다.</b> 움직이면 일어난다",2800);}),
   P(590,146,84,"E 🌃 테라스 소파에 앉기 (전망·휴식)",()=>{
-    seat(590,98,DN,590,148,"테라스 소파에 앉았다");
+    seat(590,120,DN,590,148,"테라스 소파에 앉았다");
     player.mp=Math.min(player.maxmp,player.mp+14);
     toast(isNight()?"🌃 <b>테라스에서 서울 야경을 본다.</b> 조명이 반짝인다 · 움직이면 일어난다"
       :"🌆 <b>테라스에서 서울 전망을 본다.</b> 바람이 시원하다 · 움직이면 일어난다",4200);
     updateHUD();saveGame(false);}),
   P(1232,130,54,"E 🍽 테라스 식탁에 앉기 (체력·기력 회복)",()=>{
-    seat(1190,136,Math.PI,1232,130,"테라스 식탁에 앉았다");
+    seat(1191,160,Math.PI,1232,130,"테라스 식탁에 앉았다",[1085,90,1177,137]);
     toast("🍽 <b>테라스 식탁에 앉았다.</b> 과일과 디저트가 차려져 있다",3200);}),
   P(1500,140,72,"E 🏖 선베드에 앉아 쉬기",()=>{
-    seat(1588,118,DN,1500,140,"선베드에 앉았다");
+    seat(1612,162,DN,1500,140,"선베드에 앉았다");
     toast(isNight()?"🌃 <b>선베드에서 야경이 한눈에 보인다.</b>":"🌆 <b>선베드에서 햇볕을 쬔다.</b>",3800);}),
   P(894,112,60,"E 🪜 옥상 계단 오르기",()=>goRoof(true)),
   P(1238,72,50,"E 🌆 난간에서 전망 보기",()=>{
@@ -19725,7 +19731,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-19";
+const BUILD="20261226-20";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
