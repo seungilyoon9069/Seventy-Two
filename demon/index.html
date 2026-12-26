@@ -1188,7 +1188,8 @@ function displayName(){return playerName||"계약자";}
 function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* ================= 월드 ================= */
 const W=24320,H=19375; /* 맵 10배 확장: 기존 7600x6200의 면적 정확히 10배 (가로 3.2배 x 세로 3.125배). 기존 도심 좌표는 그대로라 저장도 그대로 이어진다 */
-const cv=document.getElementById("game"),ctx=cv.getContext("2d");
+const cv=document.getElementById("game");
+let ctx=cv.getContext("2d"),_bake=false; /* 건물을 미리 그려 둘 때만 ctx를 잠깐 바꾼다 (bakeBuilding) */
 let tagOpen=false;try{tagOpen=localStorage.getItem("castle-tag-open")==="1";}catch(e){} /* 왼쪽 악마 설명 창을 펼쳐 둘까 */
 const mouse={x:0,y:0,active:false,last:0};
 let VW=0,VH=0,DPR=1,ZOOM=1,indoorZoom=false;
@@ -3291,6 +3292,7 @@ makeTex("grain",64,(d,r,s)=>{ /* 투명 오버레이: 어디에나 얹는 픽셀
   if(v<0.13)d(x,y,"rgba(14,12,8,.14)");
   else if(v<0.21)d(x,y,"rgba(255,252,240,.10)");}});
 function texFill(x,y,w,h,name){if(w<=0||h<=0||!TEX[name])return;
+ if(_bake){ctx.fillStyle=TEX[name];ctx.fillRect(x,y,w,h);return;}
  const vx0=cam.x-VW/ZOOM/2-90,vy0=cam.y-VH/ZOOM/2-90;
  const vx1=cam.x+VW/ZOOM/2+90,vy1=cam.y+VH/ZOOM/2+90;
  const x0=Math.max(x,vx0),y0=Math.max(y,vy0);
@@ -5314,8 +5316,17 @@ function walkParts(img){
      e0[y]=x0-a>lim?-1:a;e1[y]=b-x1>lim?-1:b;}
  }catch(e){}
  return img._wp={x0,x1,mid,bot,e0,e1};}
-function drawWalkParts(c,img,offX,top,unit,walk,amp,dir){
+/* 시민 걸음은 한 바퀴를 16컷으로 나눠 만들어 둔 그림을 다시 쓴다 (주인공은 매번 부드럽게 새로 그린다) */
+const _walkCache=new Map();let _walkId=0;
+function trimWalkCache(n){for(const k of _walkCache.keys()){if(_walkCache.size<=n)break;const v=_walkCache.get(k);v.width=0;v.height=0;_walkCache.delete(k);}}
+function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  if(!img||!img.width||!img.height)return{x:0,y:0};
+ let ckey=null;
+ if(reuse){const q=((Math.round((walk||0)/(Math.PI*2)*16)%16)+16)%16,a=Math.max(1,Math.round(amp*5));
+   walk=q/16*Math.PI*2;amp=a/5;ckey=(img._wid||(img._wid=++_walkId))+"_"+q+"_"+a+"_"+dir;
+   const hit=_walkCache.get(ckey);
+   if(hit){_walkCache.delete(ckey);_walkCache.set(ckey,hit);
+     c.drawImage(hit,offX-16*unit,top-8*unit,hit.width*unit,hit.height*unit);return{x:0,y:0};}}
  const w=img.width,h=img.height,P=walkParts(img),ph=walk||0,pad=16;
  const side=dirSide(dir),diag=!side&&dir!=="front"&&dir!=="back";
  const fwd=dir==="frontL"||dir==="frontR"?-1:1; /* 정면 대각선 그림만 왼쪽을 본다 */
@@ -5351,6 +5362,8 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir){
    put(0,y,a,1,sway,bob);put(b,y,w-b,1,sway,bob);}
  put(0,0,w,hip,sway,bob);
  c.drawImage(_walkCv,0,0,w+pad*2,h+pad,offX-pad*unit,top-(pad-8)*unit,(w+pad*2)*unit,(h+pad)*unit);
+ if(ckey){const cp=document.createElement("canvas");cp.width=w+pad*2;cp.height=h+pad;const cg=cp.getContext("2d");
+   if(cg){cg.drawImage(_walkCv,0,0,w+pad*2,h+pad,0,0,w+pad*2,h+pad);_walkCache.set(ckey,cp);trimWalkCache(isTouch()?180:360);}}
  return{x:sway,y:bob};}
 /* ===== 맨주먹 공격 자세 =====
    정지 그림에서 때리는 쪽 팔을 지우고, 같은 옷 색으로 어깨→팔꿈치→주먹이 이어진 팔을 새로 그린다.
@@ -5412,18 +5425,18 @@ if(Math.abs(cut)===9){} /* 반대편 팔로 칠 땐 가까운 팔을 그대로 �
 /* 어깨 S → 팔꿈치 E → 주먹 F 를 칸 단위로 그린다 */
 const _armCv=document.createElement("canvas"),_armCx=_armCv.getContext("2d");
 function drawPunchArm(c,S,E,F,pal,skin,big){
- const B=BLOCK,fr=(big===-1?1.75:big?3.1:2.6)*B,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
+ const B=BLOCK,sit=big===-1,fr=(sit?1.75:big?2.5:2.15)*B,tk=sit?0:.7,seg=(p,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/l,0,1);
    return{d:Math.hypot(p.x-a.x-vx*u,p.y-a.y-vy*u),u};};
  const xs=[S.x,E.x,F.x],ys=[S.y,E.y,F.y],a0=Math.floor((Math.min(...xs)-9)/B),a1=Math.ceil((Math.max(...xs)+9)/B),
    b0=Math.floor((Math.min(...ys)-9)/B),b1=Math.ceil((Math.max(...ys)+9)/B);
  const rgb=q=>"rgb("+q[0]+","+q[1]+","+q[2]+")",mul=(q,k)=>q.map(v=>Math.round(v*k));
- const col={o:rgb(pal.o),d:rgb(pal.d),m:rgb(pal.m),l:rgb(pal.l)},sk={o:"rgb(88,44,38)",d:rgb(mul(skin,.80)),m:rgb(skin),l:rgb(skin.map(v=>Math.min(255,v+14)))};
+ const col={o:rgb(pal.o),d:rgb(pal.d),m:rgb(pal.m),l:rgb(pal.l)},sk={o:sit?"rgb(88,44,38)":rgb(mul(skin,.52)),d:rgb(mul(skin,.80)),m:rgb(skin),l:rgb(skin.map(v=>Math.min(255,v+14)))};
  const L=Math.hypot(F.x-E.x,F.y-E.y)||1,ux=(F.x-E.x)/L,uy=(F.y-E.y)/L;
  const W1={x:F.x-ux*fr*.9,y:F.y-uy*fr*.9};
  const kind=(i,j)=>{const p={x:(i+.5)*B,y:(j+.5)*B},f=Math.max(Math.abs(p.x-F.x),Math.abs(p.y-F.y))*.62+Math.hypot(p.x-F.x,p.y-F.y)*.5;
    if(f<fr)return"f";
    const s1=seg(p,S,E),s2=seg(p,E,W1);
-   if(s1.d<4.3-s1.u*.6||s2.d<3.8-s2.u*.5)return s2.u>.84&&s2.d<4&&s2.d<s1.d?"c":"s";return"";};
+   if(s1.d<4.3-tk-s1.u*.6||s2.d<3.8-tk-s2.u*.5)return s2.u>.84&&s2.d<4&&s2.d<s1.d?"c":"s";return"";};
  const aw=a1-a0+1,ah=b1-b0+1;_armCv.width=aw;_armCv.height=ah; /* 한 칸 1픽셀 판에 그린 뒤 키워서 칸 사이 줄이 안 보이게 */
  for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){
    const k=kind(i,j);let q=null;
@@ -5450,54 +5463,49 @@ function drawPunchPose(c,img,dir,face,pr,combo,top,unit,height){
  const lightTop=hexRgb(ch.jacket)[0]>150; /* 밝은 옷은 뒤쪽 팔이 몸에 가려 지울 게 없다 */
  const P=punchBase(img,(side&&far)||(lightTop&&behind)?(arm?arm*flip*9:9):arm*flip,ch),w=img.width,h=img.height,W2=w+PP_PAD*2;
  /* 몸 기울이기 */
- const lean=(side?1:diag?.7:0)*sx*(ext*(combo===2?9:7)-wind*5),hip=Math.round(h*.745);
+ const lean=(side?1:diag?.7:0)*sx*(ext*5-wind*2),hip=Math.round(h*.745);
  if(_ppCv.width!==W2||_ppCv.height!==h){_ppCv.width=W2;_ppCv.height=h;}
  _ppCx.clearRect(0,0,W2,h);
  const row=(y,n)=>Math.round(lean*flip*clamp(1-y/hip,0,1)/3)*3;
  for(let y=0;y<h;){let e=y+1;while(e<h&&row(e)===row(y))e++;
    _ppCx.drawImage(P.cv,0,y,W2,e-y,row(y),y,W2,e-y);y=e;}
  _ppCv._wp=P.wp;
- const crouch=snapB((combo===2?(wind*3.5-ext*1.2):wind*1.75+ext*1.2)*k);
+ const crouch=snapB((wind*.8+ext*1.2)*k);
  const leanAt=y=>lean*clamp(1-(y-top)/(hip*unit),0,1)*unit;
  /* 어깨·주먹 위치 (발밑이 0,0) */
  const shY=top+h*.575*unit+crouch,edge=arm<0?(flip>0?P.x0:-P.x1):(flip>0?P.x1:-P.x0);
- const S={x:(side?-sx*1.5*k+(far?sx*4*k:0):(edge-arm*5)*unit)+leanAt(shY),y:shY};
+ const S={x:(side?-sx*1.5*k+(far?sx*2*k:0):(edge-arm*5)*unit)+leanAt(shY),y:shY};
+ /* 팔은 늘어나지 않는다: 위팔·아래팔 길이가 늘 같고, 주먹은 그 길이 안에서만 움직인다 */
+ const UP=9*k,LO=9*k,LEN=(UP+LO)*.98;
  let tip; /* 다 뻗었을 때 주먹 */
- const rc=A.P.reach*k;
- if(side)tip={x:S.x+sx*rc,y:S.y+(combo===2?-9:0)*k};
- else if(diag)tip={x:S.x+fx*rc*1.12,y:S.y+(back?-.42:.40)*rc+(combo===2?-6*k:0)};
- else if(back)tip={x:S.x+arm*(lightTop?15:7)*k,y:S.y-(combo===2?26:21)*k};
- else tip={x:S.x*.30,y:S.y+(combo===2?3:8)*k};
- /* 당긴 자세: 주먹을 옆구리(어퍼컷은 허리)까지 뒤로 */
- const pull=side?{x:S.x-sx*5*k,y:S.y+(combo===2?17:10)*k}:{x:S.x+(diag?-fx*4*k:arm*3*k),y:S.y+(combo===2?17:12)*k};
- const rest={x:S.x+(side?sx*2*k:arm*2*k),y:S.y+17*k};
- let Fp;
- if(A.ph===0)Fp={x:rest.x+(pull.x-rest.x)*wind,y:rest.y+(pull.y-rest.y)*wind};
- else if(A.ph===1){const arc=combo===2?Math.sin(ext*Math.PI)*5*k:0;Fp={x:pull.x+(tip.x-pull.x)*ext,y:pull.y+(tip.y-pull.y)*ext+arc};}
- else Fp={x:rest.x+(tip.x-rest.x)*ext,y:rest.y+(tip.y-rest.y)*ext};
- /* 팔꿈치: 두 마디 길이로 굽힌다 */
- const l1=Math.max(12*k,Math.hypot(Fp.x-S.x,Fp.y-S.y)*.5),dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.hypot(dx,dy)||1,hh=Math.sqrt(Math.max(0,l1*l1-D*D/4))*(side||diag?.75:.5);
+ if(side)tip={x:S.x+sx*LEN,y:S.y+1*k};
+ else if(diag)tip={x:S.x+sx*LEN*.90,y:S.y+(back?-.34:.36)*LEN};
+ else if(back)tip={x:S.x+arm*3*k,y:S.y-11*k};
+ else tip={x:S.x*.35,y:S.y+8*k};
+ const pull=side?{x:S.x+sx*1*k,y:S.y+9*k}:{x:S.x+(diag?sx*1:arm*2)*k,y:S.y+10*k}; /* 옆구리에서 준비 */
+ const rest={x:S.x+(side?sx*1.5:arm*1.5)*k,y:S.y+16*k};
+ const from=A.ph===0?rest:A.ph===1?pull:rest,to=A.ph===0?pull:tip,q=A.ph===0?wind:ext;
+ let Fp={x:from.x+(to.x-from.x)*q,y:from.y+(to.y-from.y)*q};
+ {const d=Math.hypot(Fp.x-S.x,Fp.y-S.y);if(d>LEN)Fp={x:S.x+(Fp.x-S.x)/d*LEN,y:S.y+(Fp.y-S.y)/d*LEN};}
+ const dx=Fp.x-S.x,dy=Fp.y-S.y,D=Math.max(1,Math.hypot(dx,dy)),hh=Math.sqrt(Math.max(0,UP*UP-D*D/4))*(side||diag?.8:.55);
  const bend=side||diag?-sx:arm;let nx=-dy/D,ny=dx/D;if(nx*bend+ny*.35<0){nx=-nx;ny=-ny;}
  const E={x:S.x+dx/2+nx*hh,y:S.y+dy/2+ny*hh};
- const armDraw=()=>{ /* 움직임 자국: 주먹 뒤로 짧은 옅은 줄 */
-   if(A.ph===1&&ext>.25){const m=Math.hypot(tip.x-pull.x,tip.y-pull.y)||1,ax=(tip.x-pull.x)/m,ay=(tip.y-pull.y)/m;
-     c.globalAlpha=.30;for(let i=0;i<3;i++)for(let q=0;q<4+i;q++)px(c,Fp.x-ax*(8+q*BLOCK)-ay*(i-1)*4,Fp.y-ay*(8+q*BLOCK)+ax*(i-1)*4,BLOCK,BLOCK,"#ffffff");c.globalAlpha=1;}
+ const armDraw=()=>{
    drawPunchArm(c,S,E,Fp,P.pal,hexRgb(ch.skin),!back&&!side&&ext>.6);};
  if(behind)armDraw();
  c.save();c.scale(flip,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
- const amp=(side?1.05:diag?.95:0)*Math.max(ext,wind*.6);
+ const amp=(side?.7:diag?.6:0)*ext;
  c.translate(0,crouch);
  /* 다리는 바닥에 두고 디딘다 */
  if(amp>.05)drawWalkParts(c,_ppCv,-W2/2*unit,top-crouch*.4,unit,(sx*flip>0)===(far)?0:Math.PI,amp,dir);
  else c.drawImage(_ppCv,0,0,W2,h,-W2/2*unit,top,W2*unit,h*unit-crouch);
  c.restore();
  if(!behind)armDraw();
- /* 맞는 순간 반짝임 */
- if(((A.ph===1&&A.t>.7)||(A.ph===2&&A.t<.22)||hitstopT>0)&&ext>.7){
-   const ix=Fp.x+(side||diag?sx*7*k*Math.max(.6,Math.abs(fx)):0),iy=Fp.y+(back?-7:side?0:diag?3:6)*k,rad=(A.ph===1?7:10)*(combo===2?1.3:1)*k;
-   for(let i=0;i<8;i++){const a=i*Math.PI/4+(A.ph===1?0:.39),l=rad*(i%2?.6:1);px(c,ix+Math.cos(a)*l-BLOCK/2,iy+Math.sin(a)*l-BLOCK/2,BLOCK,BLOCK,i%2?"#fff3b0":"#ffffff");}
-   px(c,ix-BLOCK,iy-BLOCK,BLOCK*2,BLOCK*2,"#ffffff");}
- if(A.ph===1&&A.t>.4){c.globalAlpha=.5;for(let i=0;i<4;i++)px(c,-fx*(6+i*4)*k,(-1-i%2*2)*k,BLOCK,BLOCK,"#b9bec8");c.globalAlpha=1;}
+ /* 맞는 순간만 작은 반짝임 */
+ if(ext>.85&&(A.ph===1||A.t<.2||hitstopT>0)){
+   const ix=Fp.x+(side||diag?sx*6*k:0),iy=Fp.y+(back?-6:side?0:5)*k;
+   [[0,-1],[1,0],[0,1],[-1,0]].forEach(o=>px(c,ix+o[0]*3.5-BLOCK/2,iy+o[1]*3.5-BLOCK/2,BLOCK,BLOCK,"#fff3b0"));
+   px(c,ix-BLOCK/2,iy-BLOCK/2,BLOCK,BLOCK,"#ffffff");}
 }
 function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  opts=opts||{};
@@ -5545,7 +5553,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  if(moving&&atkPr<0&&(isDiag||ent===player||set.partWalk)&&!set.ownWalk){ /* 멈출 땐 amp가 줄어 자연히 멈춘다 */
    const amp=ent===player?clamp(ent.walkAmp||0,0,1.3)
      :clamp(Math.hypot(ent.vx||0,ent.vy||0)/130,0.35,1);
-   if(amp>0.04)bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir);
+   if(amp>0.04)bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir,ent!==player);
    else drawFr(set2.frames[8]);
  }else if(!punch)drawFr(set2.frames[frame]);
  if(hurt>0.24&&set2.white){ctx.globalAlpha=0.95; /* 피격 1프레임 하얀 플래시 */
@@ -5608,9 +5616,13 @@ function sitBase(fr){
    for(let x=Math.max(0,a-3);x<=Math.min(w-1,b+3);x++)d[(y*w+x)*4+3]=0;}
  g.putImageData(id,0,0);
  return fr._sit={cv:cv2,leg,shoe,mid:(wp.x0+wp.x1)/2,half:(wp.x1-wp.x0)/2};}
-const _legCv=document.createElement("canvas"),_legCx=_legCv.getContext("2d");
+const _legCache=new Map(); /* 앉은 다리도 같은 모양이면 만들어 둔 그림을 다시 쓴다 */
 function drawSitLeg(c,H,K,F,leg,shoe,toe,dark){ /* 엉덩이 H → 무릎 K → 발 F. toe: 발끝 방향 */
- const B=BLOCK,mul=(q,k,a)=>"rgb("+q.map(v=>clamp(Math.round(v*k*(dark?.72:1)+(a||0)),0,255)).join(",")+")";
+ const B=BLOCK,lk=[H.x,H.y,K.x,K.y,F.x,F.y].map(v=>Math.round(v*4)).join()+"|"+leg+"|"+shoe+"|"+toe+"|"+(dark?1:0);
+ const blit=e=>{const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(e.cv,e.x*B,e.y*B,e.cv.width*B,e.cv.height*B);c.imageSmoothingEnabled=sm;};
+ const old=_legCache.get(lk);if(old){_legCache.delete(lk);_legCache.set(lk,old);blit(old);return;}
+ const _legCv=document.createElement("canvas"),_legCx=_legCv.getContext("2d");
+ const mul=(q,k,a)=>"rgb("+q.map(v=>clamp(Math.round(v*k*(dark?.72:1)+(a||0)),0,255)).join(",")+")";
  const seg=(x,y,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((x-a.x)*vx+(y-a.y)*vy)/l,0,1);return Math.hypot(x-a.x-vx*u,y-a.y-vy*u);};
  const a0=Math.floor((Math.min(H.x,K.x,F.x)-9)/B),a1=Math.ceil((Math.max(H.x,K.x,F.x)+9)/B),b0=Math.floor((Math.min(H.y,K.y)-7)/B),b1=1;
  const A={x:F.x,y:F.y-3.4},kind=(i,j)=>{const x=(i+.5)*B,y=(j+.5)*B;
@@ -5625,7 +5637,8 @@ function drawSitLeg(c,H,K,F,leg,shoe,toe,dark){ /* 엉덩이 H → 무릎 K → 
    else if(k==="t")q=!kind(i,j-1)?mul(leg,1.18,20):kind(i,j+1)!=="t"?mul(leg,.72):mul(leg,1.05,6);
    else q=!kind(i-1,j)?mul(leg,1.06,6):!kind(i+1,j)?mul(leg,.72):mul(leg,.92);
    if(q){_legCx.fillStyle=q;_legCx.fillRect(i-a0,j-b0,1,1);}}
- const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(_legCv,a0*B,b0*B,aw*B,ah*B);c.imageSmoothingEnabled=sm;}
+ const made={cv:_legCv,x:a0,y:b0};_legCache.set(lk,made);blit(made);
+ while(_legCache.size>120){const k0=_legCache.keys().next().value;_legCache.get(k0).cv.width=0;_legCache.delete(k0);}}
 function drawSitting(ent,set,x,y,face,prog,hurt,kind){
  const P=frameParts(ent,set,face,HUMAN_H);if(!P)return false;
  const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=sitBase(P.fr),u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
@@ -5938,9 +5951,9 @@ function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
 /* ================= 맵 그리기 (광화문) — 전부 네모 픽셀 ================= */
 function inView(x,y,m){m=m||120;return x>cam.x-VW/ZOOM/2-m&&x<cam.x+VW/ZOOM/2+m&&y>cam.y-VH/ZOOM/2-m&&y<cam.y+VH/ZOOM/2+m;}
 function speckle(x,y,w,h,n,cols,seed){
- if(x+w<cam.x-VW/ZOOM/2-60||x>cam.x+VW/ZOOM/2+60||y+h<cam.y-VH/ZOOM/2-60||y>cam.y+VH/ZOOM/2+60)return;
+ if(!_bake&&(x+w<cam.x-VW/ZOOM/2-60||x>cam.x+VW/ZOOM/2+60||y+h<cam.y-VH/ZOOM/2-60||y>cam.y+VH/ZOOM/2+60))return;
  for(let i=0;i<n;i++){const hx=hash2(seed+i*3.1,seed*1.7+i),hy=hash2(seed*2.3+i,seed+i*5.7);
-  const sx=x+hx*w,sy=y+hy*h;if(!inView(sx,sy,30))continue;
+  const sx=x+hx*w,sy=y+hy*h;if(!_bake&&!inView(sx,sy,30))continue;
   px(ctx,sx,sy,3.4,3.4,cols[i%cols.length]);}}
 function drawMap(){
  if(player.prison){drawPrison();return;}
@@ -6621,7 +6634,42 @@ function drawHaetae(x,y){
  px(ctx,x+24,y-58,12,8,B);px(ctx,x+30,y-50,8,14,BD); /* 꼬리 */
 }
 /* ---------- 건물 ---------- */
+/* 건물 한 채는 네모 수백 개라 매번 새로 그리면 느리다. 한 번 그려 둔 그림을 다시 쓰고,
+   깜박이는 불빛만 위에 따로 그린다. 자주 안 보는 건물부터 버려 메모리를 묶어 둔다. */
+const _bldCache=new Map();let _bldBytes=0,_bldFrame=0,_bldBaked=0;
+const _bldMax=()=>(isTouch()?28:72)*1048576;
+function dropBuildingCache(b){const e=_bldCache.get(b);if(!e)return;_bldBytes-=e.bytes;e.cv.width=0;e.cv.height=0;_bldCache.delete(b);}
+function clearBuildingCache(idle){[..._bldCache.entries()].forEach(([b,e])=>{if(!idle||_bldFrame-e.at>idle||inInterior)dropBuildingCache(b);});}
+if(document.fonts){document.fonts.ready.then(()=>clearBuildingCache(0)).catch(()=>{});
+ if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>clearBuildingCache(0));}
 function drawBuilding(b){
+ const nf=nightFactor(),rm=Math.max(52,b.w*.13+12),bm=Math.max(46,b.w*.2+16);
+ if(b.x-20>cam.x+VW/ZOOM/2+8||b.x+b.w+rm<cam.x-VW/ZOOM/2-8||b.y-60>cam.y+VH/ZOOM/2+8||b.y+b.h+bm<cam.y-VH/ZOOM/2-8)return;
+ const sig=SCALE+"|"+(nf>.32?2:nf>.3?1:0)+"|"+isTouch()+"|"+b.name+"|"+b.price+"|"+b.heal+"|"+b.c+"|"+b.roof;
+ let e=_bldCache.get(b);
+ if(e&&e.sig!==sig){dropBuildingCache(b);e=null;}
+ if(!e){
+   const ox=snapB(b.x-20),oy=snapB(b.y-60),cw=Math.ceil((b.x+b.w+rm-ox)*SCALE),ch=Math.ceil((b.y+b.h+bm-oy)*SCALE),bytes=cw*ch*4;
+   let ok=_bldBaked<2; /* 한 화면에 두 채까지만 새로 만들어 걸을 때 끊기지 않게 */
+   while(ok&&_bldBytes+bytes>_bldMax()){const f=_bldCache.entries().next().value;
+     if(!f||_bldFrame-f[1].at<3){ok=false;break;} /* 다 지금 보이는 건물이면 그냥 바로 그린다 */
+     dropBuildingCache(f[0]);}
+   if(!ok){paintBuilding(b);return;}
+   _bldBaked++;
+   const cv2=document.createElement("canvas");cv2.width=cw;cv2.height=ch;const g=cv2.getContext("2d"),main=ctx;
+   if(!g){paintBuilding(b);return;}
+   g.imageSmoothingEnabled=false;g.setTransform(SCALE,0,0,SCALE,-Math.round(ox*SCALE),-Math.round(oy*SCALE));
+   try{ctx=g;_bake=true;paintBuilding(b);}finally{ctx=main;_bake=false;}
+   e={cv:cv2,ox,oy,bytes,sig,at:0};_bldBytes+=bytes;}
+ else _bldCache.delete(b);
+ e.at=_bldFrame;_bldCache.set(b,e);
+ ctx.drawImage(e.cv,e.ox,e.oy,e.cv.width/SCALE,e.cv.height/SCALE);
+ /* 깜박이는 불빛 */
+ const storefront=b.food||b.cloth,seed=b.x*0.013+b.y*0.007;
+ if(!storefront&&hash2(seed,11)>0.5)px(ctx,b.x+b.w-111,b.y-50,5,5,Math.floor(timeNow*2)%2?"#ff4455":"#7d1020");
+ if(b.police){const f=Math.floor(timeNow*6)%2,signY=b.y+b.h*0.16+5;
+   px(ctx,b.x+16,signY-9,16,9,f?"#ff4455":"#7d1020");px(ctx,b.x+b.w-32,signY-9,16,9,f?"#3388ff":"#123a8a");}}
+function paintBuilding(b){
  const top=b.y+b.h*0.16,ey=b.y+b.h,seed=b.x*0.013+b.y*0.007;
  pxShadow(ctx,b.x+b.w/2,ey+8,b.w*0.52);
  /* 건물 그늘: 우측·하단으로 길게 깔리는 AO */
@@ -11407,12 +11455,19 @@ function contract(cl,via){const d=cl.d;
  demonSummonT=25;
  gainMagi(25,"악마 계약",player.x,player.y,true);
  gainExp(18);checkObjective();updateHUD();saveGame(true);}
+let _steerGrid=null; /* 앞이 건물인지 볼 때 건물 전부가 아니라 그 칸의 건물만 본다 */
+function steerBuildings(x,y){
+ if(!_steerGrid||_steerGrid.n!==BUILDINGS.length){_steerGrid={n:BUILDINGS.length,m:new Map()};
+   for(const b of BUILDINGS)for(let gx=Math.floor((b.x-8)/300);gx<=Math.floor((b.x+b.w+8)/300);gx++)
+     for(let gy=Math.floor((b.y+b.h*0.16-8)/300);gy<=Math.floor((b.y+b.h+8)/300);gy++){
+       const k=gx*4096+gy,a=_steerGrid.m.get(k);a?a.push(b):_steerGrid.m.set(k,[b]);}}
+ return _steerGrid.m.get(Math.floor(x/300)*4096+Math.floor(y/300))||[];}
 function steer(e,tx,ty,speed,dt){
  let dx=tx-e.x,dy=ty-e.y;const d=Math.hypot(dx,dy);
  if(d<6){e.vx*=0.8;e.vy*=0.8;return d;}
  /* 앞쪽에 건물이 있으면 옆으로 비켜 간다 (벽에 끼지 않게) */
  const ax=e.x+Math.cos(e.face)*52,ay=e.y+Math.sin(e.face)*52;
- for(const b of BUILDINGS){
+ for(const b of steerBuildings(ax,ay)){
    if(Math.abs(b.x+b.w/2-e.x)>460||Math.abs(b.y+b.h/2-e.y)>460)continue;
    if(ax>b.x-8&&ax<b.x+b.w+8&&ay>b.y+b.h*0.16-8&&ay<b.y+b.h+8){
      const side=((e.x-(b.x+b.w/2))*(dy)-(e.y-(b.y+b.h/2))*(dx))>0?1:-1;
@@ -13936,6 +13991,7 @@ let rainDrops=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),s:ra
 let snowFlakes=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:rand(.5,1.2),p:rand(0,6)}));
 let labelQueue=[]; /* 이름표는 나무·사물에 가려지지 않게 맨 마지막에 그린다 */
 function render(){
+ _bldFrame++;_bldBaked=0;
  render._snapIdx=0; /* 오류가 나도 다음 프레임에 스냅 풀이 계속 늘지 않게 */
  if(render._snapPool&&render._snapPool.length>24){
   render._snapPool.splice(24).forEach(c=>{c.width=0;c.height=0;});}
@@ -15035,6 +15091,9 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"더 부드럽게 · 새 주먹 공격",items:[
+  "거리의 건물, 시민 걸음, 길 찾기를 가볍게 해서 게임이 전체적으로 덜 끊긴다.",
+  "주먹 공격을 새로 만들었다. 팔이 늘어나지 않고 짧고 곧게 좌우로 번갈아 친다."]},
  {date:"2026-12-26",title:"골든캐슬 1층 카페",items:[
   "1층 카페를 새로 꾸몄다. 계산대에서 커피, 진열대에서 빵과 케이크를 먹고, 소파와 식탁 다섯 자리에 앉을 수 있다. 손님들도 자리에 앉아 있고, 시민이 알바로 일한다.",
   "계산대에는 커피를 든 카페 주인이 있다.",
@@ -19576,6 +19635,7 @@ function capEffects(){
    퀄리티는 그대로고, 오래 플레이해도 보관량이 상한 안에서 유지된다 */
 function trimMemory(aggressive){
  try{capEntities();}catch(e){}
+ clearBuildingCache(aggressive?1:600);if(aggressive)trimWalkCache(0);
  const now=performance.now();
  const setIdle=aggressive?0:8000,compIdle=aggressive?0:12000;
  const sets=[..._spriteSets.entries()].sort((a,b)=>a[1].used-b[1].used);
@@ -19802,7 +19862,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-21";
+const BUILD="20261226-22";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
