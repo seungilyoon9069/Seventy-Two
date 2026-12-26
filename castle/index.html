@@ -550,6 +550,7 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
 .stkTabs{display:flex;gap:5px;margin:8px 0 10px}
 .stkTabs button{flex:1;min-height:44px;padding:6px 2px;background:rgba(255,255,255,.07);color:#cfd3ff;border:1.5px solid #454b7d;border-radius:8px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .stkTabs button.on{background:#ffd60a;color:#111;border-color:#ffd60a}
+#stkQ{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;margin:4px 0;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #7fb3d5;border-radius:8px;font:inherit;font-size:16px}
 .stkChips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .stkChips button{min-height:36px;padding:5px 11px;background:rgba(255,255,255,.07);color:#cfd3ff;border:1.5px solid #454b7d;border-radius:99px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .stkChips button.on{background:#2e4a7a;color:#fff;border-color:#7fb3d5}
@@ -1023,7 +1024,7 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
     악마는 마법진에도 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
     <b>👑 서울시장 한도윤</b>은 강력한 빌런이다 — 왕급 악마와 계약했고, 자기 이윤을 위해 경찰·강도·시민·다른 계약자까지 이용한다. 시청·서울광장을 대놓고 오가며 영향력과 돈을 키우니 지도 👑 표시를 보고 찾아가라.<br>
     <b>악마 계약자</b>끼리는 서로 계약자라는 것만 알아본다. 상대 악마가 누구인지, 능력이 뭔지는 직접 능력을 쓰는 걸 보기 전에는 모른다. 계약자들은 숨는 것을 싫어해 대놓고 움직이며, 돈 벌기·전투·더 강한 악마와의 계약으로 레벨업한다. AI 계약자 3명(강남 강유나·명동 박도윤·동대문 최하린)과 시장은 시간이 갈수록 강해지고, 마법진에 더 강한 악마가 나타나면 먼저 계약하려고 달려간다.<br>
-    광화문·시청·종로·명동·대학로·동대문 도심에 더해 <b>성동·광진·강동·하남·동작·서초·강남·송파·과천·성남</b>까지 면적 10배로 넓어진 오픈월드다. 도봉산·수락산·관악산·청계산·남한산성 같은 산은 걸어 올라갈 수 있고(느려진다), 들·밭을 가로지르고, 우면산터널·청계터널 같은 터널과 강변북로·올림픽대로·경부고속도로를 달릴 수 있다. 한강은 다리로 건넌다. 미니맵(누르면 큰 지도)에 산·들·고속도로·역이 표시된다. 시작은 <b>Lv.1 · 1,000만 원</b>, 내 <b>부가티</b>와 <b>골든캐슬</b> 9층 건물 전체가 내 소유다. <b>루시퍼</b>와 계약한 상태로 시작한다 — 평소에는 오라만 피어오르고 소환(R·메뉴)하면 모습이 나타난다. 루시퍼 스킬은 <b>검은 불꽃 폭발(F)·정신지배(G)·은신(H)·검은 불꽃 난사(V)</b> 4개다.<br>
+    광화문·시청·종로·명동·대학로·동대문 도심에 더해 <b>성동·광진·강동·하남·동작·서초·강남·송파·과천·성남</b>까지 면적 10배로 넓어진 오픈월드다. 도봉산·수락산·관악산·청계산·남한산성 같은 산은 걸어 올라갈 수 있고(느려진다), 들·밭을 가로지르고, 우면산터널·청계터널 같은 터널과 강변북로·올림픽대로·경부고속도로를 달릴 수 있다. 한강은 다리로 건넌다. 미니맵(누르면 큰 지도)에 산·들·고속도로·역이 표시된다. 시작은 <b>Lv.1 · 1,000만 원</b>, 내 <b>승용차</b> 한 대로 시작한다. 집도 옷도 악마도 없다. 루시퍼 스킬은 <b>검은 불꽃 폭발(F)·정신지배(G)·은신(H)·검은 불꽃 난사(V)</b> 4개다.<br>
     <b>운전</b> — 캐릭터 움직이는 것처럼 <b>왼쪽 스틱 하나로만</b> 운전한다. 민 방향으로 바로 가고, 멀리 밀수록 빠르며, <b>놓으면 멈춘다</b>. 악셀·브레이크 버튼은 없다. PC는 WASD도 같은 방식이라 누른 방향으로 간다.<br>
     이동 방향대로 모습이 바뀐다 — 방향 모션은 총 8컷이다. 위는 뒷모습, 아래는 정면, 왼쪽·오른쪽은 옆모습, 대각선 동북·서북·남동·서남은 3/4 방향 모습으로 걷는다.<br>
     음식점·카페·편의점·노점·자판기에서 먹고, 벤치·의자에 앉아 쉬고, 집에서 샤워·변기·욕조를 쓰고 침대에 누워 자고, 펜트하우스는 테라스와 옥상에 나가 전망을 보고, 버스정류장에서 버스를 탄다.<br>
@@ -1046,19 +1047,19 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
     병원에 실려가면 치료비가 차감된다. 시간은 현실 시간을 기준으로 흐르고, 침대에서 자면 6시간이 지나간다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
-    <b>🏎 슈퍼카</b> — 애스턴마틴·벤틀리·부가티·사이버트럭·페라리·G바겐·람보르기니·맥라렌·포르쉐 911·롤스로이스 10종이 위에서 본 네모 픽셀 모습으로 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 골든캐슬 앞 사파이어 블루 부가티와 그 옆 화이트 부가티는 내 차로, 둘 다 부서지지 않는다.<br>
+    <b>🏎 슈퍼카</b> — 애스턴마틴·벤틀리·부가티·사이버트럭·페라리·G바겐·람보르기니·맥라렌·포르쉐 911·롤스로이스 10종이 위에서 본 네모 픽셀 모습으로 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 승용차 한 대를 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
     <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.<br>
     <b>🛡 탱크 타기·포격</b> — 7성 탱크에 가까이 가서 타면 직접 운전할 수 있다. 포탑은 조준 대상을 따라 돌고, 모바일은 <b>💥 포격 버튼</b>, PC는 <b>클릭·Space·F</b>로 발사한다 (재장전 약 2.4초, 반동 있음). 포탄이 터지면 사람·차·시설이 범위 피해를 입고, 차가 폭발하면 옆 차까지 연쇄로 터질 수 있다. 포격으로 사람을 해치거나 차를 부수면 신고·수배가 크게 오른다.<br>
     <b>🔥 스킬로 차 공격</b> — 악마 공격 스킬(폭발·난사·저격·지진·번개·냉기·독안개 등)은 차에도 닿는다. 차는 튼튼해서 여러 번 맞아야 하고(일반차 1250·경찰차 1800·슈퍼카 1550·트럭 2400·버스 3200·탱크 8000), 체력이 다하면 바로 터지지 않고 연기→불길 단계 뒤 잠시 후 폭발한다. 왕급 악마 스킬은 중심 직격 3회 안팎, 낮은 등급은 훨씬 여러 번 맞아야 불이 붙는다. 폭발하면 주변 사람·차에 연쇄 피해를 주고 신고·수배 반응이 따른다. 타고 있는 차는 내 스킬에 맞지 않는다.<br>
     <b>🎯 스킬 범위</b> — 보이는 동그라미가 곧 실제 맞는 범위다 (차도 중심이 원 안에 있을 때만 맞는다). 피해는 중심이 가장 세고 가장자리는 45%로 줄어들어, 왕급이라도 범위 전체가 한 번에 죽지는 않는다.<br>
     <b>💼 알바·직업</b> — 메뉴의 <b>알바·직업</b> 버튼에서 카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관 일을 볼 수 있다. 각 근무지(카페/편의점/약국/음식점 카운터, 오피스 로비, 병원 안내데스크, 경찰서 민원실, 광화문 소방서)에 들어가 근무를 시작하면 주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·타이밍 같은 장소별 업무 8개를 하고, 시급+팁+보너스를 받는다. 직업마다 숙련도·직급·시급이 따로 오르고, 근무하면 게임 시간 1시간과 피로도가 쌓인다 (자거나 샤워하면 풀린다).<br>
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
-    <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 30곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
+    <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 100곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 E로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
     <b>👑 수하 명령</b> — 루시퍼의 <b>영혼 종속</b>으로 만든 수하가 있을 때 <b>6번</b>(모바일 👑 버튼)을 누르면 알바·심부름·소매치기·악당 사냥을 시킬 수 있다. 일하는 동안에는 나를 지키지 못한다.<br>
     <b>⚖️ 재판</b> — 절도·폭행 같은 가벼운 죄는 경찰서에서 벌금을 내고 풀려난다. 살인·파괴 같은 큰 죄로 체포되면 재판이 열린다. 변호사를 선임할지 고르고 질문 3개에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
-    <b>🏠 집 버튼</b> — 화면 오른쪽 위 <b>🏠 집</b> 버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동 이동한다. 경찰이 쫓는 중(3성 이상 추격)에는 못 간다. 지도에 내 집이 노란 집 표시로 뜬다.<br>
+    <b>🏠 집 버튼</b> — 화면 오른쪽 위 <b>🏠 집</b> 버튼을 누르면 내가 산 집으로 자동 이동한다. 집은 출입구에서 매물을 보고 산다. 경찰이 쫓는 중(3성 이상 추격)에는 못 간다. 지도에 내 집이 노란 집 표시로 뜬다.<br>
     <b>🚖 택시</b> — 택시에 가까이 가서 타기를 고르면 <b>지도에서 목적지를 찍어</b> 요금(기본 4,800원+거리)을 확인하고 자동으로 이동한다. 이동 중 화면에서 남은 거리·요금이 보이고, 중간에 내리면 남은 거리만큼 환불된다. 훔쳐 타기도 여전히 가능하다.<br>
     <b>🚌 버스</b> — 정류장에서 <b>노선·정류장을 고르거나 지도에서 정류장을 찍으면</b> 요금 1,500원으로 버스가 차도를 달려 데려다준다.<br>
     <b>⚔ 경쟁 계약자·서울시장</b> — 죽이는 것도 가능하다. 공격하면 상대가 능력을 드러내며 반격한다. 신상공개됐거나 먼저 공격해온 계약자는 정당방위·감사로 끝나지만, 아직 정체가 안 드러난 계약자나 시장을 사람들 앞에서 죽이면 목격 신고와 큰 수배가 따른다. 쓰러뜨려도 시간이 지나면 더 강해져 돌아오니, 성장 속도를 보고 상대하라.
@@ -1275,7 +1276,7 @@ function angLerp(a,b,t){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-
 const BUILDINGS=[
  {x:120,y:420,w:380,h:300,name:"정부서울청사",c:"#8fa3b8",roof:"#6d8299",sign:"#223"},
  {x:120,y:800,w:380,h:260,name:"세종문화회관",c:"#c9b18c",roof:"#a68d63",sign:"#432"},
- {x:120,y:1140,w:380,h:240,name:"KT 광화문빌딩",c:"#7d8ea3",roof:"#5d6d80",sign:"#123"},
+ {x:120,y:1140,w:380,h:240,name:"🏎 광화문 자동차 매장",c:"#5f7fae",roof:"#3d5478",sign:"#fff",carshop:true},
  {x:120,y:1460,w:380,h:300,name:"광화문 우체국",c:"#b8a48f",roof:"#937d63",sign:"#432"},
  {x:2100,y:420,w:380,h:300,name:"대한민국역사박물관",c:"#a8b39a",roof:"#7e8c6f",sign:"#232"},
  {x:2100,y:800,w:380,h:260,name:"교보문고 광화문점",c:"#9db3c7",roof:"#71869c",sign:"#123"},
@@ -1283,10 +1284,10 @@ const BUILDINGS=[
  {x:2100,y:1460,w:380,h:300,name:"광화문 경찰서",c:"#5b7fa6",roof:"#405e7d",sign:"#fff",police:true},
  {x:150,y:4340,w:380,h:260,name:"서울병원",c:"#e8ecef",roof:"#9fb4c0",sign:"#c0392b",hospital:true},
  {x:20200,y:2800,w:560,h:380,name:"수도방위 군부대",c:"#6d7a52",roof:"#4c5738",sign:"#fff",army:true},
- {x:505,y:700,w:165,h:190,name:"🍜 광화문 국밥",c:"#d9a05b",roof:"#b07a3e",sign:"#431",food:true,price:9000,heal:55},
+ {x:505,y:700,w:165,h:190,name:"🍜 광화문 국밥",c:"#d9a05b",roof:"#b07a3e",sign:"#431",food:true,price:11000,heal:55},
  {x:1930,y:700,w:165,h:190,name:"☕ 카페 세종",c:"#a9805e",roof:"#856345",sign:"#fff",food:true,price:5500,heal:32},
  {x:505,y:1280,w:165,h:190,name:"🏪 편의점",c:"#7fc98f",roof:"#57a36a",sign:"#143",food:true,price:3500,heal:22},
- {x:1930,y:1280,w:165,h:190,name:"🍔 버거광장",c:"#d97b5b",roof:"#b0583a",sign:"#fff",food:true,price:7500,heal:45},
+ {x:1930,y:1280,w:165,h:190,name:"🍔 버거광장",c:"#d97b5b",roof:"#b0583a",sign:"#fff",food:true,price:9500,heal:45},
  {x:1930,y:2020,w:165,h:190,name:"🚒 광화문 소방서",c:"#c65a4e",roof:"#8e3a32",sign:"#fff",fireStation:true},
  {x:505,y:1490,w:125,h:185,name:"👕 옷가게",c:"#c98ab8",roof:"#9a5f8c",sign:"#fff",cloth:true}
 ];
@@ -1376,7 +1377,7 @@ BUILDINGS.push(
  ...districtBuildings(1980,4800,1,1,300,240,0,0,DISTRICT_SIGNS.south.slice(2),3),
  ...districtBuildings(1980,5350,1,1,300,240,0,0,DISTRICT_SIGNS.south.slice(4),4),
  {x:3230,y:4970,w:240,h:160,name:"남산서울타워",c:"#d8dde6",roof:"#8d939e",sign:"#223"},
- {x:2450,y:5450,w:300,h:180,name:"남산 케이블카",c:"#c9b18c",roof:"#a68d63",sign:"#432",food:true,price:7000,heal:30},
+ {x:2450,y:5450,w:300,h:180,name:"남산 케이블카",c:"#c9b18c",roof:"#a68d63",sign:"#432",food:true,price:15000,heal:30},
  ...districtBuildings(4550,4800,1,1,300,240,0,0,DISTRICT_SIGNS.south.slice(1),3),
  ...districtBuildings(5050,4800,2,1,330,240,60,0,DISTRICT_SIGNS.south.slice(3),3),
  ...districtBuildings(6000,4800,2,1,300,240,60,0,DISTRICT_SIGNS.south.slice(5),4),
@@ -2067,6 +2068,7 @@ const PARKED_SPOTS=[
    세운 차도 주차칸 안에 있어야 "인도 주차"로 보이지 않는다.
    (경찰차·슈퍼카 고정 자리 포함, 이미 칸이 있는 곳은 중복 생성 안 함) */
 [...PARKED_SPOTS.map(s=>[s[0],s[1]]),
+ [714,1075],[714,1430], /* 자동차 매장 앞: 산 차가 나오는 자리 */
  [1886,2150],[714,2520],[1886,980] /* 광화문경찰서·시청 경찰차, 광화문 슈퍼카 */
 ].forEach(([x,y])=>{
  if(!inParkingBay(x,y,0))PARKING_BAYS.push([x-38,y-62,76,124]);});
@@ -2436,6 +2438,11 @@ function contractorCounter(e){
    return;
  }
  const now=timeNow;
+ if(!player.dead&&!player.jailed&&!player.inCar&&dist(e,player)<105&&now-(e._shoveT||-9)>2.4&&!(e.stunT>0)){ /* 붙어서 연타하면 밀쳐 낸다 */
+   e._shoveT=now;const b=Math.atan2(player.y-e.y,player.x-e.x);e.face=b;e.attackT=0.26;
+   rings.push({x:e.x,y:e.y,r:10,max:e.mayor?130:105,t:0,col:e.mayor?"#ffd60a":"#c084fc"});burst(e.x,e.y-34,"#c084fc",22,260);shake=Math.max(shake,5);beep(150,.18,"sawtooth",.05);
+   if(!(player.dashT>0.12)){hurtPlayer((e.mayor?22:14)+(e.rivalLv||10)*0.6,b,e);player.vx+=Math.cos(b)*620;player.vy+=Math.sin(b)*620;}
+   floater(e.x,e.y-104,pick(["💥 주먹 따위로?","💥 비켜라!","💥 악마의 힘을 보여 주지"]),"#e9d5ff");return;}
  if(now-(e._counterT||-9)<2.1||player.dead||player.jailed)return;
  e._counterT=now;
  if((e.abilityCd||0)<=0){contractorUseAbility(e,player,{});return;}
@@ -2470,6 +2477,10 @@ const RIVAL_GOALS={earn:"💰 돈 벌기",patrol:"🧭 구역 순찰",expand:"�
  hunt:"⚔ 전투 사냥",fight:"⚔ 플레이어와 대결",retreat:"↩ 후퇴·회복",heal:"🍜 회복",
  duel:"😈 계약자 대결",seekDemon:"🔮 강한 악마 찾기",scheme:"👑 이윤 챙기기",rally:"📣 시민·경찰 동원"};
 function getMayor(){return enemies.find(e=>e.mayor&&!e.dead)||null;}
+/* 계약자는 맨주먹 연타로 금방 쓰러지지 않는다: 체력은 레벨에 비례하고, 주먹은 절반만 통하고, 붙으면 밀쳐 낸다 */
+const PUNCH_VS_CONTRACTOR=0.5,CONTRACTOR_DMG=1.1;
+function rivalHp(e){const lv=e.rivalLv||10;return Math.round(e.mayor?3500+Math.max(0,lv-32)*100:e.rival?940+lv*62:720+lv*43);}
+function rivalSetLv(e,lv){const k=e.maxhp?e.hp/e.maxhp:1;e.rivalLv=Math.max(e.rivalLv||1,lv);e.maxhp=rivalHp(e);e.hp=e.dead?0:Math.max(1,Math.round(e.maxhp*k));}
 function rivalExpNeed(e){return 80+(e.rivalLv||1)*16;}
 function rivalDmgMul(e){return (e.mayor?1.35:1)*(1+((e.rivalLv||1)-10)*0.022)*((e.demon?e.demon.g.power:2)/2.6);}
 function rivalGainMoney(e,amount,why){
@@ -2483,7 +2494,7 @@ function rivalGainExp(e,amount,why){
  let leveled=false;
  while(e.rivalExp>=rivalExpNeed(e)){
    e.rivalExp-=rivalExpNeed(e);e.rivalLv=(e.rivalLv||1)+1;leveled=true;
-   e.maxhp+=e.mayor?34:24;e.hp=Math.min(e.maxhp,e.hp+e.maxhp*0.45);
+   e.maxhp=rivalHp(e);e.hp=Math.min(e.maxhp,e.hp+e.maxhp*0.45);
    e.speed=Math.min(e.mayor?132:142,(e.speed||90)+1.2);
    e.territoryR=Math.min(1250,(e.territoryR||620)+35);
    if(e.mayor)e.influence=clamp((e.influence||0)+4,0,100);
@@ -2729,7 +2740,7 @@ function spawnOneRival(def,idx,isMayor){
  e.money=def.money;e.rivalLv=def.lv;e.rivalExp=irand(0,50);
  e.influence=isMayor?55:irand(12,28);
  e.demon=DEMONS[def.demonNo-1];
- e.maxhp=e.hp=isMayor?1180:360+def.lv*24;
+ e.maxhp=e.hp=rivalHp(e);
  e.speed=isMayor?104:92;
  e.goal=isMayor?"scheme":"patrol";e.goalT=rand(8,16);e.thinkT=rand(0,1);
  e.schemeT=rand(24,42);e.heat=0;e.channelT=0;e.goalX=def.x;e.goalY=def.y;
@@ -2745,7 +2756,10 @@ function ensureRivals(){
  spawnRivals();ensureUniqueDemons();
  const now=Date.now();
  enemies.forEach(e=>{
-   if(!e.rival||!e.dead)return;
+   if(!e.rival)return;
+   /* 내가 크면 경쟁자도 큰다. 싸우는 중에는 바뀌지 않는다 */
+   if(!e.aggro&&e.rivalLv<player.level+(e.mayor?12:1+e.rivalIdx))rivalSetLv(e,player.level+(e.mayor?12:1+e.rivalIdx));
+   if(!e.dead)return;
    if(e.defeatedUntil&&now<e.defeatedUntil)return;
    /* 쓰러져도 더 강해져 돌아온다 — 상대가 사라지지 않는다 */
    e.dead=false;e.hp=e.maxhp;e.x=e.homeX;e.y=e.homeY;e.vx=e.vy=0;
@@ -2777,7 +2791,7 @@ function restoreRivals(list){
    e.abilityKnown=!!d.abilityKnown;e.demonKnown=!!d.demonKnown||e.abilityKnown;
    e.exposed=!!d.exposed;e.revealed=e.exposed||e.abilityKnown;
    e.territoryR=clamp(+d.territoryR||620,420,1250);
-   e.maxhp=e.mayor?1180+(e.rivalLv-32)*34:360+e.rivalLv*24;
+   e.maxhp=rivalHp(e);
    e.hp=Math.max(1,Math.round(e.maxhp*clamp(+d.hpRatio||1,0.05,1)));
    e.defeatedUntil=+d.defeatedUntil||0;e._metPlayer=!!d.met;
    if(e.defeatedUntil>Date.now()){e.dead=true;e.hp=0;}
@@ -2897,7 +2911,7 @@ function rivalThink(e,d){
  if(e.mayorAllyT>0&&d<980&&stealthT<=0){e.goal="fight";return;}
  if(d<430&&stealthT<=0&&!player.dead&&!player.jailed){
    if(e.mayor){e.goal=(e.aggro||e._metPlayer&&d<300)?"fight":"scheme";return;}
-   if(e.aggro||e.person==="전투"||e.rivalLv>=player.level-4){e.goal="fight";return;}
+   if(e.aggro||player.level>=5&&(e.person==="전투"||e.rivalLv>=player.level-4)){ /* 초보(5레벨 전)에게는 먼저 덤비지 않는다 */e.goal="fight";return;}
    /* 약해도 숨지 않는다 — 대놓고 구역을 지킨다 */
    e.goal=e.person==="탐욕"?"earn":"patrol";return;
  }
@@ -3129,10 +3143,6 @@ function resetWorld(){
  cars.push(makeParkedCar(5780,2150,Math.PI/2,false,8));
  cars.push(makeParkedCar(2280,5650,0,false,5));
  cars.push(makeParkedCar(10838,9360,Math.PI/2,false,9)); /* 강남 롤스로이스 */
- {const bg=makeParkedCar(10838,8420,Math.PI/2,false,2); /* 내 부가티: 골든캐슬 앞 도로 가장자리 */
-  bg.bugatti=true;bg.owned=true;bg.hp=bg.maxhp=99999;cars.push(bg);}
- {const lp=makeParkedCar(10838,8590,Math.PI/2,false,2); /* 화이트 부가티: 집(골든캐슬) 앞, 파란 부가티 바로 옆 칸 */
-  lp.leopard=true;lp.owned=true;lp.color="#eef1f4";lp.hp=lp.maxhp=99999;cars.push(lp);}
  cars.push(makeParkedCar(15638,8160,Math.PI/2,false,2)); /* 잠실 부가티 */
  /* 필드는 빙의 존재 위주, 하급 몬스터는 드물게만 */
  enemies=[makePossessed(1080,980),makePossessed(1640,1180),makePossessed(2900,1400),
@@ -3158,10 +3168,10 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();inv={};inInterior=null;tvOn=false;window._ate=false;castleSeen={pent:false,car:false};thrall=thrallAv=null;thrallJob=null;trial=null;crimeLog={};thrallStowed=false;skill5Cool=0;resetUnique();
- wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();garage=[];inv={};inInterior=null;tvOn=false;window._ate=false;castleSeen={pent:false,car:false};thrall=thrallAv=null;thrallJob=null;trial=null;crimeLog={};thrallStowed=false;skill5Cool=0;resetUnique();
+ wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
- ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
+ {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c});} /* 처음 받는 승용차 */
  resetPet();
  appliedOutfitBonus={hp:0,mp:0};
  demonSummonT=0;magi=0;demonForm=false;formScareT=0;objClosed=false;
@@ -7357,14 +7367,82 @@ function drawProp(p){
 }
 
 /* ================= 현실 시설 (음식점 노점·버스·지하철·벤치 등) ================= */
+/* ===== 자동차 매장: 차를 사서 내 차로 만든다. 산 차는 저장되고, 어디 두었든 매장에서 다시 부를 수 있다 ===== */
+const CAR_PRICES=[340000000,390000000,5000000000,145000000,440000000,260000000,500000000,470000000,200000000,620000000]; /* SUPER_MODELS 순서 */
+const SEDAN_PRICE=29000000,USED_PRICE=6000000; /* 새 승용차 · 중고 승용차 */
+let garage=[]; /* {m:차종(-1=승용차, -2=중고 승용차), car} */
+function garageName(m){return m===-2?"중고 승용차":m<0?"승용차":SUPER_MODELS[m].name;}
+function garagePrice(m){return m===-2?USED_PRICE:m<0?SEDAN_PRICE:CAR_PRICES[m];}
+function garageCar(m,x,y,angle){
+ const c=makeParkedCar(x,y,angle,false,m<0?null:m);
+ if(m<0){c.taxi=false;c.kind="sedan";c.color=m===-2?"#8d8f86":"#4f7fb8";if(m===-2)c.hp=c.maxhp=Math.round(c.maxhp*.6);}
+ c.gm=m;
+ c.owned=c.bought=true;return c;}
+function garageSpot(){ /* 매장에서 가까운 빈 주차칸 */
+ const b=BUILDINGS.find(b=>b.carshop),fx=714,fy=b.y+b.h/2;
+ const near=PARKING_BAYS.map(p=>({x:p[0]+p[2]/2,y:p[1]+p[3]/2,v:p[3]>p[2]})).filter(p=>p.v)
+  .sort((a,b)=>Math.hypot(a.x-fx,a.y-fy)-Math.hypot(b.x-fx,b.y-fy));
+ const on=p=>cars.filter(c=>Math.hypot(c.x-p.x,c.y-p.y)<105);
+ for(const p of near.slice(0,9)){const l=on(p); /* 가까운 칸이 비었거나 남의 주차 차뿐이면 그 차를 빼고 쓴다 */
+  if(l.every(c=>c.dead||c.parked&&!c.owned&&!c.police&&!c.burning&&c!==player.inCar)){cars=cars.filter(c=>!l.includes(c));return p;}}
+ return near.find(p=>!on(p).length)||near[0];}
+function garageSave(){return garage.map(g=>({m:g.m,x:Math.round(g.car.x),y:Math.round(g.car.y),a:+g.car.angle.toFixed(3),hp:Math.round(g.car.hp),dead:g.car.dead||g.car.burning?1:0}));}
+function garageLoad(list){
+ if(!Array.isArray(list))return;
+ cars=cars.filter(c=>!c.bought);garage=[];
+ list.slice(0,20).forEach(s=>{if(!s||!(s.m>=-2&&s.m<SUPER_MODELS.length))return;
+   const n=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d;
+   const c=garageCar(s.m|0,n(s.x,60,W-60,714),n(s.y,60,H-60,1075),n(s.a,-7,7,Math.PI/2));
+   c.hp=n(s.hp,1,c.maxhp,c.maxhp);c.dead=!!s.dead;garage.push({m:s.m|0,car:c});cars.push(c);});}
+/* 수리비: 자동차 보험 자기부담금처럼 — 터졌으면 50만 원, 찌그러졌으면 20만 원 */
+function garageFee(c){return c.dead||c.burning?500000:c.hp<c.maxhp*.7?200000:0;}
+function garageFix(c){ /* 터진 내 차를 그 자리에서 새것처럼 고친다 */
+ const g=garage.find(g=>g.car===c),fee=garageFee(c);if(!g||!c.dead)return;
+ if(player.money<fee){toast("🔧 수리비가 부족하다 ("+wonKo(fee)+")");return;}
+ player.money-=fee;cars=cars.filter(q=>q!==c);g.car=garageCar(g.m,c.x,c.y,c.angle);cars.push(g.car);
+ burst(c.x,c.y-20,"#7dd3fc",30,220);sCoin();toast("🔧 긴급출동이 <b>내 "+garageName(g.m)+"</b>을(를) 새것처럼 고쳤다 (자기부담금 "+wonKo(fee)+")",4200);updateHUD();saveGame(true);}
+function garageBring(g,fee){ /* 매장 앞으로 가져온다. 부서졌으면 고쳐서 새 차로 */
+ if(player.money<fee)return false;player.money-=fee;
+ const old=g.car,p=garageSpot();if(old===player.inCar)return false;
+ cars=cars.filter(c=>c!==old);g.car=garageCar(g.m,p.x,p.y,Math.PI/2);cars.push(g.car);return true;}
+function carShopPic(m,w,h){return '<canvas data-carm="'+m+'" width="'+w+'" height="'+h+'" style="image-rendering:pixelated;width:100%;max-width:'+w*2+'px"></canvas>';}
+function openCarShop(){
+ const won=wonKo;
+ const where=c=>Math.round(Math.hypot(c.x-player.x,c.y-player.y)/10);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏎 자동차 매장</h2>'+
+  '<div class="sk">산 차는 <b>내 차</b>가 되어 매장 앞에 나온다. 훔친 차와 달리 신고당하지 않는다.<br>보유 <b style="color:#ffd60a">'+wonKo(player.money)+'</b><br>🔧 부서진 내 차는 보험으로 고친다: 터지면 50만 원, 찌그러지면 20만 원. 터진 차 옆에서도 바로 고칠 수 있다.</div>'+
+  (garage.length?'<div class="gradeTitle" style="color:#4ade80">내 차 ('+garage.length+')</div><div class="dgrid">'+garage.map((g,i)=>{
+    const broke=g.car.dead||g.car.burning,fee=garageFee(g.car);
+    return '<div class="dcell got" style="text-align:center">'+carShopPic(g.m,70,36)+'<br><b>'+garageName(g.m)+'</b><div class="sk">'+(broke?"💥 터졌다":(fee?"🔨 찌그러졌다 · ":"")+"📍 "+where(g.car)+"m 거리")+'</div>'+
+     '<button class="dBtn" data-bring="'+i+'" '+(player.money<fee?"disabled":"")+'>'+(fee?"🔧 고치기 "+won(fee):"🚗 매장 앞으로")+'</button></div>';}).join("")+'</div>':"")+
+  '<div class="gradeTitle" style="color:#ffd60a">판매 중</div><div class="dgrid">'+
+  [-2,-1,...SUPER_MODELS.map((_,i)=>i)].sort((a,b)=>garagePrice(a)-garagePrice(b)).map(m=>'<div class="dcell" style="text-align:center">'+carShopPic(m,70,36)+
+   '<br><b>'+garageName(m)+'</b><div class="sk">속도 '+(m===-2?"보통 · 약하다":m<0?"보통":SUPER_MODELS[m].speed>=1.08?"아주 빠름":SUPER_MODELS[m].speed>=1?"빠름":"조금 빠름")+'</div>'+
+   '<button class="dBtn gold" data-buycar="'+m+'" '+(player.money<garagePrice(m)||garage.length>=20?"disabled":"")+'>💰 '+won(garagePrice(m))+'</button></div>').join("")+'</div>');
+ $("uiClose").onclick=closePanel;
+ document.querySelectorAll("[data-carm]").forEach(cv=>{const m=+cv.dataset.carm,g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if(m<0){[["#1a1f2a",4,4,58,28],[m===-2?"#8d8f86":"#4f7fb8",6,6,54,24],[m===-2?"#73756d":"#3d6797",20,8,26,20],["#bfe0ee",16,9,5,18],["#bfe0ee",45,9,5,18],["#ffe9a8",57,7,3,5],["#ffe9a8",57,24,3,5],["#d9212d",6,7,3,5],["#d9212d",6,24,3,5]]
+    .forEach(q=>{g.fillStyle=q[0];g.fillRect(q[1],q[2],q[3],q[4]);});return;}
+  const im=SUPER_MODELS[m].imgs[pngDir(0).dir];
+  if(im)g.drawImage(im,Math.round((70-(im.naturalWidth||im.width))/2),Math.round((36-(im.naturalHeight||im.height))/2));});
+ document.querySelectorAll("[data-buycar]").forEach(b=>b.onclick=()=>{
+  const m=+b.dataset.buycar,price=garagePrice(m);if(player.money<price||garage.length>=20)return;
+  player.money-=price;const p=garageSpot(),c=garageCar(m,p.x,p.y,Math.PI/2);cars.push(c);garage.push({m,car:c});
+  closePanel();sCoin();burst(c.x,c.y-20,"#ffd60a",40,260);
+  toast("🎉 <b>"+garageName(m)+"</b>을(를) 샀다! "+devilWay(c.x,c.y)+" "+where(c)+"m 주차칸에 나와 있다<br>지도에 초록 점으로 표시된다",5200);
+  updateHUD();saveGame(true);});
+ document.querySelectorAll("[data-bring]").forEach(b=>b.onclick=()=>{
+  const g=garage[+b.dataset.bring],fee=garageFee(g.car),broke=fee>0;
+  if(!garageBring(g,fee))return;
+  closePanel();toast("🚗 <b>"+garageName(g.m)+"</b>을(를) "+(broke?"고쳐서 ":"")+"가져왔다 — "+devilWay(g.car.x,g.car.y)+" "+where(g.car)+"m",3800);updateHUD();saveGame(true);});}
 const FACILITIES=[
  {type:"subway",x:548,y:1120,w:92,h:118,name:"광화문역 2번 출구",exit:"2"},
  {type:"subway",x:1960,y:1120,w:92,h:118,name:"광화문역 7번 출구",exit:"7"},
  {type:"bus",x:524,y:512,w:116,h:66,name:"세종문화회관 정류장",pair:1},
  {type:"bus",x:1960,y:1612,w:116,h:66,name:"광화문경찰서 정류장",pair:0},
- {type:"stall",x:988,y:1564,w:128,h:76,name:"🍢 광장 떡볶이",price:4500,heal:32,kind:"tteok"},
+ {type:"stall",x:988,y:1564,w:128,h:76,name:"🍢 광장 떡볶이",price:5000,heal:32,kind:"tteok"},
  {type:"stall",x:1484,y:1564,w:128,h:76,name:"🐟 붕어빵 노점",price:3000,heal:20,kind:"fish"},
- {type:"stall",x:988,y:440,w:128,h:76,name:"🌸 꽃 노점",price:5000,heal:0,kind:"flower"},
+ {type:"stall",x:988,y:440,w:128,h:76,name:"🌸 꽃 노점",price:15000,heal:0,kind:"flower"},
  {type:"bench",x:1002,y:694,w:76,h:30},{type:"bench",x:1522,y:694,w:76,h:30},
  {type:"bench",x:1002,y:1204,w:76,h:30},{type:"bench",x:1522,y:1204,w:76,h:30},
  {type:"bench",x:552,y:918,w:76,h:30},{type:"bench",x:1972,y:918,w:76,h:30},
@@ -7386,7 +7464,7 @@ const FACILITIES=[
  {type:"bus",x:2920,y:1986,w:116,h:66,name:"종로 정류장",pair:2},
  {type:"stall",x:4020,y:3412,w:128,h:76,name:"🍢 명동 길거리음식",price:5000,heal:36,kind:"tteok"},
  {type:"stall",x:4520,y:3980,w:128,h:76,name:"🐟 명동 붕어빵",price:3500,heal:22,kind:"fish"},
- {type:"stall",x:2380,y:3400,w:128,h:76,name:"🌸 남대문 꽃시장",price:5000,heal:0,kind:"flower"},
+ {type:"stall",x:2380,y:3400,w:128,h:76,name:"🌸 남대문 꽃시장",price:15000,heal:0,kind:"flower"},
  {type:"bench",x:1052,y:2620,w:76,h:30},{type:"bench",x:1472,y:2620,w:76,h:30},
  {type:"bench",x:2820,y:2210,w:76,h:30},{type:"bench",x:3720,y:2520,w:76,h:30},
  {type:"bench",x:4620,y:2210,w:76,h:30},{type:"bench",x:4180,y:3422,w:76,h:30},
@@ -7400,7 +7478,7 @@ const FACILITIES=[
  {type:"subway",x:830,y:4850,w:92,h:118,name:"서울역 1번 출구",exit:"1",station:"서울역"},
  {type:"bus",x:5520,y:1990,w:116,h:66,name:"동대문 정류장",pair:5},
  {type:"bus",x:2050,y:5650,w:116,h:66,name:"한강공원 정류장",pair:4},
- {type:"stall",x:6000,y:1060,w:128,h:76,name:"🍢 대학로 떡볶이",price:4500,heal:32,kind:"tteok"},
+ {type:"stall",x:6000,y:1060,w:128,h:76,name:"🍢 대학로 떡볶이",price:5000,heal:32,kind:"tteok"},
  {type:"stall",x:6050,y:2860,w:128,h:76,name:"🥟 광장시장 먹거리",price:6000,heal:42,kind:"tteok"},
  {type:"stall",x:2850,y:5450,w:128,h:76,name:"🍢 남산 길거리음식",price:5500,heal:36,kind:"tteok"},
  {type:"stall",x:2500,y:5650,w:128,h:76,name:"🍜 한강 라면",price:5000,heal:34,kind:"tteok"},
@@ -7633,7 +7711,7 @@ function enterStation(f){
  cam.x=player.x;cam.y=player.y;
  $("minimap").style.display="none";
  beep(880,.12,"triangle",.05);setTimeout(()=>beep(660,.16,"triangle",.05),130);
- toast("🚇 <b>"+(f.station||"광화문역")+"</b> 대합실<br>개찰구에서 승차 요금 1,400원을 내고 승강장으로 가라",4600);
+ toast("🚇 <b>"+(f.station||"광화문역")+"</b> 대합실<br>개찰구에서 승차 요금 1,550원을 내고 승강장으로 가라",4600);
  updateHUD();saveGame(false);
 }
 function exitStation(){
@@ -8252,7 +8330,7 @@ function tickPrison(dt){
 function prisonInteract(){
  const near=(x,y,r)=>Math.hypot(prX(x)-player.x,prY(y)-player.y)<r,at=(x,y,label,fn)=>({label,x:prX(x),y:prY(y),fn});
  if(player.prisonSleep)return{label:"E 일어나기",x:player.x,y:player.y,fn:wakePrison};
- if(near(700,335,150)||near(900,335,80)){const bail=20000+Math.ceil(sentenceT)*1500;
+ if(near(700,335,150)||near(900,335,80)){const bail=3000000+Math.ceil(sentenceT)*50000;
    return at(700,250,"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",()=>{
      if(player.money<bail){toast("돈이 부족하다. 청소를 하면 형량이 줄어든다");return;}
      player.money-=bail;extraSentence=0;releaseFromJail();leavePrison();toast("💸 보석금을 내고 풀려났다",4000);updateHUD();saveGame(true);});}
@@ -9029,6 +9107,7 @@ function defendTarget(self){
 function hurtPlayer(dmg,fromAngle,src){
  markPlayerEnemy(src); /* 맞지 않고 피했어도 공격한 상대는 적으로 기억한다 */
  if(player.dead||player.dashT>0.12)return;
+ if(src&&src.kind==="contractor")dmg*=CONTRACTOR_DMG;
  if(shieldHp>0){const absorbed=Math.min(shieldHp,dmg);shieldHp-=absorbed;dmg-=absorbed;
    burst(player.x,player.y-30,"#7dd3fc",10,160);
    floater(player.x,player.y-92,"🛡️ 막았다! (남은 보호막 "+Math.round(shieldHp)+")","#7dd3fc");
@@ -9322,7 +9401,7 @@ function updateCastleSeen(){
  else if(!inStation&&cars.some(c=>c.owned&&(c===player.inCar||Math.hypot(c.x-player.x,c.y-player.y)<170)))castleSeen.car=true;
  checkObjective();}
 const OBJECTIVES=[
- {txt:"<b>🏠 집</b> 버튼으로 골든캐슬 9층 펜트하우스에 가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
+ {txt:"근처 도로에 세워 둔 <b>내 승용차</b>를 찾아가라 (지도의 초록 점)",done:()=>castleSeen.car,reward:5000},
  {txt:"빙의 존재 <b>3명</b>의 빙의를 풀어라 (눈빛이 이상한 시민·동물을 찾아라)",done:()=>kills.demon>=3,reward:8000},
  {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
  {txt:"대놓고 돌아다니는 <b>악마 계약자</b>를 찾아 쓰러뜨려라 (계약자끼리는 서로 알아본다. 능력은 써봐야 안다)",done:()=>kills.contractor>=1,reward:15000},
@@ -9632,7 +9711,9 @@ function playerAttack(){
  const hitMonster=enemyHits.length>0;
  if(enemyHits.length)petSetTarget(enemyHits[0]);
  else if(_aim.enemy)petSetTarget(_aim.enemy);
- enemyHits.forEach(e=>damageEntity(e,dmg*rand(.9,1.15),player.face,e.kind));
+ enemyHits.forEach(e=>{const tough=e.kind==="contractor";
+   if(tough&&!e._toughSaid){e._toughSaid=true;toast("🛡 <b>계약자에게는 맨주먹이 잘 안 통한다!</b><br>악마 스킬을 쓰거나, 밀쳐 낼 때 피하면서 싸워라",4200);}
+   damageEntity(e,dmg*rand(.9,1.15)*(tough?PUNCH_VS_CONTRACTOR:1),player.face,e.kind);});
  if(!hitMonster){
    const citHits=citizens.filter(c=>!c.dead&&inArc(c));
    const polHits=police.filter(p=>!p.dead&&inArc(p));
@@ -10385,6 +10466,7 @@ function enterCar(c){
    msg=(r==="seen"||r==="unseen")
      ?"🚔 <b>경찰차를 훔쳤다!</b> 아직 신고는 안 됐다 — 조용히 벗어나자"
      :"🚔 <b>경찰차를 훔쳤다!</b> 신고당했다 — 경찰이 온다";}
+ else if(c.bought){msg="🚗 <b>내 "+garageName(c.gm)+"</b>에 탔다! 매장에서 산 내 차다";}
  else if(c.leopard){
    msg="🤍 <b>화이트 부가티</b>에 탔다! 화이트 컬러 · 내 차다<br>부서지지 않으니 마음껏 달려라";}
  else if(c.bugatti){
@@ -10503,7 +10585,7 @@ function openTalkPanel(c){
 let ride=null,mapMode=null,mapPick=null,ordersUsed=0,orderCoolUntil=0,autoNav=null;
 const ORDER_ITEMS=[["향수",18000],["운동화",15000],["한상차림",12000],["꽃다발",9000],
  ["국밥",9000],["케이크",8000],["버거세트",7500],["소설책",6000],["도시락",5500],
- ["상비약",5000],["커피",4500],["떡볶이",4500],["컵라면",3000],["삼각김밥",2500],
+ ["상비약",5000],["커피",4500],["떡볶이",5000],["컵라면",3000],["삼각김밥",2500],
  ["음료",2000],["초콜릿",1500]];
 function demonPower(){return followers.length?followers[0].d.g.power:1.5;}
 function activeOrders(){return citizens.filter(c=>c.orderState&&!c.dead).length;}
@@ -10740,7 +10822,7 @@ function openHomePanel(){
    const near=PROPERTIES.slice().sort((a,b)=>
      Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];
    openPanel("<h2>🏠 내 집</h2><div class='sk'>아직 산 집이 없다.<br>가까운 매물은 <b>"+
-     near.name+"</b> ("+near.price.toLocaleString()+"원)이다.<br>"+
+     near.name+"</b> ("+wonKo(near.price)+")이다.<br>"+
      "집 출입구에 가서 매물을 보고 사면, 이 버튼으로 언제든 집으로 자동 이동할 수 있다.</div>"+
      '<button class="dBtn" id="uiClose">닫기</button>');
    $("uiClose").onclick=closePanel;beep(523,.12,"triangle",.04);return;}
@@ -10810,12 +10892,13 @@ function openMapPick(mode,ctx){
  beep(660,.07,"triangle",.04);}
 /* ---- 지도 검색: 낱말 → 장소 목록 → 지도 핀 ---- */
 let mapHits=[];
-const MAP_CHIPS=[["🏠","매물"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
+const MAP_CHIPS=[["🏠","매물"],["🏎","자동차"],["🍚","음식점"],["🍔","햄버거"],["☕","카페"],["🚌","정류장"],["🚇","지하철"],["🏪","편의점"],["👕","옷가게"],["💊","약국"],["🏥","병원"],["🥤","자판기"],["🔮","마법진"]];
 /* 찾는 말 → 어떤 장소인가. 앞에서부터 처음 맞는 줄을 쓴다 */
 const MAP_WORDS=[
  [/매물|부동산|^집$|집구|아파트|주택|펜트|원룸|투룸|오피스텔|이사/,p=>p.k==="house"],
  [/정류장|버스/,p=>p.k==="bus"],
  [/지하철|전철|^역$/,p=>p.k==="subway"],
+ [/자동차|슈퍼카|^차$|차사|차매장|차구매|딜러|부가티|페라리|람보|포르쉐/,p=>p.k==="carshop"],
  [/버거/,p=>/버거/.test(p.n)],
  [/카페|커피|디저트|케이크/,p=>p.k==="food"&&/카페|커피|디저트/.test(p.n)],
  [/떡볶이|분식|길거리/,p=>p.k==="stall"&&/떡볶이|길거리|먹거리/.test(p.n)||p.k==="food"&&/분식/.test(p.n)],
@@ -10835,11 +10918,12 @@ const MAP_WORDS=[
  [/서점|^책$/,p=>/서점|문고/.test(p.n)],
  [/마법진|악마|계약|소환/,p=>p.k==="circle"],
  [/알바|일자리|직업/,p=>["food","conv","hospital","police","fire"].includes(p.k)&&!/케이블카|비닐|정미소|농기구|회관/.test(p.n)||/약국/.test(p.n)]];
-const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",lobby:"🏢"};
+const MAP_ICON={house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢"};
 function mapPlaces(){
  const L=[];
- PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+h.price.toLocaleString()+"원"}));
+ PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+wonKo(h.price)}));
  BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home")return;
+   if(b.carshop){L.push({k:"carshop",n:b.name,x:b.x+b.w+30,y:b.y+60,d:"차 사기 · 24시간"});return;}
    L.push({k,n:b.name,lux:!!b.lux,x:b.x+b.w/2,y:b.y+b.h+26,d:k==="lobby"?"":shopOpen(k,b.name)?"영업 중":"영업 종료 ("+shopHours(k,b.name).label+")"});});
  FACILITIES.forEach(f=>{if(f.type==="bus"||f.type==="subway"||f.type==="stall")
    L.push({k:f.type,n:f.name,x:f.x+f.w/2,y:f.y+f.h+22,d:f.type==="stall"?f.price.toLocaleString()+"원 · 8~23시":""});});
@@ -11068,9 +11152,9 @@ function nearestInteract(){
  if(inInterior)return interiorInteract();
  if(inStation){
    if(player.x<300&&player.y<380)return{label:"E 지상으로 나가기 (광화문 거리)",x:150,y:300,fn:exitStation};
-   if(!stationPaid&&player.y>320&&player.y<470)return{label:"E 개찰구 요금 내기 1,400원",x:player.x,y:395,fn:()=>{
-     if(player.money<1400){toast("돈이 부족하다. 자판기를 부수거나 하급 악마를 잡아 돈을 벌어라");return;}
-     player.money-=1400;stationPaid=true;beep(1180,.12,"square",.05);
+   if(!stationPaid&&player.y>320&&player.y<470)return{label:"E 개찰구 요금 내기 1,550원",x:player.x,y:395,fn:()=>{
+     if(player.money<1550){toast("돈이 부족하다. 자판기를 부수거나 하급 악마를 잡아 돈을 벌어라");return;}
+     player.money-=1550;stationPaid=true;beep(1180,.12,"square",.05);
      toast("🚇 요금을 냈다. 승강장에서 열차를 기다려라");updateHUD();}};
    if(player.x>1040&&player.y>430&&player.y<580)return{label:"E 역 자판기 음료 1,500원 (체력+18)",x:1080,y:505,fn:()=>eat(1500,18,"역 자판기 음료","음료")};
    if(player.y>480){const tr=trainState();
@@ -11083,7 +11167,7 @@ function nearestInteract(){
  if(player.jailed&&trial&&!(jailWall()||{}).dead)
    return{label:"E ⚖️ 재판 받기",x:player.x,y:player.y-20,fn:openTrial};
  if(player.jailed){const wall=jailWall();
-   if(wall&&!wall.dead){const bail=6000+Math.ceil(sentenceT)*350;
+   if(wall&&!wall.dead){const bail=1000000+Math.ceil(sentenceT)*50000;
      return{label:"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",x:wall.x+55,y:wall.y,fn:()=>{
      if(player.money>=bail){player.money-=bail;player.jailed=false;sentenceT=0;extraSentence=0;
        player.x=2020;player.y=1830;cam.x=player.x;cam.y=player.y;
@@ -11103,17 +11187,19 @@ function nearestInteract(){
      const q=quests[cl.d.no];
      return{label:"E "+cl.d.g.name+" "+cl.d.name+(q?(questDone(q)?" — 퀘스트 완료! 계약하기":" — 퀘스트 진행 중"):" — 퀘스트/거래"),
        x:cl.x,y:cl.y,by:cl.y-demonH(cl.d,26)-34,fn:()=>openDemonPanel(cl)};}}
+ for(const g of garage){const c=g.car;if(c.dead&&Math.hypot(c.x-player.x,c.y-player.y)<96)
+   return{label:"E 🔧 내 "+garageName(g.m)+" 고치기 ("+wonKo(garageFee(c))+")",x:c.x,y:c.y,fn:()=>garageFix(c)};}
  for(const c of cars){if(c.dead||c.burning||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?250:c.kind==="tank"?120:190))continue;
    if(Math.hypot(c.x-player.x,c.y-player.y)<(c.kind==="tank"?104:88))
    return{label:c.kind==="tank"?(c.parked?"E 🛡 탱크 타기 (포격 가능)":"E 🛡 탱크 탈취하기! (포격 가능)")
-     :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 슈퍼카 훔치기 · "+superModel(c).name+(c.driver?" (운전자 있음!)":"")
+     :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":c.bought?"E 🚗 내 "+garageName(c.gm)+" 타기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 슈퍼카 훔치기 · "+superModel(c).name+(c.driver?" (운전자 있음!)":"")
      :c.kind==="bus"&&c.driver?"E 🚌 버스 훔치기 (운전자 있음!)":c.kind==="truck"?"E 🚚 트럭 훔치기"+(c.driver?" (운전자 있음!)":"")
      :c.kind==="taxi"&&c.driver?"E 🚖 택시 타기 · 지도에서 목적지 찍기"
      :c.driver?"E 🚗 차 훔치기 (운전자 있음!)":"E 🚗 주차된 차 타기",
      x:c.x,y:c.y,fn:()=>(c.kind==="taxi"&&c.driver)?openTaxiPanel(c):enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
-   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+h.price.toLocaleString()+"원)",
+   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+wonKo(h.price)+")",
      x:h.x,y:h.y,fn:()=>openProperty(h)};}
  if(thrall&&!thrall.dead&&!thrallStowed&&!thrallJob&&!player.inCar&&dist(thrall,player)<58&&Math.hypot(player.vx,player.vy)<20)
    return{label:"E 👑 수하에게 일 시키기",x:thrall.x,y:thrall.y,fn:openThrallPanel};
@@ -11130,6 +11216,8 @@ function nearestInteract(){
    const dx=Math.max(b.x-player.x,0,player.x-(b.x+b.w)),dy=Math.max(b.y-player.y,0,player.y-(b.y+b.h));
    const bd=Math.hypot(dx,dy);
    if(bd<nearBD){nearBD=bd;nearB=b;}}
+ if(nearB&&nearB.carshop)return{label:"E 🏎 자동차 매장 — 차 사기 · 내 차 부르기",
+   x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),fn:openCarShop};
  if(nearB){const kind=buildingKind(nearB),hh=shopHours(kind,nearB.name),open=shopOpen(kind,nearB.name);
    return{label:"E 🚪 "+nearB.name+(kind==="home"?"":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),
@@ -12849,7 +12937,7 @@ function update(dt){
      const cx=base?base.x+rand(-46,46):clamp(player.x+Math.cos(a)*rand(560,820),120,W-120);
      const cy=base?base.y+rand(-36,36):clamp(player.y+Math.sin(a)*rand(440,640),160,H-160);
      if(!onRoad(cx,cy,14)){const gc=makeEnemy("contractor",cx,cy);
-       gc.maxhp=gc.hp=300+(gc.rivalLv||10)*18;gc.speed=94;gc.territoryR=620;gc.district=placeName();
+       rivalSetLv(gc,player.level+irand(0,3));gc.hp=gc.maxhp;gc.speed=94;gc.territoryR=620;gc.district=placeName();
        enemies.push(gc);
        toast("👁 <b>악마 계약자 "+gc.cname+" Lv."+gc.rivalLv+"</b>이(가) 근처에 나타났다<br>계약자끼리는 알아본다 — 능력은 써봐야 안다",4600);}}}
  /* 도시형 적 유지: 근처 개체 수를 보고 떼로 보충한다 (밤엔 쥐·강도·취객 증가) */
@@ -12977,7 +13065,7 @@ function contractorAI(e,d,dt){
  /* 가까이 오면 서로 알아보고 대놓고 도전한다 */
  if(hasContract()&&stealthT<=0&&d<330&&!player.dead&&!player.jailed){
    e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);
-   if((e.rivalLv||10)>=player.level-5||Math.random()<dt*0.25){
+   if(player.level>=5&&((e.rivalLv||10)>=player.level-5||Math.random()<dt*0.25)){
      e.aggro=true;floater(e.x,e.y-106,"👁 붙어보자, 계약자!","#e9d5ff");return true;
    }
    if(d>150)steer(e,player.x,player.y,72,dt);else{e.vx*=0.85;e.vy*=0.85;}
@@ -14575,6 +14663,7 @@ function drawMinimap(target){
  FACILITIES.filter(f=>f.type==="subway").forEach(f=>{c.fillStyle="#a78bfa";c.fillRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
  CIRCLES.forEach(cl=>{if(!circleActive(cl))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
+ cars.forEach(q=>{if(q.owned&&!q.dead&&q!==player.inCar){c.fillStyle="#fff";c.fillRect(q.x*sx-2.4,q.y*sy-2.4,4.8,4.8);c.fillStyle="#22c55e";c.fillRect(q.x*sx-1.6,q.y*sy-1.6,3.2,3.2);}});
  if(dgame){const s=dgameSpot();if(s){c.fillStyle="#fff";c.fillRect(s.x*sx-3.5,s.y*sy-3.5,7,7);c.fillStyle="#ff2244";c.fillRect(s.x*sx-2.5,s.y*sy-2.5,5,5);}}
  if(devil){c.fillStyle="#fff";c.fillRect(devil.x*sx-3,devil.y*sy-3,6,6);c.fillStyle="#a21caf";c.fillRect(devil.x*sx-2,devil.y*sy-2,4,4);}
  cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
@@ -15166,20 +15255,23 @@ function openDest(){
 $("destClose").onclick=()=>{$("destScr").style.display="none";toast("열차에서 내렸다. 승강장에 그대로 있다");};
 
 /* ================= 집 · 가게 · 실내 · 인벤토리 ================= */
+/* 큰돈을 읽기 쉽게: 3억 2,000만 원 */
+function wonKo(n){const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=Math.round(n%1e4);
+ return [e?e.toLocaleString()+"억":"",m?m.toLocaleString()+"만":"",w||!e&&!m?w.toLocaleString():""].filter(Boolean).join(" ")+(w||!e&&!m?"원":" 원");}
 const PROPERTIES=[
- {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:80000,tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
- {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:250000,tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
- {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:450000,tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
- {id:"home4",name:"명동 아파트",x:5042,y:3260,price:700000,tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
- {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:1800000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
- {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:900000,tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
- {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:50000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
- {id:"home8",name:"골든캐슬",x:11380,y:8280,price:120000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체가 내 소유다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스가 내 집이다. 엘리베이터로 층을 오간다."},
- {id:"home9",name:"잠실 한강뷰 아파트",x:16180,y:8280,price:90000000,tier:3,desc:"석촌호수와 한강이 보이는 잠실 아파트."},
- {id:"home10",name:"방배 주택",x:4180,y:9480,price:30000000,tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
- {id:"home11",name:"과천 전원주택",x:4600,y:13300,price:25000000,tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
- {id:"home12",name:"하남 전원주택",x:20980,y:4680,price:20000000,tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
- {id:"home13",name:"성남 들판 주택",x:10400,y:15600,price:18000000,tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
+ {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:320000000,tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
+ {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:780000000,tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
+ {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:2800000000,tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
+ {id:"home4",name:"명동 아파트",x:5042,y:3260,price:1600000000,tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
+ {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:6500000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
+ {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:240000000,tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
+ {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:18000000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
+ {id:"home8",name:"골든캐슬",x:11380,y:8280,price:90000000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체를 통째로 판다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스까지 있다. 엘리베이터로 층을 오간다."},
+ {id:"home9",name:"잠실 한강뷰 아파트",x:16180,y:8280,price:3200000000,tier:3,desc:"석촌호수와 한강이 보이는 잠실 아파트."},
+ {id:"home10",name:"방배 주택",x:4180,y:9480,price:3500000000,tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
+ {id:"home11",name:"과천 전원주택",x:4600,y:13300,price:2200000000,tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
+ {id:"home12",name:"하남 전원주택",x:20980,y:4680,price:1200000000,tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
+ {id:"home13",name:"성남 들판 주택",x:10400,y:15600,price:1400000000,tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
 ];
 /* 골든캐슬: 9층 건물 전체가 플레이어 소유. 집 버튼은 9층 펜트하우스로 간다. */
 const BEST_HOME_ID="home8";
@@ -15264,14 +15356,14 @@ function openInventory(){
 }
 function catalogFor(desc){
  const name=desc.name||"";
- if(desc.kind==="conv")return[["삼각김밥",1500],["컵라면",1800],["음료",1500],["도시락",4500],["초콜릿",1200],["상비약",3000]];
+ if(desc.kind==="conv")return[["삼각김밥",1500],["컵라면",1800],["음료",1500],["도시락",5500],["초콜릿",1200],["상비약",5000]];
  if(desc.kind==="food"){
    const base=desc.price||6000;
    const dish=/국밥/.test(name)?"국밥":/버거/.test(name)?"버거세트":/카페|커피/.test(name)?"커피":/디저트|케이크/.test(name)?"케이크":"한상차림";
-   return[[dish,base],["음료",2000],["디저트",3500],["도시락",4500]];}
+   return[[dish,base],["음료",2000],["디저트",3500],["도시락",5500]];}
  if(/화장품/.test(name))return[["선크림",9000],["립밤",6000],["향수",24000]];
  if(/서점/.test(name))return[["소설책",14000],["만화책",9000]];
- if(/약국/.test(name))return[["상비약",3000],["비타민",8000],["한약",15000]];
+ if(/약국/.test(name))return[["상비약",5000],["비타민",8000],["한약",15000]];
  if(/옷|패션|운동화|한복|아동복/.test(name))return[["티셔츠",19000],["운동화",59000]];
  if(/꽃/.test(name))return[["꽃다발",5000]];
  return[["기념품",8000],["우산",7000],["음료",2000],["초콜릿",1500]];
@@ -15759,10 +15851,10 @@ function openProperty(h){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
   '<div style="font-size:13px;color:#ffd60a">🏠 부동산 매물</div><h2>'+h.name+'</h2>'+
   '<div class="sk">'+h.desc+'<br>침대에서 자면 체력 회복 · 냉장고·TV·샤워 사용 가능<br>'+
-  (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#ffd60a">'+h.price.toLocaleString()+'원</b> · 보유 '+player.money.toLocaleString()+'원')+'</div>'+
+  (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#ffd60a">'+wonKo(h.price)+'</b> · 보유 '+wonKo(player.money))+'</div>'+
   (owned?'<button class="dBtn gold" id="uiEnter">🏠 집 들어가기</button>'
         :'<button class="dBtn gold" id="uiBuy" '+(player.money<h.price?"disabled":"")+'>💰 '+
-          h.price.toLocaleString()+'원에 사기'+(player.money<h.price?" (돈 부족)":"")+'</button>')); /* 닫기는 우상단 X만 */
+          wonKo(h.price)+'에 사기'+(player.money<h.price?" (돈 부족)":"")+'</button>')); /* 닫기는 우상단 X만 */
  $("uiClose").onclick=closePanel;
  const eb=$("uiEnter");if(eb)eb.onclick=()=>{closePanel();
    interiorReturn={x:player.x,y:player.y};
@@ -16641,7 +16733,7 @@ function drawCheongdamTower(h,owned){
    if(night){pxEllipse(ctx,tx,gy-32,30,34,"rgba(255,220,140,.14)",3);
      px(ctx,tx-3,gy+14,6,4,"#ffe9a8");}});
  /* 내 집 표지: 캐노피 위 */
- const label=owned?"🏠 내 집":"🏠 매물 "+Math.round(h.price/10000)+"만원";
+ const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(h.price);
  ctx.font="bold 14px Galmuri11,sans-serif";
  const tw=ctx.measureText(label).width;
  px(ctx,cx-tw/2-9,gy-126,tw+18,27,"rgba(10,14,30,.85)");
@@ -16673,7 +16765,7 @@ function drawHouseDoors(drawables){
      px(ctx,h.x-70,h.y+14,134,4,"#a89d84");
      px(ctx,h.x+56,h.y-2,16,20,"#2e6da8");px(ctx,h.x+56,h.y-2,16,5,"#7fb3d5");
      px(ctx,h.x+62,h.y+18,4,12,"#5d4a2e");
-     const label=owned?"🏠 내 집":"🏠 매물 "+Math.round(h.price/10000)+"만원";
+     const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(h.price);
      ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
      const tw=ctx.measureText(label).width;
      px(ctx,h.x-tw/2-9,h.y-112,tw+18,27,"rgba(10,14,30,.85)");
@@ -17824,10 +17916,10 @@ function drawInterior(){
    카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관.
    장소마다 다른 업무(주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·
    타이밍)를 하고, 직업별 숙련도·직급·시급이 오르며 근무하면 피로도가 쌓인다.
-   주식은 가상 회사 30곳, 뉴스·사건·악마 정보가 가격에 영향을 준다.
+   주식은 가상 회사 100곳, 뉴스·사건·악마 정보가 가격에 영향을 준다.
    건물은 불이 붙고 파괴되며, 소방차가 출동해 끄고, 복구 시간이 지나면 고쳐진다. */
 const JOB_DEFS={
- cafe:{name:"카페 알바",icon:"☕",place:"카페·커피·디저트 가게 카운터",wage:10030,fatigue:16,
+ cafe:{name:"카페 알바",icon:"☕",place:"카페·커피·디저트 가게 카운터",wage:10320,fatigue:16,
   ranks:["수습","알바생","숙련 알바","바리스타","수석 바리스타","점장 후보"],
   pattern:["order","sequence","payment","order","sequence","restock","order","payment"],
   items:[["아메리카노",4500,["원두 샷","물","얼음"]],["카페라떼",5500,["원두 샷","우유","우유 거품"]],
@@ -17835,23 +17927,23 @@ const JOB_DEFS={
    ["딸기스무디",6500,["딸기","우유","얼음"]],["유자차",5000,["유자청","물","꿀"]]],
   stock:["원두 샷","우유","얼음","바닐라 시럽","말차","딸기","유자청","꿀"],
   mods:[["샷 추가",500,"원두 샷"],["연하게",0,null],["덜 달게",0,null],["휘핑 추가",500,"우유 거품"]]},
- conv:{name:"편의점 알바",icon:"🏪",place:"편의점 카운터",wage:10030,fatigue:15,
+ conv:{name:"편의점 알바",icon:"🏪",place:"편의점 카운터",wage:10320,fatigue:15,
   ranks:["수습","알바생","숙련 알바","선임 알바","부점장","점장 후보"],
   pattern:["order","payment","restock","order","sort","payment","restock","order"],
-  items:[["삼각김밥",1500],["컵라면",1800],["도시락",4500],["음료",1500],["초콜릿",1200],["상비약",3000],["우산",7000],["충전기",9900]],
+  items:[["삼각김밥",1500],["컵라면",1800],["도시락",5500],["음료",1500],["초콜릿",1200],["상비약",5000],["우산",7000],["충전기",9900]],
   stock:["삼각김밥","컵라면","도시락","음료","초콜릿","상비약"],
   sorts:[["삼각김밥","냉장 진열대"],["컵라면","라면 코너"],["도시락","냉장 진열대"],["초콜릿","과자 코너"],["상비약","카운터 뒤"],["음료","음료 냉장고"]],
   sortCats:["냉장 진열대","라면 코너","과자 코너","카운터 뒤","음료 냉장고"]},
  pharmacy:{name:"약국 보조",icon:"💊",place:"약국 카운터",wage:11500,fatigue:14,
   ranks:["수습 보조","약국 보조","숙련 보조","조제 보조","선임 보조","약국장 후보"],
   pattern:["order","sequence","payment","sort","order","sequence","restock","payment"],
-  items:[["상비약",3000,["처방 확인","약 봉투","복용 안내"]],["비타민",8000,["재고 확인","약 봉투","복용 안내"]],
+  items:[["상비약",5000,["처방 확인","약 봉투","복용 안내"]],["비타민",8000,["재고 확인","약 봉투","복용 안내"]],
    ["한약",15000,["상담 기록","한약 포장","복용 안내"]],["소독약",4500,["유통기한 확인","약 봉투","사용 안내"]],
    ["파스",6000,["재고 확인","약 봉투","사용 안내"]],["체온계",12000,["작동 확인","포장","사용 안내"]]],
   stock:["상비약","비타민","한약","소독약","파스","체온계"],
   sorts:[["상비약","일반의약품"],["비타민","건강식품"],["한약","한약 코너"],["소독약","외용제"],["파스","외용제"],["체온계","의료기기"]],
   sortCats:["일반의약품","건강식품","한약 코너","외용제","의료기기"]},
- restaurant:{name:"음식점 알바",icon:"🍜",place:"음식점 카운터",wage:10500,fatigue:19,
+ restaurant:{name:"음식점 알바",icon:"🍜",place:"음식점 카운터",wage:11000,fatigue:19,
   ranks:["수습","홀 알바","숙련 알바","주방 보조","선임","점장 후보"],
   pattern:["order","sequence","payment","order","sequence","restock","sort","payment"],
   items:[["국밥",9000,["육수","밥","고기","파"]],["버거세트",7500,["번","패티","치즈","감자튀김"]],
@@ -18199,7 +18291,7 @@ function finishJobShift(complete){
    캔들차트(분봉·일봉)+거래량, 호가창, 시가총액·거래대금·등락률,
    시장가/지정가 주문·미체결·취소, 수수료·거래세, 보유 손익·평가금액,
    종목 뉴스·공시, 업종별 움직임, 상한가/하한가(±30%)·호가단위.
-   상승은 빨강, 하락은 파랑 (국내 증권 앱 관례). 가상 회사 30곳. */
+   상승은 빨강, 하락은 파랑 (국내 증권 앱 관례). 가상 회사 100곳. */
 const STOCK_DEFS=[
  {name:"한강전자",code:"900101",sector:"전자",price:72000,vol:0.012,drift:0.0006,shares:59600000,per:14.2,pbr:1.6,div:2.1},
  {name:"세종바이오",code:"900102",sector:"바이오",price:41000,vol:0.02,drift:0.0004,shares:12400000,per:38.5,pbr:4.2,div:0},
@@ -18230,20 +18322,92 @@ const STOCK_DEFS=[
  {name:"강남로봇",code:"900127",sector:"로봇",price:135000,vol:0.026,drift:0.0011,shares:15800000,per:42.7,pbr:6.3,div:0},
  {name:"판교보안",code:"900128",sector:"보안",price:42900,vol:0.017,drift:0.0007,shares:9200000,per:27.3,pbr:3.7,div:0.5},
  {name:"제주관광",code:"900129",sector:"관광",price:22700,vol:0.013,drift:0.0003,shares:6800000,per:16.4,pbr:1.5,div:1.6},
- {name:"한강전력",code:"900130",sector:"전력",price:31400,vol:0.006,drift:0.0002,shares:51400000,per:8.2,pbr:0.5,div:3.9}];
+ {name:"한강전력",code:"900130",sector:"전력",price:31400,vol:0.006,drift:0.0002,shares:51400000,per:8.2,pbr:0.5,div:3.9},
+ {name:"용산디스플레이",code:"900131",sector:"디스플레이",price:36800,vol:0.017,drift:0.0006,shares:6014840,per:12.3,pbr:1.5,div:0.5},
+ {name:"구로센서",code:"900132",sector:"전자",price:12400,vol:0.019,drift:0.0006,shares:26142250,per:10.7,pbr:1.3,div:3.8},
+ {name:"성수메타",code:"900133",sector:"메타버스",price:8900,vol:0.027,drift:0.0008,shares:12284160,per:34.0,pbr:2.0,div:0},
+ {name:"상암데이터",code:"900134",sector:"클라우드",price:27300,vol:0.018,drift:0.0006,shares:21490940,per:17.6,pbr:0.8,div:1.6},
+ {name:"가산소프트",code:"900135",sector:"소프트웨어",price:15600,vol:0.016,drift:0.0006,shares:31860940,per:19.9,pbr:1.6,div:0.5},
+ {name:"테헤란핀테크",code:"900136",sector:"핀테크",price:38200,vol:0.02,drift:0.0007,shares:1920850,per:19.1,pbr:1.8,div:2.2},
+ {name:"양재로보틱스",code:"900137",sector:"로봇",price:58400,vol:0.025,drift:0.0009,shares:3559400,per:17.1,pbr:2.2,div:0},
+ {name:"강서반도체장비",code:"900138",sector:"반도체",price:126000,vol:0.021,drift:0.0008,shares:155774700,per:26.8,pbr:1.4,div:3.5},
+ {name:"수서칩스",code:"900139",sector:"반도체",price:214000,vol:0.022,drift:0.0008,shares:27512640,per:19.5,pbr:2.3,div:4.1},
+ {name:"마곡AI랩",code:"900140",sector:"AI",price:73200,vol:0.026,drift:0.0009,shares:2946700,per:24.3,pbr:2.9,div:0},
+ {name:"분당퀀텀",code:"900141",sector:"양자",price:18700,vol:0.032,drift:0.001,shares:30428950,per:13.1,pbr:3.0,div:0},
+ {name:"성북통신장비",code:"900142",sector:"통신",price:9400,vol:0.015,drift:0.0007,shares:63418480,per:13.5,pbr:1.1,div:2.2},
+ {name:"을지전자부품",code:"900143",sector:"전자",price:22100,vol:0.014,drift:0.0005,shares:6068190,per:16.2,pbr:0.9,div:1.9},
+ {name:"문정보안",code:"900144",sector:"보안",price:16900,vol:0.018,drift:0.0006,shares:31242380,per:18.5,pbr:2.6,div:4.0},
+ {name:"송도유전체",code:"900145",sector:"바이오",price:187000,vol:0.021,drift:0.0007,shares:44331550,per:25.6,pbr:1.6,div:1.0},
+ {name:"오송백신",code:"900146",sector:"제약",price:53600,vol:0.023,drift:0.0008,shares:3169690,per:22.1,pbr:0.7,div:2.0},
+ {name:"관악유전자",code:"900147",sector:"바이오",price:7600,vol:0.031,drift:0.001,shares:32471310,per:32.9,pbr:2.7,div:0},
+ {name:"혜화의료기기",code:"900148",sector:"의료기기",price:29800,vol:0.016,drift:0.0006,shares:14049390,per:24.4,pbr:2.4,div:1.9},
+ {name:"신촌메디컬",code:"900149",sector:"의료기기",price:41200,vol:0.015,drift:0.0006,shares:6393880,per:11.9,pbr:0.8,div:0.9},
+ {name:"혜민제약",code:"900150",sector:"제약",price:88300,vol:0.013,drift:0.0005,shares:2609620,per:7.8,pbr:1.0,div:0.3},
+ {name:"은평줄기세포",code:"900151",sector:"바이오",price:4850,vol:0.036,drift:0.0011,shares:109201260,per:15.4,pbr:2.0,div:0},
+ {name:"합정게임",code:"900152",sector:"게임",price:34700,vol:0.021,drift:0.0008,shares:3135200,per:22.8,pbr:1.1,div:0.6},
+ {name:"홍대뮤직",code:"900153",sector:"음반",price:25900,vol:0.02,drift:0.0007,shares:8952740,per:15.5,pbr:2.2,div:2.5},
+ {name:"상수웹툰",code:"900154",sector:"웹툰",price:13800,vol:0.022,drift:0.0008,shares:8847630,per:16.7,pbr:3.1,div:3.3},
+ {name:"여의도방송",code:"900155",sector:"미디어",price:17200,vol:0.013,drift:0.0006,shares:10827000,per:16.4,pbr:1.9,div:1.7},
+ {name:"충무로영화사",code:"900156",sector:"영화",price:6400,vol:0.025,drift:0.0009,shares:25766140,per:33.1,pbr:3.1,div:0},
+ {name:"연남캐릭터",code:"900157",sector:"캐릭터",price:11900,vol:0.019,drift:0.0007,shares:38178890,per:16.2,pbr:0.6,div:1.4},
+ {name:"이태원엔터",code:"900158",sector:"엔터",price:72500,vol:0.021,drift:0.0008,shares:2553620,per:22.1,pbr:3.2,div:4.4},
+ {name:"북촌스튜디오",code:"900159",sector:"미디어",price:3950,vol:0.028,drift:0.0009,shares:61821790,per:12.8,pbr:2.3,div:0},
+ {name:"안암제과",code:"900160",sector:"제과",price:124000,vol:0.008,drift:0.0005,shares:162144010,per:14.5,pbr:1.3,div:3.1},
+ {name:"망원커피",code:"900161",sector:"커피",price:9800,vol:0.014,drift:0.0007,shares:56068890,per:18.0,pbr:1.7,div:1.7},
+ {name:"노량진수산",code:"900162",sector:"수산",price:7200,vol:0.013,drift:0.0007,shares:67841830,per:13.9,pbr:2.2,div:0.9},
+ {name:"광장식품",code:"900163",sector:"식품",price:46500,vol:0.009,drift:0.0004,shares:2390130,per:19.8,pbr:1.3,div:4.5},
+ {name:"수유주류",code:"900164",sector:"주류",price:21400,vol:0.009,drift:0.0005,shares:19068700,per:11.5,pbr:1.3,div:3.1},
+ {name:"영등포라면",code:"900165",sector:"식품",price:382000,vol:0.01,drift:0.0006,shares:34044600,per:17.3,pbr:1.4,div:1.3},
+ {name:"마장축산",code:"900166",sector:"식품",price:5600,vol:0.012,drift:0.0005,shares:36439520,per:13.5,pbr:1.0,div:4.2},
+ {name:"압구정화장품",code:"900167",sector:"화장품",price:96400,vol:0.019,drift:0.0007,shares:2470110,per:26.1,pbr:2.4,div:2.4},
+ {name:"신사뷰티",code:"900168",sector:"화장품",price:14300,vol:0.024,drift:0.0008,shares:23623910,per:15.7,pbr:0.7,div:3.7},
+ {name:"동대문의류",code:"900169",sector:"패션",price:8300,vol:0.016,drift:0.0006,shares:16447480,per:19.8,pbr:1.5,div:2.6},
+ {name:"가로수길신발",code:"900170",sector:"패션",price:31700,vol:0.017,drift:0.0006,shares:15116480,per:14.3,pbr:1.9,div:2.4},
+ {name:"잠실백화점",code:"900171",sector:"백화점",price:68900,vol:0.012,drift:0.0006,shares:5146130,per:18.1,pbr:1.6,div:2.5},
+ {name:"쌍문편의점",code:"900172",sector:"편의점",price:112000,vol:0.01,drift:0.0005,shares:144302580,per:14.6,pbr:2.0,div:4.1},
+ {name:"천호온라인몰",code:"900173",sector:"온라인몰",price:19800,vol:0.023,drift:0.0008,shares:28667730,per:30.0,pbr:1.5,div:0.7},
+ {name:"장안가구",code:"900174",sector:"가구",price:10700,vol:0.013,drift:0.0005,shares:26877200,per:8.8,pbr:2.0,div:4.1},
+ {name:"보라매완구",code:"900175",sector:"완구",price:4300,vol:0.021,drift:0.0008,shares:29416300,per:14.0,pbr:3.1,div:1.2},
+ {name:"반포펫푸드",code:"900176",sector:"반려동물",price:15100,vol:0.02,drift:0.0007,shares:37973660,per:27.7,pbr:1.5,div:2.1},
+ {name:"울산모터스",code:"900177",sector:"자동차",price:236000,vol:0.012,drift:0.0005,shares:54222440,per:11.0,pbr:1.2,div:2.6},
+ {name:"평택전기차",code:"900178",sector:"전기차",price:24800,vol:0.029,drift:0.0008,shares:11558730,per:24.9,pbr:1.1,div:0},
+ {name:"화성타이어",code:"900179",sector:"타이어",price:49300,vol:0.011,drift:0.0006,shares:12000940,per:14.8,pbr:0.8,div:3.6},
+ {name:"안산자동차부품",code:"900180",sector:"자동차부품",price:33900,vol:0.013,drift:0.0005,shares:5647480,per:20.0,pbr:1.5,div:0.9},
+ {name:"강변자율주행",code:"900181",sector:"모빌리티",price:12700,vol:0.03,drift:0.001,shares:43680000,per:14.0,pbr:2.4,div:0},
+ {name:"설악리조트",code:"900182",sector:"리조트",price:26400,vol:0.013,drift:0.0005,shares:10537020,per:20.9,pbr:1.3,div:4.0},
+ {name:"여수크루즈",code:"900183",sector:"관광",price:8100,vol:0.018,drift:0.0008,shares:9544270,per:15.1,pbr:2.5,div:1.4},
+ {name:"김포저가항공",code:"900184",sector:"항공",price:11300,vol:0.021,drift:0.0008,shares:9943880,per:10.0,pbr:0.7,div:1.1},
+ {name:"남산면세점",code:"900185",sector:"면세점",price:57800,vol:0.018,drift:0.0007,shares:3714800,per:16.8,pbr:1.2,div:1.7},
+ {name:"한강스포츠",code:"900186",sector:"스포츠",price:16200,vol:0.015,drift:0.0006,shares:3096990,per:16.0,pbr:1.3,div:2.3},
+ {name:"거제중공업",code:"900187",sector:"조선",price:38600,vol:0.019,drift:0.0006,shares:14595850,per:19.9,pbr:2.4,div:1.9},
+ {name:"창원기계",code:"900188",sector:"기계",price:54200,vol:0.013,drift:0.0006,shares:5973130,per:17.9,pbr:2.1,div:3.0},
+ {name:"단양시멘트",code:"900189",sector:"시멘트",price:13400,vol:0.009,drift:0.0005,shares:19897810,per:7.5,pbr:1.2,div:1.3},
+ {name:"군산제지",code:"900190",sector:"제지",price:7900,vol:0.01,drift:0.0004,shares:16635190,per:20.6,pbr:1.4,div:1.3},
+ {name:"구미섬유",code:"900191",sector:"섬유",price:5200,vol:0.012,drift:0.0006,shares:39252450,per:12.1,pbr:1.8,div:4.5},
+ {name:"인천물류",code:"900192",sector:"물류",price:83700,vol:0.012,drift:0.0005,shares:4138120,per:17.1,pbr:0.8,div:1.9},
+ {name:"을지로건설",code:"900193",sector:"건설",price:9200,vol:0.018,drift:0.0007,shares:33239170,per:15.8,pbr:0.9,div:0.6},
+ {name:"새만금태양광",code:"900194",sector:"태양광",price:28100,vol:0.026,drift:0.0008,shares:9385270,per:13.3,pbr:2.1,div:0},
+ {name:"영덕풍력",code:"900195",sector:"풍력",price:17600,vol:0.025,drift:0.0009,shares:19110570,per:27.4,pbr:2.2,div:0},
+ {name:"울진원자력",code:"900196",sector:"원전",price:61500,vol:0.02,drift:0.0008,shares:3620080,per:20.2,pbr:1.2,div:3.9},
+ {name:"삼척수소",code:"900197",sector:"수소",price:22900,vol:0.031,drift:0.001,shares:23558410,per:34.5,pbr:2.1,div:0},
+ {name:"난지환경",code:"900198",sector:"환경",price:12100,vol:0.015,drift:0.0007,shares:26648570,per:23.6,pbr:2.2,div:3.2},
+ {name:"대전항공우주",code:"900199",sector:"우주",price:147000,vol:0.024,drift:0.0008,shares:110021740,per:9.1,pbr:1.1,div:3.9},
+ {name:"진해방산",code:"900200",sector:"방산",price:268000,vol:0.02,drift:0.0008,shares:50791110,per:23.3,pbr:0.9,div:3.7}];
 const SECTOR_GROUP={"전자":"IT·전자","AI":"IT·전자","클라우드":"IT·전자","반도체":"IT·전자",
  "배터리":"IT·전자","통신":"IT·전자","로봇":"IT·전자","보안":"IT·전자",
  "바이오":"바이오","제약":"바이오",
  "게임":"콘텐츠","엔터":"콘텐츠",
- "식품":"소비재","유통":"소비재","화장품":"소비재","패션":"소비재",
+ "식품":"식품","유통":"소비재","화장품":"소비재","패션":"소비재",
  "모빌리티":"모빌리티","자동차":"모빌리티",
  "호텔":"레저·호텔","항공":"레저·호텔","관광":"레저·호텔",
- "조선":"산업재","건설":"산업재","철강":"산업재","화학":"산업재","해운":"산업재","전력":"산업재",
- "은행":"금융","증권":"금융","보험":"금융"};
+ "조선":"산업재","건설":"산업재","철강":"산업재","화학":"산업재","해운":"산업재","전력":"에너지·환경",
+ "은행":"금융","증권":"금융","보험":"금융",
+ "디스플레이":"IT·전자","메타버스":"IT·전자","소프트웨어":"IT·전자","양자":"IT·전자","의료기기":"바이오","음반":"콘텐츠","웹툰":"콘텐츠","미디어":"콘텐츠","영화":"콘텐츠","캐릭터":"콘텐츠","제과":"식품","커피":"식품","수산":"식품","주류":"식품","백화점":"소비재","편의점":"소비재","온라인몰":"소비재","가구":"소비재","완구":"소비재","반려동물":"소비재","면세점":"소비재","전기차":"모빌리티","타이어":"모빌리티","자동차부품":"모빌리티","리조트":"레저·호텔","스포츠":"레저·호텔","기계":"산업재","시멘트":"산업재","제지":"산업재","섬유":"산업재","물류":"산업재","태양광":"에너지·환경","풍력":"에너지·환경","원전":"에너지·환경","수소":"에너지·환경","환경":"에너지·환경","우주":"우주·방산","방산":"우주·방산","핀테크":"금융"};
 const FEE_RATE=0.00015;   /* 매수·매도 수수료 0.015% */
 const TAX_RATE=0.0018;    /* 매도 거래세 0.18% */
 const LIMIT_RATE=0.30;    /* 가격제한폭 ±30% */
 let stocks=null,stockSel=0,stockTickN=0,stockShockQueue=[],demonTip=null,_stockNewsGuard=false;
+let stockQuery="";
 let stockTab="list",stockSort="amt",stockSector="전체",chartMode="min",candleSel=null;
 let ordSide="buy",ordType="limit",ordPrice=0,ordQty=10,_stkNewsSeen=0;
 function tickSize(p){return p<2000?1:p<5000?5:p<20000?10:p<50000?50:p<200000?100:p<500000?500:1000;}
@@ -18300,7 +18464,7 @@ function freshStocks(keep){
   held:STOCK_DEFS.map((d,i)=>(keep&&keep.held&&keep.held[i])||0),
   avg:STOCK_DEFS.map((d,i)=>(keep&&keep.avg&&keep.avg[i])||0),
   orders:[],trades:[],news:[],realized:0,fees:0,day:1,minute:540+14*2,orderSeq:1,
-  log:keep&&keep.log&&keep.log.length?keep.log:["장이 열렸다. 가상 회사 30곳의 주식을 사고팔 수 있다."]};}
+  log:keep&&keep.log&&keep.log.length?keep.log:["장이 열렸다. 가상 회사 100곳의 주식을 사고팔 수 있다."]};}
 stocks=freshStocks();
 ordPrice=stocks.p[0];
 function stockLog(msg){stocks.log.unshift(msg);stocks.log=stocks.log.slice(0,14);}
@@ -18498,7 +18662,7 @@ function stockHeaderHtml(){
  const idx=stockIndex();
  const upN=STOCK_DEFS.filter((d,i)=>chgPct(i)>0.004).length;
  const dnN=STOCK_DEFS.filter((d,i)=>chgPct(i)<-0.004).length;
- return '<div class="stkHead"><h2>📈 주식 <span style="font-size:12px;color:#9aa1cf;font-weight:400">가상 회사 30곳</span></h2><div class="stkIdx">서울종합지수<br><b>'+
+ return '<div class="stkHead"><h2>📈 주식 <span style="font-size:12px;color:#9aa1cf;font-weight:400">가상 회사 100곳</span></h2><div class="stkIdx">서울종합지수<br><b>'+
   idx.value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+
   '</b> <span class="'+dirCls(idx.chg)+'">'+dirArrow(idx.chg)+" "+Math.abs(idx.chg).toFixed(2)+
   '%</span><br>'+stocks.day+'일차 장중 '+marketClock()+' · 상승 '+upN+' · 하락 '+dnN+
@@ -18512,19 +18676,16 @@ function sectorRows(){
   groups[g].chg+=chgPct(i);groups[g].n++;groups[g].amt+=stocks.amt[i];});
  return Object.keys(groups).map(g=>({g:g,chg:groups[g].chg/groups[g].n,amt:groups[g].amt}))
   .sort((a,b)=>b.chg-a.chg);}
-function stockListHtml(){
- const sorts=[["amt","거래대금순"],["chg","등락률순"],["cap","시가총액순"],["vol","거래량순"]];
- const groups=["전체"].concat(sectorRows().map(s=>s.g));
+function stockRowsHtml(){
  let idxs=STOCK_DEFS.map((d,i)=>i)
-  .filter(i=>stockSector==="전체"||SECTOR_GROUP[STOCK_DEFS[i].sector]===stockSector);
+  .filter(i=>{const d=STOCK_DEFS[i],q=mapNorm(stockQuery);
+   if(q)return mapNorm(d.name+d.sector+SECTOR_GROUP[d.sector]+d.code).includes(q); /* 찾을 때는 업종과 상관없이 전부에서 */
+   return stockSector==="보유"?stocks.held[i]>0:stockSector==="전체"||SECTOR_GROUP[d.sector]===stockSector;});
  const key={amt:i=>stocks.amt[i],chg:i=>chgPct(i),
   cap:i=>stocks.p[i]*STOCK_DEFS[i].shares,vol:i=>stocks.vol[i]}[stockSort];
  idxs.sort((a,b)=>key(b)-key(a));
- return '<div class="stkChips">'+sorts.map(s=>'<button data-act="sort" data-v="'+s[0]+
-   '" class="'+(stockSort===s[0]?"on":"")+'">'+s[1]+"</button>").join("")+"</div>"+
-  '<div class="stkChips">'+groups.map(g=>'<button data-act="sector" data-v="'+g+
-   '" class="'+(stockSector===g?"on":"")+'">'+g+"</button>").join("")+"</div>"+
-  idxs.map(i=>{const d=STOCK_DEFS[i],c=chgPct(i),diff=stocks.p[i]-stocks.prev[i];
+ if(!idxs.length)return '<div class="stkEmpty">'+(stockQuery?"찾는 종목이 없다. 이름이나 업종을 다시 써 보자.":"아직 가진 주식이 없다.")+"</div>";
+ return idxs.map(i=>{const d=STOCK_DEFS[i],c=chgPct(i),diff=stocks.p[i]-stocks.prev[i];
    return '<button class="stkRow'+(i===stockSel?" sel":"")+'" data-act="pick" data-v="'+i+'">'+
     '<span class="grow"><span class="nm">'+d.name+limitBadge(i)+
     (stocks.held[i]?'<span class="stkBadge held">보유 '+stocks.held[i]+'주</span>':"")+'</span>'+
@@ -18533,7 +18694,16 @@ function stockListHtml(){
     fmtBig(stocks.amt[i])+"</span></span>"+sparkSvg(i)+
     '<span class="pr"><span class="p '+dirCls(c)+'">'+fmtWon(stocks.p[i])+'원</span><br>'+
     '<span class="c '+dirCls(c)+'">'+dirArrow(c)+" "+fmtWon(Math.abs(diff))+" ("+
-    Math.abs(c).toFixed(2)+"%)</span></span></button>";}).join("")+
+    Math.abs(c).toFixed(2)+"%)</span></span></button>";}).join("");}
+function stockListHtml(){
+ const sorts=[["amt","거래대금순"],["chg","등락률순"],["cap","시가총액순"],["vol","거래량순"]];
+ const groups=["전체","보유"].concat([...new Set(STOCK_DEFS.map(d=>SECTOR_GROUP[d.sector]))]);
+ return '<input id="stkQ" type="search" autocomplete="off" placeholder="🔍 종목·업종 찾기 (예: 게임, 커피, 방산)" value="'+escHtml(stockQuery)+'">'+
+  '<div class="stkChips">'+sorts.map(s=>'<button data-act="sort" data-v="'+s[0]+
+   '" class="'+(stockSort===s[0]?"on":"")+'">'+s[1]+"</button>").join("")+"</div>"+
+  '<div class="stkChips">'+groups.map(g=>'<button data-act="sector" data-v="'+g+
+   '" class="'+(stockSector===g?"on":"")+'">'+g+"</button>").join("")+"</div>"+
+  '<div id="stkRows">'+stockRowsHtml()+'</div>'+
   '<div class="stkSec">업종별 움직임</div><div class="stkSector">'+
   sectorRows().map(s=>'<div><div class="nm">'+s.g+'</div><div class="c '+dirCls(s.chg)+'">'+
    dirArrow(s.chg)+" "+Math.abs(s.chg).toFixed(2)+'%</div><div class="a">거래대금 '+
@@ -18589,10 +18759,15 @@ function statsHtml(i){
   cell("상장주식수",fmtQty(d.shares))+
   cell("PER / PBR",per.toFixed(1)+"배 / "+(d.pbr*stocks.p[i]/d.price).toFixed(2)+"배")+
   cell("배당수익률",d.div?d.div.toFixed(1)+"%":"무배당");}
+/* 차트·주문 화면 위의 종목 바로가기: 보유 종목과 같은 업종만 (전부는 목록에서 찾는다) */
+function stockPickHtml(i){
+ const g=SECTOR_GROUP[STOCK_DEFS[i].sector],ks=STOCK_DEFS.map((s,k)=>k).filter(k=>k===i||stocks.held[k]>0||SECTOR_GROUP[STOCK_DEFS[k].sector]===g)
+  .sort((a,b)=>(b===i)-(a===i)||(stocks.held[b]>0)-(stocks.held[a]>0)).slice(0,10);
+ return '<div class="stkChips"><button data-act="tab" data-v="list">🔍 다른 종목</button>'+ks.map(k=>
+   '<button data-act="pick" data-v="'+k+'" class="'+(k===i?"on":"")+'">'+STOCK_DEFS[k].name+"</button>").join("")+"</div>";}
 function chartHtml(){
  const i=stockSel,d=STOCK_DEFS[i],c=chgPct(i),diff=stocks.p[i]-stocks.prev[i];
- return '<div class="stkChips">'+STOCK_DEFS.map((s,k)=>
-   '<button data-act="pick" data-v="'+k+'" class="'+(k===i?"on":"")+'">'+s.name+"</button>").join("")+"</div>"+
+ return stockPickHtml(i)+
   '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap">'+
   '<div><div style="font-size:16px;font-weight:800">'+d.name+limitBadge(i)+
   ' <span style="color:#9aa1cf;font-size:12px;font-weight:400">'+d.code+" · "+d.sector+"</span></div>"+
@@ -18713,8 +18888,7 @@ function pendingHtml(){
 function orderHtml(){
  const i=stockSel,d=STOCK_DEFS[i],c=chgPct(i);
  if(!ordPrice)ordPrice=stocks.p[i];
- return '<div class="stkChips">'+STOCK_DEFS.map((s,k)=>
-   '<button data-act="pick" data-v="'+k+'" class="'+(k===i?"on":"")+'">'+s.name+"</button>").join("")+"</div>"+
+ return stockPickHtml(i)+
   '<div style="font-size:15px"><b>'+d.name+"</b>"+limitBadge(i)+
   ' <span class="'+dirCls(c)+'" style="font-weight:800" id="ordCurPrice">'+fmtWon(stocks.p[i])+
   "원 ("+(c>0?"+":"")+c.toFixed(2)+"%)</span>"+
@@ -18868,6 +19042,7 @@ function renderStockBody(resetScroll){
 function refreshStockPanel(){
  const head=$("stockHead");if(!head)return;
  head.innerHTML=stockHeaderHtml();
+ if(document.activeElement&&document.activeElement.id==="stkQ"){$("stkRows").innerHTML=stockRowsHtml();return;} /* 글자를 치는 동안 입력칸은 건드리지 않는다 */
  const typing=document.activeElement&&
   (document.activeElement.id==="ordPriceIn"||document.activeElement.id==="ordQtyIn");
  if(typing){const pv=$("ordPreview");if(pv)pv.innerHTML=ordPreviewHtml();return;}
@@ -18907,7 +19082,7 @@ function openStocks(){
   const act=b.dataset.act,v=b.dataset.v;
   if(act==="tab"){stockTab=v;renderStockBody(true);}
   else if(act==="sort"){stockSort=v;renderStockBody();}
-  else if(act==="sector"){stockSector=v;renderStockBody();}
+  else if(act==="sector"){stockSector=v;stockQuery="";renderStockBody();}
   else if(act==="pick"){selectStock(+v,stockTab==="list"||stockTab==="hold"?"chart":null);}
   else if(act==="chartMode"){chartMode=v;candleSel=null;renderStockBody();}
   else if(act==="bookPrice"){ordPrice=+v;ordType="limit";stockTab="order";renderStockBody(true);}
@@ -18923,6 +19098,7 @@ function openStocks(){
   else if(act==="submit")placeOrder();
   else if(act==="cancel")cancelOrder(+v);});
  app.addEventListener("input",e=>{
+  if(e.target.id==="stkQ"){stockQuery=e.target.value.slice(0,20);$("stkRows").innerHTML=stockRowsHtml();return;}
   if(e.target.id==="ordPriceIn"){ordPrice=Math.max(0,+e.target.value||0);
    const pv=$("ordPreview");if(pv)pv.innerHTML=ordPreviewHtml();}
   if(e.target.id==="ordQtyIn"){ordQty=Math.max(0,+e.target.value||0);
@@ -19102,7 +19278,7 @@ function sprayBuildingFire(b){
 function jobsStocksSaveData(){
  return{jobs:{fatigue:Math.round(jobFatigue),stats:jobStats},
   stocks:{p:stocks.p,prev:stocks.prev,open:stocks.open,hi:stocks.hi,lo:stocks.lo,
-   vol:stocks.vol,amt:stocks.amt,candles:stocks.candles,daily:stocks.daily,
+   vol:stocks.vol,amt:stocks.amt,candles:stocks.candles.map((c,i)=>stocks.held[i]||i===stockSel?c:c.slice(-24)),daily:stocks.daily.map((c,i)=>stocks.held[i]||i===stockSel?c:c.slice(-20)),
    held:stocks.held,avg:stocks.avg,orders:stocks.orders,trades:stocks.trades,
    news:stocks.news,realized:Math.round(stocks.realized),fees:Math.round(stocks.fees),
    day:stocks.day,minute:stocks.minute,orderSeq:stocks.orderSeq,log:stocks.log},
@@ -19168,6 +19344,7 @@ function saveGame(show){
   v:101,savedAt:Date.now(),selChar,charVer:2,playerName,goldenReset:1,weatherMode,goldBonus1b:goldBonusGranted,
   greaterContract:greaterContract,greaterSeen:[...greaterSeen],
   pet:{name:pet.name,intimacy:Math.round(pet.intimacy),follow:pet.follow},
+  garage:garageSave(),
   bugatti:(()=>{const bc=cars.find(c=>c.bugatti);
     return bc?{x:Math.round(bc.x),y:Math.round(bc.y),angle:bc.angle}:null;})(),
   leopard:(()=>{const lc=cars.find(c=>c.leopard);
@@ -19259,6 +19436,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
+ garageLoad(d.garage);
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -19360,7 +19538,6 @@ function applySave(d){
  applyOutfitStats(true); /* 저장된 최대 체력·마력에 옷 보너스가 이미 포함돼 있다 */
  restoreJobsStocks(d);
  bestHomeGranted=!!d.bestHomeGranted;
- grantBestHome(true); /* 최고가 집 소유 추가 (다른 진행 유지) */
  devilLoad(d.devil);
  kills={demon:Math.max(0,(d.kills&&d.kills.demon)|0),
         contractor:Math.max(0,(d.kills&&d.kills.contractor)|0),
@@ -19543,7 +19720,6 @@ function startNewGame(){
  if(MY_GAME){ /* 내 게임은 루시퍼와 함께 시작한다 (공개용은 악마 없이) */
   greaterContract="lucifer";greaterSeen.add("lucifer");
   followers=[{d:devilById("lucifer"),x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];}
- bestHomeGranted=false;grantBestHome(true);
  /* 타이틀에서 고른 날씨 적용 */
  if(weatherMode!=="auto"){weather=weatherMode;
    weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
@@ -19841,7 +20017,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p5";
+const BUILD="20261226-p6";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

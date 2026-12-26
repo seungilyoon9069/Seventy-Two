@@ -29,7 +29,17 @@ r("const MY_GAME=true; /* 공개용(castle/)에서는 false */", "const MY_GAME=
 # 시작 위치: 광화문 이순신 동상 앞 (내 게임은 골든캐슬 앞 그대로)
 r("Object.assign(player,{x:11380,y:8440,", "Object.assign(player,{x:1300,y:1416,")
 r("</b>, 골든캐슬 앞에서 새로 시작한다!", "</b>, 광화문 이순신 동상 앞에서 새로 시작한다!")
-r('{txt:"골든캐슬 9층 펜트하우스에 들어가 보고,', '{txt:"<b>🏠 집</b> 버튼으로 골든캐슬 9층 펜트하우스에 가 보고,')
+# 가진 것: 기본 승용차 한 대뿐 (집·옷·부가티 없음). 다른 차는 매장에서 산다
+i = t.index(" {const bg=makeParkedCar(10838,8420"); j = t.index("cars.push(lp);}\n", i) + len("cars.push(lp);}\n"); t = t[:i] + t[j:]
+r(' ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */\n', " {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c});} /* 처음 받는 승용차 */\n")
+r("wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),", "wardrobe={owned:new Set(),")
+r(" bestHomeGranted=false;grantBestHome(true);\n", "")
+r(" grantBestHome(true); /* 최고가 집 소유 추가 (다른 진행 유지) */\n", "")
+r('{txt:"골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,', '{txt:"근처 도로에 세워 둔 <b>내 승용차</b>를 찾아가라 (지도의 초록 점)",done:()=>castleSeen.car,')
+r("9층 건물 전체가 내 소유다. 1층 카페", "9층 건물 전체를 통째로 판다. 1층 카페"); r("9층 펜트하우스가 내 집이다. 엘리베이터로", "9층 펜트하우스까지 있다. 엘리베이터로")
+r("골든캐슬 앞 사파이어 블루 부가티와 그 옆 화이트 부가티는 내 차로, 둘 다 부서지지 않는다.", "시작할 때 승용차 한 대를 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.")
+r("버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동 이동한다.", "버튼을 누르면 내가 산 집으로 자동 이동한다. 집은 출입구에서 매물을 보고 산다.")
+t, n = re.subn(r"내 <b>부가티</b>와 <b>골든캐슬</b> 9층 건물 전체가[^.<]*\. <b>루시퍼</b>와 계약한 상태로 시작[^.<]*\.", "내 <b>승용차</b> 한 대로 시작한다. 집도 옷도 악마도 없다.", t); assert n == 1, n
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
 r("return d&&d.v===1&&d.player", "return d&&d.v===101&&d.player")
