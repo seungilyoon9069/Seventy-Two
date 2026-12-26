@@ -3395,66 +3395,6 @@ function entDir(ent,face){if(!ent)return dirFromFace(face);
  ent._dir=dirFromFace(face);return ent._dir;}
 
 /* ---------- 악마 (계약 동행) ---------- */
-function drawGreaterDemon(c,x,y,d,face,walk,ent){
- const dir=entDir(ent,face),side=dirSide(dir),back=dirBack(dir);
- const flip=dirFlip(dir);
- const atkT=ent?Math.max(ent.castT||0,ent.attackT||0):0;
- const bob=Math.sin(walk||0)*3-4;
- const flap=Math.sin((walk||0)*1.6)*7;
- const col=d.color,wing=d.wing,body="#241f33",bodyD="#171321";
- c.save();c.translate(snapB(x),snapB(y+bob));
- if(flip)c.scale(-1,1);
- pxEllipse(c,0,4-bob,46,12,"rgba(12,10,22,.4)",3);
- /* 전체 키는 그대로, 머리끝~턱 50 : 전체 126 = 2.5등신 */
- /* 여섯 날개 (3쌍) */
- [-1,1].forEach(s2=>{
-   for(let i=0;i<3;i++){
-     const wy=-84+i*23+flap*(i===1?-0.6:0.8),len=78-i*15;
-     for(let j=0;j<5;j++){
-       const wx=s2*(14+j*(len/5)),ww=len/5+6;
-       px(c,s2>0?wx:wx-ww,wy+j*(6+i*2),ww,15-i*2.4,j%2?wing:shade(wing,18));}
-     px(c,s2>0?14:-14-len,wy,len,4,col);}});
- /* 다리·신발 */
- [-11,2].forEach(xx=>{px(c,xx,-22,9,18,"#0f0c17");px(c,xx-1,-5,11,5,"#2b2636");});
- /* 로브 몸통 */
- px(c,-16,-78,32,44,body);px(c,-16,-78,4,44,shade(body,14));
- px(c,-20,-36,40,22,bodyD);
- for(let i=0;i<5;i++)px(c,-20+i*8.75,-15,6,5+(i%2)*5,bodyD); /* 찢긴 밑단 */
- px(c,-19,-78,38,6,shade(body,26));
- if(!back){px(c,-3.5,-74,7,34,col);pxEllipse(c,0,-64,7,8,shade(col,30),2.4);}
- px(c,-16,-41,32,5,"#c9a227");                /* 황금 벨트 */
- /* 팔 */
- const armY=atkT>0?-78:-73,armX=atkT>0?34:21;
- px(c,-armX-5,armY,9,26,body);px(c,armX-4,armY,9,26,body);
- px(c,-armX-5,armY+24,9,7,"#e8d5c0");px(c,armX-4,armY+24,9,7,"#e8d5c0");
- if(atkT>0){ /* 검은 불꽃이 손에서 피어오른다 */
-   for(let i=0;i<7;i++){const fx=armX+1+Math.sin(timeNow*14+i*2.2)*7;
-     px(c,fx-4,armY-16-i*8,9,13,i%2?"#14101e":"#3b2a5e");}
-   px(c,armX-3,armY-24,8,10,col);}
- /* 뿔 */
- [-1,1].forEach(s2=>{px(c,s2>0?18:-26,-130,8,14,"#5a4a63");px(c,s2>0?22:-30,-140,8,13,"#6e5c78");px(c,s2>0?22:-28,-147,6,9,shade(col,-30));});
- /* 머리: 둥근 머리칼 + 얼굴 */
- const hair="#171321",hairL="#2c2540",skin="#e8d5c0",skinD="#c9a994";
- px(c,-15,-126,30,5,hair);px(c,-21,-122,42,7,hair);px(c,-24.5,-116,49,28,hair);px(c,-21,-89,42,7,hair);
- px(c,-12,-123,17,3.5,hairL);px(c,-19,-117,9,3.5,hairL);
- if(!back){const fx=side?5:0; /* 옆을 볼 땐 얼굴이 앞쪽으로 치우친다 */
-   px(c,-17+fx,-106,34,21,skin);px(c,-14+fx,-86,28,6,skin);px(c,-9+fx,-81,18,5,skin);
-   px(c,-14+fx,-82,5,2,skinD);px(c,9+fx,-82,5,2,skinD);px(c,-9+fx,-77.5,18,2,skinD);
-   px(c,-17+fx,-110,34,7,hair);[-17,-7,5].forEach((xx,i)=>px(c,xx+fx,-105,8,5+i%2*3.5,hair)); /* 앞머리 */
-   (side?[7]:[-13,5]).forEach(xx=>{px(c,xx+fx,-99,9,3,"#3a1f2a");px(c,xx+fx,-96,9,7,"#fff4ea");px(c,xx+2+fx,-96,5.4,7,col);px(c,xx+3.5+fx,-94,2,3.5,"#171321");});
-   px(c,-3+fx,-84,6,2,"#8a5a4a");}
- else px(c,-10,-83,20,6,hair);
- /* 왕관 */
- px(c,-15,-131,30,7,"#c9a227");
- [-15,-3.5,8].forEach(xx=>px(c,xx,-140,7,10,"#ffd60a"));
- pxEllipse(c,0,-128,3.5,3.5,col,1.75);
- /* 깨진 후광 */
- c.globalAlpha=0.85;
- for(let i=0;i<10;i++){if(i===3||i===7)continue;
-   const a=i/10*Math.PI*2+timeNow*0.7;
-   px(c,Math.cos(a)*26-2.4,-154+Math.sin(a)*6-2.4,4.8,4.8,col);}
- c.globalAlpha=1;
- c.restore();}
 function drawDemon(c,x,y,d,face,walk,pxDelta,ent){
  const g=d.g;
  const dir=entDir(ent,face),side=dirSide(dir),back=dirBack(dir);
@@ -3484,8 +3424,7 @@ function drawDemon(c,x,y,d,face,walk,pxDelta,ent){
  c.restore();c.globalAlpha=1;
  /* 원래 만든 악마 이미지만 그린다. 로딩 중이면 이름표만 띄우고,
     아래의 임시 그림으로 대체하지 않는다 (모습이 달라지면 안 된다) */
- if(d.greater&&d.key!=="lucifer")drawGreaterDemon(c,x,y+2,d,face,walk,ent);
- else drawDemonImg(c,x,y+2,d,pxDelta,face,walk,ent);
+ drawDemonImg(c,x,y+2,d,pxDelta,face,walk,ent);
  if(followers.includes(ent))return; /* 내 악마는 이름표를 달지 않는다 */
  labelQueue.push(()=>{
    const topY=y-dH-16; /* 머리·뿔 위로 띄워 차·건물과 겹쳐도 읽히게 */
@@ -4227,36 +4166,33 @@ function demonHiHtml(no,style,extra,lazy){
  return '<svg class="demonHi" viewBox="'+x+' '+y+' '+w+' 188" preserveAspectRatio="xMidYMid meet" '+
   'style="'+style+(extra||"")+'" role="img" aria-label="">'+
   '<image '+(lazy?'data-href':'href')+'="assets/demon-hi25-sheet-'+g+'.png" width="588" height="376"></image></svg>';}
-/* 루시퍼: 사용자가 확정한 이미지(검은 날개·금색 왕관·검은 정장·검은 불꽃)를
-   배경만 지워 그대로 쓴다. 거미 다리처럼 보이던 절차적 그림은 루시퍼에 쓰지 않는다 */
-{const im=new Image();im.onload=()=>{im._ready=true;};im._ensure=()=>{};
- im.src="assets/lucifer.png";DEMON_IMGS[101]=im;}
-/* 루시퍼 8방향 포즈: 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습,
-   뒷방향은 얼굴이 안 보이는 뒷모습, 대각선은 3/4 모습으로 따로 그려진 그림이다.
-   정면 한 장을 밀고 당겨 방향을 흉내 내지 않는다 */
-const LUC_DIR_IMGS=[];
-for(let i=0;i<8;i++){const cv=document.createElement("canvas");
- cv.width=0;cv.height=0;cv.naturalWidth=170;cv.naturalHeight=108;cv._ready=false;
- LUC_DIR_IMGS.push(cv);}
-const LUC_HI=2; /* 루시퍼는 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-{const sheet=new Image();
- /* 8방향 모두 사용자가 준 새 그림 (170x108칸씩, 동부터 시계 방향) */
- sheet.onload=()=>{LUC_DIR_IMGS.forEach((cv,k)=>{
-   cv.width=170;cv.height=108;cv.getContext("2d").drawImage(sheet,k*170,0,170,108,0,0,170,108);cv._ready=true;});
-  sheet.removeAttribute("src");};
- sheet.src="assets/lucifer-dirs-v5.png";}
+/* 위대한 악마 7명: 사용자가 준 8방향 그림을 배경만 지워 그대로 쓴다.
+   칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
+   모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
+const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v5.png",cw:170,ch:108,blocks:50,front:"assets/lucifer-front-v3.png"}};
+["satan","beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
+function greatFront(d){return GREAT_ART[d.key].front;}
+function greatDirs(d){const A=GREAT_ART[d.key];
+ if(A.dirs)return A.dirs;
+ if(!A.loading){A.loading=true;const sheet=new Image();
+  sheet.onload=()=>{A.dirs=[0,1,2,3,4,5,6,7].map(k=>{const cv=document.createElement("canvas");cv.width=A.cw;cv.height=A.ch;
+    cv.getContext("2d").drawImage(sheet,k*A.cw,0,A.cw,A.ch,0,0,A.cw,A.ch);return cv;});sheet.removeAttribute("src");};
+  sheet.onerror=()=>{setTimeout(()=>{A.loading=false;},3000);}; /* 실패하면 잠시 뒤 다시 */
+  sheet.src=A.src;}
+ return null;}
 /* 등급별 키(블록). 동행 악마는 작게(기사 41~왕 55), 마법진에서는 +26블록으로
    크게 띄워 모바일 화면에서도 날개·머리·꼬리 실루엣이 읽히게 한다.
    루시퍼만 예외: 왕관·발밑 검은불꽃까지 포함해 50블록으로 그린다.
    플레이어·시민도 같은 50블록(HUMAN_H)으로 맞춰 비율이 같다. 가로세로 비율은
    원본 그대로라 날개 폭이 찌그러지지 않는다 */
 const GRADE_DEMON_BLOCKS={knight:41,president:43,count:45,marquis:47,prince:50,duke:52,king:55,greater:64};
-function demonBlocks(d,delta){return (d.key==="lucifer"?50:(GRADE_DEMON_BLOCKS[d.grade]||50))+(delta||0);}
-function demonH(d,delta){return demonBlocks(d,delta)*BLOCK;}
-function demonAspect(d){if(d.no>=1&&d.no<=72)return DEMON_ORIG_W[d.no-1]/200;
- const im=DEMON_IMGS[d.no];
- return im&&im._ready&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.72;}
-function demonW(d,delta){return (Math.round(demonBlocks(d,delta)*demonAspect(d))+4)*BLOCK;}
+function demonBlocks(d,delta){return (d.greater?GREAT_ART[d.key].blocks:(GRADE_DEMON_BLOCKS[d.grade]||50))+(delta||0);}
+/* 눈에 보이는 키. 위대한 악마 칸에는 모자·뿔 자리로 빈 곳이 있어 50블록으로 본다 */
+function demonVis(d,delta){return d.greater?50+(delta||0):demonBlocks(d,delta);}
+function demonH(d,delta){return demonVis(d,delta)*BLOCK;}
+function demonAspect(d){return d.greater?0.825:DEMON_ORIG_W[d.no-1]/200;}
+function demonW(d,delta){return (Math.round(demonVis(d,delta)*demonAspect(d))+4)*BLOCK;}
 function demonImgPx(d){return d.g.power>=4?208:168;}
 /* 확정 원본을 그릴 블록 크기로 한 번만 굳힌다.
    검은 외곽선을 두르지 않는다 — 두르면 바닥에 붙인 스티커처럼 보인다.
@@ -4275,10 +4211,11 @@ function demonSprite(d,blocksH){
  _demonOrigUsed.delete(d.no);_demonOrigUsed.set(d.no,performance.now());
  if(_demonSpriteCache[key]){const hit=_demonSpriteCache[key];
   delete _demonSpriteCache[key];_demonSpriteCache[key]=hit;return hit;}
+ if(d.greater){const dirs=greatDirs(d);if(!dirs)return null;
+   const s=greatSprite(d,blocksH,dirs);_demonSpriteCache[key]=s;trimDemonSprites(s);return s;}
  const im=DEMON_IMGS[d.no];
  if(!im)return null;
  if(!im._ready){if(im._ensure)im._ensure();return null;} /* 로딩 중엔 이름표만 */
- if(d.key==="lucifer"&&!LUC_DIR_IMGS.every(x=>x._ready))return null; /* 8방향 포즈 로딩 중 */
  const w=Math.max(8,Math.round(blocksH*im.naturalWidth/im.naturalHeight)),h=blocksH;
  const tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;
  const tc=tmp.getContext("2d");tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality="high";
@@ -4311,14 +4248,13 @@ function demonSprite(d,blocksH){
    const o=(y*w+x)*4;
    const litEdge=!isMask(x,y-1)||!isMask(x-1,y);   /* 위·왼쪽 경계 */
    const darkEdge=!isMask(x,y+1)||!isMask(x+1,y);  /* 아래·오른쪽 경계 */
-   if(litEdge){const m=d.key==="lucifer"?0.15:0.44; /* 루시퍼 검은 실루엣에 흰 테두리가 생기지 않게 */
+   if(litEdge){const m=0.44;
      a[o]=a[o]+(255-a[o])*m;a[o+1]=a[o+1]+(238-a[o+1])*m;a[o+2]=a[o+2]+(205-a[o+2])*m;}
    else if(darkEdge){const m=0.27; /* 등급색이 스며드는 그늘 경계 */
      a[o]=a[o]+(gr-a[o])*m;a[o+1]=a[o+1]+(gg-a[o+1])*m;a[o+2]=a[o+2]+(gb-a[o+2])*m;}}
  /* 변형 이동 여백 3블록 캔버스 (투명) */
- const isLucSpr=d.key==="lucifer",PAD=isLucSpr?3*LUC_HI:3;
- /* 루시퍼는 날개가 넓어 캔버스 폭을 가장 넓은 방향에 맞춘다 */
- const W2=(isLucSpr?Math.max(w,Math.ceil(blocksH*170/108/2)*2):w)+PAD*2,H2=h+PAD*2;
+ const PAD=3;
+ const W2=w+PAD*2,H2=h+PAD*2;
  const base=document.createElement("canvas");base.width=W2;base.height=H2;
  const bc=base.getContext("2d");
  const out=bc.createImageData(W2,H2),od=out.data;
@@ -4343,26 +4279,37 @@ function demonSprite(d,blocksH){
  for(let f=0;f<12;f++){const p=f/12*Math.PI*2,flap=Math.sin(p);
    frames.push(warp((u,v)=>[
      Math.sin(p-v*2.4)*v*v*2.8+Math.sin(p+0.9)*(1-v)*(1-v)*1.3,
-     -flap*Math.pow(Math.abs(u),2.2)*(d.key==="lucifer"?5.4:3.4)*(1-v*0.35)]));} /* 루시퍼는 날개 끝이 크게 젓는다 */
+     -flap*Math.pow(Math.abs(u),2.2)*3.4*(1-v*0.35)]));}
  for(let f=0;f<4;f++){const t=Math.sin(f/3*Math.PI);
    atkFrames.push(warp((u,v)=>[
      Math.sign(u)*Math.pow(Math.abs(u),1.5)*4*t+(1-v)*(1-v)*3*t,
      -Math.pow(Math.abs(u),2)*4.5*t]));}
- /* 루시퍼 전용: 8방향 포즈 그림(동·남동·남·남서·서·북서·북·북동)을
-    방향마다 그대로 써서 걷기 프레임을 만든다. 다리는 좌·우가 번갈아
-    들고 나가며(벌어지지 않게 보폭은 작게), 팔은 반대쪽으로 흔들고,
-    날개는 작게 젓는다 — 떠다니지 않고 사람처럼 땅을 딛고 걷는다 */
- let lucWalk=null,lucIdle=null,lucAtk=null;
- if(d.key==="lucifer"){
-  const sc=blocksH/50,cx0=W2/2,halfW=(w+PAD*2)/2; /* 날개·팔·다리 구간은 몸 크기 기준 */
+ const spr={frames,atkFrames,w:W2,h:H2,pad:PAD};
+ _demonSpriteCache[key]=spr;trimDemonSprites(spr);
+ return spr;
+}
+function trimDemonSprites(spr){
+ const _dk=Object.keys(_demonSpriteCache);
+ while(_dk.length>16){const _k=_dk.shift();
+  if(_k.indexOf("101_")===0)continue; /* 루시퍼는 자주 쓰니 남긴다 */
+  const old=_demonSpriteCache[_k];
+  if(old&&old!==spr)_freeDemonSprite(old);
+  delete _demonSpriteCache[_k];}}
+/* 위대한 악마: 8방향 그림을 방향마다 그대로 써서 걷기 프레임을 만든다.
+   다리는 좌·우가 번갈아 들고 나가며(벌어지지 않게 보폭은 작게), 팔은 반대쪽으로 흔들고,
+   날개·꼬리는 작게 젓는다. 프레임은 처음 보일 때 한 장씩 만들어 끊기지 않게 한다 */
+function greatSprite(d,blocksH,dirs){
+  const A=GREAT_ART[d.key],bodyB=blocksH*50/A.blocks,PAD=3*LUC_HI,w=Math.round(bodyB*0.825);
+  const W2=Math.max(w,Math.ceil(blocksH*A.cw/A.ch/2)*2)+PAD*2,H2=blocksH+PAD*2,dy0=blocksH-bodyB; /* dy0: 모자·뿔 자리 */
+  const sc=bodyB/50,cx0=W2/2,halfW=(w+PAD*2)/2; /* 날개·팔·다리 구간은 몸 크기 기준 */
   /* 방향별 포즈를 같은 캔버스·같은 키(50블록 기준)로 굳힌다.
      옆모습은 좁고 정면은 넓은 원래 너비 그대로라 방향이 바로 읽힌다 */
-  const odDir=LUC_DIR_IMGS.map(dim=>{
-   const dw=Math.max(8,Math.round(blocksH*dim.naturalWidth/dim.naturalHeight));
+  const odDir=dirs.map(dim=>{
+   const dw=Math.max(8,Math.round(blocksH*dim.width/dim.height));
    const cv3=document.createElement("canvas");cv3.width=W2;cv3.height=H2;
    const c3=cv3.getContext("2d");c3.imageSmoothingEnabled=false;c3.imageSmoothingQuality="high";
    c3.drawImage(dim,Math.round((W2-dw)/2),PAD,dw,blocksH);
-   let dat;try{dat=c3.getImageData(0,0,W2,H2);}catch(e){return od;}
+   let dat;try{dat=c3.getImageData(0,0,W2,H2);}catch(e){return [];}
    const dd3=dat.data;
    for(let i=0;i<dd3.length;i+=4){const al=dd3[i+3];
      if(al<=26){dd3[i+3]=0;continue;}
@@ -4381,7 +4328,7 @@ function demonSprite(d,blocksH){
    const bob=-(0.5-0.5*Math.cos(2*p))*0.9*sc*amp;
    const sway=Math.sin(p)*0.55*sc*amp*(1-Math.abs(D.fx)*0.45);
    for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){
-     const u=(x-cx0)/halfW,v=y/H2,au=Math.abs(u);
+     const u=(x-cx0)/halfW,v=Math.max(0,(y-dy0)/(H2-dy0)),au=Math.abs(u);
      /* 몸통·날개 너비는 원본 그대로. 반대쪽 날개는 좁히지 않고 그늘만 준다 */
      const opp=D.fx!==0&&u*D.fx<0;
      let sx=x;
@@ -4422,23 +4369,11 @@ function demonSprite(d,blocksH){
      const dim=(farLeg?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
      dd[o]=src[so]*dim;dd[o+1]=src[so+1]*dim;dd[o+2]=src[so+2]*dim;dd[o+3]=src[so+3];}
    cc.putImageData(img,0,0);return cv2;};
-  lucWalk=[];lucIdle=[];lucAtk=[];
-  for(let dir=0;dir<8;dir++){
-    const wf=[],af=[];
-    for(let f=0;f<16;f++)wf.push(lucFrame(dir,f/16*Math.PI*2,1,0));
-    for(let f=0;f<4;f++)af.push(lucFrame(dir,Math.PI/2,0.25,Math.sin(f/3*Math.PI)));
-    lucWalk.push(wf);lucAtk.push(af);
-    lucIdle.push([0,1,2,3].map(f=>lucFrame(dir,f/4*Math.PI*2,0.14,0)));}
- }
- const spr={frames,atkFrames,lucWalk,lucIdle,lucAtk,w:W2,h:H2,pad:PAD};
- _demonSpriteCache[key]=spr;
- const _dk=Object.keys(_demonSpriteCache);
- while(_dk.length>16){const _k=_dk.shift();
-  if(_k.indexOf("101_")===0)continue; /* 루시퍼는 자주 쓰니 남긴다 */
-  const old=_demonSpriteCache[_k];
-  if(old&&old!==spr)_freeDemonSprite(old);
-  delete _demonSpriteCache[_k];}
- return spr;
+  const made={walk:[],idle:[],atk:[]};
+  const get=(kind,dir,f)=>{const row=made[kind][dir]||(made[kind][dir]=[]);
+    return row[f]||(row[f]=kind==="walk"?lucFrame(dir,f/16*Math.PI*2,1,0):kind==="atk"?lucFrame(dir,Math.PI/2,0.25,Math.sin(f/3*Math.PI))
+      :lucFrame(dir,f/4*Math.PI*2,0.14,0));};
+  return{get,lucWalk:made.walk,lucIdle:made.idle,lucAtk:made.atk,w:W2,h:H2,pad:PAD,bodyH:bodyB+PAD*2};
 }
 /* 루시퍼 발밑 검은 불꽃: 그림에 박힌 불꽃 위에 네모 픽셀 불꽃 혀를 겹쳐
    이글이글 타오르게 한다. 혀마다 위상이 달라 높이가 제각각 출렁이고,
@@ -4489,13 +4424,12 @@ function drawLuciferFlames(c,x,y,drawW,front,moving,atkT){
  c.globalAlpha=baseAlpha;
 }
 function drawDemonImg(c,x,y,d,delta,face,walk,ent){
- if(d.greater&&d.key!=="lucifer"){drawGreaterDemon(c,x,y,d,face,walk,ent);return true;}
- const hi=d.key==="lucifer"?LUC_HI:1,B=BLOCK/hi;
+ const hi=d.greater?LUC_HI:1,B=BLOCK/hi;
  const blocksH=demonBlocks(d,delta)*hi;
  const spr=demonSprite(d,blocksH);
  if(!spr)return false;
  const spd=ent&&ent._dspd!==undefined?ent._dspd:60;
- const isLuc=d.key==="lucifer"&&spr.lucWalk;
+ const isLuc=d.greater; /* 8방향 그림을 쓰는 위대한 악마 */
  const moving=isLuc?(ent&&ent._moving===true):spd>26;
  const atkT=ent?Math.max(ent.castT||0,ent.attackT||0):0;
  let frame,lucOct=2;
@@ -4510,10 +4444,10 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
    if(ent)ent._oct=oct;
    lucOct=oct;
    if(atkT>0){const pr=clamp(1-atkT/0.45,0,0.999);
-     frame=spr.lucAtk[oct][Math.floor(pr*4)];}
+     frame=spr.get("atk",oct,Math.floor(pr*4));}
    else if(moving){const ph=((walk||0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-     frame=spr.lucWalk[oct][Math.floor(ph/(Math.PI*2)*16)%16];}
-   else frame=spr.lucIdle[oct][Math.floor(timeNow*1.8)%4];
+     frame=spr.get("walk",oct,Math.floor(ph/(Math.PI*2)*16)%16);}
+   else frame=spr.get("idle",oct,Math.floor(timeNow*1.8)%4);
  }else if(atkT>0){const pr=clamp(1-atkT/0.45,0,0.999);frame=spr.atkFrames[Math.floor(pr*4)];}
  else{const ph=((walk||0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
    frame=spr.frames[Math.floor(ph/(Math.PI*2)*spr.frames.length)%spr.frames.length];}
@@ -4522,11 +4456,11 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  /* 들썩임: 루시퍼는 발이 땅에 붙는다(들썩임은 프레임 안 몸통만).
     다른 악마는 이동 중엔 크게, 정지 중엔 숨쉬듯 작게 */
  const bobB=isLuc?0:Math.round(Math.sin(walk||0)*(moving?1.7:0.9))-2;
- const drawW=spr.w*B,drawH=spr.h*B;
+ const drawW=spr.w*B,drawH=spr.h*B,visH=(spr.bodyH||spr.h)*B;
  /* 바닥 그림자: 빛은 좌상단이라 우하단으로 길게, 코어는 진하게.
     떠오른 높이에 따라 작아지고 옅어져 바닥에 앉은 느낌을 만든다 */
  const lift=bobB+2,shScale=1+lift*0.06;
- const shW=isLuc?drawH*0.27:drawW; /* 루시퍼 그림자는 사람과 같은 크기 */
+ const shW=isLuc?visH*0.27:drawW; /* 루시퍼 그림자는 사람과 같은 크기 */
  pxEllipse(c,x+shW*0.10,y+5,shW*0.40*shScale,shW*0.125*shScale,
    "rgba(16,13,26,"+Math.max(0.10,0.20-lift*0.03)+")",3);
  pxEllipse(c,x+shW*0.06,y+3.5,shW*0.32*shScale,shW*0.10*shScale,
@@ -4536,7 +4470,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  /* 악마 빛이 바닥에 스미는 웅덩이 (가구 뒤 반투명 실루엣일 땐 그 알파를 유지) */
  const baseAlpha=c.globalAlpha;
  c.globalAlpha=baseAlpha*(0.13+Math.sin(timeNow*3.4)*0.03);
- {const gw=isLuc?drawH*0.8:drawW;pxEllipse(c,x,y+3,gw*0.30,gw*0.09,d.g.color,3);}
+ {const gw=isLuc?visH*0.8:drawW;pxEllipse(c,x,y+3,gw*0.30,gw*0.09,d.g.color,3);}
  c.globalAlpha=baseAlpha;
  const flip=!isLuc&&face!==undefined&&Math.cos(face)<-0.35;
  /* 이동 방향으로 몸이 기운다 (위쪽 행일수록 더). 루시퍼는 방향 프레임이 이미 기울어 있다 */
@@ -4546,7 +4480,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
  /* 루시퍼 발밑 검은 불꽃 뒤쪽 혀 (다리 뒤에서 크게 타오른다) */
- if(isLuc)drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,false,moving,atkT);
+ if(d.key==="lucifer")drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,false,moving,atkT);
  c.save();
  c.translate(snapB(x+lx+swayX),snapB(y+ly+bobB*BLOCK));
  if(flip)c.scale(-1,1);
@@ -4561,7 +4495,12 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
        offX+Math.round(lean*(1-v))*BLOCK,top+ry*BLOCK,drawW,hh*BLOCK);}}
  c.restore();
  /* 루시퍼 발밑 검은 불꽃 앞쪽 혀 (발 앞에서 작게 타올라 발을 감싼다) */
- if(isLuc)drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,true,moving,atkT);
+ if(d.key==="lucifer")drawLuciferFlames(c,x+lx,y+ly,drawH*0.9,true,moving,atkT);
+ if(d.key==="belphegor"&&atkT<=0){ /* 졸음: Z가 머리 위로 떠오른다 */
+   const Z=["###","..#",".#.","#..","###"];
+   for(let i=0;i<3;i++){const p=(timeNow*0.35+i/3)%1,zx=snapB(x+14+p*12+Math.sin(p*7+i)*3),zy=snapB(y-visH*0.74-p*26);
+     const a0=c.globalAlpha;c.globalAlpha=a0*Math.sin(p*Math.PI);
+     Z.forEach((s,yy)=>[...s].forEach((h,xx)=>{if(h==="#")px(c,zx+xx*BLOCK,zy+yy*BLOCK,BLOCK,BLOCK,"#e3d1ff");}));c.globalAlpha=a0;}}
  return true;
 }
 /* ================= 옷가게 카탈로그: 종류마다 50종 =================
@@ -11858,7 +11797,7 @@ function openDevilPanel(){
  if(!v.game)v.game=v.free?{d,list:[]}:dgameMake(d);
  const n=d.greater?[1,2,3,4,5]:[1,2];
  $("demonCard").innerHTML='<div class="dlg"><div class="dlgPortrait">'+
-  (d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
+  (d.greater?'<img src="'+greatFront(d)+'" alt="">':demonHiHtml(d.no,"width:100%;height:100%"))+
   '</div><div class="dlgBody"><span class="dlgName" style="color:'+col+'">'+devilName(d)+'</span>'+
   '<div class="dlgSub">'+from+'</div><div class="quest">“'+say+'”</div>'+
   '<div class="sk">'+n.map(s=>(s===5?"고유 스킬":"스킬"+s)+": "+skillDesc(d,s)).join("<br>")+
@@ -11988,8 +11927,7 @@ function breakContract(){
 }
 function openBreakPanel(){
  const cur=currentDemon();if(!cur)return;
- openPanel((cur.key==="lucifer"?'<div style="text-align:center"><img src="assets/lucifer-front-v3.png" alt="루시퍼" style="height:216px;max-width:92%;object-fit:contain;image-rendering:pixelated"></div>'
-    :cur.greater?'<div style="font-size:74px;text-align:center">'+cur.icon+'</div>'
+ openPanel((cur.greater?'<div style="text-align:center"><img src="'+greatFront(cur)+'" alt="'+cur.name+'" style="height:216px;max-width:92%;object-fit:contain;image-rendering:pixelated"></div>'
     :demonHiHtml(cur.no,"height:"+demonImgPx(cur)+"px;width:"+Math.round(demonImgPx(cur)*DEMON_HI_W[cur.no-1]/188)+"px;max-width:92%"))+
   '<h2 style="color:'+cur.g.color+'">'+cur.g.name+' '+cur.name+'와 계약 중</h2>'+
   '<div class="sk">'+(isTouch()?'스킬1 버튼':'<b>1</b>')+' '+skillDesc(cur,1)+'<br>'+(isTouch()?'스킬2 버튼':'<b>2</b>')+' '+skillDesc(cur,2)+
@@ -12689,8 +12627,8 @@ function update(dt){
  followers.forEach((f,i)=>{
    if(f.castT>0)f.castT-=dt;
    if(demonForm){f.x=player.x-46-i*36;f.y=player.y+30;f.face=player.face;f.vx=f.vy=0;f._moving=false;return;}
-   if(f.d.key==="lucifer"){
-     /* 루시퍼는 사람처럼 걷는다: 플레이어가 지나간 궤적을 따라 가속·감속하며
+   if(f.d.greater){
+     /* 위대한 악마는 사람처럼 걷는다: 플레이어가 지나간 궤적을 따라 가속·감속하며
         따라오고, 몸과 시선은 실제로 움직이는 방향(8방향)을 향한다.
         멈추면 플레이어 옆에 서서 플레이어를 바라본다 */
      if(!f.trail)f.trail=[];
@@ -14532,7 +14470,7 @@ function drawFormPlayer(){
    ctx.globalAlpha=(1-ph)*0.8;
    px(ctx,fx-s/2,fy-s,s,s*1.8,i%3===0?col:i%2?"#3b2a5e":"#14101e");}
  ctx.restore();ctx.globalAlpha=1;
- drawDemonImg(ctx,player.x,player.y+2,d,d.key==="lucifer"?0:50-demonBlocks(d,0),player.face,player.walk,formEnt);
+ drawDemonImg(ctx,player.x,player.y+2,d,d.greater?0:50-demonBlocks(d,0),player.face,player.walk,formEnt);
  if(player.hurtT>0){ctx.globalAlpha=Math.min(.55,player.hurtT*2);
    ctx.strokeStyle="#ff2244";ctx.lineWidth=4;
    ctx.beginPath();ctx.ellipse(player.x,player.y-34,34,44,0,0,7);ctx.stroke();ctx.globalAlpha=1;}
@@ -14682,7 +14620,7 @@ function render(){
    else if(e.kind==="possessed")drawPossessed(ctx,e);
    else{const seen=contractorSeen(e);
      /* 능력 공개 전에는 악마 모습이 안 보인다 — 계약자라는 것만 알아본다 */
-     if(seen&&e.abilityKnown&&e.demon){e._dvx=e.vx||0;e._dspd=Math.hypot(e.vx||0,e.vy||0);
+     if(seen&&e.abilityKnown&&e.demon){e._dvx=e.vx||0;e._dspd=Math.hypot(e.vx||0,e.vy||0);e._moving=e._dspd>12;
       drawDemon(ctx,e.x-Math.cos(e.face)*76,e.y-Math.sin(e.face)*44+8,e.demon,e.face,e.walk,0,e);}
      if(seen){ /* 발밑 보라 고리 + 눈 표시: 계약자끼리 알아본다 */
        ctx.globalAlpha=0.85;ctx.strokeStyle=e.mayor?"#ffd60a":"#c084fc";ctx.lineWidth=e.mayor?4:3;
@@ -14761,7 +14699,7 @@ function render(){
      ctx.globalAlpha=0.42;
      if(demonForm&&followers.length)
        drawDemonImg(ctx,player.x,player.y+2,followers[0].d,
-         followers[0].d.key==="lucifer"?0:50-demonBlocks(followers[0].d,0),
+         followers[0].d.greater?0:50-demonBlocks(followers[0].d,0),
          player.face,player.walk,formEnt);
      else drawPlayerSprite(player.x,player.y,player.face,player.walk,player.moving,player.attackT,0);
      ctx.globalAlpha=1;
@@ -15207,8 +15145,7 @@ function updateHUD(){
     :"📖 "+(storyNow()?storyNow().t.replace(/<[^>]+>/g,"").slice(0,16)+"…":"스토리");
   if(om._last!==miniTxt){om._last=miniTxt;om.textContent=miniTxt;}}
  const dt=$("demonTag");
- const dtFull=!followers.length||!tagOpen?"":(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
-     :followers[0].d.greater?'<span style="font-size:44px;vertical-align:middle;margin-right:6px">'+followers[0].d.icon+'</span>'
+ const dtFull=!followers.length||!tagOpen?"":(followers[0].d.greater?'<img src="'+greatFront(followers[0].d)+'" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
      :demonHiHtml(followers[0].d.no,"height:56px;width:"+Math.round(56*DEMON_HI_W[followers[0].d.no-1]/188)+"px;max-width:96px;margin-right:6px"))+
      '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
      (demonForm?" <span style='color:#f5d76e'>(악마 현현 중 — 내가 본체 · 마기 "+Math.floor(magi)+")</span>"
@@ -15222,7 +15159,7 @@ function updateHUD(){
      '<br><span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> <span style="display:inline-block;padding:4px 8px;color:#b9bee8;border:1px solid #b9bee855">▴ 접기</span>';
  /* 평소에는 이름만 작게 접어 둔다. 누르면 펼쳐진다 */
  const dtTxt=dtFull||(followers.length
-   ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
+   ?(followers[0].d.greater?'<img src="'+greatFront(followers[0].d)+'" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
      '<span style="color:'+followers[0].d.g.color+'">'+followers[0].d.name+"</span>"+
      (demonForm?" <span style='color:#f5d76e'>현현 "+Math.floor(magi)+"</span>":demonSummonT>0&&!demonAlways()?" <span style='color:#f5d76e'>"+Math.ceil(demonSummonT)+"초</span>":"")+
      " <span style='color:#b9bee8'>▾</span>"
@@ -15558,8 +15495,7 @@ function toggleCodex(){const c=$("codex");
   '<div class="dgrid">'+GREATER_DEMONS.map(d=>{
     const cur=followers.length&&followers[0].d===d,seen=greaterSeen.has(d.key);
     return '<div class="dcell'+(cur?" got":"")+'" style="text-align:center;border-color:'+d.color+'">'+
-     (d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="루시퍼" style="height:128px;max-width:100%;object-fit:contain">'
-       :'<div style="font-size:64px;line-height:1.25;'+(seen?"":"filter:brightness(.45) saturate(.4)")+'">'+d.icon+'</div>')+
+     '<img src="'+greatFront(d)+'" alt="'+d.name+'" style="height:128px;max-width:100%;object-fit:contain;image-rendering:pixelated;'+(seen||cur?"":"filter:brightness(.35) saturate(.4)")+'">'+
      '<b style="color:'+d.color+'">'+d.name+'</b> · '+d.sin+(cur?" ✓ 계약 중":seen?" · 징조를 봤다":" · 희귀 등장")+
      '<div class="sk">'+d.desc+'<br>'+d.skill+'<br>'+
      [1,2,3,4].map(slot=>slot+" "+skillLabel(d,slot)).join("<br>")+(d.sk5?"<br>고유 "+skillDesc(d,5):"")+
@@ -15676,6 +15612,7 @@ const CHANGELOG=[
   "퀘스트가 생겼다. 사람들에게 말을 걸어 도울 일을 물어보면 된다. 화면 안내와 길안내 버튼을 따라가면 된다.",
   "시민·경찰·군인·강도·악마 계약자 모두 진짜 이름이 있다. 직접 묻거나 소문으로 알아내기 전에는 보이지 않는다.",
   "루시퍼가 새 그림으로 바뀌었고, 소환하지 않아도 늘 옆에 있다. 내 악마 머리 위의 이름표도 없앴다.",
+  "사탄·벨제붑·레비아탄·마몬·벨페고르·메피스토펠레스가 진짜 모습을 얻었다. 8방향으로 걷고 싸운다.",
   "주인공·시민·경찰·악마까지 사람 모습은 모두 2.5등신으로 비율을 맞췄다. 시민·경찰이 때릴 때 옷이 잘려 보이던 것도 고쳤다.",
   "새 경찰 네 사람이 나온다. 강력계 형사는 수배 2단계, 기동대장은 3단계, 특공대원은 5단계부터 직접 쫓아온다. 경찰청장은 경찰서 4층에 있다. 특공대는 모두 새 모습이다.",
   "메피스토펠레스의 고유 스킬이 사망 선고로 바뀌었다. 이름과 사고 사유를 적으면 그대로 죽고, 사유를 비우면 심장마비로 죽는다. 자주 쓰면 검사가 쫓아온다.",
