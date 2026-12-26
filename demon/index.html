@@ -936,6 +936,16 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #objective.dg{max-width:min(360px,60vw)}
 #demonCard .dvBtns{display:flex;flex-wrap:wrap;gap:6px}
 #demonCard .dvBtns .dBtn{flex:1 1 110px;min-width:0;word-break:keep-all}
+/* 악마의 제안: 버튼을 크게 떼어 놓고, 폰에서는 상호작용 버튼 자리와 겹치지 않게 창을 가운데로 올린다 */
+#demonCard .dvBtns.offer{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+#demonCard .dvBtns.offer .dBtn{text-align:center;padding:10px 6px;min-height:54px}
+#dvNo{background:linear-gradient(90deg,#5a2430,#3d1a24);border-color:#c2606e}
+@media(max-width:640px){#demonPanel:has(.offer){align-items:center;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+ #demonPanel:has(.offer) #demonCard{max-height:100%}
+ #demonCard .dvBtns.offer{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:14px 12px}#demonCard .dvBtns.offer #dvYes{grid-column:1/-1}#demonCard .dvBtns.offer .wide{grid-column:1/-1}
+ #demonCard .dlg:has(.offer){display:block}#demonCard .dlg:has(.offer) .dlgPortrait{float:left;margin:0 12px 8px 0}#demonCard .dlg:has(.offer) .quest{clear:both}}
+@media(max-width:640px) and (max-height:640px){#demonPanel:has(.offer){padding-bottom:10px;align-items:flex-start}#demonCard .dvBtns.offer{gap:8px}#demonCard .dvBtns.offer .dBtn{min-height:44px;padding:6px;font-size:14px}#demonCard .dvBtns.offer .wide{grid-column:auto}}
+@media(pointer:coarse) and (max-height:520px) and (min-width:641px){#demonPanel:has(.offer){justify-content:flex-start}#demonPanel:has(.offer) #demonCard{width:calc(100vw - 250px)}}
 .myCars .dBtn{padding:6px 8px!important;margin:4px 0 0!important;min-height:0!important;text-align:center!important;line-height:1.35!important}
 /* 가로로 든 폰: 메뉴는 ☰를 눌러야 열리고, 집 버튼은 미니맵 왼쪽으로 옮겨 스킬 버튼과 겹치지 않는다 */
 @media(pointer:coarse) and (max-height:520px){#wrap.playing #topBtns:not(.open){display:none}#btnHome{top:calc(54px + env(safe-area-inset-top,0px));right:calc(90px + env(safe-area-inset-right,0px));width:46px;height:36px;font-size:12px}}
@@ -5478,14 +5488,16 @@ function walkParts(img){
  }catch(e){}
  return img._wp={x0,x1,mid,bot,e0,e1};}
 /* 시민 걸음은 한 바퀴를 16컷으로 나눠 만들어 둔 그림을 다시 쓴다 (주인공은 매번 부드럽게 새로 그린다) */
-const _walkCache=new Map();let _walkId=0;
+const _walkCache=new Map();let _walkId=0,_walkF=-1,_walkN=0;
 function trimWalkCache(n){for(const k of _walkCache.keys()){if(_walkCache.size<=n)break;const v=_walkCache.get(k);v.width=0;v.height=0;_walkCache.delete(k);}}
 function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  if(!img||!img.width||!img.height)return{x:0,y:0};
  let ckey=null;
  if(reuse){const q=((Math.round((walk||0)/(Math.PI*2)*16)%16)+16)%16,a=Math.max(1,Math.round(amp*3));
    walk=q/16*Math.PI*2;amp=a/3;ckey=(img._wid||(img._wid=++_walkId))+"_"+q+"_"+a+"_"+dir;
-   const hit=_walkCache.get(ckey);
+   let hit=_walkCache.get(ckey);
+   if(!hit){if(_walkF!==_bldFrame){_walkF=_bldFrame;_walkN=0;}
+     if(++_walkN>1){const id=img._wid;for(const d of[1,-1,2,-2]){for(const z of[a,a-1,a+1]){const k=id+"_"+((q+d+16)%16)+"_"+z+"_"+dir;if(_walkCache.has(k)){hit=_walkCache.get(k);ckey=k;break;}}if(hit)break;}}}
    if(hit){_walkCache.delete(ckey);_walkCache.set(ckey,hit);
      c.drawImage(hit,offX+(hit._ox-16)*unit,top-8*unit,hit.width*unit,hit.height*unit);return{x:0,y:0};}}
  const w=img.width,h=img.height,P=walkParts(img),ph=walk||0,pad=16;
@@ -6161,16 +6173,29 @@ const GND={cv:document.createElement("canvas"),M:56,t:-1e9};GND.g=GND.cv.getCont
 /* 물결·분수처럼 움직이는 바닥이 화면에 있을 때만 자주 새로 그린다 */
 function gndMoves(){const x=cam.x,y=cam.y,w=VW/ZOOM/2+70,h=VH/ZOOM/2+70;
  return y+h>5760&&y-h<6230||x+w>2280&&x-w<7420&&y+h>2300&&y-h<2460||Math.abs(x-1300)<w+190&&Math.abs(y-884)<h+190;}
+/* 바닥 그림의 한 부분(점 좌표)만 새로 그린다. 둘레 물체가 잘리지 않게 넉넉히 훑고 그 칸만 남긴다 */
+function gndPart(x,y,pw,ph){
+ const main=ctx,vw0=VW,vh0=VH,cx0=cam.x,cy0=cam.y,g=GND.g,s=GND.s,P=150;
+ try{ctx=g;cam.x=GND.cx+(x+pw/2-GND.ox)/s;cam.y=GND.cy+(y+ph/2-GND.oy)/s;VW=(pw/s+P*2)*ZOOM;VH=(ph/s+P*2)*ZOOM;
+  g.setTransform(1,0,0,1,0,0);g.save();g.beginPath();g.rect(x,y,pw,ph);g.clip();g.globalAlpha=1;g.globalCompositeOperation="source-over";g.imageSmoothingEnabled=false;
+  g.fillStyle="#8f8772";g.fillRect(x,y,pw,ph);g.setTransform(s,0,0,s,GND.ox-GND.cx*s,GND.oy-GND.cy*s);drawMap();}
+ catch(e){GND.s=0;throw e;}finally{g.restore();ctx=main;VW=vw0;VH=vh0;cam.x=cx0;cam.y=cy0;}}
 function drawGround(shx,shy){
  if(player.prison||_bake){GND.t=-1e9;drawMap();return;}
  const s=ZOOM*DPR,cx=snapB(cam.x),cy=snapB(cam.y),m=Math.ceil(GND.M*s),w=Math.ceil(VW*DPR)+m*2,h=Math.ceil(VH*DPR)+m*2,now=performance.now();
- if(GND.s!==s||GND.w!==w||GND.h!==h||now-GND.t>(gndMoves()?100:450)||now<GND.t||Math.abs(cx-GND.cx)>GND.M-4||Math.abs(cy-GND.cy)>GND.M-4){
+ const g=GND.g,dx=Math.round((cx-GND.cx)*s),dy=Math.round((cy-GND.cy)*s);
+ if(GND.s!==s||GND.w!==w||GND.h!==h||now<GND.t||now-GND.t>1500||!(Math.abs(dx)<w*.6&&Math.abs(dy)<h*.6)){ /* 처음·순간이동: 통째로 */
   if(GND.cv.width<w||GND.cv.height<h||GND.cv.width>w*1.6){GND.cv.width=w;GND.cv.height=h;}
-  Object.assign(GND,{s,w,h,cx,cy,t:now,ox:Math.round(w/2),oy:Math.round(h/2)});
-  const main=ctx,vw0=VW,vh0=VH,g=GND.g;
-  try{ctx=g;VW=vw0+GND.M*2*ZOOM;VH=vh0+GND.M*2*ZOOM;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over";g.imageSmoothingEnabled=false;
-   g.fillStyle="#8f8772";g.fillRect(0,0,w,h);g.setTransform(s,0,0,s,GND.ox-cx*s,GND.oy-cy*s);drawMap();}
-  catch(e){GND.t=-1e9;throw e;}finally{ctx=main;VW=vw0;VH=vh0;}}
+  Object.assign(GND,{s,w,h,cx,cy,ox:Math.round(w/2),oy:Math.round(h/2),band:0,bt:now});gndPart(0,0,w,h);}
+ else if(Math.abs(cx-GND.cx)>GND.M-4||Math.abs(cy-GND.cy)>GND.M-4){ /* 걸어서 움직임: 이미 그린 곳은 밀고 새로 보이는 띠만 그린다 */
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="copy";g.imageSmoothingEnabled=false;g.drawImage(GND.cv,-dx,-dy);g.globalCompositeOperation="source-over";
+  GND.cx=cx;GND.cy=cy;
+  const ax=Math.abs(dx),ay=Math.abs(dy);
+  if(ax)gndPart(dx>0?w-ax:0,0,ax,h);
+  if(ay)gndPart(dx<0?ax:0,dy>0?h-ay:0,w-ax,ay);}
+ else if(now-GND.bt>(gndMoves()?30:75)){ /* 물결·분수: 네 띠로 나눠 돌아가며 새로 그린다 */
+  const n=4,b=GND.band%n,y0=Math.floor(h*b/n),y1=Math.floor(h*(b+1)/n);GND.band=b+1;GND.bt=now;gndPart(0,y0,w,y1-y0);}
+ GND.t=now;
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
  ctx.drawImage(GND.cv,0,0,w,h,Math.round(Math.round(VW/2*DPR)+shx*DPR-GND.ox+(GND.cx-cx)*s),Math.round(Math.round(VH/2*DPR)+shy*DPR-GND.oy+(GND.cy-cy)*s),w,h);ctx.restore();}
 function drawMap(){
@@ -13752,10 +13777,10 @@ function openDevilPanel(){
   '</div>'+(v.free?'<div class="quest">😈 “우리 사이에 조건은 필요 없다. <b>돌아와라.</b>”</div>':'<div class="quest">😈 “힘은 주지. 대신 <b>나를 즐겁게 해 봐라.</b>”<br><b style="color:#ff8fab">'+
   v.game.list.map((m,i)=>(v.game.list.length>1?(i+1)+". ":"")+dgameText(m)).join("<br>")+'</b><br>성공하면 바로 계약한다</div>')+'<div class="sk">'+
   (cur?'⚠️ '+(v.free?'계약':'성공')+'하면 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thralls.length?' (수하도 모두 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
-  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">'+(v.free?'👑 다시 계약한다':'😈 재밌겠네, 해 보자')+'</button>'+
+  '<div class="dvBtns offer"><button class="dBtn gold" id="dvYes">'+(v.free?'👑 다시 계약한다':'😈 재밌겠네, 해 보자')+'</button>'+
   (v.re||v.free?'':'<button class="dBtn" id="dvRe">🎲 다른 걸로 하자</button>')+
-  '<button class="dBtn" id="dvNo">✋ 거절한다</button>'+
-  '<button class="dBtn" id="dvLater">⏳ 더 생각한다</button></div></div></div>';
+  '<button class="dBtn" id="dvLater">⏳ 더 생각한다</button>'+
+  '<button class="dBtn'+(v.re||v.free?'':' wide')+'" id="dvNo">✋ 거절한다</button></div></div></div>';
  $("demonPanel").style.display="flex";
  const close=()=>{$("demonPanel").style.display="none";$("demonCard").innerHTML="";};
  $("dvLater").onclick=()=>{close();if(devil===v)v.t=Math.max(v.t,45);};
@@ -17497,6 +17522,11 @@ stickZone.addEventListener("pointercancel",stickEnd);
 function bindBtn(id,down,up){const b=$(id);
  b.addEventListener("pointerdown",e=>{e.preventDefault();down();});
  if(up){b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up);}}
+/* 창을 연 바로 그 터치(또는 연타)가 새로 뜬 창의 버튼까지 누르지 않게 막는다 */
+["demonPanel","uiPanel"].forEach(id=>{const el=$(id);let was=getComputedStyle(el).display!=="none",at=-1e9,own=false;
+ new MutationObserver(()=>{const on=el.style.display!=="none"&&el.style.display!=="";if(on&&!was){at=performance.now();own=false;}was=on;}).observe(el,{attributes:true,attributeFilter:["style"]});
+ addEventListener("pointerdown",e=>{own=el.contains(e.target)&&performance.now()-at>700;},true);
+ el.addEventListener("click",e=>{if(e.isTrusted&&e.detail>0&&!own){e.preventDefault();e.stopPropagation();}},true);});
 bindBtn("btnAtk",()=>playerAttack());
 /* ===== 스킬 취소: 조준하는 동안만 작은 ✕가 나온다. 거기에 손을 놓거나 ✕·Esc·오른쪽 클릭으로 취소 ===== */
 const aimXBtn=document.createElement("button");aimXBtn.type="button";aimXBtn.id="aimX";aimXBtn.textContent="✕";aimXBtn.setAttribute("aria-label","스킬 취소");document.body.appendChild(aimXBtn);
@@ -17770,6 +17800,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"악마 선택창 버튼 위치",items:["걸어 다닐 때 순간순간 끊기던 렉을 줄였다. 바닥은 새로 보이는 부분만 그린다.","악마가 말을 걸 때 뜨는 선택창의 버튼을 크게 떼어 놓았다. 상호작용을 누른 손가락에 거절이나 생각한다가 같이 눌리지 않는다."]},
  {date:"2026-12-27",title:"골든캐슬 5층 영화관 개편",items:["5층이 팝콘 매점이 있는 대기실과 황금 상영관으로 바뀌었다.","대기실 왼쪽 문으로 들어가 소파에 앉으면 화면이 멀어지며 스크린에서 영화가 움직인다. 영화는 세 편 중에 고른다.","영화 고르기 창에서 넷플릭스를 열 수 있다.","집 앞을 지키던 계약자 강유나가 다른 동네로 옮겼고, 계약자는 내 집 앞에서 먼저 덤비지 않는다."]},
  {date:"2026-12-27",title:"잠실 한강뷰 아파트에 한강 베란다",items:["잠실 한강뷰 아파트 안방 유리문을 나가면 한강이 한눈에 보이는 베란다가 있다. 낮과 밤 풍경이 다르고 의자에 앉아 볼 수 있다."]},
  {date:"2026-12-27",title:"한강이 보이는 옥상 정원과 펫 여러 마리",items:["골든캐슬 옥상이 한강이 내려다보이는 정원으로 바뀌었다. 낮에는 낮 풍경, 밤에는 야경이 보이고 소파·모닥불·바에 앉을 수 있다.","옥상에서는 집 버튼 옆에 작은 내려가기 버튼이 떠 있어 어디서든 바로 내려간다.","큰 노란 버튼에 상호작용 대신 마시기·고르기처럼 실제로 하는 일이 적힌다.","집에 들어가면 더 멀리서 보여 집이 넓게 보인다. 거실 화분에 막히지 않고 지나갈 수 있다.","옥상과 9층 거실·테라스의 의자, 작은 탁자는 막히지 않고 지나갈 수 있다.","경찰이 초인종을 눌렀을 때 어떤 버튼을 눌러도 창이 바로 꺼진다.","펫을 최대 5마리까지 한꺼번에 풀어 데리고 다닐 수 있다. 집에서는 남은 펫도 돌아다닌다."]},
@@ -22948,7 +22979,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-64";
+const BUILD="20261227-65";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
