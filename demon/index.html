@@ -204,7 +204,7 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .petTabs{display:flex;gap:6px}.petTabs .dBtn{flex:1;margin:4px 0;padding:6px 4px;min-height:44px;text-align:center}
 .petRow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}.petRow>div{flex:1;min-width:0}.petRow b{display:block}.petRow small{display:block;color:#c9cde0;font-size:13px;line-height:1.45}
 .petRow .dBtn{width:auto;flex:0 0 auto;margin:0;padding:6px 10px;min-height:44px;font-size:14px;text-align:center}.petRow .dBtn:disabled,.petTabs .dBtn:disabled{opacity:.5}
-.petTh{flex:0 0 62px;height:60px;background:url(assets/pet-shop-v2.png) no-repeat;background-size:620px 240px}
+.petTh{flex:0 0 62px;height:60px;background:url(assets/pet-shop-v5.png) no-repeat;background-size:620px 240px;image-rendering:pixelated}
 .dBtn.gold{background:linear-gradient(90deg,#2e4a7a,#243a61);color:#fff;border-color:#7fb3d5}
 .dBtn:disabled{opacity:.45}
 /* 대화창: 초상 + 이름표 + 대사 + 선택지 */
@@ -3297,7 +3297,28 @@ let AC=null,soundOn=true;
 function beep(f,d,type,v){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
  const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(v||.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(d||.12));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12));}catch(e){}}
 const sHit=()=>beep(180,.08,"square",.06),sSwing=()=>beep(620,.06,"sawtooth",.025),sContract=()=>{[392,523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.22,"triangle",.07),i*110));},
-sCoin=()=>beep(1180,.1,"square",.04),sHurt=()=>beep(110,.16,"sawtooth",.07),sSiren=()=>{beep(760,.16,"triangle",.045);setTimeout(()=>beep(560,.16,"triangle",.045),170);};
+sCoin=()=>beep(1180,.1,"square",.04),sHurt=()=>beep(110,.16,"sawtooth",.07),sSiren=()=>{sirenBurst=performance.now()+1320;};
+/* 경찰차 사이렌: 빠른 삐용삐용. 쫓아오는 경찰차가 가까울수록 크고, 있는 쪽에서 들린다.
+   소리 하나를 계속 이어 쓰고, 조용해지면 완전히 꺼서 기기 부담이 없다 */
+let siren=null,sirenBurst=0;
+function sirenOff(){if(!siren)return;try{siren.src.forEach(q=>q.stop());siren.g.disconnect();}catch(e){}siren=null;}
+function sirenOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();if(AC.state!=="running")return;
+ const R=AC.sampleRate,n=Math.round(R*.33),b=AC.createBuffer(1,n,R),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=1300*Math.pow(560/1300,Math.min(1,i/R/.32));
+ const m=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():null,src=[m];
+ m.buffer=b;m.loop=true;lp.type="lowpass";lp.frequency.value=2300;g.gain.value=0;
+ for(const k of [1,1.006]){const q=AC.createOscillator(),w=AC.createGain();q.type="square";q.frequency.value=0;w.gain.value=k;m.connect(w).connect(q.frequency);q.connect(lp);q.start();src.push(q);}
+ m.start();lp.connect(g);if(pan)g.connect(pan).connect(AC.destination);else g.connect(AC.destination);siren={src,lp,g,pan,quiet:0};}catch(e){siren=null;}}
+function sirenLevel(){ /* [크기 0~1, 왼쪽 -1 ~ 오른쪽 1] */
+ const inside=!!(inInterior||inStation),o=inInterior?interiorReturn:inStation?surfaceReturn:player;let v=0,pan=0;
+ if(wanted>0&&!player.jailed&&!player.dead)for(const c of cars){if(!c.police||!c.chaseCar||c.dead||c===player.inCar)continue;
+  const dx=c.x-o.x,u=1-Math.hypot(dx,c.y-o.y)/1300;if(u>0&&u*u>v){v=u*u;pan=clamp(dx/650,-.8,.8);}}
+ if(inside)v*=.4;if(performance.now()<sirenBurst&&v<.45){v=.45;}
+ return[v,pan,inside];}
+function sirenTick(quiet){
+ const [v,pan,inside]=quiet||!soundOn?[0,0,false]:sirenLevel(),now=performance.now();
+ if(v>.01&&!siren)sirenOn();if(!siren)return;
+ const T=AC.currentTime;siren.g.gain.setTargetAtTime(v*.12,T,quiet?.04:.14);siren.lp.frequency.setTargetAtTime(inside?620:2300,T,.12);if(siren.pan)siren.pan.pan.setTargetAtTime(pan,T,.12);
+ if(v>.01)siren.quiet=0;else if(!siren.quiet)siren.quiet=now;else if(now-siren.quiet>1200)sirenOff();}
 /* ================= 네모 픽셀 드로잉 =================
    모든 사물·캐릭터를 정렬된 네모 점(픽셀 블록)으로 그린다.
    시선처리: 방향 모션은 총 8컷 — 위(뒷모습)·아래(정면)·왼쪽·오른쪽 옆모습에
@@ -15543,7 +15564,6 @@ function updateCityEnemy(e,d,t,dt){
      }else{
        driveOnRoad(c,dt,tgt.x,tgt.y,cap,player.inCar?420:160);
      }
-     if(Math.random()<dt*1.6)sSiren();
      if(policeAlert&&onRoadP&&dist(c,player)<60&&timeNow-(c._ramT||0)>1.9){
        c._ramT=timeNow;hurtPlayer(5+wanted,c.angle);c.speed*=0.35;}
    }else if(c.traffic&&c.lane){
@@ -16285,7 +16305,7 @@ if(d>(pet.path?4:stopD)){
 let PET_IMG=null;
 function petArt(){const k=pet&&pet.kind;if(!k)return null;if(PET_IMG&&PET_IMG._k===k)return PET_IMG;
  if(PET_IMG){PET_IMG.onload=null;PET_IMG.removeAttribute("src");}
- PET_IMG=new Image();PET_IMG._k=k;PET_IMG.src="assets/pet-"+k+"-v2.png";if(PET_IMG.decode)PET_IMG.decode().catch(()=>{});return PET_IMG;}
+ PET_IMG=new Image();PET_IMG._k=k;PET_IMG.src="assets/pet-"+k+"-v5.png";if(PET_IMG.decode)PET_IMG.decode().catch(()=>{});return PET_IMG;}
 const PET_ROW=[2,1,0,1,2,3,4,3],PET_FLIP=[1,1,0,0,0,0,0,1];
 function drawPet(){
  if(!petVisible())return;
@@ -16300,11 +16320,11 @@ function drawPet(){
  const fx=Math.cos(pet.face),fy=Math.sin(pet.face);
  pxEllipse(ctx,x+2,y+1,17,5,"rgba(12,14,10,.36)",3); /* 그림자 */
  if(im&&im.complete&&im.naturalWidth){
-   const FW=124,FH=120;
+   const FW=im.naturalWidth/8,FH=im.naturalHeight/5; /* 그림 3칸 = 월드 1칸 (사람과 같은 네모 크기) */
    ctx.save();ctx.translate(snapB(x+fx*lunge),snapB(y+fy*lunge*0.5-jump));
    if(PET_FLIP[sec])ctx.scale(-1,1);
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"; /* 사람 그림과 같은 방식 */
-   ctx.drawImage(im,frame*FW,PET_ROW[sec]*FH,FW,FH,-FW/4,-FH/2+3,FW/2,FH/2);
+   ctx.drawImage(im,frame*FW,PET_ROW[sec]*FH,FW,FH,-FW/6,-FH/3+4,FW/3,FH/3);
    ctx.restore();
  }
  /* 이름표는 그리지 않는다: 주인공 얼굴을 가린다. 이름과 하트는 펫 창에서 본다 */
@@ -17655,6 +17675,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"경찰차 사이렌",items:["경찰차가 쫓아오면 사이렌이 울린다. 가까울수록 크게 들리고, 따돌리면 작아지다 꺼진다. 소리 버튼으로 끌 수 있다.","펫 가게에서 서로 바뀌어 있던 말티즈와 비숑 그림을 바로잡고, 말티즈 얼굴이 잘리던 것을 고쳤다.","펫 32종을 모두 사람과 같은 크기의 네모 픽셀로 다시 만들었다. 도베르만은 조금 더 커졌다."]},
  {date:"2026-12-26",title:"펫 32종과 빨라진 차",items:[
   "차가 두 배 가까이 빨라졌다. 전에는 승용차가 달리기와 거의 같은 속도였다.",
   "차로 하는 길안내도 새로 만들었다. 먼 동네까지 길에서 멈추지 않고 간다.",
@@ -22617,9 +22638,9 @@ function trimMemory(aggressive){
   particles:particles.length,projectiles:projectiles.length};}
 setInterval(()=>trimMemory(false),6000);
 document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState==="hidden"){saveGame(false);trimMemory(true);}
+ if(document.visibilityState==="hidden"){sirenOff();saveGame(false);trimMemory(true);}
  else{last=performance.now();acc=0;hitstopT=0;/* 복귀 시 dt 폭발 방지 */}});
-addEventListener("pagehide",()=>saveGame(false));
+addEventListener("pagehide",()=>{sirenOff();saveGame(false);});
 addEventListener("beforeunload",()=>saveGame(false));
 
 /* ================= 타이틀 ================= */
@@ -22806,7 +22827,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-53";
+const BUILD="20261226-54";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -22856,6 +22877,7 @@ function loop(now){
  const paused=$("mapOverlay").style.display==="flex"||$("codex").style.display==="block"||$("destScr").style.display==="block"||
    $("demonPanel").style.display==="flex"||
    ($("uiPanel").style.display==="flex"&&!$("uiPanel").classList.contains("trialField")); /* 재판 선택 창은 필드를 멈추지 않는다 */
+ sirenTick(paused||mode!=="play");
  if(hitstopDelay>0)hitstopDelay-=dt;
  if(mode==="play"&&!paused&&hitstopT>0){hitstopT-=dt;acc=0;}
  else if(mode==="play"&&!paused){
