@@ -15226,7 +15226,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
  {date:"2026-12-26",title:"루시퍼 귀환",items:[
-  "떠났던 루시퍼가 돌아온다. 지금 계약한 악마가 있으면 찾아와서 다시 계약할지 묻는다.",
+  "떠났던 루시퍼가 돌아온다. 지금 계약한 악마가 있으면 찾아와서 다시 계약할지 묻는다. 새로 시작해도 루시퍼와 함께 시작한다.",
   "주먹이 조금 더 높은 곳에서 나간다."]},
  {date:"2026-12-26",title:"악마의 놀이",items:[
   "악마가 체력 대신 재미를 요구한다. 차 빼앗기, 차 터뜨리기, 경찰차 부수기, 찍은 사람 없애기 같은 사고를 치면 그 자리에서 계약한다. 마음에 안 들면 한 번 바꿀 수 있다.",
@@ -19706,13 +19706,16 @@ function startNewGame(){
  const ni=$("nameInput");
  playerName=ni?ni.value.trim().slice(0,12):"";
  resetWorld();indoorZoom=false;resize();
+ if(MY_GAME){ /* 내 게임은 루시퍼와 함께 시작한다 (공개용은 악마 없이) */
+  greaterContract="lucifer";greaterSeen.add("lucifer");
+  followers=[{d:devilById("lucifer"),x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];}
  bestHomeGranted=false;grantBestHome(true);
  /* 타이틀에서 고른 날씨 적용 */
  if(weatherMode!=="auto"){weather=weatherMode;
    weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
    $("weatherTxt").textContent=weatherLabel;}
  startPlay("🏰 <b>"+escHtml(displayName())+"</b>, 골든캐슬 앞에서 새로 시작한다!<br>"+
-   "Lv.20 · 💰 <b>500억 원</b> · 아직 계약한 악마 없음<br>"+
+   "Lv.20 · 💰 <b>500억 원</b> · "+(MY_GAME?"👑 <b>루시퍼</b>와 계약 중":"아직 계약한 악마 없음")+"<br>"+
    "👑 서울시장 한도윤과 AI 계약자 3명이 대놓고 성장 중 — 지도 👑·🟪 표시를 봐라. 능력은 써봐야 안다");
  setTimeout(()=>news("속보: 서울시장 한도윤이 대규모 개발 사업을 발표했습니다. 강남·명동·동대문에서는 악마 계약자들의 세력 다툼이 이어지고 있습니다."),3500);
  saveGame(true);
@@ -20004,7 +20007,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-27";
+const BUILD="20261226-28";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
