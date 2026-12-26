@@ -3093,7 +3093,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();inv={};inInterior=null;tvOn=false;window._ate=false;
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();inv={};inInterior=null;tvOn=false;window._ate=false;castleSeen={pent:false,car:false};
  wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
@@ -6725,6 +6725,7 @@ function parkedFitScale(c){ /* 주차칸 안에 차가 꽉 차거나 넘치지 �
  return 1;}
 function drawPngCar(c,imgs,beamD){
  const w=c.w,h=c.h;
+ if(!c.parked)c._fitScale=0; /* 몰고 나오면 원래 크기로 */
  const fit=c._fitScale||(c._fitScale=parkedFitScale(c));
  /* 방향에 맞는 PNG 파일 선택 (R=동 D=남 L=서 U=북), 남은 각도만 돌린다 */
  const pd=pngDir(c.angle),bestDiff=pd.diff;
@@ -8670,8 +8671,14 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
    player.money+=irand(1000,5000);checkQuests();}
  updateHUD();}
 function dropOrbs(x,y,n){for(let i=0;i<n;i++)orbs.push({x:x+rand(-26,26),y:y+rand(-16,16),t:rand(0,6)});}
+let castleSeen={pent:false,car:false}; /* 첫 목표: 펜트하우스·부가티를 직접 확인했는지 (저장된다) */
+function updateCastleSeen(){
+ if(objectiveIdx!==0||player.dead)return;
+ if(inInterior){if(inInterior.golden&&(inInterior.floor||1)>=9)castleSeen.pent=true;}
+ else if(!inStation&&cars.some(c=>c.owned&&(c===player.inCar||Math.hypot(c.x-player.x,c.y-player.y)<170)))castleSeen.car=true;
+ checkObjective();}
 const OBJECTIVES=[
- {txt:"<b>루시퍼</b>와 계약 중이다 — 평소엔 오라만, 소환하면 모습이 보인다. 골든캐슬 9층 펜트하우스와 부가티를 확인하라",done:()=>window._ate,reward:5000},
+ {txt:"<b>루시퍼</b>와 계약 중이다 — 평소엔 오라만, 소환하면 모습이 보인다. 골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
  {txt:"빙의 존재 <b>3명</b>의 빙의를 풀어라 (눈빛이 이상한 시민·동물을 찾아라)",done:()=>kills.demon>=3,reward:8000},
  {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
  {txt:"대놓고 돌아다니는 <b>악마 계약자</b>를 찾아 쓰러뜨려라 (계약자끼리는 서로 알아본다. 능력은 써봐야 안다)",done:()=>kills.contractor>=1,reward:15000},
@@ -8682,6 +8689,7 @@ const OBJECTIVES=[
 ];
 function checkObjective(){const o=OBJECTIVES[objectiveIdx];if(!o||!o.done())return;
  player.money+=o.reward;objectiveIdx++;
+ if(objectiveIdx===2)window._ate=false; /* '체력 회복' 목표는 차례가 온 뒤에 먹어야 완료된다 */
  toast("🎯 목표 완료! +"+o.reward.toLocaleString()+"원 · 경험치 +"+Math.round(o.reward/160));sCoin();
  gainExp(Math.round(o.reward/160));updateHUD();saveGame(false);}
 
@@ -9913,7 +9921,8 @@ function pickMapPoint(wx,wy){
    PROPERTIES.forEach(h=>consider(h.x,h.y,h.name));
    DESTINATIONS.forEach(d=>consider(d.x,d.y,d.name));
    const dest=player.inCar?nearestRoadPoint(cx,cy):{x:cx,y:cy};
-   mapPick={x:dest.x,y:dest.y,fare:0,dist:Math.hypot(dest.x-player.x,dest.y-player.y),
+   const me=mapSelfPos();
+   mapPick={x:dest.x,y:dest.y,fare:0,dist:Math.hypot(dest.x-me.x,dest.y-me.y),
      label:label||"찍은 위치"};
  }else if(mapMode.mode==="taxi"){
    const dp=nearestRoadPoint(clamp(wx,60,W-60),clamp(wy,80,H-60));
@@ -13203,6 +13212,8 @@ function render(){
  if(!inStation&&!inInterior&&(render.n=(render.n||0)+1)%6===0){drawMinimap();
    if($("mapOverlay").style.display==="flex")drawMinimap($("bigmap"));}
 }
+/* 지도에서의 내 위치: 실내·지하철역 안에서는 들어온 출입구 위치 */
+function mapSelfPos(){return inInterior?interiorReturn:inStation?surfaceReturn:player;}
 function drawMinimap(target){
  const m=target||$("minimap");if(!target&&m.style.display==="none")return;const c=m.getContext("2d");
  const k=m.width/180;c.setTransform(k,0,0,k,0,0);
@@ -13285,20 +13296,21 @@ function drawMinimap(target){
   c.fillStyle="#ffd60a";c.fillRect(h.x*sx-3,h.y*sy-1,6,5);
   c.beginPath();c.moveTo(h.x*sx-4,h.y*sy-1);c.lineTo(h.x*sx,h.y*sy-5.4);c.lineTo(h.x*sx+4,h.y*sy-1);
   c.closePath();c.fill();c.strokeStyle="#000";c.lineWidth=0.8;c.stroke();});
+ const me=mapSelfPos();
  const navPin=mapPick||(autoNav?{x:autoNav.x,y:autoNav.y}:null);
  if(navPin){ /* 목적지 핀과 경로선 */
   const mapPick=navPin;
   c.strokeStyle="rgba(255,214,10,.85)";c.lineWidth=1.6;c.setLineDash([4,3]);
-  c.beginPath();c.moveTo(player.x*sx,player.y*sy);c.lineTo(mapPick.x*sx,mapPick.y*sy);c.stroke();
+  c.beginPath();c.moveTo(me.x*sx,me.y*sy);c.lineTo(mapPick.x*sx,mapPick.y*sy);c.stroke();
   c.setLineDash([]);
   c.fillStyle="#ff4d6d";c.beginPath();c.arc(mapPick.x*sx,mapPick.y*sy-4,4.4,0,7);c.fill();
   c.beginPath();c.moveTo(mapPick.x*sx-3.4,mapPick.y*sy-1.6);
   c.lineTo(mapPick.x*sx+3.4,mapPick.y*sy-1.6);c.lineTo(mapPick.x*sx,mapPick.y*sy+4.6);
   c.closePath();c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke();
   c.fillStyle="#fff";c.beginPath();c.arc(mapPick.x*sx,mapPick.y*sy-4,1.7,0,7);c.fill();}
- c.fillStyle="#ffd60a";c.beginPath();c.arc(player.x*sx,player.y*sy,4.2,0,7);c.fill();
+ c.fillStyle="#ffd60a";c.beginPath();c.arc(me.x*sx,me.y*sy,4.2,0,7);c.fill();
  c.strokeStyle="#000";c.lineWidth=1.6;c.stroke();
- c.strokeStyle="rgba(255,255,255,.5)";c.strokeRect((cam.x-VW/ZOOM/2)*sx,(cam.y-VH/ZOOM/2)*sy,VW/ZOOM*sx,VH/ZOOM*sy);
+ if(me===player){c.strokeStyle="rgba(255,255,255,.5)";c.strokeRect((cam.x-VW/ZOOM/2)*sx,(cam.y-VH/ZOOM/2)*sy,VW/ZOOM*sx,VH/ZOOM*sy);}
 }
 /* ================= HUD ================= */
 function placeName(){
@@ -13458,7 +13470,7 @@ function updateHUD(){
 setInterval(()=>{
  $("clock").textContent=gameClockStr()+" · "+hourPhase().label;
  $("place").textContent=placeName();
- if(mode==="play")updateHUD();
+ if(mode==="play"){updateCastleSeen();updateHUD();}
 },500);
 /* ================= 날씨 (서울 실시간) ================= */
 async function fetchWeather(){
@@ -13494,8 +13506,18 @@ function physKey(e){const c=e.code||"";
  if(c==="ShiftLeft"||c==="ShiftRight")return"shift";
  if(c==="Space")return" ";
  return (e.key||"").toLowerCase();}
+/* 이름·주문 수량 같은 입력칸에 글자를 치는 중인가 — 이때는 게임 단축키를 쓰지 않는다 */
+function isTypingKey(e){const t=e.target;
+ return !!t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);}
 addEventListener("keydown",e=>{
- const k=physKey(e);keys[k]=true;keyReleased[k]=false;
+ const k=physKey(e);
+ if(e.isComposing||(isTypingKey(e)&&k!=="escape"))return;
+ if(jobShift&&$("jobQuit")){ /* 근무 중: 닫기 키는 ✕ 버튼처럼 정산하고 끝낸다. 다른 단축키는 막는다 */
+   if(["escape","i","b"].includes(k)&&!e.repeat)finishJobShift(false);
+   if([" ","tab","arrowup","arrowdown","arrowleft","arrowright"].includes(k)&&
+     !(e.target&&e.target.tagName==="BUTTON"))e.preventDefault();
+   return;}
+ keys[k]=true;keyReleased[k]=false;
  keyHold[k]=performance.now()+140; /* 톡 눌러도 한 걸음은 움직이되, 뗀 뒤 오래 끌지 않는다 */
  if(["arrowup","arrowdown","arrowleft","arrowright"," ","tab"].includes(k))e.preventDefault();
  if(k==="escape"){ /* 패널·지도 닫기 */
@@ -13782,6 +13804,12 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"입력칸 단축키 · 알바 · 저장 복원 · 지도 위치 수정",items:[
+  "이름·펫 이름·주식 수량을 입력할 때 스킬이나 악마 현현이 같이 나가던 것을 고쳤다. 띄어쓰기도 입력된다.",
+  "병원·소방서·군부대 안에서 저장하고 이어하면 그 건물 안에서 다시 시작한다.",
+  "알바 중 Esc를 누르면 ✕ 버튼처럼 정산하고 끝난다. 업무 중 한 번이라도 틀리면 완벽 보너스를 받지 못한다.",
+  "첫 목표는 펜트하우스와 부가티를 직접 확인해야 완료된다. 실내에서 지도를 열면 내 위치가 건물 자리에 표시된다.",
+  "주차칸에서 작아진 차가 몰고 나오면 원래 크기로 돌아온다. 한 번 실행한 뒤에는 인터넷 없이도 게임이 열린다."]},
  {date:"2026-12-26",title:"6번 캐릭터 목걸이·옷장 카드·타이틀 하단 여백 정리",items:[
   "6번(붉은 눈 남자) 8방향 미리보기 앞 3방향(서남·아래·남동)의 목걸이를 손봤다 — 턱까지 올라와 씨익 웃는 입처럼 보이던 검은 V자 목걸이 줄을 지우고, 목선 아래 쇄골 자리의 가는 목걸이와 십자가 펜던트로 다시 그렸다. 아래 방향 왼쪽 눈 아래 잡점과 남동 방향 소매의 흰 점 2개도 정리했다.",
   "옷장·옷가게 카드의 제목·설명·능력치 줄이 서로 겹쳐 보이던 것을 고쳤다 — 카드 높이와 줄 간격을 넉넉히 잡고 제목·설명은 두 줄, 능력치는 한 줄 말줄임으로 정리했다. 모바일 2열에서도 카드가 화면 밖으로 넘치지 않는다.",
@@ -16772,6 +16800,7 @@ function jobTaskFail(msg){
  toast("❌ "+msg,2600);s.idx++;nextJobTask();}
 function jobTaskDone(tip,perfect,msg){
  const s=jobShift;if(!s)return;
+ if(perfect&&s.mistakes>s.taskMistakes){perfect=false;tip=Math.min(tip||0,200);} /* 한 번이라도 틀리면 완벽이 아니다 */
  s.done++;if(perfect)s.perfect++;
  const fatigueMul=jobFatigue>80?0.5:jobFatigue>55?0.75:1;
  const t=Math.round((tip||0)*fatigueMul);s.tips+=t;
@@ -16801,6 +16830,7 @@ function startJobTimer(sec,onTimeout){
 function nextJobTask(){
  const s=jobShift;if(!s)return;
  clearInterval(jobTimer);
+ s.taskMistakes=s.mistakes; /* 이 업무에서 틀렸는지 비교할 기준 */
  if(s.idx>=8){finishJobShift(true);return;}
  const d=JOB_DEFS[s.id];
  let type=d.pattern[s.idx%d.pattern.length];
@@ -17972,7 +18002,7 @@ function saveGame(show){
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
   wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},
   ...jobsStocksSaveData(),
-  kills,destroyCount,objectiveIdx,ate:!!window._ate,rivals:rivalSaveData(),
+  kills,destroyCount,objectiveIdx,ate:!!window._ate,castleSeen,rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
   circles:CIRCLES.map(cl=>cl.d.no),
   demonNextAt,demonSeen,
@@ -18163,6 +18193,7 @@ function applySave(d){
  processRespawns();
  objectiveIdx=clamp(d.objectiveIdx|0,0,OBJECTIVES.length-1);
  window._ate=!!d.ate;
+ castleSeen={pent:!!(d.castleSeen&&d.castleSeen.pent),car:!!(d.castleSeen&&d.castleSeen.car)};
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
    CIRCLES.forEach((cl,i)=>cl.d=DEMONS[d.circles[i]-1]);
@@ -18185,7 +18216,7 @@ function applySave(d){
    {x:clamp(d.interiorReturn.x,40,W-40),y:clamp(d.interiorReturn.y,60,H-30)}:{x:1300,y:1400};
  /* 위치 복원: 실내 > 역 > 감옥 > 거리 */
  const px0=num(pl.x,40,W-40,1300),py0=num(pl.y,60,H-30,1400);
- if(d.inInterior&&["home","shop","food","conv","lobby","police"].includes(d.inInterior.kind)&&
+ if(d.inInterior&&["home","shop","food","conv","lobby","police","hospital","fire","army"].includes(d.inInterior.kind)&&
     (d.inInterior.kind!=="home"||ownedHomes.has(d.inInterior.homeId))){
    enterInterior({kind:d.inInterior.kind,
      name:d.inInterior.homeId==="home8"?"골든캐슬":String(d.inInterior.name||"실내"),
@@ -18568,9 +18599,7 @@ $("btnExitCar").onclick=()=>exitCar();
  $("btnFire").addEventListener("click",fireBtn);} /* 어느 입력으로 눌러도 포탄이 나간다 */
 refreshSaveBox();
 /* ================= 홈 화면 추가 (PWA) =================
-   manifest+아이콘+standalone 표시는 준비돼 있지만, 서비스워커 파일이
-   assets/ 아래에 있어 페이지 전체(루트)를 제어한다는 보장이 없다.
-   그래서 "앱 설치/오프라인"을 약속하지 않고, 실제로 되는 것만 안내한다:
+   오프라인에서는 한 번이라도 불러온 그림만 나오므로 완전한 오프라인은 약속하지 않는다:
    브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 전체화면 실행.
    Muse 앱 안 iframe에서는 설치 프롬프트가 뜨지 않는다. */
 let deferredInstall=null;
@@ -18598,22 +18627,24 @@ function installGuide(){
     "3. <b>홈 화면에 추가</b> (또는 앱 설치)를 누른다<br>"+
     "4. 홈 화면의 <b>캐슬</b> 아이콘으로 실행한다")+
   "<br><br>추가하면 <b>아이콘으로 바로 전체화면 실행</b>된다. "+
-  "다만 오프라인 실행은 보장되지 않아 인터넷이 필요할 수 있고, "+
+  "한 번 실행한 뒤에는 인터넷 없이도 열리지만 처음 보는 그림은 안 나올 수 있고, "+
   "<b>저장은 그 브라우저 기준</b>이라 Muse 앱 안에서 하던 저장과 다를 수 있다. "+
   "한쪽에서만 이어서 하는 게 안전하다.</div>"+
   "<button class='bigBtn' onclick='closePanel()'>닫기</button>");}
 $("installBtn").onclick=installGuide;
 $("btnInstall").onclick=()=>{installGuide();$("topBtns").classList.remove("open");};
 if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const n=$("installNote");if(n)n.style.display="none";} /* 변경 내역 버튼은 홈 화면 실행에서도 남긴다 */
-/* 캐시 보조: scope 확장이 허용되는 환경이면 루트까지, 아니면 assets 범위만.
-   어느 쪽이든 위 안내 문구는 오프라인을 약속하지 않는다. */
+/* 오프라인 캐시: sw.js가 게임 폴더에 있어 페이지 전체를 담당한다.
+   첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 if("serviceWorker" in navigator){
- /* 기본 범위(assets/)로만 등록한다 — scope "./"는 GitHub Pages에서 거부돼 콘솔 오류가 난다 */
- navigator.serviceWorker.register("assets/sw.js").catch(()=>{});
- /* 옛 배포의 범위(./demon/sw.js) 서비스워커가 남아 있으면 해제한다 */
+ navigator.serviceWorker.register("sw.js").catch(()=>{});
+ navigator.serviceWorker.ready.then(reg=>{setTimeout(()=>{
+  const urls=performance.getEntriesByType("resource").map(r=>r.name).filter(u=>u.startsWith(reg.scope));
+  if(reg.active)reg.active.postMessage({type:"cache",urls:urls});},8000);}).catch(()=>{});
+ /* assets/ 범위로 등록됐던 옛 서비스워커는 해제한다 */
  if(navigator.serviceWorker.getRegistrations){
   navigator.serviceWorker.getRegistrations().then(rs=>{rs.forEach(r=>{
-    try{if(r.active&&/\/demon\/sw\.js$/.test(r.active.scriptURL))r.unregister();}catch(e){}});}).catch(()=>{});}}
+    if(/\/demon\/assets\/$/.test(r.scope))r.unregister();});}).catch(()=>{});}}
 /* 저장이 브라우저 정리로 지워지지 않게 영속 저장 요청 */
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 /* ================= 루프 ================= */

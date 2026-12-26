@@ -1,24 +1,22 @@
-/* 72악마 계약 게임 오프라인 캐시.
-   주의: 이 파일은 assets/ 아래에 있어 기본 scope가 assets/다.
-   서버가 Service-Worker-Allowed 헤더를 주면 페이지 전체(scope ./)를
-   제어해 오프라인 실행까지 되지만, 아니면 자산 캐시만 돕는다. */
-const CACHE = "castle-cache-v13-20261226polish"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+/* 캐슬 Castle 오프라인 캐시.
+   게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
+const CACHE = "castle-cache-v14-20261226fix"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
-  "../",
-  "../index.html",
-  "manifest.webmanifest",
-  "icon-192.png",
-  "icon-512.png",
-  "icon-180.png",
-  "castle-lineup-20261226v6.png",
-  "hero6-base-20261226v6.png",
-  "hero6-front-sheet-20261226v6.png",
-  "hero6-preview-sheet-v7.png",
-  "hero1-base-20261226v6.png",
-  "hero1-front-sheet-20261226v6.png",
-  "vehicles-sheet.png",
-  "lucifer-dir-sheet.png",
-  "fonts/fonts.css"
+  "./",
+  "index.html",
+  "assets/manifest.webmanifest",
+  "assets/icon-192.png",
+  "assets/icon-512.png",
+  "assets/icon-180.png",
+  "assets/castle-lineup-20261226v6.png",
+  "assets/hero6-base-20261226v6.png",
+  "assets/hero6-front-sheet-20261226v6.png",
+  "assets/hero6-preview-sheet-v7.png",
+  "assets/hero1-base-20261226v6.png",
+  "assets/hero1-front-sheet-20261226v6.png",
+  "assets/vehicles-sheet.png",
+  "assets/lucifer-dir-sheet.png",
+  "assets/fonts/fonts.css"
 ];
 
 self.addEventListener("install", (e) => {
@@ -56,5 +54,15 @@ self.addEventListener("fetch", (e) => {
       const isPage = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
       return isPage ? net.then((r) => r || hit) : (hit || net);
     })
+  );
+});
+
+/* 서비스워커가 켜지기 전에 페이지가 이미 받은 파일도 저장한다 */
+self.addEventListener("message", (e) => {
+  if (!e.data || e.data.type !== "cache" || !Array.isArray(e.data.urls)) return;
+  const urls = e.data.urls.filter((u) => typeof u === "string" && u.startsWith(self.registration.scope));
+  e.waitUntil(
+    caches.open(CACHE).then((c) => Promise.all(urls.map((u) =>
+      c.match(u).then((hit) => hit || c.add(u)).catch(() => {}))))
   );
 });

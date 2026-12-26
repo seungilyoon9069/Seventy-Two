@@ -25,4 +25,5 @@ Muse.ai 원본 **`캐슬 Castle`** (castle build 2026-12-26)을 그대로 옮긴
 
 ## 폴더
 - `index.html` — 게임 본체
-- `assets/` — 캐릭터·NPC·72악마·차량 스프라이트시트, 아이콘, `manifest.webmanifest`, `sw.js`, `fonts/`
+- `assets/` — 캐릭터·NPC·72악마·차량 스프라이트시트, 아이콘, `manifest.webmanifest`, `fonts/`
+- `sw.js` — 오프라인 캐시 (페이지 전체를 담당해야 하므로 `assets/`가 아닌 여기에 둔다)
