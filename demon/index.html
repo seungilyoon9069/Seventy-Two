@@ -13272,14 +13272,7 @@ function drawPet(){
    ctx.drawImage(PET_IMG,frame*FW,sector*FH,FW,FH,-FW/2,-FH+2,FW,FH);
    ctx.restore();
  }
- /* 이름표 */
- if(dist(pet,player)<340||!pet.follow){
-   const label="🐕 "+petName()+" "+petHearts().slice(0,10);
-   ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
-   const tw=ctx.measureText(label).width;
-   px(ctx,x-tw/2-7,y-84,tw+14,20,"rgba(10,14,30,.78)");
-   px(ctx,x-tw/2-7,y-84,tw+14,3,"#c22f3d");
-   ctx.fillStyle="#fff";ctx.fillText(label,x,y-69);}
+ /* 이름표는 그리지 않는다: 주인공 얼굴을 가린다. 이름과 하트는 펫 창에서 본다 */
 }
 
 /* ================= 악마 소환·오라 =================
@@ -14443,6 +14436,7 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"강아지 이름표 정리",items:["얼굴을 가리던 강아지 머리 위 이름표를 없앴다. 이름과 친밀도는 펫 메뉴에서 볼 수 있다."]},
  {date:"2026-12-26",title:"새 법정",items:["재판이 새로 그린 법정에서 열린다. 판사석에는 판사가, 양쪽 책상에는 검사와 나, 내 변호사가 서고 방청석은 시민들로 가득하다."]},
  {date:"2026-12-26",title:"루시퍼 8방향 새 그림",items:["루시퍼가 앞·옆·뒤·대각선 여덟 방향 모두 새로 그린 모습으로 걷는다.","오른쪽을 볼 때 이마가 비어 보이던 문제를 고쳤다."]},
  {date:"2026-12-26",title:"거리를 걷는 판사·검사·변호사",items:[
@@ -19318,7 +19312,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-11";
+const BUILD="20261226-12";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
