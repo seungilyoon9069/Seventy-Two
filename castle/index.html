@@ -313,6 +313,8 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
 #elevBtns button.on{background:#ffd60a;color:#111;border-color:#fff}
 #elevBtns button.cancel{background:rgba(90,30,40,.95)}
 #uiPanel{position:absolute;inset:0;z-index:31;display:none;background:linear-gradient(180deg,rgba(5,6,16,.18) 34%,rgba(5,6,16,.66));align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-start}
+#uiPanel.trialField #uiCard{pointer-events:auto;width:min(560px,94vw);max-height:48dvh;margin-left:auto}
 #uiCard{position:relative;width:min(880px,98vw);max-height:90dvh;overflow-y:auto;background:linear-gradient(180deg,rgba(40,42,56,.97),rgba(17,18,27,.98));border:2px solid #d8dce8;box-shadow:0 0 0 2px #0c0d13,0 14px 44px rgba(0,0,0,.62);padding:20px 20px 14px;text-align:left;border-radius:4px}
 /* 닫기는 우상단 X 하나만 — 하단 사기 버튼과 위치가 겹치지 않게 분리 */
 .panelX{position:sticky;top:0;float:right;margin:-8px -8px 4px 10px;z-index:40;width:52px;height:52px;background:rgba(90,30,40,.95);color:#fff;border:2px solid #d8dce8;border-radius:4px;font-size:22px;font-weight:bold;line-height:1}
@@ -4296,7 +4298,8 @@ function trimDemonSprites(spr){
    날개·꼬리는 작게 젓는다. 프레임은 처음 보일 때 한 장씩 만들어 끊기지 않게 한다 */
 function greatSprite(d,blocksH,dirs){
   const A=GREAT_ART[d.key],bodyB=blocksH*50/A.blocks,PAD=3*LUC_HI,w=Math.round(bodyB*0.825);
-  const W2=Math.max(w,Math.ceil(blocksH*A.cw/A.ch/2)*2)+PAD*2,H2=blocksH+PAD*2,dy0=blocksH-bodyB; /* dy0: 모자·뿔 자리 */
+  /* 루시퍼는 키 50블록(2.5등신)에 전체 폭 1.05배로 날개만 접는다. 얼굴·몸통은 눌리지 않는다 */
+  const W2=(d.key==="lucifer"?Math.ceil(blocksH*1.05/2)*2:Math.max(w,Math.ceil(blocksH*A.cw/A.ch/2)*2))+PAD*2,H2=blocksH+PAD*2,dy0=blocksH-bodyB; /* dy0: 모자·뿔 자리 */
   const sc=bodyB/50,cx0=W2/2,halfW=(w+PAD*2)/2; /* 날개·팔·다리 구간은 몸 크기 기준 */
   /* 방향별 포즈를 같은 캔버스·같은 키(50블록 기준)로 굳힌다.
      옆모습은 좁고 정면은 넓은 원래 너비 그대로라 방향이 바로 읽힌다 */
@@ -4304,7 +4307,24 @@ function greatSprite(d,blocksH,dirs){
    const dw=Math.max(8,Math.round(blocksH*dim.width/dim.height));
    const cv3=document.createElement("canvas");cv3.width=W2;cv3.height=H2;
    const c3=cv3.getContext("2d");c3.imageSmoothingEnabled=false;c3.imageSmoothingQuality="high";
-   c3.drawImage(dim,Math.round((W2-dw)/2),PAD,dw,blocksH);
+   if(d.key!=="lucifer"){
+     c3.drawImage(dim,Math.round((W2-dw)/2),PAD,dw,blocksH);
+   }else{
+     /* 8방향 모두 같은 방식: 가운데 얼굴·몸통 구간은 원본 좌표 그대로,
+        바깥 날개 구간만 안쪽으로 접어 옆으로 넓적해 보이지 않게 한다 */
+     const tmp=document.createElement("canvas");tmp.width=dw;tmp.height=blocksH;
+     const tc=tmp.getContext("2d");tc.imageSmoothingEnabled=false;
+     tc.drawImage(dim,0,0,dw,blocksH);
+     let sd;try{sd=tc.getImageData(0,0,dw,blocksH).data;}catch(e){return [];}
+     const out=c3.createImageData(W2,H2),od=out.data,cx=W2/2,half=Math.max(1,W2/2-PAD);
+     for(let y=0;y<blocksH;y++)for(let x=0;x<W2;x++){
+       const u=(x-cx)/half,au=Math.abs(u);if(au>1)continue;
+       const su=Math.sign(u)*(au<=0.42?au:0.42+(au-0.42)*1.9);
+       const sx=Math.round(dw/2+su*dw/2);if(sx<0||sx>=dw)continue;
+       const so=(y*dw+sx)*4,o=((y+PAD)*W2+x)*4;
+       od[o]=sd[so];od[o+1]=sd[so+1];od[o+2]=sd[so+2];od[o+3]=sd[so+3];}
+     c3.putImageData(out,0,0);
+   }
    let dat;try{dat=c3.getImageData(0,0,W2,H2);}catch(e){return [];}
    const dd3=dat.data;
    for(let i=0;i<dd3.length;i+=4){const al=dd3[i+3];
@@ -5901,10 +5921,10 @@ function drawAccessory(e,x,y,face){
  }
  ctx.restore();}
 function drawCitizenLife(c){
- const seated=c.act&&c.act.type==="bench"&&c.act.phase==="do";
+ const seated=(c.act&&c.act.type==="bench"&&c.act.phase==="do")||!!c.courtSit;
  const nod=c.nodT>0?Math.abs(Math.sin(timeNow*7))*3:0;
  const dy=seated?0:nod;
- if(seated)drawSitting(c,NPC_SHEETS[c.sprite],c.x,c.y+18,Math.PI/2,1,c.hurtT);
+ if(seated)drawSitting(c,NPC_SHEETS[c.sprite],c.x,c.y+18,c.courtSit?c.courtSit.face:Math.PI/2,1,c.hurtT);
  else{drawHuman(c,c.x,c.y+dy,c.face,c.walk,Math.hypot(c.vx,c.vy)>8,0,c.hurtT);
    drawAccessory(c,c.x,c.y+dy,c.face);}
  const dir=entDir(c,c.face),fx=dirFlip(dir)?-1:1;
@@ -7908,7 +7928,7 @@ function collide(e,r){
  if(timeNow-_propSolidsT>0.5){_propSolidsT=timeNow;
    _propSolids=PROPS.filter(p=>!p.dead).map(p=>({x:p.x,y:p.y,w:p.w,h:p.h}));}
  const solids=staticSolids();
- if(player.jailed&&e===player){ /* 감옥 안: 벽이 살아있으면 못 나감 */
+ if(player.jailed&&e===player&&!trial){ /* 유치장 안: 벽이 살아있으면 못 나감. 재판은 일반 필드에서 열린다 */
    const wall=jailWall();
    e.x=clamp(e.x,JAIL.x+24,JAIL.x+JAIL.w-24);
    e.y=clamp(e.y,JAIL.y+30,wall&&!wall.dead?JAIL.y+JAIL.h-44:H-30);
@@ -8040,6 +8060,26 @@ function courtBindWhy(){
  return"";}
 function courtTargets(t){ /* 변호사는 데려왔을 때만 법정에 있다 */
  return Object.keys(COURT_ROLES).filter(id=>(id!=="lawyer"||t.lawyer==="pro"||t.lawyer==="top")&&citizens.some(c=>c.npcId===courtNpc(t,id)&&!c.dead));}
+/* 재판은 별도 그림 화면이 아니라 일반 필드에서 앉아서 진행한다.
+   판사·검사·변호사·플레이어를 같은 자리에 앉히고, 선택 창이 떠 있어도
+   게임은 멈추지 않아 이동·공격·스킬을 프리하게 쓸 수 있다. */
+const COURT_FIELD={judge:[2005,1160,Math.PI/2],prosecutor:[1885,1310,Math.PI/4],
+ lawyer:[2125,1310,Math.PI*3/4],player:[2125,1415,-Math.PI/2]};
+function seatCourtNpc(t,id){
+ const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
+ const q=COURT_FIELD[id];c.x=q[0];c.y=q[1];c.vx=c.vy=0;c.face=q[2];
+ c.act=null;c.chatWith=null;c.path=null;c.needPath=false;c.wait=999;
+ c.courtSit={face:q[2]};c.sit={face:q[2]};}
+function stageCourtField(t){
+ seatCourtNpc(t,"judge");seatCourtNpc(t,"prosecutor");
+ if(t.lawyer&&t.lawyer!=="none")seatCourtNpc(t,"lawyer");
+ if(!t.fieldStaged){t.fieldStaged=true;
+   const q=COURT_FIELD.player;player.x=q[0];player.y=q[1];player.vx=player.vy=0;player.pose=null;
+   sitPose(q[0],q[1],q[2],q[0],q[1]+42,"피고인석에 앉았다");
+   followers.forEach((fo,i)=>{fo.x=player.x-46-i*36;fo.y=player.y+34;fo.trail=null;});
+   cam.x=player.x;cam.y=player.y-70;}}
+function clearCourtField(){
+ citizens.forEach(c=>{if(c.courtSit){c.courtSit=null;c.sit=null;c.wait=rand(0.5,2);c.needPath=true;}});}
 function courtBtns(t){ /* 재판 화면마다 아래에 붙는 악마의 선택 */
  let h="";
  if(thrallIn("judge")&&!thrallJob)h+='<button class="dBtn gold" data-nk="5" id="trRig"><b>5</b> 👑 판사에게 무죄를 명령한다 <small>들킬 위험 '+
@@ -8081,6 +8121,7 @@ const TRIAL_QS=[
  ["🕴 검사","악마의 힘을 썼다는 소문이 있습니다.",[["증거가 있다면 이 자리에서 보여주십시오",2],["악마 같은 건 모릅니다",1],["보여드릴까요?",0]]],
  ["🧑‍⚖️ 판사","마지막으로 할 말이 있습니까?",[["사회에 봉사하며 갚을 기회를 주십시오",2],["선처를 바랍니다",1],["빨리 끝내시죠",0]]]];
 function releaseFromJail(){
+ clearCourtField();
  player.jailed=false;sentenceT=0;trial=null;
  player.x=2020;player.y=1830;player.vx=player.vy=0;player.face=Math.PI/2;
  followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;});
@@ -8147,9 +8188,10 @@ function drawCourt(){
  front(1106,392,142,330);
  if(wait&&!drawCourt.w)drawCourt.w=setTimeout(()=>{drawCourt.w=0;if($("courtCv"))drawCourt();},250);}
 function trialPanel(html){
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+
-  '<canvas id="courtCv" width="1500" height="980" style="width:100%;max-width:520px;display:block;margin:0 auto 10px;border:2px solid #0c0d13"></canvas>'+html);
- $("uiClose").onclick=closePanel;drawCourt();}
+ if(trial)stageCourtField(trial);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+html);
+ $("uiPanel").classList.add("trialField");
+ $("uiClose").onclick=closePanel;}
 function openTrial(){
  const t=trial;if(!t||!player.jailed)return;t.openT=0;
  if(!t.lawyer){
@@ -8195,7 +8237,7 @@ function finishTrial(){
    title="⛓ 징역 "+sentenceT+"초";
    body=(v>=2?"벌금을 낼 돈이 없어 형을 산다. ":"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 청소를 하거나 잠을 자면 형기가 빨리 끝난다.";}
  trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
- $("trOk").onclick=closePanel;
+ $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
  news("속보: 광화문 사건 피고인에게 "+title.replace(/^\S+ /,"")+" 판결이 내려졌습니다.");updateHUD();saveGame(true);}
 function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간다 */
@@ -8225,7 +8267,8 @@ const PRISON_WALLS=[ /* x0,y0,x1,y1 */
  [1112,280,1440,446],[1112,498,1440,662],[1112,714,1440,938],[1520,280,1852,446],                 /* 식탁 */
  [1614,600,1940,712],[1722,470,1940,600],[1508,785,1616,938],[1620,770,1806,938],[1862,800,1940,938], /* 주방·상자·냉장고·화분 */
  [1906,0,2000,938],[485,800,556,938],[612,858,682,938],[684,830,806,938],[492,896,886,938],[1108,896,2000,938],[804,840,884,938]];
-const prisonDoor=()=>PROPS.find(p=>p.prison);
+const prisonDoor=()=>PROPS.find(p=>p.prison&&!p.cell);
+const prisonCellDoor=()=>PROPS.find(p=>p.prison&&p.cell);
 const jailWall=()=>player.prison?prisonDoor():PROPS.find(p=>p.type==="jailwall"&&!p.prison);
 function pushOut(e,r,s){ /* s: 월드 좌표 사각형 */
  const nx=clamp(e.x,s.x,s.x+s.w),ny=clamp(e.y,s.y,s.y+s.h),dx=e.x-nx,dy=e.y-ny,d2=dx*dx+dy*dy;
@@ -8238,6 +8281,7 @@ function collidePrison(e,r){
  if(e===player&&player.prisonSleep)return;
  _prisonSolids.forEach(s=>pushOut(e,r,s));
  const d=prisonDoor();if(d&&!d.dead)pushOut(e,r,d);
+ const cd=prisonCellDoor();if(cd&&!cd.dead)pushOut(e,r,cd); /* 형량 중에는 감방 안에 갇힌다 */
  e.x=clamp(e.x,PRISON.x+40,PRISON.x+PRISON.w-40);e.y=clamp(e.y,PRISON.y+60,PRISON.y+PRISON.h);
  if(e===player&&d&&d.dead&&player.jailed&&e.y>prY(850)){
    player.jailed=false;leavePrison();extraSentence+=25;sentenceT=0;
@@ -8256,9 +8300,11 @@ const PRISON_FOLK=[
  {s:"pol0",cop:true,p:[[815,172]],say:"보석금은 이 책상에서 받는다."}];
 let prisonFolk=[];
 function enterPrison(quiet){
+ clearCourtField();
  if(jailGuard&&!isThrall(jailGuard))police=police.filter(q=>q!==jailGuard);
  jailGuard=null;player.prison=true;player.jailed=true;player.prisonSleep=false;
  const d=prisonDoor();d.dead=false;d.hp=d.maxhp;d._bell=false;
+ const cd=prisonCellDoor();if(cd){cd.dead=false;cd.hp=cd.maxhp;cd.shake=0;}
  prisonFolk=PRISON_FOLK.map((f,i)=>({f,sprite:f.s,x:prX(f.p[0][0]),y:prY(f.p[0][1]),i:1%f.p.length,face:Math.PI/2,walk:i,vx:0,vy:0,wait:i*0.7,hurtT:0}));
  if(!quiet){player.x=prX(290);player.y=prY(432);player.vx=player.vy=0;player.face=Math.PI/2;
    followers.forEach((fo,i)=>{fo.x=player.x-34-i*30;fo.y=player.y+8;fo.trail=null;});}
@@ -8303,11 +8349,18 @@ function prisonInteract(){
    if(prisonMealT>0)return;prisonMealT=30;player.hp=Math.min(player.maxhp,player.hp+player.maxhp*0.5);window._ate=true;floater(player.x,player.y-92,"🍲 체력 회복","#4ade80");beep(520,.1,"triangle",.05);updateHUD();});
  const n=prisonFolk.filter(q=>dist(q,player)<66).sort((a,b)=>dist(a,player)-dist(b,player))[0];
  if(n)return{label:"E "+(n.f.cop?"교도관":"수감자")+"에게 말 걸기",x:n.x,y:n.y,fn:()=>toast((n.f.cop?"👮 교도관":"🧑 수감자")+": “"+n.f.say+"”",4200)};
+ if(near(492,410,86)&&prisonCellDoor()&&!prisonCellDoor().dead)return at(492,410,"🔒 감방문 — 형량 중에는 갇혀 있다. 공격해서 부수면 감방 밖으로 나갈 수 있다",()=>toast("🔒 감방문이다. 계속 공격하면 부술 수 있다",3000));
  if(near(997,745,100)&&!prisonDoor().dead)return at(997,790,"🔒 감옥 정문 — 부수거나 교도관을 정신지배하면 열린다",()=>toast("🔒 두꺼운 정문이다. 계속 공격하면 부술 수 있다",3000));
  return null;}
 function drawPrison(){
  const vx=cam.x-VW/ZOOM/2-60,vy=cam.y-VH/ZOOM/2-60;px(ctx,vx,vy,VW/ZOOM+120,VH/ZOOM+120,"#14131a");
  drawPixelRoom("assets/prison-v2.webp",PRISON.x,PRISON.y,PRISON.w,PRISON.h);
+ const cd=prisonCellDoor();
+ if(cd&&!cd.dead){ /* 감방문 창살: 부수기 전에는 나갈 수 없다 */
+   px(ctx,cd.x,cd.y,cd.w,cd.h,"rgba(18,18,24,.72)");
+   for(let y=cd.y+4;y<cd.y+cd.h;y+=13)px(ctx,cd.x+3,y,cd.w-6,4,"#3a3a44");
+   for(let x=cd.x+4;x<cd.x+cd.w;x+=9)px(ctx,x,cd.y+3,3.4,cd.h-6,"#55555f");
+   hpBar(cd.x+cd.w/2,cd.y-10,cd.hp/cd.maxhp,74,"#ffb020");}
  const d=prisonDoor();
  if(d&&d.dead){px(ctx,d.x+6,d.y,d.w-12,d.h+12,"#0b0a10");
    [[10,96],[60,108],[120,92],[140,110]].forEach(q=>px(ctx,d.x+q[0],d.y+q[1],26,7,"#6b3a22"));}}
@@ -8322,6 +8375,7 @@ function drawPrisonSleeper(){ /* 베개 위 머리만 보이고 몸은 이불 �
  ctx.imageSmoothingEnabled=true;ctx.drawImage(f.fr,0,0,f.fr.width,f.fr.height*0.43,player.x-w/2,player.y-h*0.43+b*0.6,w,h*0.43);
  px(ctx,player.x-30,player.y-3+b,60,9,"#8f9b80");ctx.imageSmoothingEnabled=false;}
 PROPS.push({x:prX(885),y:prY(770),w:225*PRISON.k,h:160*PRISON.k,type:"jailwall",prison:true,name:"감옥 정문",hp:2400,maxhp:2400,dead:false,shake:0});
+PROPS.push({x:prX(478),y:prY(345),w:28*PRISON.k,h:130*PRISON.k,type:"jailwall",prison:true,cell:true,name:"감방문",hp:900,maxhp:900,dead:false,shake:0});
 /* ---- 유치장 간수: 지배하면 걸어와 문을 열어 준다 ---- */
 let jailGuard=null;
 function tickJailGuard(dt){ /* 매 프레임: 갇혀 있으면 간수를 세우고, 나가면 평범한 경찰로 돌려보낸다 */
@@ -9953,7 +10007,7 @@ let atkCool=0,skillCool=0;
 function playerAttack(){
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<(ATK_PHASES[player.combo]||ATK_PHASES[0]).rec))return; /* 회수 구간에서 다음 타로 연결 */
- if(player.pose){standUp();return;}
+ if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;else{standUp();return;}}
  const _aim=aimTarget();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
  player.combo=(player.comboT>0?(player.combo+1)%3:0);player.comboT=0.9;
  const _P=ATK_PHASES[player.combo];
@@ -10426,7 +10480,8 @@ function playerSkill(slot,aimOverride){
    const now=performance.now();
    if(now-(playerSkill._failT||0)>650){playerSkill._failT=now;
      floater(player.x,player.y-104,msg.replace(/<[^>]+>/g,""),"#ffd9d9");}};
- if(player.pose){standUp();fail("일어나서 써라");return;}
+ if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;
+   else{standUp();fail("일어나서 써라");return;}}
  if(player.inCar){fail(player.inCar.kind==="tank"
    ?"🛡 탱크 안에서는 악마 스킬 대신 "+(isTouch()?"💥 포격 버튼":"클릭/Space/F")+"으로 포격해라"
    :"🚗 차 안에서는 악마 스킬을 쓸 수 없다 — 내려서 써라");return;}
@@ -12940,6 +12995,8 @@ function update(dt){
          else damageEntity(t,9,c.face,kindOfEnt(t),false,c);}}
      if(c.counterT<=0||dist(c,t)>900){c.counterTarget=null;c.needPath=true;c.wait=rand(1,3);}
      c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);return;}
+   if(c.courtSit&&trial&&c.panic<=0&&c.fearT<=0){c.vx=c.vy=0;c.face=c.courtSit.face;c.sit={face:c.courtSit.face};return;}
+   if(c.courtSit&&(c.panic>0||c.fearT>0||!trial)){c.courtSit=null;c.sit=null;c.needPath=true;}
    if(pd>1500&&c.panic<=0&&!c.npcId&&!c._enemyOfPlayer){ /* 먼 시민은 쉬고, 화면 밖 가까운 곳으로 옮겨 밀도 유지. 단 적으로 기억된 시민은 그 자리 그대로 둔다 */
      c._farT=(c._farT||0)+dt;c.vx=c.vy=0;
      if(c._farT>2.2){c._farT=0;
@@ -15111,7 +15168,7 @@ function updateHUD(){
  $("expTxt").textContent="Lv."+player.level+" 경험치 "+Math.floor(player.exp)+"/"+(player.level*60);
  const sEl=$("sentence");
  if(player.jailed&&sentenceT>0){sEl.style.display="block";
-   const sTxt=trial?"⚖️ 유치장 · <b>재판을 기다리는 중</b><br><span style='color:#b9bee8'>재판 결과에 따라 풀려나거나 형을 산다</span>":"⛓ "+(player.prison?"감옥":"유치장")+" · 남은 형량 <b>"+Math.ceil(sentenceT)+"초</b> / "+sentenceTotal+"초<br><span style='color:#b9bee8'>형량을 채우면 석방 · 보석금이나 탈옥도 가능"+(followers.length&&[1,2].some(i=>/^(charm|mindcontrol)$/.test(demonSkillType(followers[0].d,i)))?"<br>🧠 정신지배를 쓰면 간수가 문을 열어 준다":"")+"</span>";
+   const sTxt=trial?"⚖️ 법정 · <b>재판 중</b><br><span style='color:#b9bee8'>앉아서 답하거나, 일어나 프리하게 공격할 수 있다</span>":"⛓ "+(player.prison?"감옥":"유치장")+" · 남은 형량 <b>"+Math.ceil(sentenceT)+"초</b> / "+sentenceTotal+"초<br><span style='color:#b9bee8'>형량을 채우면 석방 · 보석금이나 탈옥도 가능"+(followers.length&&[1,2].some(i=>/^(charm|mindcontrol)$/.test(demonSkillType(followers[0].d,i)))?"<br>🧠 정신지배를 쓰면 간수가 문을 열어 준다":"")+"</span>";
    if(sEl._last!==sTxt){sEl._last=sTxt;sEl.innerHTML=sTxt;}}
  else sEl.style.display="none";
  const mTxt=innerWidth<760
@@ -15598,11 +15655,15 @@ function useItem(name){
  if(d.exp)gainExp(d.exp);
  checkQuests();checkObjective();updateHUD();saveGame(false);openInventory();
 }
-function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비운다 */
+function openPanel(html){closePanel();$("uiPanel").classList.remove("trialField"); /* 옛 패널 캔버스·그림부터 비운다 */
  $("uiCard").classList.remove("clothMode");
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"루시퍼·감옥·재판 수정",items:[
+  "루시퍼가 옆으로 넓적하지 않게 2.5등신으로 날개만 접었다. 여덟 방향 모두 얼굴은 그대로다.",
+  "형량 중에는 감방 안에 갇힌다. 감방문을 부수면 감방 밖으로 나갈 수 있다.",
+  "재판은 일반 필드에서 앉아서 진행되고, 재판 중에도 일어나 프리하게 공격할 수 있다."]},
  {date:"2026-12-26",title:"캐슬 Castle 공개",items:["서울 오픈월드에서 72악마와 계약하며 살아가는 게임이 열렸다."]}
 ];
 function openChangelog(){
@@ -15614,7 +15675,7 @@ function openChangelog(){
    e.items.map(t=>'<li>'+t+'</li>').join("")+'</ul></div>').join("")+
   '<button class="dBtn" id="uiClose2">닫기</button>');
  $("uiClose").onclick=closePanel;$("uiClose2").onclick=closePanel;}
-function closePanel(){$("uiPanel").style.display="none";window._clothAnim=(window._clothAnim||0)+1;
+function closePanel(){$("uiPanel").style.display="none";$("uiPanel").classList.remove("trialField");window._clothAnim=(window._clothAnim||0)+1;
  /* 패널을 닫으면 안의 캔버스(아이템 착용 썸네일 수십~200장)·그림을 비운다.
     숨겨만 두면 시계 탭 기준 약 9MB가 게임 내내 메모리에 남아 튕김에 보탠다.
     패널은 열 때마다 새로 그리므로 비워도 잃는 내용이 없다 */
@@ -20306,7 +20367,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p9";
+const BUILD="20261226-p10";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -20354,7 +20415,8 @@ function loop(now){
  loop.fpsN=(loop.fpsN||0)+1;loop.fpsT=(loop.fpsT||0)+dt;
  if(loop.fpsT>=0.5){window._fps=Math.round(loop.fpsN/loop.fpsT);loop.fpsN=0;loop.fpsT=0;}
  const paused=$("mapOverlay").style.display==="flex"||$("codex").style.display==="block"||$("destScr").style.display==="block"||
-   $("demonPanel").style.display==="flex"||$("uiPanel").style.display==="flex";
+   $("demonPanel").style.display==="flex"||
+   ($("uiPanel").style.display==="flex"&&!$("uiPanel").classList.contains("trialField")); /* 재판 선택 창은 필드를 멈추지 않는다 */
  if(hitstopDelay>0)hitstopDelay-=dt;
  if(mode==="play"&&!paused&&hitstopT>0){hitstopT-=dt;acc=0;}
  else if(mode==="play"&&!paused){
