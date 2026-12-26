@@ -8131,15 +8131,19 @@ function releaseFromJail(){
 const isBigCrime=why=>why!=="기물 파손"&&/살해|살인|파괴|파손|방화|화재|폭발|포격|격추|탱크|탈옥/.test(why);
 function settleAtStation(indoor,pts){
  const what=Object.entries(crimeLog).sort((a,b)=>b[1]-a[1]).slice(0,3).map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")||"소란";
- const fine=Math.round(100000+pts*20000),paid=Math.min(player.money,fine),short=paid<fine;
- player.money-=paid;wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;player.arrest=0;
+ const fine=Math.round(100000+pts*20000),can=player.money>=fine;
+ wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;player.arrest=0;
  if(indoor){inInterior=null;inStation=false;interiorNPCs=[];stationNPCs=[];indoorZoom=false;resize();$("minimap").style.display="block";}
  releaseFromJail();
  /* 가벼운 죄도 벌금만 내고 바로 나가지 못한다. 유치장에서 하룻밤, 돈이 모자라면 더 오래 */
- player.jailed=true;player.jailT=0;sentenceTotal=sentenceT=Math.round(clamp(15+pts*1.5,20,45))+(short?25:0);
+ player.jailed=true;player.jailT=0;const T=Math.round(clamp(15+pts*1.5,20,45));sentenceTotal=sentenceT=T+30;
  fixJailWall();player.x=JAIL.x+120;player.y=JAIL.y+90;cam.x=player.x;cam.y=player.y;
- toast("🚔 <b>체포됐다!</b> 혐의: "+what+"<br>"+(short?"벌금 "+fine.toLocaleString()+"원을 다 낼 돈이 없어 유치장에 <b>"+sentenceT+"초</b> 갇힌다"
-   :"<b>벌금 "+fine.toLocaleString()+"원</b>을 내고 유치장에 <b>"+sentenceT+"초</b> 갇힌다"),6500);
+ openPanel('<h2>🚔 체포됐다!</h2><div class="sk">혐의: '+what+'<br>가벼운 죄라 재판은 없다. 어떻게 할까?</div>'+
+  '<button class="dBtn gold" data-nk="1" id="pfPay" '+(can?"":"disabled")+'><b>1</b> 💸 벌금 '+fine.toLocaleString()+'원 내기 <small>'+(can?"유치장 "+T+"초":"돈이 부족하다")+'</small></button>'+
+  '<button class="dBtn" data-nk="2" id="pfJail"><b>2</b> 🔒 벌금 안 내고 그냥 갇히겠다 <small>유치장 '+(T+30)+'초</small></button>');
+ $("pfPay").onclick=()=>{closePanel();if(!player.jailed||player.prison||player.money<fine)return;
+   player.money-=fine;sentenceT=Math.max(1,sentenceT-30);sentenceTotal=T;toast("💸 벌금 <b>"+fine.toLocaleString()+"원</b>을 냈다. 유치장에서 "+Math.ceil(sentenceT)+"초만 있으면 된다",3800);updateHUD();saveGame(true);};
+ $("pfJail").onclick=()=>{closePanel();toast("🔒 “그냥 갇히고 말지.” 돈은 한 푼도 안 냈다",3400);};
  beep(330,.14,"square",.05);updateHUD();saveGame(true);}
 function fixJailWall(){const w=PROPS.find(p=>p.type==="jailwall"&&!p.prison);if(w){w.dead=false;w.maxhp=600+player.level*60;w.hp=w.maxhp;}}
 function arrestPlayer(indoor){
@@ -8197,11 +8201,13 @@ function openTrial(){
  if(!t.lawyer){
    trialPanel('<div class="sk">🕴 검사: “피고인을 <b>'+t.charges.map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")+
     '</b> 혐의로 기소합니다. 징역 <b>'+t.base+'초</b>를 구형합니다.”<br>수배 '+t.stars+'단계 사건 · 💰 '+player.money.toLocaleString()+'원<br>'+(t.last?"<b>"+escHtml(t.last)+"</b><br>":"")+'누구와 함께 재판을 받을까?</div>'+
+    '<button class="dBtn" data-nk="7" id="trPlea"><b>7</b> 🔒 재판 필요 없다, 그냥 감옥 가겠다 <small>죄를 인정해 10% 줄어든 '+Math.round(t.base*.9)+'초</small></button>'+
     Object.keys(LAWYERS).map((k,i)=>{const l=LAWYERS[k],fee=l.fee(t.stars),no=player.money<fee;
      if(k==="mine"&&!thrallIn("lawyer"))return"";
      return'<button class="dBtn'+(i?" gold":"")+'" data-nk="'+(i+1)+'" data-lw="'+k+'" '+(no?"disabled":"")+'><b>'+(i+1)+'</b> '+l.icon+" "+l.name+
       ' <small>'+(fee?fee.toLocaleString()+"원 · ":"")+(no?"돈이 부족하다":l.ds)+'</small></button>';}).join("")+
     courtBtns(t));bindCourtBtns();
+   $("trPlea").onclick=()=>{if(trial!==t||t.lawyer)return;t.lawyer="none";t.step=3;t.plea=true;finishTrial();};
    $("uiCard").querySelectorAll("[data-lw]").forEach(b=>b.onclick=()=>{
      const k=b.dataset.lw,fee=LAWYERS[k].fee(t.stars);if(trial!==t||t.lawyer||player.money<fee)return;
      player.money-=fee;t.lawyer=k;t.topLaw=k==="top"||(k==="mine"&&thrallIn("lawyer").t.npcId==="lawyer2");beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});
@@ -8222,20 +8228,29 @@ function finishTrial(){
  const t=trial;if(!t)return;
  const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=t.score+LAWYERS[t.lawyer].bonus+(t.pros?2:0)-heavy;
  const fine=Math.round((300000+t.base*20000)*(1+t.stars*0.5)/10000)*10000;
+ if(!t.rigged&&!t.plea&&!t.fineSay&&v>=3&&v<5&&t.stars<5&&player.money>=fine){ /* 벌금형: 돈을 낼지 감옥에 갈지 고른다 */
+   const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12)));
+   trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: 💸 벌금형</b><br>벌금 '+fine.toLocaleString()+'원을 내면 바로 풀려난다. 내지 않으면 감옥에서 형을 산다.</div>'+
+    '<button class="dBtn gold" data-nk="1" id="tfPay"><b>1</b> 💸 벌금 '+fine.toLocaleString()+'원 내기 <small>바로 풀려난다</small></button>'+
+    '<button class="dBtn" data-nk="2" id="tfJail"><b>2</b> 🔒 돈 아깝다, 그냥 감옥 가겠다 <small>징역 '+jt+'초</small></button>');
+   const say=k=>()=>{if(trial!==t)return;t.fineSay=k;finishTrial();};
+   $("tfPay").onclick=say("pay");$("tfJail").onclick=say("jail");return;}
  let title,body;
  if(t.rigged==="caught"){sentenceTotal=sentenceT=t.base+60;extraSentence=0;trial=null;enterPrison();
    title="🚨 재판 조작 발각 · 징역 "+sentenceT+"초";body="판사의 눈빛이 이상하다는 신고가 들어왔다. 다른 판사가 와서 형을 60초 늘렸다.";}
  else if(t.rigged){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
    body="판사가 멍한 눈으로 망치를 두드렸다. “피고인은… 무죄… 주인님….” 방청석이 술렁였지만 아무도 이유를 몰랐다. 압수된 "+t.seized.toLocaleString()+"원도 돌려받았다.";}
+ else if(t.plea){sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*.9));extraSentence=0;trial=null;enterPrison();
+   title="⛓ 징역 "+sentenceT+"초";body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다.";}
  else if(v>=6){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
    body="혐의를 인정할 증거가 부족하다. 압수됐던 "+t.seized.toLocaleString()+"원을 돌려받고 풀려났다.";}
  else if(v>=5){title="📄 집행유예";extraSentence=40;releaseFromJail();
    body="반성하는 태도를 보아 풀어준다. 다음에 또 잡히면 구형이 40초 늘어난다.";}
- else if(v>=3&&t.stars<5&&player.money>=fine){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
+ else if(v>=3&&t.stars<5&&player.money>=fine&&t.fineSay!=="jail"){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
    body="벌금 "+fine.toLocaleString()+"원을 내고 풀려났다.";}
  else{const cut=clamp(v,0,3)*0.12;sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();
    title="⛓ 징역 "+sentenceT+"초";
-   body=(v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
+   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
  trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
  $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
@@ -15881,8 +15896,9 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-26",title:"벌금 낮추기",items:[
-  "가진 돈에 비례해 억 단위로 나오던 벌금·압수·보석금을 없애고 예전 금액으로 되돌렸다. 갇히는 시간은 그대로다."]},
+ {date:"2026-12-26",title:"벌금 낮추기와 그냥 감옥 가기",items:[
+  "가진 돈에 비례해 억 단위로 나오던 벌금·압수·보석금을 없애고 예전 금액으로 되돌렸다. 갇히는 시간은 그대로다.",
+  "벌금을 내는 대신 “그냥 감옥 가겠다”를 고를 수 있다. 재판을 건너뛰고 바로 감옥에 가면 형이 10% 줄어든다."]},
  {date:"2026-12-26",title:"수하 10명",items:[
   "영혼 종속으로 수하를 10명까지 둘 수 있다. 다시 쓰기까지 기다리는 시간을 180초에서 60초로 줄였다.",
   "사람에게 마우스를 대고 6을 누르면 새 수하로 들이고, 빈 곳에서 누르면 수하 목록이 열린다.",
