@@ -136,6 +136,8 @@ button{font-family:inherit;cursor:pointer}
 #btnSkill,#btnSkill2{font-size:11.5px}
 .tbtn .skName{display:block;padding:0 5px;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere}
 .tbtn .skCd{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;padding-bottom:5px;background:rgba(0,0,0,.42);color:#fff;font-size:17px;font-weight:bold;text-shadow:1px 1px 0 #000}
+#aimX{position:fixed;z-index:60;display:none;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 2px #ff8fab;background:rgba(40,10,22,.9);color:#ffd7e0;font-size:19px;line-height:1;touch-action:none;pointer-events:auto}
+#aimX.hot{background:#ff2f5c;color:#fff;transform:scale(1.2)}
 .tbtn.aiming,.skillSlot.aiming{outline:4px solid #fff;outline-offset:2px;filter:brightness(1.3)}
 .tbtn.cooling .skCd{display:flex}
 #skillBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none;flex-wrap:wrap;gap:8px;width:min(680px,96vw);pointer-events:none}
@@ -13928,6 +13930,7 @@ function update(dt){
        citizens.forEach(c=>{if(!c.dead&&Math.hypot(c.x-player.x,c.y-player.y)<210){
          c.panic=Math.max(c.panic,2.6);c.act=null;c.chatWith=null;}});}
      if(magi<=0){magi=0;revertDemonForm("empty");}}}
+ aimXTick();
  if(skillAim){ /* 누른 채 캐릭터를 움직이면 동그라미도 같이 움직인다 */
    if(mode!=="play"||player.dead||player.inCar||inStation||inInterior)skillAim=null;
    else if(skillAim.kb){const w=mouseWorld();
@@ -16291,7 +16294,7 @@ function render(){
    const distTxt=a.range===0?"내 주변":"거리 "+Math.round(Math.hypot(a.x-player.x,a.y-player.y));
    const aimLabel=a.name+" · "+distTxt
      +(a.range>0?" · 범위 안 "+targets.length+(a.type==="charm"?"명":""):"")
-     +" · 놓으면 사용";
+     +(aimXBtn.classList.contains("hot")?" · 놓으면 취소":" · 놓으면 사용");
    ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";
    const atw=ctx.measureText(aimLabel).width,alx=clampLabelX(a.x,atw/2+8);
    const aly=Math.max(cam.y-VH/ZOOM/2+30,a.y-a.r-34);
@@ -16712,6 +16715,7 @@ addEventListener("keydown",e=>{
  if(!/^[wasd]$/.test(k)||player.inCar){keys[k]=true;keyReleased[k]=false;}
  keyHold[k]=performance.now()+140; /* 톡 눌러도 한 걸음은 움직이되, 뗀 뒤 오래 끌지 않는다 */
  if(["arrowup","arrowdown","arrowleft","arrowright"," ","tab"].includes(k))e.preventDefault();
+ if(k==="escape"&&cancelAim())return;
  if(k==="escape"){ /* 패널·지도 닫기 */
    if($("mapOverlay").style.display==="flex"){if(mapMode)closeMapPick();
      else $("mapOverlay").style.display="none";}
@@ -16727,7 +16731,7 @@ addEventListener("keydown",e=>{
  if(e.repeat)return;
  const skSlot=player.inCar?0:SKILL_KEYS[k]||0;
  if(skSlot){ /* 누른 동안 마우스 자리에 실제 동그라미, 놓으면 그 자리에 사용 */
-   if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true);
+   if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true),aimXTick();
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
  if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
  if(/^[1-5]$/.test(k))useSlot(+k-1); /* 회복 칸 */
@@ -16741,7 +16745,7 @@ addEventListener("keyup",e=>{const k=physKey(e);keyReleased[k]=true;
  if(performance.now()>=(keyHold[k]||0))keys[k]=false;
  const skSlot=SKILL_KEYS[k]||0;
  if(skSlot&&skillAim&&skillAim.kb&&skillAim.slot===skSlot){
-   const pt={x:skillAim.x,y:skillAim.y};skillAim=null;playerSkill(skSlot,pt);}});
+   const pt={x:skillAim.x,y:skillAim.y};skillAim=null;playerSkill(skSlot,pt);aimXTick();}});
 addEventListener("blur",()=>{if(skillAim&&skillAim.kb)skillAim=null;
  for(const k in keys)keys[k]=false; /* 창을 벗어나면 눌린 키가 남아 혼자 움직이지 않게 */
  joy.x=joy.y=0;joy.active=false;});
@@ -16833,6 +16837,7 @@ cv.addEventListener("pointerdown",onCanvasDown);
 function onCanvasDown(e){
  trackMouse(e);
  if(mode!=="play")return;
+ if(e.pointerType==="mouse"&&e.button===2&&cancelAim()){e.preventDefault();return;}
  if(e.pointerType==="mouse"&&e.button===2){e.preventDefault();clickHeld=true;setClickGo(true);return;} /* 오른쪽 버튼 = 이동 */
  if(player.inCar&&player.inCar.kind==="tank"){
    if(e.pointerType==="mouse"&&e.button===0){ /* 클릭한 곳으로 포탑을 돌리고 발사 */
@@ -16892,6 +16897,24 @@ function bindBtn(id,down,up){const b=$(id);
  b.addEventListener("pointerdown",e=>{e.preventDefault();down();});
  if(up){b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up);}}
 bindBtn("btnAtk",()=>playerAttack());
+/* ===== 스킬 취소: 조준하는 동안만 작은 ✕가 나온다. 거기에 손을 놓거나 ✕·Esc·오른쪽 클릭으로 취소 ===== */
+const aimXBtn=document.createElement("button");aimXBtn.type="button";aimXBtn.id="aimX";aimXBtn.textContent="✕";aimXBtn.setAttribute("aria-label","스킬 취소");document.body.appendChild(aimXBtn);
+let aimXFor=null;
+function cancelAim(){if(!skillAim)return false;skillAim=null;thrallArmT=-99;aimXTick();beep(300,.07,"triangle",.035);return true;}
+function overAimX(e){if(!aimXFor)return false;const q=aimXBtn.getBoundingClientRect();return Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)<30;}
+function aimXTick(){
+ const on=!!skillAim&&mode==="play";if(!on){if(aimXFor){aimXFor=null;aimXBtn.style.display="none";aimXBtn.classList.remove("hot");}return;}
+ if(aimXFor)return;aimXFor=skillAim;
+ /* 스킬 버튼 묶음 위쪽에서, 다른 버튼과 겹치지 않는 가장 가까운 자리 */
+ const bt=[...document.querySelectorAll("button,#stick,#joy,#hud,#objective,#demonTag")].filter(b=>b!==aimXBtn&&b.offsetParent!==null||b!==aimXBtn&&getComputedStyle(b).position==="fixed"&&getComputedStyle(b).display!=="none").map(b=>b.getBoundingClientRect()).filter(q=>q.width&&q.height);
+ const src=[...document.querySelectorAll("[id^=btnSkill],.skillSlot")].map(b=>[b,b.getBoundingClientRect()]).filter(q=>q[1].width&&getComputedStyle(q[0]).visibility!=="hidden");
+ const me=(src.find(q=>q[0].classList.contains("aiming"))||src[skillAim.slot-1]||src[0]||[0,{left:innerWidth/2,top:innerHeight-90,width:0,height:0}])[1],cx=me.left+me.width/2,cy=me.top+me.height/2;
+ let best=null,bs=1e9;for(let y=26;y<innerHeight-22;y+=8)for(let x=26;x<innerWidth-22;x+=8){
+  const d=Math.hypot(x-cx,y-cy);if(d<76)continue;const s=d+(y>cy?200:0);if(s>=bs)continue;
+  if(bt.some(q=>x+27>q.left&&x-27<q.right&&y+27>q.top&&y-27<q.bottom))continue;bs=s;best=[x,y];}
+ best=best||[cx,Math.max(30,cy-110)];
+ aimXBtn.style.left=best[0]-20+"px";aimXBtn.style.top=best[1]-20+"px";aimXBtn.style.display="block";}
+aimXBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();cancelAim();});
 /* 스킬 버튼: 누르는 순간 실제 적용 동그라미가 바로 나온다.
    누른 채 손가락/캐릭터를 움직여 위치를 정하고 놓으면 그 자리에 나간다.
    톡 누르고 바로 떼면 가까운 대상에게 자동 (매혹은 시민·경찰 포함) */
@@ -16909,7 +16932,7 @@ function bindSkillBtn(id,slot){
  const beginAim=()=>{
    if(aiming||pid===null||!skillCanAim(slot))return;
    aiming=true;b.classList.add("aiming");
-   makeSkillAim(slot,skillAimStart(slot),false);
+   makeSkillAim(slot,skillAimStart(slot),false);aimXTick();
    baseDx=skillAim.dx;baseDy=skillAim.dy;};
  const moveAim=e=>{
    if(!aiming||!skillAim||skillAim.slot!==slot)return;
@@ -16928,8 +16951,9 @@ function bindSkillBtn(id,slot){
    if(aiming&&skillAim&&skillAim.slot===slot){
      const pt={x:skillAim.x,y:skillAim.y};aiming=false;skillAim=null;
      if(cast){if(held>=200||moved>14)playerSkill(slot,pt);else playerSkill(slot);}
-   }else{aiming=false;if(skillAim&&skillAim.slot===slot)skillAim=null;
-     if(cast)playerSkill(slot);}};
+   }else{const off=aiming;aiming=false;if(skillAim&&skillAim.slot===slot)skillAim=null; /* off: 조준하다 취소했다 */
+     if(cast&&!off)playerSkill(slot);}
+   aimXTick();};
  b.addEventListener("pointerdown",e=>{
    e.preventDefault();if(pid!==null)return;
    pid=e.pointerId;sx=e.clientX;sy=e.clientY;downT=performance.now();moved=0;aiming=false;
@@ -16943,8 +16967,9 @@ function bindSkillBtn(id,slot){
    if(e.pointerId!==pid)return;
    moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
    if(!aiming)beginAim();
+   aimXBtn.classList.toggle("hot",aiming&&!!skillAim&&overAimX(e));
    moveAim(e);});
- b.addEventListener("pointerup",e=>{e.preventDefault();end(e,true);});
+ b.addEventListener("pointerup",e=>{e.preventDefault();if(e.pointerId===pid&&aiming&&skillAim&&overAimX(e))cancelAim();end(e,true);});
  b.addEventListener("pointercancel",e=>end(e,false));
  b.addEventListener("touchend",e=>e.preventDefault(),{passive:false}); /* 방금 열린 창의 버튼이 같은 터치로 눌리지 않게 */
  b.addEventListener("click",e=>e.preventDefault());}
