@@ -762,6 +762,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 #saveTag{font-size:10.5px;padding:3px 8px}
 #demonTag{font-size:11.5px;max-width:270px;padding:6px 8px;background-color:rgba(10,12,28,.6)}
 #demonTag img{height:36px!important}
+#demonTag.mini{padding:4px 8px;font-size:12px;line-height:1.4;white-space:nowrap}
+#demonTag.mini img{height:24px!important}
 #keyHint{font-size:11px;padding:4px 7px}
 /* 알림(toast): 화면 가운데 큰 상자 금지 — 맨 위(속보 바로 아래) 작은 띠로만 */
 #toast,#wrap.doorbell-on #toast{top:calc(21px + env(safe-area-inset-top,0px));bottom:auto;left:0;right:0;transform:none;z-index:13;max-width:none;width:auto;text-align:center;font-size:12px;line-height:1.4;padding:4px 10px;border:none;border-bottom:1.5px solid rgba(255,214,10,.55);background:rgba(8,10,24,.82);box-shadow:none;pointer-events:none;transition:opacity .25s;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1004,7 +1006,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="btnChangelogTitle" style="background:#1c2b4a;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px;min-height:48px">📝 변경 내역</button><button id="installBtn" style="background:#1c2b4a;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px">📱 홈 화면에 추가하기</button></div>
   <div id="installNote" style="font-size:12px;color:#b9bee8;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
-    <b>이동</b> WASD / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
+    <b>이동</b> WASD / 방향키 / 마우스 오른쪽 클릭 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
     <b>루시퍼 스킬</b> 1 검은 불꽃 폭발 · 2 정신지배 · 3 은신 · 4 검은 불꽃 난사 &nbsp; <b>악마 소환</b> R &nbsp; <b>악마 현현</b> 5 &nbsp; <b>고유 스킬</b> 6 영혼 종속 (한 명을 죽을 때까지 수하로)<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>5</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
@@ -1184,6 +1186,7 @@ function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 /* ================= 월드 ================= */
 const W=24320,H=19375; /* 맵 10배 확장: 기존 7600x6200의 면적 정확히 10배 (가로 3.2배 x 세로 3.125배). 기존 도심 좌표는 그대로라 저장도 그대로 이어진다 */
 const cv=document.getElementById("game"),ctx=cv.getContext("2d");
+let tagOpen=false;try{tagOpen=localStorage.getItem("castle-tag-open")==="1";}catch(e){} /* 왼쪽 악마 설명 창을 펼쳐 둘까 */
 const mouse={x:0,y:0,active:false,last:0};
 let VW=0,VH=0,DPR=1,ZOOM=1,indoorZoom=false;
 /* 네모 픽셀 1점(BLOCK)이 화면 픽셀 정수 개(PIX)와 정확히 겹치게 배율을 정한다.
@@ -11524,6 +11527,8 @@ function update(dt){
    const jm=Math.hypot(joy.x,joy.y);
    if(jm>0.10){const sc=Math.min(1,(jm-0.10)/0.90)/jm;ix=joy.x*sc;iy=joy.y*sc;}
    else{ix=0;iy=0;}}
+ if(Math.hypot(ix,iy)>0.08){clickGo=null;} /* 직접 조작이 먼저다 */
+ else{const cg=clickGoDir(dt);if(cg){ix=cg.x;iy=cg.y;}}
  const il0=Math.hypot(ix,iy);
  if(player.pose&&updatePose(dt,il0)){ix=0;iy=0;}
  player.clean=clamp((player.clean===undefined?100:player.clean)-dt*0.02,0,100); /* 시작 100 · 분당 약 1.2씩만 준다 */
@@ -11532,7 +11537,7 @@ function update(dt){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
  const run=(keys.shift||btnHeld.dash)&&player.st>1&&il>0.1;
  player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
- if(autoNav&&il>0.35)finishAutoNav(false,"직접 조작했다");
+ if(autoNav&&(il>0.35||clickGo))finishAutoNav(false,"직접 조작했다");
  if(ride){updateRide(dt);} /* 택시·버스·집 이동 중: 입력 잠금, 차량이 차도로 운전 */
  else if(autoNav){updateAutoNav(dt);} /* 지도 자동 이동: 도보/차량 길 따라 */
  else if(player.inCar){updateDriving(dt,ix,iy);}
@@ -13580,6 +13585,11 @@ function render(){
      else if(e.hp<e.maxhp)hpBar(e.x,e.y-58,e.hp/e.maxhp,30,"#4ade80");}}}));
  }
  if(demonSummonT>0&&!demonForm)followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawDemon(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
+ if(clickGo&&!clickHeld)drawables.push({y:-1e9,f:()=>{ /* 오른쪽 클릭한 자리 표시 */
+   const g=clickGo;if(!g)return;const k=(timeNow-g.mark)%0.9/0.9,rr=9+k*13;
+   ctx.save();ctx.globalAlpha=1-k*0.8;
+   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;px(ctx,g.x+Math.cos(a)*rr-1.5,g.y+Math.sin(a)*rr*0.5-1.5,3.5,3.5,"#7dffb0");}
+   ctx.globalAlpha=1;px(ctx,g.x-2,g.y-2,4,4,"#eafff2");ctx.restore();}});
  if(autoNav&&!inInterior&&!inStation)drawables.push({y:autoNav.y+4,f:()=>{
    const bob=Math.sin(timeNow*4)*5;
    pxEllipse(ctx,autoNav.x,autoNav.y+4,26,8,"rgba(12,14,10,.35)",3);
@@ -14062,8 +14072,7 @@ function updateHUD(){
     :"🎯 "+(o?o.txt.replace(/<[^>]+>/g,"").slice(0,16)+"…":"목표");
   if(om._last!==miniTxt){om._last=miniTxt;om.textContent=miniTxt;}}
  const dt=$("demonTag");
- const dtTxt=followers.length
-   ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
+ const dtFull=!followers.length||!tagOpen?"":(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
      :followers[0].d.greater?'<span style="font-size:44px;vertical-align:middle;margin-right:6px">'+followers[0].d.icon+'</span>'
      :demonHiHtml(followers[0].d.no,"height:56px;width:"+Math.round(56*DEMON_HI_W[followers[0].d.no-1]/188)+"px;max-width:96px;margin-right:6px"))+
      '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
@@ -14075,8 +14084,15 @@ function updateHUD(){
      (followers[0].d.greater?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬3":"3")+"</b></span> "+skillLabel(followers[0].d,3)+
        "<br><span style='color:#ffd60a'><b>"+(isTouch()?"스킬4":"4")+"</b></span> "+skillLabel(followers[0].d,4)+(followers[0].d.sk5?"<br><span style='color:#ffd60a'><b>"+(isTouch()?"고유":"6")+"</b></span> "+skillLabel(followers[0].d,5):""):"")+
      (isTouch()?"<br><span style='color:#b9bee8'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#b9bee8'>숫자 키를 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
-     "<br><span style='color:#ff8fab'>"+(isTouch()?"탭해서":"클릭해서")+" 계약 파기</span>"
-   :"계약한 악마 없음<br><span style='color:#b9bee8'>마법진에서 "+actPhrase()+(isTouch()?"으로":"로")+" 계약 (한 마리만)</span>";
+     '<br><span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> <span style="display:inline-block;padding:4px 8px;color:#b9bee8;border:1px solid #b9bee855">▴ 접기</span>';
+ /* 평소에는 이름만 작게 접어 둔다. 누르면 펼쳐진다 */
+ const dtTxt=dtFull||(followers.length
+   ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
+     '<span style="color:'+followers[0].d.g.color+'">'+followers[0].d.name+"</span>"+
+     (demonForm?" <span style='color:#f5d76e'>현현 "+Math.floor(magi)+"</span>":demonSummonT>0?" <span style='color:#f5d76e'>"+Math.ceil(demonSummonT)+"초</span>":"")+
+     " <span style='color:#b9bee8'>▾</span>"
+   :"계약한 악마 없음");
+ dt.classList.toggle("mini",!dtFull);
  dt.style.display="block";
  if(dt._last!==dtTxt){dt._last=dtTxt;dt.innerHTML=dtTxt;}
  const kh=$("keyHint"),khTxt=player.inCar&&player.inCar.kind==="tank"
@@ -14087,7 +14103,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>공격</b> 공격 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> WASD/방향키/마우스 오른쪽 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1/2/3/4 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> 5 (마기 가득) · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -14181,17 +14197,97 @@ function trackMouse(e){if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!
 /* 캔버스 밖(HUD 위 등)에서도 커서 위치를 놓치지 않게 창 전체에서 추적한다 */
 addEventListener("pointermove",trackMouse);
 addEventListener("mousemove",trackMouse);
-cv.addEventListener("pointerdown",e=>{
+/* ===== 마우스 오른쪽 클릭 이동 =====
+   누른 자리까지 건물·나무를 돌아 걸어간다. 누르고 있으면 커서를 계속 따라간다.
+   차에서는 그쪽으로 운전한다. WASD를 누르거나 공격하면 멈춘다 */
+let clickGo=null,clickHeld=false;
+function clickBlocked(x,y){
+ const e={x,y};
+ if(inStation)collideStation(e,15);else if(inInterior)collideInterior(e,15);
+ else{collide(e,15);
+   for(const c of cars){if(c.dead||c===player.inCar||Math.abs(c.speed)>70)continue;
+     if(Math.hypot(x-c.x,y-c.y)<(c.kind==="bus"?58:c.kind==="super"?52:46))return true;}}
+ return Math.hypot(e.x-x,e.y-y)>1.5;}
+function clickClear(ax,ay,bx,by){ /* 두 점 사이를 곧장 걸어갈 수 있나 */
+ const n=Math.ceil(Math.hypot(bx-ax,by-ay)/12);
+ for(let i=1;i<=n;i++)if(clickBlocked(ax+(bx-ax)*i/n,ay+(by-ay)*i/n))return false;
+ return true;}
+function clickPath(tx,ty){
+ const sx=player.x,sy=player.y;
+ if(player.jailed||clickClear(sx,sy,tx,ty))return[{x:tx,y:ty}];
+ const G=24,open=[],seen=new Map(),seenB=new Map();
+ const blk=(i,j)=>{const k=i+","+j;let v=seenB.get(k);if(v===undefined){v=clickBlocked(sx+i*G,sy+j*G);seenB.set(k,v);}return v;};
+ const h=(i,j)=>Math.hypot(sx+i*G-tx,sy+j*G-ty);
+ const push=n=>{let a=open.length;open.push(n);
+   while(a>0){const b=(a-1)>>1;if(open[b].f<=n.f)break;open[a]=open[b];a=b;}open[a]=n;};
+ const pop=()=>{const top=open[0],n=open.pop();if(open.length){let a=0;
+   for(;;){let b=a*2+1;if(b>=open.length)break;if(b+1<open.length&&open[b+1].f<open[b].f)b++;
+     if(open[b].f>=n.f)break;open[a]=open[b];a=b;}open[a]=n;}return top;};
+ let best={i:0,j:0,g:0,f:h(0,0),p:null},bh=best.f;push(best);seen.set("0,0",0);
+ for(let k=0;k<2600&&open.length;k++){
+   const c=pop();if(c.g>seen.get(c.i+","+c.j))continue;
+   const hh=h(c.i,c.j);if(hh<bh){bh=hh;best=c;}
+   if(hh<G)break;
+   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+     if(!a&&!b)continue;const i=c.i+a,j=c.j+b;
+     if(blk(i,j)||(a&&b&&(blk(c.i+a,c.j)||blk(c.i,c.j+b))))continue;
+     const g=c.g+Math.hypot(a,b)*G,key=i+","+j;
+     if(seen.has(key)&&seen.get(key)<=g)continue;
+     seen.set(key,g);push({i,j,g,f:g+h(i,j)*1.05,p:c});}}
+ const pts=[];for(let c=best;c.p;c=c.p)pts.unshift({x:sx+c.i*G,y:sy+c.j*G});
+ if(bh<G*1.5&&!clickBlocked(tx,ty))pts.push({x:tx,y:ty});
+ /* 곧장 갈 수 있는 구간은 이어 붙여 지그재그로 걷지 않게 한다 */
+ const out=[];let ax=sx,ay=sy;
+ for(let i=0;i<pts.length;){let j=Math.min(pts.length-1,i+14);
+   while(j>i&&!clickClear(ax,ay,pts[j].x,pts[j].y))j--;
+   out.push(pts[j]);ax=pts[j].x;ay=pts[j].y;i=j+1;}
+ return out;}
+function setClickGo(first){
+ if(player.dead||ride){clickGo=null;return;}
+ const w=mouseWorld();
+ clickGo={x:w.x,y:w.y,path:player.inCar?[{x:w.x,y:w.y}]:clickPath(w.x,w.y),t:0,stuck:0,tries:clickGo&&!first?clickGo.tries:0,
+   px:player.x,py:player.y,room:inInterior,st:inStation,car:player.inCar||null,mark:first?timeNow:(clickGo?clickGo.mark:timeNow)};
+ const end=clickGo.path[clickGo.path.length-1];if(end){clickGo.x=end.x;clickGo.y=end.y;}
+ if(!clickGo.path.length)clickGo=null;}
+/* 이번 프레임에 갈 방향. 갈 곳이 없으면 null */
+function clickGoDir(dt){
+ if(clickHeld&&!clickGo&&mode==="play")setClickGo(true);
+ const g=clickGo;if(!g)return null;
+ if(player.dead||ride||g.room!==inInterior||g.st!==inStation||g.car!==(player.inCar||null)){clickGo=null;clickHeld=false;return null;}
+ g.t+=dt;
+ if(clickHeld){const w=mouseWorld();
+   if(g.car){g.path=[{x:w.x,y:w.y}];g.x=w.x;g.y=w.y;}
+   else if(g.t>0.22&&Math.hypot(w.x-g.x,w.y-g.y)>14){setClickGo(false);return clickGo?clickGoDir(0):null;}}
+ const p=g.path[0];if(!p){clickGo=null;return null;}
+ const dx=p.x-player.x,dy=p.y-player.y,d=Math.hypot(dx,dy),last=g.path.length===1;
+ if(d<(g.car?70:last?7:12)){g.path.shift();if(!g.path.length){if(!clickHeld)clickGo=null;else g.path=[p];return null;}return clickGoDir(0);}
+ if(!player.pose&&dt>0){ /* 막혀서 제자리면 길을 다시 찾고, 그래도 안 되면 멈춘다 */
+   g.stuck+=dt;
+   if(g.stuck>0.5){const mv=Math.hypot(player.x-g.px,player.y-g.py);g.px=player.x;g.py=player.y;g.stuck=0;
+     if(mv<12){if(g.car||++g.tries>3){if(!clickHeld)clickGo=null;return null;}
+       g.path=clickPath(g.x,g.y);if(!g.path.length){clickGo=null;return null;}}}}
+ const k=last?(g.car?clamp(d/260,0.35,1):clamp(d/26,0.35,1)):1;
+ return{x:dx/d*k,y:dy/d*k};}
+addEventListener("pointerup",e=>{if(e.pointerType==="mouse"&&!(e.buttons&2))clickHeld=false;});
+addEventListener("blur",()=>{clickHeld=false;});
+/* 한 버튼을 누른 채 다른 버튼을 누르면 브라우저는 pointerdown 대신 pointermove로 알려 준다.
+   오른쪽으로 걸으면서 왼쪽으로 공격할 수 있게 여기서 받는다 */
+cv.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse"||e.button<0)return;
+ if(e.buttons&(e.button===0?1:e.button===2?2:4))onCanvasDown(e);
+ else if(e.button===2)clickHeld=false;});
+cv.addEventListener("pointerdown",onCanvasDown);
+function onCanvasDown(e){
  trackMouse(e);
  if(mode!=="play")return;
+ if(e.pointerType==="mouse"&&e.button===2){e.preventDefault();clickHeld=true;setClickGo(true);return;} /* 오른쪽 버튼 = 이동 */
  if(player.inCar&&player.inCar.kind==="tank"){
-   if(e.pointerType==="mouse"){ /* 클릭한 곳으로 포탑을 돌리고 발사 */
+   if(e.pointerType==="mouse"&&e.button===0){ /* 클릭한 곳으로 포탑을 돌리고 발사 */
      const w=mouseWorld();player.inCar.aimX=w.x;player.inCar.aimY=w.y;
      player.inCar.turret=Math.atan2(w.y-player.inCar.y,w.x-player.inCar.x);
      fireTank();}
    return;}
- if(e.pointerType==="mouse"&&e.button===2){playerSkill(1);return;}
- if(e.pointerType==="mouse"&&e.button===1){e.preventDefault();playerSkill(2);return;}
+ if(e.pointerType==="mouse"&&e.button!==0){e.preventDefault();return;} /* 가운데 버튼은 아무것도 하지 않는다 */
  const wx=cam.x+(e.clientX-VW/2)/ZOOM,wy=cam.y+(e.clientY-VH/2)/ZOOM;
  /* 대상 위 말풍선(모바일에서는 대상 자체도)을 누르면 상호작용 — 공격으로 새지 않는다 */
  const bub=window._bubble;
@@ -14200,10 +14296,11 @@ cv.addEventListener("pointerdown",e=>{
    const onTarget=isTouch()&&Math.hypot(wx-bub.tx,wy-(bub.ty-24))<52;
    if(inBubble||onTarget){window._inter.fn();return;}
  }
+ clickGo=null; /* 공격하면 걸음을 멈춘다 */
  /* 클릭한 쪽(마우스 커서)을 바라보며 공격 */
  if(!player.inCar&&Math.hypot(player.vx,player.vy)<35)player.face=Math.atan2(wy-player.y,wx-player.x);
  playerAttack();
-});
+}
 $("prompt").addEventListener("click",()=>{if(window._inter&&!arresting)window._inter.fn();});
 /* 가상 스틱 (플로팅): 왼쪽 아래 영역 어디를 눌러도 그 자리가 중심이 된다.
    엄지가 원 밖으로 나가면 중심이 살짝 따라와 방향이 끊기지 않는다. */
@@ -14357,12 +14454,12 @@ $("codexClose").onclick=toggleCodex;$("codexClose2").onclick=toggleCodex;
 $("btnSound").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 소리":"🔇 무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>공격</b> 공격 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> WASD/방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> 1/우클릭 · <b>악마 스킬2</b> 2 · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>5</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ :"<b>이동</b> WASD/방향키 · 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>악마 스킬1</b> 1 · <b>악마 스킬2</b> 2 · <b>상호작용</b> E (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>5</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
  else toast("이 화면에서는 전체화면을 쓸 수 없다");};
-/* 우클릭 스킬은 pointerdown에서 이미 발사된다. 여기서 또 쏘면 쿨다운에 걸려 안 나간 것처럼 보인다 */
+/* 오른쪽 클릭은 이동이다 (pointerdown에서 처리). 브라우저 메뉴만 막는다 */
 cv.addEventListener("contextmenu",e=>{e.preventDefault();trackMouse(e);});
 /* ================= 지하철 목적지 ================= */
 function openDest(){
@@ -14436,6 +14533,9 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"마우스 오른쪽 클릭으로 이동",items:[
+  "마우스 오른쪽을 누르면 공격 대신 그 자리로 걸어간다. 건물은 알아서 돌아가고, 누르고 있으면 커서를 따라간다. 차에서는 그쪽으로 운전한다.",
+  "왼쪽의 악마 설명 창은 이름만 작게 접어 둔다. 누르면 펼쳐지고 다시 누르면 접힌다."]},
  {date:"2026-12-26",title:"강아지 이름표 정리",items:["얼굴을 가리던 강아지 머리 위 이름표를 없앴다. 이름과 친밀도는 펫 메뉴에서 볼 수 있다."]},
  {date:"2026-12-26",title:"새 법정",items:["재판이 새로 그린 법정에서 열린다. 판사석에는 판사가, 양쪽 책상에는 검사와 나, 내 변호사가 서고 방청석은 시민들로 가득하다."]},
  {date:"2026-12-26",title:"루시퍼 8방향 새 그림",items:["루시퍼가 앞·옆·뒤·대각선 여덟 방향 모두 새로 그린 모습으로 걷는다.","오른쪽을 볼 때 이마가 비어 보이던 문제를 고쳤다."]},
@@ -19178,7 +19278,7 @@ $("titleMoreBtn").onclick=()=>{
 if(isTouch()){ /* 타이틀 도움말도 터치 버튼 안내로 */
  const helpEl=document.querySelector(".help");
  helpEl.innerHTML=helpEl.innerHTML
-  .replace("<b>이동</b> WASD / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱","<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱")
+  .replace("<b>이동</b> WASD / 방향키 / 마우스 오른쪽 클릭 / 왼쪽 아래 아무 데나 눌러 스틱","<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱")
   .replace("<b>달리기</b> Shift","<b>달리기</b> 달리기 버튼")
   .replace("<b>공격</b> J · 클릭 · 공격 버튼","<b>공격</b> 공격 버튼 (가까운 적 자동 조준)")
   .replace("<b>악마 스킬1</b> F (또는 우클릭)","<b>악마 스킬1</b> 스킬 버튼")
@@ -19221,7 +19321,10 @@ $("continueBtn").onclick=()=>{
  saveGame(true);
 };
 $("demonTag").style.pointerEvents="auto";$("demonTag").style.cursor="pointer";
-$("demonTag").onclick=()=>{if(followers.length)openBreakPanel();};
+$("demonTag").onclick=e=>{if(!followers.length)return;
+ if(e.target.closest("[data-break]")){openBreakPanel();return;}
+ tagOpen=!tagOpen;try{localStorage.setItem("castle-tag-open",tagOpen?"1":"0");}catch(_){}
+ updateHUD();};
 $("minimap").addEventListener("click",()=>{
  if(mapMode)return;
  openMapPick("auto",{});
@@ -19312,7 +19415,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-12";
+const BUILD="20261226-13";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
