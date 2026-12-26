@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlepublic-cache-20261226-p10"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlepublic-cache-20261226-p13"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -15,8 +15,8 @@ const CORE = [
   "assets/hero1-base-20261226v25.png",
   "assets/hero1-front-sheet-20261226v25.png",
   "assets/vehicles-sheet-v2.png",
-  "assets/lucifer-dirs-v5.png","assets/courtroom.webp","assets/prison-v2.webp","assets/penthouse-v2.webp","assets/elevator-gold.webp","assets/elevator.webp","assets/cafe.webp","assets/courtroom-scale.png",
-  "assets/lucifer-front-v3.png",
+  "assets/lucifer-dirs-v6.png","assets/courtroom.webp","assets/prison-v2.webp","assets/penthouse-v2.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe.webp","assets/courtroom-scale.png",
+  "assets/lucifer-front-v4.png",
   "assets/fonts/fonts.css"
 ];
 

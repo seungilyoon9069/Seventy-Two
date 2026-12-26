@@ -307,12 +307,14 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 
 /* ===== 범용 패널(집 구매·가게·가방) ===== */
 #elevRide{position:absolute;inset:0;z-index:29;display:none;pointer-events:none}
-body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!important}
+body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 안에서도 조이스틱으로 움직인다 */
 #elevBtns{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:96vw;pointer-events:auto}
 #elevBtns button{min-width:46px;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid #d8dce8;background:rgba(20,22,34,.92);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 #elevBtns button.on{background:#ffd60a;color:#111;border-color:#fff}
 #elevBtns button.cancel{background:rgba(90,30,40,.95)}
 #uiPanel{position:absolute;inset:0;z-index:31;display:none;background:linear-gradient(180deg,rgba(5,6,16,.18) 34%,rgba(5,6,16,.66));align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-start}
+#uiPanel.trialField #uiCard{pointer-events:auto;width:min(560px,94vw);max-height:48dvh;margin-left:auto}
 #uiCard{position:relative;width:min(880px,98vw);max-height:90dvh;overflow-y:auto;background:linear-gradient(180deg,rgba(40,42,56,.97),rgba(17,18,27,.98));border:2px solid #d8dce8;box-shadow:0 0 0 2px #0c0d13,0 14px 44px rgba(0,0,0,.62);padding:20px 20px 14px;text-align:left;border-radius:4px}
 /* 닫기는 우상단 X 하나만 — 하단 사기 버튼과 위치가 겹치지 않게 분리 */
 .panelX{position:sticky;top:0;float:right;margin:-8px -8px 4px 10px;z-index:40;width:52px;height:52px;background:rgba(90,30,40,.95);color:#fff;border:2px solid #d8dce8;border-radius:4px;font-size:22px;font-weight:bold;line-height:1}
@@ -1651,7 +1653,7 @@ const LAMPS=[];for(let y=420;y<4400;y+=170){LAMPS.push({x:665,y});LAMPS.push({x:
 for(let x=2500;x<5450;x+=240){LAMPS.push({x,y:2160});LAMPS.push({x,y:2590});}
 for(let x=3550;x<5400;x+=260){LAMPS.push({x,y:3460});LAMPS.push({x,y:3890});}
 for(let i=0;i<40;i++)TREES.push({x:rand(2450,5450),y:Math.random()<.5?rand(2190,2240):rand(2520,2570),r:rand(18,27)});
-for(let i=0;i<26;i++){let tx,ty;do{tx=rand(990,1610);ty=rand(2460,2980);}while(Math.hypot(tx-1300,(ty-2730)*1.8)<250);TREES.push({x:tx,y:ty,r:rand(18,28)});}
+for(let i=0;i<26;i++){let tx,ty;do{tx=rand(990,1610);ty=rand(2460,2980);}while(Math.hypot(tx-1300,(ty-2730)*1.8)<250||(Math.abs(tx-1300)<200&&ty<2680));TREES.push({x:tx,y:ty,r:rand(18,28)});}
 for(let i=0;i<22;i++)TREES.push({x:rand(3650,4080),y:rand(1260,1680),r:rand(18,28)});
 for(let i=0;i<18;i++)TREES.push({x:rand(180,700),y:rand(3380,4300),r:rand(18,27)});
 /* 새 지역 가로수·공원 나무·가로등 */
@@ -4166,7 +4168,7 @@ function demonHiHtml(no,style,extra,lazy){
    칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
    모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v5.png",cw:170,ch:108,blocks:50,front:"assets/lucifer-front-v3.png"}};
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v6.png",cw:170,ch:108,blocks:50,front:"assets/lucifer-front-v4.png"}};
 ["satan","beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 function greatFront(d){return GREAT_ART[d.key].front;}
 function greatDirs(d){const A=GREAT_ART[d.key];
@@ -5901,10 +5903,10 @@ function drawAccessory(e,x,y,face){
  }
  ctx.restore();}
 function drawCitizenLife(c){
- const seated=c.act&&c.act.type==="bench"&&c.act.phase==="do";
+ const seated=(c.act&&c.act.type==="bench"&&c.act.phase==="do")||!!c.courtSit;
  const nod=c.nodT>0?Math.abs(Math.sin(timeNow*7))*3:0;
  const dy=seated?0:nod;
- if(seated)drawSitting(c,NPC_SHEETS[c.sprite],c.x,c.y+18,Math.PI/2,1,c.hurtT);
+ if(seated)drawSitting(c,NPC_SHEETS[c.sprite],c.x,c.y+18,c.courtSit?c.courtSit.face:Math.PI/2,1,c.hurtT);
  else{drawHuman(c,c.x,c.y+dy,c.face,c.walk,Math.hypot(c.vx,c.vy)>8,0,c.hurtT);
    drawAccessory(c,c.x,c.y+dy,c.face);}
  const dir=entDir(c,c.face),fx=dirFlip(dir)?-1:1;
@@ -7908,7 +7910,7 @@ function collide(e,r){
  if(timeNow-_propSolidsT>0.5){_propSolidsT=timeNow;
    _propSolids=PROPS.filter(p=>!p.dead).map(p=>({x:p.x,y:p.y,w:p.w,h:p.h}));}
  const solids=staticSolids();
- if(player.jailed&&e===player){ /* 감옥 안: 벽이 살아있으면 못 나감 */
+ if(player.jailed&&e===player&&!trial){ /* 유치장 안: 벽이 살아있으면 못 나감. 재판은 일반 필드에서 열린다 */
    const wall=jailWall();
    e.x=clamp(e.x,JAIL.x+24,JAIL.x+JAIL.w-24);
    e.y=clamp(e.y,JAIL.y+30,wall&&!wall.dead?JAIL.y+JAIL.h-44:H-30);
@@ -8040,6 +8042,50 @@ function courtBindWhy(){
  return"";}
 function courtTargets(t){ /* 변호사는 데려왔을 때만 법정에 있다 */
  return Object.keys(COURT_ROLES).filter(id=>(id!=="lawyer"||t.lawyer==="pro"||t.lawyer==="top")&&citizens.some(c=>c.npcId===courtNpc(t,id)&&!c.dead));}
+/* 재판은 별도 그림 화면이 아니라 일반 필드에서 앉아서 진행한다.
+   판사·검사·변호사·플레이어를 같은 자리에 앉히고, 선택 창이 떠 있어도
+   게임은 멈추지 않아 이동·공격·스킬을 프리하게 쓸 수 있다. */
+/* 자리는 건물에 가리지 않는 서울광장 분수 위쪽 잔디밭이다 */
+const COURT_FIELD={judge:[1300,2500,Math.PI/2],prosecutor:[1186,2566,Math.PI/4],
+ lawyer:[1414,2566,Math.PI*3/4],player:[1300,2622,-Math.PI/2]};
+function courtOpen(){return !!(trial&&trial.fieldStaged);}
+/* 야외 법정 책상·의자 */
+function courtDrawables(out){
+ if(!courtOpen()||!inView(1300,2550,500))return;
+ const box=(x,y,w,h,top,col,dark)=>{px(ctx,x-w/2,y-h,w,h,dark);px(ctx,x-w/2+1.75,y-h,w-3.5,h-1.75,col);
+   px(ctx,x-w/2-1.75,y-h-top,w+3.5,top,"#a8703c");px(ctx,x-w/2-1.75,y-h-top,w+3.5,1.75,"#d09a5c");
+   px(ctx,x-w/2-1.75,y-h-1.75,w+3.5,1.75,"#4a2a14");};
+ for(const k in COURT_FIELD){const q=COURT_FIELD[k];if(k==="lawyer"&&(!trial.lawyer||trial.lawyer==="none"))continue;
+   if(k==="player"){out.push({y:q[1]-3,f:()=>{pxEllipse(ctx,q[0],q[1]+4,22,7,"rgba(16,20,14,.28)",BLOCK);
+     box(q[0],q[1]+4,33.25,8.75,3.5,"#7a4a26","#4a2a14");}});continue;}
+   out.push({y:q[1]-3,f:()=>{px(ctx,q[0]-17.5,q[1]-49,35,47.25,"#4a2a14");px(ctx,q[0]-15.75,q[1]-47.25,31.5,43.75,k==="judge"?"#7c1f2c":"#7a4a26");}});
+   out.push({y:q[1]+30,f:()=>{pxEllipse(ctx,q[0],q[1]+30,k==="judge"?56:42,9,"rgba(16,20,14,.28)",BLOCK);
+     box(q[0],q[1]+30,k==="judge"?105:77,k==="judge"?22.75:17.5,5.25,"#7a4a26","#4a2a14");
+     if(k==="judge"){px(ctx,q[0]-5.25,q[1]+12.25,10.5,8.75,"#f5d76e");px(ctx,q[0]-1.75,q[1]+14,3.5,5.25,"#7a4a26");}
+     else{px(ctx,q[0]-14,q[1]+8.75,12.25,3.5,"#fff8e8");px(ctx,q[0]+3.5,q[1]+8.75,8.75,3.5,"#e8dfce");}}});}}
+/* 재판 중에 멀리 달아나면 탈옥과 똑같이 쫓긴다 (끝나지 않는 재판에 갇히지 않게) */
+function courtFlee(){
+ if(!courtOpen()||!player.jailed||player.dead||Math.hypot(player.x-1300,player.y-2560)<700)return;
+ closePanel();clearCourtField();trial=null;player.jailed=false;sentenceT=0;extraSentence+=25;
+ reportCrime(12,"탈옥",{auto:true});while(wanted<3)raiseStar("탈옥");
+ toast("🏃 <b>재판 중에 달아났다!</b> 경찰이 쫓아온다<br>다음에 잡히면 구형 +25초",5200);
+ news("속보: 서울광장 야외 법정에서 피고인이 재판 도중 달아났습니다.");saveGame(true);}
+function seatCourtNpc(t,id){
+ const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
+ const q=COURT_FIELD[id];c.x=q[0];c.y=q[1];c.vx=c.vy=0;c.face=q[2];
+ c.act=null;c.chatWith=null;c.path=null;c.needPath=false;c.wait=999;
+ c.courtSit={face:q[2]};c.sit={face:q[2]};}
+function stageCourtField(t){
+ seatCourtNpc(t,"judge");seatCourtNpc(t,"prosecutor");
+ if(t.lawyer&&t.lawyer!=="none")seatCourtNpc(t,"lawyer");
+ if(!t.fieldStaged){t.fieldStaged=true;
+   const q=COURT_FIELD.player;player.x=q[0];player.y=q[1];player.vx=player.vy=0;player.pose=null;
+   sitPose(q[0],q[1],q[2],q[0],q[1]+34,"피고인석에 앉았다");if(player.pose)player.pose.court=true;
+   followers.forEach((fo,i)=>{fo.x=player.x-46-i*36;fo.y=player.y+34;fo.trail=null;});
+   cam.x=player.x;cam.y=player.y-70;}}
+function clearCourtField(){
+ if(player.pose&&player.pose.court)player.pose=null; /* 앉은 채로 감옥이나 거리로 옮겨지지 않게 */
+ citizens.forEach(c=>{if(c.courtSit){c.courtSit=null;c.sit=null;c.wait=rand(0.5,2);c.needPath=true;}});}
 function courtBtns(t){ /* 재판 화면마다 아래에 붙는 악마의 선택 */
  let h="";
  if(thrallIn("judge")&&!thrallJob)h+='<button class="dBtn gold" data-nk="5" id="trRig"><b>5</b> 👑 판사에게 무죄를 명령한다 <small>들킬 위험 '+
@@ -8081,6 +8127,7 @@ const TRIAL_QS=[
  ["🕴 검사","악마의 힘을 썼다는 소문이 있습니다.",[["증거가 있다면 이 자리에서 보여주십시오",2],["악마 같은 건 모릅니다",1],["보여드릴까요?",0]]],
  ["🧑‍⚖️ 판사","마지막으로 할 말이 있습니까?",[["사회에 봉사하며 갚을 기회를 주십시오",2],["선처를 바랍니다",1],["빨리 끝내시죠",0]]]];
 function releaseFromJail(){
+ clearCourtField();
  player.jailed=false;sentenceT=0;trial=null;
  player.x=2020;player.y=1830;player.vx=player.vy=0;player.face=Math.PI/2;
  followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;});
@@ -8147,9 +8194,10 @@ function drawCourt(){
  front(1106,392,142,330);
  if(wait&&!drawCourt.w)drawCourt.w=setTimeout(()=>{drawCourt.w=0;if($("courtCv"))drawCourt();},250);}
 function trialPanel(html){
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+
-  '<canvas id="courtCv" width="1500" height="980" style="width:100%;max-width:520px;display:block;margin:0 auto 10px;border:2px solid #0c0d13"></canvas>'+html);
- $("uiClose").onclick=closePanel;drawCourt();}
+ if(trial)stageCourtField(trial);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+html);
+ $("uiPanel").classList.add("trialField");
+ $("uiClose").onclick=closePanel;}
 function openTrial(){
  const t=trial;if(!t||!player.jailed)return;t.openT=0;
  if(!t.lawyer){
@@ -8195,7 +8243,7 @@ function finishTrial(){
    title="⛓ 징역 "+sentenceT+"초";
    body=(v>=2?"벌금을 낼 돈이 없어 형을 산다. ":"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 청소를 하거나 잠을 자면 형기가 빨리 끝난다.";}
  trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
- $("trOk").onclick=closePanel;
+ $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
  news("속보: 광화문 사건 피고인에게 "+title.replace(/^\S+ /,"")+" 판결이 내려졌습니다.");updateHUD();saveGame(true);}
 function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간다 */
@@ -8225,7 +8273,8 @@ const PRISON_WALLS=[ /* x0,y0,x1,y1 */
  [1112,280,1440,446],[1112,498,1440,662],[1112,714,1440,938],[1520,280,1852,446],                 /* 식탁 */
  [1614,600,1940,712],[1722,470,1940,600],[1508,785,1616,938],[1620,770,1806,938],[1862,800,1940,938], /* 주방·상자·냉장고·화분 */
  [1906,0,2000,938],[485,800,556,938],[612,858,682,938],[684,830,806,938],[492,896,886,938],[1108,896,2000,938],[804,840,884,938]];
-const prisonDoor=()=>PROPS.find(p=>p.prison);
+const prisonDoor=()=>PROPS.find(p=>p.prison&&!p.cell);
+const prisonCellDoor=()=>PROPS.find(p=>p.prison&&p.cell);
 const jailWall=()=>player.prison?prisonDoor():PROPS.find(p=>p.type==="jailwall"&&!p.prison);
 function pushOut(e,r,s){ /* s: 월드 좌표 사각형 */
  const nx=clamp(e.x,s.x,s.x+s.w),ny=clamp(e.y,s.y,s.y+s.h),dx=e.x-nx,dy=e.y-ny,d2=dx*dx+dy*dy;
@@ -8238,6 +8287,7 @@ function collidePrison(e,r){
  if(e===player&&player.prisonSleep)return;
  _prisonSolids.forEach(s=>pushOut(e,r,s));
  const d=prisonDoor();if(d&&!d.dead)pushOut(e,r,d);
+ const cd=prisonCellDoor();if(cd&&!cd.dead)pushOut(e,r,cd); /* 형량 중에는 감방 안에 갇힌다 */
  e.x=clamp(e.x,PRISON.x+40,PRISON.x+PRISON.w-40);e.y=clamp(e.y,PRISON.y+60,PRISON.y+PRISON.h);
  if(e===player&&d&&d.dead&&player.jailed&&e.y>prY(850)){
    player.jailed=false;leavePrison();extraSentence+=25;sentenceT=0;
@@ -8256,9 +8306,11 @@ const PRISON_FOLK=[
  {s:"pol0",cop:true,p:[[815,172]],say:"보석금은 이 책상에서 받는다."}];
 let prisonFolk=[];
 function enterPrison(quiet){
+ clearCourtField();
  if(jailGuard&&!isThrall(jailGuard))police=police.filter(q=>q!==jailGuard);
  jailGuard=null;player.prison=true;player.jailed=true;player.prisonSleep=false;
  const d=prisonDoor();d.dead=false;d.hp=d.maxhp;d._bell=false;
+ const cd=prisonCellDoor();if(cd){cd.dead=false;cd.hp=cd.maxhp;cd.shake=0;}
  prisonFolk=PRISON_FOLK.map((f,i)=>({f,sprite:f.s,x:prX(f.p[0][0]),y:prY(f.p[0][1]),i:1%f.p.length,face:Math.PI/2,walk:i,vx:0,vy:0,wait:i*0.7,hurtT:0}));
  if(!quiet){player.x=prX(290);player.y=prY(432);player.vx=player.vy=0;player.face=Math.PI/2;
    followers.forEach((fo,i)=>{fo.x=player.x-34-i*30;fo.y=player.y+8;fo.trail=null;});}
@@ -8303,11 +8355,18 @@ function prisonInteract(){
    if(prisonMealT>0)return;prisonMealT=30;player.hp=Math.min(player.maxhp,player.hp+player.maxhp*0.5);window._ate=true;floater(player.x,player.y-92,"🍲 체력 회복","#4ade80");beep(520,.1,"triangle",.05);updateHUD();});
  const n=prisonFolk.filter(q=>dist(q,player)<66).sort((a,b)=>dist(a,player)-dist(b,player))[0];
  if(n)return{label:"E "+(n.f.cop?"교도관":"수감자")+"에게 말 걸기",x:n.x,y:n.y,fn:()=>toast((n.f.cop?"👮 교도관":"🧑 수감자")+": “"+n.f.say+"”",4200)};
+ if(near(492,410,86)&&prisonCellDoor()&&!prisonCellDoor().dead)return at(492,410,"🔒 감방문 — 형량 중에는 갇혀 있다. 공격해서 부수면 감방 밖으로 나갈 수 있다",()=>toast("🔒 감방문이다. 계속 공격하면 부술 수 있다",3000));
  if(near(997,745,100)&&!prisonDoor().dead)return at(997,790,"🔒 감옥 정문 — 부수거나 교도관을 정신지배하면 열린다",()=>toast("🔒 두꺼운 정문이다. 계속 공격하면 부술 수 있다",3000));
  return null;}
 function drawPrison(){
  const vx=cam.x-VW/ZOOM/2-60,vy=cam.y-VH/ZOOM/2-60;px(ctx,vx,vy,VW/ZOOM+120,VH/ZOOM+120,"#14131a");
  drawPixelRoom("assets/prison-v2.webp",PRISON.x,PRISON.y,PRISON.w,PRISON.h);
+ const cd=prisonCellDoor();
+ if(cd&&!cd.dead){ /* 감방문 창살: 부수기 전에는 나갈 수 없다 */
+   px(ctx,cd.x,cd.y,cd.w,cd.h,"rgba(18,18,24,.72)");
+   for(let y=cd.y+4;y<cd.y+cd.h;y+=13)px(ctx,cd.x+3,y,cd.w-6,4,"#3a3a44");
+   for(let x=cd.x+4;x<cd.x+cd.w;x+=9)px(ctx,x,cd.y+3,3.4,cd.h-6,"#55555f");
+   hpBar(cd.x+cd.w/2,cd.y-10,cd.hp/cd.maxhp,74,"#ffb020");}
  const d=prisonDoor();
  if(d&&d.dead){px(ctx,d.x+6,d.y,d.w-12,d.h+12,"#0b0a10");
    [[10,96],[60,108],[120,92],[140,110]].forEach(q=>px(ctx,d.x+q[0],d.y+q[1],26,7,"#6b3a22"));}}
@@ -8322,6 +8381,7 @@ function drawPrisonSleeper(){ /* 베개 위 머리만 보이고 몸은 이불 �
  ctx.imageSmoothingEnabled=true;ctx.drawImage(f.fr,0,0,f.fr.width,f.fr.height*0.43,player.x-w/2,player.y-h*0.43+b*0.6,w,h*0.43);
  px(ctx,player.x-30,player.y-3+b,60,9,"#8f9b80");ctx.imageSmoothingEnabled=false;}
 PROPS.push({x:prX(885),y:prY(770),w:225*PRISON.k,h:160*PRISON.k,type:"jailwall",prison:true,name:"감옥 정문",hp:2400,maxhp:2400,dead:false,shake:0});
+PROPS.push({x:prX(478),y:prY(345),w:28*PRISON.k,h:130*PRISON.k,type:"jailwall",prison:true,cell:true,name:"감방문",hp:900,maxhp:900,dead:false,shake:0});
 /* ---- 유치장 간수: 지배하면 걸어와 문을 열어 준다 ---- */
 let jailGuard=null;
 function tickJailGuard(dt){ /* 매 프레임: 갇혀 있으면 간수를 세우고, 나가면 평범한 경찰로 돌려보낸다 */
@@ -9953,7 +10013,7 @@ let atkCool=0,skillCool=0;
 function playerAttack(){
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<(ATK_PHASES[player.combo]||ATK_PHASES[0]).rec))return; /* 회수 구간에서 다음 타로 연결 */
- if(player.pose){standUp();return;}
+ if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;else{standUp();return;}}
  const _aim=aimTarget();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
  player.combo=(player.comboT>0?(player.combo+1)%3:0);player.comboT=0.9;
  const _P=ATK_PHASES[player.combo];
@@ -10426,7 +10486,8 @@ function playerSkill(slot,aimOverride){
    const now=performance.now();
    if(now-(playerSkill._failT||0)>650){playerSkill._failT=now;
      floater(player.x,player.y-104,msg.replace(/<[^>]+>/g,""),"#ffd9d9");}};
- if(player.pose){standUp();fail("일어나서 써라");return;}
+ if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;
+   else{standUp();fail("일어나서 써라");return;}}
  if(player.inCar){fail(player.inCar.kind==="tank"
    ?"🛡 탱크 안에서는 악마 스킬 대신 "+(isTouch()?"💥 포격 버튼":"클릭/Space/F")+"으로 포격해라"
    :"🚗 차 안에서는 악마 스킬을 쓸 수 없다 — 내려서 써라");return;}
@@ -12524,6 +12585,7 @@ function update(dt){
  /* 형량: 다 채우면 석방 */
  if(trial&&!player.jailed)trial=null; /* 탈옥·사망: 재판이 사라진다 */
  if(trial&&trial.openT>0){trial.openT-=dt;if(trial.openT<=0)openTrial();}
+ courtFlee();
  if(player.jailed&&!trial&&sentenceT>0){ /* 재판을 기다리는 동안 형량은 줄지 않는다 */
    sentenceT-=dt;
    if(sentenceT<=0){sentenceT=0;player.jailed=false;extraSentence=0;
@@ -12941,6 +13003,8 @@ function update(dt){
          else damageEntity(t,9,c.face,kindOfEnt(t),false,c);}}
      if(c.counterT<=0||dist(c,t)>900){c.counterTarget=null;c.needPath=true;c.wait=rand(1,3);}
      c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);return;}
+   if(c.courtSit&&trial&&c.panic<=0&&c.fearT<=0){c.vx=c.vy=0;c.face=c.courtSit.face;c.sit={face:c.courtSit.face};return;}
+   if(c.courtSit&&(c.panic>0||c.fearT>0||!trial)){c.courtSit=null;c.sit=null;c.needPath=true;}
    if(pd>1500&&c.panic<=0&&!c.npcId&&!c._enemyOfPlayer){ /* 먼 시민은 쉬고, 화면 밖 가까운 곳으로 옮겨 밀도 유지. 단 적으로 기억된 시민은 그 자리 그대로 둔다 */
      c._farT=(c._farT||0)+dt;c.vx=c.vy=0;
      if(c._farT>2.2){c._farT=0;
@@ -14513,6 +14577,7 @@ function render(){
  if(inStation)drawStation();else if(inInterior)drawInterior();else drawMap();
  /* 깊이 정렬해서 그리기 */
  const drawables=[];
+ courtDrawables(drawables);
  let interiorGhosts=[]; /* 높은 가구 뒤에 가려진 플레이어·악마의 반투명 실루엣 */
  if(inInterior){
    /* 가구 가림: 가구는 바닥 레이어에 먼저 그려지므로, 뒤에 있는 캐릭터가
@@ -15113,7 +15178,7 @@ function updateHUD(){
  $("expTxt").textContent="Lv."+player.level+" 경험치 "+Math.floor(player.exp)+"/"+(player.level*60);
  const sEl=$("sentence");
  if(player.jailed&&sentenceT>0){sEl.style.display="block";
-   const sTxt=trial?"⚖️ 유치장 · <b>재판을 기다리는 중</b><br><span style='color:#b9bee8'>재판 결과에 따라 풀려나거나 형을 산다</span>":"⛓ "+(player.prison?"감옥":"유치장")+" · 남은 형량 <b>"+Math.ceil(sentenceT)+"초</b> / "+sentenceTotal+"초<br><span style='color:#b9bee8'>형량을 채우면 석방 · 보석금이나 탈옥도 가능"+(followers.length&&[1,2].some(i=>/^(charm|mindcontrol)$/.test(demonSkillType(followers[0].d,i)))?"<br>🧠 정신지배를 쓰면 간수가 문을 열어 준다":"")+"</span>";
+   const sTxt=trial?"⚖️ 법정 · <b>재판 중</b><br><span style='color:#b9bee8'>앉아서 답하거나, 일어나 프리하게 공격할 수 있다</span>":"⛓ "+(player.prison?"감옥":"유치장")+" · 남은 형량 <b>"+Math.ceil(sentenceT)+"초</b> / "+sentenceTotal+"초<br><span style='color:#b9bee8'>형량을 채우면 석방 · 보석금이나 탈옥도 가능"+(followers.length&&[1,2].some(i=>/^(charm|mindcontrol)$/.test(demonSkillType(followers[0].d,i)))?"<br>🧠 정신지배를 쓰면 간수가 문을 열어 준다":"")+"</span>";
    if(sEl._last!==sTxt){sEl._last=sTxt;sEl.innerHTML=sTxt;}}
  else sEl.style.display="none";
  const mTxt=innerWidth<760
@@ -15600,7 +15665,7 @@ function useItem(name){
  if(d.exp)gainExp(d.exp);
  checkQuests();checkObjective();updateHUD();saveGame(false);openInventory();
 }
-function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비운다 */
+function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(); /* 옛 패널 캔버스·그림부터 비운다 */
  $("uiCard").classList.remove("clothMode");
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
@@ -15616,7 +15681,7 @@ function openChangelog(){
    e.items.map(t=>'<li>'+t+'</li>').join("")+'</ul></div>').join("")+
   '<button class="dBtn" id="uiClose2">닫기</button>');
  $("uiClose").onclick=closePanel;$("uiClose2").onclick=closePanel;}
-function closePanel(){$("uiPanel").style.display="none";window._clothAnim=(window._clothAnim||0)+1;
+function closePanel(){$("uiPanel").style.display="none";$("uiPanel").classList.remove("trialField");window._clothAnim=(window._clothAnim||0)+1;
  /* 패널을 닫으면 안의 캔버스(아이템 착용 썸네일 수십~200장)·그림을 비운다.
     숨겨만 두면 시계 탭 기준 약 9MB가 게임 내내 메모리에 남아 튕김에 보탠다.
     패널은 열 때마다 새로 그리므로 비워도 잃는 내용이 없다 */
@@ -16400,7 +16465,7 @@ function startElevator(dest,mode){
  const seenBoard=interiorNPCs.some(n=>!n.dead&&n.hostileKind&&n.aiState==="chase"&&
    Math.hypot(n.x-player.x,n.y-player.y)<420&&interiorLOS(n.x,n.y,player.x,player.y));
  elevatorRide={desc:desc,from:cur,dest:dest,cur:cur,phase:"closing",t:0,
-   mode:mode||"elev",seenBoard:seenBoard,door:1,lastFloorShown:cur};
+   mode:mode||"elev",seenBoard:seenBoard,door:1,lastFloorShown:cur,px:0,py:0,face:Math.PI/2,moving:false};
  player.pose=null;player.vx=player.vy=0;
  renderElevBtns();$("elevRide").style.display="block";document.body.classList.add("riding");
  $("prompt").style.display="none";$("skillBar").style.visibility="hidden";
@@ -16450,6 +16515,17 @@ function finishElevator(){
 }
 function updateElevator(dt){
  const r=elevatorRide;if(!r)return;
+ /* 엘베 안에서도 캐릭터를 직접 움직인다 (키보드·조이스틱) */
+ {let ix=0,iy=0;
+  if(keys.a||keys.arrowleft)ix-=1;if(keys.d||keys.arrowright)ix+=1;
+  if(keys.w||keys.arrowup)iy-=1;if(keys.s||keys.arrowdown)iy+=1;
+  if(joy.active){const jm=Math.hypot(joy.x,joy.y);
+    if(jm>0.10){const sc=Math.min(1,(jm-0.10)/0.90)/jm;ix=joy.x*sc;iy=joy.y*sc;}else{ix=0;iy=0;}}
+  const il=Math.hypot(ix,iy);r.moving=il>0.08;
+  if(r.moving){if(il>1){ix/=il;iy/=il;}
+    r.face=Math.atan2(iy,ix);player.face=r.face;player._dir=dirFromFace(r.face);
+    r.px=clamp((r.px||0)+ix*72*dt,-148,148);
+    r.py=clamp((r.py||0)+iy*40*dt,-50,28);}}
  r.t+=dt;
  if(r.phase==="closing"){r.door=Math.max(0,1-r.t/0.9);
    if(r.t>=0.9){r.phase=r.dest===r.from?"opening":"travel";r.t=0;renderElevBtns();}}
@@ -16466,7 +16542,7 @@ function updateElevator(dt){
    if(r.t>=0.9)finishElevator();}
 }
 /* 엘리베이터: 사용자가 준 그림 두 장(골든캐슬·일반). 문이 열리면 걸어 들어와 서고, 도착하면 걸어 나간다 */
-const LIFT_IMG="assets/elevator-gold.webp",LIFT_IMG2="assets/elevator.webp";
+const LIFT_IMG="assets/elevator-gold-v2.webp",LIFT_IMG2="assets/elevator-v2.webp"; /* 벽과 문이 높고 바닥이 얕은, 앞에서 보는 구도 */
 const liftImg=d=>d&&d.golden?LIFT_IMG:LIFT_IMG2;
 function drawLiftRide(r){
  const gold=!!r.desc.golden,top=buildingFloors(r.desc);
@@ -16477,27 +16553,29 @@ function drawLiftRide(r){
  ctx.save();ctx.translate(ox,oy);ctx.scale(s,s); /* 이제 1 = 그림 한 칸 */
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(room,0,0,IW,IH);
  /* 문: 뒤에는 도착한 층 복도가 보인다 */
- const X0=gold?186:119,X1=gold?288:352,M=gold?237:235,Y0=gold?11:0,Y1=gold?62:66,sl=gold?9:19,op=r.door*(M-X0)*.86,q=SPRITE_RES;
+ const X0=gold?186:119,X1=gold?288:352,M=gold?237:235,Y0=gold?16:0,Y1=gold?91:97,sl=gold?9:19,op=r.door*(M-X0)*.86,q=SPRITE_RES;
  if(op>.5){ctx.save();ctx.beginPath();ctx.moveTo(X0,Y0);ctx.lineTo(X1,Y0);ctx.lineTo(X1-sl,Y1);ctx.lineTo(X0+sl,Y1);ctx.closePath();ctx.clip();
-   px(ctx,X0,Y0,X1-X0,Y1-Y0,gold?"#e9d3a8":"#aab2bd");px(ctx,X0,Y0,X1-X0,26,gold?"#f6e7c6":"#dfe4ea");px(ctx,X0,Y0+26,X1-X0,2,gold?"#b98a3a":"#6d7683");
-   if(gold){px(ctx,M-26,Y0+28,52,30,"#8f2230");px(ctx,M-24,Y0+28,2,30,"#d9a520");px(ctx,M+22,Y0+28,2,30,"#d9a520");
-   px(ctx,M-14,Y0+5,28,14,"#6b4128");px(ctx,M-12,Y0+7,24,10,"#c9a227");}
-   else{for(let i=0;i<8;i++)px(ctx,X0+i*30,Y0+28,1,40,"#939ba8");px(ctx,M-70,Y0+4,26,16,"#5b8fb8");px(ctx,M+44,Y0+4,26,16,"#5b8fb8");px(ctx,M-10,Y0+6,20,8,"#2f7d4f");}
+   px(ctx,X0,Y0,X1-X0,Y1-Y0,gold?"#e9d3a8":"#aab2bd");px(ctx,X0,Y0,X1-X0,42,gold?"#f6e7c6":"#dfe4ea");px(ctx,X0,Y0+42,X1-X0,2,gold?"#b98a3a":"#6d7683");
+   if(gold){px(ctx,M-26,Y0+44,52,31,"#8f2230");px(ctx,M-24,Y0+44,2,31,"#d9a520");px(ctx,M+22,Y0+44,2,31,"#d9a520");
+   px(ctx,M-14,Y0+10,28,18,"#6b4128");px(ctx,M-12,Y0+12,24,14,"#c9a227");}
+   else{for(let i=0;i<8;i++)px(ctx,X0+i*30,Y0+44,1,55,"#939ba8");px(ctx,M-70,Y0+9,26,22,"#5b8fb8");px(ctx,M+44,Y0+9,26,22,"#5b8fb8");px(ctx,M-10,Y0+6,20,8,"#2f7d4f");}
    ctx.drawImage(room,X0*q,Y0*q,(M-X0)*q,(Y1-Y0)*q,X0-op,Y0,M-X0,Y1-Y0);
    ctx.drawImage(room,M*q,Y0*q,(X1-M)*q,(Y1-Y0)*q,M+op,Y0,X1-M,Y1-Y0);ctx.restore();}
  /* 버튼판 불빛 */
  const lit=Math.floor(timeNow*3)%2||r.phase!=="travel"?1:.45,n=clamp(Math.round((top-r.dest)*6/Math.max(1,top-1)),0,6);
- if(gold){ ctx.globalAlpha=lit;px(ctx,54,103+n*5.45,4,4,"#fff3a0");ctx.globalAlpha=.35*lit;px(ctx,52,101+n*5.45,8,8,"#ffd60a");}
- else{px(ctx,386,21,9,6,"#ffcf7a");ctx.globalAlpha=.4*lit;px(ctx,383,18,15,12,"#ffb347");}
+ if(gold){ ctx.globalAlpha=lit;px(ctx,54,Math.round(127.6+n*4.07),4,3,"#fff3a0");ctx.globalAlpha=.35*lit;px(ctx,52,Math.round(125.6+n*4.07),8,7,"#ffd60a");}
+ else{px(ctx,386,31,9,8,"#ffcf7a");ctx.globalAlpha=.4*lit;px(ctx,383,27,15,16,"#ffb347");}
  ctx.globalAlpha=1;
  /* 사람: 들어올 때는 문에서 가운데로, 나갈 때는 문으로 */
- const cy=150,dy=70;let py=cy,face=Math.PI/2,mv=false;
+ const cy=168,dy=102;let py=cy,face=Math.PI/2,mv=false,offK=1;
  if(r.phase==="closing"){const t=clamp(r.t/.75,0,1);py=dy+(cy-dy)*t;mv=t<1;}
- else if(r.phase==="opening"){const t=clamp((r.t-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;}
+ else if(r.phase==="opening"){const t=clamp((r.t-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;offK=1-t;}
+ const pxOff=(r.px||0)*offK,pyOff=(r.py||0)*offK;
+ if(r.moving){face=r.face;mv=true;}
  const z=1/BLOCK,man=(x,y,f)=>{ctx.save();ctx.translate(x,y);ctx.scale(z,z);f();ctx.restore();};
  if(followers.length&&demonOut()&&!demonForm)man(M-62,py-8,()=>drawDemonImg(ctx,0,0,followers[0].d,0,face,timeNow*2,followers[0]));
  if(thrall&&!thrall.dead&&!thrallStowed&&!thrallJob)man(M+44,py-4,()=>drawHuman(thrall,0,0,face,timeNow*10,mv,0,0));
- man(M,py,()=>{pxEllipse(ctx,0,2,18,6,"rgba(20,10,10,.35)",BLOCK);drawPlayerSprite(0,0,face,timeNow*10,mv,0,0);});
+ man(M+pxOff,py+pyOff,()=>{pxEllipse(ctx,0,2,18,6,"rgba(20,10,10,.35)",BLOCK);drawPlayerSprite(0,0,face,timeNow*10,mv,0,0);});
  ctx.restore();
  /* 층 표시 */
  const shown=clamp(Math.round(r.cur),1,top),arrow=r.phase==="travel"?(r.dest>r.cur?"▲ ":"▼ "):"",ty=W2<H2?oy+4:Math.max(6,oy-46);
@@ -16521,7 +16599,7 @@ function drawElevatorCabin(){
    px(ctx,x0+36,y0+70,12,ch-130,"#8d939e");px(ctx,x0+cw-48,y0+70,12,ch-130,"#8d939e");
    const prog=clamp(Math.abs(r.cur-r.from)/Math.max(1,Math.abs(r.dest-r.from)),0,1);
    const py=r.dest>r.from?y0+ch-90-prog*(ch-210):y0+120+prog*(ch-210);
-   drawSheet(player,CHAR_SHEETS[selChar],cx,py,r.dest>r.from?-Math.PI/2:Math.PI/2,timeNow*3,true,0,0,120,{});
+   drawSheet(player,CHAR_SHEETS[selChar],cx+(r.px||0)*1.6,py+(r.py||0),r.dest>r.from?-Math.PI/2:Math.PI/2,timeNow*3,true,0,0,120,{});
  }
  /* 층 표시 */
  const shown=clamp(Math.round(r.cur),1,buildingFloors(r.desc));
@@ -16817,6 +16895,7 @@ const PENT_SOLIDS=[
 function pentMap(d){d=d||inInterior;return isPenthouse(d)&&!d.roof&&(!d.golden||(d.floor||1)===9);}
 /* 그림으로 만든 방들. 좌표는 원본 그림(2000×938) 기준으로 적고 pX로 줄인다 */
 const roomRects=a=>a.map(q=>({x:pX(q[0]),y:pX(q[1]),w:pX(q[2]-q[0]),h:pX(q[3]-q[1])})),roomPt=q=>({x:pX(q[0]),y:pX(q[1])});
+ /* 성수동 고급 카페 그림 */
 const ROOMS={
  pent:{img:"assets/penthouse-v2.webp",door:PENT_DOOR,lift:PENT_LIFT,solids:PENT_SOLIDS,search:null},
  cafe:{img:"assets/cafe.webp",door:roomPt([1000,672]),lift:roomPt([1452,206]),liftBox:[1405,34,96,150],
@@ -20308,7 +20387,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p10";
+const BUILD="20261226-p13";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -20356,7 +20435,8 @@ function loop(now){
  loop.fpsN=(loop.fpsN||0)+1;loop.fpsT=(loop.fpsT||0)+dt;
  if(loop.fpsT>=0.5){window._fps=Math.round(loop.fpsN/loop.fpsT);loop.fpsN=0;loop.fpsT=0;}
  const paused=$("mapOverlay").style.display==="flex"||$("codex").style.display==="block"||$("destScr").style.display==="block"||
-   $("demonPanel").style.display==="flex"||$("uiPanel").style.display==="flex";
+   $("demonPanel").style.display==="flex"||
+   ($("uiPanel").style.display==="flex"&&!$("uiPanel").classList.contains("trialField")); /* 재판 선택 창은 필드를 멈추지 않는다 */
  if(hitstopDelay>0)hitstopDelay-=dt;
  if(mode==="play"&&!paused&&hitstopT>0){hitstopT-=dt;acc=0;}
  else if(mode==="play"&&!paused){
