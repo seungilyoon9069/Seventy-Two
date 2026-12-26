@@ -900,7 +900,7 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 <div id="sentence" class="panel"></div>
 <canvas id="minimap" width="180" height="144" role="button" aria-label="지도 크게 보기" title="눌러서 지도 크게 보기"></canvas>
 <div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><div id="mapFind"><input id="mapQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="20" placeholder="🔍 찾기: 매물, 정류장, 햄버거…" aria-label="지도에서 장소 찾기"><div id="mapChips"></div><div id="mapHits"></div></div><canvas id="bigmap" width="720" height="576" role="button" aria-label="지도에서 목적지 찍기"></canvas><div id="mapLegend">🟡 나 · 보라 점 마법진 · 🟦 경찰 · 🟪 악마 계약자 · 👑 서울시장 · 🚇 지하철역 · 🚌 버스정류장 · 🏠 내 집<br>지도를 누르면 닫힌다</div><div id="mapBtns"><button id="mapConfirm" type="button">여기로 가기</button><button id="mapCancel" type="button">취소</button></div><button id="mapClose" type="button">닫기</button></div></div>
-<button id="newBuild" type="button">🔄 새 버전이 나왔다 — 눌러서 저장하고 새로고침</button>
+<button id="newBuild" type="button">🔄 새 버전이 나왔다 — 눌러서 바로 바꾸기</button>
 <button id="btnHome" aria-label="내 집으로 이동">🏠 집</button>
 <button id="btnMenu" aria-label="메뉴 열기">☰</button>
 <div id="rideUI"><div id="rideTxt"></div><div id="rideBar"><div id="rideFill"></div></div><button id="btnRideExit" type="button">중간에 내리기</button></div>
@@ -14437,6 +14437,8 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"새 버전으로 바로 이어지기",items:[
+  "플레이 중에 새 버전이 나오면 1분 안에 위쪽에 버튼이 뜬다. 누르면 저장하고 새 버전으로 바뀐 뒤, 시작 화면 없이 하던 자리에서 이어진다."]},
  {date:"2026-12-26",title:"루시퍼 옆모습·뒷모습도 새 날개로",items:[
   "루시퍼가 옆이나 뒤로 돌 때 작은 옛 날개가 나오던 것을 고쳤다. 여덟 방향 모두 크게 펼친 새 날개로 보인다."]},
  {date:"2026-12-26",title:"지도에서 장소 찾기",items:[
@@ -19304,7 +19306,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-5";
+const BUILD="20261226-6";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -19316,8 +19318,18 @@ async function checkNewBuild(){
      location.reload();return;}
    $("newBuild").style.display="block";
  }catch(e){}}
-$("newBuild").onclick=()=>{if(mode==="play"&&!player.dead)saveGame(true);location.reload();};
-checkNewBuild();setInterval(checkNewBuild,300000);
+/* 플레이 중 갱신: 저장하고 새로고침한 뒤 시작 화면 없이 하던 자리로 돌아온다 */
+$("newBuild").onclick=()=>{
+ if(mode==="play"){
+   if(jobShift){toast("💼 근무를 마친 뒤에 눌러 줘");return;}
+   if(!saveGame(true)){toast("지금은 저장할 수 없다 — 잠시 뒤에 다시 눌러 줘");return;}
+   try{sessionStorage.setItem("castle-resume",String(Date.now()));}catch(e){}}
+ $("newBuild").textContent="🔄 바꾸는 중…";location.reload();};
+{let at=0;try{at=+sessionStorage.getItem("castle-resume")||0;sessionStorage.removeItem("castle-resume");}catch(e){}
+ if(at&&Date.now()-at<120000&&mode==="title"&&loadSaveData())setTimeout(()=>{
+   if(mode!=="title")return;
+   $("continueBtn").click();toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(CHANGELOG[0].title),5200);},0);}
+checkNewBuild();setInterval(checkNewBuild,60000);
 document.addEventListener("visibilitychange",checkNewBuild);
 if("serviceWorker" in navigator){
  navigator.serviceWorker.register("sw.js").catch(()=>{});
