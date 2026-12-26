@@ -15,7 +15,7 @@ const CORE = [
   "assets/hero1-base-20261226v7.png",
   "assets/hero1-front-sheet-20261226v7.png",
   "assets/vehicles-sheet.png",
-  "assets/lucifer-dirs-v4.png","assets/courtroom.webp","assets/prison-v2.webp","assets/penthouse.webp","assets/courtroom-scale.png",
+  "assets/lucifer-dirs-v4.png","assets/courtroom.webp","assets/prison-v2.webp","assets/penthouse-v2.webp","assets/courtroom-scale.png",
   "assets/lucifer-front-v2.png",
   "assets/fonts/fonts.css"
 ];

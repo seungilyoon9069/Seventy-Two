@@ -191,6 +191,7 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .dlgPortrait img,.dlgPortrait svg{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block}
 svg.demonHi{display:inline-block;vertical-align:middle}
 .dlgBody{flex:1;min-width:0}
+.dvBtns{position:sticky;bottom:-14px;display:flex;gap:8px;padding:6px 0 10px;background:rgba(20,21,31,.97)}.dvBtns .dBtn{flex:1;margin:0;padding-left:8px;padding-right:8px}
 .dlgName{display:inline-block;background:#22242f;border:2px solid #d8dce8;box-shadow:0 0 0 2px #0c0d13;padding:5px 20px;font-size:18px;font-weight:bold;margin:-36px 0 10px 2px;position:relative}
 .dlgSub{font-size:12.5px;color:#aab0c8;margin:-4px 0 8px 4px}
 .dlgText{font-size:16.5px;line-height:1.7;color:#fff;min-height:54px;text-align:left}
@@ -928,8 +929,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
   <div id="keyHint"><b>이동</b> WASD/방향키 · <b>달리기</b> Shift · <b>공격</b> 클릭/J · <b>스킬</b> 1~4 · <b>악마 현현</b> 5 · <b>고유 스킬</b> 6 · <b>상호작용</b> E · <b>도감</b> Tab · <b>장착품</b> I</div>
-  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (1)"><span class="key">1</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
-  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (2)"><span class="key">2</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 마법진에서 계약</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (1)"><span class="key">1</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
+  <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (2)"><span class="key">2</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (3)"><span class="key">3</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (4)"><span class="key">4</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i></button>
   <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (5)"><span class="key">5</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i></button>
@@ -1011,7 +1012,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
     <b>루시퍼 스킬</b> 1 검은 불꽃 폭발 · 2 정신지배 · 3 은신 · 4 검은 불꽃 난사 &nbsp; <b>악마 소환</b> R &nbsp; <b>악마 현현</b> 5 &nbsp; <b>고유 스킬</b> 6 영혼 종속 (한 명을 죽을 때까지 수하로)<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>5</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> E &nbsp; <b>도감</b> Tab<br>
-    악마는 마법진에 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
+    <b>😈 악마의 접근</b> — 악마는 <b>사람이나 물건에 깃들어</b> 말을 걸어온다(미니맵 보라 점). <b>5레벨마다</b>, 그리고 <b>3·10·20·35명…</b>을 죽일 때마다 악마가 직접 찾아온다. 계약할지 말지는 내가 정한다. 레벨 25에는 루시퍼, 10명을 죽이면 사탄이 온다.<br>
+    악마는 마법진에도 <b>하루에 한 번 볼까 말까</b> 하게 나타난다 (실제 시간 20~32시간 간격, 첫 악마만 시작 후 4~8분). 한 번 오면 15~25분(공작·왕 10~18분) 머물다 사라지고, 등급이 높은 악마일수록 훨씬 드물게 온다. 미니맵에 점이 뜨면 그때 달려가라. <b>거래하면 바로 쉽게 계약</b>하지만, 악마의 <b>어려운 미션</b>(몰래 경찰 처치, 계약자 처치 등)을 완수하면 큰 돈·경험치·체력/마력 보상을 준다. 레벨 제한은 없다.<br>
     <b>👑 서울시장 한도윤</b>은 강력한 빌런이다 — 왕급 악마와 계약했고, 자기 이윤을 위해 경찰·강도·시민·다른 계약자까지 이용한다. 시청·서울광장을 대놓고 오가며 영향력과 돈을 키우니 지도 👑 표시를 보고 찾아가라.<br>
     <b>악마 계약자</b>끼리는 서로 계약자라는 것만 알아본다. 상대 악마가 누구인지, 능력이 뭔지는 직접 능력을 쓰는 걸 보기 전에는 모른다. 계약자들은 숨는 것을 싫어해 대놓고 움직이며, 돈 벌기·전투·더 강한 악마와의 계약으로 레벨업한다. AI 계약자 3명(강남 강유나·명동 박도윤·동대문 최하린)과 시장은 시간이 갈수록 강해지고, 마법진에 더 강한 악마가 나타나면 먼저 계약하려고 달려간다.<br>
     광화문·시청·종로·명동·대학로·동대문 도심에 더해 <b>성동·광진·강동·하남·동작·서초·강남·송파·과천·성남</b>까지 면적 10배로 넓어진 오픈월드다. 도봉산·수락산·관악산·청계산·남한산성 같은 산은 걸어 올라갈 수 있고(느려진다), 들·밭을 가로지르고, 우면산터널·청계터널 같은 터널과 강변북로·올림픽대로·경부고속도로를 달릴 수 있다. 한강은 다리로 건넌다. 미니맵(누르면 큰 지도)에 산·들·고속도로·역이 표시된다. 시작은 <b>Lv.20 · 500억 원</b>, 내 <b>부가티</b>와 <b>골든캐슬</b> 9층 건물 전체가 내 소유다. <b>루시퍼</b>와 계약한 상태로 시작한다 — 평소에는 오라만 피어오르고 소환(R·메뉴)하면 모습이 나타난다. 루시퍼 스킬은 <b>검은 불꽃 폭발(F)·정신지배(G)·은신(H)·검은 불꽃 난사(V)</b> 4개다.<br>
@@ -1141,33 +1143,32 @@ const DEMONS=DEMON_RAW.map(d=>({no:d[0],name:d[1],grade:d[2],skill:d[3],g:gradeO
 function demonSkillType(d,slot){return [d.sk1,d.sk2,d.sk3,d.sk4,d.sk5][slot-1]||d.sk1;}
 function skillLabel(d,slot){const m=SKILL_META[demonSkillType(d,slot)];return m.icon+" "+m.name;}
 function skillDesc(d,slot){const m=SKILL_META[demonSkillType(d,slot)];return m.icon+" <b>"+m.name+"</b> — "+m.desc+" (마력 "+m.mp+")";}
-/* 72악마 위의 위대한 악마들. 플레이어는 루시퍼와 계약한 상태로 시작한다.
-   다른 위대한 악마는 도감과 희귀 등장(징조)으로만 만날 수 있다. */
+/* 72악마 위의 위대한 악마들. 레벨·살인 횟수를 채우면 직접 찾아온다. */
 const GREATER_DEMONS=[
  {no:101,key:"lucifer",name:"루시퍼",sin:"교만",icon:"🌟",color:"#f5d76e",wing:"#2a2438",
   skill:"타락한 새벽별 · 정신지배·은신·검은 불꽃",desc:"72악마 위에 군림하는 새벽별. 검은 날개·금색 왕관·검은 정장, 발밑 검은 불꽃을 다룬다.",
   sk1:"blackflame",sk2:"mindcontrol",sk3:"lucStealth",sk4:"blackdragon",sk5:"soulbind"},
  {no:102,key:"satan",name:"사탄",sin:"분노",icon:"🔥",color:"#ff4d4d",wing:"#3a1414",
-  skill:"분노의 군주 · 지옥불",desc:"분노를 먹고 사는 지옥의 군주. 희귀하게 징조만 드러난다.",
+  skill:"분노의 군주 · 지옥불",desc:"분노를 먹고 사는 지옥의 군주. 힘을 증명한 자에게만 다가온다.",
   sk1:"blast",sk2:"roar",sk3:"quake",sk4:"storm",sk5:"wrath"},
  {no:103,key:"beelzebub",name:"벨제붑",sin:"탐식",icon:"🪰",color:"#a3e635",wing:"#24301a",
-  skill:"파리의 왕 · 역병과 탐식",desc:"파리 떼를 거느린 탐식의 왕. 희귀하게 징조만 드러난다.",
+  skill:"파리의 왕 · 역병과 탐식",desc:"파리 떼를 거느린 탐식의 왕. 힘을 증명한 자에게만 다가온다.",
   sk1:"poison",sk2:"summon",sk3:"drain",sk4:"charm",sk5:"swarm"},
  {no:104,key:"leviathan",name:"레비아탄",sin:"질투",icon:"🐍",color:"#38bdf8",wing:"#12303e",
-  skill:"심해의 거수 · 해일",desc:"심해를 뒤흔드는 거대한 뱀. 희귀하게 징조만 드러난다.",
+  skill:"심해의 거수 · 해일",desc:"심해를 뒤흔드는 거대한 뱀. 힘을 증명한 자에게만 다가온다.",
   sk1:"frost",sk2:"quake",sk3:"storm",sk4:"drain",sk5:"tidal"},
  {no:105,key:"mammon",name:"마몬",sin:"탐욕",icon:"💰",color:"#ffd60a",wing:"#3a2f10",
-  skill:"탐욕의 왕 · 황금 변환",desc:"모든 황금을 지배하는 탐욕의 왕. 희귀하게 징조만 드러난다.",
+  skill:"탐욕의 왕 · 황금 변환",desc:"모든 황금을 지배하는 탐욕의 왕. 힘을 증명한 자에게만 다가온다.",
   sk1:"gold",sk2:"detect",sk3:"charm",sk4:"fortress",sk5:"bribe"},
  {no:106,key:"belphegor",name:"벨페고르",sin:"나태",icon:"😴",color:"#c084fc",wing:"#2c1e3e",
-  skill:"나태의 군주 · 꿈과 환상",desc:"꿈속에서 사람을 홀리는 나태의 군주. 희귀하게 징조만 드러난다.",
+  skill:"나태의 군주 · 꿈과 환상",desc:"꿈속에서 사람을 홀리는 나태의 군주. 힘을 증명한 자에게만 다가온다.",
   sk1:"charm",sk2:"time",sk3:"stealth",sk4:"heal",sk5:"slumber"},
  {no:107,key:"mephisto",name:"메피스토펠레스",sin:"거래",icon:"🎩",color:"#e85d9e",wing:"#33182a",
-  skill:"계약의 악마 · 영혼 거래",desc:"영혼을 사고파는 계약의 악마. 희귀하게 징조만 드러난다.",
+  skill:"계약의 악마 · 영혼 거래",desc:"영혼을 사고파는 계약의 악마. 힘을 증명한 자에게만 다가온다.",
   sk1:"detect",sk2:"teleport",sk3:"gold",sk4:"mindcontrol",sk5:"pledge"}
 ].map(d=>Object.assign(d,{grade:"greater",g:gradeOf("greater"),greater:true}));
 const LUCIFER=GREATER_DEMONS[0];
-let greaterContract="lucifer"; /* 시작부터 루시퍼와 계약 중 */
+let greaterContract="lucifer";
 let greaterSeen=new Set(["lucifer"]);
 let greaterOmenT=300;
 /* 캐릭터 이름은 정해져 있지 않다 — 플레이어가 직접 정한다 (안 정하면 "계약자"로 표시) */
@@ -1202,12 +1203,13 @@ function clampLabelX(x,halfW){const hw=Math.max(0,halfW||0);
  const lo=cam.x-VW/ZOOM/2+hw+16,hi=cam.x+VW/ZOOM/2-hw-16;
  return lo>hi?cam.x:clamp(x,lo,hi);}
 let _lastResizeKey="";
+function pentNow(){try{return !!(inInterior&&pentMap());}catch(e){return false;}} /* 펜트하우스 안에서는 조금 가까이 본다 */
 function resize(){VW=innerWidth;VH=innerHeight;const coarse=matchMedia("(pointer:coarse)").matches;
- const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+(indoorZoom?1:0);
+ const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+(indoorZoom?1:0)+(pentNow()?"p":"");
  if(_rk===_lastResizeKey&&cv.width>0)return; /* 같은 크기면 캔버스를 다시 만들지 않는다 (화면 튕김 방지) */
  _lastResizeKey=_rk;
  DPR=Math.min(devicePixelRatio||1,1.5); /* 발열·프레임: 촘촘한 픽셀아트라 1.5면 충분 */
- const wantZoom=indoorZoom?(VW<640?0.72:VH<520?0.85:1.08):(VH<520?1.0:(VW<640?0.8:1.08)); /* 모바일 세로: 멀리 빼서 주변이 넓게 보이게 */
+ const wantZoom=pentNow()?(VW<640?1.05:VH<520?1.15:1.5):indoorZoom?(VW<640?0.72:VH<520?0.85:1.08):(VH<520?1.0:(VW<640?0.8:1.08)); /* 모바일 세로: 멀리 빼서 주변이 넓게 보이게 */
  PIX=Math.max(2,Math.min(5,Math.round(wantZoom*DPR*BLOCK))); /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
  SCALE=PIX/BLOCK;ZOOM=SCALE/DPR;
  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
@@ -3140,8 +3142,7 @@ function resetWorld(){
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",4460+rand(-90,90),3560+rand(-70,70),"pigeon"));
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",2480+rand(-60,60),3560+rand(-60,60),"rat"));
  projectiles=[];particles=[];orbs=[];floaters=[];spirits=[];contracted.clear();
- greaterContract="lucifer";greaterSeen=new Set(["lucifer"]);greaterOmenT=300;
- followers=[{d:LUCIFER,x:11320,y:8480,face:Math.PI/2,walk:0,trail:[]}]; /* 루시퍼와 계약한 상태로 시작 */
+ greaterContract=null;greaterSeen=new Set();greaterOmenT=300;followers=[]; /* 계약 없이 시작한다 — 악마가 먼저 다가온다 */
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
  Object.assign(player,{x:11380,y:8440,vx:0,vy:0,face:Math.PI/2,hp:426,maxhp:426,mp:202,maxmp:202,st:100,money:50000000000,level:20,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
  goldBonusGranted=true; /* 리셋 시작: Lv.20 · 500억 · 골든캐슬 앞 */
@@ -3160,7 +3161,7 @@ function resetWorld(){
  const shuffled=[...DEMONS].sort(()=>Math.random()-0.5);
  CIRCLES.forEach((cl,i)=>cl.d=shuffled[i]);
  initCircleSchedule();contractorSpawnT=rand(420,780);
- objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={demon:0,contractor:0,mayor:0,city:0,copSecret:0,robber:0};citySpawnT=0;cam.x=player.x;cam.y=player.y;
+ resetDevil();objectiveIdx=0;spawnAt=timeNow+25;inStation=false;stationPaid=false;placeOverride=null;FACILITIES.forEach(f=>f.cool=0);kills={demon:0,contractor:0,mayor:0,city:0,copSecret:0,robber:0};citySpawnT=0;cam.x=player.x;cam.y=player.y;
 }
 /* ================= 소리 ================= */
 let AC=null,soundOn=true;
@@ -5823,7 +5824,7 @@ function updatePose(dt,il){
    }else{
      p.prog=clamp(p.prog-dt*1.5,0,1);
      if(p.prog<0.5){const t=p.prog*2;
-       player.x=p.standX+(216-p.standX)*t;player.y=p.standY+(262-p.standY)*t;}
+       player.x=p.standX+(p.x-p.standX)*t;player.y=p.standY+(p.y-p.standY)*t;}
      if(p.prog<=0){player.x=p.standX;player.y=p.standY;player.pose=null;return false;}
    }
    return true;
@@ -9057,6 +9058,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
  if(kind==="citizen"){e.respawnAt=Date.now()+RESPAWN_MS;e.deadT=timeNow+3600;
    queueRespawn("citizen"); /* 총원 고정 — 1시간 뒤 환생 */
    if(e.npcId&&byPlayer)toast("<b>"+e.npcName+"</b>이(가) 쓰러졌다… 1시간 뒤 환생한다",5200);}
+ if((kind==="citizen"||kind==="police")&&byPlayer)noteMurder();
  if(kind==="citizen"&&byPlayer){reportCrime(10,"시민 살해",{auto:true}); /* 살인은 자동 출동 */
    if(e.npcId)sns("📱 SNS: "+e.npcName+" 님이 습격당했다는 소식이 퍼지고 있다…");
    news("속보: 광화문 일대에서 시민이 습격당해 숨졌습니다. 경찰이 용의자를 추적 중입니다.");player.money+=irand(1000,4000);}
@@ -9198,6 +9200,7 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
    (n.role==="서장"||n.role==="청장"||n.role==="부대장")?"chief":
    n.hostileKind?"police":"citizen");
  if(byPlayer){
+   noteMurder();
    if(isCop&&stealthT>0){kills.copSecret=(kills.copSecret||0)+1;
      floater(player.x,player.y-96,"🤫 몰래 처치 성공 — 아무도 못 봤다","#a7f3c9");}
    reportCrime(isCop?16:10,isCop?(n.role||"경찰")+" 살해":"시민 살해",
@@ -9216,12 +9219,12 @@ function updateCastleSeen(){
  else if(!inStation&&cars.some(c=>c.owned&&(c===player.inCar||Math.hypot(c.x-player.x,c.y-player.y)<170)))castleSeen.car=true;
  checkObjective();}
 const OBJECTIVES=[
- {txt:"<b>루시퍼</b>와 계약 중이다 — 평소엔 오라만, 소환하면 모습이 보인다. 골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
+ {txt:"골든캐슬 9층 펜트하우스에 들어가 보고, 집 앞 부가티도 가까이서 확인하라",done:()=>castleSeen.pent&&castleSeen.car,reward:5000},
  {txt:"빙의 존재 <b>3명</b>의 빙의를 풀어라 (눈빛이 이상한 시민·동물을 찾아라)",done:()=>kills.demon>=3,reward:8000},
  {txt:"자판기나 음식점에서 체력을 회복하라",done:()=>window._ate,reward:4000},
  {txt:"대놓고 돌아다니는 <b>악마 계약자</b>를 찾아 쓰러뜨려라 (계약자끼리는 서로 알아본다. 능력은 써봐야 안다)",done:()=>kills.contractor>=1,reward:15000},
- {txt:"공작급 이상 악마와 계약하라 (높은 등급일수록 만날 기회가 드물다)",done:()=>[...contracted].some(no=>DEMONS[no-1].g.power>=4),reward:20000},
- {txt:"왕급 악마와 계약하라 (가장 드물게 나타난다 — 미니맵을 잘 봐라)",done:()=>[...contracted].some(no=>DEMONS[no-1].grade==="king"),reward:50000},
+ {txt:"공작급 이상 악마와 계약하라 (말을 거는 사람·물건을 찾거나 레벨을 올려라)",done:()=>!!greaterContract||[...contracted].some(no=>DEMONS[no-1].g.power>=4),reward:20000},
+ {txt:"왕급 악마와 계약하라 (가장 드물게 다가온다 — 위대한 악마도 된다)",done:()=>!!greaterContract||[...contracted].some(no=>DEMONS[no-1].grade==="king"),reward:50000},
  {txt:"<b>서울시장 한도윤</b>을 쓰러뜨려라 — 시청·서울광장에 있고, 경찰·강도·시민을 이용해 돈을 번다. 능력은 직접 써봐야 안다",done:()=> (kills.mayor||0)>=1,reward:300000},
  {txt:"광화문의 전설이 됐다. 자유롭게 돌아다녀라",done:()=>false,reward:0}
 ];
@@ -10986,6 +10989,7 @@ function nearestInteract(){
      x:bb.x+bb.w/2,y:bb.y+bb.h,fn:()=>sprayBuildingFire(bb)};}
  if(player.inCar)return{label:player.inCar.kind==="tank"?"E 🛡 탱크에서 내리기":"E 차에서 내리기",
    x:player.x,y:player.y-30,fn:exitCar};
+ {const dv=devilTouch();if(dv)return dv;}
  for(const cl of CIRCLES){if(contracted.has(cl.d.no))continue;
    if(Math.hypot(cl.x-player.x,cl.y-player.y)<66){
      if(!circleActive(cl))
@@ -11167,6 +11171,161 @@ function openDemonPanel(cl){
    burst(player.x,player.y-30,"#ff2244",26,200);close();contract(cl,"체력 대가");};
  beep(392,.18,"triangle",.06);
 }
+/* ===== 악마의 접근: 사람·물건에 깃들어 말을 걸거나, 레벨·살인 횟수를 채우면 직접 찾아온다 =====
+   계약할지 말지는 플레이어가 정한다. 거절하면 떠나고 언젠가 다시 올 수 있다. */
+const DEVIL_LV={25:"lucifer",30:"mammon",35:"leviathan",40:"mephisto",45:"belphegor"}; /* 그 밖의 5레벨마다는 72악마 */
+const DEVIL_KILL=[3,10,20,35,60,100,150,220,300];
+const DEVIL_KILL_WHO={10:"satan",35:"beelzebub"};
+const DEVIL_THINGS=[["ring","피 묻은 반지"],["book","검은 책"],["doll","낡은 인형"],["mirror","깨진 거울"],["watch","멈춘 회중시계"]];
+const DEVIL_SAY={
+ lucifer:"나는 누구에게도 고개 숙이지 않는다. 그런 내가 너를 골랐다. 함께 이 도시 위에 서자.",
+ satan:"네 손에 묻은 피 냄새가 마음에 든다. 그 분노, 내가 몇 배로 키워 주마.",
+ beelzebub:"배고프지? 나도 그렇다. 네가 지나간 자리마다 내 파리들이 배를 채웠지.",
+ leviathan:"더 가진 놈들이 부럽지 않나? 전부 물속에 가라앉혀 주마.",
+ mammon:"돈 냄새가 나는군. 그런데 아직 모자라 보여. 내가 더 불려 주지.",
+ belphegor:"귀찮은 놈들은 다 재워 버리면 돼. 하암… 어때, 편하게 살래?",
+ mephisto:"반갑습니다. 좋은 조건을 가져왔습니다. 서명은 아주 간단하죠."};
+let devil=null,devilT=75,devilLv=0,devilMurders=0,devilKi=0,devilQueue=[]; /* devil=지금 와 있는 악마 */
+function resetDevil(){devil=null;devilT=75;devilLv=Math.floor(player.level/5)*5;devilMurders=0;devilKi=0;devilQueue=[];}
+function devilSave(){return{lv:devilLv,m:devilMurders,ki:devilKi,t:Math.round(devilT),q:devilQueue.slice(0,6)
+  .concat(devil&&devil.type==="self"?[{d:devil.d.key||devil.d.no,why:devil.why}]:[])};}
+function devilLoad(s){resetDevil();if(!s||typeof s!=="object")return;
+ devilLv=clamp(s.lv|0,0,devilLv);devilMurders=Math.max(0,s.m|0);devilKi=clamp(s.ki|0,0,DEVIL_KILL.length);
+ devilT=clamp(+s.t||75,20,900);
+ devilQueue=(Array.isArray(s.q)?s.q:[]).filter(q=>q&&devilById(q.d)).slice(0,6).map(q=>({d:q.d,why:String(q.why||"").slice(0,60)}));}
+function devilById(id){return typeof id==="string"?GREATER_DEMONS.find(g=>g.key===id):DEMONS[(id|0)-1];}
+function devilFree(d){return d.greater?greaterContract!==d.key:!contracted.has(d.no)&&!quests[d.no]&&!claimedDemonNos().has(d.no);}
+function devilPick72(minPower){
+ const claimed=claimedDemonNos();
+ let pool=DEMONS.filter(d=>d.g.power>=minPower&&!contracted.has(d.no)&&!quests[d.no]&&!claimed.has(d.no));
+ if(!pool.length)return null;
+ let sum=0;pool=pool.map(d=>{sum+=1/d.g.power;return[d,sum];}); /* 센 악마일수록 조금 드물다 */
+ const roll=Math.random()*sum;return(pool.find(p=>roll<p[1])||pool[pool.length-1])[0];}
+function devilPickHost(){ /* 사람·물건에 깃드는 악마: 가끔 위대한 악마 */
+ if(Math.random()<0.1){const g=GREATER_DEMONS.filter(devilFree);if(g.length)return pick(g);}
+ return devilPick72(0);}
+function noteMurder(){devilMurders++;checkDevilMilestone();}
+function checkDevilMilestone(){
+ while(player.level>=devilLv+5){devilLv+=5;devilQueue.push({d:DEVIL_LV[devilLv]||0,why:"레벨 "+devilLv+"에 오른 너를 보고 왔다"});}
+ while(devilKi<DEVIL_KILL.length&&devilMurders>=DEVIL_KILL[devilKi]){
+   const n=DEVIL_KILL[devilKi++];devilQueue.push({d:DEVIL_KILL_WHO[n]||0,why:n+"명을 죽인 너를 보고 왔다"});}
+ if(devilQueue.length>6)devilQueue.splice(0,devilQueue.length-6);}
+function devilBusy(){return player.dead||player.jailed||player.prison||trial||inInterior||inStation||ride||player.inCar||player.pose||demonForm||jobShift;}
+function devilWay(x,y){const a=Math.atan2(y-player.y,x-player.x);
+ return["오른쪽","오른쪽 아래","아래쪽","왼쪽 아래","왼쪽","왼쪽 위","위쪽","오른쪽 위"][(Math.round(a/(Math.PI/4))+8)%8];}
+function spawnDevilHost(){
+ const near=citizens.filter(c=>{if(c.dead||c.npcId||c===thrall||c.thrall||c.panic>0||c.charmedT>0||c.act)return false;
+   const d=Math.hypot(c.x-player.x,c.y-player.y);return d>200&&d<1100;});
+ const d=near.length&&devilPickHost();if(!d)return false;
+ const c=pick(near);
+ if(Math.random()<0.5)devil={type:"person",d,host:c,x:c.x,y:c.y,t:240};
+ else{const th=pick(DEVIL_THINGS);devil={type:"thing",d,thing:th[0],name:th[1],x:c.x,y:c.y,t:240};}
+ devil.sayT=0;
+ toast("🕯 <b>어디선가 나를 부르는 속삭임이 들린다…</b><br>"+devilWay(devil.x,devil.y)+"에서 "+
+   (devil.type==="person"?"눈빛이 이상한 사람이 나를 본다":"수상한 물건이 보랏빛으로 빛난다"),3400);
+ beep(130,.5,"sine",.05);return true;}
+function spawnDevilSelf(q){
+ let d=q.d?devilById(q.d):null;
+ if(!d||!devilFree(d))d=devilPick72(player.level>=30?3.4:2.3)||devilPick72(0);
+ if(!d)return;
+ const a=player.face+Math.PI/2*(Math.random()<.5?1:-1);
+ devil={type:"self",d,why:q.why,x:player.x+Math.cos(a)*260,y:player.y+Math.sin(a)*180,face:a+Math.PI,walk:0,t:150,sayT:1.2};
+ burst(devil.x,devil.y-40,d.color||d.g.color,46,260);shake=6;beep(98,.6,"sawtooth",.05);
+ toast("😈 <b>악마가 나에게 다가온다…</b><br>"+q.why,3400);}
+function endDevil(msg){
+ if(!devil)return;
+ burst(devil.x,devil.y-34,devil.d.color||devil.d.g.color,26,200);
+ if(msg)floater(devil.x,devil.y-100,msg,"#cbb6ff");
+ devil=null;devilT=followers.length?rand(480,840):rand(240,420);}
+function updateDevil(dt){
+ if(mode!=="play")return;
+ checkDevilMilestone();
+ if(!devil){
+   if(devilBusy())return;
+   if(devilQueue.length&&wanted<=0){spawnDevilSelf(devilQueue.shift());return;}
+   devilT-=dt;
+   if(devilT<=0&&!spawnDevilHost())devilT=15;
+   return;}
+ const v=devil,d=Math.hypot(v.x-player.x,v.y-player.y);
+ if(!(devilBusy()&&!player.inCar))v.t-=dt;
+ if(v.t<=0||d>3000){endDevil("…다음에 또 보자");return;}
+ if(v.type==="person"){const c=v.host;
+   if(c.dead||!citizens.includes(c)){ /* 숙주가 죽으면 악마가 빠져나와 직접 말을 건다 */
+     v.type="self";v.why="내가 깃든 사람을 잃었다. 대신 네가 마음에 들었다";v.face=0;v.walk=0;v.t=150;v.sayT=1;v.host=null;
+     burst(v.x,v.y-40,"#c084fc",40,260);floater(v.x,v.y-104,"✨ 악마가 빠져나왔다!","#e0b3ff");return;}
+   c.vx=c.vy=0;c.x=v.x;c.y=v.y;c.panic=0;
+   if(d<420)c.face=Math.atan2(player.y-c.y,player.x-c.x);
+ }else if(v.type==="self"){
+   v.walk+=dt*3;v.face=Math.atan2(player.y-v.y,player.x-v.x);
+   if(d>104&&!devilBusy()){const s=Math.min(d-100,(d>500?420:170)*dt);v.x+=Math.cos(v.face)*s;v.y+=Math.sin(v.face)*s;}}
+ v.sayT-=dt;
+ if(v.sayT<=0&&d<520){v.sayT=rand(4,6);
+   floater(v.x,v.y-(v.type==="thing"?46:v.type==="self"?130:100),pick(v.type==="self"?["…너를 지켜보고 있었다","가까이 와라","나와 계약하자"]
+     :v.type==="person"?["…이봐, 거기 너","이 몸은 잠깐 빌렸다","힘이 필요하지 않나?"]
+     :["…나를 집어 들어라","들리나? 여기다","힘을 원하나?"]),"#d9b8ff");}
+ if(Math.random()<dt*9)particles.push({x:v.x+rand(-18,18),y:v.y-rand(0,v.type==="thing"?16:60),vx:rand(-8,8),vy:rand(-46,-18),
+   t:0,life:rand(.5,1),col:Math.random()<.5?"#a855f7":(v.d.color||v.d.g.color),size:3.5});}
+const DEVIL_ART={ /* 한 글자 = 한 칸(1.75) */
+ ring:["..rrr..",".rRRRr.","..yyy..",".y...y.","y.....y","y.....y",".y...y.","..yyy.."],
+ book:["kkkkkkkkk","kpppppppk","kpp.y.ppk","kpyyyyypk","kpp.y.ppk","kpp.y.ppk","kpppppppk","kwwwwwwwk","kkkkkkkkk"],
+ doll:["..bbbbb..",".bbbbbbb.",".bsssssb.",".bsksrsb.",".bsssssb.","..skkks..","..ppppp..",".sppppps.","..ppppp..","..s...s..","..k...k.."],
+ mirror:["..yyyyy..",".ywwcccy.","ywwckcccy","ywcckkccy","yccckccwy","ycckccwwy",".ycccwwy.","..yyyyy..","...yyy...","...yyy..."],
+ watch:["...yy...","...yy...","..yyyy..",".ywwwwy.","ywwkwwwy","ywwkkkwy","ywwwwwwy",".ywwwwy.","..yyyy.."]};
+const DEVIL_COL={r:"#b3122e",R:"#ff4d6d",y:"#d9a520",k:"#1a1424",p:"#5b2a86",w:"#efe9ff",b:"#5a3a22",s:"#f0c9a4",c:"#8fb7d8"};
+function drawDevil(){
+ const v=devil;if(!v)return;
+ const pulse=.6+Math.sin(timeNow*4)*.25;
+ ctx.save();
+ for(let i=0;i<24;i++){const a=timeNow*.9+i/24*Math.PI*2;ctx.globalAlpha=pulse;
+   px(ctx,snapB(v.x+Math.cos(a)*(v.type==="thing"?26:36)),snapB(v.y+3+Math.sin(a)*(v.type==="thing"?10:14)),BLOCK*2,BLOCK*2,i%2?"#a855f7":"#5b21b6");}
+ ctx.globalAlpha=1;
+ if(v.type==="thing"){const art=DEVIL_ART[v.thing],w=art[0].length,hh=art.length;
+   const x0=snapB(v.x-w*BLOCK/2),y0=snapB(v.y-hh*BLOCK-6-Math.sin(timeNow*2.4)*4);
+   pxEllipse(ctx,v.x,v.y+3,11,4,"rgba(12,10,22,.45)",BLOCK);
+   art.forEach((row,j)=>{for(let i=0;i<w;i++)if(row[i]!==".")px(ctx,x0+i*BLOCK,y0+j*BLOCK,BLOCK+.15,BLOCK+.15,DEVIL_COL[row[i]]);});}
+ else if(v.type==="self")drawDemon(ctx,v.x,v.y,v.d,v.face,v.walk,0,v);
+ ctx.restore();}
+function devilName(d){return d.greater?"위대한 악마 "+d.name:d.g.name+" "+d.name;}
+function devilTouch(){
+ const v=devil;if(!v||v.type==="self"&&devilBusy())return null;
+ if(Math.hypot(v.x-player.x,v.y-player.y)>(v.type==="self"?130:74))return null;
+ return{label:v.type==="person"?"E 😈 말을 거는 사람과 이야기하기":v.type==="thing"?"E 🕯 "+v.name+" 집어 들기":"E 😈 다가온 악마와 이야기하기",
+   x:v.x,y:v.y,by:v.y-(v.type==="self"?150:v.type==="thing"?52:106),fn:openDevilPanel};}
+function openDevilPanel(){
+ const v=devil;if(!v)return;
+ const d=v.d,cur=currentDemon(),hpp=Math.min(hpPrice(d),Math.max(0,Math.floor(player.hp)-5)),col=d.color||d.g.color;
+ const say=DEVIL_SAY[d.key]||["내 이름은 "+d.name+". 내 힘은 "+d.skill+"이다. 써 보고 싶지 않나?",
+   "나 "+d.name+"의 힘, "+d.skill+". 너라면 제대로 쓸 수 있겠지.","오래 기다렸다. "+d.skill+", 전부 네 것이 될 수 있다."][d.no%3];
+ const from=v.type==="person"?"말을 걸던 사람의 눈이 까맣게 변하고, 다른 목소리가 흘러나온다."
+   :v.type==="thing"?"손에 쥔 "+v.name+"에서 목소리가 울린다.":"악마가 바로 앞에 멈춰 섰다. “"+escHtml(v.why)+".”";
+ const n=d.greater?[1,2,3,4,5]:[1,2];
+ $("demonCard").innerHTML='<div class="dlg"><div class="dlgPortrait">'+
+  (d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
+  '</div><div class="dlgBody"><span class="dlgName" style="color:'+col+'">'+devilName(d)+'</span>'+
+  '<div class="dlgSub">'+from+'</div><div class="quest">“'+say+'”</div>'+
+  '<div class="sk">'+n.map(s=>(s===5?"고유 스킬":"스킬"+s)+": "+skillDesc(d,s)).join("<br>")+
+  '<br>계약의 대가: <b style="color:#ff8fab">체력 '+hpp+'</b>'+
+  (cur?'<br>⚠️ 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thrall?' (수하도 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
+  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">🔮 '+(cur?'갈아타고 계약한다':'계약한다')+'</button>'+
+  '<button class="dBtn" id="dvNo">✋ 거절한다</button>'+
+  '<button class="dBtn" id="dvLater">⏳ 더 생각한다</button></div></div></div>';
+ $("demonPanel").style.display="flex";
+ const close=()=>{$("demonPanel").style.display="none";$("demonCard").innerHTML="";};
+ $("dvLater").onclick=()=>{close();if(devil===v)v.t=Math.max(v.t,45);};
+ $("dvNo").onclick=()=>{close();toast("✋ <b>"+devilName(d)+"</b>의 제안을 거절했다",2600);endDevil("…후회하게 될 거다");saveGame(true);};
+ $("dvYes").onclick=()=>{
+   if(!devilFree(d)){close();toast("⛔ <b>"+d.name+"</b>은(는) 그사이 다른 계약자와 계약했다");endDevil("");return;}
+   close();const at={d,x:v.x,y:v.y};endDevil("");
+   if(currentDemon())breakContract();
+   player.hp-=hpp;player.hurtT=.4;
+   if(d.greater)contractGreater(d,at);else contract(at,"체력 대가");};
+ beep(196,.3,"triangle",.06);}
+function contractGreater(d,at){
+ contracted.clear();greaterContract=d.key;greaterSeen.add(d.key);
+ followers=[{d,x:player.x,y:player.y+40,face:player.face,walk:0,trail:[]}];
+ burst(at.x,at.y-30,d.color,70,340);shake=10;sContract();demonSummonT=25;
+ toast("🔮 <b>위대한 악마 "+d.name+"</b>와(과) 계약 완료!<br>스킬 1·2·3·4와 고유 스킬 6을 쓸 수 있다",5600);
+ gainMagi(25,"악마 계약",player.x,player.y,true);gainExp(18);checkObjective();updateHUD();saveGame(true);}
 function currentDemon(){return followers.length?followers[0].d:
  contracted.size?DEMONS[[...contracted][0]-1]:null;}
 function breakContract(){
@@ -11724,7 +11883,7 @@ function update(dt){
      if(dd>skillAim.range){skillAim.dx*=skillAim.range/dd;skillAim.dy*=skillAim.range/dd;}
      skillAim.x=player.x+skillAim.dx;skillAim.y=player.y+skillAim.dy;}}
  buffT=Math.max(0,buffT-dt);shieldT=Math.max(0,shieldT-dt);if(shieldT<=0)shieldHp=0;
- updateCircles();
+ updateCircles();updateDevil(dt);
  stealthT=Math.max(0,stealthT-dt);detectT=Math.max(0,detectT-dt);timeSlowT=Math.max(0,timeSlowT-dt);playerSlowT=Math.max(0,playerSlowT-dt);
  if(playerPoisonT>0){playerPoisonT-=dt;player._poisonTick=(player._poisonTick||0)+dt;
    if(player._poisonTick>0.6&&!player.dead){player._poisonTick=0;hurtPlayer(playerPoisonDps*0.6,player.face,null);}}
@@ -11956,7 +12115,7 @@ function update(dt){
  if(mode==="play"&&!inInterior&&!inStation){ /* 다른 위대한 악마의 희귀한 징조 */
    greaterOmenT-=dt;
    if(greaterOmenT<=0){greaterOmenT=rand(420,900);
-     const cand=GREATER_DEMONS.filter(g=>g.key!=="lucifer"&&g.key!==greaterContract);
+     const cand=GREATER_DEMONS.filter(g=>g.key!==greaterContract);
      const gd=pick(cand);greaterSeen.add(gd.key);
      news("속보: 서울 상공에 "+gd.name+"의 징조가 나타났다는 목격담이 이어지고 있습니다.");
      toast(gd.icon+" <b>위대한 악마 "+gd.name+"</b>의 징조가 스쳤다 — "+gd.sin+"의 기운이다<br>도감에서 확인할 수 있다",5200);
@@ -13539,7 +13698,7 @@ function drawPet(){
  const fx=Math.cos(pet.face),fy=Math.sin(pet.face);
  pxEllipse(ctx,x+2,y+3,20,6,"rgba(12,14,10,.38)",3); /* 그림자 */
  if(PET_IMG.complete&&PET_IMG.naturalWidth){
-   const FW=40,FH=61; /* 플레이어(키 약 88)보다 확실히 작은 개 */
+   const FW=32,FH=49; /* 플레이어(키 약 88)보다 확실히 작은 개 */
    ctx.save();
    ctx.translate(snapB(x+fx*lunge),snapB(y+fy*lunge*0.5-jump-bob));
    ctx.imageSmoothingEnabled=false; /* 크고 또렷한 네모 픽셀 유지 */
@@ -13603,7 +13762,7 @@ function toggleDemonForm(){
  if(demonForm){revertDemonForm("manual");return;}
  const fail=msg=>{toast(msg,4200);beep(220,.15,"square",.04);
    floater(player.x,player.y-112,msg.replace(/<[^>]+>/g,""),"#ffd9d9");};
- if(!followers.length){fail("🔮 계약한 악마가 없어 현현할 수 없다 — 마법진에서 계약해라");return;}
+ if(!followers.length){fail("🔮 계약한 악마가 없어 현현할 수 없다 — 악마가 다가오면 계약해라");return;}
  if(player.inCar||ride){fail("🚗 차·이동 중에는 현현할 수 없다 — 내려서 해라");return;}
  if(player.pose){fail("일어나서 현현해라");return;}
  if(magi<MAGI_MAX){fail("🖤 마기가 부족하다 (<b>"+Math.floor(magi)+"/"+MAGI_MAX+
@@ -13630,7 +13789,7 @@ function toggleDemonForm(){
 function summonDemon(announce){
  if(demonForm){if(announce)toast("😈 <b>악마 현현 중</b>이다 — 따로 소환되지 않는다. 내가 곧 악마다",4200);return;}
  if(!followers.length){
-   if(announce)toast("🔮 계약한 악마가 없다 — 마법진에서 계약해야 소환할 수 있다",4200);
+   if(announce)toast("🔮 계약한 악마가 없다 — 악마가 다가오면 계약해라",4200);
    return;}
  demonSummonT=25;
  const f=followers[0];
@@ -13807,6 +13966,7 @@ function render(){
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>drawCar(c)});});
  drawHouseDoors(drawables);
  BILLBOARDS.forEach(b=>{if(inView(b.x,b.y,260))drawables.push({y:b.y+70,f:()=>drawBillboard(b)});});
+ if(devil&&inView(devil.x,devil.y,300))drawables.push({y:devil.y+(devil.type==="person"?-1:5),f:drawDevil});
  CIRCLES.forEach(cl=>{if(!contracted.has(cl.d.no)&&inView(cl.x,cl.y,360))
    drawables.push({y:cl.y+6,f:()=>drawCircle(cl)});});
  if(player.prison)prisonFolk.forEach(n=>drawables.push({y:n.y,f:()=>{drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,0,0);
@@ -14157,6 +14317,7 @@ function drawMinimap(target){
  FACILITIES.filter(f=>f.type==="subway").forEach(f=>{c.fillStyle="#a78bfa";c.fillRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
  CIRCLES.forEach(cl=>{if(!circleActive(cl))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
+ if(devil){c.fillStyle="#fff";c.fillRect(devil.x*sx-3,devil.y*sy-3,6,6);c.fillStyle="#a21caf";c.fillRect(devil.x*sx-2,devil.y*sy-2,4,4);}
  cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
   c.fillStyle=v.police?"#38bdf8":v.kind==="super"?"#ff5c8a":v.kind==="bus"?"#4da3ff":v.kind==="truck"?"#c9a86a":v.kind==="taxi"?"#f59e0b":"#e8e8e8";
   const sz=v.kind==="bus"?4.6:v.kind==="super"?4.2:3.2;c.fillRect(v.x*sx-sz/2,v.y*sy-sz/2,sz,sz);});
@@ -14260,7 +14421,7 @@ function updateSkillUI(force){
    const label=d?skillLabel(d,slot):"악마 스킬 "+slot;
    const desc=d?(demonForm?"악마 현현 중 — 본연의 힘 · 피해·범위↑ · 마력 "+Math.ceil(SKILL_META[demonSkillType(d,slot)].mp*0.5)
      :SKILL_META[demonSkillType(d,slot)].desc+" · 마력 "+SKILL_META[demonSkillType(d,slot)].mp)
-     :"계약 악마 없음 — 마법진에서 계약";
+     :"계약 악마 없음 — 악마가 찾아온다";
    const bound=slot===5&&thrall;
    const boundTxt=bound?(thrallJob?thrallJobLabel():"👑 수하 명령"):"";
    const key=label+"|"+desc+"|"+boundTxt;
@@ -14480,13 +14641,13 @@ function clickBlocked(x,y){
      if(Math.hypot(x-c.x,y-c.y)<(c.kind==="bus"?58:c.kind==="super"?52:46))return true;}}
  return Math.hypot(e.x-x,e.y-y)>1.5;}
 function clickClear(ax,ay,bx,by){ /* 두 점 사이를 곧장 걸어갈 수 있나 */
- const n=Math.ceil(Math.hypot(bx-ax,by-ay)/12);
+ const n=Math.ceil(Math.hypot(bx-ax,by-ay)/(pentMap()?6:12));
  for(let i=1;i<=n;i++)if(clickBlocked(ax+(bx-ax)*i/n,ay+(by-ay)*i/n))return false;
  return true;}
 function clickPath(tx,ty,from){
  const sx=(from||player).x,sy=(from||player).y;
  if((!from&&player.jailed&&!player.prison)||clickClear(sx,sy,tx,ty))return[{x:tx,y:ty}];
- const pent=pentMap(),G=pent?12:24,KM=pent?9000:2600,open=[],seen=new Map(),seenB=new Map();
+ const pent=pentMap(),G=pent?6:24,KM=pent?9000:2600,open=[],seen=new Map(),seenB=new Map();
  const blk=(i,j)=>{const k=i+","+j;let v=seenB.get(k);if(v===undefined){v=clickBlocked(sx+i*G,sy+j*G);seenB.set(k,v);}return v;};
  const h=(i,j)=>Math.hypot(sx+i*G-tx,sy+j*G-ty);
  const push=n=>{let a=open.length;open.push(n);
@@ -14699,7 +14860,7 @@ function toggleCodex(){const c=$("codex");
      '<b style="color:'+d.color+'">'+d.name+'</b> · '+d.sin+(cur?" ✓ 계약 중":seen?" · 징조를 봤다":" · 희귀 등장")+
      '<div class="sk">'+d.desc+'<br>'+d.skill+'<br>'+
      [1,2,3,4].map(slot=>slot+" "+skillLabel(d,slot)).join("<br>")+(d.sk5?"<br>고유 "+skillDesc(d,5):"")+
-     (d.key==="lucifer"?"<br>시작부터 계약 중 · 평소엔 오라만, 소환하면 모습이 보인다":"<br>도감/희귀 등장으로만 만날 수 있다")+
+     (d.key==="lucifer"?"<br>레벨 25가 되면 찾아온다":d.key==="satan"?"<br>10명을 죽이면 찾아온다":d.key==="beelzebub"?"<br>35명을 죽이면 찾아온다":"<br>레벨 "+Object.keys(DEVIL_LV).find(l=>DEVIL_LV[l]===d.key)+"이 되면 찾아온다")+
      '</div></div>';}).join("")+"</div>"+
   GRADES.filter(g=>g.key!=="greater").map(g=>{
    const list=DEMONS.filter(d=>d.grade===g.key);
@@ -14804,6 +14965,12 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"가구 크기 조정",items:[
+  "펜트하우스의 소파·의자·침대가 너무 컸던 것을 캐릭터에 맞게 절반으로 줄였다. 테라스 식탁 앞 의자를 빼서 끝까지 걸어 다닐 수 있다."]},
+ {date:"2026-12-26",title:"악마가 먼저 다가온다",items:[
+  "악마가 사람이나 물건에 깃들어 말을 걸어온다. 5레벨마다, 그리고 3·10·20·35명…을 죽일 때마다 악마가 직접 찾아온다.",
+  "계약할지 거절할지 내가 정한다. 대가는 체력이다. 루시퍼는 레벨 25, 사탄은 10명을 죽이면 온다. 다른 위대한 악마와도 계약할 수 있다.",
+  "새로 시작하면 계약한 악마 없이 시작한다. 이어하던 저장은 지금 악마를 그대로 가진다."]},
  {date:"2026-12-26",title:"새 공격 동작",items:[
   "공격할 때 손이 따로 튀어나오지 않는다. 주머니의 팔을 빼서 어깨·팔꿈치까지 이어진 팔로 뻗고, 몸이 기울며 다리를 벌려 디딘다."]},
  {date:"2026-12-26",title:"새 펜트하우스",items:[
@@ -15888,7 +16055,7 @@ function interiorPoints(){
     beep(523,.14,"triangle",.045);updateHUD();saveGame(false);}}
  ];
  if(k==="home"&&isPenthouse(inInterior)){
-  const P=(x,y,r,label,fn)=>({x:pX(x),y:pX(y),r,label,fn});
+  const P=(x,y,r,label,fn)=>({x:pX(x),y:pX(y),r:r*.62,label,fn});
   const seat=(sx,sy,face,ex,ey,msg)=>sitPose(pX(sx),pX(sy),face,pX(ex),pX(ey),msg);
   const UP=-Math.PI/2,DN=Math.PI/2;
   return[
@@ -16019,7 +16186,7 @@ function interiorPoints(){
 function interiorInteract(){
  const pts=interiorPoints(),D=interiorDoor(),LF=pentMap()?PENT_LIFT:{x:180,y:495};
  if(inInterior.golden&&!inInterior.roof){
-   pts.push({x:LF.x,y:LF.y,r:pentMap()?84:112,label:"E 🛗 엘리베이터 (골든캐슬 "+(inInterior.floor||1)+"층 "+floorLabel(inInterior)+" · 총 9층)",fn:openElevator});
+   pts.push({x:LF.x,y:LF.y,r:pentMap()?50:112,label:"E 🛗 엘리베이터 (골든캐슬 "+(inInterior.floor||1)+"층 "+floorLabel(inInterior)+" · 총 9층)",fn:openElevator});
    if((inInterior.floor||1)===1)
      pts.push({x:D.x,y:D.y,r:104,label:"E 🚪 현관문으로 나가기",fn:exitInterior});
    else if(homeDoor.phase==="ringing"||homeDoor.phase==="waiting"||homeDoor.phase==="forcing")
@@ -16108,16 +16275,16 @@ const HOME_SOLIDS=[
 function isPenthouse(desc){return !!desc&&desc.kind==="home"&&(desc.tier||0)>=3;}
 /* 새 펜트하우스: 그림 한 장(2000×938 기준 좌표)을 바닥으로 쓴다.
    그림 한 칸 = BLOCK(1.75)이라 캐릭터 픽셀과 크기가 똑같다. */
-const PENT={k:1.015,w:2030,h:952};
+const PENT={k:.5075,w:1015,h:476}; /* 가구가 캐릭터 키에 맞는 크기 */
 const pX=v=>v*PENT.k;
 const PENT_DOOR={x:pX(916),y:pX(868)},PENT_LIFT={x:pX(445),y:pX(322)};
 const PENT_SOLIDS=[
  /* 테라스 */
  [0,0,48,938],[0,0,2000,48],[1965,0,2000,938],[50,0,132,100],[190,0,420,84],[108,95,340,182],[50,135,112,188],
- [415,20,702,116],[415,110,506,186],[700,0,935,90],[935,40,1205,182],[1262,148,1345,190],[1275,0,1525,90],
+ [415,20,702,116],[415,110,506,186],[700,0,935,90],[935,40,1205,158],[1262,148,1345,190],[1275,0,1525,90],
  [1528,60,1668,172],[1662,80,1800,142],[1722,95,1865,190],[1862,0,1965,190],
  /* 집 북쪽 벽·주방 조리대·냉장고·책상 */
- [0,188,613,300],[70,300,142,352],[757,188,785,300],[785,188,1340,384],[1250,340,1336,584],[1336,188,1366,545],
+ [0,188,613,300],[70,300,142,352],[757,200,785,300],[785,200,1340,384],[1250,340,1336,584],[1336,188,1366,545],
  [1366,188,1446,330],[1366,330,1425,548],[1425,435,1462,498],[1506,188,1965,338],
  /* 침실 */
  [1622,330,1668,362],[1655,338,1965,552],[1872,515,1965,600],[1728,555,1838,642],[1840,590,1965,650],
@@ -16133,7 +16300,7 @@ const PENT_SOLIDS=[
 /* 지금 있는 곳이 새 펜트하우스인가 (옥상·골든캐슬 1~8층 제외) */
 function pentMap(d){d=d||inInterior;return isPenthouse(d)&&!d.roof&&(!d.golden||(d.floor||1)===9);}
 function interiorDoor(){return pentMap()?PENT_DOOR:{x:620,y:664};}
-function interiorBox(){return pentMap()?{x0:60,x1:PENT.w-52,y0:62,y1:pX(908)}:{x0:76,x1:interiorW()-76,y0:152,y1:696};}
+function interiorBox(){return pentMap()?{x0:30,x1:PENT.w-26,y0:30,y1:pX(908)}:{x0:76,x1:interiorW()-76,y0:152,y1:696};}
 function interiorH(){return pentMap()?PENT.h:ST.h;}
 const PENT_SEARCH=[[916,840],[640,870],[725,400],[180,820],[1160,500],[900,740],[1200,800],[1480,400],[1560,600],
  [1600,730],[1480,120],[800,130],[1000,410]].map(q=>[pX(q[0]),pX(q[1])]);
@@ -16142,7 +16309,7 @@ function pentSteer(n,tx,ty,speed,dt){
  if(!pentMap())return steer(n,tx,ty,speed,dt);
  if(!n._pp||timeNow>n._ppT||Math.hypot(n._ppx-tx,n._ppy-ty)>90){
    n._pp=clickPath(tx,ty,n);n._ppT=timeNow+rand(1.4,2);n._ppx=tx;n._ppy=ty;}
- while(n._pp.length>1&&Math.hypot(n._pp[0].x-n.x,n._pp[0].y-n.y)<12)n._pp.shift();
+ while(n._pp.length>1&&Math.hypot(n._pp[0].x-n.x,n._pp[0].y-n.y)<6)n._pp.shift();
  const q=n._pp[0]||{x:tx,y:ty};return steer(n,q.x,q.y,speed,dt);}
 const SHOP_SOLIDS=[
  {x:300,y:282,w:640,h:44}, /* 계산대 */
@@ -16203,6 +16370,7 @@ function interiorChaseActive(){
  return list.some(n=>!n.dead&&n.hostileKind&&n.aiState==="chase");}
 let interiorEntrySeen=false,interiorCrimeT=-99,interiorNoise=null,elevatorRide=null;
 function collideInterior(e,r){
+ if(pentMap())r*=.6;
  const B=interiorBox();e.x=clamp(e.x,B.x0,B.x1);e.y=clamp(e.y,B.y0,B.y1);
  const solids=interiorSolids();
  for(const s of solids){
@@ -17087,12 +17255,14 @@ function drawPixelRoom(src,x,y,w,h){ /* 보이는 부분만 그린다 */
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
  ctx.drawImage(c,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,x+x0,y+y0,x1-x0,y1-y0);ctx.imageSmoothingEnabled=false;}
 function drawPenthouse(desc){
+ if(pentNow()!==/p$/.test(_lastResizeKey))resize();
  if(desc.roof){drawRooftop(desc);return;}
  const nf=nightFactor(),vx=cam.x-VW/ZOOM/2-60,vy=cam.y-VH/ZOOM/2-60;
  px(ctx,vx,vy,VW/ZOOM+120,VH/ZOOM+120,"#23242e");
- drawPixelRoom("assets/penthouse.webp",0,0,PENT.w,PENT.h);
- /* 옥상 계단 */
- const sx=pX(858),sw=pX(72);
+ drawPixelRoom("assets/penthouse-v2.webp",0,0,PENT.w,PENT.h);
+ /* 옥상 계단·엘리베이터는 두 배 좌표로 그려 절반으로 줄인다 */
+ ctx.save();ctx.scale(.5,.5);
+ {const pX=v=>v*PENT.k*2;const sx=pX(858),sw=pX(72);
  px(ctx,sx,0,sw,pX(90),"#3b2416");
  for(let i=0;i<7;i++){const y=i*13;px(ctx,sx+7,y,sw-14,10,shade("#a5673a",-34+i*9));px(ctx,sx+7,y,sw-14,2,"#d39a62");}
  px(ctx,sx,0,7,pX(90),"#6b4128");px(ctx,sx+sw-7,0,7,pX(90),"#6b4128");
@@ -17103,8 +17273,9 @@ function drawPenthouse(desc){
    px(ctx,x+11,y+22,w/2-13,h-22,"#aab0ba");px(ctx,x+w/2+2,y+22,w/2-13,h-22,"#aab0ba");
    px(ctx,x+11,y+22,4,h-22,"#c8cdd6");px(ctx,x+w/2+2,y+22,4,h-22,"#c8cdd6");
    px(ctx,x+9,y+9,w-18,13,"#1c1712");
-   ctx.fillStyle="#ffd60a";ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillText("▲ 9F ▼",x+w/2,y+20);
-   px(ctx,x+w+5,y+58,9,16,"#c9a227");px(ctx,x+w+7,y+61,5,4,"#fff3c4");px(ctx,x+w+7,y+68,5,4,"#fff3c4");}
+   ctx.fillStyle="#ffd60a";ctx.font="bold 18px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillText("9F",x+w/2,y+22);
+   px(ctx,x+w+5,y+58,9,16,"#c9a227");px(ctx,x+w+7,y+61,5,4,"#fff3c4");px(ctx,x+w+7,y+68,5,4,"#fff3c4");}}
+ ctx.restore();
  if(tvOn){ /* TV 화면 */
    const cols=["#38bdf8","#ff8fab","#4ade80","#ffd60a"],q=PENT_TV;
    ctx.save();ctx.globalAlpha=.62+Math.sin(timeNow*9)*.08;ctx.fillStyle=cols[Math.floor(timeNow*1.4)%4];
@@ -17115,12 +17286,12 @@ function drawPenthouse(desc){
    ctx.globalAlpha=nf*.13;ctx.fillRect(0,pX(188),PENT.w,PENT.h);ctx.restore();
    ctx.save();ctx.globalAlpha=nf;
    [[460,160],[803,165],[1376,165],[1897,262],[1925,515],[1880,608]].forEach(q=>{
-     pxEllipse(ctx,pX(q[0]),pX(q[1]),10,6,"rgba(255,226,150,.12)",1.75);
-     for(let i=1;i<9;i++)pxEllipse(ctx,pX(q[0]),pX(q[1]),i*11,i*6.5,"rgba(255,214,130,.035)",1.75);});
+     pxEllipse(ctx,pX(q[0]),pX(q[1]),5,3,"rgba(255,226,150,.12)",1.75);
+     for(let i=1;i<9;i++)pxEllipse(ctx,pX(q[0]),pX(q[1]),i*6,i*3.6,"rgba(255,214,130,.035)",1.75);});
    ctx.restore();}
  if(player.pose&&player.pose.type==="shower")for(let i=0;i<6;i++)
-   px(ctx,pX(1380)+i*10,pX(828)+((timeNow*60+i*17)%36),3,9,"rgba(190,230,255,.8)");
- ctx.save();ctx.translate(PENT_DOOR.x-620,PENT_DOOR.y-632);drawHomeDoorOverlay();ctx.restore();
+   px(ctx,pX(1375)+i*5.25,pX(800)+((timeNow*60+i*17)%42),1.75,7,"rgba(190,230,255,.8)");
+ ctx.save();ctx.translate(PENT_DOOR.x,PENT_DOOR.y+22);ctx.scale(.62,.62);ctx.translate(-620,-676);drawHomeDoorOverlay();ctx.restore();
 }
 const PENT_TV=[[80,417],[108,462],[94,607],[64,555]];
 function drawInterior(){
@@ -18858,7 +19029,7 @@ function saveGame(show){
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
   wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},
   ...jobsStocksSaveData(),
-  kills,destroyCount,objectiveIdx,ate:!!window._ate,castleSeen,thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
+  devil:devilSave(),kills,destroyCount,objectiveIdx,ate:!!window._ate,castleSeen,thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
   circles:CIRCLES.map(cl=>cl.d.no),
   demonNextAt,demonSeen,
@@ -18867,7 +19038,7 @@ function saveGame(show){
   inStation,stationPaid,surfaceReturn,placeOverride,placeOverrideT:Math.ceil(placeOverrideT),
   inInterior:inInterior?{kind:inInterior.kind,name:inInterior.name,homeId:inInterior.homeId||null,
    shopKey:inInterior.shopKey||null,tier:inInterior.tier||0,price:inInterior.price||0,heal:inInterior.heal||0,brand:inInterior.brand||null,golden:!!inInterior.golden,
-   floor:inInterior.floor||1,floors:inInterior.floors||0,roof:!!inInterior.roof,map:pentMap()?2:0}:null,
+   floor:inInterior.floor||1,floors:inInterior.floors||0,roof:!!inInterior.roof,map:pentMap()?3:0}:null,
   interiorReturn,
   ordersUsed, /* 매혹 명령 누적 횟수 (신고 확률 유지) */
   /* 이동 중 저장: 요금은 출발 때 냈으므로 복원 시 목적지 도착으로 처리 */
@@ -19037,6 +19208,7 @@ function applySave(d){
  restoreJobsStocks(d);
  bestHomeGranted=!!d.bestHomeGranted;
  grantBestHome(true); /* 최고가 집 소유 추가 (다른 진행 유지) */
+ devilLoad(d.devil);
  kills={demon:Math.max(0,(d.kills&&d.kills.demon)|0),
         contractor:Math.max(0,(d.kills&&d.kills.contractor)|0),
         mayor:Math.max(0,(d.kills&&d.kills.mayor)|0),
@@ -19082,7 +19254,7 @@ function applySave(d){
      golden:d.inInterior.homeId==="home8"||!!d.inInterior.golden,
      floor:clamp(d.inInterior.floor|0,1,30),floors:clamp(d.inInterior.floors|0,0,30),roof:!!d.inInterior.roof},true);
    /* 옛 펜트하우스 구조에서 저장했으면 현관에서 시작한다 */
-   if(!pentMap()||d.inInterior.map===2){const B=interiorBox();player.x=clamp(px0,B.x0,B.x1);player.y=clamp(py0,B.y0,B.y1);}
+   {const mv=d.inInterior.map,q=mv===2?.5:1;if(!pentMap()||mv===2||mv===3){const B=interiorBox();player.x=clamp(px0*q,B.x0,B.x1);player.y=clamp(py0*q,B.y0,B.y1);if(pentMap())collideInterior(player,15);}}
  }else if(d.inStation){
    inStation=true;stationPaid=!!d.stationPaid;makeStationNPCs();indoorZoom=true;resize();
    player.x=clamp(px0,36,ST.w-36);player.y=clamp(py0,120,632);
@@ -19221,7 +19393,7 @@ function startNewGame(){
    weatherLabel="날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음");
    $("weatherTxt").textContent=weatherLabel;}
  startPlay("🏰 <b>"+escHtml(displayName())+"</b>, 골든캐슬 앞에서 새로 시작한다!<br>"+
-   "Lv.20 · 💰 <b>500억 원</b> · <b>루시퍼</b>와 계약 중<br>"+
+   "Lv.20 · 💰 <b>500억 원</b> · 아직 계약한 악마 없음<br>"+
    "👑 서울시장 한도윤과 AI 계약자 3명이 대놓고 성장 중 — 지도 👑·🟪 표시를 봐라. 능력은 써봐야 안다");
  setTimeout(()=>news("속보: 서울시장 한도윤이 대규모 개발 사업을 발표했습니다. 강남·명동·동대문에서는 악마 계약자들의 세력 다툼이 이어지고 있습니다."),3500);
  saveGame(true);
@@ -19511,7 +19683,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-17";
+const BUILD="20261226-18";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
