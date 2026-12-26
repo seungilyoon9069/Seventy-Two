@@ -4229,7 +4229,7 @@ const LUC_HI=2; /* 루시퍼는 화면 크기는 그대로, 점만 두 배 촘�
  sheet.onload=()=>{LUC_DIR_IMGS.forEach((cv,k)=>{
    cv.width=170;cv.height=108;cv.getContext("2d").drawImage(sheet,k*170,0,170,108,0,0,170,108);cv._ready=true;});
   sheet.removeAttribute("src");};
- sheet.src="assets/lucifer-dirs-v4.png";}
+ sheet.src="assets/lucifer-dirs-v5.png";}
 /* 등급별 키(블록). 동행 악마는 작게(기사 41~왕 55), 마법진에서는 +26블록으로
    크게 띄워 모바일 화면에서도 날개·머리·꼬리 실루엣이 읽히게 한다.
    루시퍼만 예외: 왕관·발밑 검은불꽃까지 포함해 50블록으로 그린다.
@@ -11837,7 +11837,7 @@ function openDevilPanel(){
  if(!v.game)v.game=v.free?{d,list:[]}:dgameMake(d);
  const n=d.greater?[1,2,3,4,5]:[1,2];
  $("demonCard").innerHTML='<div class="dlg"><div class="dlgPortrait">'+
-  (d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
+  (d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
   '</div><div class="dlgBody"><span class="dlgName" style="color:'+col+'">'+devilName(d)+'</span>'+
   '<div class="dlgSub">'+from+'</div><div class="quest">“'+say+'”</div>'+
   '<div class="sk">'+n.map(s=>(s===5?"고유 스킬":"스킬"+s)+": "+skillDesc(d,s)).join("<br>")+
@@ -11967,7 +11967,7 @@ function breakContract(){
 }
 function openBreakPanel(){
  const cur=currentDemon();if(!cur)return;
- openPanel((cur.key==="lucifer"?'<div style="text-align:center"><img src="assets/lucifer-front-v2.png" alt="루시퍼" style="height:216px;max-width:92%;object-fit:contain;image-rendering:pixelated"></div>'
+ openPanel((cur.key==="lucifer"?'<div style="text-align:center"><img src="assets/lucifer-front-v3.png" alt="루시퍼" style="height:216px;max-width:92%;object-fit:contain;image-rendering:pixelated"></div>'
     :cur.greater?'<div style="font-size:74px;text-align:center">'+cur.icon+'</div>'
     :demonHiHtml(cur.no,"height:"+demonImgPx(cur)+"px;width:"+Math.round(demonImgPx(cur)*DEMON_HI_W[cur.no-1]/188)+"px;max-width:92%"))+
   '<h2 style="color:'+cur.g.color+'">'+cur.g.name+' '+cur.name+'와 계약 중</h2>'+
@@ -15185,7 +15185,7 @@ function updateHUD(){
     :"📖 "+(storyNow()?storyNow().t.replace(/<[^>]+>/g,"").slice(0,16)+"…":"스토리");
   if(om._last!==miniTxt){om._last=miniTxt;om.textContent=miniTxt;}}
  const dt=$("demonTag");
- const dtFull=!followers.length||!tagOpen?"":(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
+ const dtFull=!followers.length||!tagOpen?"":(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="" style="height:56px;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:6px">'
      :followers[0].d.greater?'<span style="font-size:44px;vertical-align:middle;margin-right:6px">'+followers[0].d.icon+'</span>'
      :demonHiHtml(followers[0].d.no,"height:56px;width:"+Math.round(56*DEMON_HI_W[followers[0].d.no-1]/188)+"px;max-width:96px;margin-right:6px"))+
      '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
@@ -15200,7 +15200,7 @@ function updateHUD(){
      '<br><span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> <span style="display:inline-block;padding:4px 8px;color:#b9bee8;border:1px solid #b9bee855">▴ 접기</span>';
  /* 평소에는 이름만 작게 접어 둔다. 누르면 펼쳐진다 */
  const dtTxt=dtFull||(followers.length
-   ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
+   ?(followers[0].d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
      '<span style="color:'+followers[0].d.g.color+'">'+followers[0].d.name+"</span>"+
      (demonForm?" <span style='color:#f5d76e'>현현 "+Math.floor(magi)+"</span>":demonSummonT>0?" <span style='color:#f5d76e'>"+Math.ceil(demonSummonT)+"초</span>":"")+
      " <span style='color:#b9bee8'>▾</span>"
@@ -15536,7 +15536,7 @@ function toggleCodex(){const c=$("codex");
   '<div class="dgrid">'+GREATER_DEMONS.map(d=>{
     const cur=followers.length&&followers[0].d===d,seen=greaterSeen.has(d.key);
     return '<div class="dcell'+(cur?" got":"")+'" style="text-align:center;border-color:'+d.color+'">'+
-     (d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="루시퍼" style="height:128px;max-width:100%;object-fit:contain">'
+     (d.key==="lucifer"?'<img src="assets/lucifer-front-v3.png" alt="루시퍼" style="height:128px;max-width:100%;object-fit:contain">'
        :'<div style="font-size:64px;line-height:1.25;'+(seen?"":"filter:brightness(.45) saturate(.4)")+'">'+d.icon+'</div>')+
      '<b style="color:'+d.color+'">'+d.name+'</b> · '+d.sin+(cur?" ✓ 계약 중":seen?" · 징조를 봤다":" · 희귀 등장")+
      '<div class="sk">'+d.desc+'<br>'+d.skill+'<br>'+
