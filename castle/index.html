@@ -4358,8 +4358,9 @@ function demonHiHtml(no,style,extra,lazy){
    칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
    모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v7.png"}};
-["satan","beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v7.png"},
+ satan:{src:"assets/satan-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:2,front:"assets/satan-front-v2.png"}};
+["beelzebub","leviathan","mammon","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
 for(let i=1;i<=72;i++)if(!DM_OLD.includes(i))GREAT_ART[i]={src:"assets/dm-"+i+"-v1.png",cw:122,ch:122,blocks:61};
@@ -4556,9 +4557,9 @@ function greatSprite(d,blocksH,dirs){
      let isx=Math.round(sx),isy=Math.round(sy);
      if(isx<0||isy<0||isx>=W2||isy>=H2)continue;
      let so=(isy*W2+isx)*4;const o=(y*W2+x)*4;
-     if(A.flame&&v>0.72){ /* 발밑 보라 불꽃: 그림 속 불꽃이 위로 날름거린다 */
+     if(A.flame&&v>0.72){ /* 발밑 불꽃(1 보라, 2 붉은 불): 그림 속 불꽃이 위로 날름거린다 */
        const fy=isy+Math.round((0.5+0.5*Math.sin(p*2+x*0.42))*1.5*sc);
-       if(fy<H2){const q=(fy*W2+isx)*4;if(src[q+3]&&src[q+2]>src[q+1]*1.7&&src[q+2]>70&&(!src[so+3]||src[so+2]>src[so+1]*1.7&&src[so+2]>70))so=q;}}
+       if(fy<H2){const q=(fy*W2+isx)*4,fl=k=>A.flame===2?src[k]>175&&src[k+1]>50&&src[k+2]<src[k+1]*.8:src[k+2]>src[k+1]*1.7&&src[k+2]>70;if(src[q+3]&&fl(q)&&(!src[so+3]||fl(so)))so=q;}}
      if(!src[so+3])continue;
      const farWing=opp&&au>0.42&&v<0.72?0.94:1;
      const dim=(farLeg?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
@@ -4570,54 +4571,31 @@ function greatSprite(d,blocksH,dirs){
       :lucFrame(dir,f/4*Math.PI*2,0.14,0));};
   return{get,lucWalk:made.walk,lucIdle:made.idle,lucAtk:made.atk,w:W2,h:H2,pad:PAD,bodyH:bodyB+PAD*2};
 }
-/* 루시퍼 발밑 검은 불꽃: 그림에 박힌 불꽃 위에 네모 픽셀 불꽃 혀를 겹쳐
-   이글이글 타오르게 한다. 혀마다 위상이 달라 높이가 제각각 출렁이고,
-   끝은 좌우로 휘며, 보라·금색 불티가 위로 피어오른다.
-   뒤쪽 혀는 다리 뒤에서 크게, 앞쪽 혀는 발 앞에서 작게 타올라 깊이가 산다.
-   걸을 때·공격할 때는 더 크게 치솟는다 */
-function drawLuciferFlames(c,x,y,drawW,front,moving,atkT){
- const t=timeNow,baseAlpha=c.globalAlpha;
- const flare=(atkT>0?1.55:moving?1.22:1)*(1+Math.sin(t*9.3)*0.07+Math.sin(t*15.7)*0.05);
- const span=drawW*0.42; /* 불꽃이 퍼지는 반폭 */
- const tongues=front?9:13;
- const groundY=y+4;
- for(let i=0;i<tongues;i++){
-  const u=tongues===1?0:(i/(tongues-1))*2-1; /* -1..1 */
-  const seed=i*3.7+(front?19.3:0);
-  const bx=x+u*span+(front?BLOCK*0.8:0);
-  /* 양옆이 높고 가운데는 낮아 발이 보인다 */
-  const prof=0.52+0.72*Math.abs(u);
-  const flick=0.62+0.24*Math.sin(t*11+seed*2.1)+0.18*Math.sin(t*17.3+seed*4.7)
-             +0.12*Math.sin(t*23.9+seed*7.3);
-  const maxH=(front?15:27)*prof*flick*flare*(0.8+hash2(i,front?5:2)*0.45);
-  const levels=Math.max(2,Math.round(maxH/BLOCK));
-  for(let lv=0;lv<levels;lv++){
-   const v=lv/levels; /* 0 바닥 → 1 끝 */
-   const sway=Math.sin(t*6.2-lv*0.75+seed*3.1)*lv*0.34
-             +Math.sin(t*10.5-lv*1.15+seed)*lv*0.14;
-   const wdt=BLOCK*(v<0.35?2.1:v<0.7?1.45:1);
-   const col=v>0.86?"#a78bfa":v>0.66?"#6d28d9":v>0.42?"#3b1d6e":v>0.18?"#1d1038":"#120a24";
-   c.globalAlpha=baseAlpha*(front?0.92:0.96)*(1-v*0.22);
-   px(c,bx+sway-wdt/2,groundY-(lv+1)*BLOCK,wdt,BLOCK,col);
-   /* 혀 옆으로 갈라지는 작은 가지 불꽃 */
-   if(lv>2&&lv<levels-2&&hash2(i*7+lv,Math.floor(t*7)+ (front?31:7))>0.72){
-    const dir=hash2(lv,i+ (front?9:3))>0.5?1:-1;
-    c.globalAlpha=baseAlpha*0.75;
-    px(c,bx+sway+dir*BLOCK*1.2,groundY-(lv+1)*BLOCK,BLOCK,BLOCK,
-       v>0.6?"#7c3aed":"#2a1650");}}
-  /* 혀 끝에서 떨어져 오르는 불티 */
-  const ep=((t*(0.55+hash2(i,11)*0.5)+hash2(i,13))%1);
-  if(ep<0.85){
-   const ex=bx+Math.sin(t*5+seed+ep*9)*BLOCK*(1+ep*2.4);
-   const ey=groundY-maxH-ep*(front?16:26)*flare;
-   c.globalAlpha=baseAlpha*(1-ep)*(front?0.9:0.8);
-   px(c,ex,ey,BLOCK,BLOCK,hash2(i,17)>0.72?"#f5d76e":"#c4b5fd");}}
- /* 바닥에 깔리는 검은 불꽃 웅덩이도 숨쉬듯 밝아졌다 어두워진다 */
- if(!front){
-  c.globalAlpha=baseAlpha*(0.20+Math.sin(t*8.6)*0.05+Math.sin(t*13.1)*0.03);
-  pxEllipse(c,x,groundY-1,span*1.02,span*0.20,"#4c1d95",3);}
- c.globalAlpha=baseAlpha;
-}
+/* 발밑에서 타오르는 불길: 루시퍼는 보라, 사탄은 붉은 불.
+   세로줄마다 높이가 따로 출렁여 혀처럼 갈라지고, 밑동은 밝고 끝은 어둡다. 뒤쪽 불은 크게, 앞쪽 불은 발이 보이게 낮게 탄다 */
+const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"]};
+function drawDemonFire(c,x,y,span,front,boost,pal){
+ const t=Math.floor(timeNow*14)/14,u=BLOCK*.8,n=Math.round(span/u),a0=c.globalAlpha,gy=y+(front?5:1);
+ if(!front){c.globalAlpha=a0*(.26+Math.sin(t*9)*.05);pxEllipse(c,x,y+2,span*1.12,span*.24,pal[3],3);c.globalAlpha=a0*(.3+Math.sin(t*13)*.06);pxEllipse(c,x,y+2,span*.72,span*.14,pal[1],3);c.globalAlpha=a0;}
+ for(let i=-n;i<=n;i++){
+  const q=i/n,aq=Math.abs(q),k=i*u*.19,sd=front?5.3:0;
+  /* 굵은 혀 + 잔 혀: 옆으로 천천히 흐르며 솟았다 꺼진다 */
+  const big=Math.pow(Math.abs(Math.sin(k*1.05+sd+Math.sin(t*2.1+k*.4)*.7)),2.2),
+   small=Math.pow(Math.abs(Math.sin(k*2.7-t*1.7+sd*2)),1.6),
+   puff=.72+.28*Math.sin(t*8.3+k*1.9+sd)+.12*Math.sin(t*17+i*1.3);
+  const edge=Math.sqrt(Math.max(0,1-q*q)),mid=front?.42+.58*Math.min(1,aq*1.7):.7+.3*aq;
+  const h=(front?15:34)*boost*edge*mid*(.2+.62*big+.28*small)*puff,m=Math.round(h/u);if(m<(front?2:3))continue; /* 불이 꺼진 틈 */
+  const base=gy+Math.round(((front?edge*5-3:-edge*4)+Math.sin(i*2.3)*1.3+Math.sin(k*1.7+t*3)*.8)/u)*u,sway=Math.sin(t*5+k*1.3)*1.6;
+  let from=0,col=null;const X=x+i*u;
+  const put=(to,cl,s)=>{if(to>from)px(c,X+Math.round(s/u)*u,base-to*u,u+.4,(to-from)*u+.4,cl);from=to;};
+  const H=[.16,.34,.56,.78,.93,1];
+  for(let j=m<6?2:m<10?1:0;j<6;j++)put(Math.round(m*H[j]),pal[j],j>3?sway*(j-3)*.8:0);
+ }
+ /* 떨어져 나와 떠오르는 불꽃 조각과 불티 */
+ for(let i=0;i<(front?5:9);i++){const s=i*2.37+(front?9:0),p=(t*(.55+hash2(i,front?21:11)*.55)+hash2(i,13))%1;
+  const ex=x+(hash2(i,front?33:29)*2-1)*span*.92+Math.sin(t*4+s+p*7)*4*p,ey=gy-(front?6:14)*boost-p*(front?26:44)*boost,w=u*(p<.35?2:p<.7?1.4:1);
+  c.globalAlpha=a0*(1-p)*.95;px(c,ex,ey,w,w,pal[p<.25?1:p<.55?2:3]);}
+ c.globalAlpha=a0;}
 function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const A=artOf(d),hi=A?A.hi||LUC_HI:1,B=BLOCK/hi;
  const blocksH=demonBlocks(d,delta)*hi;
@@ -4674,8 +4652,8 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const lunge=atkT>0?Math.sin(clamp(1-atkT/0.45,0,1)*Math.PI)*(isLuc?7:10):0;
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
- /* 루시퍼 발밑 검은 불꽃 뒤쪽 혀 (다리 뒤에서 크게 타오른다) */
- if(d.key==="lucifer")drawLuciferFlames(c,x+lx-(lucOct===0?17:lucOct===4?-17:0),y+ly-3,drawH*(lucOct%4?0.6:0.36),false,moving,atkT);
+ const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fbst=atkT>0?1.45:moving?1.12:1;
+ if(fire)drawDemonFire(c,x+lx+fxo,y+ly,fside?40:46,false,fbst,fire);
  c.save();
  c.translate(snapB(x+lx+swayX),snapB(y+ly+bobB*BLOCK));
  if(flip)c.scale(-1,1);
@@ -4689,7 +4667,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
      c.drawImage(frame,0,ry,spr.w,hh,
        offX+Math.round(lean*(1-v))*BLOCK,top+ry*BLOCK,drawW,hh*BLOCK);}}
  c.restore();
- /* 앞쪽 불꽃은 그림에 들어 있다 */
+ if(fire)drawDemonFire(c,x+lx+fxo,y+ly,fside?37:43,true,fbst,fire);
  if(d.key==="belphegor"&&atkT<=0){ /* 졸음: Z가 머리 위로 떠오른다 */
    const Z=["###","..#",".#.","#..","###"];
    for(let i=0;i<3;i++){const p=(timeNow*0.35+i/3)%1,zx=snapB(x+14+p*12+Math.sin(p*7+i)*3),zy=snapB(y-visH*0.74-p*26);
@@ -22907,7 +22885,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p61";
+const BUILD="20261227-p62";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
