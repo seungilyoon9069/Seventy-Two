@@ -8127,7 +8127,7 @@ function releaseFromJail(){
 const isBigCrime=why=>why!=="기물 파손"&&/살해|살인|파괴|파손|방화|화재|폭발|포격|격추|탱크|탈옥/.test(why);
 function settleAtStation(indoor,pts){
  const what=Object.entries(crimeLog).sort((a,b)=>b[1]-a[1]).slice(0,3).map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")||"소란";
- const fine=Math.round((300000+pts*60000+Math.floor(player.money*0.003))/10000)*10000,paid=Math.min(player.money,fine),short=paid<fine;
+ const fine=Math.round(100000+pts*20000),paid=Math.min(player.money,fine),short=paid<fine;
  player.money-=paid;wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;player.arrest=0;
  if(indoor){inInterior=null;inStation=false;interiorNPCs=[];stationNPCs=[];indoorZoom=false;resize();$("minimap").style.display="block";}
  releaseFromJail();
@@ -8144,7 +8144,7 @@ function arrestPlayer(indoor){
  player.arrest=0;player.jailed=true;player.jailT=0;
  /* 구형: 범죄 심각도에 비례 (경범죄 짧게, 경찰 살해·건물 파괴 길게) + 탈옥·집행유예 추가분 */
  sentenceTotal=sentenceT=Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence);
- const seized=Math.min(player.money,300000000,Math.max(500,Math.floor(player.money*0.1)));
+ const seized=Math.min(player.money,200000,Math.max(500,Math.floor(player.money*0.08)));
  player.money-=seized;
  const charges=Object.entries(crimeLog).sort((a,b)=>isBigCrime(b[0])-isBigCrime(a[0])||b[1]-a[1]).slice(0,4); /* 큰 죄부터 읽는다 */
  trial={stars:st,base:sentenceT,seized,charges:charges.length?charges:[["소란",1]],lawyer:null,step:0,score:0,last:"",
@@ -8217,7 +8217,7 @@ function openTrial(){
 function finishTrial(){
  const t=trial;if(!t)return;
  const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=t.score+LAWYERS[t.lawyer].bonus+(t.pros?2:0)-heavy;
- const fine=Math.round((300000+t.base*20000)*(1+t.stars*0.5)/10000)*10000+Math.floor(player.money*0.02);
+ const fine=Math.round((300000+t.base*20000)*(1+t.stars*0.5)/10000)*10000;
  let title,body;
  if(t.rigged==="caught"){sentenceTotal=sentenceT=t.base+60;extraSentence=0;trial=null;enterPrison();
    title="🚨 재판 조작 발각 · 징역 "+sentenceT+"초";body="판사의 눈빛이 이상하다는 신고가 들어왔다. 다른 판사가 와서 형을 60초 늘렸다.";}
@@ -8427,7 +8427,7 @@ function prisonInteract(){
        toast("👮 <b>땅 파는 소리를 들켰다!</b> 숟가락을 빼앗겼다 · 형량 +20초",4200);beep(180,.2,"square",.06);return;}
      prisonKit.dig=Math.min(100,prisonKit.dig+10);burst(prX(404),prY(440),"#8a6a4a",10,120);shake=Math.max(shake,2);beep(140,.08,"square",.05);
      if(prisonKit.dig>=100)toast("🕳 <b>땅굴이 뚫렸다!</b> 다시 E를 누르면 빠져나간다",4200);saveGame(false);});}
- if(near(700,335,150)||near(900,335,80)){const bail=5000000+Math.ceil(sentenceT)*100000+Math.floor(player.money*0.03),wait=Math.ceil(sentenceT-sentenceTotal*0.6);
+ if(near(700,335,150)||near(900,335,80)){const bail=3000000+Math.ceil(sentenceT)*50000,wait=Math.ceil(sentenceT-sentenceTotal*0.6);
    if(wait>0)return at(700,250,"⚖️ 보석 심사 — 형을 "+wait+"초 더 살아야 신청할 수 있다",()=>toast("👮 형량의 40%를 살아야 보석을 신청할 수 있다",3000));
    return at(700,250,"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",()=>{
      if(player.money<bail){toast("돈이 부족하다. 청소를 하면 형량이 줄어든다");return;}
@@ -11724,7 +11724,7 @@ function nearestInteract(){
  if(player.jailed&&trial&&!(jailWall()||{}).dead)
    return{label:"E ⚖️ 재판 받기",x:player.x,y:player.y-20,fn:openTrial};
  if(player.jailed){const wall=jailWall();
-   if(wall&&!wall.dead){const bail=2000000+Math.ceil(sentenceT)*100000+Math.floor(player.money*0.01);
+   if(wall&&!wall.dead){const bail=1000000+Math.ceil(sentenceT)*50000;
      return{label:"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",x:wall.x+55,y:wall.y,fn:()=>{
      if(player.money>=bail){player.money-=bail;player.jailed=false;sentenceT=0;extraSentence=0;
        player.x=2020;player.y=1830;cam.x=player.x;cam.y=player.y;
@@ -20597,7 +20597,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-p18";
+const BUILD="20261226-p19";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
