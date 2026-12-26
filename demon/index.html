@@ -759,7 +759,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #saveBox .svInfo{font-size:12.5px;line-height:1.5;margin:4px 0 8px}
 #continueBtn{font-size:19px;padding:11px 24px;min-height:52px}
 .charLabel{text-align:center;color:#cfd3ff;font-size:13px;margin:0 0 7px}
-#charRow{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:min(900px,96vw)}
+#charRow{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(1020px,96vw)}
+.chLock{filter:brightness(0) opacity(.6)}.chPick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.chPick .dBtn{padding:6px 2px;min-width:0;width:auto;margin:0}.chPick img{height:84px;max-width:100%;object-fit:contain;display:block;margin:0 auto 4px}.chPick small{font-size:11px;line-height:1.3;word-break:keep-all;display:block}
 .charCard{width:auto;max-width:none;padding:7px 4px 8px}
 .charCard img.charImg{height:92px}
 .charCard .ds{font-size:11px;line-height:1.35;min-height:2.7em}
@@ -1285,7 +1286,8 @@ const CHARS=[
  {desc:"4번 갈색 양갈래 · 크림 니트",theme:"#fb923c",hair:"#b06a3b",hairD:"#8a4f27",style:"pony",jacket:"#f3e9d7",shirt:"#f3e9d7",pants:"#26304d",shoes:"#222228",skin:"#ffe3c8"},
  {desc:"5번 갈색 머리 남자 · 크로스백",theme:"#2dd4bf",hair:"#4a3428",hairD:"#33241c",style:"messy",jacket:"#23232c",shirt:"#ffffff",pants:"#33363f",shoes:"#eeeeee",skin:"#ffd9b3"},
  {desc:"6번 붉은 눈 남자 · 검은 재킷",theme:"#e02b3c",hair:"#1d1d24",hairD:"#121218",style:"messy",jacket:"#17171e",shirt:"#ffffff",pants:"#141419",shoes:"#eeeeee",skin:"#ffd9b3"},
- {desc:"7번 흑발 단발 · 검은 점퍼 · 흰 탑",theme:"#c2486e",hair:"#26232a",hairD:"#121117",style:"bob",jacket:"#1b1a1f",shirt:"#f4f0f4",pants:"#1d1b20",shoes:"#eeeeee",skin:"#ffdcb4"}
+ {desc:"7번 흑발 단발 · 검은 점퍼 · 흰 탑",theme:"#c2486e",hair:"#26232a",hairD:"#121117",style:"bob",jacket:"#1b1a1f",shirt:"#f4f0f4",pants:"#1d1b20",shoes:"#eeeeee",skin:"#ffdcb4"},
+ {desc:"8번 흑발 웨이브 · 무늬 재킷",theme:"#b57bd6",hair:"#2b1b1f",hairD:"#150d14",style:"long",jacket:"#80748a",shirt:"#f6ead9",pants:"#15111a",shoes:"#17121c",skin:"#ffd2a4"}
 ];
 let playerName=""; /* 사용자가 정한 이름 (저장에 함께 보관) */
 function displayName(){return playerName||"계약자";}
@@ -3321,7 +3323,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();seraLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
  wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
@@ -3700,7 +3702,7 @@ function drawCityHuman(c,e){
  drawSheet(e,NPC_SHEETS[e.sprite],x,y,e.face,e.walk,moving,e.attackT,e.hurtT,e.small?HUMAN_H*.76:HUMAN_H,
    e.sub==="robber"?{tint:"#101828",tintA:0.34}:{}); /* 강도는 어두운 옷차림 */
  if(e.sub==="gang"){drawGangFx(c,e,x,y,fx,atk);return;}
- if(e.sub==="guard")return;
+ if(e.sub==="guard"){if(e.npcId==="hg-sera"&&sera.s===2)seraRope(c,x,y);return;}
  if(e.sub==="killer"){ /* 덮치기 전에는 평범한 사람처럼 보인다. 공격할 때만 칼이 번뜩인다 */
    if(atk>0.25){const kx=x+fx*(26+atk*12),ky=y-44-atk*6;px(c,fx<0?kx-17.5:kx,ky,17.5,3.5,"#dfe6ee");
      for(let i=0;i<6;i++){const a=-0.9+i*0.34;px(c,x+fx*Math.cos(a)*42-2,y-46+Math.sin(a)*30-2,5.25,5.25,"rgba(255,90,100,"+(0.85-i*0.12)+")");}}
@@ -3818,13 +3820,13 @@ function drawCityEnemy(c,e){
  if(e.sub==="rat")drawRat(c,e);
  else if(e.sub==="pigeon")drawPigeon(c,e);
  else drawCityHuman(c,e);
- const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h;
+ const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h-(e.npcId==="hg-sera"?20:0);
  const near=dist(e,player)<(e.sub==="gang"||e.sub==="guard"?300:460);
  if(e.sub==="killer"&&!e.outed)return; /* 정체를 들키기 전에는 이름표도 없다 */
  if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
-   hpBar(e.x,topY-9,e.hp/e.maxhp,e.sub==="rat"||e.sub==="pigeon"?30:38,t.col);if(e.dm)return;
+   if(e.npcId!=="hg-sera")hpBar(e.x,topY-9,e.hp/e.maxhp,e.sub==="rat"||e.sub==="pigeon"?30:38,t.col);if(e.dm)return;
    c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
-   const label=(e.sub==="killer"?killerName(e):e.sub==="gang"||e.sub==="guard"?(nameKnown(e)?e.title.split(" ").pop()+" "+trueName(e):e.title)+(e._st==="talk"?"":" · "+e.tier+"단계"):t.name)+((e.aggro||e.provoked)?" !":""),tw=c.measureText(label).width;
+   const label=(e.sub==="killer"?killerName(e):e.sub==="gang"||e.sub==="guard"?(nameKnown(e)?e.title.split(" ").pop()+" "+trueName(e):e.title)+(e._st==="talk"||e.npcId==="hg-sera"?"":" · "+e.tier+"단계"):t.name)+((e.aggro||e.provoked)?" !":""),tw=c.measureText(label).width;
    const lx2=clampLabelX(e.x,tw/2+5);
    px(c,lx2-tw/2-5,topY-26,tw+10,15,e.aggro?"rgba(60,8,16,.85)":"rgba(8,10,20,.75)");
    c.fillStyle=e.aggro?"#ffb3b3":t.col;c.fillText(label,lx2,topY-14.5);});
@@ -4112,8 +4114,8 @@ function loadSheetSet(prefix,ver,diag){
    (위줄 서북·위·동북, 가운데줄 왼쪽·오른쪽, 아래줄 서남·아래·남동)로 다시 추가했다.
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
-const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-",6:"hero7-"};
-const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
+const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-",6:"hero7-",7:"hero8-"};
+const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27",7:"20261227v28"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
@@ -4123,7 +4125,8 @@ const PREVIEW_SHEETS={
 3:{src:"assets/hero4-preview-sheet-v26.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
 4:{src:"assets/hero5-preview-sheet-v26.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
 5:{src:"assets/hero6-preview-sheet-v26.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}},
-6:{src:"assets/hero7-preview-sheet-v27.png",w:960,h:768,cells:{nw:[0,0,163,384],n:[240,0,168,384],ne:[480,0,163,384],w:[720,0,155,384],e:[0,384,155,384],sw:[240,384,167,384],s:[480,384,176,384],se:[720,384,167,384]}}};
+6:{src:"assets/hero7-preview-sheet-v27.png",w:960,h:768,cells:{nw:[0,0,163,384],n:[240,0,168,384],ne:[480,0,163,384],w:[720,0,155,384],e:[0,384,155,384],sw:[240,384,167,384],s:[480,384,176,384],se:[720,384,167,384]}},
+7:{src:"assets/hero8-preview-sheet-v28.png",w:960,h:768,cells:{nw:[0,0,189,384],n:[240,0,178,384],ne:[480,0,196,384],w:[720,0,180,384],e:[0,384,172,384],sw:[240,384,185,384],s:[480,384,188,384],se:[720,384,192,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -4135,9 +4138,9 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));
-Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>im._isChar6Base=true)); /* 샘플 원본이라 패치로 건드리지 않는다 */
-CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{set[k]._dirType=k;set[k]._prio=true;}));
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));CHAR_SHEETS[7].tall=1.2;
+Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
+CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k;set[k]._prio=true;}));
 /* 기본 액세서리 분리: 사각형으로 덮지 않는다. 액세서리 픽셀만 골라 마스킹하고
    가장 가까운 원본 픽셀로 메워 얼굴·머리·몸 비율·옷·선명도가 원본 그대로다.
    가방처럼 몸 밖으로 나온 부분은 투명하게 지우고, 손(피부)은 남긴다.
@@ -4310,13 +4313,13 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+n,ART_R,true);NPC_SHEETS[n].ownWalk=true;});
-/* 한세라: 아직 앞모습 한 장뿐이라 한강물산 안에 서 있기만 한다 */
-{const im=loadSprite("assets/npc26-hg-sera-v3-sheet.png"+ART_R);NPC_SHEETS["hg-sera"]={front:im,back:im,side:im,frontR:im,backR:im,ownWalk:true,tall:1.2};} /* 굽 높은 신발: 다른 사람보다 키가 크다 */
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+(n==="ic-boss"?"ic-boss2":n),ART_R,true);NPC_SHEETS[n].ownWalk=true;});
+/* 한강희: 아직 앞모습 한 장뿐이라 한강물산 안에 서 있기만 한다 */
+NPC_SHEETS["hg-sera"]=heroSheetSet(7);NPC_SHEETS["hg-sera"].ownWalk=true;NPC_SHEETS["hg-sera"].tall=1.2; /* 굽 높은 신발: 다른 사람보다 키가 크다 */
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png"+ART_R);
 Object.keys(NPC_SHEETS).forEach(n=>{const s=NPC_SHEETS[n];["front","back","side","frontR","backR","altL","altR"].forEach(k=>{if(s[k]){if(s.ownWalk)s[k]._nine=true;else if(s.partWalk)s[k]._one=true;}});});
-const npcArt=n=>"assets/npc26-"+n+(n==="hg-sera"?"-v3":"")+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
+const npcArt=n=>n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc26-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
 const CIT_HEIGHTS=[84,84,84,84,84,84,84,84]; /* 루시퍼·플레이어와 같은 비율 */
 /* 확정 악마 이미지: 원본 픽셀을 그대로 6마리씩 시트에 붙였다
    (demon-orig-sheet-0~11 / demon-hi-sheet-0~11). 파일은 144개에서 24개로
@@ -9185,7 +9188,7 @@ function makeGangHQNPCs(mk,floor){
  else if(floor===2){put("hg-gold",620,270);put("hg-n3",462,410);put("hg-m3",780,410);mk(960,560,{role:"직원"});}
  else if(floor===3){put("hg-red",620,270);put("hg-m2",462,410);put("hg-m1",620,500);put("hg-m4",780,410);}
  else if(floor===4){put("hg-boss",620,260);put("hg-shadow",470,350);put("hg-ace",770,350);
-  const s=GUARDS["hg-sera"];Object.assign(mk(985,362,{role:s.title,stay:true,look:0,acc:null,sprite:"hg-sera",hp:900}),{npcId:"hg-sera",npcName:s.name,age:s.age,title:s.title,tier:s.tier});}
+  if(selChar!==7&&sera.s!==2){const s=GUARDS["hg-sera"];Object.assign(mk(985,362,{role:s.title,stay:true,look:0,acc:null,sprite:"hg-sera",hp:900}),{npcId:"hg-sera",npcName:s.name,age:s.age,title:s.title,tier:s.tier});}}
  else{put("hg-pink",500,420);put("hg-blue",740,420);}}
 function gangIndoorHit(n,ang){ /* 건물 안에서는 싸우지 않는다. 두 번째부터는 밖으로 데리고 나가 맞선다 */
  if(timeNow-gangWarnT>25){gangWarnT=timeNow;floater(n.x,n.y-112,"실수라면 지금 물러서라","#ffe9a8");toast("✋ <b>한강파가 경고했다.</b><br>한 번은 넘어가지만, 또 때리면 다 같이 맞선다",3600);return;}
@@ -9304,12 +9307,57 @@ const GUARDS={
  "mg-1":{name:"류건호",age:31,title:"시장 경호원",tier:7,hello:"시장님께 볼일 있으십니까. 거리를 지켜 주십시오.",say:["세 걸음 안으로는 들어오지 마십시오.","팔짱을 끼고 있어도 보고 있습니다. 전부.","시장님이 밤마다 무슨 책을 쓰시는지는… 묻지 않습니다."]},
  "mg-2":{name:"마태건",age:47,title:"시장 경호원",tier:7,hello:"용건을 말하고, 손은 보이게 두시오.",say:["흉터? 시장님을 지키다 얻은 거요.","스무 해 동안 한 번도 놓친 적 없소.","한강파 행동대장이 세다던데, 언젠가 붙어 보고 싶군."]},
  /* 장천: 인천 항구 조직의 보스. 시장과는 상관없이 혼자 서울역에 돈을 받으러 온다. 먼저 때리지 않으면 싸우지 않고, 체력이 반 아래로 내려가면 빨라진다 */
- "hg-sera":{solo:1,name:"한세라",age:23,title:"한강파 보스의 딸",tier:2,hello:"아빠 만나러 왔어? 난 아니고. 그냥 심심해서 앉아 있는 거야.",nm:"한세라. 세라라고 불러도 돼.",say:["아빠는 내가 이 건물 오는 거 싫어해. 그래서 매일 와.","문신? 사자야. 아빠한테는 아직 비밀이고.","인천 쪽 사람들이 요즘 나를 따라다녀. 기분 탓이겠지?","경호 필요 없다고 했는데 도진 오빠가 자꾸 따라와.","나 싸움 못한다고 생각하지? 굽이 10센티야. 맞으면 아파."]},
+ "hg-sera":{solo:1,name:"한강희",age:23,title:"한강파 보스의 딸",tier:2,hello:"아빠 만나러 왔어? 난 아니고. 그냥 심심해서 앉아 있는 거야.",nm:"한강희. 강희라고 불러도 돼.",say:["아빠는 내가 이 건물 오는 거 싫어해. 그래서 매일 와.","문신? 사자야. 아빠한테는 아직 비밀이고.","인천 쪽 사람들이 요즘 나를 따라다녀. 기분 탓이겠지?","경호 필요 없다고 했는데 도진 오빠가 자꾸 따라와.","나 싸움 못한다고 생각하지? 굽이 10센티야. 맞으면 아파."]},
  "ic-boss":{solo:1,name:"장천",age:41,title:"흑조파 보스",tier:6,hello:"…뭘 보니. 돈 빌리러 왔니, 갚으러 왔니.",nm:"장천이다. 다른 사람이랑 헷갈리지 마라.",say:["어디서 많이 봤다고? 사람 잘못 봤다. 나 장천이다.","인천 항구에 들어오는 배는 전부 내 허락을 받는다.","빌린 돈은 바다 밑까지 쫓아가서 받는다. 그게 흑조파다.","한강철이? 점잖은 척하는 늙은이지. 서울도 곧 내 거다.","서울역은 참 좋다. 도망가는 놈들이 다 여기로 오거든."]},
  "ic-1":{solo:1,name:"왕두칠",age:28,title:"흑조파 행동대원",tier:4,hello:"뭐야, 형님한테 볼일 있어?",nm:"왕두칠. 외워 둬.",say:["형님 보고 누구 닮았다고 하지 마라. 진짜 화내신다.","이 추리닝 금줄 보이지? 인천에 딱 한 벌이다.","돈 안 갚은 놈 찾으러 왔다. 너는 아니지?"]},
  "ic-2":{solo:1,name:"피용구",age:26,title:"흑조파 행동대원",tier:3,hello:"어… 길 막지 말아 줄래요?",nm:"피용구요. 형님들은 그냥 용구라고 불러요.",say:["서울은 차가 너무 많아. 항구가 편한데.","형님 뒤에 서 있는 게 제 일입니다. 다리 아파요.","한강파 애들은 정장 입고 안 더운가?"]}};
+/* ===== 한강희 구출: 흑조파가 데려간 보스의 딸을 구하면 8번 캐릭터가 열린다 ===== */
+const SERA_AT={x:520,y:8520},SERA_WHO=["ic-boss","ic-1","ic-2"];
+let sera={s:0,t:0,k:[]}; /* s: 0 모름 · 1 만났다 · 2 납치됐다 · 3 구했다. k = 쓰러뜨린 흑조파 */
+const SERA_AFTER={nm:"한강희. 강희라고 불러도 돼.",hello:"어, 내 생명의 은인! 오늘은 무슨 일이야?",say:["그날 이후로 아빠가 경호원을 열 명이나 붙였어. 화장실도 못 가겠어.","밧줄 자국 다 없어졌어. 고마워, 진짜로.","나도 이제 싸우는 법 배울 거야. 다음엔 내가 구해 줄게.","흑조파? 다시 오라 그래. 이번엔 굽으로 밟아 줄 거야."]};
+function seraLoad(d){sera={s:0,t:0,k:[]};if(d&&typeof d==="object")sera={s:clamp(d.s|0,0,3),t:0,k:Array.isArray(d.k)?d.k.filter(k=>SERA_WHO.includes(k)):[]};}
+function seraOpen(){if(sera.s===3)return true;try{return localStorage.getItem("castle-sera")==="1";}catch(e){return false;}}
+const seraLeft=()=>SERA_WHO.filter(k=>!sera.k.includes(k)&&!gangThrall(k)).length;
+const seraSpot=()=>sera.s===2&&!inInterior&&!inStation?{x:SERA_AT.x,y:SERA_AT.y,flag:true}:null;
+const icPost=()=>sera.s===2?SERA_AT:IC_POST;
+function seraHud(){if(sera.s!==2)return"";const n=seraLeft();return"<br>🚨 "+spotTxt(seraSpot())+(n?"<b>한강희</b> 구하기 "+(3-n)+"/3":"<b>한강희</b> 풀어 주기")+(inInterior||inStation?"":" <button type='button' class='dgQuit' data-nav='sera'>길안내</button>");}
+function seraTick(dt){
+ if(sera.s===2){const e=guardOut("hg-sera");if(e&&!e._say&&dist(e,player)<460){e._say=1;floater(e.x,e.y-124,"여기야! 도와줘!","#ffd0ec");}return;}
+ if(sera.s===3||selChar===7||mode!=="play"||player.dead||player.jailed||player.prison||player.inCar||wanted>0||inInterior||inStation||ride||$("uiPanel").style.display==="flex")return;
+ if(enemies.some(e=>e.aggro&&!e.dead&&dist(e,player)<700))return;
+ if(!sera.s&&player.level<10)return;sera.t+=dt;if(sera.t>(sera.s?25:300))seraTaken();}
+function seraTaken(){
+ sera={s:2,t:0,k:[]};for(const k of SERA_WHO)delete hgOf().ko[k];for(let i=enemies.length-1;i>=0;i--)if(isIc(enemies[i])&&!isThrall(enemies[i]))enemies.splice(i,1);
+ beep(520,.16,"square",.05);setTimeout(()=>beep(520,.16,"square",.05),260);updateHUD();saveGame(false);
+ storyDlg({sprite:"hg-boss",name:nameKnownIds.has("hg-boss")?GANG["hg-boss"].name:"한강파 보스",sub:"📞 걸려 온 전화",lines:["…나다. <b>강희가 사라졌다.</b> 하나뿐인 내 딸이다.","인천 흑조파 짓이다. 서쪽 <b>안양천 들판</b>에 숨어 있다. 우리가 움직이면 아이를 해치겠다고 한다.","네가 가 다오. 흑조파 셋을 쓰러뜨리고 <b>강희를 풀어 줘라.</b> 사례는 하겠다."],btns:[{t:"🧭 길안내 받기",fn:()=>{closePanel();storyNav("sera");}},{t:"준비하고 가겠다",fn:closePanel}]});}
+function seraSpawn(){ /* 들판에 붙잡혀 있는 강희 */
+ if(guardOut("hg-sera")||Math.hypot(player.x-SERA_AT.x,player.y-SERA_AT.y)>1500)return;
+ const e=makeGuard("hg-sera",SERA_AT.x,SERA_AT.y);e.face=e._dir=undefined;e.face=Math.PI/2;enemies.push(e);}
+function seraUpdate(e,dt,finish){
+ if(sera.s===2){e.vx=e.vy=0;e.face=Math.PI/2;finish(14);return;}
+ if(selChar===7||!inView(e.x,e.y,90)){e._out=1;const i=enemies.indexOf(e);setTimeout(()=>{const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);},0);finish(14);return;}
+ steer(e,e.x+400,e.y+60,96,dt);finish(14);}
+function seraRope(c,x,y){ /* 몸을 두른 밧줄 */
+ for(const q of [-50,-43])for(let i=-5;i<5;i++)px(c,snapB(x)+i*BLOCK*2,snapB(y+q)+(Math.abs(i+.5)>3.5?-BLOCK:0),BLOCK*2,BLOCK*2,i&1?"#8a5f34":"#c99a5b");}
+function seraTouch(e){
+ if(sera.s!==2)return;
+ if(seraLeft()){storyDlg({sprite:"hg-sera",name:"한강희",sub:"한강파 보스의 딸 · 붙잡혀 있다",lines:["조심해! 저놈들부터 <b>쓰러뜨려야 해.</b> 아직 "+seraLeft()+"명 남았어!"]});return;}
+ sera.s=3;sera.k=[];try{localStorage.setItem("castle-sera","1");}catch(_){}
+ nameKnownIds.add("hg-sera");player.money+=100000000;burst(e.x,e.y-50,"#ffd0ec",34,240);sCoin();updateHUD();saveGame(false);
+ news("속보: 납치됐던 20대가 안양천 들판에서 무사히 구출됐습니다.");
+ storyDlg({sprite:"hg-sera",name:"한강희",sub:"한강파 보스의 딸",lines:["하… 손목 아파 죽는 줄 알았네. <b>고마워.</b> 진짜로.","아빠가 사례금 보낸대. 💰 <b>1억 원</b> 들어왔을 거야.","나도 이제 가만히 안 있을래. 필요하면 불러. <b>같이 뛰어 줄게.</b><br><br>🎉 <b>새 캐릭터 「한강희」가 열렸다!</b><br><small>옷장이나 옷가게의 「캐릭터 바꾸기」, 시작 화면에서 고를 수 있다</small>"],btns:[{t:"👤 한강희로 바꾸기",fn:()=>setChar(7)},{t:"나중에",fn:closePanel}]});}
+function setChar(i){ /* 하던 게임 그대로 모습만 바꾼다 */
+ if(i===7&&!seraOpen())return;closePanel();selChar=i;if(i===7){if(sera.s!==2)sera.s=3;interiorNPCs=interiorNPCs.filter(n=>n.npcId!=="hg-sera");}
+ burst(player.x,player.y-40,CHARS[i].theme,30,220);beep(660,.1,"triangle",.05);updateHUD();saveGame(false);toast("👤 <b>"+CHARS[i].desc.replace(/^\d+번 /,"")+"</b> 모습으로 바꿨다",3000);}
+const charImg=i=>HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new26-hi-"+i+".png";
+function openCharPick(){
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>👤 캐릭터 바꾸기</h2><div class="sk">레벨·돈·집은 그대로고 모습만 바뀐다</div><div class="chPick">'+CHARS.map((c,i)=>{const lock=i===7&&!seraOpen();return'<button class="dBtn'+(i===selChar?" gold":"")+'" data-ch8="'+i+'"'+(lock?" disabled":"")+'><img src="'+charImg(i)+'" alt=""'+(lock?' class="chLock"':"")+'><small>'+(lock?"🔒 납치된 보스의 딸을 구하면 열린다":c.desc.replace(/^\d+번 /,"").split(" · ")[0]+(i===selChar?"<br>지금 모습":""))+'</small></button>';}).join("")+'</div>');
+ $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-ch8]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ch8;if(i===selChar)closePanel();else setChar(i);});}
 const IC_POST={x:900,y:5240};
 function icTick(){ /* 서울역 근처에 가면 만날 수 있다 */
+ if(sera.s===2){seraSpawn();if(Math.hypot(player.x-SERA_AT.x,player.y-SERA_AT.y)>1500)return;
+  SERA_WHO.forEach((id,i)=>{if(guardOut(id)||sera.k.includes(id)||gangThrall(id))return;const e=makeGuard(id,SERA_AT.x+[0,96,-96][i],SERA_AT.y+[96,50,50][i]);e.face=0;enemies.push(e);});
+  const b=SERA_WHO.map(guardOut).find(g=>g&&!isThrall(g)&&!(g.charmedT>0)&&!(g.stunT>0)&&g._foe!==player);if(b&&dist(b,player)<330&&!player.dead&&!player.jailed&&!(stealthT>0)&&$("uiPanel").style.display!=="flex")icRage(b,player);return;}
  if(Math.hypot(player.x-IC_POST.x,player.y-IC_POST.y)>1500)return;const b=guardOut("ic-boss");let at=b;
  for(const id of ["ic-boss","ic-1","ic-2"]){const g=guardOut(id);
   if(g||gangRest(id)||gangThrall(id)){at=at||g;continue;}
@@ -9320,7 +9368,7 @@ function icTick(){ /* 서울역 근처에 가면 만날 수 있다 */
 const isIc=e=>/^ic-/.test(e.npcId||"");
 function icRage(e,foe){ /* 한 명을 건드리면 셋이 같이 나선다 */
  let n=0;enemies.forEach(o=>{if(!isIc(o)||o._st||o.dead||isThrall(o)||o.charmedT>0||o._foe===foe||dist(o,e)>800)return;if(o._foe===player&&foe!==player)return;o._foe=foe;o._foeT=0;n++;});if(!n)return;
- floater(e.x,e.y-112,e.npcId==="ic-boss"?"오늘 집에 못 간다":"형님, 이놈 보십시오!","#ff8fa3");
+ floater(e.x,e.y-112,sera.s===2?"애 데려가려면 우리부터 넘어라":e.npcId==="ic-boss"?"오늘 집에 못 간다":"형님, 이놈 보십시오!","#ff8fa3");
  if(foe===player){toast("⚔ <b>인천 흑조파가 덤빈다!</b> ("+n+"명)<br>순식간에 파고든다. 멀리 벗어나면 더 쫓지 않는다",4200);beep(98,.35,"sawtooth",.05);}}
 function updateIc(e,d,t,dt,finish){
  let f=e._foe;const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt*(e._mad?1.6:1));
@@ -9333,7 +9381,7 @@ function updateIc(e,d,t,dt,finish){
  if(L&&!L._foe&&!isThrall(L)&&dist(L,e)<900){ /* 형님 한 걸음 뒤 양옆 */
   const s=e.npcId==="ic-1"?1:-1,a=L.face,x=L.x-Math.cos(a)*40-Math.sin(a)*74*s,y=L.y-Math.sin(a)*30+Math.cos(a)*58*s,q=Math.hypot(x-e.x,y-e.y);
   if(q>26)steer(e,x,y,q>140?120:66,dt);else{e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,a,dt*4);}finish(14);return;}
- if((e.wt-=dt)<=0||e.wx===undefined){e.wt=rand(4,9);e.wx=e.x;e.wy=e.y;for(let i=0;i<8;i++){const x=clamp(IC_POST.x+rand(-380,380),110,W-110),y=clamp(IC_POST.y+rand(-260,260),150,H-150);if(!onRoad(x,y,10)){e.wx=x;e.wy=y;break;}}
+ if((e.wt-=dt)<=0||e.wx===undefined){e.wt=rand(4,9);e.wx=e.x;e.wy=e.y;for(let i=0;i<8;i++){const P=icPost(),q=sera.s===2?.3:1,x=clamp(P.x+rand(-380,380)*q,110,W-110),y=clamp(P.y+rand(-260,260)*q,150,H-150);if(!onRoad(x,y,10)){e.wx=x;e.wy=y;break;}}
   if(d<420&&Math.random()<.3)floater(e.x,e.y-108,pick(["내 돈 들고 튄 놈 어디 있니","서울 공기 답답하다","다음 기차가 몇 시지"]),"#ffe9a8");}
  if(Math.hypot(e.wx-e.x,e.wy-e.y)>26)steer(e,e.wx,e.wy,54,dt);else{e.vx*=.85;e.vy*=.85;}
  finish(14);}
@@ -9359,7 +9407,8 @@ function guardHit(e,src,by){
  e.aggro=e._foe===player;if(isThrall(e)||e.charmedT>0||e.hp<=0)return;
  const foe=by||src===player||isThrall(src)?player:src&&!src.dead&&!src.mayor&&src.sub!=="guard"&&(citizens.includes(src)||police.includes(src)||enemies.includes(src))?src:null;
  if(foe&&e._foe!==foe&&e._foe!==player){if(isIc(e))icRage(e,foe);else guardRage(foe);}}
-function guardDown(e,mine){if(e._st){stDown(e,mine);return;}hgOf().ko[e.npcId]=Date.now();if(!mine)return;
+function guardDown(e,mine){if(e._st){stDown(e,mine);return;}hgOf().ko[e.npcId]=Date.now();if(isIc(e)&&sera.s===2&&!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;
+ if(isIc(e)&&sera.s===2){const n=seraLeft();toast(n?"⚔ <b>"+e.title+"을(를) 쓰러뜨렸다!</b> 남은 흑조파 "+n+"명":"🚨 <b>흑조파를 모두 쓰러뜨렸다!</b><br>한강희의 밧줄을 풀어 주자",4200);updateHUD();return;}
  if(isIc(e)&&e.npcId!=="ic-boss"){toast("⚔ <b>흑조파 행동대원을 쓰러뜨렸다!</b> (전투등급 "+e.tier+"단계)<br>30분 뒤 다시 나타난다",4200);return;}
  if(e.npcId==="ic-boss"){news("속보: 인천 항구 조직의 보스가 서울역에서 쓰러졌습니다.");toast("⚓ <b>인천 흑조파 보스를 쓰러뜨렸다!</b> (전투등급 6단계)<br>“…인천에서 보자.” 30분 뒤 다시 나타난다",5200);return;}
  news("속보: 서울시장 경호원이 "+placeName()+"에서 쓰러졌습니다.");
@@ -9380,7 +9429,7 @@ function fightMove(e,f,t,dt,finish){
   if(fd<60&&e.cool<=0){e.cool=t.cool*rand(.95,1.25);e.attackT=.26;e.face=ang;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
   finish(14);}
 function updateGuard(e,d,t,dt,finish){
- if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}if(isIc(e)){updateIc(e,d,t,dt,finish);return;}
+ if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}if(isIc(e)){updateIc(e,d,t,dt,finish);return;}if(e.npcId==="hg-sera"){seraUpdate(e,dt,finish);return;}
  const m=getMayor();let f=e._foe;
  if(f!==player&&m&&timeNow-(m._playerHitT===undefined?-99:m._playerHitT)<2&&dist(m,player)<900){guardRage(player);f=e._foe;}
  const me=f===player;e.aggro=me;e._blCd=Math.max(0,(e._blCd||0)-dt);
@@ -9392,10 +9441,10 @@ function updateGuard(e,d,t,dt,finish){
  if(m){const q=guardPost(m,e.npcId),w=Math.hypot(q.x-e.x,q.y-e.y);if(w>24)steer(e,q.x,q.y,w>130?Math.max(150,m.speed+30):Math.max(70,Math.hypot(m.vx,m.vy)+20),dt);else{e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,m.face||0,dt*4);}}
  else{e.vx*=.8;e.vy*=.8;}
  finish(14);}
-function openGuardPanel(e){const D=GUARDS[e.npcId];
+function openGuardPanel(e){if(e.npcId==="hg-sera"&&!inInterior){seraTouch(e);return;}const D=e.npcId==="hg-sera"&&sera.s===3?SERA_AFTER:GUARDS[e.npcId];if(e.npcId==="hg-sera"&&!sera.s)sera.s=1;
  const say=l=>storyDlg({sprite:e.sprite,name:showName(e),sub:gangSub(e)+"<br>"+gangStars(e.tier),lines:[l],btns:[
   ...(nameKnown(e)?[]:[{t:"📇 이름 물어보기",fn:()=>{learnName(e);say(D.nm||"<b>"+trueName(e)+"</b>. 그 이상은 답하지 않겠습니다.");}}]),
-  {t:"💬 이야기하기",fn:()=>say(pick(D.say))},{t:"대화 끝내기",fn:closePanel}]});
+  {t:"💬 이야기하기",fn:()=>say(pick(D.say))},...(e.npcId==="hg-sera"&&seraOpen()?[{t:"👤 이 캐릭터로 바꾸기",fn:()=>setChar(7)}]:[]),{t:"대화 끝내기",fn:closePanel}]});
  say(D.hello);}
 /* 간부 차: 보스와 부보스는 롤스로이스, 행동대장과 조장은 포르쉐 911 */
 const GANG_CAR={"hg-boss":9,"hg-shadow":9,"hg-ace":8,"hg-red":8,"hg-gold":8,"hg-pink":8,"hg-blue":8};
@@ -9424,7 +9473,7 @@ const myPos=()=>inInterior?interiorReturn:inStation?surfaceReturn:player;
 const carFar=c=>Math.round(Math.hypot(c.x-myPos().x,c.y-myPos().y)/10);
 function carKeyChirp(c){c.alarmT=Math.max(c.alarmT||0,1.3);beep(1180,.07,"square",.04);setTimeout(()=>beep(1180,.07,"square",.04),140);}
 function tickMyCars(dt){
- xmasTick(dt);cineTick(dt);
+ xmasTick(dt);cineTick(dt);seraTick(dt);
  for(const c of cars){if(!(c.alarmT>0))continue;const a=Math.floor(c.alarmT*2);c.alarmT-=dt;if(c.alarmT>1.3&&a!==Math.floor(c.alarmT*2)&&Math.hypot(c.x-player.x,c.y-player.y)<1100)beep(a%2?820:620,.2,"square",.03);}
  if(carFind){if(!cars.includes(carFind)||player.inCar===carFind)carFind=null;
    else if(!inInterior&&!inStation&&Math.hypot(carFind.x-player.x,carFind.y-player.y)<110&&!carFind.dead){carKeyChirp(carFind);floater(carFind.x,carFind.y-96,"🔑 여기 있다!","#ffd60a");carFind=null;}}}
@@ -10423,6 +10472,7 @@ function witnessThanks(x,y,kind){
  }
 }
 function damageEntity(e,dmg,ang,kind,byPlayer,src){
+if(e.npcId==="hg-sera"&&!inInterior)return; /* 붙잡힌 강희는 다치지 않는다 */
  if(byPlayer===undefined)byPlayer=true; /* NPC 차가 친 건 플레이어 범죄가 아니다 */
  if(e._st&&e._st!=="foe"&&(byPlayer||src===player||isThrall(src)||e._st!=="ally"))return; /* 이야기 속 사람과 우리 편은 다치게 하지 않는다 */
  if(byPlayer&&isThrall(e))return; /* 내 공격·스킬은 수하를 다치게 하지 않는다 */
@@ -11421,7 +11471,7 @@ function verdictFind(q,age){
  const m=q.match(/\d+/);if(m){age=age||+m[0];q=q.replace(/[(]?\s*\d+\s*(세|살)?\s*[)]?/g,"");} /* "김지안 34"처럼 한 칸에 적어도 된다 */
  q=q.replace(/\s+/g,"").replace(/^(판사|검사|변호사|서울시장|경찰청장|강력계형사|기동대장|특공대장|특공대원)|(할머니|씨|님)$/g,"");if(!q)return null;
  if(q==="강태호"){const c=chiefTarget();return c&&(!age||ageOf(c)===age)?c:null;}
- return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"&&(!e._st||e._st==="foe")))
+ return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"&&e.npcId!=="hg-sera"&&(!e._st||e._st==="foe")))
   .filter(e=>!e.dead&&!isThrall(e)&&realName(e)===q&&(!age||ageOf(e)===age)).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;}
 function verdictKnown(){return citizens.concat(police,enemies,chiefTarget()||[]).filter(e=>!e.dead&&!isThrall(e)&&!e.mtype?.animal&&nameKnown(e)).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,12);}
 function openVerdict(skill){
@@ -11506,17 +11556,18 @@ function storyHud(){
  if(s){const p=storySpot();out=(s.ep!==undefined?"👹 "+(s.ep+1)+"편 ":"📖 "+chNo()+" ")+spotTxt(p)+(s.k==="dash"&&epR.s===s&&epR.left>0?"⏱"+Math.ceil(epR.left)+"초 ":"")+s.t+(s.k==="need"?" <b>(레벨 "+player.level+"/"+s.lv+(s.duke?" · 계약 "+(currentDemon()?currentDemon().g.name:"없음"):"")+")</b>":"")+(s.n?" <b>"+Math.min(s.n,Math.floor(story.cur))+"/"+s.n+(s.k==="chase"||s.k==="hold"||s.k==="tail"?"초":"")+"</b>":"")+
    (p&&s.k!=="demon"&&Math.hypot(p.x-player.x,p.y-player.y)>1500?" <button type='button' class='dgQuit' data-nav='taxi'>🚕 택시</button>":"")+((s.npc||s.k==="tel")&&!p&&!inInterior&&!inStation?" <button type='button' class='dgQuit' data-nav='call'>📞 전화로 듣기</button>":nav("story",p));}
  else out=story.sn===2?"📖 시즌 2 끝 — 자유롭게 살아가라":"📖 「검은 명부」 끝 <button type='button' class='dgQuit' data-nav='s2'>시즌 2 시작</button>";
- out+=lifeHud();
+ out+=seraHud()+lifeHud();
  if(side){const p=sideSpot();out+="<br>📜 "+(side.t!==undefined?"⏱"+Math.ceil(side.t)+"초 ":"")+spotTxt(p)+SIDE_KIND[side.k](side.c)+" <b>"+side.cur+"/"+side.c+"</b>"+nav("side",side.t===undefined?p:null)+" <button type='button' class='dgQuit' data-nav='quit'>그만두기</button>";}
  return out;}
 function storyNav(w){
  if(w==="taxi"){epTaxi();return;}if(w==="call"){storyTalk();return;}if(w==="s2"){storySwitch(2);return;}
  if(w==="quit"){if(side)sideFail("그만뒀다");return;}
+ if(w==="sera"){if(seraSpot())startAutoNav({x:SERA_AT.x,y:SERA_AT.y+44,label:"한강희"});return;}
  const p=w==="side"?sideSpot():storySpot();if(p)startAutoNav({x:p.x,y:p.y+(p.flag?0:44),who:p.flag?null:p,label:w==="side"?side.n:p.rival?trueName(p):p.npcName||"목적지"});}
 function drawStoryMarks(){
- [[storySpot(),"#ffd60a"],[sideSpot(),"#7dd3fc"]].forEach(([s,col])=>{if(!s||!inView(s.x,s.y,160))return;
+ [[storySpot(),"#ffd60a"],[sideSpot(),"#7dd3fc"],[seraSpot(),"#ff5c8a"]].forEach(([s,col])=>{if(!s||!inView(s.x,s.y,160))return;
   if(s.flag)for(let i=0;i<24;i++){const a=i/24*Math.PI*2+timeNow;px(ctx,s.x+Math.cos(a)*62-3,s.y+Math.sin(a)*30-3,6,6,col);}
-  const x=snapB(s.x),y=snapB(s.y-(s.flag?60:s.rival?152:126)+Math.sin(timeNow*5)*4);
+  const x=snapB(s.x),y=snapB(s.y-(s.x===SERA_AT.x&&s.flag?150:s.flag?60:s.rival?152:126)+Math.sin(timeNow*5)*4);
   ["kkkkk","kccck","kccck","kccck","kccck","kkkkk","kccck","kkkkk"].forEach((row,j)=>{for(let i=0;i<5;i++)px(ctx,x+(i-2.5)*BLOCK*2,y+(j-7)*BLOCK*2,BLOCK*2+.15,BLOCK*2+.15,row[i]==="k"?"#1a1424":col);});});}
 function openQuestPanel(){
  const s=storyNow(),mn=s&&s.ep!==undefined?STORY[story.i]:s,ch=mn?mn.c:storyChs().length,near=Object.keys(SIDE).map(id=>({id,q:SIDE[id],w:storyWho(id),c:storyNpc(id)}));
@@ -12089,7 +12140,7 @@ function thrallTalk(e,txt){return isThrall(e)?pick(["👑 끝까지 따르겠습
 function thrallCandidate(x,y,r){ /* 동그라미 중심에서 가장 가까운 한 명. 악마 계약자는 제외 */
  let best=null,bd=r;
  [citizens,police,enemies].forEach(list=>list.forEach(e=>{
-   if(e.dead||e._st||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
+   if(e.dead||e._st||e.npcId==="hg-sera"||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
    const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e;}}));
  return best;}
 function uniqueCastFail(d){ /* 고유 스킬을 지금 쓸 수 없는 이유 (쓸 수 있으면 빈 글자) */
@@ -13493,10 +13544,11 @@ function nearestInteract(){
      x:bb.x+bb.w/2,y:bb.y+bb.h,fn:()=>sprayBuildingFire(bb)};}
  if(player.inCar)return{label:player.inCar.kind==="tank"?"E 🛡 탱크에서 내리기":"E 차에서 내리기",
    x:player.x,y:player.y-30,fn:exitCar};
+ {const g=sera.s===2&&guardOut("hg-sera");if(g&&dist(g,player)<84)return{label:seraLeft()?"E 💬 한강희에게 말 걸기":"E 🪢 한강희 밧줄 풀기",x:g.x,y:g.y,by:g.y-150,fn:()=>seraTouch(g)};}
  {const dv=devilTouch();if(dv)return dv;}
  {const c=epRumorAt();if(c)return{label:"E 💬 소문 물어보기 (스토리)",x:c.x,y:c.y,by:c.y-140,fn:()=>epRumor(c)};}
  {const s=storyNow(),c=s&&s.npc&&storyNpc(s.npc);if(c&&dist(c,player)<84)return{label:"E 📖 "+showName(c)+"에게 말 걸기 (스토리)",x:c.x,y:c.y,by:c.y-150,fn:storyTalk};}
- {const g=enemies.find(e=>gangCalm(e)&&e._st!=="gone"&&!(e._st==="ally"&&(e._foe||stBusy()&&storyNow().k==="mayor"))&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,player)<62);
+ {const g=enemies.find(e=>e.npcId!=="hg-sera"&&gangCalm(e)&&e._st!=="gone"&&!(e._st==="ally"&&(e._foe||stBusy()&&storyNow().k==="mayor"))&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,player)<62);
   if(g)return{label:"E 💬 "+(nameKnown(g)?trueName(g):g.title)+"에게 말 걸기",x:g.x,y:g.y,fn:()=>openGangPanel(g)};}
  for(const cl of CIRCLES){if(contracted.has(cl.d.no))continue;
    if(Math.hypot(cl.x-player.x,cl.y-player.y)<66){
@@ -17130,7 +17182,7 @@ function drawMinimap(target){
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
  CIRCLES.forEach(cl=>{if(!circleActive(cl))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
  cars.forEach(q=>{if(q.owned&&!q.dead&&q!==player.inCar){c.fillStyle="#fff";c.fillRect(q.x*sx-2.4,q.y*sy-2.4,4.8,4.8);c.fillStyle="#22c55e";c.fillRect(q.x*sx-1.6,q.y*sy-1.6,3.2,3.2);}});
- [[storySpot(),"#ffd60a"],[sideSpot(),"#7dd3fc"]].forEach(([s,col])=>{if(s){c.fillStyle="#1a1424";c.fillRect(s.x*sx-4,s.y*sy-4,8,8);c.fillStyle=col;c.fillRect(s.x*sx-2.8,s.y*sy-2.8,5.6,5.6);}});
+ [[storySpot(),"#ffd60a"],[sideSpot(),"#7dd3fc"],[seraSpot(),"#ff5c8a"]].forEach(([s,col])=>{if(s){c.fillStyle="#1a1424";c.fillRect(s.x*sx-4,s.y*sy-4,8,8);c.fillStyle=col;c.fillRect(s.x*sx-2.8,s.y*sy-2.8,5.6,5.6);}});
  if(dgame){const s=dgameSpot();if(s){c.fillStyle="#fff";c.fillRect(s.x*sx-3.5,s.y*sy-3.5,7,7);c.fillStyle="#ff2244";c.fillRect(s.x*sx-2.5,s.y*sy-2.5,5,5);}}
  if(devil){c.fillStyle="#fff";c.fillRect(devil.x*sx-3,devil.y*sy-3,6,6);c.fillStyle="#a21caf";c.fillRect(devil.x*sx-2,devil.y*sy-2,4,4);}
  cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
@@ -17870,6 +17922,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"한강희 구출 · 8번째 캐릭터",items:["한강파 보스의 딸 한강희가 인천 흑조파에게 납치된다. 전화를 받으면 안양천 들판으로 가서 흑조파 셋을 쓰러뜨리고 구해 주자.","한강희를 구하면 8번째 캐릭터로 고를 수 있다.","옷장과 옷가게에 캐릭터 바꾸기가 생겼다. 레벨·돈·집은 그대로고 모습만 바뀐다.","흑조파 보스 코트의 광택을 줄였다."]},
  {date:"2026-12-27",title:"새 인물: 한강파 보스의 딸",items:["한강물산 4층에서 키가 큰 한강파 보스의 딸을 만날 수 있다. 말을 걸면 이름과 이야기를 들을 수 있다."]},
  {date:"2026-12-27",title:"새 인물: 인천 흑조파 보스",items:["서울역에 인천 항구 조직의 보스와 부하 두 명이 나타났다. 말을 걸 수 있고, 먼저 때리지 않으면 싸우지 않는다.","한 명을 건드리면 셋이 같이 덤빈다. 보스는 전투등급 6단계로 순식간에 파고들고, 체력이 반 아래로 내려가면 더 빨라진다."]},
  {date:"2026-12-27",title:"살인마 알림 삭제",items:["연쇄 살인마가 근처에 있어도 알림이 뜨지 않는다. 직접 눈치채야 한다."]},
@@ -18644,7 +18697,7 @@ function openClothingShop(mode,cat,brand){
    .concat([{k:"",label:"👕 일반"},{k:"lux",label:"✨ 명품 전체"}],
      LUX_BRANDS.map(b=>({k:b.key,label:b.name,dot:b.accent})));
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
-  '<div class="clothHead"><h2>'+title+'</h2>'+
+  '<div class="clothHead"><h2>'+title+'</h2>'+(mode==="items"?"":'<button class="dBtn" id="chSwap" style="margin:4px 0 8px">👤 캐릭터 바꾸기</button>')+
   '<div class="sk" id="clothMoney"></div><div class="sk" id="clothSub" style="font-size:12.5px">'+clothSubText()+'</div>'+
   '<div class="clothTop" style="margin-top:8px">'+
    '<canvas id="clothCanvas" width="300" height="336" aria-label="옷 미리보기"></canvas>'+
@@ -18684,7 +18737,7 @@ function openClothingShop(mode,cat,brand){
   '<button class="bagBtn" id="clothAllOff">전부 해제</button>'+
   '<button class="buyBtn" id="clothBuy"></button></div>');
  $("uiCard").classList.add("clothMode"); /* 목록만 따로 스크롤 */
- $("uiClose").onclick=closePanel;$("clothClose").onclick=closePanel;
+ if($("chSwap"))$("chSwap").onclick=()=>{closePanel();openCharPick();};$("uiClose").onclick=closePanel;$("clothClose").onclick=closePanel;
  document.querySelectorAll("[data-clothdir]").forEach(b=>b.onclick=()=>{
    clothUI.dir=b.dataset.clothdir;beep(660,.06,"triangle",.03);clothUpdateHead();});
  $("clothWalk").onclick=()=>{clothUI.walking=!clothUI.walking;if(clothUI.walking)clothUI.attacking=false;clothUpdateHead();};
@@ -22401,7 +22454,7 @@ function saveGame(show){
   v:1,savedAt:Date.now(),selChar,charVer:2,playerName,goldenReset:1,weatherMode,goldBonus1b:goldBonusGranted,
   greaterContract:greaterContract,greaterSeen:[...greaterSeen],
   pet:(M=>({name:M.name,intimacy:Math.round(M.intimacy),follow:M.follow,kind:M.kind,own:petKeep()}))(petMain()),
-  garage:garageSave(),xm:xmasSeen?1:0,cine:cineEv,
+  garage:garageSave(),xm:xmasSeen?1:0,cine:cineEv,sera:{s:sera.s,k:sera.k},
   bugatti:(()=>{const bc=cars.find(c=>c.bugatti);
     return bc?{x:Math.round(bc.x),y:Math.round(bc.y),angle:bc.angle}:null;})(),
   leopard:(()=>{const lc=cars.find(c=>c.leopard);
@@ -22493,7 +22546,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
- garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);
+ garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);seraLoad(d.sera);
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -22901,10 +22954,11 @@ addEventListener("beforeunload",()=>saveGame(false));
 let titleMoreOpen=false; /* 설명·사진은 펼칠 때만 불러온다 (시작 화면 단순화·메모리 절약) */
 const charRow=$("charRow");
 CHARS.forEach((ch,i)=>{
+ const lock=()=>i===7&&!seraOpen();
  const b=document.createElement("button");b.className="charCard"+(i===selChar?" sel":"");
  /* 카드 그림은 확정 원본 그대로(배경만 제거, 비율·색감·디테일 원본 유지) */
- b.innerHTML='<img class="charImg" src="'+(HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new26-hi-"+i+".png")+'" alt="'+ch.desc+'"><div class="ds">'+ch.desc.split(" · ")[0]+'</div>';
- b.onclick=()=>{selChar=i;document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===i));renderDirPreview();beep(660,.08,"triangle",.05);};
+ b.innerHTML='<img class="charImg'+(lock()?" chLock":"")+'" src="'+charImg(i)+'" alt="'+ch.desc+'"><div class="ds">'+(lock()?"🔒 구하면 열린다":ch.desc.split(" · ")[0])+'</div>';
+ b.onclick=()=>{if(lock()){beep(220,.1,"triangle",.05);b.querySelector(".ds").innerHTML="🔒 게임에서 납치된<br>보스의 딸을 구하면<br>열린다";return;}selChar=i;document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===i));renderDirPreview();beep(660,.08,"triangle",.05);};
  charRow.appendChild(b);
 });
 function renderDirPreview(){
@@ -23088,7 +23142,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-76";
+const BUILD="20261227-77";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
