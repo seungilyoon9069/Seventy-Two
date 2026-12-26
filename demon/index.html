@@ -58,6 +58,7 @@ button{font-family:inherit;cursor:pointer}
 #clock{font-size:18px}
 #objective{position:absolute;top:134px;left:12px;z-index:5;display:none;max-width:min(340px,72vw);font-size:13px;line-height:1.45}
 #objective b{color:#ffd60a}
+#objective .dgQuit{font:inherit;color:#e9d5ff;background:rgba(120,60,180,.45);border:1px solid #a855f7;border-radius:3px;padding:1px 6px;margin-left:2px;cursor:pointer}
 #minimap{position:absolute;top:134px;right:12px;z-index:5;display:none;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.25);background:#223;image-rendering:pixelated}
 /* 속보: 화면 가운데를 가리는 큰 박스 대신 맨 위 작은 글씨 티커로 흘려보낸다 */
 #news{position:absolute;top:0;left:0;right:0;height:calc(20px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);z-index:6;display:none;align-items:center;background:rgba(8,9,18,.78);border-bottom:1px solid rgba(255,84,104,.55);color:#f2f3f8;font-size:11.5px;line-height:20px;pointer-events:none;overflow:hidden}
@@ -877,6 +878,11 @@ body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!
  .shopBar .bagBtn{min-height:46px;padding:0 10px;font-size:12px}
  .shopBar .buyBtn{min-height:46px;font-size:13.5px}
 }
+/* 악마의 놀이: 안내를 자르지 않고 다 보여 준다 */
+#objective.dg #objectiveTxt{white-space:normal}
+#objective.dg{max-width:min(360px,60vw)}
+#demonCard .dvBtns{display:flex;flex-wrap:wrap;gap:6px}
+#demonCard .dvBtns .dBtn{flex:1 1 110px;min-width:0;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -2672,7 +2678,7 @@ function freeDemonFor(used,grade){
  const near=Math.min(...free.map(d=>Math.abs(order.indexOf(d.grade)-gi)));
  return pick(free.filter(d=>Math.abs(order.indexOf(d.grade)-gi)===near));}
 function ensureUniqueDemons(){
- const used=new Set(contracted);Object.keys(quests).forEach(no=>used.add(+no));
+ const used=new Set(contracted);Object.keys(quests).forEach(no=>used.add(+no));if(dgame&&dgame.d.no)used.add(dgame.d.no);
  enemies.filter(e=>e.kind==="contractor"&&e.demon&&(!e.dead||e.rival))
   .sort((a,b)=>(b.mayor?2:b.rival?1:0)-(a.mayor?2:a.rival?1:0))
   .forEach(e=>{
@@ -9145,6 +9151,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
      citizens.forEach(c=>{if(c.counterTarget===player){c.counterTarget=null;c.counterT=0;}});
    }
  }
+ if(byPlayer&&dgame&&dgame.tgt===e)dgameHit("target");
  if(byPlayer){ /* 마기: 일반 처치는 조금, 악마 처치는 더 많이 */
    const mg=kind==="contractor"?26:kind==="lesser"?16:kind==="possessed"?14
      :kind==="police"?7:kind==="citizen"?5
@@ -9379,6 +9386,7 @@ function explodeCar(c){
  if(c.dead)return;
  const byPlayer=!!c.burnByPlayer;
  c.dead=true;c.burning=false;c.speed=0;destroyCount++;
+ if(byPlayer)dgameHit(c.police?"copcar":"car");
  burst(c.x,c.y,"#ff7b3c",52,360);burst(c.x,c.y-16,"#ffd9a0",34,260);
  burst(c.x,c.y-30,"rgba(60,60,68,.9)",24,170);
  rings.push({x:c.x,y:c.y,r:14,max:132,t:0,col:"#ff7b3c"});
@@ -10341,6 +10349,7 @@ function enterCar(c){
  if(demonForm)revertDemonForm("car");
  const hadDriver=c.driver,wasParked=c.parked;
  if(c.burning){toast("🔥 불붙은 차에는 탈 수 없다 — 곧 폭발한다!",3200);return;}
+ if(hadDriver&&!c.owned)dgameHit("steal",c);
  if(c.kind==="tank"&&hadDriver&&!wasParked){
    /* 군 탱크 탈취: 승무원이 도망치고 즉시 큰 사건이 된다 */
    const d=makeCitizen();d.x=c.x+58;d.y=c.y+18;d.panic=6;d.hp=60;d.needPath=true;
@@ -11280,27 +11289,31 @@ const DEVIL_SAY={
  mammon:"돈 냄새가 나는군. 그런데 아직 모자라 보여. 내가 더 불려 주지.",
  belphegor:"귀찮은 놈들은 다 재워 버리면 돼. 하암… 어때, 편하게 살래?",
  mephisto:"반갑습니다. 좋은 조건을 가져왔습니다. 서명은 아주 간단하죠."};
+let dgame=null,devilFirst=false; /* dgame=악마가 시킨 놀이(계약 조건), devilFirst=레벨 3 첫 악마가 다녀갔나 */
 let devil=null,devilT=75,devilLv=0,devilMurders=0,devilKi=0,devilQueue=[]; /* devil=지금 와 있는 악마 */
-function resetDevil(){devil=null;devilT=75;devilLv=Math.floor(player.level/5)*5;devilMurders=0;devilKi=0;devilQueue=[];}
-function devilSave(){return{lv:devilLv,m:devilMurders,ki:devilKi,t:Math.round(devilT),q:devilQueue.slice(0,6)
+function resetDevil(){devil=null;dgame=null;devilFirst=player.level>=5;devilT=75;devilLv=Math.floor(player.level/5)*5;devilMurders=0;devilKi=0;devilQueue=[];}
+function devilSave(){return{f:devilFirst?1:0,g:dgameSave(),lv:devilLv,m:devilMurders,ki:devilKi,t:Math.round(devilT),q:devilQueue.slice(0,6)
   .concat(devil&&devil.type==="self"?[{d:devil.d.key||devil.d.no,why:devil.why}]:[])};}
 function devilLoad(s){resetDevil();if(!s||typeof s!=="object")return;
+ if(s.f!==undefined)devilFirst=!!s.f;dgame=dgameLoad(s.g);
  devilLv=clamp(s.lv|0,0,devilLv);devilMurders=Math.max(0,s.m|0);devilKi=clamp(s.ki|0,0,DEVIL_KILL.length);
  devilT=clamp(+s.t||75,20,900);
  devilQueue=(Array.isArray(s.q)?s.q:[]).filter(q=>q&&devilById(q.d)).slice(0,6).map(q=>({d:q.d,why:String(q.why||"").slice(0,60)}));}
 function devilById(id){return typeof id==="string"?GREATER_DEMONS.find(g=>g.key===id):DEMONS[(id|0)-1];}
-function devilFree(d){return d.greater?greaterContract!==d.key:!contracted.has(d.no)&&!quests[d.no]&&!claimedDemonNos().has(d.no);}
-function devilPick72(minPower){
+function devilFree(d){if(dgame&&dgame.d===d)return false;return d.greater?greaterContract!==d.key:!contracted.has(d.no)&&!quests[d.no]&&!claimedDemonNos().has(d.no);}
+function devilPick72(minPower,maxPower){
  const claimed=claimedDemonNos();
- let pool=DEMONS.filter(d=>d.g.power>=minPower&&!contracted.has(d.no)&&!quests[d.no]&&!claimed.has(d.no));
+ let pool=DEMONS.filter(d=>d.g.power>=minPower&&d.g.power<=(maxPower||9)&&!contracted.has(d.no)&&!quests[d.no]&&!claimed.has(d.no));
  if(!pool.length)return null;
  let sum=0;pool=pool.map(d=>{sum+=1/d.g.power;return[d,sum];}); /* 센 악마일수록 조금 드물다 */
  const roll=Math.random()*sum;return(pool.find(p=>roll<p[1])||pool[pool.length-1])[0];}
 function devilPickHost(){ /* 사람·물건에 깃드는 악마: 가끔 위대한 악마 */
+ if(player.level<10)return devilPick72(0,2.3); /* 초반에는 하급 악마만 */
  if(Math.random()<0.1){const g=GREATER_DEMONS.filter(devilFree);if(g.length)return pick(g);}
  return devilPick72(0);}
 function noteMurder(){devilMurders++;checkDevilMilestone();}
 function checkDevilMilestone(){
+ if(!devilFirst&&player.level>=3){devilFirst=true;devilQueue.unshift({d:0,why:"슬슬 힘이 붙는 네가 눈에 띄었다"});}
  while(player.level>=devilLv+5){devilLv+=5;devilQueue.push({d:DEVIL_LV[devilLv]||0,why:"레벨 "+devilLv+"에 오른 너를 보고 왔다"});}
  while(devilKi<DEVIL_KILL.length&&devilMurders>=DEVIL_KILL[devilKi]){
    const n=DEVIL_KILL[devilKi++];devilQueue.push({d:DEVIL_KILL_WHO[n]||0,why:n+"명을 죽인 너를 보고 왔다"});}
@@ -11321,7 +11334,7 @@ function spawnDevilHost(){
  beep(130,.5,"sine",.05);return true;}
 function spawnDevilSelf(q){
  let d=q.d?devilById(q.d):null;
- if(!d||!devilFree(d))d=devilPick72(player.level>=30?3.4:2.3)||devilPick72(0);
+ if(!d||!devilFree(d))d=player.level<5?devilPick72(0,1.5):player.level<10?devilPick72(0,2.3):devilPick72(player.level>=30?3.4:2.3)||devilPick72(0);
  if(!d)return;
  const a=player.face+Math.PI/2*(Math.random()<.5?1:-1);
  devil={type:"self",d,why:q.why,x:player.x+Math.cos(a)*260,y:player.y+Math.sin(a)*180,face:a+Math.PI,walk:0,t:150,sayT:1.2};
@@ -11334,9 +11347,9 @@ function endDevil(msg){
  devil=null;devilT=followers.length?rand(480,840):rand(240,420);}
 function updateDevil(dt){
  if(mode!=="play")return;
- checkDevilMilestone();
+ checkDevilMilestone();updateDgame(dt);
  if(!devil){
-   if(devilBusy())return;
+   if(devilBusy()||dgame||player.level<3)return; /* 놀이 중이거나 레벨 3 전에는 새 악마가 오지 않는다 */
    if(devilQueue.length&&wanted<=0){spawnDevilSelf(devilQueue.shift());return;}
    devilT-=dt;
    if(devilT<=0&&!spawnDevilHost())devilT=15;
@@ -11388,33 +11401,125 @@ function devilTouch(){
    x:v.x,y:v.y,by:v.y-(v.type==="self"?150:v.type==="thing"?52:106),fn:openDevilPanel};}
 function openDevilPanel(){
  const v=devil;if(!v)return;
- const d=v.d,cur=currentDemon(),hpp=Math.min(hpPrice(d),Math.max(0,Math.floor(player.hp)-5)),col=d.color||d.g.color;
+ const d=v.d,cur=currentDemon(),col=d.color||d.g.color;
  const say=DEVIL_SAY[d.key]||["내 이름은 "+d.name+". 내 힘은 "+d.skill+"이다. 써 보고 싶지 않나?",
    "나 "+d.name+"의 힘, "+d.skill+". 너라면 제대로 쓸 수 있겠지.","오래 기다렸다. "+d.skill+", 전부 네 것이 될 수 있다."][d.no%3];
  const from=v.type==="person"?"말을 걸던 사람의 눈이 까맣게 변하고, 다른 목소리가 흘러나온다."
    :v.type==="thing"?"손에 쥔 "+v.name+"에서 목소리가 울린다.":"악마가 바로 앞에 멈춰 섰다. “"+escHtml(v.why)+".”";
+ if(!v.game)v.game=dgameMake(d);
  const n=d.greater?[1,2,3,4,5]:[1,2];
  $("demonCard").innerHTML='<div class="dlg"><div class="dlgPortrait">'+
   (d.key==="lucifer"?'<img src="assets/lucifer-front-v2.png" alt="">':d.greater?'<div style="font-size:64px">'+d.icon+'</div>':demonHiHtml(d.no,"width:100%;height:100%"))+
   '</div><div class="dlgBody"><span class="dlgName" style="color:'+col+'">'+devilName(d)+'</span>'+
   '<div class="dlgSub">'+from+'</div><div class="quest">“'+say+'”</div>'+
   '<div class="sk">'+n.map(s=>(s===5?"고유 스킬":"스킬"+s)+": "+skillDesc(d,s)).join("<br>")+
-  '<br>계약의 대가: <b style="color:#ff8fab">체력 '+hpp+'</b>'+
-  (cur?'<br>⚠️ 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thrall?' (수하도 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
-  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">🔮 '+(cur?'갈아타고 계약한다':'계약한다')+'</button>'+
+  '</div><div class="quest">😈 “힘은 주지. 대신 <b>나를 즐겁게 해 봐라.</b>”<br><b style="color:#ff8fab">'+
+  v.game.list.map((m,i)=>(v.game.list.length>1?(i+1)+". ":"")+dgameText(m)).join("<br>")+'</b><br>성공하면 바로 계약한다</div><div class="sk">'+
+  (cur?'⚠️ 성공하면 지금 계약한 <b>'+cur.name+'</b>은(는) 떠난다'+(thrall?' (수하도 함께 떠난다)':'')+'. 계약은 한 마리만 할 수 있다.':'')+'</div>'+
+  '<div class="dvBtns"><button class="dBtn gold" id="dvYes">😈 재밌겠네, 해 보자</button>'+
+  (v.re?'':'<button class="dBtn" id="dvRe">🎲 다른 걸로 하자</button>')+
   '<button class="dBtn" id="dvNo">✋ 거절한다</button>'+
   '<button class="dBtn" id="dvLater">⏳ 더 생각한다</button></div></div></div>';
  $("demonPanel").style.display="flex";
  const close=()=>{$("demonPanel").style.display="none";$("demonCard").innerHTML="";};
  $("dvLater").onclick=()=>{close();if(devil===v)v.t=Math.max(v.t,45);};
  $("dvNo").onclick=()=>{close();toast("✋ <b>"+devilName(d)+"</b>의 제안을 거절했다",2600);endDevil("…후회하게 될 거다");saveGame(true);};
+ if($("dvRe"))$("dvRe").onclick=()=>{v.re=true;v.game=dgameMake(d,v.game);openDevilPanel();};
  $("dvYes").onclick=()=>{
    if(!devilFree(d)){close();toast("⛔ <b>"+d.name+"</b>은(는) 그사이 다른 계약자와 계약했다");endDevil("");return;}
-   close();const at={d,x:v.x,y:v.y};endDevil("");
-   if(currentDemon())breakContract();
-   player.hp-=hpp;player.hurtT=.4;
-   if(d.greater)contractGreater(d,at);else contract(at,"체력 대가");};
+   close();const g=v.game;endDevil("기대하지");dgame=g;dgameStart();};
  beep(196,.3,"triangle",.06);}
+/* ===== 악마의 놀이: 악마가 재밌어할 사고를 치면 그 자리에서 계약한다 =====
+   등급이 높을수록 놀이가 여러 개고 더 어렵다. */
+const DGAME={
+ steal:{t:n=>"달리는 차 <b>"+n+"대</b> 빼앗기",n:[1,2,4,5],car:c=>c.driver&&!c.police&&c.kind!=="tank"},
+ car:{t:n=>"차 <b>"+n+"대</b> 터뜨리기",n:[1,3,6,8],car:c=>!c.owned&&!c.burning},
+ wreck:{t:n=>"길거리 시설이나 차 <b>"+n+"개</b> 부수기",n:[5,12,25,35]},
+ target:{t:n=>n>1?"내가 찍은 녀석 <b>"+n+"명</b> 없애기 (💀 표시)":"내가 찍은 녀석을 없애기 (💀 표시)",n:[1,2,4,6]},
+ copcar:{t:n=>"경찰차 <b>"+n+"대</b> 터뜨리기 (사고를 치면 출동한다)",n:[1,2,4,6],car:c=>c.police&&!c.burning},
+ stealcop:{t:n=>"경찰차 <b>"+n+"대</b> 빼앗기 (사고를 치면 출동한다)",n:[1,1,2,3],car:c=>c.police&&!c.burning},
+ chase:{t:(n,m)=>"수배 <b>"+m.w+"단계</b> 이상으로 <b>"+n+"초</b> 버티기",n:[30,45,60,80],w:[1,3,4,5]}};
+/* 등급별: 놀이 개수, 난이도 단계(0 쉬움~3 매우 어려움), 나올 수 있는 놀이 */
+function dgameRank(d){const p=d.g.power;
+ return p<=1.5?{k:1,lv:0,pool:["steal","car","wreck","target"]}      /* 기사 */
+  :p<=2.3?{k:1,lv:1,pool:["steal","car","wreck","target","stealcop"]} /* 총재·백작 */
+  :p<=3.4?{k:2,lv:1,pool:["steal","car","target","copcar","stealcop","chase"]} /* 후작·왕자 */
+  :p<=5?{k:2,lv:2,pool:["steal","car","target","copcar","stealcop","chase"]}   /* 공작·왕 */
+  :{k:3,lv:3,pool:["car","target","copcar","stealcop","chase"]};}     /* 위대한 악마 */
+function dgameMake(d,old){
+ const r=dgameRank(d),was=old?old.list.map(m=>m.type):[],all=r.pool.slice().sort(()=>Math.random()-.5);
+ const types=all.filter(x=>!was.includes(x)).concat(all.filter(x=>was.includes(x))).slice(0,r.k);
+ return{d,i:0,done:false,tgt:null,list:types.map(type=>({type,n:DGAME[type].n[r.lv],cur:0,w:DGAME[type].w?DGAME[type].w[r.lv]:0}))};}
+function dgameText(m){return DGAME[m.type].t(m.n,m);}
+function dgameNow(){return dgame&&!dgame.done?dgame.list[dgame.i]:null;}
+function dgameSave(){return dgame?{d:dgame.d.key&&dgame.d.greater?dgame.d.key:dgame.d.no,i:dgame.i,done:dgame.done?1:0,
+  l:dgame.list.map(m=>({t:m.type,n:m.n,c:Math.floor(m.cur),w:m.w}))}:null;}
+function dgameLoad(g){
+ if(!g||!Array.isArray(g.l))return null;
+ const d=devilById(g.d),list=g.l.slice(0,3).filter(m=>m&&Object.prototype.hasOwnProperty.call(DGAME,m.t))
+   .map(m=>({type:m.t,n:clamp(m.n|0,1,99),cur:clamp(m.c|0,0,99),w:clamp(m.w|0,0,5)}));
+ return d&&list.length?{d,list,i:clamp(g.i|0,0,list.length-1),done:!!g.done,tgt:null}:null;}
+function dgameStart(){
+ const m=dgameNow();if(!m)return;m.base=destroyCount-m.cur;
+ toast("😈 <b>"+devilName(dgame.d)+"</b>: “자, 놀아 볼까?”<br>"+dgameText(m),4600);
+ beep(147,.4,"sawtooth",.05);updateHUD();saveGame(true);}
+function dgameHit(type,c){
+ const m=dgameNow();if(!m)return;
+ if(c){if(c._dgTook)return;c._dgTook=true;} /* 같은 차를 타고 내리며 세지 않는다 */
+ const ok=m.type===type||type==="steal"&&c&&m.type==="stealcop"&&c.police||type==="copcar"&&m.type==="car";
+ if(!ok)return;
+ m.cur++;if(type==="target")dgame.tgt=null;
+ if(m.cur<m.n){floater(player.x,player.y-118,"😈 "+pick(["크크, 좋아!","더! 더 해 봐!","재밌군!"])+" "+m.cur+"/"+m.n,"#d9b8ff");updateHUD();saveGame(false);}
+ else dgameNext();}
+function dgameNext(){
+ const g=dgame,m=dgameNow();if(!m)return;m.cur=m.n;g.tgt=null;
+ floater(player.x,player.y-118,"😈 크하하하!","#ffd60a");sCoin();
+ if(g.i<g.list.length-1){g.i++;setTimeout(()=>{if(dgame===g)dgameStart();},1600);updateHUD();return;}
+ g.done=true;updateHUD();saveGame(true);
+ if(devilBusy())toast("😈 <b>"+devilName(g.d)+"</b>: “크하하! 아주 재밌었다!”<br>"+(player.inCar?"차에서 내리면":"밖에 나가면")+" 바로 계약한다",4600);}
+function dgameTarget(){ /* 악마가 찍은 사람. 사라지거나 다른 이유로 쓰러지면 새로 찍는다 */
+ const t=dgame.tgt;if(t&&!t.dead&&citizens.includes(t))return t;
+ const near=citizens.filter(c=>{if(c.dead||c.npcId||c===thrall||c.thrall||c.sit)return false;
+   const d=Math.hypot(c.x-player.x,c.y-player.y);return d>260&&d<2400;});
+ return dgame.tgt=near.length?pick(near):null;}
+function dgameSpot(){ /* 지금 놀이의 가장 가까운 목표 */
+ const m=dgameNow();if(!m||inInterior||inStation)return null;
+ if(m.type==="target")return dgame.tgt;
+ const f=DGAME[m.type].car;if(!f)return null;
+ let best=null,bd=1e9;for(const c of cars){if(c.dead||c._dgTook||c===player.inCar||!f(c))continue;
+   const d=Math.hypot(c.x-player.x,c.y-player.y);if(d<bd){bd=d;best=c;}}
+ return best;}
+function dgameHud(){
+ if(!dgame)return"";
+ if(dgame.done)return"<br>😈 "+dgame.d.name+": 놀이 성공! "+(player.inCar?"차에서 내리면":"밖에 나가면")+" 계약";
+ const m=dgameNow(),s=dgameSpot();
+ return"<br>😈 "+dgame.d.name+(dgame.list.length>1?" "+(dgame.i+1)+"/"+dgame.list.length:"")+": "+dgameText(m)+" <b>"+Math.floor(m.cur)+"/"+m.n+"</b>"+
+   (s?" · "+devilWay(s.x,s.y)+" "+Math.round(Math.hypot(s.x-player.x,s.y-player.y)/10)+"m":"")+
+   " <button type='button' class='dgQuit'>그만두기</button>";}
+function dgameQuit(){
+ if(!dgame)return;const d=dgame.d;
+ openPanel("<h2>😈 놀이 그만두기</h2><div class='sk'><b>"+devilName(d)+"</b>와(과)의 놀이를 그만둘까?<br>계약은 못 하지만 나중에 다른 악마가 또 찾아온다.</div>"+
+  "<div class='dvBtns'><button class='dBtn' id='dgStop'>그만둔다</button></div>");
+ $("dgStop").onclick=()=>{closePanel();dgame=null;devilT=rand(240,420);toast("😈 “…시시한 녀석.”",2600);updateHUD();saveGame(true);};}
+function updateDgame(dt){
+ const g=dgame;if(!g)return;
+ if(g.done){
+   if(devilBusy())return;
+   dgame=null;devilT=rand(480,840);
+   if(currentDemon())breakContract();
+   const at={d:g.d,x:player.x+46,y:player.y};
+   if(g.d.greater)contractGreater(g.d,at);else contract(at,"놀이 성공");
+   return;}
+ const m=dgameNow();
+ if(m.type==="target")dgameTarget();
+ else if(m.type==="wreck"){if(m.base===undefined)m.base=destroyCount-m.cur;m.cur=Math.max(m.cur,Math.min(m.n,destroyCount-m.base));if(m.cur>=m.n)dgameNext();}
+ else if(m.type==="chase"&&wanted>=m.w&&!player.jailed&&!player.dead){m.cur+=dt;if(m.cur>=m.n)dgameNext();}
+ g.hudT=(g.hudT||0)-dt;if(g.hudT<=0&&dgame===g){g.hudT=.5;updateHUD();}}
+function drawDgameMark(){
+ const s=dgameSpot();if(!s)return;
+ const y=snapB(s.y-(dgame.list[dgame.i].type==="target"?112:84)+Math.sin(timeNow*5)*4),x=snapB(s.x);
+ const art=[".wwwww.","wwwwwww","wkkwkkw","wkkwkkw","wwwkwww",".wwwww.",".wkwkw.","rrrrrrr",".rrrrr.","..rrr..","...r..."];
+ art.forEach((row,j)=>{for(let i=0;i<7;i++)if(row[i]!==".")px(ctx,x+(i-3.5)*BLOCK*2,y+(j-9)*BLOCK*2,BLOCK*2+.15,BLOCK*2+.15,{w:"#ffffff",k:"#1a1424",r:"#ff2244"}[row[i]]);});}
 function contractGreater(d,at){
  contracted.clear();greaterContract=d.key;greaterSeen.add(d.key);
  followers=[{d,x:player.x,y:player.y+40,face:player.face,walk:0,trail:[]}];
@@ -11450,7 +11555,7 @@ function contract(cl,via){const d=cl.d;
  if(followers.length&&!contracted.has(d.no)){
    toast("⚠️ 이미 <b>"+currentDemon().name+"</b>와 계약 중이다<br>계약을 파기해야 다른 악마와 계약할 수 있다",4600);
    return;}
- if(claimedDemonNos().has(d.no)&&!quests[d.no]){
+ if(claimedDemonNos().has(d.no)&&!quests[d.no]&&via!=="놀이 성공"){
    toast("⛔ <b>"+d.name+"</b>은(는) 이미 다른 계약자와 계약했다<br>같은 악마는 한 명하고만 계약한다",4600);return;}
  contracted.clear();contracted.add(d.no);greaterContract=null;delete quests[d.no];ensureUniqueDemons();
  if(via==="퀘스트 완수"){const r=questReward(d);
@@ -14105,6 +14210,7 @@ function render(){
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>drawCar(c)});});
  drawHouseDoors(drawables);
  BILLBOARDS.forEach(b=>{if(inView(b.x,b.y,260))drawables.push({y:b.y+70,f:()=>drawBillboard(b)});});
+ if(dgame){const s=dgameSpot();if(s&&inView(s.x,s.y,200))drawables.push({y:s.y+400,f:drawDgameMark});}
  if(devil&&inView(devil.x,devil.y,300))drawables.push({y:devil.y+(devil.type==="person"?-1:5),f:drawDevil});
  CIRCLES.forEach(cl=>{if(!contracted.has(cl.d.no)&&inView(cl.x,cl.y,360))
    drawables.push({y:cl.y+6,f:()=>drawCircle(cl)});});
@@ -14456,6 +14562,7 @@ function drawMinimap(target){
  FACILITIES.filter(f=>f.type==="subway").forEach(f=>{c.fillStyle="#a78bfa";c.fillRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);
   c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(f.x*sx-2.4,f.y*sy-2.4,5.4,5.4);});
  CIRCLES.forEach(cl=>{if(!circleActive(cl))return;c.fillStyle=cl.d.g.color;c.fillRect(cl.x*sx-1.6,cl.y*sy-1.6,3.6,3.6);});
+ if(dgame){const s=dgameSpot();if(s){c.fillStyle="#fff";c.fillRect(s.x*sx-3.5,s.y*sy-3.5,7,7);c.fillStyle="#ff2244";c.fillRect(s.x*sx-2.5,s.y*sy-2.5,5,5);}}
  if(devil){c.fillStyle="#fff";c.fillRect(devil.x*sx-3,devil.y*sy-3,6,6);c.fillStyle="#a21caf";c.fillRect(devil.x*sx-2,devil.y*sy-2,4,4);}
  cars.filter(v=>!v.dead&&(v.traffic||v.driver)).forEach(v=>{
   c.fillStyle=v.police?"#38bdf8":v.kind==="super"?"#ff5c8a":v.kind==="bus"?"#4da3ff":v.kind==="truck"?"#c9a86a":v.kind==="taxi"?"#f59e0b":"#e8e8e8";
@@ -14628,6 +14735,7 @@ function updateHUD(){
  const qNos=Object.keys(quests);
  if(qNos.length){const d=DEMONS[qNos[0]-1],q=quests[qNos[0]],pr=questProgress(q);
    objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 마법진으로":"");}
+ if(dgame)objTxt=dgameHud().slice(4); /* 악마의 놀이 중에는 그것만 보여 준다 */
  if(wanted>0&&!player.jailed){const bars="▓".repeat(Math.round(detectLvl*5))+"░".repeat(5-Math.round(detectLvl*5));
    objTxt+="<br>⭐ 수배 "+wanted+"단계 · 감지 "+bars+"<br>"+(hideState||"경찰 시야를 끊어라");}
  {const mayorNow=typeof getMayor==="function"?getMayor():null;
@@ -14636,10 +14744,10 @@ function updateHUD(){
       " · "+(RIVAL_GOALS[mayorNow.goal]||"이윤 챙기기")+" · "+contractorDemonLabel(mayorNow);}
  if($("objectiveTxt")._last!==objTxt){$("objectiveTxt")._last=objTxt;$("objectiveTxt").innerHTML=objTxt;}
  {const ob=$("objective"),om=$("objectiveMini");
-  ob.classList.toggle("alert",wanted>0&&!player.jailed);
+  ob.classList.toggle("alert",wanted>0&&!player.jailed);ob.classList.toggle("dg",!!dgame);
   ob.style.display=objClosed?"none":"";
   om.classList.toggle("on",objClosed);
-  const miniTxt=wanted>0&&!player.jailed?"⭐ 수배 "+wanted+"단계 · 🎯 목표"
+  const miniTxt=dgame?"😈 악마의 놀이":wanted>0&&!player.jailed?"⭐ 수배 "+wanted+"단계 · 🎯 목표"
     :"🎯 "+(o?o.txt.replace(/<[^>]+>/g,"").slice(0,16)+"…":"목표");
   if(om._last!==miniTxt){om._last=miniTxt;om.textContent=miniTxt;}}
  const dt=$("demonTag");
@@ -15104,6 +15212,10 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"악마의 놀이",items:[
+  "악마가 체력 대신 재미를 요구한다. 차 빼앗기, 차 터뜨리기, 경찰차 부수기, 찍은 사람 없애기 같은 사고를 치면 그 자리에서 계약한다. 마음에 안 들면 한 번 바꿀 수 있다.",
+  "등급이 높은 악마일수록 놀이가 어렵고 개수도 많다.",
+  "처음 시작하면 레벨 3에 하급 악마가 먼저 찾아온다. 그 전에는 악마가 오지 않는다."]},
  {date:"2026-12-26",title:"더 부드럽게 · 새 주먹 공격",items:[
   "거리의 건물, 시민 걸음, 길 찾기를 가볍게 해서 게임이 전체적으로 덜 끊긴다.",
   "주먹 공격을 새로 만들었다. 팔이 늘어나지 않고 주먹만 빠르게 쭉 뻗어 나간다."]},
@@ -19809,6 +19921,7 @@ $("btnHome").onclick=()=>{openHomePanel();};
 $("btnRideExit").onclick=()=>{if(ride)finishRide(true);else if(autoNav)finishAutoNav(false);};
 $("objective").addEventListener("click",e=>{
  if(e.target.id==="objectiveClose")return;
+ if(e.target.classList.contains("dgQuit")){dgameQuit();return;}
  $("objective").classList.toggle("open");});
 $("objectiveClose").addEventListener("click",e=>{e.stopPropagation();
  objClosed=true;updateHUD();saveGame(false);beep(520,.06,"triangle",.04);});
@@ -19875,7 +19988,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-25";
+const BUILD="20261226-26";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
