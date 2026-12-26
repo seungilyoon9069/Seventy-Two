@@ -31,7 +31,7 @@ r("Object.assign(player,{x:11380,y:8440,", "Object.assign(player,{x:1300,y:1416,
 r("</b>, 골든캐슬 앞에서 새로 시작한다!", "</b>, 광화문 이순신 동상 앞에서 새로 시작한다!")
 # 가진 것: 기본 승용차와 포르쉐 (집·옷·부가티 없음). 다른 차는 매장에서 산다
 i = t.index(" {const bg=makeParkedCar(10838,8420"); j = t.index("cars.push(lp);}\n", i) + len("cars.push(lp);}\n"); t = t[:i] + t[j:]
-r(' ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */\n', " {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c});const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q});} /* 처음 받는 승용차와 포르쉐 */\n")
+r(' ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */\n', " {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c,gift:true});const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});} /* 처음 받는 승용차와 포르쉐 */\n")
 r("wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),", "wardrobe={owned:new Set(),")
 r(" bestHomeGranted=false;grantBestHome(true);\n", "")
 r(" grantBestHome(true); /* 최고가 집 소유 추가 (다른 진행 유지) */\n", "")
@@ -41,7 +41,7 @@ r("버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동
 t, n = re.subn(r"내 <b>부가티</b>와 <b>골든캐슬</b> 9층 건물 전체가[^.<]*\. <b>루시퍼</b>와 계약한 상태로 시작[^.<]*\.", "내 <b>승용차</b>와 <b>포르쉐 911</b>로 시작한다. 집도 옷도 악마도 없다.", t); assert n == 1, n
 # 이미 하고 있던 사람에게도 1,000만 원과 포르쉐를 딱 한 번 준다
 r("/* 기존 저장에 10억 딱 한 번 */", """
- window._giftJust=false;if(!d.gift1){player.money+=10000000;const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q});window._giftJust=true;}""")
+ window._giftJust=false;if(!d.gift1){player.money+=10000000;const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});window._giftJust=true;}""")
 r('   (window._goldBonusJust?', '   (window._giftJust?"<br>🎁 <b>1,000만 원과 포르쉐 911</b>을 선물로 받았다! 🔑 내 차 버튼으로 찾을 수 있다":"")+(window._goldBonusJust?')
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
