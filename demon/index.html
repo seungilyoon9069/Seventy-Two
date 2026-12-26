@@ -8989,7 +8989,7 @@ function drawTip(c,y){ /* 신고하려는 목격자 머리 위 전화 표시 */
    평소에는 평범한 시민처럼 걷는다. 이유 없이 아무나 고르고, 경찰과 목격자가 없을 때만 순식간에 덮친 뒤 빠르게 사라진다.
    플레이어도 노린다. 들키면 정체가 드러나 경찰이 쫓고, 크게 다치면 달아났다가 다친 채로 다시 나타난다. */
 const KILLERS={1:{sprite:"killer1",name:"연쇄 살인마",t0:80},2:{sprite:"killer2",name:"우의 살인마",t0:30,rain:true}}; /* 우의 살인마는 비가 올 때만 */
-let killerHintT=-999,killerT={1:80,2:30},killerHp={},playerMoveT=-99;
+let killerT={1:80,2:30},killerHp={},playerMoveT=-99;
 function theKiller(k){return enemies.find(e=>e.sub==="killer"&&!e.dead&&(!k||e.kno===k))||null;}
 function killerName(e){return KILLERS[e.kno||1].name;}
 function outKiller(e){if(e.outed)return;e.outed=true;const n=(story.kl||{})[e.kno]||0;if(n&&!(exposedBillboard&&timeNow<exposedBillboard.until))exposedBillboard={crook:true,sprite:e.sprite,name:killerName(e),n,until:timeNow+80};floater(e.x,e.y-112,"🔪 …들켰네","#ff8fab");
@@ -9036,8 +9036,6 @@ function updateKiller(e,d,t,dt,finish){
    v=e._tgt=meOk&&d<620&&timeNow-(e._meT||-999)>150&&timeNow-playerMoveT<20&&!enemies.some(o=>o!==e&&o.sub==="killer"&&!o.dead&&o._tgt===player)&&player.hp>player.maxhp*.5&&Math.random()<.3?player:l.length?l.map(c=>[c,citizens.filter(o=>o!==c&&!o.dead&&dist(o,c)<220).length+police.filter(q=>!q.dead&&dist(q,c)<340).length*3+Math.random()]).sort((a,b)=>a[1]-b[1])[0][0]:null;e._st=0; /* 가장 외딴 사람 */
    if(v===player)e._meT=timeNow;if(!v)e.kcd=6;
    }
- if(v&&v!==player&&!e.outed&&d<560&&timeNow-killerHintT>120){killerHintT=timeNow; /* 가까이에서 누군가를 노릴 때 낌새 */
-     toast("👁 <b>근처에서 누군가 사람 뒤를 밟고 있다…</b><br>평범한 시민처럼 보인다. 혼자 있는 사람 뒤를 따라가는 사람을 찾아라",4600);}
  if(v){const vd=dist(e,v),me=v===player;e._st=(e._st||0)+dt;
    const go=e._dash>0||(e.outed&&me)||e._st>3&&vd<260&&killerAlone(e,v);
    if(go){
@@ -17832,9 +17830,10 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"살인마 알림 삭제",items:["연쇄 살인마가 근처에 있어도 알림이 뜨지 않는다. 직접 눈치채야 한다."]},
  {date:"2026-12-27",title:"영화관 개관 이벤트",items:["골든캐슬 5층 영화관이 문을 열었다. 누구나 무료로 들어갈 수 있다.","영화를 20초 보면 최대 체력이 영구히 10 오른다. 한 번만 받을 수 있다.","골든캐슬 엘리베이터가 초고속으로 바뀌었다. 몇 층이든 2초면 도착한다."]},
  {date:"2026-12-27",title:"골든캐슬 층 이동 버튼",items:["골든캐슬 안 어디서든 집 버튼 아래의 층 이동을 누르면 원하는 층으로 가거나 밖으로 나갈 수 있다."]},
- {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["유튜브 링크를 붙여넣으면 상영관 스크린에서 바로 볼 수 있다.","영화 보기를 누르면 넷플릭스와 게임 속 영화 가운데 바로 고를 수 있다.","연쇄 살인마가 더 빨리 나타나고, 근처에서 사람을 노리면 낌새가 느껴진다.","상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
+ {date:"2026-12-27",title:"영화관 좌석과 넷플릭스 버튼",items:["유튜브 링크를 붙여넣으면 상영관 스크린에서 바로 볼 수 있다.","영화 보기를 누르면 넷플릭스와 게임 속 영화 가운데 바로 고를 수 있다.","연쇄 살인마가 더 빨리 나타난다.","상영관 소파가 스크린을 바라보게 바뀌었고, 관객이 서 있지 않고 한 칸에 한 명씩 앉아서 본다.","영화를 보는 동안 무대 위 버튼으로 다른 영화를 고르거나 넷플릭스를 열 수 있다."]},
  {date:"2026-12-27",title:"악마 선택창 버튼 위치",items:["걸어 다닐 때 순간순간 끊기던 렉을 줄였다. 바닥은 새로 보이는 부분만 그린다.","악마가 말을 걸 때 뜨는 선택창의 버튼을 크게 떼어 놓았다. 상호작용을 누른 손가락에 거절이나 생각한다가 같이 눌리지 않는다."]},
  {date:"2026-12-27",title:"골든캐슬 5층 영화관 개편",items:["5층이 팝콘 매점이 있는 대기실과 황금 상영관으로 바뀌었다.","대기실 왼쪽 문으로 들어가 소파에 앉으면 화면이 멀어지며 스크린에서 영화가 움직인다. 영화는 세 편 중에 고른다.","영화 고르기 창에서 넷플릭스를 열 수 있다.","집 앞을 지키던 계약자 강유나가 다른 동네로 옮겼고, 계약자는 내 집 앞에서 먼저 덤비지 않는다."]},
  {date:"2026-12-27",title:"잠실 한강뷰 아파트에 한강 베란다",items:["잠실 한강뷰 아파트 안방 유리문을 나가면 한강이 한눈에 보이는 베란다가 있다. 낮과 밤 풍경이 다르고 의자에 앉아 볼 수 있다."]},
@@ -23047,7 +23046,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-71";
+const BUILD="20261227-72";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
