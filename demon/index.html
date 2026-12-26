@@ -306,7 +306,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 
 /* ===== 범용 패널(집 구매·가게·가방) ===== */
 #elevRide{position:absolute;inset:0;z-index:29;display:none;pointer-events:none}
-#elevBtns{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:96vw;pointer-events:auto}
+body.riding #touch,body.riding #stickZone,body.riding #prompt{visibility:hidden!important}
+#elevBtns{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:96vw;pointer-events:auto}
 #elevBtns button{min-width:46px;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid #d8dce8;background:rgba(20,22,34,.92);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 #elevBtns button.on{background:#ffd60a;color:#111;border-color:#fff}
 #elevBtns button.cancel{background:rgba(90,30,40,.95)}
@@ -5593,49 +5594,73 @@ function frameParts(ent,set,face,height){
  return{dir,fr,tw:fr.width,th:fr.height-2,unit,frameH:blocksH*SPRITE_RES,bx0,bx1,
   drawW:fr.width*unit,drawH:fr.height*unit,charW:(bx1-bx0)*unit};
 }
-function drawSitting(ent,set,x,y,face,prog,hurt){
+/* 앉은 자세: 엉덩이를 내리고 허벅지는 앞으로, 종아리는 아래로 접는다. 손은 무릎에 얹는다.
+   다리·팔은 칸 단위로 그려 캐릭터와 같은 픽셀로 보인다. */
+function sitBase(fr){
+ if(fr._sit)return fr._sit;
+ const w=fr.width,h=fr.height,cv2=document.createElement("canvas");cv2.width=w;cv2.height=h;
+ const g=cv2.getContext("2d");g.drawImage(fr,0,0);
+ const id=g.getImageData(0,0,w,h),d=id.data,wp=walkParts(fr),hip=Math.round(h*.765);
+ const pick2=(a,b,def)=>{const s=[];for(let y=Math.round(h*a);y<h*b;y++)for(let x=wp.x0+2;x<=wp.x1-2;x++){const i=(y*w+x)*4;if(d[i+3]>200)s.push([d[i],d[i+1],d[i+2]]);}
+   s.sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);return s.length>8?s[Math.floor(s.length*.6)]:def;};
+ const leg=pick2(.82,.90,[40,40,52]),shoe=pick2(.955,.985,[30,28,34]);
+ for(let y=hip;y<h;y++){const a=wp.e0[y]>=0?wp.e0[y]:wp.x0-2,b=wp.e1[y]>=0?wp.e1[y]:wp.x1+2;
+   for(let x=Math.max(0,a-3);x<=Math.min(w-1,b+3);x++)d[(y*w+x)*4+3]=0;}
+ g.putImageData(id,0,0);
+ return fr._sit={cv:cv2,leg,shoe,mid:(wp.x0+wp.x1)/2,half:(wp.x1-wp.x0)/2};}
+const _legCv=document.createElement("canvas"),_legCx=_legCv.getContext("2d");
+function drawSitLeg(c,H,K,F,leg,shoe,toe,dark){ /* 엉덩이 H → 무릎 K → 발 F. toe: 발끝 방향 */
+ const B=BLOCK,mul=(q,k,a)=>"rgb("+q.map(v=>clamp(Math.round(v*k*(dark?.72:1)+(a||0)),0,255)).join(",")+")";
+ const seg=(x,y,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((x-a.x)*vx+(y-a.y)*vy)/l,0,1);return Math.hypot(x-a.x-vx*u,y-a.y-vy*u);};
+ const a0=Math.floor((Math.min(H.x,K.x,F.x)-9)/B),a1=Math.ceil((Math.max(H.x,K.x,F.x)+9)/B),b0=Math.floor((Math.min(H.y,K.y)-7)/B),b1=1;
+ const A={x:F.x,y:F.y-3.4},kind=(i,j)=>{const x=(i+.5)*B,y=(j+.5)*B;
+   if(y<=F.y+.3&&y>F.y-4.4&&x>F.x-3.9+Math.min(0,toe*4.2)&&x<F.x+3.9+Math.max(0,toe*4.2)&&!(y<F.y-2.6&&toe&&(x-F.x)*toe>5))return"b";
+   if(y>F.y)return"";
+   if(seg(x,y,H,K)<4.5)return"t";if(seg(x,y,K,A)<3.7)return"s";return"";};
+ const aw=a1-a0+1,ah=b1-b0+1;_legCv.width=aw;_legCv.height=ah;
+ const o=leg[0]+leg[1]+leg[2]>420?mul(leg,.5):mul(leg,.35);
+ for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const k=kind(i,j);let q=null;
+   if(!k){if([kind(i-1,j),kind(i+1,j),kind(i,j-1),kind(i,j+1)].some(Boolean))q=o;}
+   else if(k==="b")q=!kind(i,j-1)||kind(i,j-1)!=="b"?mul(shoe,1.15,10):mul(shoe,.95);
+   else if(k==="t")q=!kind(i,j-1)?mul(leg,1.18,20):kind(i,j+1)!=="t"?mul(leg,.72):mul(leg,1.05,6);
+   else q=!kind(i-1,j)?mul(leg,1.06,6):!kind(i+1,j)?mul(leg,.72):mul(leg,.92);
+   if(q){_legCx.fillStyle=q;_legCx.fillRect(i-a0,j-b0,1,1);}}
+ const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(_legCv,a0*B,b0*B,aw*B,ah*B);c.imageSmoothingEnabled=sm;}
+function drawSitting(ent,set,x,y,face,prog,hurt,kind){
  const P=frameParts(ent,set,face,HUMAN_H);if(!P)return false;
- const pr=clamp(prog,0,1),ease=pr*pr*(3-2*pr);
- pxEllipse(ctx,x+3,y+3,19,6,"rgba(16,20,14,.27)",3);
- const hipSrc=Math.round(2+P.th*0.65);     /* 엉덩이 높이: 원본 비율의 허리 위치 */
- const legSrcH=P.fr.height-hipSrc;
- const offX=-Math.round(P.tw/2)*P.unit,top=-(P.th+SPRITE_RES)*P.unit;
- const charOffX=offX+P.bx0*P.unit,charW=P.charW; /* 여백을 뺀 캐릭터 폭 */
- const drop=snapB(ease*10)+Math.round(Math.sin(timeNow*1.8+x*0.01))*BLOCK*ease; /* 앉으며 낮아짐 + 숨쉬기 (블록 단위) */
+ const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=sitBase(P.fr),u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
+ const side=dirSide(P.dir),back=dirBack(P.dir),flip=sheetFlip(P.dir)?-1:1,sx=Math.cos(face)<0?-1:1;
+ const top=-(P.th+SPRITE_RES)*u,mid=(S.mid-w/2)*u*flip,sp=Math.max(3.4,S.half*u*.52);
+ const breath=Math.sin(timeNow*1.8+x*.01)>.2?BLOCK*.5*e:0,drop=e*(back?4:5.2)*k,hipY=top+h*.765*u+drop,L=(a,b)=>a+(b-a)*e;
+ const bath=kind==="bath";
+ if(!bath)pxEllipse(ctx,x+(side?sx*4:1),y+2,side?17:15,5,"rgba(16,20,14,.24)",BLOCK);
  ctx.save();ctx.translate(snapB(x),snapB(y));
- ctx.scale(sheetFlip(P.dir)?-1:1,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"; /* 시트 반전은 sheetFlip (서남 원본) */
- const L=(a,b)=>a+(b-a)*ease;
- /* 종아리: 왼쪽·오른쪽 따로, 무릎 벌리고 아래로 */
- const shinSrcY=hipSrc+Math.round(legSrcH*0.42),shinSrcH=P.fr.height-shinSrcY;
- const halfW=Math.floor((P.bx1-P.bx0)/2);
- [-1,1].forEach(side=>{
-   const srcX=P.bx0+(side<0?0:halfW);
-   const dx=snapB(L(charOffX+(side<0?0:charW/2),charOffX+(side<0?-BLOCK:charW/2+BLOCK)));
-   const dy=snapB(L(top+shinSrcY*P.unit,-7*BLOCK)),dh=snapB(L(shinSrcH*P.unit,7*BLOCK));
-   ctx.drawImage(P.fr,srcX,shinSrcY,halfW,shinSrcH,dx,dy,halfW*P.unit,dh);});
- /* 허벅지: 앞으로 뻗은 가로 띠 (무릎이 앞에 온다) */
- const thSrcH=Math.round(legSrcH*0.42);
- ctx.drawImage(P.fr,P.bx0,hipSrc,P.bx1-P.bx0,thSrcH,
-   snapB(L(charOffX,charOffX-BLOCK)),snapB(L(top+hipSrc*P.unit,-11*BLOCK)),
-   snapB(L(charW,charW+2*BLOCK)),snapB(L(thSrcH*P.unit,6*BLOCK)));
- if(ease>0.55){ /* 무릎 하이라이트 */
-   ctx.globalAlpha=(ease-0.55)*1.6;
-   px(ctx,-P.drawW*0.34,-19,7,4,"rgba(255,255,255,.35)");
-   px(ctx,P.drawW*0.2,-19,7,4,"rgba(255,255,255,.35)");ctx.globalAlpha=1;}
- /* 상체: 낮춰서 앉는다 (팔은 허벅지 옆으로 내려온다) */
- ctx.drawImage(P.fr,P.bx0,0,P.bx1-P.bx0,hipSrc,charOffX,top+drop,charW,hipSrc*P.unit);
+ if(bath){ctx.beginPath();ctx.rect(-60,-120,120,120-16*e);ctx.clip();}
+ const legs=s=>{ /* s: 왼쪽 -1, 오른쪽 1 (옆모습은 먼 다리 -1, 가까운 다리 1) */
+   const hx=side?mid-sx*2:mid+s*sp,H={x:hx,y:hipY-1};
+   const K=side?{x:L(hx,mid+sx*(11+s)*k),y:L(hipY+9*k,hipY+(s<0?-1:0))}:{x:L(hx,mid+s*(sp+(back?0:1.6))),y:L(hipY+9*k,hipY+(back?3:6.5)*k)};
+   const F=side?{x:L(hx,mid+sx*(12+s)*k),y:0}:{x:L(hx,mid+s*(sp+(back?0:1.2))),y:back?-e*2:0};
+   drawSitLeg(ctx,H,K,F,S.leg,S.shoe,side?sx:0,side&&s<0);};
+ const body=(im)=>{ctx.save();ctx.scale(flip,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+   ctx.drawImage(im,-w/2*u,top+drop+breath,w*u,h*u);ctx.restore();};
+ if(back){legs(-1);legs(1);body(S.cv);}
+ else{if(side)legs(-1);body(S.cv);if(!side)legs(-1);legs(1);
+   if(side&&ent===player&&e>.35){ /* 손을 무릎에 얹는다 */
+     const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.585*u+drop+breath,skin=hexRgb(ch.skin);
+     const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin);}}
  if(ITEM_APPEARANCE&&ent===player){const _o=equippedOutfit();
-   if(_o.top||_o.bottom||_o.hat||_o.shoes||_o.watch||(_o.accs&&_o.accs.length)){
-     /* 옷은 dirFlip 기준 — 시트 반전 공간에서 그만큼 되돌려 그린다 */
-     ctx.save();ctx.scale(dirFlip(P.dir)===sheetFlip(P.dir)?1:-1,1);
-     drawOutfit(ctx,_o,P.dir,0,false,BLOCK*(HUMAN_H/72),ease);ctx.restore();}}
+   ctx.save();ctx.scale(dirFlip(P.dir)?-1:1,1);drawOutfit(ctx,_o,P.dir,0,false,BLOCK*(HUMAN_H/72),e);ctx.restore();}
  if(hurt>0){const im2=sheetReady(set,P.dir);
-   if(im2){ctx.globalAlpha=Math.min(.6,hurt*2.2);
-    const tint=im2._framesFor(P.frameH).tint[8];
-    if(tint&&tint.width)ctx.drawImage(tint,P.bx0,0,P.bx1-P.bx0,hipSrc,charOffX,top+drop,charW,hipSrc*P.unit);
-    ctx.globalAlpha=1;}}
+   if(im2){const tint=im2._framesFor(P.frameH).tint[8];
+    if(tint&&tint.width){ctx.save();ctx.beginPath();ctx.rect(-60,-140,120,140+hipY);ctx.clip();ctx.globalAlpha=Math.min(.6,hurt*2.2);body(tint);ctx.restore();}}}
  ctx.restore();return true;
 }
+/* 앉으러 걸어가기 → 돌아서 앉기 → 일어나 걸어 나오기 */
+function drawPlayerSit(){
+ const p=player.pose,mv=p.prog<.5;
+ if(!mv){drawSitting(player,CHAR_SHEETS[selChar],player.x,player.y,p.face,(p.prog-.5)*2,player.hurtT,/욕조/.test(p.label)?"bath":"");return;}
+ const ax=p.leaving?p.standX-p.x:p.x-p.fromX,ay=p.leaving?p.standY-p.y:p.y-p.fromY,far=Math.hypot(ax,ay)>6;
+ drawPlayerSprite(player.x,player.y,far?Math.atan2(ay,ax):p.face,p.t*11,far,0,player.hurtT);}
 /* 침대에 누운 자세: 베개 위 머리 + 이불 덮은 몸 + 숨쉬는 이불 + Zzz */
 function drawPentSleep(a,x,y){ /* 새 침대: 베개에 머리를 대고 옆으로 누워 이불을 덮고 잔다 */
  const P=frameParts(player,CHAR_SHEETS[selChar],-Math.PI/2,HUMAN_H);if(!P)return;
@@ -5772,8 +5797,8 @@ function updatePose(dt,il){
    return true;}
  if(p.type==="sit"){
    if(il>0.28&&p.prog>0.6)standUp();
-   p.prog=clamp(p.prog+(p.leaving?-dt*2.8:dt*2.4),0,1);
-   const e=p.prog*p.prog*(3-2*p.prog);
+   p.prog=clamp(p.prog+(p.leaving?-dt*2.6:dt*1.9),0,1);
+   const e=Math.min(1,p.prog*2);
    if(p.leaving){player.x=p.standX+(p.x-p.standX)*e;player.y=p.standY+(p.y-p.standY)*e;}
    else{player.x=p.fromX+(p.x-p.fromX)*e;player.y=p.fromY+(p.y-p.fromY)*e;}
    if(!p.leaving&&p.prog>=1){ /* 앉아 있는 동안 조금씩 회복 */
@@ -14037,7 +14062,7 @@ function render(){
    if(stealthT>0)ctx.globalAlpha=0.38;
    if(demonForm&&!player.pose)drawFormPlayer(); /* 내 모습 자체가 악마 본체 */
    else if(player.pose&&player.pose.type==="sit")
-     drawSitting(player,CHAR_SHEETS[selChar],player.x,player.y,player.pose.face,player.pose.prog,player.hurtT);
+     drawPlayerSit();
    else if(player.pose&&player.pose.type==="sleep")
      drawSleeping(player.pose.prog,player.pose.fromX,player.pose.fromY);
    else{drawPlayerSprite(player.x,player.y,player.face,player.walk,player.moving,player.attackT,player.hurtT);
@@ -14200,7 +14225,7 @@ function render(){
  if(interNow&&interNow.x!==undefined&&!arresting&&mode==="play"){
    const tx=interNow.x,ty=interNow.y;
    const ringR=24+Math.sin(timeNow*5)*3;
-   for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2;
+   if(!player.pose)for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2;
      px(ctx,tx+Math.cos(a)*ringR-2,ty+4+Math.sin(a)*ringR*0.36-2,4,4,i%2?"#ffd60a":"#ffffff");}
    if(isTouch()){ /* 말풍선은 하나만, 작게 — 행동 이름까지 */
    const label="👆 "+shortAct(interNow.label);
@@ -14965,6 +14990,9 @@ function openPanel(html){closePanel(); /* 옛 패널 캔버스·그림부터 비
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-26",title:"앉는 자세 · 골든캐슬 엘리베이터",items:[
+  "의자·소파로 걸어가 돌아서 앉는다. 무릎을 굽히고 손을 무릎에 얹는다. 일어날 때도 일어나서 걸어 나온다.",
+  "골든캐슬은 금장 엘리베이터, 다른 건물은 은색 엘리베이터를 탄다. 문이 열리면 걸어 들어가고, 도착하면 걸어 나온다."]},
  {date:"2026-12-26",title:"가구 크기 조정",items:[
   "펜트하우스의 소파·의자·침대가 너무 컸던 것을 캐릭터에 맞게 절반으로 줄였다. 테라스 식탁 앞 의자를 빼서 끝까지 걸어 다닐 수 있다."]},
  {date:"2026-12-26",title:"악마가 먼저 다가온다",items:[
@@ -15878,6 +15906,7 @@ function exitInterior(){
  updateHUD();saveGame(false);
 }
 function openElevator(){
+ if(inInterior)pixelRoom(liftImg(inInterior));
  const desc=inInterior;if(!desc)return;
  const top=buildingFloors(desc),cur=desc.floor||1;
  let btns="";
@@ -15892,6 +15921,7 @@ function openElevator(){
    const f=+b.dataset.floor;closePanel();startElevator(f,"elev");});
 }
 function startElevator(dest,mode){
+ if(inInterior)pixelRoom(liftImg(inInterior));
  const desc=inInterior;if(!desc||elevatorRide)return;
  const cur=desc.floor||1;if(dest===cur)return;
  /* 타는 모습을 본 추격자는 따라온다 (도착 후 수색 상태로 등장) */
@@ -15900,7 +15930,7 @@ function startElevator(dest,mode){
  elevatorRide={desc:desc,from:cur,dest:dest,cur:cur,phase:"closing",t:0,
    mode:mode||"elev",seenBoard:seenBoard,door:1,lastFloorShown:cur};
  player.pose=null;player.vx=player.vy=0;
- renderElevBtns();$("elevRide").style.display="block";
+ renderElevBtns();$("elevRide").style.display="block";document.body.classList.add("riding");
  $("prompt").style.display="none";$("skillBar").style.visibility="hidden";
  beep(520,.12,"triangle",.04);
 }
@@ -15929,7 +15959,7 @@ function cancelElevator(){
 }
 function finishElevator(){
  const r=elevatorRide,desc=r.desc,f=r.dest;
- elevatorRide=null;$("elevRide").style.display="none";$("skillBar").style.visibility="";
+ elevatorRide=null;$("elevRide").style.display="none";document.body.classList.remove("riding");$("skillBar").style.visibility="";
  desc.floor=f;makeInteriorNPCs(desc.kind,desc);
  if(pentMap(desc)){player.x=PENT_LIFT.x;player.y=PENT_LIFT.y+4;}
  else if(desc.golden){player.x=238;player.y=495;}
@@ -15963,8 +15993,49 @@ function updateElevator(dt){
  else if(r.phase==="opening"){r.door=Math.min(1,r.t/0.9);
    if(r.t>=0.9)finishElevator();}
 }
+/* 엘리베이터: 사용자가 준 그림 두 장(골든캐슬·일반). 문이 열리면 걸어 들어와 서고, 도착하면 걸어 나간다 */
+const LIFT_IMG="assets/elevator-gold.webp",LIFT_IMG2="assets/elevator.webp";
+const liftImg=d=>d&&d.golden?LIFT_IMG:LIFT_IMG2;
+function drawLiftRide(r){
+ const gold=!!r.desc.golden,top=buildingFloors(r.desc);
+ const W2=VW,H2=VH,IW=472,IH=221,room=pixelRoom(liftImg(r.desc));
+ px(ctx,0,0,W2,H2,"#0d0b12");if(!room)return;
+ let s=W2<H2?H2*.46/IH:Math.min(W2/IW*1.06,H2*.84/IH);s=Math.max(1,Math.round(s*DPR))/DPR;
+ const sway=r.phase==="travel"?Math.round(Math.sin(timeNow*9))*.5:0,ox=Math.round((W2-IW*s)/2),oy=Math.round((H2-IH*s)/2-(W2<H2?H2*.06:20)+sway);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(s,s); /* 이제 1 = 그림 한 칸 */
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(room,0,0,IW,IH);
+ /* 문: 뒤에는 도착한 층 복도가 보인다 */
+ const X0=gold?186:119,X1=gold?288:352,M=gold?237:235,Y0=gold?11:0,Y1=gold?62:66,sl=gold?9:19,op=r.door*(M-X0)*.86,q=SPRITE_RES;
+ if(op>.5){ctx.save();ctx.beginPath();ctx.moveTo(X0,Y0);ctx.lineTo(X1,Y0);ctx.lineTo(X1-sl,Y1);ctx.lineTo(X0+sl,Y1);ctx.closePath();ctx.clip();
+   px(ctx,X0,Y0,X1-X0,Y1-Y0,gold?"#e9d3a8":"#aab2bd");px(ctx,X0,Y0,X1-X0,26,gold?"#f6e7c6":"#dfe4ea");px(ctx,X0,Y0+26,X1-X0,2,gold?"#b98a3a":"#6d7683");
+   if(gold){px(ctx,M-26,Y0+28,52,30,"#8f2230");px(ctx,M-24,Y0+28,2,30,"#d9a520");px(ctx,M+22,Y0+28,2,30,"#d9a520");
+   px(ctx,M-14,Y0+5,28,14,"#6b4128");px(ctx,M-12,Y0+7,24,10,"#c9a227");}
+   else{for(let i=0;i<8;i++)px(ctx,X0+i*30,Y0+28,1,40,"#939ba8");px(ctx,M-70,Y0+4,26,16,"#5b8fb8");px(ctx,M+44,Y0+4,26,16,"#5b8fb8");px(ctx,M-10,Y0+6,20,8,"#2f7d4f");}
+   ctx.drawImage(room,X0*q,Y0*q,(M-X0)*q,(Y1-Y0)*q,X0-op,Y0,M-X0,Y1-Y0);
+   ctx.drawImage(room,M*q,Y0*q,(X1-M)*q,(Y1-Y0)*q,M+op,Y0,X1-M,Y1-Y0);ctx.restore();}
+ /* 버튼판 불빛 */
+ const lit=Math.floor(timeNow*3)%2||r.phase!=="travel"?1:.45,n=clamp(Math.round((top-r.dest)*6/Math.max(1,top-1)),0,6);
+ if(gold){ ctx.globalAlpha=lit;px(ctx,54,103+n*5.45,4,4,"#fff3a0");ctx.globalAlpha=.35*lit;px(ctx,52,101+n*5.45,8,8,"#ffd60a");}
+ else{px(ctx,386,21,9,6,"#ffcf7a");ctx.globalAlpha=.4*lit;px(ctx,383,18,15,12,"#ffb347");}
+ ctx.globalAlpha=1;
+ /* 사람: 들어올 때는 문에서 가운데로, 나갈 때는 문으로 */
+ const cy=150,dy=70;let py=cy,face=Math.PI/2,mv=false;
+ if(r.phase==="closing"){const t=clamp(r.t/.75,0,1);py=dy+(cy-dy)*t;mv=t<1;}
+ else if(r.phase==="opening"){const t=clamp((r.t-.3)/.6,0,1);py=cy+(dy-cy)*t;face=-Math.PI/2;mv=t>0;}
+ const z=1/BLOCK,man=(x,y,f)=>{ctx.save();ctx.translate(x,y);ctx.scale(z,z);f();ctx.restore();};
+ if(followers.length&&demonSummonT>0&&!demonForm)man(M-62,py-8,()=>drawDemonImg(ctx,0,0,followers[0].d,0,face,timeNow*2,followers[0]));
+ if(thrall&&!thrall.dead&&!thrallStowed&&!thrallJob)man(M+44,py-4,()=>drawHuman(thrall,0,0,face,timeNow*10,mv,0,0));
+ man(M,py,()=>{pxEllipse(ctx,0,2,18,6,"rgba(20,10,10,.35)",BLOCK);drawPlayerSprite(0,0,face,timeNow*10,mv,0,0);});
+ ctx.restore();
+ /* 층 표시 */
+ const shown=clamp(Math.round(r.cur),1,top),arrow=r.phase==="travel"?(r.dest>r.cur?"▲ ":"▼ "):"",ty=W2<H2?oy+4:Math.max(6,oy-46);
+ px(ctx,W2/2-112,ty,224,44,gold?"#c9a227":"#8d97a5");px(ctx,W2/2-109,ty+3,218,38,"#1c1410");
+ ctx.fillStyle="#ffd98a";ctx.font="bold 24px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillText(arrow+shown+"층",W2/2-52,ty+31);
+ ctx.fillStyle="#fff";ctx.font="bold 13px Galmuri11,sans-serif";ctx.fillText("→ "+r.dest+"층",W2/2+52,ty+20);
+ ctx.font="11px Galmuri11,sans-serif";ctx.fillText(floorLabel(r.desc,r.dest).slice(0,12),W2/2+52,ty+35);}
 function drawElevatorCabin(){
  const r=elevatorRide;if(!r)return;
+ if(r.mode!=="stairs"){drawLiftRide(r);return;}
  const W2=VW,H2=VH,cx=W2/2;
  const cw=Math.min(W2*0.94,760),ch=Math.min(H2*0.9,640);
  const x0=cx-cw/2,y0=(H2-ch)/2-18;
@@ -15979,35 +16050,6 @@ function drawElevatorCabin(){
    const prog=clamp(Math.abs(r.cur-r.from)/Math.max(1,Math.abs(r.dest-r.from)),0,1);
    const py=r.dest>r.from?y0+ch-90-prog*(ch-210):y0+120+prog*(ch-210);
    drawSheet(player,CHAR_SHEETS[selChar],cx,py,r.dest>r.from?-Math.PI/2:Math.PI/2,timeNow*3,true,0,0,120,{});
- }else{
-   /* 엘리베이터 내부: 벽·거울·손잡이·천장등·버튼판·닫히는 문 */
-   px(ctx,x0,y0,cw,ch,"#6d7280");
-   px(ctx,x0+14,y0+14,cw-28,ch-28,"#8d939e");
-   for(let i=0;i<6;i++)px(ctx,x0+24+i*((cw-48)/5),y0+20,3,ch-90,"rgba(40,44,54,.35)");
-   px(ctx,x0+30,y0+64,cw*0.3,ch*0.42,"#bfe0ee"); /* 거울 */
-   px(ctx,x0+38,y0+72,cw*0.12,ch*0.2,"rgba(255,255,255,.55)");
-   px(ctx,x0+24,y0+ch*0.58,cw-48,10,"#c9a86a"); /* 손잡이 */
-   px(ctx,x0+cw*0.3,y0+22,cw*0.4,16,"#fff6d8"); /* 천장등 */
-   px(ctx,x0+14,y0+ch-58,cw-28,44,"#4a4e59"); /* 바닥 */
-   for(let i=0;i<8;i++)px(ctx,x0+30+i*((cw-60)/7),y0+ch-58,3,44,"rgba(255,255,255,.14)");
-   /* 버튼판 */
-   const bx=x0+cw-150,by=y0+ch*0.3;
-   px(ctx,bx,by,64,190,"#2c2f38");
-   const top=buildingFloors(r.desc);
-   for(let f=1;f<=Math.min(top,10);f++){
-     const yy=by+12+(f-1)*18;
-     px(ctx,bx+10,yy,20,13,f===r.dest?"#ffd60a":"#565d6a");
-     ctx.fillStyle=f===r.dest?"#111":"#e3e6f2";ctx.font="bold 10px Galmuri11,sans-serif";
-     ctx.textAlign="center";ctx.fillText(String(f),bx+20,yy+10);}
-   /* 플레이어 + 계약 악마 */
-   if(followers.length&&demonSummonT>0&&!demonForm)drawDemonImg(ctx,cx-120,y0+ch-70,followers[0].d,0,Math.PI/2,timeNow*2,followers[0]);
-   drawSheet(player,CHAR_SHEETS[selChar],cx,y0+ch-58,Math.PI/2,0,false,0,0,150,{});
-   /* 문: door 1=열림 0=닫힘 */
-   const dw=cw*0.34,open=r.door*dw*0.94;
-   px(ctx,x0+14,y0+44,dw-open,ch-102,"#aab0ba");
-   px(ctx,x0+cw-14-(dw-open),y0+44,dw-open,ch-102,"#9aa0aa");
-   px(ctx,x0+14+dw-open-4,y0+44,4,ch-102,"#565d6a");
-   px(ctx,x0+cw-14-(dw-open),y0+44,4,ch-102,"#565d6a");
  }
  /* 층 표시 */
  const shown=clamp(Math.round(r.cur),1,buildingFloors(r.desc));
@@ -19683,7 +19725,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261226-18";
+const BUILD="20261226-19";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
