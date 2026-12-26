@@ -1,0 +1,36 @@
+{
+ "name": "캐슬 Castle",
+ "short_name": "캐슬 Castle",
+ "description": "캐슬 Castle — 골든캐슬과 서울 오픈월드를 누비는 72악마 계약 게임",
+ "lang": "ko",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b0e1a",
+ "theme_color": "#141033",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "../",
+ "categories": [
+  "games"
+ ]
+}

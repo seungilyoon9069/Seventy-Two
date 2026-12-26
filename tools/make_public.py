@@ -1,0 +1,47 @@
+"""demon/(내 게임) → castle/(다른 사람에게 주는 공개용)를 만든다.
+시작 돈·레벨, 저장 칸, 오프라인 캐시가 서로 완전히 다르다. demon/은 건드리지 않는다.
+쓰는 법: python3 tools/make_public.py 20261226-p1
+"""
+import re, shutil, sys
+from pathlib import Path
+
+BUILD = sys.argv[1]
+LEVEL, MONEY, MONEY_TXT = 1, 10_000_000, "1,000만 원"
+ROOT = Path(__file__).resolve().parent.parent
+SRC, OUT = ROOT / "demon", ROOT / "castle"
+t = (SRC / "index.html").read_text(encoding="utf-8")
+
+
+def r(a, b, n=1):
+    global t
+    assert t.count(a) == n, (t.count(a), a[:80])
+    t = t.replace(a, b)
+
+
+# 시작 상태
+hp, mp = 160 + 14 * (LEVEL - 1), 50 + 8 * (LEVEL - 1)
+r("hp:426,maxhp:426,mp:202,maxmp:202,st:100,money:50000000000,level:20,",
+  f"hp:{hp},maxhp:{hp},mp:{mp},maxmp:{mp},st:100,money:{MONEY},level:{LEVEL},")
+t = t.replace("<b>500억 원</b>", f"<b>{MONEY_TXT}</b>").replace("Lv.20 · 💰", f"Lv.{LEVEL} · 💰").replace("<b>Lv.20</b>", f"<b>Lv.{LEVEL}</b>")
+r("시작은 <b>Lv.20 · 500억 원</b>", f"시작은 <b>Lv.{LEVEL} · {MONEY_TXT}</b>")
+r(" /* 리셋 시작: Lv.20 · 500억 · 골든캐슬 앞 */", "")
+# 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
+r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
+r("return d&&d.v===1&&d.player", "return d&&d.v===101&&d.player")
+r("  v:1,savedAt:Date.now(),selChar", "  v:101,savedAt:Date.now(),selChar")
+for k in ("castle-tag-open", "castle-reload", "castle-resume"):
+    t = t.replace(f'"{k}"', f'"public-{k}"')
+# 변경 내역은 새로 시작
+i = t.index("const CHANGELOG=["); j = t.index("\n];", i)
+t = t[:i] + 'const CHANGELOG=[\n {date:"2026-12-26",title:"캐슬 Castle 공개",items:["서울 오픈월드에서 72악마와 계약하며 살아가는 게임이 열렸다."]}' + t[j:]
+t, n = re.subn(r'const BUILD="[^"]+"', f'const BUILD="{BUILD}"', t); assert n == 1
+
+if OUT.exists(): shutil.rmtree(OUT)
+shutil.copytree(SRC / "assets", OUT / "assets")
+(OUT / "index.html").write_text(t, encoding="utf-8")
+(OUT / "version.json").write_text('{"build": "%s"}\n' % BUILD)
+s = (SRC / "sw.js").read_text(encoding="utf-8")
+s, n = re.subn(r'const CACHE = "[^"]+"', f'const CACHE = "castlepublic-cache-{BUILD}"', s); assert n == 1
+assert s.count('"castle-cache-"') == 1
+(OUT / "sw.js").write_text(s.replace('"castle-cache-"', '"castlepublic-cache-"'), encoding="utf-8")
+for m in re.finditer(r".{0,50}(500억|Lv\.20|50000000000|72demon-save).{0,50}", t): print("확인:", m.group(0))
