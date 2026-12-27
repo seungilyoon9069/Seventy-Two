@@ -4697,32 +4697,30 @@ function drawPalmFire(c,x,y,boost){
  for(let i=0;i<5;i++){const v=t*(.8+hash2(i,161)*.5)+hash2(i,163),p=v%1,s=Math.floor(v)*5+i,ex=x+(hash2(s,167)*2-1)*5+Math.sin(p*7+i*2)*3,ey=y-H*.7-p*18*boost,w=p<.4?3:p<.75?2:1;
   c.globalAlpha=a0*(1-p*.6);c.fillStyle=p<.35?"#cfa8ff":p<.7?"#8b3dff":"#4a14b8";c.fillRect(Math.round(ex/u)*u,Math.round(ey/u)*u,w*u,w*u);}
  c.globalAlpha=a0;}
-/* 메피스토펠레스가 걸으면 발 주변 땅에서 해골 무더기가 솟아 깔리고, 멀어지면 다시 땅속으로 가라앉는다. 자리는 세계 좌표 */
+/* 메피스토펠레스가 걸으면 발 바로 옆 땅에서 해골이 솟고, 지나가면 곧 가라앉는다. 길게 남지 않는다 */
 const SKULL_IMG=new Image();SKULL_IMG.src="assets/mephisto-skulls-v1.png";
 const SKULL_CUT=[[0,0,40,42],[40,11,35,31],[75,9,34,33],[109,9,31,33],[140,23,23,19],[163,26,18,16]];
 const _boneTrail=new WeakMap();
-function boneStep(x,y,ent,moving,run){
+/* 방향(동·남동·남·남서·서·북서·북·북동)마다 발 옆 해골 자리: [가로, 세로, 모양]. 0 큰 무더기, 1~3 무더기, 4~5 낱개 */
+const SKULL_SET=[[[-26,5,0],[21,1,3],[31,6,4]],[[-24,0,2],[17,-9,5],[27,3,4]],[[25,0,3],[-23,-10,5]],[[26,0,3],[-24,4,5]],
+ [[25,2,2],[42,5,4]],[[21,3,1],[-20,7,5]],[[-20,3,2],[21,3,1]],[[-22,3,1],[21,4,5]]];
+function boneStep(x,y,ent,moving,run,oct){
  if(!ent||(!x&&!y))return null; /* 메뉴 속 초상 */
- let T=_boneTrail.get(ent);if(!T)_boneTrail.set(ent,T={x,y,d:99,n:0,L:[],idle:0});
- const mv=Math.hypot(x-T.x,y-T.y);
- const add=(ox,oy,k)=>{const s=T.n++;T.L.push({t:timeNow,s,x:x+ox,y:y+oy,k,f:hash2(s,191)<.5,out:0});};
- if(mv>140){T.L.length=0;T.d=99;T.idle=0;}
- else if(run){
-  if(moving&&mv>0){const ux=(x-T.x)/mv,uy=(y-T.y)/mv;T.d+=mv;T.idle=0;
-   if(T.d>23){T.d=0;const q=T.q=(T.q||0)+1; /* 양옆에 무더기, 번갈아 한쪽은 낱개를 섞는다 */
-    for(const k of[-1,1]){const h=hash2(q,k+193),w=26+h*9,one=(q+(k>0?1:0))%3===0;
-     add(ux*(30+h*8)-uy*k*w,uy*(22+h*5)+ux*k*(12+h*4)+(k*ux>0?4:0),one?4+(q&1):Math.floor(hash2(q,k+211)*4));}}}
-  else if(!moving&&!T.idle){T.idle=1; /* 멈추면 발 양옆을 채운다 */
-   for(const[ox,oy,k]of[[-34,3,0],[33,5,2],[-19,13,5],[24,14,4]])if(!T.L.some(o=>!o.out&&Math.hypot(o.x-x-ox,(o.y-y-oy)*1.6)<17))add(ox,oy,k);}}
+ let T=_boneTrail.get(ent);if(!T)_boneTrail.set(ent,T={x,y,ax:1e9,ay:0,oct:-1,n:0,L:[]});
+ const mv=Math.hypot(x-T.x,y-T.y);if(mv>140){T.L.length=0;T.ax=1e9;}
+ if(run){const dx=x-T.ax,dy=y-T.ay,go=moving&&mv>0,ux=go?(x-T.x)/mv:0,uy=go?(y-T.y)/mv:0;
+  /* 한 번에 한 벌만: 새 자리에 솟으면 앞의 것은 가라앉는다 */
+  if(moving?go&&(dx*ux+dy*uy*1.3>20||Math.hypot(dx,dy)>70||oct!==T.oct&&timeNow-(T.at||0)>.3):Math.hypot(dx,dy)>9||oct!==T.oct){
+   for(const o of T.L)if(!o.out)o.out=timeNow;
+   T.ax=x+ux*25;T.ay=y+uy*19;T.oct=oct;T.at=timeNow;
+   for(const[ox,oy,k]of SKULL_SET[oct]||SKULL_SET[2])T.L.push({t:timeNow,s:T.n++,x:T.ax+ox,y:T.ay+oy,k,f:false,out:0});}}
  T.x=x;T.y=y;
- for(const o of T.L)if(!o.out&&(Math.hypot(o.x-x,(o.y-y)*1.5)>78||timeNow-o.t>2.6&&moving))o.out=timeNow;
- const live=T.L.filter(o=>!o.out);if(live.length>18)live[0].out=timeNow;
- T.L=T.L.filter(o=>timeNow>=o.t&&(!o.out||timeNow-o.out<.55));return T.L;}
+ T.L=T.L.filter(o=>timeNow>=o.t&&(!o.out||timeNow-o.out<.28));return T.L;}
 function drawBones(c,L,y,front,B,hop){
  if(!SKULL_IMG.complete||!SKULL_IMG.naturalWidth)return;
  const a0=c.globalAlpha;
  for(const o of L.filter(o=>o.y>y+1===front).sort((a,b)=>a.y-b.y)){
-  const[sx,sy,w,h]=SKULL_CUT[o.k],a=timeNow-o.t,up=a<.2?a/.2:1,dn=o.out?1-(timeNow-o.out)/.55:1,v=Math.max(0,Math.min(up*(1.6-.6*up),dn));
+  const[sx,sy,w,h]=SKULL_CUT[o.k],a=timeNow-o.t,up=a<.2?a/.2:1,dn=o.out?1-(timeNow-o.out)/.28:1,v=Math.max(0,Math.min(up*(1.6-.6*up),dn));
   const rows=Math.max(1,Math.min(h,Math.round(h*v))),jump=hop*(3+hash2(o.s,199)*5)*Math.abs(Math.sin(timeNow*18+o.s)),X=Math.round((o.x-w*B/2)/B)*B,Y=Math.round((o.y-rows*B-jump)/B)*B;
   c.globalAlpha=a0*.36*v;pxEllipse(c,o.x,o.y-1,w*B*.62,w*B*.2,"#0d1410",2);
   c.globalAlpha=a0;c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;c.translate(o.f?X+w*B:X,Y);if(o.f)c.scale(-1,1);
@@ -4855,7 +4853,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:1);
  const wake=fsea&&c===ctx?seaWakeStep(x,y,ent,moving,c.globalAlpha>.9):null,wakeFront=moving&&face!==undefined&&Math.sin(face)<-.3; /* 위로 갈 땐 물살이 몸 앞쪽에 보인다 */
  if(wake&&!wakeFront)drawSeaWake(c,wake);
- const bones=d.key==="mephisto"&&d.greater&&c===ctx?boneStep(x,y,ent,moving,c.globalAlpha>.9):null;if(bones)drawBones(c,bones,y,false,B,atkT>0?1:0);
+ const bones=d.key==="mephisto"&&d.greater&&c===ctx?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct):null;if(bones)drawBones(c,bones,y,false,B,atkT>0?1:0);
  if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,false,fbst);
  if(fswp)drawSwampFoot(c,x+lx,y+ly,38,false,fbst);
  if(fire)drawDemonFire(c,x+lx+fxo,y+ly,fside?40:46,false,fbst,fire);
@@ -23095,7 +23093,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p68";
+const BUILD="20261227-p69";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
