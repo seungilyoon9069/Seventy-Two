@@ -3492,6 +3492,7 @@ function resetWorld(){
  {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c,gift:true});const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});} /* 처음 받는 승용차와 포르쉐 */
  resetPet();
  appliedOutfitBonus={hp:0,mp:0};
+ remielN=0;if(rainT>0){rainT=1e-9;rainTick(1);}
  demonSummonT=0;magi=0;demonForm=false;formScareT=0;objClosed=false;
  /* 악마는 매번 랜덤한 마법진에 나타난다 */
  const shuffled=[...DEMONS].sort(()=>Math.random()-0.5);
@@ -5074,7 +5075,17 @@ function sThunder(){
  try{if(AC.state==="suspended")AC.resume();const T=AC.currentTime;if(thNow){thNow.g.gain.setTargetAtTime(0,T,.12);thNow.q.stop(T+.7);}
   const q=AC.createBufferSource(),g=AC.createGain();q.buffer=thBuf;g.gain.value=.5;q.connect(g);g.connect(AC.destination);q.start();thNow={q,g};q.onended=()=>{if(thNow&&thNow.q===q)thNow=null;};}catch(e){}}
 let boltFx=null;
+/* 레미엘 스킬을 여덟 번 쓰면 30초 동안 비가 온다. 그치면 원래 날씨(현실 날씨나 직접 고른 날씨)로 돌아간다 */
+let remielN=0,rainT=0;
+function callRain(sec){rainT=sec;rainTick(0);toast("🌧 <b>레미엘의 번개가 비를 불렀다</b>",3000);}
+function rainTick(dt){
+ if(!(rainT>0))return;rainT-=dt;
+ if(rainT>0){weather="rain";weatherLabel="레미엘이 부른 비";}
+ else{rainT=0;const m=weatherMode!=="auto";weather=m?weatherMode:wxLast?wxLast.w:"clear";
+  weatherLabel=m?"날씨 직접 선택: "+(weather==="rain"?"비":weather==="snow"?"눈":"맑음"):wxLast?wxLast.l:"서울 날씨 확인 중";}
+ const wt=$("weatherTxt");if(wt&&wt.textContent!==weatherLabel)wt.textContent=weatherLabel;}
 function remielThunder(x,y){
+ if(++remielN>=8){remielN=0;callRain(30);}
  if(boltFx&&timeNow>=boltFx.t0&&timeNow-boltFx.t0<.7)return false;
  boltFx={x,y,t0:timeNow,s:Math.floor(timeNow*97)%9973};shake=Math.max(shake,6);sThunder();
  burst(x,y-12,"#9fe8ff",26,260);rings.push({x,y,r:12,max:110,t:0,col:"#8be4ff"});return true;}
@@ -15568,6 +15579,7 @@ function update(dt){
    if(tgt&&sm.cool<=0){sm.cool=0.85;const a=Math.atan2(tgt.y-26-sm.y,tgt.x-sm.x);
      projectiles.push({x:sm.x,y:sm.y-24,vx:Math.cos(a)*520,vy:Math.sin(a)*520,t:0,maxT:1.1,dmg:5+3*sm.d.g.power,col:sm.d.g.color,friendly:true,size:8});}
    return sm.t<sm.life;});
+ rainTick(dt);
  if((update._skT=(update._skT||0)+dt)>0.08){update._skT=0;updateSkillUI();}
  if(player.dead){player.respawnT-=dt;
    if(player.respawnT<=0){player.dead=false;player.hp=player.maxhp;player.mp=player.maxmp;
@@ -22906,7 +22918,7 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
 function startBuildingFire(b,byPlayer){
  initBuildingState(b);
  if(b.fire>0)return;
- b.fire=28;b._fireNews=true;b.repairT=0;
+ b.fire=28;b._wet=0;b._fireNews=true;b.repairT=0;
  news("속보: "+b.name+"에 화재가 발생했습니다. 소방차가 출동 중입니다.");
  toast("🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-(b.x+b.w/2),ci.y-(b.y+b.h/2))<420)ci.panic=Math.max(ci.panic,6);});
@@ -22953,8 +22965,9 @@ function updateFireTruck(c,dt){
   if(dd<60){c.fireState=null;c.fireTarget=null;c.speed=0;c.parked=true;c.driver=false;
    c.angle=-Math.PI/2;floater(c.x,c.y-84,"🚒 소방서 복귀","#ffd9d9");}
  }}
+const RAIN_OUT=10; /* 비에 불이 꺼지는 시간(초) */
 function onFireOut(b,who){
- b.fire=0;
+ b.fire=0;b._wet=0;
  const dmg=1-b.hp/b.maxhp;
  b.repairT=dmg>0.04?Math.round(60+dmg*300):0;
  news("속보: "+b.name+" 화재가 "+who+"에 의해 진압됐습니다."+
@@ -22965,8 +22978,13 @@ function onFireOut(b,who){
 function updateBuildingsFire(dt){
  BUILDINGS.forEach(b=>{initBuildingState(b);
   if(b.fire>0){
+   if(weather==="rain"){ /* 비를 10초 맞으면 꺼진다. 불길이 그동안 고르게 줄어들고 건물도 더 타지 않는다 */
+    b._wet=(b._wet||0)+dt;b.fire=Math.max(.01,b.fire*(1-Math.min(1,dt/Math.max(dt,RAIN_OUT-b._wet+dt))));
+    if(inView(b.x+b.w/2,b.y+b.h/2,360)&&Math.random()<dt*16)particles.push({x:b.x+Math.random()*b.w,y:b.y+rand(-20,b.h*.4),vx:rand(-10,10),vy:rand(-60,-34),t:0,life:rand(.7,1.2),col:Math.random()<.5?"rgba(236,240,244,.5)":"rgba(190,200,210,.45)",size:rand(5,9)});
+    if(b._wet>=RAIN_OUT){onFireOut(b,"비");return;}
+   }else{b._wet=0;
    b.fire=Math.min(100,b.fire+dt*1.6);
-   b.hp=Math.max(0,b.hp-dt*(6+b.fire*0.55));
+   b.hp=Math.max(0,b.hp-dt*(6+b.fire*0.55));}
    if(inView(b.x+b.w/2,b.y+b.h/2,620)){
     const n=isTouch()?2:4;
     for(let i=0;i<n;i++)if(Math.random()<dt*(14+b.fire*0.5))
@@ -23816,7 +23834,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p88";
+const BUILD="20261227-p89";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
