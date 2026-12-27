@@ -2796,7 +2796,7 @@ const RIVAL_GOALS={earn:"💰 돈 벌기",patrol:"🧭 구역 순찰",expand:"�
 function getMayor(){return enemies.find(e=>e.mayor&&!e.dead)||null;}
 /* 계약자는 맨주먹 연타로 금방 쓰러지지 않는다: 체력은 레벨에 비례하고, 주먹은 절반만 통하고, 붙으면 밀쳐 낸다 */
 const PUNCH_VS_CONTRACTOR=0.5,CONTRACTOR_DMG=1.1;
-function rivalHp(e){const lv=e.rivalLv||10;return Math.round(e.mayor?5200+Math.max(0,lv-32)*130:e.rival?940+lv*62:720+lv*43);}
+function rivalHp(e){const lv=e.rivalLv||10;return Math.round(e.mayor?(8300+Math.max(0,lv-32)*280)*(e._s2?1.5:1):e.rival?940+lv*62:720+lv*43);}
 function rivalSetLv(e,lv){const k=e.maxhp?e.hp/e.maxhp:1;e.rivalLv=Math.max(e.rivalLv||1,lv);e.maxhp=rivalHp(e);e.hp=e.dead?0:Math.max(1,Math.round(e.maxhp*k));}
 function rivalExpNeed(e){return 80+(e.rivalLv||1)*16;}
 function rivalDmgMul(e){return (e.mayor?1.35:1)*(1+((e.rivalLv||1)-10)*0.022)*((e.demon?e.demon.g.power:2)/2.6);}
@@ -9879,7 +9879,8 @@ const GANG={
  "hg-n1":{name:"구본철",age:36,title:"한강파 조원",tier:1,lead:"hg-red",hello:"무슨 일이십니까.",say:["한강물산 영업부 소속입니다. 명함도 있습니다.","정장이 꽉 끼는데… 티 납니까?"]},
  "hg-n2":{name:"강대식",age:32,title:"한강파 조원",tier:2,lead:"hg-gold",hello:"용건부터 말씀하시죠.",say:["시장 상인들 짐 나르는 것도 저희 일입니다.","주먹은 크지만 함부로 안 씁니다."]},
  "hg-n3":{name:"노상혁",age:27,title:"한강파 조원",tier:1,lead:"hg-blue",hello:"아, 예. 말씀하세요.",say:["넥타이는 답답해서 조금 풀었습니다. 회장님껜 비밀입니다.","오늘 순찰만 두 바퀴째예요."]}};
-const GANG_TIER=[0,{hp:500,sp:112,dm:10},{hp:900,sp:120,dm:14},{hp:1500,sp:126,dm:18},{hp:2400,sp:134,dm:24},{hp:3600,sp:140,dm:32},{hp:4700,sp:150,dm:40},{hp:6000,sp:164,dm:50}];
+const GANG_TIER=[0,{hp:500,sp:112,dm:10},{hp:900,sp:120,dm:14},{hp:1500,sp:126,dm:18},{hp:2400,sp:134,dm:24},{hp:3600,sp:140,dm:32},{hp:4700,sp:150,dm:40},{hp:6000,sp:164,dm:50},
+ {hp:14000,sp:166,dm:58},{hp:19500,sp:168,dm:66},{hp:25500,sp:172,dm:74},{hp:33000,sp:176,dm:82},{hp:42000,sp:180,dm:92}]; /* 8~12단계는 이야기 보스만 쓴다 */
 const GANG_HQ={x:3700,y:5690},GANG_REST=1800000,GANG_GROW=480; /* 8분마다 구역 하나 */
 const GANG_ZONES=[["한강공원",3700,5690],["서울역",860,5150],["광화문",1300,1300],["시청",1300,2730],["명동",4460,3560],["종로",3400,1950],["동대문",6350,2380],["대학로",5750,1250]];
 let gangT=4,gangPair=0,gangWarnT=-99,gangMercyT=-99;
@@ -12198,8 +12199,43 @@ function storySwitch(n){ /* 시즌마다 진행을 따로 기억한다 */
  story.sn=n;story.i=clamp((pk[n]&&pk[n].i)|0,0,storyList().length);story.on=false;story.cur=0;stLeave();stReset();
  const s=storyNow();toast("📖 <b>"+storyTitle()+"</b><br>"+(s?storyChs()[s.c]+"<br>"+s.t:"이미 끝낸 이야기다")+(n===2&&player.level<8&&story.i<1?"<br>적이 강하다. 레벨 8 이상을 권한다":n===3&&player.level<15&&story.i<1?"<br>적이 강하다. 레벨 15 이상을 권한다":""),6200);
  storyBegin();updateHUD();saveGame(true);}
+/* ===== 이야기 보스 =====
+   시장은 1번 스토리의 끝판왕이다. 시즌 2와 3의 보스는 나오는 차례대로 시장보다 더 세다.
+   t=전투등급, x=체력 배수, k=특수 공격, m=체력이 절반 아래로 떨어졌을 때 하는 말 */
+const BOSS={
+ "st-shop":{t:7},"st-mute":{t:7},"st-sleep":{t:7},"st-clerk":{t:7},
+ "st-bell":{t:8,k:["slam","cross"],m:"종은 너를 위해 울린다!"},"st-eraser":{t:8,k:["line","aim"],m:"통째로 지워 주지!"},
+ "st-rain":{t:9,k:["rush","aim"],m:"비가 오는 날엔 못 참아…"},"st-kill":{t:9,x:1.15,k:["rush","step"],m:"크크… 이제 재밌어지네!"},
+ "st-maj":{t:7},"st-cmd":{t:10,k:["rain","line"],m:"전 포대, 사격 개시!"},"st-ace":{t:9,k:["rush","line"],m:"물러설 곳은 없습니다."},"st-shadow":{t:9,k:["step","aim"],m:"그림자는 베이지 않습니다."},
+ "st-cb":{t:11,k:["slam","rush","line"],m:"인천 바다 맛 좀 봐라!"},"st-mu":{t:11,x:1.15,k:["step","cross","rush"],m:"이제 제 차례라고 했습니다."},
+ "st-mud":{t:12,x:1.15,k:["rain","cross"]}};
+const BOSS_SAY={slam:"내려찍기",line:"땅 가르기",aim:"조준",cross:"사방 폭발",rain:"집중 포격",step:"그림자 이동",rush:"연속 돌진"};
+const stLate=()=>story.sn>1?1+(story.sn-1)*.55:1+Math.max(0,((storyList()[story.i]||{}).c|0)-8)*.05; /* 졸개도 이야기가 뒤로 갈수록 튼튼해진다 */
+function bossCast(e,f,dt,K){
+ if(e._mad===undefined||!e._mad){if(e.hp<e.maxhp*.5){e._mad=1;if(K.m){floater(e.x,e.y-124,K.m,"#ffb3b3");toast("🔥 <b>"+(e.mayor?"서울시장":e.title)+"</b>이(가) 본색을 드러냈다! 더 빠르고 거칠어진다",3200);}burst(e.x,e.y-34,"#ff4d6d",40,260);shake=Math.max(shake,6);}}
+ if(e.stunT>0)return false;
+ if(e._stp){e._stp.t-=dt;if(e._stp.t<=0){burst(e.x,e.y-30,"#3a2a5a",26,220);e.x=e._stp.x;e.y=e._stp.y;collide(e,14);nvFix(e);burst(e.x,e.y-30,"#3a2a5a",26,220);e._stp=null;e.attackT=.26;}}
+ if(e._rs>0&&!(e._dash>0)){e._rsT-=dt;if(e._rsT<=0){e._rs--;e._rsT=.5;e._dash=.45;e._da=Math.atan2(f.y-e.y,f.x-e.x);floater(e.x,e.y-112,"!","#ff8fa3");beep(240,.12,"square",.04);}}
+ if(e._rt>0){e._rt-=dt;e.vx*=.7;e.vy*=.7;return true;}
+ e._bc=(e._bc===undefined?2.6:e._bc)-dt;const q=dist(e,f);if(e._bc>0||q>620||e._dash>0)return false;
+ e._bc=rand(4.2,5.6)*(e._mad?.68:1);let k=K.k[e._bi=((e._bi===undefined?-1:e._bi)+1)%K.k.length];if(k==="slam"&&q>230)k="aim";
+ const a=Math.atan2(f.y-e.y,f.x-e.x),add=(x,y,w,r,T)=>epZ.push({x,y,t:-w,T:T||1,r:r||84,e}),n=e._mad?1:0;
+ if(k==="slam"){add(e.x,e.y,0,165,1.1);e._rt=1.1;if(n)add(f.x,f.y,.7);}
+ else if(k==="line")for(let i=1;i<5+n*2;i++)add(e.x+Math.cos(a)*i*118,e.y+Math.sin(a)*i*118,i*.13,78);
+ else if(k==="aim")for(let i=0;i<2+n;i++)add(f.x+(f.vx||0)*.5*i,f.y+(f.vy||0)*.5*i,i*.5);
+ else if(k==="cross"){for(let i=0;i<4;i++)add(f.x+Math.cos(i*1.57+(n?.8:0))*108,f.y+Math.sin(i*1.57+(n?.8:0))*88,.1,76);if(n)add(f.x,f.y,.75);}
+ else if(k==="rain")for(let i=0;i<6+n*3;i++){const b=rand(0,6.28),m=i?rand(70,250):0;add(f.x+Math.cos(b)*m,f.y+Math.sin(b)*m*.8,i*.16,74);}
+ else if(k==="step"){const x=f.x-Math.cos(a)*-46,y=f.y-Math.sin(a)*-46;add(f.x,f.y,0,92,.9);e._stp={x,y,t:.9};}
+ else if(k==="rush"){e._rs=2+n;e._rsT=.25;}
+ floater(e.x,e.y-122,"✦ "+BOSS_SAY[k],"#ffb3b3");e.attackT=.26;beep(150,.3,"sawtooth",.04);return false;}
+/* 시즌 2의 시장은 책을 버리고 제 손으로 싸운다. 1번 스토리 때보다 훨씬 세다 */
+const MAYOR2={k:["aim","cross","line"],m:"내 손으로 끝내 주지!"};
+function mayorForm(s,dt){
+ const on=!!(s&&s.k==="mayor"&&story.sn===2),m=getMayor();if(!m)return;
+ if(!!m._s2!==on){m._s2=on?1:0;m._mad=0;m._bc=undefined;const h=clamp(m.hp/m.maxhp,0,1);m.maxhp=rivalHp(m);m.hp=Math.max(1,Math.round(m.maxhp*(on?1:h)));}
+ if(on&&m.aggro&&!player.dead&&!player.jailed&&!inInterior&&!inStation&&stealthT<=0&&dist(m,player)<620)bossCast(m,player,dt,MAYOR2);}
 function makeStory(id,x,y,role){
- const d=SFOLK[id],T=GANG_TIER[d.tier],e=makeEnemy("city",x,y,"guard"),k=role==="foe"?clamp(.35+player.level*.04,.45,epNow()?1.9:1.15):1;
+ const B=role==="foe"&&BOSS[id]||null,d=B?{...SFOLK[id],tier:B.t,hpx:B.x||1}:SFOLK[id],T=GANG_TIER[d.tier],e=makeEnemy("city",x,y,"guard"),k=role==="foe"?epNow()?clamp(.35+player.level*.04,.45,1.9):d.tier>7?clamp(player.level*.06-.05,.45,2.4):clamp(.35+player.level*.04,.45,story.sn>1?2.2:1.15)*stLate():1;
  e.mtype={...CITY_TYPES.guard,name:d.title,hp:Math.round(T.hp*k*(d.hpx||1)),speed:T.sp,dmg:T.dm,exp:Math.round((40+d.tier*45)*(epNow()&&!d.dm?.3:1)),money:epNow()&&!d.dm?[d.tier*50000,d.tier*90000]:[d.tier*300000,d.tier*450000],col:role==="ally"?"#8fe3a8":role==="talk"?"#ffd60a":"#ff9a9a"};
  return Object.assign(e,{npcId:d.id||id,stId:id,_st:role,npcName:d.name||undefined,age:d.age,title:d.title,tier:d.tier,sprite:d.sprite,gun:!!d.gun,hp:e.mtype.hp,maxhp:e.mtype.hp,speed:T.sp,acc:d.acc||null,accCol:d.accCol,look:d.look||0,dm:d.dm||0,small:!!d.small,wt:0,wx:x,wy:y});}
 function stPut(id,cx,cy,role,near){
@@ -12209,7 +12245,10 @@ function stPut(id,cx,cy,role,near){
   if(Math.hypot(q.x-o.x,q.y-o.y)<2&&(i>28||near||!inView(o.x,o.y,20))&&nvLine(o.x,o.y,cx,cy))p=o;}
  if(!p)p={x:cx,y:cy};
  if(d.id)enemies=enemies.filter(e=>!(e.sub==="gang"&&!e.dead&&!e._foe&&e.npcId===d.id&&!isThrall(e))); /* 같은 사람이 둘이 되지 않게 */
- const e=makeStory(id,p.x,p.y,role);collide(e,14);nvFix(e);e.homeX=e.x;e.homeY=e.y;enemies.push(e);return e;}
+ const e=makeStory(id,p.x,p.y,role);collide(e,14);nvFix(e);e.homeX=e.x;e.homeY=e.y;enemies.push(e);
+ if(e.tier>7&&role==="foe"&&!e.dm&&stBossSaid!==stFor){stBossSaid=stFor;setTimeout(()=>{if(!e.dead)toast("💀 <b>보스 · "+e.title+"</b> (전투등급 "+e.tier+"단계)"+(late()?"<br>서울시장보다 강하다. 바닥의 붉은 원을 피해라":"<br>바닥의 붉은 원을 피해라"),4600);},900);}
+ return e;}
+let stBossSaid=null;
 function stLeave(){enemies.forEach(e=>{if(e._st&&e._st!=="gone"&&!e.dead){e._st="gone";e._foe=null;e._goT=0;}});}
 function stDown(e,mine){
  if(e._st==="foe"&&stLeft)stLeft=stLeft.filter(id=>id!==e.stId);
@@ -12220,7 +12259,7 @@ function stCheckAllies(s){
  const l=stAllies(s);
  l.forEach(id=>{if(stOut(id)||(stAllyT[id]||0)>timeNow)return;stAllyT[id]=timeNow+4;stPut(id,player.x,player.y,"ally",false);});}
 function stTick(dt){
- const s=storyNow();if(!s){if(stFor){stFor=null;stLeave();}return;}
+ const s=storyNow();mayorForm(s,dt);if(!s){if(stFor){stFor=null;stLeave();}return;}
  if(stFor!==s){const keep=stAllies(s); /* 새 단계: 지난 사람들은 걸어서 떠난다 */
   enemies.forEach(e=>{if(e._st&&!e.dead&&!(e._st==="ally"&&keep.includes(e.stId))&&!(s.ep!==undefined&&e.stId===EPS[s.ep].id)){e._st="gone";e._foe=null;e._goT=0;}});stReset();stFor=s;}
  if(player.dead||player.jailed||inInterior||inStation)return;
@@ -12248,8 +12287,8 @@ function stTick(dt){
   return;}
  if(s.k==="foe"){
   if(near!==true&&near>1500)return;stCheckAllies(s);
-  if(near!==true&&near>560)return;
-  const w=Math.floor(story.cur);if(stWave!==w){if(near===true&&!stSeen){stDlgT+=dt;if(stDlgT<5||player.inCar)return;stSeen=true;} /* 습격은 잠깐 뒤에 */
+  const w=Math.floor(story.cur);if(near!==true&&near>560&&(stWave!==w||near>1450))return; /* 싸우다 멀리 밀려나도 끝까지 이어진다 */
+  if(stWave!==w){if(near===true&&!stSeen){stDlgT+=dt;if(stDlgT<5||player.inCar)return;stSeen=true;} /* 습격은 잠깐 뒤에 */
    stWave=w;stLeft=s.waves[w].slice();stT=0;if(stHi!==s){stHi=s;if(s.hi)toast(s.hi,4400);}else toast("⚔ <b>다음 무리가 온다!</b>",2600);beep(110,.35,"sawtooth",.05);}
   if(stT<=0){stT=1.5;const c=at||[player.x,player.y];
    stLeft.forEach(id=>{const e=stOut(id);if(!e)return;const m=Math.hypot(e.x-(e._px||0),e.y-(e._py||0));e._px=e.x;e._py=e.y;if(m<14&&dist(e,player)>110&&!e.stunT&&!nvLine(e.x,e.y,player.x,player.y))e._sk=(e._sk||0)+1;else e._sk=0;if(e._sk>(inView(e.x,e.y,-30)?4:2)){e._sk=0;const a=rand(0,6.28);e.x=c[0]+Math.cos(a)*90;e.y=c[1]+Math.sin(a)*70;nvFix(e);}}); /* 어딘가에 끼면 싸움터로 데려온다 */
@@ -12272,7 +12311,7 @@ function updateStoryFolk(e,d,t,dt,finish){
   else{const s=storyNow(),m=s&&s.k==="mayor"?getMayor():null;enemies.forEach(o=>{if(o.dead||isThrall(o)||!(o._st==="foe"||m&&m.aggro&&(o===m||o.sub==="guard"&&!o._st)))return;const q=dist(o,e)+(o===m?160:0);if(q<bd){bd=q;b=o;}});}
   e._foe=b;}
  const f=e._foe;e.aggro=T==="foe"&&!!f;
- if(f){if(e.dm)epCast(e,dt);if(e.stId==="st-mud"){if(mudCast(e,f,dt)){finish(14);return;}if(e._mad){fightMove(e,f,{...t,speed:t.speed*1.15,cool:t.cool*.78},dt,finish);return;}}fightMove(e,f,t,dt,finish);return;}
+ if(f){if(e.dm)epCast(e,dt);const BK=T==="foe"&&BOSS[e.stId];if(BK&&BK.k&&!(e._ws>0)){if(e.stId!=="st-mud"){if(bossCast(e,f,dt,BK)){finish(14);return;}if(e._mad){fightMove(e,f,{...t,speed:t.speed*1.14,cool:t.cool*.78},dt,finish);return;}}else if(e._mad)bossCast(e,f,dt,BK);}if(e.stId==="st-mud"){if(mudCast(e,f,dt)){finish(14);return;}if(e._mad){fightMove(e,f,{...t,speed:t.speed*1.15,cool:t.cool*.78},dt,finish);return;}}fightMove(e,f,t,dt,finish);return;}
  if(T==="ally"){ /* 곁에서 함께 걷는다 */
   e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.03*dt);
   if(d>900&&!inView(e.x,e.y,60)){const a=(player.face||0)+Math.PI+rand(-.8,.8),q={x:player.x+Math.cos(a)*560,y:player.y+Math.sin(a)*440};collide(q,16);if(!inView(q.x,q.y,20)){e.x=q.x;e.y=q.y;}}
@@ -12282,7 +12321,7 @@ function updateStoryFolk(e,d,t,dt,finish){
  finish(14);}
 function openStoryFolk(e){
  const s=storyNow();if(e._st==="talk"&&s&&s.npc===e.stId){storyTalk();return;}
- storyDlg({sprite:e.sprite,name:showName(e),sub:e._st==="talk"?e.title:e.title+" · 전투등급 "+e.tier+"/7"+(e._st==="ally"?" · 우리 편":""),lines:[(SFOLK[e.stId]||{}).line||"…"],btns:[{t:e._st==="talk"?"알겠어":"가자",fn:closePanel}]});}
+ storyDlg({sprite:e.sprite,name:showName(e),sub:e._st==="talk"?e.title:e.title+" · 전투등급 "+e.tier+(e.tier>7?"단계 보스":"/7")+(e._st==="ally"?" · 우리 편":""),lines:[(SFOLK[e.stId]||{}).line||"…"],btns:[{t:e._st==="talk"?"알겠어":"가자",fn:closePanel}]});}
 function stPick(s){
  storyDlg({sprite:"prosecutor",name:"검사 강무진",sub:"서울중앙지검 검사",lines:["이제 숨을 곳이 없습니다. 세 깃발이 모두 당신을 부르고 있어요.","고르면 그 편이 <b>끝까지 함께 싸웁니다.</b> 끝난 뒤 얻는 것도 다르고요. 누구 편에 서시겠습니까?"],btns:[
   ["gang","🚩 한강파 — 구역 배당금을 받는다"],["cop","🚔 경찰 — 수사 의심이 절반만 오른다"],["army","🪖 군부대 — 수배가 높아도 군인이 오지 않는다"]].map(([k,t])=>({t,fn:()=>{closePanel();if(storyNow()!==s)return;story.side=k;toast("🏴 <b>"+ST_SIDE[k]+"</b> 편에 섰다",3000);storyDone();}}))});}
@@ -12771,10 +12810,10 @@ function storyTick(dt){
  sideTick(dt);bookTick(dt);lifeTick(dt);
  if(s&&(story.fx=(story.fx||0)-dt)<=0){story.fx=3;const p=storySpot();if(p&&!p.flag&&(p.npcId||p.rival)&&!p.aggro)nvFix(p);}
  story.hud=(story.hud||0)-dt;if(story.hud<=0){story.hud=.5;updateHUD();}
- const md=stOut("st-mud"),m=md||getMayor(),bb=$("bossBar"),vt=!!(heist&&heist.k==="smash"&&vaultProg&&inInterior),show=vt||!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
+ const md=enemies.filter(e=>e._st==="foe"&&!e.dead&&!e.dm&&e.tier>7).sort((a,b)=>dist(a,player)-dist(b,player))[0],m=md||getMayor(),bb=$("bossBar"),vt=!!(heist&&heist.k==="smash"&&vaultProg&&inInterior),show=vt||!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
  if(bb._on!==show){bb._on=show;bb.style.display=show?"block":"none";}
  bb.classList.toggle("vt",vt);if(vt){$("bossFill").style.width=vaultProg.hp/VAULT_HP*100+"%";const t="🔐 은행 금고 "+Math.ceil(vaultProg.hp).toLocaleString();if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}
- else if(show){$("bossFill").style.width=clamp(m.hp/m.maxhp*100,0,100)+"%";const t=md?"🦇 악마가 된 차무영":"👑 서울시장 한태석 Lv."+m.rivalLv+(m.shieldHp>0?" 🛡"+Math.round(m.shieldHp):"");if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}}
+ else if(show){$("bossFill").style.width=clamp(m.hp/m.maxhp*100,0,100)+"%";const t=md?(md.stId==="st-mud"?"🦇 ":"💀 ")+md.title+" · "+md.tier+"단계":(m._s2?"🔥 ":"")+"👑 서울시장 한태석 Lv."+m.rivalLv+(m.shieldHp>0?" 🛡"+Math.round(m.shieldHp):"");if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}}
 function spotTxt(s){return s?"["+devilWay(s.x,s.y)+" "+Math.round(Math.hypot(s.x-player.x,s.y-player.y)/10)+"m] ":"";}
 function chNo(){const l=storyList(),c=l[story.i].c,a=l.findIndex(q=>q.c===c);return(c+1)+"-"+(story.i-a+1);} /* 9장의 둘째 단계 = 9-2 */
 function storyHud(){
@@ -19535,6 +19574,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"뒤로 갈수록 강한 보스",items:["서울시장이 더 튼튼해졌다. 1번 스토리에서 가장 강한 상대다.","시즌 2와 시즌 3의 보스는 나오는 차례대로 시장보다 더 강하다. 우의 살인마부터 악마가 된 차무영까지 전투등급 9~12단계다.","보스마다 특수 공격이 생겼다. 연속 돌진, 그림자 이동, 집중 포격, 내려찍기 같은 공격이고, 붉은 원을 피하면 맞지 않는다.","보스는 체력이 절반 아래로 떨어지면 더 빨라진다. 졸개들도 이야기가 뒤로 갈수록 튼튼해진다."]},
  {date:"2026-12-27",title:"코끼리·코뿔소·하마의 돌진",items:["코끼리는 코를 치켜들고, 코뿔소는 뿔을 낮추고, 하마는 입을 크게 벌리고 달려든다. 발밑에 흙먼지가 인다.","땅을 구르기 시작하면 옆으로 피하자. 걷는 모습도 새 그림으로 바뀌었다."]},
  {date:"2026-12-27",title:"하이에나의 공격",items:["하이에나가 몸을 낮췄다가 뛰어들어 할퀸다. 걷는 모습도 새 그림으로 바뀌었다."]},
  {date:"2026-12-27",title:"맹수의 공격",items:["호랑이, 사자, 불곰이 덤빌 때 몸을 웅크렸다가 덮치고 앞발로 할퀸다. 웅크릴 때 옆으로 피하면 맞지 않는다.","호랑이, 사자, 불곰의 걷는 모습도 새 그림으로 바뀌었다."]},
@@ -25624,7 +25664,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-128";
+const BUILD="20261227-129";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
