@@ -9970,7 +9970,7 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const NOTICE={id:"1227c",title:"레이싱과 로또",items:[
- ["🏁 심야 서울 서킷","메뉴 <b>레이싱</b>에서 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 1등 상금 3,000만 원."],
+ ["🏁 심야 서울 서킷","메뉴 <b>레이싱</b>에서 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 하루 5번까지, 1등 상금 3,000만 원."],
  ["🎱 로또","메뉴 <b>로또</b>에서 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 1등 50억 원."],
  ["✨ 화면 새 단장","블랙과 샴페인 골드로 새로 꾸몄다. 스킬마다 그림이 생겼고 버튼에 스킬 이름이 다 나온다."],
  ["😈 위대한 악마 7명의 새 모습","루시퍼·사탄·마몬·레비아탄·벨페고르·메피스토펠레스·벨제붑을 8방향으로 새로 그렸다. 불길, 금화, 물결, 늪, 해골, 파리 떼가 저마다 따라다닌다."],
@@ -18570,6 +18570,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"레이싱 하루 5번",items:["레이싱은 하루 5번까지 나갈 수 있다. 중간에 기권해도 한 번으로 센다. 밤 12시에 다시 채워진다."]},
  {date:"2026-12-27",title:"심야 서울 서킷",items:["메뉴 레이싱에서 상대 9대와 3바퀴를 겨룬다. 내 차를 가져가거나 차를 빌려 탈 수 있다. 차마다 속도·가속·코너링이 다르고, 루돌프카는 너무 빨라서 출전할 수 없다.","상금은 1등 3,000만 원, 2등 1,500만 원, 3등 700만 원, 4·5등 200만 원."]},
  {date:"2026-12-27",title:"로또",items:["메뉴 로또에서 1부터 45까지 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 5분마다 추첨한다.","당첨번호 4개와 보너스 번호 1개가 나온다. 1등 50억, 2등 15억, 3등 1억, 4등 1만, 5등 5천 원. 1·2·3등은 진짜 로또보다 100배 잘 된다."]},
  {date:"2026-12-27",title:"화면 새 단장",items:["화면을 블랙과 샴페인 골드로 새로 꾸몄다. 상태창, 시계와 지도, 회복 칸, 메뉴, 가방과 대화창이 모두 바뀌었다.","스킬마다 어울리는 그림이 생겼고 버튼에 스킬 이름이 다 나온다. 계약한 악마가 바뀌면 그림도 바뀐다.","메뉴는 아이콘으로 한눈에 보이고, 회복 칸과 겹치지 않는다."]},
@@ -23814,7 +23815,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-99";
+const BUILD="20261227-100";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23862,11 +23863,15 @@ $("btnStocks").onclick=()=>openStocks();
 const RACE_PTS=[[125,547.2],[125,521.3],[124.9,495.4],[124.8,469.4],[124.5,443.5],[124,417.6],[123,391.7],[122,365.8],[121.1,339.9],[121,313.9],[122,288.1],[124.7,262.3],[128.8,236.7],[134.3,211.4],[141.7,186.6],[151.9,162.8],[166.3,141.2],[185.3,123.7],[207.9,111.2],[232.6,103.1],[258,98.2],[283.8,95.3],[309.6,93.7],[335.6,92.7],[361.4,92],[387.4,91.9],[413.3,92.5],[439.1,93.7],[465,95.6],[490.8,98.3],[516.5,102],[542,106.6],[567.2,112.2],[592.3,118.9],[617.1,126.5],[641.6,134.9],[665.8,144.3],[689.3,155.2],[711.7,168.2],[731.2,185.2],[744.9,207],[750.4,232.2],[747.8,257.9],[738.4,282.1],[722.7,302.6],[701.6,317.4],[677.3,326.4],[651.9,331.1],[626,333.2],[600.1,332.9],[574.6,328.6],[550.9,318.3],[530.4,302.5],[511.6,284.8],[490.8,269.2],[466.8,259.6],[441.1,256.9],[415.4,260],[391.1,268.8],[369.7,283.4],[352.4,302.5],[338.8,324.6],[328.4,348.3],[321.9,373.4],[321.1,399.2],[327.4,424.2],[339.9,446.9],[356.6,466.6],[376.3,483.5],[398.4,496.9],[422.6,506.3],[448,511.1],[473.9,511.5],[499.7,508.9],[525.2,504.6],[550.6,499.4],[576,493.9],[601.3,488.3],[626.6,482.9],[652,477.9],[677.5,473.1],[703,468.4],[728.5,463.6],[753.9,458.4],[779,452.1],[803.8,444.4],[827.9,434.8],[851,423.2],[873.2,409.9],[894.4,394.9],[914.5,378.4],[933.1,360.5],[950,340.8],[963.2,318.6],[970.6,293.8],[970.9,267.9],[966,242.6],[959.6,217.4],[956.8,191.7],[961.6,166.3],[975.5,144.6],[995.2,128],[1017.9,115.4],[1041.8,105.5],[1066.5,97.5],[1091.7,91.3],[1117.2,87],[1143,84.6],[1168.9,84],[1194.8,84.7],[1220.7,86.2],[1246.5,88.3],[1272.3,90.7],[1298.2,92.8],[1324,94.4],[1350,95.3],[1375.9,95.8],[1401.8,95.8],[1427.7,95.8],[1453.7,95.7],[1479.5,95.7],[1505.5,96.3],[1531.3,97.7],[1557.2,100.2],[1582.8,104],[1608.2,109.2],[1633.3,115.5],[1658.2,122.8],[1682.8,131.2],[1706.8,140.9],[1730,152.4],[1751.8,166.4],[1771.2,183.5],[1787.2,203.8],[1799.2,226.8],[1807.2,251.4],[1812.2,276.9],[1814.5,302.6],[1814.3,328.6],[1811.6,354.4],[1806.2,379.7],[1798.3,404.4],[1787.9,428.1],[1775,450.6],[1759.7,471.4],[1741.2,489.6],[1719.2,503.1],[1694.3,510.4],[1668.5,510.9],[1643,506.6],[1618.1,499.4],[1593.7,490.6],[1569.5,481.2],[1545.7,471.2],[1522,460.4],[1499.2,448.1],[1477.4,434.1],[1456.6,418.7],[1436.2,402.6],[1415.5,387.1],[1393.3,373.8],[1369.2,364.5],[1343.5,360.9],[1317.7,362.7],[1292.5,368.6],[1268.2,377.6],[1245.3,389.9],[1225.1,405.9],[1209.4,426.5],[1199.8,450.4],[1195.9,476.1],[1196.7,501.9],[1201.5,527.4],[1210.9,551.5],[1225.5,572.9],[1244.7,590.1],[1267,603.4],[1290.8,613.5],[1315.3,622],[1340.2,629.4],[1365.2,635.9],[1390.6,641.4],[1416.1,645.9],[1441.8,649.3],[1467.6,651.9],[1493.5,654],[1519.2,656.4],[1545,659.4],[1570.5,663.6],[1595.8,669.3],[1620.8,676.4],[1645.4,684.5],[1669.7,693.5],[1693.7,703.5],[1717.1,714.5],[1739.5,727.4],[1760.3,742.9],[1777.9,761.9],[1790.5,784.5],[1797.4,809.4],[1799.2,835.2],[1796.7,861],[1789.6,885.9],[1777.7,908.9],[1761,928.6],[1740.8,944.8],[1718.2,957.5],[1694.3,967.6],[1669.7,975.5],[1644.5,981.6],[1618.9,986],[1593.2,988.8],[1567.2,990.2],[1541.3,990.6],[1515.5,990.1],[1489.5,988.8],[1463.7,986.7],[1438,984],[1412.2,980.4],[1386.8,975.9],[1361.5,970.2],[1336.5,963.4],[1311.8,955.4],[1287.5,946.5],[1263.5,936.8],[1239.8,926.2],[1216.4,914.9],[1193.5,903],[1171,889.9],[1149.8,875],[1130.2,858.1],[1111.9,839.7],[1094.2,820.8],[1075.3,803],[1053.7,789],[1029,781.5],[1003.1,781.8],[978,788.4],[954.5,799.2],[932.5,813],[912.9,829.8],[896.6,849.9],[884.4,872.8],[874.4,896.6],[863.4,920.1],[848.5,941.2],[828.4,957.5],[804.9,968.2],[779.8,974.6],[754.1,978.4],[728.3,980.5],[702.4,981.3],[676.5,980.6],[650.6,978.6],[625,975],[599.6,969.4],[574.9,961.8],[550.8,952.2],[527.5,940.8],[505.2,927.5],[484.4,912.2],[465.8,894.1],[451.4,872.7],[442.2,848.5],[437.2,823],[433.6,797.4],[427.1,772.4],[414.3,750],[394.8,733.1],[370.6,723.9],[344.9,724.2],[321.9,735.8],[306.1,756.1],[296.7,780.2],[290.3,805.4],[284.2,830.6],[277.3,855.5],[268.8,880],[258.6,903.9],[247.2,927.1],[233.2,948.9],[214.2,966.5],[190.1,975.1],[164.6,971.9],[143.3,957.4],[130,935.4],[124.6,910],[123.8,884.1],[124.5,858.2],[124.8,832.4],[124.5,806.4],[124.2,780.5],[124.2,754.5],[124.3,728.6],[124.4,702.8],[124.5,676.8],[124.6,650.9],[124.8,625],[125,599],[125,573.1]];
 const RACE_K=BLOCK*2,RACE_W=1920*RACE_K,RACE_H=1080*RACE_K,RACE_HALF=108,RACE_LAPS=3; /* 그림 한 점 = 네모 픽셀 두 칸 */
 const RACE_PRIZE=[30000000,15000000,7000000,2000000,2000000];
+/* 하루(한국 시간) 5번까지. 출발하면 한 번으로 센다. 밤 12시에 다시 채워진다 */
+const RACE_DAY=5;
+const raceDay=()=>Math.floor((Date.now()/3600000+9)/24);
+const raceLeft=()=>raceRec.day===raceDay()?Math.max(0,RACE_DAY-raceRec.used):RACE_DAY;
 const RACE_RENT=[[-1,300000],[8,1000000],[4,2000000],[2,5000000]]; /* 빌리는 차: 차종, 값 */
 const RACE_GRID=[[211.5,1130],[250.5,1144],[289.5,1158],[211.5,1234],[250.5,1248],[289.5,1262],[211.5,1338],[250.5,1352],[289.5,1366],[250.5,1442]]; /* 바닥에 그려진 출발 칸 */
 const RACE_RIVALS=[4,2,6,8,7,0,1,3,9]; /* 출발 칸 순서대로 상대 차 */
-let race=null,raceRec={n:0,win:0,best:0},_raceImg=null;
-function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best)};race=null;$("wrap").classList.remove("racing");}
+let race=null,raceRec={n:0,win:0,best:0,day:0,used:0},_raceImg=null;
+function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best),day:n(d.day)|0,used:n(d.used)|0};race=null;$("wrap").classList.remove("racing");}
 let RACE_AI=0; /* 시험용 */
 const raceHard=()=>RACE_AI||.86+Math.min(6,raceRec.win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
 const TRK=(()=>{ /* 가운데 선을 월드 좌표로. s=출발선에서 달린 거리, a=방향, r=굽은 정도 */
@@ -23887,7 +23892,7 @@ const RACE_STAT={"-2":[568,.88,.95],"-1":[582,.94,.98],0:[606,1,1.03],1:[602,.98
 const raceStat=c=>RACE_STAT[c.kind==="super"?c.model||0:c.gm===-2?-2:-1]||RACE_STAT[-1];
 const raceBars=c=>{const t=raceStat(c);return'<div class="rcStat">'+[["속도",(t[0]-545)/95],["가속",(t[1]-.78)/.4],["코너",(t[2]-.88)/.2]].map(([n,v])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.08,1)*100)+'%"></u></i>').join("")+'</div>';};
 const raceName=c=>c.bugatti||c.leopard?myCarName(c):garageName(c.gm);
-function raceBlock(){return wanted>0?"🚔 수배 중에는 참가할 수 없다":inInterior||inStation?"🏁 건물 밖에서 참가할 수 있다":player.dead||player.jailed||player.prison||ride||devil?"🏁 지금은 참가할 수 없다":"";}
+function raceBlock(){return raceLeft()<1?"🏁 오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다":wanted>0?"🚔 수배 중에는 참가할 수 없다":inInterior||inStation?"🏁 건물 밖에서 참가할 수 있다":player.dead||player.jailed||player.prison||ride||devil?"🏁 지금은 참가할 수 없다":"";}
 function openRace(){
  if(race)return;const l=myCars(),no=raceBlock(),bad=c=>c.dead||c.burning;
  const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+(m===null?carShopPic(2,70,36):carShopPic(m,70,36))+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
@@ -23895,6 +23900,7 @@ function openRace(){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 심야 서울 서킷</h2>'+
   '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.</div>'+
   '<div class="raceMoney"><b>1등 '+wonKo(RACE_PRIZE[0])+'</b><span>2등 '+wonKo(RACE_PRIZE[1])+'</span><span>3등 '+wonKo(RACE_PRIZE[2])+'</span><span>4·5등 '+wonKo(RACE_PRIZE[3])+'</span></div>'+
+  '<div class="sk"><b>오늘 남은 참가 '+raceLeft()+'/'+RACE_DAY+'번</b></div>'+
   '<div class="sk">내 기록: '+(raceRec.n?raceRec.n+"번 참가 · 우승 "+raceRec.win+"번"+(raceRec.best?" · 최고 "+raceTime(raceRec.best):""):"아직 없다")+'</div>'+
   (no?'<div class="sk" style="color:#ff8fab"><b>'+no+'</b></div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">내 차로 참가 (무료)</div>'+
@@ -23922,6 +23928,7 @@ function raceStart(src,fee){
  const ai=RACE_RIVALS.map((m,k)=>{const c=raceCar(garageCar(m,0,0,0),k);c.sk=sk[k];c.v=0;c.lane=c.d;c.want=c.d;c.wT=rand(1,3);
   c.top=(c.top*.4+me.top*.45+600*.15)*c.sk*raceHard();return c;}); /* 상대는 내 차에 조금 맞춰 빨라진다 */
  race={src,fee,me,ai,all:[...ai,me],t:-3.6,skid:[],wrong:0,endT:0,done:false,order:[],mouse:false,lap0:0,laps:[],msg:"",msgT:0};
+ const td=raceDay();if(raceRec.day!==td){raceRec.day=td;raceRec.used=0;}raceRec.used++;
  raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];raceMini();raceHud();saveGame(false);}
 function raceExit(){if(!race)return;race=null;$("wrap").classList.remove("racing");keys.w=keys.a=keys.s=keys.d=false;joy.x=joy.y=0;particles=[];floaters=[];shake=0;resize();cam.x=player.x;cam.y=player.y;updateHUD();saveGame(true);}
 function raceRank(){return[...race.all].sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.p-a.p);}
@@ -24033,13 +24040,13 @@ function raceResult(){
  if(rec)raceRec.best=me.fin;if(R.rank===1)raceRec.win++;if(pz){player.money+=pz;sCoin();gainExp([80,50,35,20,20][R.rank-1]);}
  const rows=raceRank().map((c,i)=>{const t=c.fin||R.t+(TRK.L*RACE_LAPS-c.p)/(c.top*.8);return'<div class="rcRow'+(c.me?" on":"")+'"><b>'+(i+1)+'</b><span>'+raceName(c)+(c.me?" (나)":"")+'</span><i>'+raceTime(t)+'</i></div>';}).join("");
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 '+(R.rank===1?"우승!":R.rank+"등으로 들어왔다")+'</h2>'+
-  '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span></div>'+rows+
+  '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span><span>'+(raceLeft()?"오늘 남은 참가 "+raceLeft()+"/"+RACE_DAY+"번":"오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다")+'</span></div>'+rows+
   '<button class="dBtn gold" id="rcAgain">🏁 한 번 더 '+(R.fee?"(빌리기 "+wonKo(R.fee)+")":"")+'</button><button class="dBtn" id="rcOut">도시로 돌아가기</button>');
  $("uiClose").onclick=$("rcOut").onclick=()=>{closePanel();raceExit();};
- const ag=$("rcAgain");ag.disabled=player.money<R.fee;ag.onclick=()=>{if(player.money<R.fee)return;player.money-=R.fee;closePanel();raceStart(R.src,R.fee);};
+ const ag=$("rcAgain");ag.disabled=player.money<R.fee||raceLeft()<1;ag.onclick=()=>{if(player.money<R.fee||raceLeft()<1)return;player.money-=R.fee;closePanel();raceStart(R.src,R.fee);};
  saveGame(false);}
 function raceQuit(){if(!race||race.done)return;
- openPanel('<h2>🏁 기권할까?</h2><div class="sk">그만두면 상금은 없고 도시로 돌아간다.</div><button class="dBtn gold" id="rcGo">계속 달리기</button><button class="dBtn" id="rcStop">기권하기</button>');
+ openPanel('<h2>🏁 기권할까?</h2><div class="sk">그만두면 상금은 없고 오늘 참가 횟수도 돌아오지 않는다.</div><button class="dBtn gold" id="rcGo">계속 달리기</button><button class="dBtn" id="rcStop">기권하기</button>');
  $("rcGo").onclick=closePanel;$("rcStop").onclick=()=>{closePanel();raceExit();};}
 
 /* ===================== 로또 =====================
