@@ -9920,11 +9920,11 @@ const GANG_HQ={x:3700,y:5690},GANG_REST=1800000,GANG_GROW=480; /* 8분마다 구
 const GANG_ZONES=[["한강공원",3700,5690],["서울역",860,5150],["광화문",1300,1300],["시청",1300,2730],["명동",4460,3560],["종로",3400,1950],["동대문",6350,2380],["대학로",5750,1250]];
 let gangT=4,gangPair=0,gangWarnT=-99,gangMercyT=-99;
 /* 구역마다 주인이 있다: hg 한강파 · mayor 서울시장 · ic 흑조파 · my 나 */
-const TF_NEW=()=>({t:0,ko:{},mk:0,o:["hg","ic","mayor","mayor","hg","mayor","hg","mayor"],lv:{},xp:{},rt:1,wt:150,mt:{},n:{hg:14,mayor:10,ic:6}});
+const TF_NEW=()=>({t:0,ko:{},mk:0,o:["hg","ic","mayor","mayor","hg","mayor","hg","mayor"],lv:{},xp:{},rt:1,wt:150,mt:{},n:{hg:14,mayor:10,ic:6,my:0}});
 function hgOf(){return story.hg||(story.hg=TF_NEW());}
 function hgSave(o){const h=TF_NEW();if(o&&typeof o==="object"){if(o.mt&&typeof o.mt==="object"){for(const k of TF_MEET)if(o.mt[k])h.mt[k]=1;}else h.mg=1;if(o.mg)h.mg=1;h.t=clamp(+o.t||0,0,GANG_GROW);h.mk=o.mk?1:0;
   if(Array.isArray(o.o)&&o.o.length===GANG_ZONES.length&&o.o.every(f=>TF[f])){h.o=o.o.slice();h.rt=clamp(o.rt|0,0,2);h.wt=clamp(+o.wt||150,20,300);
-   if(o.n&&typeof o.n==="object")for(const f in h.n)h.n[f]=clamp(o.n[f]|0||h.n[f],TF_MIN,TF_CAP);
+   if(o.n&&typeof o.n==="object")for(const f in h.n)h.n[f]=f==="my"?clamp(o.n[f]|0,0,TF_CAP):clamp(o.n[f]|0||h.n[f],TF_MIN,TF_CAP);
    for(const id of TF_TOP){h.lv[id]=clamp((o.lv&&o.lv[id])|0,1,TF_MAX);h.xp[id]=clamp(+(o.xp&&o.xp[id])||0,0,9999);}}
   else [0,4,6,7,5,2].slice(0,clamp((+o.z|0)||3,1,story&&o.z>7?6:5)).forEach(i=>h.o[i]="hg"); /* 옛 저장: 한강파 구역 수를 이어받는다 */
   if(o.ko&&typeof o.ko==="object")for(const k of Object.keys(GANG).concat("mg-1","mg-2","ic-boss","ic-1","ic-2"))if(+o.ko[k]>0)h.ko[k]=Math.min(Date.now(),+o.ko[k]);}return h;}
@@ -9932,7 +9932,7 @@ const CLASH_REST=300000,koAt=e=>Date.now()-(e._cl?GANG_REST-CLASH_REST:0),koMin=
 const gangRest=id=>id==="hg-shadow"&&shadowGone()||Date.now()-(hgOf().ko[id]||0)<GANG_REST;
 const gangThrall=id=>thralls.some(s=>s.t&&!s.t.dead&&s.t.npcId===id);
 const gangOut=id=>enemies.find(e=>e.sub==="gang"&&!e.dead&&e.npcId===id);
-const gangCalm=e=>e._st?e._st!=="foe":(e.sub==="gang"||e.sub==="guard")&&!e._foe; /* 싸우지 않는 조직원은 자동 조준에 걸리지 않는다 */
+const gangCalm=e=>e._tf==="my"?true:e._st?e._st!=="foe":(e.sub==="gang"||e.sub==="guard")&&!e._foe; /* 싸우지 않는 조직원은 자동 조준에 걸리지 않는다 */
 function gangMeph(){return greaterContract!=="mephisto"&&!(dgame&&dgame.d&&dgame.d.key==="mephisto")&&!gangRest("hg-ace");} /* 같은 악마는 한 명하고만 계약한다 */
 const gangHasMeph=e=>e.npcId==="hg-ace"&&gangMeph();
 function gangZone(x,y){let b=-1,bd=950;GANG_ZONES.forEach((z,i)=>{if(hgOf().o[i]!=="hg")return;const q=Math.hypot(z[1]-x,z[2]-y);if(q<bd){bd=q;b=i;}});return b;}
@@ -10239,7 +10239,10 @@ const TF={hg:{n:"한강파",ic:"🚩",col:"#5b8cff",hq:0,top:"hg-boss",who:"한�
 const TF_MEET=["mayor","hg-boss","hg-ace","ic-boss"],TF_TOP=["hg-boss","hg-ace","ic-boss"],TF_MAX=20,TF_TAX=[3,3,5,4,5,4,3,3],TF_RATE=[["낮게",.6,.5],["보통",1,1],["높게",1.6,1.9]]; /* 세율: 이름 · 세금 배수 · 습격받을 위험 */
 let war=null,tfHit=null,tfRecT=40,tfMenT=6;
 /* 식구(인원): 우두머리가 영입으로 늘린다. 한 세력의 최대 인원은 10명 + 구역마다 5명, 아무리 커도 40명 */
-const TF_MIN=4,TF_CAP=40,tfCap=f=>Math.min(TF_CAP,10+5*tfN(f)),tfMenN=(f,v)=>{const h=hgOf();h.n[f]=clamp(h.n[f]+v,TF_MIN,TF_CAP);};
+const TF_MIN=4,TF_CAP=40,tfCap=f=>Math.min(TF_CAP,(f==="my"?tfN("my")?5:0:10)+5*tfN(f)),tfMenN=(f,v)=>{const h=hgOf();h.n[f]=clamp(h.n[f]+v,f==="my"?0:TF_MIN,TF_CAP);};
+/* 내 식구: 돈을 내고 고용한다. 내 구역이 있어야 하고, 8분마다 세금을 받을 때 월급을 준다 */
+const CREW_FEE=1e7,CREW_PAY=2e5,isCrew=e=>!!e&&e._tf==="my";
+function crewHire(k){const h=hgOf(),n=Math.min(k,tfCap("my")-h.n.my),v=n*CREW_FEE;if(n<=0||player.money<v)return;player.money-=v;tfMenN("my",n);tfMenT=0;sCoin();toast("🤝 <b>식구 "+n+"명을 고용했다!</b> 모두 "+h.n.my+"명<br>내 구역을 돌아보고, 습격이 오면 함께 싸운다",3200);updateHUD();saveGame(true);}
 const tfMen=f=>enemies.filter(e=>e._tf&&!e.dead&&!isThrall(e)&&(!f||e._tf===f));
 const tfLv=id=>clamp(hgOf().lv[id]|0,1,TF_MAX),tfN=f=>hgOf().o.filter(o=>o===f).length,tfList=f=>GANG_ZONES.filter((z,i)=>hgOf().o[i]===f).map(z=>z[0]).join(", ");
 const tfTxt=f=>TF[f].ic+" "+TF[f].n,tfTaxOf=i=>TF_TAX[i]*1e6*(hgOf().o[i]==="my"?TF_RATE[hgOf().rt][1]:1);
@@ -10275,25 +10278,33 @@ const warFoes=()=>enemies.filter(e=>e._tw&&!e.dead&&!isThrall(e));
 function warHud(){if(!war)return"";return"<br>🏴 "+spotTxt(warSpot())+"내 <b>"+GANG_ZONES[war.z][0]+"</b> 지키기 "+(war.on?"· 남은 적 "+warFoes().length+"명":"⏱"+Math.max(0,Math.ceil(war.t))+"초")+(inInterior||inStation||war.on?"":" <button type='button' class='dgQuit' data-nav='war'>길안내</button>");}
 function turfClear(){warFoes().forEach(e=>{if(e.npcId){e._tw=null;e._cl=0;gangStand(e);}else{e.dead=true;e.gone=true;}});war=null;updateHUD();}
 function turfMan(f,k,x,y){ /* 구역을 노리고 온 사람 */
- const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):tfLv(TF[f].top)-1,hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
+ const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"],my:["내 식구","cit3"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):f==="my"?Math.min(16,player.level*.6|0):tfLv(TF[f].top)-1,hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
  e.mtype={...CITY_TYPES.guard,name:N[0],hp,speed:T.sp,dmg:T.dm,exp:200,money:[1000000,2000000],col:TF[f].col};
- return Object.assign(e,{title:N[0],tier:2,sprite:k?N[1]:"cit1",hp,maxhp:hp,speed:T.sp,wt:0});}
+ return Object.assign(e,{title:N[0],tier:2,sprite:k?N[1]:f==="my"?"cit0":"cit1",hp,maxhp:hp,speed:T.sp,wt:0},f==="my"?{_clp:1.9}:{});}
+const crewOut=()=>{const n=hgOf().n.my;return n>=16?3:n>=6?2:n?1:0;};
+/* 습격이 오면 식구가 달려온다. 여섯 명까지는 하나, 열여섯부터 셋 */
+function crewCome(){for(let i=tfMen("my").filter(e=>dist(e,player)<900).length;i<crewOut();i++){const p=warWay();if(!p)return;const e=turfMan("my",i%2,p.x,p.y);e._tf="my";e._tz=war.z;e.homeX=e.wx=GANG_ZONES[war.z][1];e.homeY=e.wy=GANG_ZONES[war.z][2]+60;collide(e,14);enemies.push(e);if(!i&&!war.cr)floater(e.x,e.y-112,"식구들, 막아라!","#a7f3c9");}}
+function crewFoe(e){ /* 식구가 싸울 상대: 습격자, 또는 방금 나를 때린 사람 */
+ let b=null,bd=850;if(war&&war.on)for(const o of warFoes()){const d=dist(o,e);if(d<bd&&!(o.charmedT>0)){bd=d;b=o;}}
+ if(!b&&tfHit&&tfHit.e&&timeNow-tfHit.t<6&&!tfHit.e.dead&&!isThrall(tfHit.e)&&enemies.includes(tfHit.e)&&dist(tfHit.e,e)<700)b=tfHit.e;return b;}
 /* 영입한 식구: 자기 구역에 두세 명씩 서 있다. 먼저 때리지 않으면 싸우지 않는다 */
 function tickMen(dt){
- if((tfRecT-=dt)<=0){tfRecT=rand(45,75);const h=hgOf();for(const f of ["hg","mayor","ic"]){const c=tfCap(f);if(h.n[f]>c)tfMenN(f,-1);else if(h.n[f]<c&&Math.random()<.45+.02*(f==="mayor"?8:tfLv(TF[f].top))){tfMenN(f,1);tfRecruitShow(f);}}}
+ if((tfRecT-=dt)<=0){tfRecT=rand(45,75);const h=hgOf();if(h.n.my>tfCap("my"))tfMenN("my",-1);for(const f of ["hg","mayor","ic"]){const c=tfCap(f);if(h.n[f]>c)tfMenN(f,-1);else if(h.n[f]<c&&Math.random()<.45+.02*(f==="mayor"?8:tfLv(TF[f].top))){tfMenN(f,1);tfRecruitShow(f);}}}
  if((tfMenT-=dt)>0)return;tfMenT=5;
  for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e._tf&&!e._foe&&!isThrall(e)&&(dist(e,player)>1500||hgOf().o[e._tz]!==e._tf)&&!inView(e.x,e.y,80))enemies.splice(i,1);}
- if(inInterior||inStation||player.dead||sera.s===2)return;const z=turfAt(player.x,player.y);if(z<0)return;const f=hgOf().o[z];if(f==="my")return;
- const n=tfMen().filter(e=>dist(e,player)<1500).length,m=hgOf().n[f]>=28?3:hgOf().n[f]>=14?2:1;if(n>=m)return;const p=gangSpot(player.x,player.y,560,860);if(!p)return;
+ if(inInterior||inStation||player.dead||sera.s===2)return;const z=turfAt(player.x,player.y);if(z<0)return;const f=hgOf().o[z];
+ const n=tfMen().filter(e=>dist(e,player)<1500).length,N=hgOf().n[f],m=f==="my"?crewOut():N>=28?3:N>=14?2:1;if(n>=m)return;const p=gangSpot(player.x,player.y,560,860);if(!p)return;
  const e=turfMan(f,n%2,p.x,p.y);e._tf=f;e._tz=z;e.homeX=e.wx=p.x;e.homeY=e.wy=p.y;collide(e,14);enemies.push(e);}
 function tfRecruitShow(f){ /* 곁에 있으면 영입하는 모습이 보인다 */
  const b=(f==="mayor"?[getMayor()]:[guardOut(TF[f].top),gangOut(TF[f].top)]).concat(tfMen(f)).find(e=>e&&!e.dead&&!e._foe&&!e.aggro&&dist(e,player)<700);if(!b||inInterior||inStation)return;
  const c=citizens.filter(c=>!c.dead&&!c.npcId&&!c.fightWith&&!(c.panic>0)&&!isThrall(c)&&dist(c,b)<520).sort((p,q)=>dist(p,b)-dist(q,b))[0];
  floater(b.x,b.y-116,f==="mayor"?"시청에서 일해 보겠나?":f==="hg"?"우리 식구가 되겠나?":"나랑 같이 돈 벌어 볼래?","#ffe9a8");if(c)setTimeout(()=>{if(!c.dead)floater(c.x,c.y-96,pick(["네, 하겠습니다!","오늘부터 식구입니다!","받아 주셔서 고맙습니다"]),"#fff");},1100);
  setTimeout(()=>{if(!b.dead)floater(b.x,b.y-116,"➕ "+TF[f].n+" 식구 "+hgOf().n[f]+"명","#a7f3c9");},2300);}
-function manTalk(e){storyDlg({sprite:e.sprite,name:e.title,sub:TF[e._tf].n+" 식구 · 전투등급 2/7",lines:[pick({hg:["얼마 전에 식구가 됐습니다. 아직 배우는 중이에요.","이 구역은 저희가 맡고 있습니다. 불편한 일 있으면 말씀하세요."],mayor:["시장님이 일자리를 주셨어요. 이 거리만 지키면 됩니다.","세금은 제때 내셨죠? 그냥 여쭤 보는 겁니다."],ic:["형님이 밥은 꼭 챙겨 주셔. 그래서 들어왔어.","여기 우리 구역인 거 알지? 조용히 지나가."]}[e._tf])],btns:[{t:"대화 끝내기",fn:closePanel}]});}
-function manRage(e,foe){tfMen(e._tf).forEach(o=>{if(dist(o,e)<520)o._foe=foe;});floater(e.x,e.y-112,"식구를 건드려?","#ffb3b3");}
+function manTalk(e){storyDlg({sprite:e.sprite,name:e.title,sub:(isCrew(e)?"나와 함께하는":TF[e._tf].n)+" 식구 · 전투등급 2/7",lines:[pick({my:["오늘 구역은 조용합니다. 걱정 마세요.","월급 받은 만큼은 지킵니다!","수상한 사람이 보이면 바로 막겠습니다."],hg:["얼마 전에 식구가 됐습니다. 아직 배우는 중이에요.","이 구역은 저희가 맡고 있습니다. 불편한 일 있으면 말씀하세요."],mayor:["시장님이 일자리를 주셨어요. 이 거리만 지키면 됩니다.","세금은 제때 내셨죠? 그냥 여쭤 보는 겁니다."],ic:["형님이 밥은 꼭 챙겨 주셔. 그래서 들어왔어.","여기 우리 구역인 거 알지? 조용히 지나가."]}[e._tf])],btns:[{t:"대화 끝내기",fn:closePanel}]});}
+function manRage(e,foe){if(isCrew(e)&&foe===player)return;tfMen(e._tf).forEach(o=>{if(dist(o,e)<520)o._foe=foe;});floater(e.x,e.y-112,"식구를 건드려?","#ffb3b3");}
 function updateMan(e,d,t,dt,finish){
+ if(isCrew(e)&&(e._ct=(e._ct||0)-dt)<=0){e._ct=.5;const o=crewFoe(e);if(o!==e._foe)e._foe=o;
+  if(o){const q=dist(e,o),mv=e._wq?Math.hypot(e.x-e._wq.x,e.y-e._wq.y):99;e._wq={x:e.x,y:e.y};if(mv<10&&q>75){e._sd=.8;e._dash=0;e._sk=-(e._sk||1);}}}
  let f=e._foe;e.aggro=f===player;e._blCd=Math.max(0,(e._blCd||0)-dt);
  if(f&&(f.dead||f===player&&(player.jailed||stealthT>0)||dist(e,f)>850)){e._foe=f=null;e.aggro=false;}
  if(f){fightMove(e,f,t,dt,finish);return;}
@@ -10309,9 +10320,9 @@ function warSpawn(){
  const N=hgOf().n[f]>=26?4:3;for(let i=0;i<N;i++){const id=l[i],x=clamp(p.x+(i-1)*62,110,W-110),y=clamp(p.y+(i===1?16:0),150,H-150);
   if(id){const o=gangOut(id)||guardOut(id);if(o)enemies.splice(enemies.indexOf(o),1);}
   const e=id?GANG[id]?makeGang(id,x,y):makeGuard(id,x,y):turfMan(f,i%2,x,y);collide(e,14);e._tw=f;e._cl="war";e._foe=player;enemies.push(e);if(i===1)floater(e.x,e.y-112,pick(["이 구역, 오늘부터 우리 거다","주인 나와라"]),"#ffb3b3");}
- war.on=true;war.t=150;toast("⚔ <b>"+tfTxt(f)+" 쪽 사람들이 왔다!</b><br>"+N+"명을 모두 물리치면 구역을 지킨다",3400);beep(98,.35,"sawtooth",.05);updateHUD();}
+ war.on=true;war.t=150;crewCome();toast("⚔ <b>"+tfTxt(f)+" 쪽 사람들이 왔다!</b><br>"+N+"명을 모두 물리치면 구역을 지킨다",3400);beep(98,.35,"sawtooth",.05);updateHUD();}
 function turfDown(e){if(e.sub&&TF[e._tw]&&!e.gone)tfMenN(e._tw,-1);e._tw&&setTimeout(()=>{if(war&&war.on&&!warFoes().length){const i=war.z,f=war.f;war=null;tfExp(f,20);player.money+=3e6;gainExp(80);sCoin();toast("🛡 <b>"+GANG_ZONES[i][0]+" 구역을 지켰다!</b><br>상인들의 사례금 <b>+"+wonKo(3e6)+"</b>",3400);saveGame(true);}updateHUD();},60);}
-function warLose(){const {z,f}=war;turfClear();turfSet(z,f);tfExp(f,25);toast("🏴 <b>"+GANG_ZONES[z][0]+" 구역을 빼앗겼다!</b><br>"+tfTxt(f)+" 쪽이 세금 권한을 가져갔다. "+TF[f].who+"을(를) 쓰러뜨리면 되찾는다",3400);saveGame(true);}
+function warLose(){const {z,f}=war;turfClear();tfMenN("my",-2);turfSet(z,f);tfExp(f,25);toast("🏴 <b>"+GANG_ZONES[z][0]+" 구역을 빼앗겼다!</b><br>"+tfTxt(f)+" 쪽이 세금 권한을 가져갔다. "+TF[f].who+"을(를) 쓰러뜨리면 되찾는다",3400);saveGame(true);}
 const turfBusy=()=>mode!=="play"||player.jailed||player.prison||trial||sera.s===2||stBusy()||dgame||race||introOpen();
 function warStart(){ /* 세 세력 가운데 하나가 남의 구역을 노린다 */
  const h=hgOf(),L=[];for(const f of ["hg","mayor","ic"])h.o.forEach((o,i)=>{if(o===f||o!=="my"&&i===TF[o].hq||o==="my"&&f==="hg"&&story.e2==="gang")return; /* 한강파 식구가 되면 내 구역은 노리지 않는다 */
@@ -10327,16 +10338,18 @@ function tfAwake(dt){const p=inInterior&&interiorReturn?player:player.inCar||pla
 function tickTurf(dt,h){
  if(!tfAwake(dt))return;tickMen(dt);
  if((h.t+=dt)>=GANG_GROW){h.t=0;for(const f of ["hg","mayor","ic"])tfExp(f,8*tfN(f)+6);let v=0;h.o.forEach((o,i)=>{if(o==="my")v+=tfTaxOf(i);});
-  const g=story.e2==="gang"?tfN("hg")*1e6:0;if(v+g){player.money+=v+g;sCoin();toast((v?"⭐ <b>내 구역 "+tfN("my")+"곳 세금</b> +"+wonKo(v):"")+(v&&g?"<br>":"")+(g?"🚩 <b>한강파 구역 배당금</b> +"+wonKo(g)+" ("+tfN("hg")+"곳)":""),3800);updateHUD();}}
+  let w=h.n.my*CREW_PAY;if(w>player.money+v){const n=Math.floor((player.money+v)/CREW_PAY);tfMenN("my",n-h.n.my);w=h.n.my*CREW_PAY;}
+  const g=story.e2==="gang"?tfN("hg")*1e6:0;if(v+g+w){player.money+=v+g-w;if(v+g>w)sCoin();toast((v?"⭐ <b>내 구역 "+tfN("my")+"곳 세금</b> +"+wonKo(v):"")+(w?" · 식구 월급 -"+wonKo(w):"")+(v&&g?"<br>":"")+(g?"🚩 <b>한강파 구역 배당금</b> +"+wonKo(g)+" ("+tfN("hg")+"곳)":""),3800);updateHUD();}}
  if(war){
   if(turfBusy()||h.o[war.z]!=="my"){turfClear();h.wt=rand(90,160);return;}
   const z=GANG_ZONES[war.z],out=!inInterior&&!inStation,q=Math.hypot(player.x-z[1],player.y-z[2]);war.t-=dt;
   if((war.u=(war.u||0)-dt)<=0){war.u=1;updateHUD();
-   if(war.on)warFoes().forEach(e=>{const d=dist(e,player);if(e.stunT>0||e.charmedT>0)return;if(d<900&&stealthT<=0&&out)e._foe=player;
+   if(war.on&&out&&(war.cr=(war.cr||0)+1)%8===0)crewCome(); /* 쓰러진 자리는 남은 식구가 채운다 */
+   if(war.on)warFoes().forEach(e=>{const d=dist(e,player);if(e.stunT>0||e.charmedT>0)return;if(d<900&&stealthT<=0&&out){let b=player,bd=d-40;for(const o of tfMen("my")){const q=dist(o,e);if(q<bd&&q<260){b=o;bd=q;}}e._foe=b;e._foeT=0;}
     const mv=e._wq?Math.hypot(e.x-e._wq.x,e.y-e._wq.y):99;if(d<(e._wb===undefined?1e9:e._wb)-40){e._wb=d;e._ws2=0;}else e._ws2=d>170?(e._ws2||0)+1:0;if(mv<20&&d>75&&d<700){e._sd=.8;e._dash=0;e._sk=-(e._sk||(Math.random()<.5?1:-1));}e._wq={x:e.x,y:e.y}; /* 건물에 걸리면 길이 트인 곳으로 돌아 나온다 */
     if((e._ws2>=4||d>760&&!inView(e.x,e.y,80))&&out&&q<1200){const p=warWay();if(p){e.x=p.x+rand(-24,24);e.y=p.y;collide(e,14);e.vx=e.vy=0;e._ws2=0;e._wq=null;e._wb=undefined;}}});}
   if(!war.on){if(out&&q<760&&!player.inCar&&!ride)warSpawn();
-   if(war&&!war.on&&war.t<=0){const lose=Math.random()<clamp(.65+.03*(tfStr(war.f)-tfStr("my")),.4,.85);if(lose)warLose();else{const i=war.z;tfExp(war.f,15);war=null;toast("🛡 <b>"+GANG_ZONES[i][0]+"</b> 상인들이 힘을 모아 막아 냈다. 이번에는 지켰다",3200);updateHUD();}h.wt=rand(170,280);}
+   if(war&&!war.on&&war.t<=0){const lose=Math.random()<clamp(clamp(.65+.03*(tfStr(war.f)-tfStr("my")),.4,.85)-.015*hgOf().n.my,.1,.85);if(lose)warLose();else{const i=war.z;tfExp(war.f,15);war=null;toast("🛡 <b>"+GANG_ZONES[i][0]+"</b> 상인들이 힘을 모아 막아 냈다. 이번에는 지켰다",3200);updateHUD();}h.wt=rand(170,280);}
    return;}
   if(!warFoes().length&&war.t<145)turfDown({_tw:1});
   if(war&&(q>1700||war.t<=0))warLose();
@@ -10366,12 +10379,14 @@ function openTurf(){
  const h=hgOf(),m=getMayor(),lead={mayor:"서울시장 "+(m?"Lv."+m.rivalLv:"자리 비움"),hg:"보스 Lv."+tfLv("hg-boss")+" · 행동대장 Lv."+tfLv("hg-ace"),ic:"보스 Lv."+tfLv("ic-boss"),my:"Lv."+player.level};
  const dot=f=>'<i style="display:inline-block;width:12px;height:12px;background:'+TF[f].col+';border:2px solid #1a1424;margin-right:7px;vertical-align:-1px"></i>',mine=tfN("my"),sum=h.o.reduce((a,o,i)=>a+(o==="my"?tfTaxOf(i):0),0);
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏴 세력 구역</h2><div class="sk">구역의 주인이 8분마다 세금을 걷는다. 세력들은 서로 싸우며 자라고, 이긴 쪽이 구역을 가져간다. <b>우두머리를 쓰러뜨리면 구역이 내 것이 되고, 내가 쓰러지면 나를 쓰러뜨린 세력이 가져간다.</b> 우두머리는 영입으로 식구를 늘리고, 구역이 많을수록 더 많이 데리고 있을 수 있다. 얼굴은 직접 이야기하거나 싸워 본 사람만 보인다.</div><canvas id="tfMap" width="304" height="248" aria-label="구역 지도" style="display:block;width:100%;max-width:420px;margin:6px auto;border:2px solid #6b4a2f;image-rendering:pixelated"></canvas>'+
-  '<div class="sk">'+["my","mayor","hg","ic"].map(f=>'<div style="display:flex;align-items:center;gap:10px;padding:5px 0">'+tfFace(f,72)+'<span style="flex:1">'+dot(f)+"<b>"+TF[f].n+"</b><br><b style='color:#ffe9a8'>"+escHtml(tfBoss(f).n)+"</b> · "+tfBoss(f).t+"<br><small>"+lead[f]+" · "+tfBoss(f).at+(f==="my"?"":"<br>식구 <b style='color:#ffe9a8'>"+h.n[f]+"</b> / 최대 "+tfCap(f)+"명")+'</small></span><b style="white-space:nowrap">'+tfN(f)+'곳</b></div>').join("")+'</div>'+
+  '<div class="sk">'+["my","mayor","hg","ic"].map(f=>'<div style="display:flex;align-items:center;gap:10px;padding:5px 0">'+tfFace(f,72)+'<span style="flex:1">'+dot(f)+"<b>"+TF[f].n+"</b><br><b style='color:#ffe9a8'>"+escHtml(tfBoss(f).n)+"</b> · "+tfBoss(f).t+"<br><small>"+lead[f]+" · "+tfBoss(f).at+("<br>식구 <b style='color:#ffe9a8'>"+h.n[f]+"</b> / 최대 "+tfCap(f)+"명")+'</small></span><b style="white-space:nowrap">'+tfN(f)+'곳</b></div>').join("")+'</div>'+
   (mine?'<div class="sk"><b>내 구역 세율</b> · 8분마다 <b style="color:#4ade80">'+wonKo(sum)+'</b><br>높이면 많이 걷지만 습격이 잦아진다</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:5px 0 9px">'+TF_RATE.map((q,i)=>'<button class="dBtn'+(h.rt===i?" gold":"")+'" data-tr="'+i+'" style="margin:0;padding:9px 4px;text-align:center">'+q[0]+'</button>').join("")+'</div>':"")+
+  '<div class="sk"><b>내 식구 고용</b> · '+(mine?'한 명 '+wonKo(CREW_FEE)+', 8분마다 월급 '+wonKo(CREW_PAY)+'<br>내 구역을 돌아보고, 습격이 오면 함께 싸운다. 내가 못 가도 막아 낼 가능성이 커진다</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:5px 0 9px">'+[1,5].map(k=>{const n=Math.min(k,tfCap("my")-h.n.my),full=n<=0,no=full||k>1&&n<k||player.money<k*CREW_FEE;return'<button class="dBtn gold" data-hire="'+k+'"'+(no?" disabled":"")+' style="margin:0;padding:9px 4px;text-align:center">🤝 '+k+'명 고용<br><small>'+(full||k>1&&n<k?"최대 인원":player.money<k*CREW_FEE?"돈 부족":wonKo(k*CREW_FEE))+'</small></button>';}).join("")+'</div>':'내 구역이 생기면 돈을 내고 식구를 고용할 수 있다</div>')+
   '<div class="dgrid">'+GANG_ZONES.map((z,i)=>{const o=h.o[i],w=war&&war.z===i;return'<div class="dcell got" style="text-align:left;padding:9px 11px">'+dot(o)+'<b>'+z[0]+'</b><div class="sk">'+(o==="my"?"내 구역":TF[o].n)+(i===TF[o].hq?" · 본거지":"")+'<div style="display:flex;align-items:center;gap:7px;margin:4px 0">'+tfFace(o,58)+'<span style="line-height:1.35">'+(o==="my"?"":"우두머리<br>")+"<b>"+escHtml(tfBoss(o).n)+"</b><br>Lv."+tfBoss(o).lv+'</span></div>세금 '+wonKo(tfTaxOf(i))+(w?'<br><b style="color:#ff8fa3">습격받는 중</b>':"")+'</div></div>';}).join("")+'</div>'+
   '<div class="sk" style="margin-top:8px">우두머리를 찾아가기</div>'+["mayor","hg","ic"].map(f=>'<button class="dBtn" data-tg="'+f+'">🧭 '+(f==="mayor"?"서울시장":f==="hg"?"한강파 보스":"흑조파 보스")+'</button>').join("")+
   '<div class="sk">내 가게가 내 구역에 있으면 매출이 10% 오르고, 다른 세력의 구역에 있으면 세금으로 10%를 낸다.</div>');
  $("uiClose").onclick=closePanel;drawTurf($("tfMap"));const T=$("uiCard");
+ T.querySelectorAll("[data-hire]").forEach(b=>b.onclick=()=>{crewHire(+b.dataset.hire);const t=T.scrollTop;openTurf();T.scrollTop=t;});
  T.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{h.rt=+b.dataset.tr;saveGame(false);const t=T.scrollTop;openTurf();T.scrollTop=t;});
  T.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const f=b.dataset.tg,id=f==="hg"?"hg-boss":"ic-boss";
   if(f==="mayor"?!m:gangRest(id)){toast("지금은 쉬고 있다. 조금 뒤에 다시 찾자",3000);return;}
@@ -10605,9 +10620,10 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=true; /* 공개용(castle/)에서는 false */
-const NOTICE={id:"1227m",title:"세력 구역 싸움",items:[
+const NOTICE={id:"1227n",title:"세력 구역 싸움과 내 식구",items:[
  ["#","✨ 새로 생긴 것"],
  ["🏴 세력 구역 싸움","서울 여덟 구역에 주인이 있다. 서울시장, 한강파, 흑조파가 서로 싸우며 자란다. <b>우두머리를 쓰러뜨리면 구역이 내 것</b>이 되어 8분마다 세금을 받고 세율을 정한다. <b>내가 쓰러지면 나를 쓰러뜨린 세력이 가져간다.</b> 메뉴 <b>세력</b>에서 본다."],
+ ["🙋 내 식구 고용","내 구역이 생기면 메뉴 <b>세력</b>에서 식구를 고용한다. 구역을 돌아보고 습격이 오면 함께 싸운다. 한 명에 1,000만 원, 월급은 8분마다 20만 원이다."],
  ["🤝 영입","우두머리들이 사람을 영입해 식구를 늘린다. 식구가 많으면 구역 싸움에 강해진다. 구역이 늘면 최대 인원도 는다."],
  ["🏛 자리를 지키는 우두머리","시장은 <b>서울시청</b>, 한강파 보스는 <b>한강물산</b>, 흑조파 보스는 <b>서울역</b> 앞에 있다. 이야기하거나 싸워 보면 세력 창에 얼굴이 나온다. 만나기 전에는 <b>???</b>로 보인다."],
  ["👑 뒤로 갈수록 강한 보스","서울시장이 더 튼튼해졌고, <b>시즌 2와 시즌 3의 보스는 시장보다 더 강하다.</b> 연속 돌진, 그림자 이동, 집중 포격 같은 특수 공격을 쓴다. 바닥의 <b>붉은 원</b>을 피하자. 체력이 절반 아래로 떨어지면 더 거칠어진다."],
@@ -11770,7 +11786,7 @@ function hurtPlayer(dmg,fromAngle,src){
    burst(player.x,player.y-30,"#7dd3fc",10,160);
    floater(player.x,player.y-92,"🛡️ 막았다! (남은 보호막 "+Math.round(shieldHp)+")","#7dd3fc");
    if(dmg<=0){updateHUD();return;}}
- {const f=turfOf(src);if(f){tfHit={f,t:timeNow};tfMeetE(src);}}
+ {const f=turfOf(src);if(f&&f!=="my"){tfHit={f,t:timeNow,e:src};tfMeetE(src);}}
  const def=outfitStats().def+petB("def");
  player.hp-=Math.max(1,dmg*0.65*(1-def/(def+120))*(demonForm?0.6:1)*(wrathT>0?0.7:1)); /* 현현 중엔 본체라 단단하다 */player.hurtT=0.35;shake=Math.max(shake,4);sHurt(); /* 난이도 완화+옷 방어 */
  {const near=nearestEnemy(420);if(near)petSetTarget(near);} /* 공격당하면 도베르만이 같이 문다 */
@@ -11832,7 +11848,7 @@ function witnessThanks(x,y,kind){
 function damageEntity(e,dmg,ang,kind,byPlayer,src){
  if(angelAtk&&!isEvil(e))return; /* 천사의 공격은 악인만 맞는다 */
 if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다치지 않는다 */
- if(byPlayer===undefined)byPlayer=true; /* NPC 차가 친 건 플레이어 범죄가 아니다 */
+ if(byPlayer===undefined)byPlayer=true;if(isCrew(e)&&(byPlayer||src===player||isThrall(src)||isCrew(src)))return; /* 내 식구는 내 공격에 다치지 않는다 */ /* NPC 차가 친 건 플레이어 범죄가 아니다 */
  if(e._st&&e._st!=="foe"&&(byPlayer||src===player||isThrall(src)||e._st!=="ally"))return; /* 이야기 속 사람과 우리 편은 다치게 하지 않는다 */
  if(byPlayer&&isThrall(e))return; /* 내 공격·스킬은 수하를 다치게 하지 않는다 */
  if(isThrall(src))dmg*=2;
@@ -12925,7 +12941,7 @@ function verdictFind(q,age){
  const m=q.match(/\d+/);if(m){age=age||+m[0];q=q.replace(/[(]?\s*\d+\s*(세|살)?\s*[)]?/g,"");} /* "김지안 34"처럼 한 칸에 적어도 된다 */
  q=q.replace(/\s+/g,"").replace(/^(판사|검사|변호사|서울시장|경찰청장|강력계형사|기동대장|특공대장|특공대원)|(할머니|씨|님)$/g,"");if(!q)return null;
  if(q==="강태호"){const c=chiefTarget();return c&&(!age||ageOf(c)===age)?c:null;}
- return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"&&!calmId(e.npcId)&&(!e._st||e._st==="foe")))
+ return citizens.concat(police,enemies.filter(e=>e.kind==="contractor"||e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"||e.sub==="gang"||e.sub==="guard"&&!isCrew(e)&&!calmId(e.npcId)&&(!e._st||e._st==="foe")))
   .filter(e=>!e.dead&&!isThrall(e)&&realName(e)===q&&(!age||ageOf(e)===age)).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;}
 function verdictKnown(){return citizens.concat(police,enemies,chiefTarget()||[]).filter(e=>!e.dead&&!isThrall(e)&&!e.mtype?.animal&&nameKnown(e)).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,12);}
 function openVerdict(skill){
@@ -13318,7 +13334,7 @@ function koAttack(){
  if(mode!=="play"||player.dead||player.jailed||player.inCar||ride||koCool>0||atkCool>0)return;
  if(player.pose){standUp();return;}
  const aim=aimTarget(),P=aim.mouse?aim:player;let best=null,bd=1e9,kind="";
- for(const [l,k] of koLists())for(const e of l){if(e.dead||e.caught||e.zkid||isThrall(e)||e.charmedT>0||koOn(e)||dist(e,player)>KO_REACH)continue;if(k==="enemy"&&(e.sub==="pigeon"||e.kind==="possessed"&&!e.revealed))continue;
+ for(const [l,k] of koLists())for(const e of l){if(e.dead||e.caught||e.zkid||isCrew(e)||isThrall(e)||e.charmedT>0||koOn(e)||dist(e,player)>KO_REACH)continue;if(k==="enemy"&&(e.sub==="pigeon"||e.kind==="possessed"&&!e.revealed))continue;
   const d=Math.hypot(e.x-P.x,e.y-(aim.mouse?28:0)-P.y);if(d<bd){bd=d;best=e;kind=k;}}
  if(!best){koCool=.4;toast("🤫 가까이 다가가야 기절시킬 수 있다",1800);return;}
  const ang=Math.atan2(best.y-player.y,best.x-player.x);player.face=ang;player.combo=0;player.atkKind="fist";const _P=atkP();
@@ -13389,7 +13405,7 @@ function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
  /* 몬스터를 노린 공격은 몬스터에게만 닿는다. 옆에 붙어 있던 시민·경찰이
     같이 맞아 폭행·살인으로 신고되는 일이 없게 한다 (몬스터 처치는 범죄가 아니다).
     몬스터가 없을 때 사람을 때리는 건 지금처럼 범죄다. */
- let enemyHits=enemies.filter(e=>!e.dead&&!(e.flyH>50)&&inArc(e));if(enemyHits.some(e=>!birdCalm(e)))enemyHits=enemyHits.filter(e=>!birdCalm(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
+ let enemyHits=enemies.filter(e=>!e.dead&&!isCrew(e)&&!(e.flyH>50)&&inArc(e));if(enemyHits.some(e=>!birdCalm(e)))enemyHits=enemyHits.filter(e=>!birdCalm(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
  const hitMonster=enemyHits.length>0;
  if(enemyHits.length)petSetTarget(enemyHits[0]);
  else if(_aim.enemy)petSetTarget(_aim.enemy);
@@ -13650,7 +13666,7 @@ function thrallTalk(e,txt){return isThrall(e)?pick(["👑 끝까지 따르겠습
 function thrallCandidate(x,y,r){ /* 동그라미 중심에서 가장 가까운 한 명. 악마 계약자는 제외 */
  let best=null,bd=r;
  [citizens,police,enemies].forEach(list=>list.forEach(e=>{
-   if(e.dead||e._st||calmId(e.npcId)||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
+   if(e.dead||e._st||isCrew(e)||calmId(e.npcId)||isThrall(e)||e.kind==="contractor"||e.rival||(e.boss&&e.hp>e.maxhp*.3)||(e.sub==="gang"||e.sub==="guard")&&(gangHasMeph(e)||e.tier>4&&e.hp>e.maxhp*.3))return;
    const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e;}}));
  return best;}
 function uniqueCastFail(d){ /* 고유 스킬을 지금 쓸 수 없는 이유 (쓸 수 있으면 빈 글자) */
@@ -13825,7 +13841,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
  const lists=opts.enemiesOnly?[[enemies,null]]
    :[[enemies,null],[citizens,"citizen"],[police,"police"]];
  for(const [list,kind] of lists)
-  list.filter(e=>!e.dead&&!isThrall(e)&&(!angelAtk||isEvil(e))&&Math.hypot(e.x-cx,e.y-cy)<radius).forEach(e=>{
+  list.filter(e=>!e.dead&&!isThrall(e)&&!isCrew(e)&&(!angelAtk||isEvil(e))&&Math.hypot(e.x-cx,e.y-cy)<radius).forEach(e=>{
    hit++;if(opts.stun)e.stunT=Math.max(e.stunT||0,opts.stun);
    if(opts.slow)e.slowT=Math.max(e.slowT||0,opts.slow);
    if(opts.poison){e.poisonT=Math.max(e.poisonT||0,opts.poison);e.poisonDps=Math.max(e.poisonDps||0,dmg*0.22);}
@@ -15477,7 +15493,7 @@ let angelAtk=false;
    사탄의 지옥불: 세지 않지만 빨리 번진다. 땅을 타고 퍼지고 옆 사람과 옆 건물로 옮겨붙는다. 비를 맞으면 금방 꺼진다 */
 const LUC_FIRE=30,LUC_BURN=.005,SAT_FIRE=9,SAT_BURN=.01,SAT_GEN=4,FIRE_CAP=48;
 let flameK=null,groundFire=[]; /* flameK: 지금 들어가는 공격에 붙은 불 */
-const canBurn=e=>!e.dead&&!isThrall(e)&&!(e._st&&e._st!=="foe")&&!calmId(e.npcId);
+const canBurn=e=>!e.dead&&!isCrew(e)&&!isThrall(e)&&!(e._st&&e._st!=="foe")&&!calmId(e.npcId);
 const flameLists=()=>inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[enemies,null],[citizens,"citizen"],[police,"police"]];
 function setFlame(e,k,gen){
  if(!e||!canBurn(e))return false;const f=e.flame;
@@ -17150,6 +17166,7 @@ function update(dt){
  enemies.forEach(e=>{if(e.dead||thrallWalkOff(e,dt))return;if(!e.rival&&!e.aggro&&!(e.charmedT>0)&&dist(e,player)>1350&&!(e._enemyOfPlayer&&timeNow-(e._lastHitT||-99)<4)){e.vx=e.vy=0;return;}
    e.hurtT=Math.max(0,e.hurtT-dt);e.cool-=dt;e.attackT=Math.max(0,e.attackT-dt);
    e.stunT=Math.max(0,(e.stunT||0)-dt);e.slowT=Math.max(0,(e.slowT||0)-dt);
+   if(isCrew(e))e.charmedT=e.fearT=e.poisonT=e.slowT=e.stunT=0; /* 내 식구에게는 내 스킬의 매혹·공포·독·기절이 남지 않는다 */
    e.charmedT=Math.max(0,(e.charmedT||0)-dt);e.fearT=Math.max(0,(e.fearT||0)-dt);
    if(e.poisonT>0){e.poisonT-=dt;e._poisonTick=(e._poisonTick||0)+dt;
      if(e._poisonTick>0.5){e._poisonTick=0;damageEntity(e,(e.poisonDps||6)*0.5,0,e.kind,false);if(e.dead)return;}}
@@ -19788,6 +19805,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"내 식구 고용",items:["내 구역이 생기면 메뉴 세력에서 식구를 고용한다. 한 명에 1,000만 원이고 8분마다 월급 20만 원을 준다.","식구는 내 구역을 돌아보고, 습격이 오면 달려와 함께 싸운다. 쓰러지면 남은 식구가 이어서 온다. 내 구역에서 나를 때린 세력에게도 맞선다. 내가 못 가도 막아 낼 가능성이 커진다.","최대 인원은 5명에 구역마다 5명씩 더한 만큼이고 40명을 넘지 못한다. 내 주먹, 스킬, 불, 정신지배는 식구에게 닿지 않지만, 싸우다 쓰러지면 줄어든다."]},
  {date:"2026-12-27",title:"세력 구역 싸움",items:["서울 여덟 구역에 주인이 생겼다. 서울시장, 한강파, 흑조파가 서로 싸우고, 이긴 쪽이 구역을 가져가 세금을 걷는다.","시장, 한강파 보스와 행동대장, 흑조파 보스 장천이 싸우고 세금을 걷으며 레벨이 오른다. 부하들도 함께 강해진다. 내가 노는 동안에만 자라고, 게임을 끄거나 자리를 비우면 멈춘다.","우두머리가 영입으로 식구를 늘린다. 최대 인원은 10명에 구역마다 5명씩 더한 만큼이고, 아무리 커도 40명이다. 식구가 많을수록 구역 싸움에 강하고, 쓰러뜨리면 줄어든다.","우두머리를 쓰러뜨리면 그 세력의 구역 하나가 내 것이 된다. 8분마다 세금을 받고 세율을 정한다.","내 구역은 습격을 받는다. 가서 막으면 지키고, 내가 쓰러지면 나를 쓰러뜨린 세력이 권한을 가져간다.","메뉴에 세력이 생겼다. 구역 지도와 구역마다 지금 우두머리의 얼굴, 이름, 레벨을 본다. 얼굴은 직접 이야기하거나 싸워 본 사람만 보인다.","우두머리는 돌아다니지 않고 자기 건물 앞을 지킨다. 시장은 서울시청, 한강파 보스는 한강물산, 흑조파 보스는 서울역이다. 시장에게 말을 걸 수 있다."]},
  {date:"2026-12-27",title:"현관을 비켜 주는 펫",items:["펫이 현관과 엘리베이터 앞에 몰리지 않는다. 내가 문 앞에 서면 안쪽에서 기다린다.","문 앞에서는 문 열기가 늘 먼저 잡힌다. 골든캐슬의 사장 업무 자리도 문 앞에서 안쪽으로 옮겼다."]},
  {date:"2026-12-27",title:"악마·천사 숨기기",items:["오른쪽 위 시계 상자 옆의 작은 버튼으로 곁에 있는 악마나 천사를 숨기고 다시 보이게 할 수 있다. 숨겨도 스킬은 그대로 쓴다."]},
@@ -25886,7 +25904,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-135";
+const BUILD="20261227-136";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
