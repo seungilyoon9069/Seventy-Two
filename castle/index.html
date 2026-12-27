@@ -10256,7 +10256,9 @@ var TM={
  kite:{on:1,one:1,n:"용병 솔개",gr:"상급",gun:1,gx:1.9,fee:1.5e8,pay:1.2e6,hp:2.1,dm:2.9,sp:1.35,w:3.2,s:"m-kite",d:"발 빠른 권총 명사수"},
  peacock:{on:1,one:1,n:"용병 공작",gr:"상급",fee:1.6e8,pay:1.3e6,hp:2.2,dm:3.1,sp:1.5,w:3.3,s:"m-peacock",d:"가장 빠르다. 단검으로 순식간에 파고든다"},
  eagle:{on:1,one:1,n:"용병 독수리",gr:"상급",gun:1,gx:1.9,fee:1.8e8,pay:1.5e6,hp:3,dm:3.1,sp:1.1,w:3.6,s:"m-eagle",d:"가장 튼튼하다. 물러서지 않고 총을 쏜다"},
- hawk:{on:1,one:1,n:"용병 매",gr:"상급",fee:2e8,pay:1.6e6,hp:2.6,dm:3.7,sp:1.35,w:3.9,s:"m-hawk",d:"긴 칼 한 자루. 용병 가운데 가장 세다"},
+ hawk:{on:1,one:1,n:"용병 매",gr:"상급",fee:2e8,pay:1.6e6,hp:2.6,dm:3.7,sp:1.35,w:3.9,s:"m-hawk",d:"긴 칼 한 자루. 상급 가운데 가장 세다"},
+ turna:{on:1,one:1,n:"바예지드 투르나",gr:"최상급",gun:1,gx:.8,rf:1,fee:4.5e8,pay:2.8e6,hp:3.6,dm:4.6,sp:1.45,w:4.8,s:"m-turna",d:"바예지드 용병단. 은빛 머리의 빠른 명사수. 세 발씩 끊어 쏜다"},
+ sahin:{on:1,one:1,n:"바예지드 샤힌",gr:"최상급",gun:1,gx:.8,rf:1,fee:5e8,pay:3e6,hp:4.3,dm:5,sp:1.3,w:5.2,s:"m-sahin",d:"바예지드 용병단의 대장. 모든 용병 가운데 가장 세다"},
  hit:{n:"청부업자",fee:5e7,pay:0,hp:.9,dm:2.5,sp:1.25,w:2,s:"con1",d:"가장 세게 때린다. 월급은 없지만 처음에 많이 든다"},
  jiwoo:{nm:"지우",n:"명동 화장품 가게 직원",q:1,pay:1e5,hp:1.1,dm:1,sp:1.1,w:1.2,s:"cit0",d:"맡은 구역의 세금 +20%"},
  dohyun:{nm:"도현",n:"종로 직장인",q:1,pay:1e5,hp:1.1,dm:1,sp:1.05,w:1.2,s:"cit1",d:"습격을 미리 알아내 막을 시간 +30초"},
@@ -10264,7 +10266,7 @@ var TM={
  harin:{nm:"하린",n:"동대문 배달 라이더",b:1,pay:0,hp:1.5,dm:1.5,sp:1.6,w:2,s:"cit7",d:"습격이 오면 가장 빨리 달려온다"},
  minjun:{nm:"민준",n:"광화문광장 러너",b:1,pay:0,hp:1.4,dm:2.1,sp:1.4,w:2,s:"cit6",d:"빠르게 치고 빠지며 세게 때린다"},
  yuna:{nm:"유나",n:"대학로 연극배우",b:1,pay:0,hp:2.6,dm:1.1,sp:1.15,w:2,s:"cit3",d:"적의 눈길을 끌어 대신 맞아 준다"}};
-var TM_HIRE=["staff","guard","merc","swallow","owl","falcon","heron","crow","kite","peacock","eagle","hawk","hit"].filter(k=>TM[k].on),TM_NAMED=["jiwoo","dohyun","youngsoo","harin","minjun","yuna"],isCrew=e=>!!e&&e._tf==="my";
+var TM_HIRE=["staff","guard","merc","swallow","owl","falcon","heron","crow","kite","peacock","eagle","hawk","turna","sahin","hit"].filter(k=>TM[k].on),TM_NAMED=["jiwoo","dohyun","youngsoo","harin","minjun","yuna"],isCrew=e=>!!e&&e._tf==="my";
 /* 계약은 두 가지: 죽으면 끝(싸다) · 다시 살아남(여섯 배). u=1이면 다시 살아난다 */
 const TM_UP=6,TM_FOL=4,tmFee=(k,u)=>TM[k].fee*(u?TM_UP:1),tmBack=m=>!!(TM[m.k].nm||m.u),tmName=m=>TM[m.k].nm||TM[m.k].n;
 const crewIn=z=>hgOf().team.filter(m=>m.z===z),crewOk=z=>hgOf().team.filter(m=>(z<0?m.z>=0:m.z===z)&&!(m.r>0)&&!m.f),crewW=z=>Math.min(24,crewOk(z).reduce((a,m)=>a+TM[m.k].w,0));
@@ -10302,7 +10304,7 @@ function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으�
  const h=hgOf();if(tmHas(k))return true;if(h.team.length>=CREW_CAP)return false;h.team.push({k,z:-1,r:0});crewFix(h);tfMenT=0;return true;}
 function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp);
  e.mtype={...e.mtype,name:D.nm||D.n,hp,dmg:e.mtype.dmg*D.dm,speed:e.mtype.speed*D.sp};
- return Object.assign(e,{_tf:"my",_mm:m,title:D.nm||D.n,sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,tier:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
+ return Object.assign(e,{_tf:"my",_mm:m,title:D.nm||D.n,sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,tier:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
 function crewPick(z){const out=tfMen("my").map(e=>e._mm),l=crewOk(z).filter(m=>!out.includes(m)&&!(TM[m.k].nm&&(c=>c&&dist(c,player)<1300)(storyNpc(m.k))));
  return l.sort((a,b)=>TM[b.k].w+(TM[b.k].b?1:0)-TM[a.k].w-(TM[a.k].b?1:0)+(Math.random()-.5)*.9)[0]||null;}
 const tfMen=f=>enemies.filter(e=>e._tf&&!e.dead&&!isThrall(e)&&(!f||e._tf===f));
@@ -10369,6 +10371,7 @@ function tfRecruitShow(f){ /* 곁에 있으면 영입하는 모습이 보인다 
  floater(b.x,b.y-116,f==="mayor"?"시청에서 일해 보겠나?":f==="hg"?"우리 팀에 들어오겠나?":"나랑 같이 돈 벌어 볼래?","#ffe9a8");if(c)setTimeout(()=>{if(!c.dead)floater(c.x,c.y-96,pick(["네, 하겠습니다!","오늘부터 한 팀입니다!","받아 주셔서 고맙습니다"]),"#fff");},1100);
  setTimeout(()=>{if(!b.dead)floater(b.x,b.y-116,"➕ "+TF[f].n+" 팀원 "+hgOf().n[f]+"명","#a7f3c9");},2300);}
 const TM_SAY={staff:["장부는 다 맞춰 놨습니다.","오늘 손님이 많네요. 세금도 잘 걷힙니다."],guard:["이상 없습니다.","문 앞은 제가 지키겠습니다."],merc:["콜사인 참새. 막내지만 총은 똑바로 쏩니다.","작다고 얕보지 마십시오. 참새도 떼로 날면 무섭습니다.","여기는 참새, 이상 없음!"],
+ turna:["…샤힌보다 내가 먼저 쐈어. 매번 그래.","머리 묶는 데 오래 걸려. 싸움은 금방이고.","바예지드는 돈보다 약속을 먼저 지켜."],sahin:["바예지드 용병단이다. 계약은 끝까지 지킨다.","이 흉터? 약속을 지킨 값이지.","투르나가 조용하면 조심해라. 이미 겨누고 있다."],
  kite:["선글라스는 폼이 아니야. 진짜로 눈이 부셔.","총알보다 내가 빠를걸?","끝나면 햄버거 사 줘. 두 개."],peacock:["머리카락 건드리면 화낼 거예요.","예쁘게 끝낼게요. 금방이에요.","베레모는 행운의 물건이에요."],eagle:["내 뒤에 있어. 그게 제일 안전해.","서두르지 마. 하늘은 도망 안 가.","고향에 보내 줄 돈이야. 허투루 안 쏴."],hawk:["…칼을 뽑으면 끝난 거야.","까마귀? 아직 한참 멀었지.","바람 소리를 들어. 그쪽에서 온다."],
  swallow:["빨리 끝내고 딸기 우유 마시러 가요!","제비는 비 오기 전에 제일 낮게 날아요. 저도 그래요.","주먹이 파랗게 빛나는 이유요? 비밀이에요."],owl:["가방에 뭐가 들었냐고? 밥이지.","밤이 더 편해. 눈이 좋거든.","내 뒤에 서 있어. 안 비켜."],falcon:["발이 먼저 나가는 걸 어떡해.","머리 색? 타고난 거야. 진짜로.","높이 뛰는 놈이 이기는 거야."],
  heron:["우아하게 끝낼게요. 한 번이면 돼요.","서두르는 사람은 발이 젖어요.","칼은 조용할수록 좋아요."],crow:["…조용한 게 좋아.","이 칼은 빌린 거야. 돌려줄 사람을 찾고 있어.","까마귀는 은혜를 잊지 않아."],hit:["…이름은 묻지 마.","일이 생기면 불러. 금방 끝내지."],
@@ -10623,7 +10626,7 @@ function fightMove(e,f,t,dt,finish){
   if(!gun&&e._blCd<=0&&fd>140&&fd<430&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=rand(3.2,4.6);e._dash=.55;e._da=ang;floater(e.x,e.y-112,"!","#ff8fa3");beep(240,.12,"square",.04);finish(14);return;}
   if(gun&&e._blCd<=0&&fd>66&&fd<460&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=e._st?rand(1.7,2.5):rand(1.2,1.7);e.attackT=.26;e._shotT=timeNow;e.face=ang;
    for(const o of [-.05,.05])projectiles.push({x:e.x,y:e.y-28,vx:Math.cos(ang+o)*560,vy:Math.sin(ang+o)*560,t:0,maxT:1,dmg:Math.max(5,bite*.45),col:"#ffe9a8",friendly:false,srcEnt:e,_my:isCrew(e)});
-   if(!me)damageEntity(f,t.dmg*(e._gx||1),ang,kind,false,e);if(e._gx)e._blCd*=.8;beep(880,.07,"square",.035);}
+   if(!me)damageEntity(f,t.dmg*(e._gx||1),ang,kind,false,e);if(e._rf){e._bst=(e._bst||0)+1;e._blCd=e._bst%3?.13:rand(.9,1.2);}else if(e._gx)e._blCd*=.8;beep(880,.07,"square",.035);}
   if(gun&&fd<190)steer(e,e.x-(f.x-e.x)*3,e.y-(f.y-e.y)*3,t.speed*.7,dt); /* 물러서며 거리를 벌린다 */
   else if(gun&&fd>=200&&fd<330){e.vx*=.8;e.vy*=.8;}
   else if(fd>50)steer(e,f.x,f.y,t.speed,dt);else{e.vx*=.7;e.vy*=.7;}
@@ -10752,11 +10755,11 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1227u",title:"세력 구역 싸움과 내 팀",items:[
+const NOTICE={id:"1227v",title:"세력 구역 싸움과 내 팀",items:[
  ["#","✨ 새로 생긴 것"],
  ["🏇 서울 경마공원","서울대공원 동물원 오른쪽에 경마장이 문을 열었다. <b>예시장</b>에서 말의 상태를 보고 <b>단승, 연승, 복승</b> 마권을 산다. 배당률은 출발 전까지 계속 바뀌고, 출발하면 화면이 달리는 말들을 따라간다. 지도에서 <b>경마장</b>을 검색하면 된다."],
  ["🏴 세력 구역 싸움","서울 여덟 구역에 주인이 있다. 서울시장, 한강파, 흑조파가 서로 싸우며 자란다. <b>우두머리를 쓰러뜨리면 구역이 내 것</b>이 되어 8분마다 세금을 받고 세율을 정한다. <b>내가 쓰러지면 나를 쓰러뜨린 세력이 가져간다.</b> 메뉴 <b>세력</b>에서 본다."],
- ["👥 내 팀 만들기","<b>죽으면 끝</b>나는 계약은 싸고, <b>다시 살아나는</b> 계약은 비싸다. 용병은 하급 <b>참새</b>, 중급 <b>제비, 부엉이, 황조롱이, 백로, 까마귀</b>, 상급 <b>매, 독수리, 공작, 솔개</b>가 있다. 팀원은 구역을 <b>순찰</b>하거나 나를 <b>따라다닌다</b>. 새로운 팀원은 하나씩 찾아온다."],
+ ["👥 내 팀 만들기","<b>죽으면 끝</b>나는 계약은 싸고, <b>다시 살아나는</b> 계약은 비싸다. 용병은 하급 <b>참새</b>, 중급 <b>제비, 부엉이, 황조롱이, 백로, 까마귀</b>, 상급 <b>매, 독수리, 공작, 솔개</b>, 최상급 바예지드 용병단 <b>샤힌, 투르나</b>가 있다. 팀원은 구역을 <b>순찰</b>하거나 나를 <b>따라다닌다</b>. 새로운 팀원은 하나씩 찾아온다."],
  ["🏪 내 가게 습격","다른 세력의 구역에 산 가게는 습격받을 수 있다. 부서지면 고치는 동안 장사를 못 한다. 달려가 물리치거나 경비원을 두면 된다. 내 구역의 가게는 안전하다."],
  ["🤝 영입","우두머리들이 사람을 영입해 팀원을 늘린다. 팀원이 많으면 구역 싸움에 강해진다. 구역이 늘면 최대 인원도 늘고, 가장 많아도 30명이다."],
  ["🏛 자리를 지키는 우두머리","시장은 <b>서울시청</b>, 한강파 보스는 <b>한강물산</b>, 흑조파 보스는 <b>서울역</b> 앞에 있다. 이야기하거나 싸워 보면 세력 창에 얼굴이 나온다. 만나기 전에는 <b>???</b>로 보인다."],
@@ -22328,7 +22331,7 @@ function zooFed(p){const Z=zooOn(),s=zqNow(),j=Z.job;if(s&&s.k==="feed"&&s.w===Z
 function zqHtml(){const s=zqNow();return'<div class="gradeTitle" style="color:#8fd48a">🦁 동물원 이야기 「우리가 열린 밤」</div><div class="sk" style="text-align:left">'+(s?(zq.s?"진행 "+zq.s+"/"+ZQ.length+" · ":"")+ZOO_INFO[s.w].name+": "+s.t+(s.c?" "+zq.n+"/"+s.c:""):"✅ 끝 — 명예 사육사")+"</div>"+(s?'<button class="dBtn" id="zqGo">🦁 '+ZOO_INFO[s.w].name+'으로 길안내</button>':"");}
 function zqBind(){const b=$("zqGo");if(b)b.onclick=()=>{const s=zqNow();closePanel();if(inInterior||inStation){toast("밖으로 나가서 길안내를 켜자",2600);return;}const B=BUILDINGS.find(q=>q.zoo===s.w);if(B)startAutoNav({x:B.x+B.w/2,y:B.y+B.h+40,label:B.name});};}
 /* ===== 여덟 방향을 따로 그려 준 사람 (가로: 서기, 걷기 둘, 공격 셋 · 세로: 방향) ===== */
-const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M5=()=>({im:null,w:250,h:160,tall:132,base:10,n:3,hit:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M8=()=>({im:null,w:252,h:230,tall:214,base:5,n:3,a8:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),FOLK8={"m-hawk":M8(),"m-peacock":M8(),"m-eagle":M8(),"m-kite":M8(),"m-crow":M5(),"m-swallow":M5(),"m-owl":M5(),"m-falcon":M5(),"m-heron":M5(),jol1:JOL([67,50]),jol2:JOL([145,55]),jol3:JOL([145,55]),jol4:JOL([67,50]),pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},"m-sparrow":{im:null,w:300,h:232,tall:192,base:16,n:3,gun:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
+const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M5=()=>({im:null,w:250,h:160,tall:132,base:10,n:3,hit:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M8=()=>({im:null,w:252,h:230,tall:214,base:5,n:3,a8:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),FOLK8={"m-sahin":{...M8(),w:228,h:227},"m-turna":{...M8(),w:228,h:227},"m-hawk":M8(),"m-peacock":M8(),"m-eagle":M8(),"m-kite":M8(),"m-crow":M5(),"m-swallow":M5(),"m-owl":M5(),"m-falcon":M5(),"m-heron":M5(),jol1:JOL([67,50]),jol2:JOL([145,55]),jol3:JOL([145,55]),jol4:JOL([67,50]),pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},"m-sparrow":{im:null,w:300,h:232,tall:192,base:16,n:3,gun:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
 function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  const F=FOLK8[e.sprite];if(!F.im){F.im=new Image();F.im.src="assets/folk8-"+e.sprite+"-v1.webp";}if(!F.im.complete||!F.im.naturalWidth)return;
  const d=dirFromFace(face),r=F.one?0:F.tip&&e.shot>0?Math.cos(face)<0?8:9:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
@@ -25913,7 +25916,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p124";
+const BUILD="20261227-p125";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
