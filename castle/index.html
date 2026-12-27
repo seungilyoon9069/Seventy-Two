@@ -36,6 +36,14 @@ button{font-family:inherit;cursor:pointer}
 #sentence{position:absolute;top:134px;left:50%;transform:translateX(-50%);z-index:6;display:none;text-align:center;font-size:15px;line-height:1.55;pointer-events:none}
 #sentence b{color:#ffd60a;font-size:21px}
 #mpFill{background:repeating-linear-gradient(90deg,#8b5cf6 0 10px,#7c3aed 10px 20px)}
+/* 악업·선행: 한 줄을 반씩 나눠 쓴다 */
+#karmaBar{display:flex;gap:3px}#karmaBar .bar{flex:1 1 0;min-width:0}
+#kmBad i{background:repeating-linear-gradient(90deg,#8d1026 0 6px,#c2183a 6px 12px)}#kmGood i{background:repeating-linear-gradient(90deg,#a87b1c 0 6px,#d9a92f 6px 12px)}
+#karmaBar .bar.hit{animation:kmHit .45s steps(3)}@keyframes kmHit{0%{box-shadow:0 0 0 2px #fff}100%{box-shadow:none}}
+.kmBig{height:16px;border:2px solid #0c0d13;background:#1b2036;box-shadow:0 0 0 2px #d8dce8;margin:4px 2px 10px}.kmBig i{display:block;height:100%}
+.kmBig.bad i{background:repeating-linear-gradient(90deg,#8d1026 0 8px,#c2183a 8px 16px)}.kmBig.good i{background:repeating-linear-gradient(90deg,#a87b1c 0 8px,#d9a92f 8px 16px)}
+.kmOdds{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.kmList{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:4px;margin:8px 0 14px;text-align:left}.kmList div{display:flex;align-items:center;gap:8px;padding:7px 9px;background:rgba(255,255,255,.05);opacity:.6}.kmList div.on{opacity:1}.kmList span{flex:1}.kmList small{min-width:38px;text-align:right;color:#aab0d8}
 /* 마기: 검은 불꽃 게이지. 가득 차면 금테가 빛나고 현현 버튼이 뛴다 */
 #magiFill{background:repeating-linear-gradient(90deg,#170d2b 0 8px,#5b21b6 8px 15px,#f5d76e 15px 17px)}
 #magiBar.full{box-shadow:0 0 0 2px #f5d76e,0 0 14px rgba(245,215,110,.85)}
@@ -967,6 +975,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <div class="bar"><i id="hpFill"></i><span id="hpTxt"></span></div>
     <div class="bar"><i id="mpFill"></i><span id="mpTxt"></span></div>
     <div class="bar" id="magiBar"><i id="magiFill"></i><span id="magiTxt"></span></div>
+    <div id="karmaBar"><div class="bar" id="kmBad"><i></i><span>악업 0</span></div><div class="bar" id="kmGood"><i></i><span>선행 0</span></div></div>
     <div class="bar" id="stBar"><i id="stFill"></i><span id="stTxt"></span></div>
     <div class="bar" id="expBar" style="height:11px"><i id="expFill"></i><span id="expTxt" style="font-size:10px;line-height:10px"></span></div>
     <div id="money" style="font-size:13px;margin-top:2px"></div>
@@ -1001,6 +1010,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnQuest">📖 스토리·퀘스트</button>
     <button id="btnJobs">💼 알바·직업</button>
     <button id="btnStocks">📈 주식</button>
+  <button id="btnKarma">⚖ 악업·선행</button>
   <button id="btnCodex">📕 도감</button>
   <button id="btnSound">🔊 소리</button>
   <button id="btnHelp">? 조작</button>
@@ -1102,6 +1112,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <div class="help">
     <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
     <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 정신지배 · E 은신 · R 검은 불꽃 난사 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 3명까지)<br>
+    <b>⚖ 악업·선행</b> — 죽이거나 부수면 <b>악업</b>, 사람들을 도우면 <b>선행</b>이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온다. 메뉴 <b>⚖ 악업·선행</b>에서 종류를 볼 수 있다.<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> F &nbsp; <b>도감</b> Tab<br>
     <b>😈 악마의 접근</b> — 악마는 <b>사람이나 물건에 깃들어</b> 말을 걸어온다(미니맵 보라 점). 레벨이 오르면 <b>아주 드물게</b> 하늘에서 불타는 두루마리 <b>초대장</b>이 날아온다. 펼쳐서 퀘스트를 해내면 그 악마를 직접 만나 계약할 수 있다. 초대장은 낮은 등급이 많고 높은 등급일수록 드물다. <b>위대한 악마는 레벨 50부터</b> 레벨이 오를 때 드물게 초대장을 준다. <b>3·10·20·35명…</b>을 죽였을 때도 아주 드물게 직접 찾아온다. 깃들어 오는 악마의 등급: <b>총재 1 · 백작 5 · 후작 10 · 왕자 15 · 공작 20 · 왕 25</b>. 계약할지 말지는 내가 정한다.<br>
@@ -3320,7 +3331,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();seraLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();seraLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();resetKarma();
  wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  {const c=garageCar(-1,714,1430,Math.PI/2);cars.push(c);garage.push({m:-1,car:c,gift:true});const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});} /* 처음 받는 승용차와 포르쉐 */
@@ -9207,6 +9218,7 @@ function outKiller(e){if(e.outed)return;e.outed=true;const n=(story.kl||{})[e.kn
  if(dist(e,player)<700)toast("🔪 <b>저 사람이 "+killerName(e)+"다!</b><br>아주 빠르고 강하다. 쓰러뜨리면 현상금 <b>2,000만원</b>, 죄가 되지 않는다",5000);}
 function killerDown(e,mine){const k=e.kno||1,kl=story.kl||(story.kl={}),n=kl[k]||0;(story.ko||(story.ko={}))[k]=Date.now();killerHp[k]=0;kl[k]=0;
  news("속보: "+(n?"시민 "+n+"명을 해친 ":"")+killerName(e)+" "+trueName(e)+"("+ageOf(e)+")이(가) "+(mine?"한 시민의 손에":"현장에서")+" 제압됐습니다. 시민들이 안도하고 있습니다.");
+ if(mine)addKarma("good","killer");
  if(mine)toast("🏅 <b>"+killerName(e)+"를 쓰러뜨렸다!</b><br>현상금 <b>2,000만원</b>을 받았다. 거리가 한동안 안전하다",6000);}
 function tickKiller(dt){ /* 종류마다 한 명뿐이다 */
  if(inInterior||inStation||player.jailed||player.dead||stBusy())return;
@@ -9548,7 +9560,7 @@ function seraTouch(e){
  if(sera.s!==2)return;
  if(seraLeft()){storyDlg({sprite:"hg-sera",name:"한강희",sub:"한강파 보스의 딸 · 붙잡혀 있다",lines:["조심해! 저놈들부터 <b>쓰러뜨려야 해.</b> 아직 "+seraLeft()+"명 남았어!"]});return;}
  sera.s=3;sera.k=[];try{localStorage.setItem("public-castle-sera","1");}catch(_){}
- nameKnownIds.add("hg-sera");player.money+=100000000;burst(e.x,e.y-50,"#ffd0ec",34,240);sCoin();updateHUD();saveGame(false);
+ addKarma("good","save"); nameKnownIds.add("hg-sera");player.money+=100000000;burst(e.x,e.y-50,"#ffd0ec",34,240);sCoin();updateHUD();saveGame(false);
  news("속보: 납치됐던 20대가 안양천 들판에서 무사히 구출됐습니다.");
  storyDlg({sprite:"hg-sera",name:"한강희",sub:"한강파 보스의 딸",lines:["하… 손목 아파 죽는 줄 알았네. <b>고마워.</b> 진짜로.","아빠가 사례금 보낸대. 💰 <b>1억 원</b> 들어왔을 거야.","나도 이제 가만히 안 있을래. 필요하면 불러. <b>같이 뛰어 줄게.</b><br><br>🎉 <b>새 캐릭터 「한강희」가 열렸다!</b><br><small>옷장이나 옷가게의 「캐릭터 바꾸기」, 시작 화면에서 고를 수 있다</small>"],btns:[{t:"👤 한강희로 바꾸기",fn:()=>setChar(7)},{t:"나중에",fn:closePanel}]});}
 function setChar(i){ /* 하던 게임 그대로 모습만 바꾼다 */
@@ -9815,7 +9827,7 @@ function tickBank(dt){
  burst(player.x,player.y-40,"#ffd60a",60,300);sCoin();floater(player.x,player.y-120,"💰 +"+wonKo(got),"#ffd60a");
  if(quiet)bankAlarm();
  const i=STOCK_DEFS.findIndex(d=>d.name==="한강은행");if(i>=0)stockShock(i,-.06,"금고 강도");
- toast("💰 <b>금고를 열었다!</b> "+wonKo(got)+"을 챙겼다<br>경찰이 몰려온다. 문으로 달아나라!",5000);updateHUD();saveGame(true);}
+ addKarma("bad","heist");toast("💰 <b>금고를 열었다!</b> "+wonKo(got)+"을 챙겼다<br>경찰이 몰려온다. 문으로 달아나라!",5000);updateHUD();saveGame(true);}
 const bkPt=(x,y)=>({x:pX(x),y:pX(y)});
 function heistSpot(){return bkPt(1560,212);}
 function bankBoss(){return interiorNPCs.find(n=>n.bank==="boss"&&!n.dead);}
@@ -10391,6 +10403,7 @@ function damageHeli(dmg,opts){
  floater(h.x,h.y-96,"🔥 헬기에 불이 붙었다! 떨어진다!","#ffb347");
  toast("🔥 <b>헬기가 불붙어 떨어진다!</b> 폭발 범위에서 벗어나라",4200);
  news("속보: 경찰 헬기가 피격돼 불길에 휩싸인 채 추락하고 있습니다.");
+ if(opts.byPlayer)addKarma("bad","heli");
  if(opts.byPlayer)reportCrime(16,"헬기 격추",{x:h.x,y:h.y,chance:1});
  return true;}
 function explodeHeli(){
@@ -10775,7 +10788,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
  if(kind==="citizen"){e.respawnAt=Date.now()+RESPAWN_MS;e.deadT=timeNow+3600;
    queueRespawn("citizen"); /* 총원 고정 — 1시간 뒤 환생 */
    if(e.npcId&&byPlayer)toast("<b>"+showName(e)+"</b>이(가) 쓰러졌다… 1시간 뒤 환생한다",5200);}
- if((kind==="citizen"||kind==="police")&&byPlayer)noteMurder();
+ if((kind==="citizen"||kind==="police")&&byPlayer){noteMurder();addKarma("bad",kind==="police"?"cop":"kill");}
  if(kind==="citizen"&&byPlayer){reportCrime(10,"시민 살해",{auto:true}); /* 살인은 자동 출동 */
    if(e.npcId)sns("📱 SNS: "+e.npcName+" 님이 습격당했다는 소식이 퍼지고 있다…");
    news("속보: 광화문 일대에서 시민 "+trueName(e)+" 씨가 습격당해 숨졌습니다. 경찰이 목격자를 찾고 있습니다.");player.money+=irand(1000,4000);}
@@ -10794,7 +10807,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
    player.money+=3000;gainExp(26);}
  /* 하급 악마·악마 계약자 처치는 범죄가 아니다 — 신고·수배·살인 뉴스가 절대 뜨지 않는다 */
  if(kind==="lesser"&&byPlayer){const t=e.mtype||LESSER_TYPES[0];
-   kills.demon++;gainExp(t.exp);player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));dropOrbs(e.x,e.y,3);
+   kills.demon++;addKarma("good","lesser");gainExp(t.exp);player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));dropOrbs(e.x,e.y,3);
    floater(e.x,e.y-92,t.name+" 처치!",t.col);witnessThanks(e.x,e.y,kind);checkObjective();}
  /* 도시형 적 처치는 범죄가 아니다 — 강도·취객은 먼저 공격해온 적이라 정당방위다.
     신고·수배·살인 뉴스가 절대 뜨지 않는다. */
@@ -10803,11 +10816,11 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
    kills.city++;storyHit(e.sub,e);gainExp(t.exp);player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));
    if(e.sub==="robber"||e.sub==="drunk")dropOrbs(e.x,e.y,3);
    floater(e.x,e.y-92,(e.sub==="killer"?killerName(e):t.name)+(e.sub==="gang"||e.sub==="guard"?" 쓰러뜨림!":e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"?" 제압! (정당방위)":" 처치!"),t.col);
-   if(e.loot>0){const m=Math.round(e.loot*.3);e.loot=0;player.money+=m;toast("🙏 뺏긴 돈을 시민들에게 돌려줬다. 사례금 <b>+"+wonKo(m)+"</b>",3800);}
-   if(e.sub==="robber"){kills.robber=(kills.robber||0)+1;witnessThanks(e.x,e.y,kind);
+   if(e.loot>0){const m=Math.round(e.loot*.3);e.loot=0;player.money+=m;addKarma("good","loot");toast("🙏 뺏긴 돈을 시민들에게 돌려줬다. 사례금 <b>+"+wonKo(m)+"</b>",3800);}
+   if(e.sub==="robber"){kills.robber=(kills.robber||0)+1;addKarma("good","robber");witnessThanks(e.x,e.y,kind);
      news("속보: "+placeName()+"에서 강도 "+trueName(e)+"이(가) 시민의 도움으로 제압됐습니다. 경찰이 감사 인사를 전했습니다.");
      setTimeout(()=>sns("📱 SNS: 강도 잡는 시민 영상이 화제다 #광화문 #정의구현"),7000);}
-   else if(e.sub==="drunk"){witnessThanks(e.x,e.y,kind);
+   else if(e.sub==="drunk"){addKarma("good","drunk");witnessThanks(e.x,e.y,kind);
      toast("🍾 <b>취객을 제압했다.</b> 먼저 병을 던진 쪽이라 정당방위다 — 수배는 오르지 않는다");}
    checkObjective();}
  if(kind==="possessed"){ /* 숙주는 죽지 않는다 — 빙의가 풀리고 악마가 빠져나간다. 살인 범죄 아님 */
@@ -10821,7 +10834,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
              y0:Math.max(120,e.y-260),y1:Math.min(H-70,e.y+260)};
      citizens.push(c);
      setTimeout(()=>floater(c.x,c.y-88,"어… 내가 왜 여기 있지?","#fff"),900);}
-   if(byPlayer){const t=e.mtype;kills.demon++;gainExp(t.exp);
+   if(byPlayer){const t=e.mtype;kills.demon++;addKarma("good","free");gainExp(t.exp);
      player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));dropOrbs(e.x,e.y,4);
      toast("✨ <b>빙의를 풀었다!</b> 숙주는 무사하다 — 범죄가 아니다");
      witnessThanks(e.x,e.y,kind);checkObjective();}
@@ -10922,7 +10935,7 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
    (n.role==="서장"||n.role==="부대장")?"chief":
    n.hostileKind?"police":"citizen");
  if(byPlayer){
-   noteMurder();
+   noteMurder();addKarma("bad",isCop?"cop":"kill");
    if(isCop&&stealthT>0){kills.copSecret=(kills.copSecret||0)+1;
      floater(player.x,player.y-96,"🤫 몰래 처치 성공 — 아무도 못 봤다","#a7f3c9");}
    reportCrime(isCop?16:10,isCop?(n.role||"경찰")+" 살해":"시민 살해",
@@ -11522,8 +11535,8 @@ function epStepDone(s){
 function epTalkEnd(s){const e=EPS[s.ep],D=DEMONS[e.no-1],lib=story.fl;
  return lib===2?[e.b,"“…그 힘, 당신이 가져갔군요.” "+josa(e.name,"은","는")+" 잠시 너를 보다가 고개를 숙였다."]:[e.a,"“고맙습니다. 이 일, 잊지 않을게요.” "+josa(e.name,"이","가")+" 네 이름을 물었다."];}
 function epFate(s){const e=EPS[s.ep],D=DEMONS[e.no-1],set=v=>{closePanel();if(storyNow()!==s)return;story.fl=v;
-  if(v===1){const f=!epHas(s.ep),m=1000000+s.ep*50000;if(f){story.fr=(story.fr|0)+1;player.money+=m;}s.after="🕊 묶인 이름이 풀려났다."+(f?" 사례금 +"+wonKo(m):"");}
-  else{if(!epHas(s.ep))player.maxmp+=2;player.mp=player.maxmp;gainMagi(30,"악마의 힘",player.x,player.y);s.after="🖤 악마의 힘을 삼켰다."+(epHas(s.ep)?"":" 최대 마력 +2")+" · 마기 +30";}
+  if(v===1){const f=!epHas(s.ep),m=1000000+s.ep*50000;if(f){story.fr=(story.fr|0)+1;player.money+=m;addKarma("good","name");}s.after="🕊 묶인 이름이 풀려났다."+(f?" 사례금 +"+wonKo(m):"");}
+  else{if(!epHas(s.ep))player.maxmp+=2;player.mp=player.maxmp;gainMagi(30,"악마의 힘",player.x,player.y);if(!epHas(s.ep))addKarma("bad","eat");s.after="🖤 악마의 힘을 삼켰다."+(epHas(s.ep)?"":" 최대 마력 +2")+" · 마기 +30";}
   burst(player.x,player.y-34,v===1?"#ffd60a":"#a855f7",60,300);storyDone();};
  storyDlg({dm:e.no,name:D.name,sub:D.g.name+" · 쓰러진 악마",lines:["“졌다… 내 이름은 "+D.name+". 이제 네가 정해라.”","이 악마가 붙잡고 있던 이름들을 어떻게 할까?"],btns:[{t:"🕊 이름을 풀어 준다 (사례금)",fn:()=>set(1)},{t:"🖤 힘을 삼킨다 (최대 마력 +2)",fn:()=>set(2)}]});}
 function epRiddle(s){const e=EPS[s.ep],D=DEMONS[e.no-1],a=e.an.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
@@ -11715,7 +11728,7 @@ function sideStart(c,q,key){
 function sideHit(){
  if(!side)return;side.cur++;
  if(side.cur<side.c){floater(player.x,player.y-118,"📜 "+side.cur+"/"+side.c,"#ffd60a");sCoin();updateHUD();return;}
- const q=side;side=null;story.q=(story.q||0)+1;sideCool[q.key]=timeNow+(q.key==="any"?45:420);
+ const q=side;side=null;story.q=(story.q||0)+1;addKarma("good","help");sideCool[q.key]=timeNow+(q.key==="any"?45:420);
  player.money+=q.r;gainExp(35+Math.round(q.r/80000));sCoin();burst(player.x,player.y-34,"#ffd60a",44,280);
  toast("📜 <b>퀘스트 완료: "+q.n+"</b><br>"+q.who+": “"+q.end+"”<br>보상 +"+wonKo(q.r),5200);updateHUD();saveGame(true);}
 function sideFail(why){if(!side)return;const q=side;side=null;sideCool[q.key]=timeNow+20;toast("📜 <b>"+q.n+"</b> 실패 — "+why+"<br>다시 부탁받을 수 있다",3600);updateHUD();}
@@ -11784,7 +11797,7 @@ function bookTick(dt){
  }else{
   if(e.virtual){copDead[e.npcId]=Date.now()+COP_REST;interiorNPCs.forEach(n=>{if(n.npcId===e.npcId)n.dead=true;});}
   else damageEntity(e,e.hp+(e.shieldHp||0)+99,0,kindOfEnt(e),false);const g=graves[graves.length-1];if(g&&g.e===e)g.mine=true;
-  if(!police.includes(e)&&e.kind!=="city"||police.includes(e))noteMurder();
+  if(!police.includes(e)&&e.kind!=="city"||police.includes(e)){noteMurder();addKarma("bad","verdict");}
   if(dgame&&dgame.tgt===e)dgameHit("target");
   news("속보: "+trueName(e)+" 씨가 "+(why||"심장마비")+"(으)로 숨졌습니다.");
   toast("📰 <b>속보</b> "+roleName(e)+" "+nm+" 씨, <b>"+escHtml(why||"심장마비")+"</b>(으)로 숨져",4600);}
@@ -11800,7 +11813,7 @@ function openRevive(){
 function doRevive(g){
  const e=g.e,c=Math.ceil(SKILL_META.revive.mp*(demonForm?0.5:1));closePanel();
  if(!e.dead||skill5Cool>0||player.mp<c){toast("🌅 지금은 되살릴 수 없다",2200);return;}
- player.mp-=c;skill5Cool=skill5CoolMax=SKILL_META.revive.cd;graves=graves.filter(o=>o!==g);
+ player.mp-=c;skill5Cool=skill5CoolMax=SKILL_META.revive.cd;graves=graves.filter(o=>o!==g);if(!g.mine)addKarma("good","revive");
  const role=g.kind==="police"?(e.soldier?"soldier":"police"):"citizen",qi=respawnQueue.findIndex(r=>r.role===role);if(qi>=0)respawnQueue.splice(qi,1);
  Object.assign(e,{dead:false,hp:e.maxhp||40,respawnAt:0,panic:0,act:null,chatWith:null,counterTarget:null,counterT:0,chase:false,_enemyOfPlayer:false,path:null,vx:0,vy:0,stunT:0,poisonT:0,charmedT:60,_charmA:rand(0,6.28)});
  const list=g.kind==="police"?police:citizens;if(!list.includes(e))list.push(e);
@@ -11914,7 +11927,7 @@ function explodeCar(c){
  if(c.dead)return;
  const byPlayer=!!c.burnByPlayer;
  c.dead=true;c.burning=false;c.speed=0;destroyCount++;
- if(byPlayer)dgameHit(c.police?"copcar":"car");
+ if(byPlayer){dgameHit(c.police?"copcar":"car");if(!c.owned)addKarma("bad","car");}
  burst(c.x,c.y,"#ff7b3c",52,360);burst(c.x,c.y-16,"#ffd9a0",34,260);
  burst(c.x,c.y-30,"rgba(60,60,68,.9)",24,170);
  rings.push({x:c.x,y:c.y,r:14,max:132,t:0,col:"#ff7b3c"});
@@ -11943,7 +11956,7 @@ function explodeCar(c){
   PROPS.forEach(pr=>{if(pr.dead)return;
     const d=Math.hypot(pr.x+pr.w/2-c.x,pr.y+pr.h/2-c.y);
     if(d<130){pr.hp-=160;pr.shake=.3;
-      if(pr.hp<=0){pr.dead=true;destroyCount++;
+      if(pr.hp<=0){pr.dead=true;destroyCount++;if(byPlayer)addKarma("bad","prop");
         burst(pr.x+pr.w/2,pr.y+pr.h/2,"#e8dcc0",24,240);}}});
  }finally{crimeBatchDepth--;}
  if(crimeBatchPoints>0){const pts=Math.min(26,crimeBatchPoints),why=crimeBatchWhy;
@@ -12095,7 +12108,7 @@ function explodeShell(p){
    PROPS.forEach(pr=>{if(pr.dead)return;
      const d=Math.hypot(pr.x+pr.w/2-p.x,pr.y+pr.h/2-p.y);
      if(d<138){pr.hp-=190;pr.shake=.3;
-       if(pr.hp<=0){pr.dead=true;destroyCount++;broken++;
+       if(pr.hp<=0){pr.dead=true;destroyCount++;broken++;addKarma("bad","prop");
          burst(pr.x+pr.w/2,pr.y+pr.h/2,"#e8dcc0",26,250);}}});
    if(broken>0)crimeBatchPoints+=Math.min(8,broken*2),crimeBatchWhy="포격으로 시설 파괴",
      crimeBatchX=p.x,crimeBatchY=p.y;
@@ -12174,7 +12187,7 @@ function playerAttack(){
  PROPS.filter(p=>!p.dead).forEach(p=>{const cx=p.x+p.w/2,cy=p.y+p.h/2;
    if(Math.hypot(cx-player.x,cy-player.y)<reach+30){p.hp-=dmg*1.4;p.shake=0.25;burst(cx,cy,"#c9a86a",10,170);sHit();
      if(p.hp<=0){p.dead=true;burst(cx,cy,"#e8dcc0",34,260);shake=Math.max(shake,7);
-       destroyCount++;
+       destroyCount++;addKarma("bad","prop");
        if(p.type==="vending")brokenMoney+=irand(2000,5000);
        if(p.type==="crate")brokenMoney+=irand(800,2400);
        if(p.type!=="jailwall"){brokenProps++;brokenX=cx;brokenY=cy;}
@@ -12608,7 +12621,7 @@ function skillBreakProps(cx,cy,radius,power,hitMonster){
  PROPS.filter(pr=>!pr.dead&&Math.hypot(pr.x+pr.w/2-cx,pr.y+pr.h/2-cy)<radius).forEach(pr=>{
    pr.hp-=55*power;pr.shake=.3;
    if(pr.hp<=0){pr.dead=true;destroyCount++;burst(pr.x+pr.w/2,pr.y+pr.h/2,"#e8dcc0",28,240);
-     if(pr.type!=="jailwall")broken++;}});
+     if(pr.type!=="jailwall"){broken++;addKarma("bad","prop");}}});
  if(!hitMonster&&broken)propertyCrime(broken,cx,cy);
  damageBuildings(cx,cy,radius,55*power,power>=3,!hitMonster);
  if(broken)checkQuests();}
@@ -12999,7 +13012,7 @@ function enterCar(c){
    c.crook=null;c.driver=false;c.speed*=.3;const o=makeEnemy("city",c.x+54,c.y+12,"robber");o.hp=crook.hp||o.hp;o.heat=30;o._mine=true;o._mineT=20;o.loot=irand(8,20)*10000;enemies.push(o);floater(c.x,c.y-84,"에잇, 들켰다!","#ffd9d9");}
  const hadDriver=c.driver,wasParked=c.parked;
  if(c.burning){toast("🔥 불붙은 차에는 탈 수 없다 — 곧 폭발한다!",3200);return;}
- if(hadDriver&&!c.owned){dgameHit("steal",c);storyHit("steal");}
+ if(hadDriver&&!c.owned){dgameHit("steal",c);storyHit("steal");if(!c._kmTook){c._kmTook=true;addKarma("bad","steal");}}
  if(c.kind==="tank"&&hadDriver&&!wasParked){
    /* 군 탱크 탈취: 승무원이 도망치고 즉시 큰 사건이 된다 */
    const d=makeCitizen();d.x=c.x+58;d.y=c.y+18;d.panic=6;d.hp=60;d.needPath=true;
@@ -14070,7 +14083,7 @@ function devilPickHost(){ /* 사람·물건에 깃드는 악마. 위대한 악�
 function noteMurder(){devilMurders++;checkDevilMilestone();}
 function checkDevilMilestone(){
  while(devilKi<DEVIL_KILL.length&&devilMurders>=DEVIL_KILL[devilKi]){
-   const n=DEVIL_KILL[devilKi++];if(Math.random()<.1)devilQueue.push({d:0,why:n+"명을 죽인 너를 보고 왔다"});}
+   const n=DEVIL_KILL[devilKi++];if(Math.random()<.1*devilLuck())devilQueue.push({d:0,why:n+"명을 죽인 너를 보고 왔다"});}
  if(devilQueue.length>6)devilQueue.splice(0,devilQueue.length-6);}
 /* 악마를 만나는 건 아주 드문 일(실제 시간 40~80분에 한 번). 스토리에 계약이 꼭 필요할 때만 곧 찾아온다 */
 function devilNeed(){const s=storyNow(),c=currentDemon();return !!s&&(s.k==="contract"&&!c||s.k==="need"&&!!s.duke&&(!c||c.g.power<4));}
@@ -14104,12 +14117,12 @@ function endDevil(msg){
  devil=null;devilT=rand(2400,4800);}
 function updateDevil(dt){
  if(mode!=="play")return;
- checkDevilMilestone();updateDgame(dt);storyTick(dt);updateInvite(dt);
+ checkDevilMilestone();updateDgame(dt);storyTick(dt);if(karma.bad>=KARMA_MAX)karmaFull();updateInvite(dt);
  if(!devil){
    if(devilBusy()||dgame||player.level<3)return; /* 놀이 중이거나 레벨 3 전에는 새 악마가 오지 않는다 */
    if(devilQueue.length&&(wanted<=0||devilQueue[0].won)){spawnDevilSelf(devilQueue.shift());return;}
    if(devilNeed())devilT=Math.min(devilT,150);
-   devilT-=dt;
+   devilT-=dt*(1+karma.bad/KARMA_MAX); /* 악업이 많을수록 빨리 찾아온다 */
    if(devilT<=0&&!spawnDevilHost())devilT=15;
    return;}
  const v=devil,d=Math.hypot(v.x-player.x,v.y-player.y);
@@ -14191,6 +14204,38 @@ function openDevilPanel(){
    if(v.free){const at={d,x:v.x,y:v.y};endDevil("");if(currentDemon())breakContract();contractGreater(d,at);return;}
    const g=v.game;endDevil("기대하지");dgame=g;dgameStart();};
  beep(196,.3,"triangle",.06);}
+/* ===== 악업·선행: 죽이고 부수면 악업, 사람을 도우면 선행이 쌓인다. 서로 깎지 않는다.
+   악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온 뒤 0부터 다시 찬다 ===== */
+const KARMA_MAX=100,KARMA={bad:{
+ kill:["🩸","시민 해치기",.5],cop:["🚓","경찰·군인 해치기",.7],verdict:["🖋","이름을 적어 죽이기",1.5],car:["💥","차 터뜨리기",.3],prop:["🔨","길거리 시설 부수기",.08],
+ fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3]},good:{
+ help:["🤝","부탁 들어주기",4],robber:["👮","강도 제압",1],drunk:["🍾","취객 말리기",.6],killer:["🏅","살인마 잡기",6],free:["✨","빙의 풀어 주기",1.5],lesser:["👹","하급 악마 물리치기",.4],
+ loot:["🙏","빼앗긴 돈 돌려주기",1.5],revive:["🌅","죽은 사람 되살리기",3],name:["🕊","묶인 이름 풀어 주기",3],save:["💗","납치된 사람 구하기",12]}};
+let karma={bad:0,good:0,n:{}};
+const resetKarma=()=>{karma={bad:0,good:0,n:{}};};
+function karmaLoad(d){resetKarma();if(!d||typeof d!=="object")return;
+ for(const s of["bad","good"]){karma[s]=clamp(+d[s]||0,0,KARMA_MAX);for(const k in KARMA[s]){const v=d.n&&d.n[k]|0;if(v>0)karma.n[k]=v;}}}
+const devilLuck=()=>1+2*karma.bad/KARMA_MAX; /* 악업 0이면 1배, 가득이면 3배 */
+function addKarma(side,k){
+ const K=KARMA[side][k];karma.n[k]=(karma.n[k]||0)+1;karma[side]=Math.min(KARMA_MAX,karma[side]+K[2]);
+ if(K[2]>=1)floater(player.x,player.y-134,(side==="bad"?"악업 +":"선행 +")+K[2],side==="bad"?"#ff6b81":"#ffe08a");
+ const b=$(side==="bad"?"kmBad":"kmGood");if(b){b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");}
+ karmaFull();karmaHud();}
+function karmaFull(){ /* 악업이 가득 차면 초대장. 가방이 꽉 찼으면 자리가 날 때까지 가득 찬 채로 기다린다 */
+ if(karma.bad<KARMA_MAX||invites.length>=INV_MAX)return;const d=invitePick();if(!d)return;
+ karma.bad=0;invites.push({d,n:true,w:1.6});toast("🩸 <b>악업이 가득 찼다</b><br>지옥에서 누군가 너를 눈여겨본다…",3000);karmaHud();saveGame(true);}
+function karmaHud(){
+ for(const[s,id,nm]of[["bad","kmBad","악업 "],["good","kmGood","선행 "]]){const e=$(id),v=Math.floor(karma[s]),w=karma[s]/KARMA_MAX*100;
+  if(!e||e._v===w)continue;e._v=w;e.firstElementChild.style.width=w+"%";e.lastElementChild.textContent=nm+v;e.setAttribute("aria-label",nm+v+"/"+KARMA_MAX);}}
+function openKarma(){
+ const sum=Object.entries(INV_W).reduce((s,[k,n])=>s+(k==="greater"&&!greatReady()?0:n),0);
+ const odds=Object.entries(INV_W).map(([k,n])=>{const g=GRADES.find(o=>o.key===k),no=k==="greater"&&!greatReady();return'<span style="color:'+g.color+'">'+g.name+' <b>'+(no?"레벨 "+GREAT_LV+"부터":(n/sum*100).toFixed(1)+"%")+'</b></span>';}).join("");
+ const box=(s,nm,col,tx)=>'<div class="gradeTitle" style="color:'+col+'">'+nm+' '+Math.floor(karma[s])+' / '+KARMA_MAX+'</div><div class="kmBig '+s+'"><i style="width:'+karma[s]/KARMA_MAX*100+'%"></i></div><div class="sk">'+tx+'</div><div class="kmList">'+
+  Object.entries(KARMA[s]).map(([k,v])=>'<div class="'+(karma.n[k]?"on":"")+'"><span>'+v[0]+' '+v[1]+'</span><b>'+(karma.n[k]||0)+'번</b><small>+'+v[2]+'</small></div>').join("")+'</div>';
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖ 악업과 선행</h2>'+
+  box("bad","악업","#ff6b81",'쌓일수록 악마를 만날 확률이 커진다. 지금 <b>'+devilLuck().toFixed(1)+'배</b>.<br>가득 차면 <b>악마의 초대장</b>이 날아오고 0부터 다시 쌓인다.<div class="kmOdds">초대장 등급 '+odds+'</div>')+
+  box("good","선행","#ffe08a","사람들을 도우면 쌓인다."));
+ $("uiClose").onclick=closePanel;}
 /* ===== 악마의 초대장: 레벨이 오를 때 낮은 확률로 악마가 나타나 건네준다.
    펼쳐서 받아들이면 퀘스트를 하고, 다 하면 그 악마를 직접 만나 계약할지 정한다 ===== */
 const INV_MAX=5,INV_CHANCE=.05,INV_W={knight:50,president:26,count:13,marquis:7,prince:3,duke:1.5,king:.7,greater:5};
@@ -14201,7 +14246,7 @@ function invitePick(){
  let q=Math.random()*w.reduce((s,x)=>s+x[1],0);
  for(const[l,n]of w){if(!n)continue;q-=n;if(q<=0)return pick(l);}
  return null;}
-function rollInvite(up){for(let i=0;i<up;i++){if(invites.length>=INV_MAX||Math.random()>=INV_CHANCE)continue;const d=invitePick();if(d)invites.push({d,n:true,w:3});}}
+function rollInvite(up){for(let i=0;i<up;i++){if(invites.length>=INV_MAX||Math.random()>=INV_CHANCE*devilLuck())continue;const d=invitePick();if(d)invites.push({d,n:true,w:3});}}
 const invReady=()=>invites.filter(v=>!v.n);
 /* 불타는 두루마리: 말린 채 하늘에서 휘익 날아와 눈앞에서 펼쳐진다. open 0(말림)~1(펼침) */
 const SCROLL_SKULL=["..kkkkk..",".kkkkkkk.","kkkkkkkkk","k..kkk..k","k..kkk..k","kkkk.kkkk",".kkk.kkk.","..kkkkk..","..k.k.k.."],SCROLL_W=19;
@@ -17674,6 +17719,7 @@ function updateSkillUI(force){
 {const fit=()=>{const w=$("wrap"),T=w.getBoundingClientRect().top;for(const[id,v]of[["statBox","--sb"],["infoBox","--ib"],["objective","--ob"]]){const b=$(id).getBoundingClientRect();if(b.height)w.style.setProperty(v,Math.ceil(b.bottom-T)+"px");}};
  if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fit));["statBox","infoBox","objective"].forEach(i=>o.observe($(i)));}addEventListener("resize",fit);}
 function updateHUD(){
+ karmaHud();
  $("hpFill").style.width=clamp(player.hp/player.maxhp*100,0,100)+"%";
  $("hpTxt").textContent=(innerWidth<760?"":"체력 ")+Math.ceil(player.hp)+"/"+player.maxhp;
  $("mpFill").style.width=clamp(player.mp/player.maxmp*100,0,100)+"%";
@@ -22287,6 +22333,7 @@ function startBuildingFire(b,byPlayer){
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-(b.x+b.w/2),ci.y-(b.y+b.h/2))<420)ci.panic=Math.max(ci.panic,6);});
  stockShock("호텔",-0.02,"화재");stockShock("유통",-0.015,"화재");
  setTimeout(()=>dispatchFireTruck(b),2500);
+ if(byPlayer)addKarma("bad","fire");
  if(byPlayer)reportCrime(10,b.name+" 방화·파괴",{x:b.x+b.w/2,y:b.y+b.h,chance:0.8});}
 function makeFireTruck(x,y){
  return{x:x,y:y,angle:-Math.PI/2,speed:0,base:0,color:"#c22f3d",hp:CAR_HP.fire,maxhp:CAR_HP.fire,
@@ -22504,7 +22551,7 @@ function saveGame(show){
    hp:Math.round(player.hp),maxhp:player.maxhp,mp:Math.round(player.mp),maxmp:player.maxmp,
    st:Math.round(player.st),clean:Math.round(player.clean===undefined?100:player.clean),money:player.money,level:player.level,exp:Math.floor(player.exp),
    jailed:!!player.jailed,prison:!!player.prison},
-  magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
+  karma:{bad:Math.round(karma.bad*100)/100,good:Math.round(karma.good*100)/100,n:karma.n},magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,wx:1,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
@@ -22635,7 +22682,7 @@ function applySave(d){
    if(gd)followers=[{d:gd,x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];
    else greaterContract=null;}
  demonSummonT=0;
- magi=clamp(num(d.magi,0,MAGI_MAX,0),0,MAGI_MAX);
+ magi=clamp(num(d.magi,0,MAGI_MAX,0),0,MAGI_MAX);karmaLoad(d.karma);
  demonForm=!!d.demonForm&&followers.length>0&&magi>0; /* 현현 중에 저장했으면 현현 상태로 이어진다 */
  objClosed=!!d.objClosed;
  resetPet();
@@ -23119,6 +23166,7 @@ $("btnMenu").onclick=()=>{
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
+$("btnKarma").onclick=()=>{openKarma();$("topBtns").classList.remove("open");};
 $("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
 $("btnChangelog").onclick=()=>{openChangelog();$("topBtns").classList.remove("open");};
 $("btnChangelogTitle").onclick=()=>openChangelog();
@@ -23183,7 +23231,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p74";
+const BUILD="20261227-p75";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
