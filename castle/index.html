@@ -1238,7 +1238,7 @@ const SKILL_META={
  tidal:{icon:"🌊",name:"대해일",mp:45,cd:150,desc:"아주 넓은 범위를 휩쓸어 밀어내고 5초간 느리게 한다"},
  bribe:{icon:"🪙",name:"황금 매수",mp:35,cd:180,desc:"돈을 뿌려 수배를 전부 없앤다 (별 하나당 가진 돈의 2%, 최소 100만원)"},
  slumber:{icon:"💤",name:"영원한 꿈",mp:40,cd:120,desc:"넓은 범위를 8초간 재운다. 맞은 대상은 바로 깨어난다"},
- verdict:{icon:"🖋",name:"사망 선고",mp:45,cd:150,desc:"진짜 이름과 사고 사유를 적으면 그대로 죽는다. 사유가 없으면 심장마비. 계약자는 체력만 크게 잃는다"},
+ verdict:{icon:"🖋",name:"사망 선고",mp:45,cd:600,desc:"진짜 이름과 사고 사유를 적으면 그대로 죽는다. 사유가 없으면 심장마비. 계약자는 체력만 크게 잃는다"},
  revive:{icon:"🌅",name:"영면에서 깨우기",mp:45,cd:120,desc:"최근에 죽은 사람을 되살린다. 60초 동안 나를 따르며 지킨다"},
  pledge:{icon:"📜",name:"영혼 담보",mp:45,cd:240,desc:"60초 안에 쓰러지면 가진 돈의 3%를 내고 체력 절반으로 되살아난다"}
 };
@@ -8557,7 +8557,7 @@ const COURT_ROLES={judge:["🧑‍⚖️","판사","무죄를 명령할 수 있�
  lawyer:["👔","변호사","남은 질문마다 가장 좋은 답을 알려준다"]};
 function courtBindWhy(){
  if(thralls.length>=THRALL_MAX)return"수하는 "+THRALL_MAX+"명까지다";
- if(skill5Cool>0)return"쿨타임 "+Math.ceil(skill5Cool)+"초 남았다";
+ if(skill5Cool>0)return"쿨타임 "+coolTxt(skill5Cool)+" 남았다";
  if(player.mp<SKILL_META.soulbind.mp)return"마력이 부족하다 ("+SKILL_META.soulbind.mp+" 필요)";
  return"";}
 function courtTargets(t){ /* 변호사는 데려왔을 때만 법정에 있다 */
@@ -11742,6 +11742,7 @@ const VERDICT_FX=[[/교통|차|버스|트럭|택시|오토바이|뺑소니/,"�
 const VERDICT_BAN=/자살|자해|목을|투신|스스로|극단/;
 let graves=[]; /* 최근에 죽은 사람 {e,kind,mine} */
 function realName(e){return trueName(e).split(" ").filter(w=>!["판사","검사","변호사","할머니"].includes(w)).join("");}
+const coolTxt=s=>{s=Math.ceil(s);return s<60?s+"초":Math.floor(s/60)+"분"+(s%60?" "+s%60+"초":"");};
 function verdictFind(q,age){
  const m=q.match(/\d+/);if(m){age=age||+m[0];q=q.replace(/[(]?\s*\d+\s*(세|살)?\s*[)]?/g,"");} /* "김지안 34"처럼 한 칸에 적어도 된다 */
  q=q.replace(/\s+/g,"").replace(/^(판사|검사|변호사|서울시장|경찰청장|강력계형사|기동대장|특공대장|특공대원)|(할머니|씨|님)$/g,"");if(!q)return null;
@@ -11762,7 +11763,7 @@ function openVerdict(skill){
   const q=$("vdName").value.trim(),why=$("vdWhy").value.trim(),age=parseInt($("vdAge").value,10)||0,e=verdictFind(q,age);
   if(!q)return msg("이름을 적어야 한다.");
   if(bookPend)return msg("먼저 적은 이름이 아직 처리되지 않았다.");
-  if(free()>0)return msg("다시 쓰기까지 "+Math.ceil(free())+"초 남았다.");
+  if(free()>0)return msg("다시 쓰기까지 "+coolTxt(free())+" 남았다.");
   if(q===displayName())return msg("자기 이름은 적을 수 없다.");
   if(VERDICT_BAN.test(why))return msg("그런 사유는 받지 않는다. 다른 사고를 적어라.");
   if(!e&&age&&verdictFind(q))return msg("이름은 맞지만 나이가 다르다. 나이를 모르면 비워 둬도 된다.");
@@ -22685,7 +22686,7 @@ function applySave(d){
        " 이동 중이었다 — <b>"+String(d.ride.name||"목적지")+"</b>에 도착했다 (요금은 이미 냈다)",4600),600);
    }
  }
- resetUnique();thrallLoad(d.thrall);skill5Cool=clamp(num(d.skill5Cool,0,180,0),0,180);skill5CoolMax=180;
+ resetUnique();thrallLoad(d.thrall);skill5Cool=clamp(num(d.skill5Cool,0,900,0),0,900);skill5CoolMax=Math.max(180,skill5Cool); /* 저장했다 켜도 긴 쿨타임이 줄지 않는다 */
  player.vx=player.vy=0;player.inCar=null;player.dead=false;player.arrest=0;
  followers.forEach((fo,i)=>{fo.x=player.x-44-i*38;fo.y=player.y+34;fo.face=player.face;});
  cam.x=player.x;cam.y=player.y;
@@ -23094,7 +23095,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p70";
+const BUILD="20261227-p71";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
