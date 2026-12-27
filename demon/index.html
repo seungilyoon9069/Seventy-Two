@@ -19535,6 +19535,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"밀렵꾼 쫄병 넷",items:["동물원 이야기에서 두건 쓴 밀렵꾼 셋을 잡으면 검은 모자 쫄병 넷이 몰려온다. 둘은 그물을, 둘은 마취총을 쏜다."]},
  {date:"2026-12-27",title:"사나워진 동물들",items:["탈출한 동물은 작은 동물만 빼고 모두 덤빈다. 코끼리, 코뿔소, 하마, 들소, 고릴라는 땅을 구르다가 곧장 돌진한다. 바닥에 붉은 길이 보이면 옆으로 피하자.","얼룩말, 캥거루, 타조, 침팬지, 뱀은 가까이 가면 덤빈다. 틈을 봐서 달랠 수도 있다.","독수리와 부엉이는 하늘을 날다가 내리꽂는다. 높이 있을 때는 때릴 수 없고, 땅에 내려왔을 때만 칠 수 있다.","동물원 사람들이 새 모습으로 나온다. 사육사 팀장 윤하늘, 수의사 서도윤, 막내 사육사 한별, 밀렵꾼 두목 표도식과 부하 셋이다.","밀렵꾼들이 총을 쏜다. 붉은 동그라미는 그물, 붉은 줄은 마취 침이 날아올 자리다. 옆으로 피하자.","그물에 한 번 걸리면 여러 번 다치던 오류를 고쳤다."]},
  {date:"2026-12-27",title:"동물원 탈출 사건과 사파리차",items:["우리 울타리를 부수면 동물이 뛰쳐나온다. 가끔은 저절로 사고가 나기도 한다. 맹수는 사람을 덮치고 순한 동물은 놀라 뛰어다닌다.","동물은 죽지 않는다. 맹수는 지치게 하거나 힘이 반 아래로 떨어졌을 때 기절시키면 잡힌다. 순한 동물은 다가가 달랜다. 사육사도 돕는다.","쓰러진 사람은 45초 안에 응급 처치하면 산다. 다치거나 숨진 사람이 많으면 동네 집값이 떨어진다. 내가 낸 사고가 아니면 사례금과 선행을 받는다.","이야기 「우리가 열린 밤」이 생겼다. 사육사 팀장에게 말을 걸면 시작한다. 이야기를 마치면 명예 사육사가 되어 입장료와 먹이가 공짜다.","사육사에게 말을 걸면 미아 찾기, 지갑 찾기, 먹이 주기 부탁을 받을 수 있다. 하나에 100만원이다.","정문 안쪽에 사파리 버스(2만원)와 사파리 지프(3만원)가 생겼다."]},
  {date:"2026-12-27",title:"가게 안 새 단장",items:["가게 16종의 1층을 새 그림으로 바꿨다. 고깃집, 카페, 국밥집, 치킨집, 버거집, 만두·분식집, 편의점, 약국, 서점, 시장, 꽃집, 옷가게, 극장, 호텔, 회사, 병원이다.","음식점마다 진짜 의자에 손님이 앉고 직원이 음식을 나른다. 빈자리에는 나도 앉을 수 있다.","극장에서는 무대를 보며 앉아 있을 수 있고, 호텔 객실에서는 8만원에 잘 수 있다.","옷가게 피팅룸, 약국·서점·시장 진열대에서 바로 물건을 고른다."]},
@@ -21919,7 +21920,7 @@ const ZQ=[
  {w:"grand",k:"esc",pen:1,t:"달아난 호랑이 막기"},
  {w:"grand",who:"sky",t:"팀장에게 돌아가기",say:["덕분에 살았어요. 호랑이도 사람도 지켜 주셨네요.","울타리가 톱으로 잘려 있었어요. 놈들이 차에 흘린 쪽지에는 <b>어린이대공원 늑대 동굴</b>이라고 적혀 있고요.","거기 막내 사육사 <b>한별</b>이 있어요. 혼자 두면 위험합니다."]},
  {w:"child",who:"star",t:"어린이대공원에서 한별 만나기",say:["윤 팀장님이 보내신 분이죠? 저 <b>한별</b>이에요.","아까부터 검은 두건을 쓴 사람들이 <b>늑대 동굴</b> 앞을 서성여요. 저 혼자서는 못 막아요!"]},
- {w:"child",k:"foe",c:3,pen:7,t:"늑대 동굴 앞의 밀렵꾼 막기"},
+ {w:"child",k:"foe",c:7,pen:7,t:"늑대 동굴 앞의 밀렵꾼 막기"},
  {w:"child",k:"boss",pen:7,t:"밀렵꾼 두목 잡기"},
  {w:"child",who:"star",t:"한별에게 알리기"}];
 let zq={s:0,n:0,c:[],e:0};
@@ -21955,9 +21956,9 @@ function zooKid(n,dt){const Z=zooOn(),j=Z&&Z.job;if(!j||j.kid!==n){n.gone2=true;
  const d=dist(n,player);if(d>58)pentSteer(n,player.x,player.y,d>220?235:150,dt);else{n.vx*=.8;n.vy*=.8;}
  const F=interiorNPCs.find(q=>q.zs==="sky"||q.zs==="star");j.done=!!(F&&dist(n,F)<230);}
 /* ---- 밀렵꾼 ---- */
-function zooFoeSpawn(Z,boss,i){
+function zooFoeSpawn(Z,boss,i,jol){ /* jol: 두 번째 무리, 검은 모자 쫄병 1~4 */
  const p=Z.pens[7],N=Z.nodes.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<330),q=N.length?N[i%N.length]:p,F=boss?ZFOLK.boss:ZFOLK.gang,hp=Math.round((boss?1850:200)*zPow()),c=pick(CIT_PAL);
- const n={zfoe:1,zboss:!!boss,x:boss?p.x:q.x+rand(-14,14),y:boss?p.y:q.y+rand(-10,10),vx:0,vy:0,face:Math.PI/2,walk:0,blink:3,wait:999,tx:0,ty:0,clerk:false,role:F.title,title:F.title,hostileKind:null,aiState:"calm",suspect:0,hp,maxhp:hp,dead:false,hurtT:0,attackT:0,cool:rand(.3,1),charmedT:0,panic:0,sprite:F.sprite,spriteH:68,look:0,acc:null,accCol:"#000",pal:{hair:"#111",hairD:"#000",style:"short",jacket:"#222",shirt:"#333",pants:"#222",shoes:"#111",skin:"#ffd9b3"},hot:true,net:boss?3:rand(1.2,2.6),gk:boss?0:i%3+1};if(!boss)n.sprite=["glnet","gldart1","gldart2"][i%3];
+ const n={zfoe:1,zboss:!!boss,x:boss?p.x:q.x+rand(-14,14),y:boss?p.y:q.y+rand(-10,10),vx:0,vy:0,face:Math.PI/2,walk:0,blink:3,wait:999,tx:0,ty:0,clerk:false,role:F.title,title:F.title,hostileKind:null,aiState:"calm",suspect:0,hp,maxhp:hp,dead:false,hurtT:0,attackT:0,cool:rand(.3,1),charmedT:0,panic:0,sprite:F.sprite,spriteH:68,look:0,acc:null,accCol:"#000",pal:{hair:"#111",hairD:"#000",style:"short",jacket:"#222",shirt:"#333",pants:"#222",shoes:"#111",skin:"#ffd9b3"},hot:true,net:boss?3:rand(1.2,2.6),gk:boss?0:i%3+1};if(!boss){n.sprite=["glnet","gldart1","gldart2"][i%3];if(jol){n.sprite="jol"+jol;n.gk=jol===1||jol===4?1:2;n.role=n.title="밀렵꾼 쫄병";n.on=1;}}
  if(boss){n.npcId=F.id;n.npcName=F.name;n.age=F.age;}interiorNPCs.push(n);return n;}
 function zooFoeAct(n,dt){
  const Z=zooOn(),d=dist(n,player);if(!Z)return;
@@ -21997,13 +21998,14 @@ function zooFed(p){const Z=zooOn(),s=zqNow(),j=Z.job;if(s&&s.k==="feed"&&s.w===Z
 function zqHtml(){const s=zqNow();return'<div class="gradeTitle" style="color:#8fd48a">🦁 동물원 이야기 「우리가 열린 밤」</div><div class="sk" style="text-align:left">'+(s?(zq.s?"진행 "+zq.s+"/"+ZQ.length+" · ":"")+ZOO_INFO[s.w].name+": "+s.t+(s.c?" "+zq.n+"/"+s.c:""):"✅ 끝 — 명예 사육사")+"</div>"+(s?'<button class="dBtn" id="zqGo">🦁 '+ZOO_INFO[s.w].name+'으로 길안내</button>':"");}
 function zqBind(){const b=$("zqGo");if(b)b.onclick=()=>{const s=zqNow();closePanel();if(inInterior||inStation){toast("밖으로 나가서 길안내를 켜자",2600);return;}const B=BUILDINGS.find(q=>q.zoo===s.w);if(B)startAutoNav({x:B.x+B.w/2,y:B.y+B.h+40,label:B.name});};}
 /* ===== 여덟 방향을 따로 그려 준 사람 (가로: 서기, 걷기 둘, 공격 셋 · 세로: 방향) ===== */
-const FOLK8={pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
+const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),FOLK8={jol1:JOL([67,50]),jol2:JOL([145,55]),jol3:JOL([145,55]),jol4:JOL([67,50]),pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
 function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  const F=FOLK8[e.sprite];if(!F.im){F.im=new Image();F.im.src="assets/folk8-"+e.sprite+"-v1.webp";}if(!F.im.complete||!F.im.naturalWidth)return;
- const d=dirFromFace(face),r=F.one?0:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
- if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.still)f=0;else if(F.one&&!f)f=2;}
+ const d=dirFromFace(face),r=F.one?0:F.tip&&e.shot>0?Math.cos(face)<0?8:9:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
+ if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
  const s=(HUMAN_H+4)/F.tall,w=F.w*s,h=F.h*s,Q=Math.cos(face);if(F.one&&Math.abs(Q)>.2)e.fs=Q>0?1:-1;const sx=hurt>0?snapB(Math.sin(timeNow*70)*2.5):0;
- pxEllipse(ctx,x+3,y+2,23,8,"rgba(16,20,14,.32)",3);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(snapB(x)+sx,snapB(y)-h+2+(F.base||0)*s+b*BLOCK);if(F.one&&(e.fs||F.one)!==F.one)ctx.scale(-1,1);ctx.drawImage(F.im,f*F.w,r*F.h,F.w,F.h,-w/2,0,w,h);ctx.restore();}
+ pxEllipse(ctx,x+3,y+2,23,8,"rgba(16,20,14,.32)",3);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(snapB(x)+sx,snapB(y)-h+2+(F.base||0)*s+b*BLOCK);if(F.one&&(e.fs||F.one)!==F.one)ctx.scale(-1,1);ctx.drawImage(F.im,f*F.w,r*F.h,F.w,F.h,-w/2,0,w,h);ctx.restore();
+ if(F.tip&&e.shot>.38&&e.shot<=.55){const X=snapB(x+(Math.cos(face)<0?-1:1)*F.tip[0]*s),Y=snapB(y-F.tip[1]*s),c=e.gk===1?["#ffffff","#dfe6ee"]:["#fff6c8","#ffb84a"];px(ctx,X-7,Y-3,14,6,c[1]);px(ctx,X-3,Y-7,6,14,c[1]);px(ctx,X-4,Y-4,8,8,c[0]);}}
 /* ===== 사파리 버스와 지프 ===== */
 const SAF_IM=new Image();SAF_IM.src="assets/safari-cars-v1.webp";const SAF={bus:{q:[0,0,46,108],fee:20000,n:"사파리 버스"},jeep:{q:[48,0,42,83],fee:30000,n:"사파리 지프"}},SAF_SPR={};
 const SAF_AT={grand:{bus:[706,1296,0],jeep:[440,1268,0],stop:[8,1,10,11,12]},child:{bus:[864,1376,0],jeep:[716,1376,0],stop:[6,16,7,2]}};
@@ -22059,7 +22061,7 @@ function zooWildTick(Z,dt){
  if(s&&s.w===Z.id&&Z.t>3){
   if(s.k==="esc"&&!Z.ev&&(Z.redo=(Z.redo===undefined?4:Z.redo)-dt)<=0){Z.redo=14;zooEscStory(Z);}
   const live=interiorNPCs.filter(n=>n.zfoe&&!n.gone2).length;
-  if(s.k==="foe"&&!live){for(let i=zq.n;i<s.c;i++)zooFoeSpawn(Z,false,i*2);updateHUD();}
+  if(s.k==="foe"&&!live){const w=zq.n<3?0:3;for(let i=zq.n;i<(w?s.c:3);i++)zooFoeSpawn(Z,false,i*2,w?i-w+1:0);if(w)toast("🚨 <b>쫄병 넷이 몰려온다!</b><br>둘은 그물, 둘은 마취총을 쏜다",3600);updateHUD();}
   if(s.k==="boss"&&!interiorNPCs.some(n=>n.zboss)&&live===0){const n=zooFoeSpawn(Z,true,0);toast("😈 <b>밀렵꾼 두목이 나타났다!</b><br>그물이 날아오면 동그라미 밖으로 피해라",4200);updateHUD();}}
  /* 가끔은 저절로 사고가 난다 */
  if(!Z.ev&&!Z.ride&&wanted<=0&&!panel_()&&!(s&&s.w===Z.id&&(s.k==="esc"||s.k==="foe"||s.k==="boss"))&&!Z.job&&(Z.acc-=dt)<=0){const L=Z.pens.filter(p=>zPenBeasts(Z,p).length&&Math.hypot(p.x-player.x,p.y-player.y)<2600);if(L.length)zooBreak(pick(L),"acc",3);Z.acc=rand(300,460);}
@@ -25575,7 +25577,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-118";
+const BUILD="20261227-119";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
