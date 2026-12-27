@@ -1303,7 +1303,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>빙의 존재</b> — 악마는 시민·동물에 빙의해 섞여 있다. 평소엔 평범하지만 눈빛·그림자·오로라가 이상해지는 순간이 있다. 가까이 가면 드러나 주변 사람까지 공격하고, 시민은 도망·신고하며 경찰이 출동한다. 쓰러뜨리면 숙주는 무사히 빙의만 풀린다 (살인 범죄 아님). 하급 몬스터는 드물게만 나온다.<br>
     <b>수배 최대 7성</b> — 4성부터 군대, 5성 군 특수부대, 6성 헬기, 7성 탱크가 온다. 별은 계속 범죄를 저지를 때만 단계적으로 오른다.<br>
     <b>역할별 총원</b> — 시민·경찰(60명)·의사(12명)·군인(40명)은 정해진 숫자만 있고, 죽으면 1시간 뒤 환생한다 (저장에 타이머 유지). 군부대는 하남 쪽, 병원은 광화문 남쪽에 있다.<br>
-    <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>광장 비둘기</b>는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
+    <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>거리의 새</b>(참새·비둘기·까치·까마귀)는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
     <b>도시 생활</b> — 시민이 적당히 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고 빨리 걷고, 출퇴근 시간엔 바삐 움직인다. 차 사고가 나면 시민이 모여 촬영하고 경찰이 조사하러 오며 구급차가 출동한다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
     <b>🕵 수사와 신고</b> — 경찰이 눈앞에서 보면 바로 쫓기지만, <b>시민이 보면 머리 위에 🚨 표시가 뜨고 약 20초 뒤에 신고</b>한다. 그 전에 홀리거나 입을 막으면 아무도 너인 줄 모른다. 신고가 쌓이면 <b>사건 조사(20%) → 몽타주(45%, 검문) → 이름 확보(75%) → 체포영장(100%)</b> 순서로 좁혀 온다. 거리에서 악마 능력을 쓰는 모습도 들키면 의심받는다. 조용히 지내면 식고, 붙잡혀 죗값을 치르면 사라진다. 서울시장은 <b>네 이름을 알아낸 뒤</b>에야 경찰을 보낸다.<br>
     <b>🔪 1번 연쇄 살인마</b> — 평범한 시민처럼 다니다가 경찰과 목격자가 없을 때 아무나 덮치고 사라진다. 플레이어도 노린다. <b>2번 우의 살인마</b>는 비 오는 날에만 나온다. 쓰러뜨리면 현상금 2,000만원이고 죄가 아니다. 이런 NPC가 사건을 일으키면 경찰·기자의 관심이 나뉘어 네 의심도 조금 줄어든다.<br>
@@ -3485,13 +3485,13 @@ function resetWorld(){
    makeEnemy("lesser",2600,3500),makeEnemy("lesser",6350,3650)];
  /* 도시형 적: 광장 비둘기 떼 · 골목 쥐 떼 · 편의점 앞 취객 · 종로 강도 */
  spawnRivals();
- for(let i=0;i<5;i++)enemies.push(makeEnemy("city",1040+rand(-70,90),1120+rand(-60,80),"pigeon"));
+ birdFlock(1050,1130,"pigeon");
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",720+rand(-50,60),1560+rand(-50,60),"rat"));
  enemies.push(makeEnemy("city",640,1470,"drunk"));
  enemies.push(makeEnemy("city",1985,1080,"robber"));
  enemies.push(makeEnemy("city",4460,3620,"robber"));
  enemies.push(makeEnemy("city",6350,2380,"drunk"));
- for(let i=0;i<4;i++)enemies.push(makeEnemy("city",4460+rand(-90,90),3560+rand(-70,70),"pigeon"));
+ birdFlock(4460,3560,"sparrow");
  for(let i=0;i<4;i++)enemies.push(makeEnemy("city",2480+rand(-60,60),3560+rand(-60,60),"rat"));
  projectiles=[];particles=[];orbs=[];floaters=[];spirits=[];contracted.clear();carFind=null;crookGap=8;crookKillGap=60;
  greaterContract=null;greaterSeen=new Set();greaterOmenT=300;followers=[]; /* 계약 없이 시작한다 — 악마가 먼저 다가온다 */
@@ -3830,43 +3830,49 @@ function drawRat(c,e){
   c.globalAlpha=1;}
  c.restore();
 }
-/* 비둘기: 쥐와 같은 방식의 스프라이트 시트(assets/pigeon-sheet.png).
-   0~3 걷기(머리 까딱·다리 교차), 4 쪼기, 5 가만히, 6~9 날갯짓.
-   목깃 무지개빛·날개 검은 띠 두 줄·꼬리 부채·주황 눈이 또렷하다.
-   원본은 오른쪽을 보므로 왼쪽으로 갈 때만 뒤집는다 */
-const PIGEON_IMG=new Image();PIGEON_IMG.src="assets/pigeon-sheet.png";
-PIGEON_IMG.onload=()=>{const t=document.createElement("canvas");
- t.width=PIGEON_IMG.naturalWidth;t.height=PIGEON_IMG.naturalHeight;
- const tc=t.getContext("2d");tc.drawImage(PIGEON_IMG,0,0);
- tc.globalCompositeOperation="source-in";tc.fillStyle="#ff2244";
- tc.fillRect(0,0,t.width,t.height);PIGEON_IMG._tint=t;};
+/* ===== 거리의 새 =====
+   assets/birds-v1.webp: 한 칸 176×176. 열은 서기·걷기 2장·쪼기·날갯짓 4장, 줄은 8방향(ANI8_ROW 순서).
+   q=그림 배율, p=무리가 나타날 확률, n=무리 크기, s=울음 글자, ht=나는 높이 */
+const BIRDS={
+ sparrow:{name:"참새",col:0,row:0,q:.27,h:20,hp:14,p:.45,n:[4,7],s:["짹짹!","포르르!","짹!"],ht:[70,110],run:26,step:7,tint:"#e8c39a"},
+ pigeon:{name:"비둘기",col:0,row:8,q:.37,h:34,hp:30,p:.35,n:[3,6],s:["푸드덕!","구구!","푸드드득!"],ht:[80,130],run:32,step:7,tint:"#a8c8ec"},
+ magpie:{name:"까치",col:8,row:0,q:.32,h:33,hp:36,p:.15,n:[1,2],s:["깍깍!","깍!"],ht:[80,130],run:40,step:12,tint:"#9fc4e8"},
+ crow:{name:"까마귀",col:8,row:8,q:.44,h:44,hp:52,p:.05,n:[1,2],s:["까악!","까아악!"],ht:[110,170],run:34,step:9,tint:"#a9b4cc"}};
+const BIRD_DIR=["front","frontL","left","backL","back","backR","right","frontR"],BIRD_IMG=new Image();BIRD_IMG.src="assets/birds-v1.webp";
+const birdCalm=e=>e.sub==="pigeon"&&e.kind==="city"&&!e.provoked&&!e._enemyOfPlayer;
+let birdFl=1;
+function pickBird(){let r=Math.random();for(const k in BIRDS)if((r-=BIRDS[k].p)<0)return k;return"sparrow";}
+function makeBird(k,x,y,fl){const e=makeCityEnemy("pigeon",x,y),B=BIRDS[k];e.bird=k;e.fl=fl;e.mtype={...CITY_TYPES.pigeon,name:B.name,h:B.h,hp:B.hp,col:B.tint};e.hp=e.maxhp=B.hp;e.tripT=rand(8,26);return e;}
+/* 참새와 비둘기는 늘 떼로, 까치는 한두 마리, 까마귀는 한두 마리지만 가끔 셋에서 다섯 마리 떼로 온다 */
+function birdFlock(x,y,k){k=k||pickBird();const B=BIRDS[k],n=k==="crow"&&Math.random()<.3?irand(3,5):irand(B.n[0],B.n[1]),fl=birdFl++,w=k==="sparrow"?46:64;for(let i=0;i<n;i++)enemies.push(makeBird(k,x+rand(-w,w),y+rand(-w*.7,w*.7),fl));return n;}
+/* st: 0 서기 1·2 걷기 3 쪼기 4~7 날기 */
+function drawBirdSprite(c,k,x,y,z,face,st,o){
+ const B=BIRDS[k];pxEllipse(c,x+2,y+1,B.h*(z>8?.3:.42),B.h*(z>8?.09:.14),"rgba(16,20,14,"+(z>8?Math.max(.08,.2-z*.0008):.28)+")",BLOCK);
+ if(!BIRD_IMG.complete||!BIRD_IMG.naturalWidth)return;
+ const q=B.q,W=176*q,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";if(o)c.globalAlpha=o;
+ c.drawImage(BIRD_IMG,(B.col+st)*176,(B.row+BIRD_DIR.indexOf(dirFromFace(face)))*176,176,176,x-W/2,y-z-(st>3?96:145)*q,W,W);c.globalAlpha=1;c.imageSmoothingEnabled=sm;}
 function drawPigeon(c,e){
- const fx=Math.cos(e.face)<0?-1:1;
- const flying=e.flyH>8,gy=e.y-e.flyH;
- const moving=Math.hypot(e.vx,e.vy)>8&&!flying;
- pxEllipse(c,e.x+3,e.y+2,flying?13:16,flying?3.6:5,"rgba(16,20,14,"+(flying?".18":".30")+")",3);
- if(!PIGEON_IMG.complete||!PIGEON_IMG.naturalWidth)return;
- let frame;
- if(flying)frame=6+(Math.floor(timeNow*11+e.seed*3)%4);
- else if(e.peckT>0&&Math.sin(e.peckT*8.5)>0.25)frame=4;      /* 쪼는 동작 */
- else if(moving)frame=Math.floor(Math.abs(e.walk)*2.2+e.seed)%4;
- else frame=(Math.floor(timeNow*0.9+e.seed)%5===0)?4:5;      /* 가끔 쪼기 */
- const bob=flying?Math.sin(timeNow*9+e.seed)*2.4:0;
- const lunge=e.attackT>0?Math.sin((1-e.attackT/0.26)*Math.PI)*7:0;
- const sc=1.22,dw=60*sc,dh=38*sc;
- c.save();
- c.translate(e.x+fx*lunge,gy+2+bob);
- c.scale(fx,1);
- c.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
- c.drawImage(PIGEON_IMG,frame*60,0,60,38,-dw/2,-dh,dw,dh);
- if(e.hurtT>0&&PIGEON_IMG._tint){c.globalAlpha=Math.min(.6,e.hurtT*2.2);
-  c.drawImage(PIGEON_IMG._tint,frame*60,0,60,38,-dw/2,-dh,dw,dh);
-  c.globalAlpha=1;}
- c.restore();
- if(e.diveT>0){ /* 내리꽂을 때 속도선 */
-   px(c,e.x-18,gy-46,3.4,14,"rgba(255,255,255,.65)");
-   px(c,e.x+15,gy-50,3.4,16,"rgba(255,255,255,.5)");}
+ const k=e.bird||"pigeon",B=BIRDS[k],fly=e.flyH>8,sp=Math.hypot(e.vx,e.vy),lunge=e.attackT>0?Math.sin((1-e.attackT/.26)*Math.PI)*7:0;let st=0,z=e.flyH||0;
+ if(fly){const rate=k==="sparrow"?17:k==="crow"?8:11,g=e.trip&&!e.scaredT&&k!=="sparrow"&&Math.sin(timeNow*1.3+e.seed)>.45;st=4+(g?1:Math.floor(timeNow*rate+e.seed*3)%4);z+=Math.sin(timeNow*5+e.seed)*2+6;}
+ else if(e.peckT>0&&Math.sin(e.peckT*8.5)>.1)st=3;
+ else if(sp>8){if(k==="sparrow"||k==="magpie"){const u=Math.abs(Math.sin((e.walk||0)*1.6+e.seed));z+=u*(k==="sparrow"?5:6);st=u>.5?1:0;} /* 콩콩 뛴다 */ else st=[1,0,2,0][Math.floor(timeNow*7+e.seed)%4];}
+ drawBirdSprite(c,k,e.x+Math.cos(e.face)*lunge,e.y,z,e.face,st,e.hurtT>0&&Math.floor(timeNow*20)%2?.45:0);
+ if(e.diveT>0){const gy=e.y-e.flyH;px(c,e.x-18,gy-46,3.4,14,"rgba(255,255,255,.65)");px(c,e.x+15,gy-50,3.4,16,"rgba(255,255,255,.5)");}
 }
+/* 날아서 자리를 옮긴다. 떼는 같이 떠서 같이 내린다. 돌아오는 값이 참이면 이번 걸음은 끝 */
+function birdTrip(e,dt){
+ const B=BIRDS[e.bird||"pigeon"];
+ if(!e.trip){e.tripT=(e.tripT===undefined?rand(10,30):e.tripT)-dt;if(e.tripT>0||e.flyH>0||e.charmedT>0||isThrall(e)||e.stunT>0)return false;e.tripT=rand(16,38);
+  let g=null;for(let i=0;i<12&&!g;i++){const a=rand(0,6.28),m=rand(380,820),x=clamp(e.x+Math.cos(a)*m,130,W-130),y=clamp(e.y+Math.sin(a)*m*.8,170,H-170);if(!onRoad(x,y,16)&&!BUILDINGS.some(b=>x>b.x-24&&x<b.x+b.w+24&&y>b.y-14&&y<b.y+b.h+24))g=[x,y];}
+  if(!g)return false;const z=rand(B.ht[0],B.ht[1]);
+  enemies.forEach(o=>{if(o!==e&&(!e.fl||o.fl!==e.fl)||o.dead||o.provoked||isThrall(o)||o.trip||o.sub!=="pigeon"||dist(o,e)>420)return;o.tripT=rand(16,38);o.trip={x:g[0]+rand(-50,50),y:g[1]+rand(-36,36),z:z+rand(-14,14),w:o===e?0:rand(.05,.6),t:0};});
+  if(e.trip&&inView(e.x,e.y,0)&&Math.random()<.4)floater(e.x,e.y-B.h-12,pick(B.s),"#d9ecff");}
+ const T=e.trip;if(!T)return false;if(T.w>0){T.w-=dt;e.vx*=.8;e.vy*=.8;return true;}
+ T.t+=dt;const dx=T.x-e.x,dy=T.y-e.y,d=Math.hypot(dx,dy)||1,sp=(e.bird==="sparrow"?230:205)*Math.min(1,.35+T.t)*(d<90?.6:1),a=Math.atan2(dy,dx),u=Math.min(1,dt*4);
+ e.vx+=(Math.cos(a)*sp-e.vx)*u;e.vy+=(Math.sin(a)*sp-e.vy)*u;e.face=Math.atan2(e.vy,e.vx);
+ if(d>190)e.flyH=Math.min(T.z,(e.flyH||0)+dt*110);else e.flyH=Math.max(d<16?0:4,Math.min(e.flyH,d*.6+4));
+ if(d<16||T.t>14){e.trip=null;e.vx*=.2;e.vy*=.2;if(T.t>14)return true;e.flyH=0;e.homeX=e.wx=e.x;e.homeY=e.wy=e.y;e.peckT=rand(0,2);collide(e,9);}
+ return true;}
 
 /* 강도·취객: 네모 픽셀 디테일 + 모션 (후드·복면·칼 / 술병·넥타이·비틀거림) */
 function drawCityHuman(c,e){
@@ -4005,6 +4011,7 @@ function drawCityEnemy(c,e){
  const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h-(e.npcId==="hg-sera"?20:0);
  const near=dist(e,player)<(e.sub==="gang"||e.sub==="guard"?300:460);
  if((e.sub==="killer"||e.vil==="fire")&&!e.outed)return; /* 정체를 들키기 전에는 이름표도 없다 */
+ if(birdCalm(e)&&!isThrall(e)&&!(e.hp<e.maxhp))return;
  if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
    if(!calmId(e.npcId))hpBar(e.x,topY-9,e.hp/e.maxhp,e.sub==="rat"||e.sub==="pigeon"?30:38,t.col);if(e.dm)return;
    c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
@@ -13194,7 +13201,7 @@ function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
  /* 몬스터를 노린 공격은 몬스터에게만 닿는다. 옆에 붙어 있던 시민·경찰이
     같이 맞아 폭행·살인으로 신고되는 일이 없게 한다 (몬스터 처치는 범죄가 아니다).
     몬스터가 없을 때 사람을 때리는 건 지금처럼 범죄다. */
- let enemyHits=enemies.filter(e=>!e.dead&&inArc(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
+ let enemyHits=enemies.filter(e=>!e.dead&&!(e.flyH>50)&&inArc(e));if(enemyHits.some(e=>!birdCalm(e)))enemyHits=enemyHits.filter(e=>!birdCalm(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
  const hitMonster=enemyHits.length>0;
  if(enemyHits.length)petSetTarget(enemyHits[0]);
  else if(_aim.enemy)petSetTarget(_aim.enemy);
@@ -13530,7 +13537,7 @@ function tickThrallOne(dt){
  if(indoor){
    const list=inInterior?interiorNPCs:stationNPCs;
    if(!thrallAv||!list.includes(thrallAv)){
-     thrallAv={kind:t.kind,sub:t.sub,host:t.host,mtype:t.mtype,variant:t.variant,seed:t.seed,revealed:t.revealed,demon:t.demon,
+     thrallAv={kind:t.kind,sub:t.sub,bird:t.bird,host:t.host,mtype:t.mtype,variant:t.variant,seed:t.seed,revealed:t.revealed,demon:t.demon,
        flyH:0,flyT:0,diveT:0,peckT:0,lungeT:0,fleeT:0,x:player.x-50+(thralls.indexOf(thrallCur)%4)*32,y:player.y+20+Math.floor(thralls.indexOf(thrallCur)/4)*14,vx:0,vy:0,face:player.face,walk:0,blink:3,wait:0,tx:0,ty:0,
        role:"내 수하",aiState:"calm",hostileKind:null,hp:t.hp,maxhp:t.maxhp,dead:false,hurtT:0,attackT:0,cool:0,panic:0,
        sprite:t.sprite,spriteH:t.spriteH,look:t.look,acc:t.acc,accCol:t.accCol,pal:t.pal};
@@ -13589,11 +13596,11 @@ function nearestEnemyFrom(from,maxD){let best=null,bd=maxD||460;
  if(inInterior||inStation){(inInterior?interiorNPCs:stationNPCs).forEach(e=>{
    if(e.dead||!e.hostileKind&&!e.hot)return;const d=Math.hypot(e.x-from.x,e.y-from.y);
    if(d<bd){bd=d;best=e;}});return best;}
- enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=Math.hypot(e.x-from.x,e.y-from.y);if(d<bd){bd=d;best=e;}});return best;}
+ enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||birdCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=Math.hypot(e.x-from.x,e.y-from.y);if(d<bd){bd=d;best=e;}});return best;}
 function nearestEnemy(maxD){let best=null,bd=maxD||560;
  if(inInterior||inStation){(inInterior?interiorNPCs:stationNPCs).forEach(e=>{
    if(e.dead||!e.hostileKind&&!e.hot)return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
- enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
+ enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||birdCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
 function aimTarget(){ /* {angle,x,y,enemy} */
  /* PC는 항상 마우스 커서 위치로 조준한다. 터치 기기라도 최근에 마우스를 움직였으면 마우스가 우선이다 */
  if(mode==="play"&&(!isTouch()||(mouse.active&&performance.now()-mouse.last<4000))){
@@ -16944,7 +16951,8 @@ function update(dt){
            !BUILDINGS.some(b=>x>b.x-14&&x<b.x+b.w+14&&y>b.y-8&&y<b.y+b.h+14);}
        if(ok)enemies.push(makeEnemy("city",x+rand(-46,46),y+rand(-36,36),sub));}};
    if(nearSub("rat")<(night?9:6))spawnAt2("rat",irand(3,5),false);
-   if(nearSub("pigeon")<(night?3:8))spawnAt2("pigeon",irand(3,5),true);
+   {const g=new Set();enemies.forEach(e=>{if(!e.dead&&e.sub==="pigeon"&&e.kind==="city"&&dist(e,player)<1500)g.add(e.fl||0);});
+    if(g.size<(night?2:isTouch()?4:5)){const n0=enemies.length;spawnAt2("pigeon",1,true);if(enemies.length>n0){const p=enemies.pop();birdFlock(p.x,p.y);}}} /* 무리마다 참새 45·비둘기 35·까치 15·까마귀 5% */
    if(nearSub("robber")<(night?6:4)&&Math.random()<0.85)spawnAt2("robber",Math.random()<(night?.45:.25)?2:1,true); /* 가끔 둘이 함께 다닌다 */
    if(nearSub("drunk")<(night?5:2)&&Math.random()<0.8)spawnAt2("drunk",1,true);
    /* 너무 멀어진 도시형 적은 정리 (다음 보충 때 근처에 다시 나타난다) */
@@ -17142,7 +17150,7 @@ function updateCityEnemy(e,d,t,dt){
        e.diveT-=dt;e.flyH=Math.max(14,e.flyH-dt*150);
        steer(e,player.x,player.y-6,238,dt);
        if(d<46&&!e._diveHit){e._diveHit=true;e.attackT=0.26;hurtPlayer(t.dmg,e.face,e);
-         floater(e.x,e.y-e.flyH-34,"구구! 쪼았다","#d9ecff");}
+         floater(e.x,e.y-e.flyH-34,pick(BIRDS[e.bird||"pigeon"].s)+" 쪼았다","#d9ecff");}
        if(e.diveT<=0)e.cool=t.cool*rand(0.85,1.25);
      }else{ /* 플레이어 위를 빙빙 돈다 */
        const a=timeNow*1.9+e.seed;
@@ -17150,12 +17158,16 @@ function updateCityEnemy(e,d,t,dt){
        if(e.cool<=0&&d<300){e.diveT=0.62;e._diveHit=false;
          e.face=Math.atan2(player.y-e.y,player.x-e.x);beep(740,.08,"square",.025);}}
    }else{
-     if(((d<115&&stealthT<=0)||e.scaredT>0)&&!player.jailed&&!player.dead){
+     e._ct=(e._ct||rand(0,.3))-dt;if(e._ct<=0){e._ct=.3;if(!e.flyH&&!(e.scaredT>0)&&d<1100&&cars.some(c=>!c.dead&&Math.abs(c.speed||0)>40&&Math.abs(c.x-e.x)<105&&Math.abs(c.y-e.y)<105))e.scaredT=rand(.9,1.6);} /* 차가 오면 피한다 */
+     const scare=!isThrall(e)&&d<(player.inCar?170:Math.hypot(player.vx,player.vy)>150?135:e.bird==="crow"?80:96)&&stealthT<=0&&!(e.trip&&e.flyH>50);
+     if(scare&&!e.flyH&&e.fl)enemies.forEach(o=>{if(o.fl===e.fl&&o!==e&&!o.dead&&!o.flyH&&!(o.scaredT>0)&&dist(o,e)<200)o.scaredT=rand(.5,1.3);}); /* 하나가 날면 떼가 같이 난다 */
+     if((scare||e.scaredT>0)&&!player.jailed&&!player.dead){e.trip=null;
        /* 가까이 가면 푸드덕 흩어져 날아간다 */
        e.flyH=Math.min(62,(e.flyH||0)+dt*190);
        const a=Math.atan2(e.y-player.y,e.x-player.x)+Math.sin(e.seed*9)*0.8;
        steer(e,e.x+Math.cos(a)*260,e.y+Math.sin(a)*190,168,dt);
-       if(Math.random()<dt*0.9)floater(e.x,e.y-e.flyH-34,pick(["푸드덕!","구구!","푸드드득!"]),"#d9ecff");
+       if(Math.random()<dt*(e.bird==="sparrow"?.3:.6))floater(e.x,e.y-e.flyH-BIRDS[e.bird||"pigeon"].h,pick(BIRDS[e.bird||"pigeon"].s),"#d9ecff");
+     }else if(birdTrip(e,dt)){
      }else if(e.flyH>0){ /* 멀어지면 내려앉는다 */
        e.flyH=Math.max(0,e.flyH-dt*95);
        steer(e,e.homeX+Math.sin(e.seed)*160,e.homeY+Math.cos(e.seed)*110,120,dt);
@@ -17165,7 +17177,7 @@ function updateCityEnemy(e,d,t,dt){
        if(e.wt<=0){e.wt=rand(1.6,4);e.wx=e.homeX+rand(-220,220);e.wy=e.homeY+rand(-160,160);
          if(Math.random()<0.55)e.peckT=rand(1.2,2.4);}
        if(e.peckT>0){e.vx*=0.82;e.vy*=0.82;}
-       else if(Math.hypot(e.wx-e.x,e.wy-e.y)>22)steer(e,e.wx,e.wy,34,dt);
+       else if(Math.hypot(e.wx-e.x,e.wy-e.y)>22)steer(e,e.wx,e.wy,BIRDS[e.bird||"pigeon"].run,dt);
        else e.vx*=0.85,e.vy*=0.85;
      }
    }
@@ -18435,7 +18447,7 @@ function render(){
    hpBar(p.x,p.y-92,p.hp/(p.maxhp||90),34,p.swat?"#ff8a5c":"#38bdf8");
    ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle=p.swat?"#ffc4a8":"#bfe0ff";
    ctx.fillText(p.title||(p.role==="교도관"?"교도관":p.soldierSF?"군 특수부대":p.soldier?"군인":p.swat?"경찰특공대":"경찰"),p.x,p.y-98);}}));
- enemies.filter(e=>!e.dead&&inView(e.x,e.y,300)).forEach(e=>drawables.push({y:e.y,f:()=>{
+ enemies.filter(e=>!e.dead&&inView(e.x,e.y,300)).forEach(e=>drawables.push({y:e.y+(e.flyH>30?420:0),f:()=>{
    if(e.kind==="lesser")drawLesser(ctx,e);
    else if(e.kind==="city"){if(e._foe&&e.sub==="gang"&&gangHasMeph(e)&&!isThrall(e)){const D=devilById("mephisto");e._dspd=Math.hypot(e.vx,e.vy);e._moving=e._dspd>12;drawDemon(ctx,e.x-Math.cos(e.face)*70,e.y-Math.sin(e.face)*40-6,D,e.face,e.walk,0,e);}drawCityEnemy(ctx,e);}
    else if(e.kind==="possessed")drawPossessed(ctx,e);
@@ -21331,6 +21343,8 @@ function zooFrame(Z,k,f,s){
  if(!s)g.drawImage(Z.at,q[0],q[1],w,h,0,e,w,h);else for(let i=0;i<w;i++)g.drawImage(Z.at,q[0]+i,q[1],1,h,i,e+Math.round((i/w-.5)*2*m),1,h);
  c._e=e;Z.fr.set(key,c);return c;}
 function zooDrawAni(Z,a){
+ if(BIRDS[a.k]&&Z.birds.includes(a)){const fly=a.fly>0;if(a.tx!==undefined&&(fly||a.go))a.bd=fly?Math.atan2(a.ty-a.fy,a.tx-a.fx):Math.atan2(a.ty-a.y,a.tx-a.x);
+  const hop=a.go&&(a.k==="sparrow"||a.k==="magpie")?Math.abs(Math.sin((a.step||0)*.35))*5:0;return drawBirdSprite(ctx,a.k,a.x,a.y,fly?a.z+4:hop,a.bd===undefined?(a.flip<0?Math.PI:0):a.bd,fly?4+Math.floor(a.w*(a.k==="sparrow"?17:11))%4:a.go?1+Math.floor((a.step||0)/6)%2:Math.sin(a.w*1.7)>.35?3:0);}
  const M=ZOO_ANI[a.k],w=M[2]*BLOCK,h=M[3]*BLOCK,walk=a.go&&M[4].length>1,stride=clamp(M[3]*.34,5,17)*BLOCK/4,f=walk?1+Math.floor((a.step||0)/stride)%4:0,s=Math.round(a.sh*2);
  const A=ANI8[a.k],im8=A&&ani8Im(a.k),c=im8?null:zooFrame(Z,a.k,f,s);if(!c&&!im8)return;const x=snapB(a.x),y=snapB(a.y),wet=a.wet&&!(a.jump>0);
  let up=a.z,sy=1;
@@ -25289,7 +25303,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p109";
+const BUILD="20261227-p110";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
