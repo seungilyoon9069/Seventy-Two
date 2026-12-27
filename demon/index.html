@@ -1092,6 +1092,9 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #rcPos{color:var(--g1)}#rcPos b{font-size:34px;font-weight:normal;line-height:36px}#rcLap b{font-size:20px;font-weight:normal;color:var(--g1)}#rcTime,#rcSpd{color:var(--sub);font-size:13px}
 #rcR{right:calc(7px + env(safe-area-inset-right,0px));padding:2px}#rcMap{display:block;width:148px;height:83px;image-rendering:pixelated}
 #rcQuit{position:absolute;z-index:6;right:calc(7px + env(safe-area-inset-right,0px));top:calc(114px + env(safe-area-inset-top,0px));min-width:64px;height:36px;border:4px solid transparent;border-image:var(--luxp) 4;background:var(--lac) padding-box;color:var(--cr);font:12px Galmuri11,sans-serif}
+#rcGas{display:none;position:absolute;z-index:6;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:112px;height:112px;padding:0;border:0;border-radius:50%;background:none center/100% 100% no-repeat;image-rendering:pixelated;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#rcGas i{position:absolute;left:30px;top:16px;width:52px;height:52px;background:url(assets/race-gas-v1.png) 0 0/52px 52px no-repeat;image-rendering:pixelated;pointer-events:none}#rcGas .skNm{bottom:20px;font-size:14px;line-height:16px;pointer-events:none}#rcGas.on{filter:brightness(1.45)}#rcGas.on i{top:21px;height:46px;background-size:52px 46px}
+@media(pointer:coarse){#rcGas{display:block}}@media(pointer:coarse) and (max-height:520px){#rcGas{bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:761px) and (min-height:521px){#rcMap{width:192px;height:108px}#rcQuit{top:139px}}
 .raceMoney{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:8px 0;padding:8px 10px;border:1px solid var(--g3);background:rgba(0,0,0,.34);font-size:13px;color:var(--sub)}.raceMoney b{color:var(--g1);font-size:16px;font-weight:normal;flex-basis:100%}
 .rcRow{display:flex;gap:10px;padding:5px 8px;border-bottom:1px solid rgba(210,171,104,.22);font-size:13px}.rcRow b{width:20px;color:var(--g2)}.rcRow span{flex:1}.rcRow i{font-style:normal;color:var(--sub)}.rcRow.on{background:rgba(226,189,120,.18);color:var(--g1)}
@@ -1110,7 +1113,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <body>
 <div id="wrap">
 <canvas id="game"></canvas>
-<div id="raceHud"><div class="rcBox" id="rcL"><div id="rcPos"></div><div id="rcLap"></div><div id="rcTime"></div><div id="rcSpd"></div></div><div class="rcBox" id="rcR"><canvas id="rcMap" width="192" height="108"></canvas></div><button id="rcQuit">기권</button></div>
+<div id="raceHud"><div class="rcBox" id="rcL"><div id="rcPos"></div><div id="rcLap"></div><div id="rcTime"></div><div id="rcSpd"></div></div><div class="rcBox" id="rcR"><canvas id="rcMap" width="192" height="108"></canvas></div><button id="rcQuit">기권</button><button id="rcGas" aria-label="악셀"><i></i><em class="skNm">악셀</em></button></div>
 
 <div id="hud">
   <div class="panel" id="statBox">
@@ -18579,6 +18582,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"레이싱 악셀 버튼",items:["폰으로 레이싱을 할 때 오른쪽에 악셀 버튼이 생겼다. 누르면 전속력으로 달리고 떼면 느려진다. 스틱만 밀면 천천히 간다."]},
  {date:"2026-12-27",title:"로또 자동 구매 확인",items:["로또 자동을 누르면 번호를 먼저 보여 준다. 보고 나서 사거나, 다시 뽑거나, 취소할 수 있다."]},
  {date:"2026-12-27",title:"핸들 보정",items:["자동차 핸들이 부드러워졌다. 조금 틀면 조금만 돌고, 빠르게 달릴수록 완만하게 돈다. 도시와 레이싱 모두 바뀌었다."]},
  {date:"2026-12-27",title:"레이싱 하루 5번",items:["레이싱은 하루 5번까지 나갈 수 있다. 중간에 기권해도 한 번으로 센다. 밤 12시에 다시 채워진다."]},
@@ -23761,6 +23765,11 @@ $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
 $("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
+/* 악셀: 스틱과 함께 눌러야 해서 손가락 번호로 따로 기억한다. 손가락이 조금 미끄러져도 풀리지 않는다 */
+{const g=$("rcGas"),off=e=>{if(e&&e.pointerId!==raceGas)return;raceGas=null;g.classList.remove("on");};
+g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();raceGas=e.pointerId;g.classList.add("on");try{g.setPointerCapture(e.pointerId);}catch(_){}});
+for(const n of["pointerup","pointercancel","lostpointercapture"])g.addEventListener(n,off);g.addEventListener("contextmenu",e=>e.preventDefault());addEventListener("blur",()=>off());}
+
 $("btnKarma").onclick=()=>{openKarma();$("topBtns").classList.remove("open");};
 $("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
 $("btnChangelog").onclick=()=>{openChangelog();$("topBtns").classList.remove("open");};
@@ -23826,7 +23835,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-102";
+const BUILD="20261227-103";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23884,6 +23893,7 @@ const raceLeftTxt=()=>"오늘 남은 참가 "+raceToday()+"/"+RACE_DAY+"번"+(ra
 const RACE_RENT=[[-1,300000],[8,1000000],[4,2000000],[2,5000000]]; /* 빌리는 차: 차종, 값 */
 const RACE_GRID=[[211.5,1130],[250.5,1144],[289.5,1158],[211.5,1234],[250.5,1248],[289.5,1262],[211.5,1338],[250.5,1352],[289.5,1366],[250.5,1442]]; /* 바닥에 그려진 출발 칸 */
 const RACE_RIVALS=[4,2,6,8,7,0,1,3,9]; /* 출발 칸 순서대로 상대 차 */
+let raceGas=null; /* 악셀을 누르고 있는 손가락 */
 let race=null,raceRec={n:0,win:0,best:0,day:0,used:0,gift:RACE_GIFT},_raceImg=null;
 function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best),day:n(d.day)|0,used:n(d.used)|0,gift:d.gift===undefined?RACE_GIFT:Math.min(RACE_GIFT,n(d.gift)|0)};race=null;$("wrap").classList.remove("racing");}
 let RACE_AI=0; /* 시험용 */
@@ -23912,7 +23922,7 @@ function openRace(){
  const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+(m===null?carShopPic(2,70,36):carShopPic(m,70,36))+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
  const sp=raceBars;
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 심야 서울 서킷</h2>'+
-  '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.</div>'+
+  '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.'+(isTouch()?"<br><b>악셀</b>을 누르면 전속력, 떼면 느려진다. 방향은 스틱으로 잡는다.":"")+'</div>'+
   '<div class="raceMoney"><b>1등 '+wonKo(RACE_PRIZE[0])+'</b><span>2등 '+wonKo(RACE_PRIZE[1])+'</span><span>3등 '+wonKo(RACE_PRIZE[2])+'</span><span>4·5등 '+wonKo(RACE_PRIZE[3])+'</span></div>'+
   '<div class="sk"><b>'+raceLeftTxt()+'</b></div>'+
   '<div class="sk">내 기록: '+(raceRec.n?raceRec.n+"번 참가 · 우승 "+raceRec.win+"번"+(raceRec.best?" · 최고 "+raceTime(raceRec.best):""):"아직 없다")+'</div>'+
@@ -23943,15 +23953,18 @@ function raceStart(src,fee){
   c.top=(c.top*.4+me.top*.45+600*.15)*c.sk*raceHard();return c;}); /* 상대는 내 차에 조금 맞춰 빨라진다 */
  race={src,fee,me,ai,all:[...ai,me],t:-3.6,skid:[],wrong:0,endT:0,done:false,order:[],mouse:false,lap0:0,laps:[],msg:"",msgT:0};
  const td=raceDay();if(raceRec.day!==td){raceRec.day=td;raceRec.used=0;}if(raceRec.used<RACE_DAY)raceRec.used++;else if(raceRec.gift>0)raceRec.gift--;
- raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];raceMini();raceHud();saveGame(false);}
+ raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];discFit($("rcGas"),"atk",true);raceMini();raceHud();saveGame(false);}
 function raceExit(){if(!race)return;race=null;$("wrap").classList.remove("racing");keys.w=keys.a=keys.s=keys.d=false;joy.x=joy.y=0;particles=[];floaters=[];shake=0;resize();cam.x=player.x;cam.y=player.y;updateHUD();saveGame(true);}
 function raceRank(){return[...race.all].sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.p-a.p);}
 function raceInput(){
  for(const k in keys)if(keys[k]&&keyReleased[k]&&performance.now()>=(keyHold[k]||0))keys[k]=false;
  let x=0,y=0;if(keys.a||keys.arrowleft)x--;if(keys.d||keys.arrowright)x++;if(keys.w||keys.arrowup)y--;if(keys.s||keys.arrowdown)y++;
- if(joy.active){const m=Math.hypot(joy.x,joy.y);if(m>.1){const k=Math.min(1,(m-.1)/.8)/m;x=joy.x*k;y=joy.y*k;}else x=y=0;}
+ if(joy.active){const m=Math.hypot(joy.x,joy.y);if(m>.1){const k=Math.min(1,(m-.1)/.8)/m;x=joy.x*k;y=joy.y*k;}else x=y=0;
+  if(isTouch()&&raceGas===null){x*=.6;y*=.6;}} /* 폰: 스틱만 밀면 천천히, 악셀을 밟으면 전속력 */
  else if(!x&&!y&&race.mouse){const w=mouseWorld(),dx=w.x-race.me.x,dy=w.y-race.me.y,d=Math.hypot(dx,dy);if(d>30){const k=clamp(d/170,.35,1)/d;x=dx*k;y=dy*k;}}
- const m=Math.hypot(x,y);return m>1?[x/m,y/m]:[x,y];}
+ const m=Math.hypot(x,y);
+ if(raceGas!==null){if(m>.08)return[x/m,y/m];const c=race.me,a=c.speed>14?Math.atan2(c.vy,c.vx):c.angle;return[Math.cos(a),Math.sin(a)];} /* 방향을 안 밀면 가던 쪽으로 곧장 */
+ return m>1?[x/m,y/m]:[x,y];}
 function raceDrive(c,ix,iy,dt){ /* 미는 쪽으로 간다. 빠를수록 크게 돌아서 굽은 길에서는 미리 꺾어야 한다 */
  const il=Math.hypot(ix,iy),off=Math.abs(c.d)>RACE_HALF-14,top=c.top*(off?.62:1);
  const sp=Math.hypot(c.vx,c.vy),fx=sp>8?c.vx/sp:Math.cos(c.angle),fy=sp>8?c.vy/sp:Math.sin(c.angle);
