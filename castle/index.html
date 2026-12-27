@@ -4529,6 +4529,7 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
  mephisto:{src:"assets/mephisto-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:6,front:"assets/mephisto-front-v2.png",
   palm:[[162,95],[161,97],[80,97],[81,97],[78,95]]},
  michael:{src:"assets/michael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v1.png"}, /* 천사 */
+ gabriel:{src:"assets/gabriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v1.png"},
  beelzebub:{src:"assets/beelzebub-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v2.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -4917,6 +4918,32 @@ function drawLightTrail(c,x,y,ent,moving,run){
 function drawLightMotes(c,x,y,boost){
  for(let i=0;i<5;i++){const v=timeNow*(.32+hash2(i,31)*.2)+hash2(i,37),p=v%1,s=Math.floor(v)*5+i;
   drawLightStar(c,x+(hash2(s,41)*2-1)*40,y+4-p*30*boost,p<.6?.8:.3,Math.sin(p*Math.PI));}}
+/* 가브리엘: 지나간 자리에 흰 백합이 봉오리에서 활짝 피고, 잠시 뒤 꽃잎을 날리며 진다. 멈춰 서면 발 옆에 핀 꽃이 그대로 있다 */
+const LILY_IMG=new Image();const LILY_CUT=[[[0,17,13,9],[13,11,24,15],[37,5,34,21],[71,0,40,26]],[[111,18,13,8],[124,12,22,14],[146,6,32,20],[178,1,39,25]]],LILY_LIFE=3.2,_lilyTrail=new WeakMap();
+function lilyStep(x,y,ent,moving,run){
+ if(!LILY_IMG.src)LILY_IMG.src="assets/gabriel-lily-v1.png";
+ if(!ent||(!x&&!y))return null;
+ let T=_lilyTrail.get(ent);if(!T)_lilyTrail.set(ent,T={x,y,d:0,n:0,L:[],set:false});
+ const dx=x-T.x,dy=y-T.y,mv=Math.hypot(dx,dy);
+ const add=(px,py,keep)=>{T.L.push({t:timeNow,s:T.n,k:T.n%2,f:hash2(T.n,87)<.5,x:px,y:py,keep});T.n++;if(T.L.length>26)T.L.shift();};
+ if(mv>140){T.L.length=0;T.d=0;T.set=false;} /* 순간이동·장소 이동 */
+ else if(moving&&run&&mv>0){
+  if(T.set){T.set=false;for(const o of T.L)if(o.keep){o.keep=false;o.t=timeNow-.5;}}
+  T.d+=Math.hypot(dx,dy*1.7);
+  if(T.d>27){T.d=0;const sd=T.n%2?1:-1,ux=dx/mv,uy=dy/mv,w=9+hash2(T.n,89)*7;add(x-ux*8-uy*sd*w*1.5,y+4-uy*6+Math.abs(ux)*sd*w*.55);}}
+ else if(!moving&&run&&!T.set){T.set=true;for(const[ox,oy]of[[-27,3],[26,6]])add(x+ox,y+oy,true);}
+ T.x=x;T.y=y;T.L=T.L.filter(o=>timeNow>=o.t&&(o.keep||timeNow-o.t<LILY_LIFE));return T.L;}
+function drawLilies(c,L,y,front,B){
+ if(!LILY_IMG.complete||!LILY_IMG.naturalWidth)return;const a0=c.globalAlpha;
+ for(const o of L.filter(o=>o.y>y+1===front).sort((a,b)=>a.y-b.y)){
+  const a=timeNow-o.t,end=o.keep?0:clamp((a-(LILY_LIFE-.9))/.9,0,1),g=a<.09?0:a<.18?1:a<.28?2:3,[sx,sy,w,h]=LILY_CUT[o.k][g],X=Math.round(o.x/B)*B,Y=Math.round(o.y/B)*B;
+  c.globalAlpha=a0*(1-Math.floor(end*6)/6);
+  pxEllipse(c,o.x,o.y,w*B*.4,3,"rgba(16,24,16,.28)",BLOCK);
+  c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;c.translate(X,Y);if(o.f)c.scale(-1,1);
+  c.drawImage(LILY_IMG,sx,sy,w,h,-Math.round(w/2)*B,-(h-2)*B,w*B,h*B);c.restore();
+  if(end>0)for(let i=0;i<2;i++){const u=BLOCK*.8,ex=o.x+(i?9:-8)+Math.sin(end*6+o.s+i*2)*7,ey=o.y-14*B-end*(12+i*7); /* 지는 꽃잎 */
+   c.globalAlpha=a0*(1-end);px(c,Math.round(ex/u)*u,Math.round(ey/u)*u,u*2,u,"#fffdf6");px(c,Math.round(ex/u)*u+u,Math.round(ey/u)*u+u,u,u,"#e6dcea");}}
+ c.globalAlpha=a0;}
 /* 벨제붑: 걸으면 발 옆에 음식물 쓰레기가 툭툭 떨어지고, 파리는 가만히 있어도 늘 맴돈다 */
 const TRASH_IMG=new Image();TRASH_IMG.src="assets/beelzebub-trash-v1.png";
 const TRASH_CUT=[[0,0,58,35],[58,18,32,17],[90,23,15,12],[105,24,24,11],[129,17,20,18],[149,26,14,9]];
@@ -5072,6 +5099,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const wake=fsea&&c===ctx?seaWakeStep(x,y,ent,moving,c.globalAlpha>.9):null,wakeFront=moving&&face!==undefined&&Math.sin(face)<-.3; /* 위로 갈 땐 물살이 몸 앞쪽에 보인다 */
  if(wake&&!wakeFront)drawSeaWake(c,wake);
  const bones=d.key==="mephisto"&&d.greater&&c===ctx?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct,SKULL_SET):null;if(bones)drawBones(c,bones,y,false,B,atkT>0?1:0);
+ const lily=d.key==="gabriel"&&c===ctx?lilyStep(x,y,ent,moving,c.globalAlpha>.9):null;if(lily)drawLilies(c,lily,y,false,B);
  const bzb=d.key==="beelzebub"&&d.greater&&c===ctx,trash=bzb?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct,TRASH_SET):null,flies=bzb?flyStep(x,y,ent,c.globalAlpha>.9,atkT>0||swarmT>0):null;
  if(trash)drawTrash(c,trash,y,false,B);if(flies)drawFlies(c,flies,false,B);
  if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,false,fbst);
@@ -5091,6 +5119,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
        offX+Math.round(lean*(1-v))*B,top+ry*B,drawW,hh*B);}}
  c.restore();
  if(holy)drawLightMotes(c,x+lx,y+ly,atkT>0?1.6:1);
+ if(lily)drawLilies(c,lily,y,true,B);
  if(bones)drawBones(c,bones,y,true,B,atkT>0?1:0);
  if(trash)drawTrash(c,trash,y,true,B);if(flies)drawFlies(c,flies,true,B);
  if(A&&A.palm&&A.palm[lucOct]){const P=A.palm[lucOct],pd=spr.pad||0;drawPalmFire(c,x+lx+offX+(P[0]+pd)*B,y+ly+top+(P[1]+pd)*B,atkT>0?1.7:1);}
@@ -14455,10 +14484,11 @@ const KARMA_MAX=100,KARMA={bad:{
    악업이 가득 차면 함께하던 천사도, 오고 있던 천사도 사라진다 (angelLeave).
    천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
    길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
-   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛까지 나온다.
+   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘)까지 나온다.
    남은 일: 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const MICHAEL={id:"michael",name:"미카엘",w:1,lv:0,d:{no:201,key:"michael",name:"미카엘",greater:true,color:"#fff3c2",g:{color:"#fff3c2",power:5}}};
-const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL을 넣는다 */
+const GABRIEL={id:"gabriel",name:"가브리엘",w:1,lv:0,d:{no:202,key:"gabriel",name:"가브리엘",greater:true,color:"#ffe08a",g:{color:"#ffe08a",power:5}}};
+const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL을 넣는다 */
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
 const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
