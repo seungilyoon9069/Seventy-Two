@@ -4530,7 +4530,7 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
   palm:[[162,95],[161,97],[80,97],[81,97],[78,95]]},
  michael:{src:"assets/michael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v1.png"}, /* 천사 */
  gabriel:{src:"assets/gabriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v1.png"},
- raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/raphael-front-v1.png"},
+ raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,cape:1,front:"assets/raphael-front-v1.png"},
  beelzebub:{src:"assets/beelzebub-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v2.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -4707,6 +4707,9 @@ function greatSprite(d,blocksH,dirs){
      const wingW=smooth(0.42,0.95,au)*(1-smooth(0.72,0.92,v));
      sy-=(Math.sin(p+0.6)*1.5*amp+atk*3.2)*sc*wingW;
      sx-=Math.sign(u)*(Math.sin(p)*0.4*amp+atk*2.0)*sc*wingW;
+     if(A.cape){ /* 망토처럼 긴 날개: 아래로 갈수록 한 박자 늦게 물결친다 */
+       const cw=smooth(0.33,0.55,au)*smooth(0.36,0.95,v),ca=Math.max(amp,.45);
+       sx-=(Math.sin(p-v*3.4)*2.1*ca-D.fx*1.5*amp)*sc*cw;sy-=Math.sin(p-v*3.4+1)*.9*ca*sc*cw;}
      if(atk>0){sx-=D.fx*1.6*sc*atk*upperW;sy+=atk*0.5*sc*upperW;}
      /* 팔: 같은 쪽 다리와 반대로 흔든다 */
      if(v>0.46&&v<0.72&&au>0.20&&au<0.62){
@@ -4720,7 +4723,7 @@ function greatSprite(d,blocksH,dirs){
        const t=clamp((v-0.655)/0.345,0,1),tw=Math.pow(t,1.3);
        const sideS=sx<cx0?-1:1,legP=p+(sideS<0?0:Math.PI);
        const swing=-Math.cos(legP)*amp,lift=Math.max(0,Math.sin(legP))*amp;
-       const legMask=1-smooth(A.flame?0.34:0.40,A.flame?0.62:0.85,au)*(A.flame?0.94:0.72); /* 검은 불꽃은 늦게 따라온다 */
+       const legMask=1-smooth(A.cape?0.30:A.flame?0.34:0.40,A.cape?0.46:A.flame?0.62:0.85,au)*(A.flame?0.94:0.72); /* 검은 불꽃은 늦게 따라온다 */
        sx-=(D.fx*3.9*swing+sideS*(1-Math.abs(D.fx))*0.45*swing
             +D.fx*1.3*lift*Math.sin(t*Math.PI))*sc*tw*legMask;
        sy+=lift*(2.1+0.9*Math.abs(D.fy))*sc*Math.pow(t,1.55)*legMask;
@@ -4945,6 +4948,23 @@ function drawLilies(c,L,y,front,B){
   if(end>0)for(let i=0;i<2;i++){const u=BLOCK*.8,ex=o.x+(i?9:-8)+Math.sin(end*6+o.s+i*2)*7,ey=o.y-14*B-end*(12+i*7); /* 지는 꽃잎 */
    c.globalAlpha=a0*(1-end);px(c,Math.round(ex/u)*u,Math.round(ey/u)*u,u*2,u,"#fffdf6");px(c,Math.round(ex/u)*u+u,Math.round(ey/u)*u+u,u,u,"#e6dcea");}}
  c.globalAlpha=a0;}
+/* 라파엘: 투명하게 빛나는 물고기 셋이 몸 둘레를 헤엄쳐 돈다. 뒤로 갈 때는 몸에 가리고 앞으로 올 때는 앞에 보인다 */
+const KOI_IMG=new Image(),KOI_ORB=[[46,11,24,1,0],[53,19,44,1,2.1],[48,25,55,1,4.2]]; /* 가로, 세로, 높이, 빠르기, 시작. 앞을 지날 때는 가슴 아래라 얼굴을 가리지 않는다 */
+const koiAt=(o,t)=>{const a=t*o[3]+o[4];return{x:Math.cos(a)*o[0],y:Math.sin(a)*o[1]-o[2]+Math.sin(t*1.7+o[4]*3)*3,z:Math.sin(a)};};
+function drawKoi(c,x,y,front,B){
+ if(!KOI_IMG.src)KOI_IMG.src="assets/raphael-fish-v1.png";
+ if(!KOI_IMG.complete||!KOI_IMG.naturalWidth)return;const a0=c.globalAlpha,t=timeNow;
+ KOI_ORB.forEach((o,i)=>{const q=koiAt(o,t);if(q.z>=0!==front)return;
+  const n=koiAt(o,t+.05),dx=n.x-q.x,dy=n.y-q.y,sp=Math.hypot(dx,dy)||1,flip=dx<0?-1:1;
+  /* 돌아서는 자리에서는 몸이 짧아 보인다 */
+  const wide=clamp(Math.abs(dx)/(o[0]*o[3]*.05*.75),.42,1),tilt=clamp(Math.round(Math.asin(clamp(dy/sp,-1,1))*180/Math.PI/16),-2,2)+2,f=Math.floor(t*9+i*3)%8;
+  const X=Math.round((x+q.x)/B)*B,Y=Math.round((y+q.y)/B)*B,w=Math.max(8,Math.round(68*wide/2)*2)*B;
+  c.globalAlpha=a0*(front?.13:.09);pxEllipse(c,X,Y,19*wide,9,"#8ff0ff",BLOCK);
+  for(let k=1;k<5;k++){const m=koiAt(o,t-.13-k*.075),u=BLOCK*(k<3?.8:.55); /* 꼬리 뒤에 남는 빛방울 */
+   if(hash2(Math.floor(t*6)-k,i*9+5)<.35)continue;c.globalAlpha=a0*(.8-k*.15);px(c,Math.round((x+m.x)/u)*u,Math.round((y+m.y+Math.sin(k*2.1+t*3)*3)/u)*u,u,u,k%2?"#e6fdff":"#8fe9ff");}
+  c.globalAlpha=a0*(front?.92:.72);c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;c.translate(X,Y);if(flip<0)c.scale(-1,1);
+  c.drawImage(KOI_IMG,f*68,tilt*64,68,64,-w/2,-32*B,w,64*B);c.restore();});
+ c.globalAlpha=a0;}
 /* 벨제붑: 걸으면 발 옆에 음식물 쓰레기가 툭툭 떨어지고, 파리는 가만히 있어도 늘 맴돈다 */
 const TRASH_IMG=new Image();TRASH_IMG.src="assets/beelzebub-trash-v1.png";
 const TRASH_CUT=[[0,0,58,35],[58,18,32,17],[90,23,15,12],[105,24,24,11],[129,17,20,18],[149,26,14,9]];
@@ -5101,6 +5121,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  if(wake&&!wakeFront)drawSeaWake(c,wake);
  const bones=d.key==="mephisto"&&d.greater&&c===ctx?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct,SKULL_SET):null;if(bones)drawBones(c,bones,y,false,B,atkT>0?1:0);
  const lily=d.key==="gabriel"&&c===ctx?lilyStep(x,y,ent,moving,c.globalAlpha>.9):null;if(lily)drawLilies(c,lily,y,false,B);
+ const koi=d.key==="raphael";if(koi)drawKoi(c,x,y,false,B);
  const bzb=d.key==="beelzebub"&&d.greater&&c===ctx,trash=bzb?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct,TRASH_SET):null,flies=bzb?flyStep(x,y,ent,c.globalAlpha>.9,atkT>0||swarmT>0):null;
  if(trash)drawTrash(c,trash,y,false,B);if(flies)drawFlies(c,flies,false,B);
  if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,false,fbst);
@@ -5121,6 +5142,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  c.restore();
  if(holy)drawLightMotes(c,x+lx,y+ly,atkT>0?1.6:1);
  if(lily)drawLilies(c,lily,y,true,B);
+ if(koi)drawKoi(c,x+lx,y+ly,true,B);
  if(bones)drawBones(c,bones,y,true,B,atkT>0?1:0);
  if(trash)drawTrash(c,trash,y,true,B);if(flies)drawFlies(c,flies,true,B);
  if(A&&A.palm&&A.palm[lucOct]){const P=A.palm[lucOct],pd=spr.pad||0;drawPalmFire(c,x+lx+offX+(P[0]+pd)*B,y+ly+top+(P[1]+pd)*B,atkT>0?1.7:1);}
@@ -14485,7 +14507,7 @@ const KARMA_MAX=100,KARMA={bad:{
    악업이 가득 차면 함께하던 천사도, 오고 있던 천사도 사라진다 (angelLeave).
    천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
    길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
-   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘)까지 나온다.
+   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘), 몸을 도는 물고기(라파엘)까지 나온다.
    남은 일: 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const MICHAEL={id:"michael",name:"미카엘",w:1,lv:0,d:{no:201,key:"michael",name:"미카엘",greater:true,color:"#fff3c2",g:{color:"#fff3c2",power:5}}};
 const GABRIEL={id:"gabriel",name:"가브리엘",w:1,lv:0,d:{no:202,key:"gabriel",name:"가브리엘",greater:true,color:"#ffe08a",g:{color:"#ffe08a",power:5}}};
