@@ -52,6 +52,7 @@ for k in ("castle-tag-open", "castle-reload", "castle-resume", "castle-sera", "c
 # 변경 내역은 새로 시작
 i = t.index("const CHANGELOG=["); j = t.index("\n];", i)
 t = t[:i] + 'const CHANGELOG=[\n {date:"2026-12-26",title:"캐슬 Castle 공개",items:["서울 오픈월드에서 72악마와 계약하며 살아가는 게임이 열렸다."]}' + t[j:]
+r("const RACE_GIFT=0;", "const RACE_GIFT=5;")  # 친구용은 레이싱 연습 기회 5번을 한 번 더 준다
 t, n = re.subn(r'const BUILD="[^"]+"', f'const BUILD="{BUILD}"', t); assert n == 1
 
 if OUT.exists(): shutil.rmtree(OUT)

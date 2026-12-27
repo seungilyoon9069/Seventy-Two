@@ -16580,6 +16580,10 @@ function updateCityEnemy(e,d,t,dt){
 /* 내가 모는 차의 최고속도. 사람은 옷과 레벨이 좋아도 260쯤이라 가장 느린 차도 그보다 빨라야 한다 */
 function carCap(c){return c.kind==="tank"?270:c.kind==="super"?540*superModel(c).speed:c.kind==="bus"?330:c.kind==="truck"?350:c.police?470:430;}
 const CAR_HURT=.55; /* 차가 빨라진 만큼 부딪혔을 때 피해는 예전 크기로 맞춘다 */
+/* 핸들 보정: 조금 틀면 조금만 돌고, 핸들은 서서히 감긴다. 빠를수록 완만하게 돈다. 도는 빠르기(라디안/초)를 돌려준다 */
+const headGap=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+function carYaw(c,from,to,max,dt){const w=clamp(headGap(from,to)*4,-max,max);c.yw=(c.yw||0)+(w-(c.yw||0))*Math.min(1,dt*9);return c.yw;}
+const carNose=(a,to,max,dt)=>a+clamp(headGap(a,to)*Math.min(1,dt*8),-max*dt,max*dt); /* 차체가 휙 돌아가지 않게 */
 function updateDriving(dt,ix,iy){
  const c=player.inCar,sup=c.kind==="super",tank=c.kind==="tank";
  if(tank)updatePlayerTank(dt);
@@ -16601,7 +16605,12 @@ function updateDriving(dt,ix,iy){
     반대로 밀면 금방 그쪽으로 간다 */
  const reversing=gasIn&&(c.vx*ix+c.vy*iy)<0;
  const accel=(gasIn&&!reversing)?(tank?420:isRudolph(c)?1250:sup?920:640)*(tank?1:terrAcc):(tank?700:1300);
- if(dv>0.01){const step=Math.min(dv,accel*dt);c.vx+=dvx/dv*step;c.vy+=dvy/dv*step;}
+ const sp0=Math.hypot(c.vx,c.vy);
+ if(gasIn&&!reversing&&!tank&&sp0>60){ /* 달리는 중에는 핸들을 감아 돈다 */
+   const h=Math.atan2(c.vy,c.vx),to=Math.atan2(iy,ix),a=h+carYaw(c,h,to,Math.min(3,980/sp0),dt)*dt;
+   const want=targetSp*Math.max(.45,Math.cos(headGap(h,to))),v=sp0+clamp(want-sp0,-900*dt,accel*dt);
+   c.vx=Math.cos(a)*v;c.vy=Math.sin(a)*v;}
+ else if(c.yw=0,dv>0.01){const step=Math.min(dv,accel*dt);c.vx+=dvx/dv*step;c.vy+=dvy/dv*step;}
  if(!gasIn&&Math.hypot(c.vx,c.vy)<6){c.vx=0;c.vy=0;}
  if(c.burning){c.vx*=Math.pow(0.25,dt);c.vy*=Math.pow(0.25,dt);} /* 불붙으면 출력이 떨어진다 */
  c.speed=Math.hypot(c.vx,c.vy);
@@ -16617,8 +16626,8 @@ function updateDriving(dt,ix,iy){
    if(c.speed>500)shake=Math.max(shake,1.4); /* 고속 진동 */
  }
  /* 차체는 가는 방향을 바로 본다 (캐릭터가 움직이는 쪽을 보는 것과 같다) */
- if(c.speed>14)c.angle=angLerp(c.angle,Math.atan2(c.vy,c.vx),Math.min(1,dt*(tank?5:9)));
- else if(gasIn)c.angle=angLerp(c.angle,Math.atan2(iy,ix),Math.min(1,dt*(tank?5:9)));
+ if(c.speed>14||gasIn){const to=c.speed>14?Math.atan2(c.vy,c.vx):Math.atan2(iy,ix);
+  c.angle=tank?angLerp(c.angle,to,Math.min(1,dt*5)):carNose(c.angle,to,5.5,dt);}
  c.x+=c.vx*dt;c.y+=c.vy*dt;
  player.x=c.x;player.y=c.y;player.face=c.angle;player.moving=c.speed>10;
  const _preCollideSpeed=c.speed;
@@ -23470,7 +23479,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p80";
+const BUILD="20261227-p81";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23520,15 +23529,18 @@ const RACE_K=BLOCK*2,RACE_W=1920*RACE_K,RACE_H=1080*RACE_K,RACE_HALF=108,RACE_LA
 const RACE_PRIZE=[30000000,15000000,7000000,2000000,2000000];
 /* 하루(한국 시간) 5번까지. 출발하면 한 번으로 센다. 밤 12시에 다시 채워진다 */
 const RACE_DAY=5;
+const RACE_GIFT=5; /* 하루 횟수를 다 쓴 뒤 쓰는 덤 기회. 한 번만 준다 */
 const raceDay=()=>Math.floor((Date.now()/3600000+9)/24);
-const raceLeft=()=>raceRec.day===raceDay()?Math.max(0,RACE_DAY-raceRec.used):RACE_DAY;
+const raceToday=()=>raceRec.day===raceDay()?Math.max(0,RACE_DAY-raceRec.used):RACE_DAY;
+const raceLeft=()=>raceToday()+raceRec.gift;
+const raceLeftTxt=()=>"오늘 남은 참가 "+raceToday()+"/"+RACE_DAY+"번"+(raceRec.gift?" + 연습 기회 "+raceRec.gift+"번":"");
 const RACE_RENT=[[-1,300000],[8,1000000],[4,2000000],[2,5000000]]; /* 빌리는 차: 차종, 값 */
 const RACE_GRID=[[211.5,1130],[250.5,1144],[289.5,1158],[211.5,1234],[250.5,1248],[289.5,1262],[211.5,1338],[250.5,1352],[289.5,1366],[250.5,1442]]; /* 바닥에 그려진 출발 칸 */
 const RACE_RIVALS=[4,2,6,8,7,0,1,3,9]; /* 출발 칸 순서대로 상대 차 */
-let race=null,raceRec={n:0,win:0,best:0,day:0,used:0},_raceImg=null;
-function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best),day:n(d.day)|0,used:n(d.used)|0};race=null;$("wrap").classList.remove("racing");}
+let race=null,raceRec={n:0,win:0,best:0,day:0,used:0,gift:RACE_GIFT},_raceImg=null;
+function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best),day:n(d.day)|0,used:n(d.used)|0,gift:d.gift===undefined?RACE_GIFT:Math.min(RACE_GIFT,n(d.gift)|0)};race=null;$("wrap").classList.remove("racing");}
 let RACE_AI=0; /* 시험용 */
-const raceHard=()=>RACE_AI||.86+Math.min(6,raceRec.win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
+const raceHard=()=>RACE_AI||.835+Math.min(6,raceRec.win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
 const TRK=(()=>{ /* 가운데 선을 월드 좌표로. s=출발선에서 달린 거리, a=방향, r=굽은 정도 */
  const P=RACE_PTS.map(p=>({x:p[0]*RACE_K,y:p[1]*RACE_K})),N=P.length;let s=0;
  P.forEach((p,i)=>{const q=P[(i+1)%N];p.s=s;p.l=Math.hypot(q.x-p.x,q.y-p.y);s+=p.l;});
@@ -23555,7 +23567,7 @@ function openRace(){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 심야 서울 서킷</h2>'+
   '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.</div>'+
   '<div class="raceMoney"><b>1등 '+wonKo(RACE_PRIZE[0])+'</b><span>2등 '+wonKo(RACE_PRIZE[1])+'</span><span>3등 '+wonKo(RACE_PRIZE[2])+'</span><span>4·5등 '+wonKo(RACE_PRIZE[3])+'</span></div>'+
-  '<div class="sk"><b>오늘 남은 참가 '+raceLeft()+'/'+RACE_DAY+'번</b></div>'+
+  '<div class="sk"><b>'+raceLeftTxt()+'</b></div>'+
   '<div class="sk">내 기록: '+(raceRec.n?raceRec.n+"번 참가 · 우승 "+raceRec.win+"번"+(raceRec.best?" · 최고 "+raceTime(raceRec.best):""):"아직 없다")+'</div>'+
   (no?'<div class="sk" style="color:#ff8fab"><b>'+no+'</b></div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">내 차로 참가 (무료)</div>'+
@@ -23583,7 +23595,7 @@ function raceStart(src,fee){
  const ai=RACE_RIVALS.map((m,k)=>{const c=raceCar(garageCar(m,0,0,0),k);c.sk=sk[k];c.v=0;c.lane=c.d;c.want=c.d;c.wT=rand(1,3);
   c.top=(c.top*.4+me.top*.45+600*.15)*c.sk*raceHard();return c;}); /* 상대는 내 차에 조금 맞춰 빨라진다 */
  race={src,fee,me,ai,all:[...ai,me],t:-3.6,skid:[],wrong:0,endT:0,done:false,order:[],mouse:false,lap0:0,laps:[],msg:"",msgT:0};
- const td=raceDay();if(raceRec.day!==td){raceRec.day=td;raceRec.used=0;}raceRec.used++;
+ const td=raceDay();if(raceRec.day!==td){raceRec.day=td;raceRec.used=0;}if(raceRec.used<RACE_DAY)raceRec.used++;else if(raceRec.gift>0)raceRec.gift--;
  raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];raceMini();raceHud();saveGame(false);}
 function raceExit(){if(!race)return;race=null;$("wrap").classList.remove("racing");keys.w=keys.a=keys.s=keys.d=false;joy.x=joy.y=0;particles=[];floaters=[];shake=0;resize();cam.x=player.x;cam.y=player.y;updateHUD();saveGame(true);}
 function raceRank(){return[...race.all].sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.p-a.p);}
@@ -23598,10 +23610,12 @@ function raceDrive(c,ix,iy,dt){ /* 미는 쪽으로 간다. 빠를수록 크게 
  const sp=Math.hypot(c.vx,c.vy),fx=sp>8?c.vx/sp:Math.cos(c.angle),fy=sp>8?c.vy/sp:Math.sin(c.angle);
  const T=il>.08?top*Math.pow(il,1.3):0,ux=il>.08?ix/il*T:0,uy=il>.08?iy/il*T:0;
  let al=(ux-c.vx)*fx+(uy-c.vy)*fy,la=-(ux-c.vx)*fy+(uy-c.vy)*fx;
- al=clamp(al,-(off?1100:il>.08?820:560)*dt,(430-300*Math.min(1,sp/c.top))*dt*c.acc);la=clamp(la,-920*c.grip*dt,920*c.grip*dt);
+ al=clamp(al,-(off?1100:il>.08?820:560)*dt,(430-300*Math.min(1,sp/c.top))*dt*c.acc);
+ if(sp<70){c.yw=0;la=clamp(la,-420*dt,420*dt);}
+ else{const h=Math.atan2(fy,fx);la=carYaw(c,h,il>.08?Math.atan2(iy,ix):h,Math.min(3,980*c.grip/sp),dt)*sp*dt;}
  c.vx+=fx*al-fy*la;c.vy+=fy*al+fx*la;c.x+=c.vx*dt;c.y+=c.vy*dt;c.speed=Math.hypot(c.vx,c.vy);c.braking=al<-120*dt&&c.speed>60;
  const slip=Math.abs(la)>700*dt&&c.speed>260;
- if(c.speed>14)c.angle=angLerp(c.angle,Math.atan2(c.vy+(il>.08?iy*c.speed*.45:0),c.vx+(il>.08?ix*c.speed*.45:0)),Math.min(1,dt*9)); /* 차 앞머리는 꺾는 쪽을 조금 더 본다 */
+ if(c.speed>14)c.angle=carNose(c.angle,Math.atan2(c.vy+(il>.08?iy*c.speed*.15:0),c.vx+(il>.08?ix*c.speed*.15:0)),4,dt); /* 차 앞머리는 꺾는 쪽을 조금 더 본다 */
  const f=trkFind(c.x,c.y,c.i);let ds=f.s-(c.p%TRK.L+TRK.L)%TRK.L;if(ds>TRK.L/2)ds-=TRK.L;if(ds<-TRK.L/2)ds+=TRK.L;c.p+=ds;c.i=f.i;c.d=f.d;
  const W=RACE_HALF+14;let hit=0;
  if(f.ad>W){const nx=(c.x-f.x)/f.ad,ny=(c.y-f.y)/f.ad,vn=c.vx*nx+c.vy*ny;c.x=f.x+nx*W;c.y=f.y+ny*W;c.d=Math.sign(c.d)*W;
@@ -23695,7 +23709,7 @@ function raceResult(){
  if(rec)raceRec.best=me.fin;if(R.rank===1)raceRec.win++;if(pz){player.money+=pz;sCoin();gainExp([80,50,35,20,20][R.rank-1]);}
  const rows=raceRank().map((c,i)=>{const t=c.fin||R.t+(TRK.L*RACE_LAPS-c.p)/(c.top*.8);return'<div class="rcRow'+(c.me?" on":"")+'"><b>'+(i+1)+'</b><span>'+raceName(c)+(c.me?" (나)":"")+'</span><i>'+raceTime(t)+'</i></div>';}).join("");
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 '+(R.rank===1?"우승!":R.rank+"등으로 들어왔다")+'</h2>'+
-  '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span><span>'+(raceLeft()?"오늘 남은 참가 "+raceLeft()+"/"+RACE_DAY+"번":"오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다")+'</span></div>'+rows+
+  '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span><span>'+(raceLeft()?raceLeftTxt():"오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다")+'</span></div>'+rows+
   '<button class="dBtn gold" id="rcAgain">🏁 한 번 더 '+(R.fee?"(빌리기 "+wonKo(R.fee)+")":"")+'</button><button class="dBtn" id="rcOut">도시로 돌아가기</button>');
  $("uiClose").onclick=$("rcOut").onclick=()=>{closePanel();raceExit();};
  const ag=$("rcAgain");ag.disabled=player.money<R.fee||raceLeft()<1;ag.onclick=()=>{if(player.money<R.fee||raceLeft()<1)return;player.money-=R.fee;closePanel();raceStart(R.src,R.fee);};
