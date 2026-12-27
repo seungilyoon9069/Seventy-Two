@@ -14417,16 +14417,28 @@ const KARMA_MAX=100,KARMA={bad:{
  fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3]},good:{
  help:["🤝","부탁 들어주기",4],robber:["👮","강도 제압",1],drunk:["🍾","취객 말리기",.6],killer:["🏅","살인마 잡기",6],free:["✨","빙의 풀어 주기",1.5],lesser:["👹","하급 악마 물리치기",.4],
  loot:["🙏","빼앗긴 돈 돌려주기",1.5],revive:["🌅","죽은 사람 되살리기",3],name:["🕊","묶인 이름 풀어 주기",3],save:["💗","납치된 사람 구하기",12]}};
-let karma={bad:0,good:0,n:{}};
-const resetKarma=()=>{karma={bad:0,good:0,n:{}};};
+/* ===== 천사 (개발 중: 뼈대만 있고 게임에는 아직 나오지 않는다) =====
+   선행이 가득 차면 천사가 온다. 악마는 거래(계약·대가)지만 천사는 협력이다: 대가 없이 함께 싸우고 돕는다.
+   ANGELS에 천사를 넣으면 켜진다. 비어 있는 동안 선행은 100에서 멈춰 기다리므로, 그동안 쌓은 것은 사라지지 않는다.
+   넣는 꼴: {id:"michael",name:"미카엘",w:나올 확률 무게,lv:필요한 레벨}
+   남은 일: 8방향 그림, 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
+const ANGELS=[];
+const angelById=id=>ANGELS.find(a=>a.id===id)||null;
+let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
+const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
+function angelFull(){
+ if(karma.good<KARMA_MAX||angelCome||angelAlly)return;
+ const l=ANGELS.filter(a=>player.level>=(a.lv||0));let q=Math.random()*l.reduce((n,a)=>n+a.w,0);
+ const a=l.find(a=>(q-=a.w)<0);if(!a)return;angelCome=a;karma.good=0;karmaHud();saveGame(true);}
 function karmaLoad(d){resetKarma();if(!d||typeof d!=="object")return;
- for(const s of["bad","good"]){karma[s]=clamp(+d[s]||0,0,KARMA_MAX);for(const k in KARMA[s]){const v=d.n&&d.n[k]|0;if(v>0)karma.n[k]=v;}}}
+ for(const s of["bad","good"]){karma[s]=clamp(+d[s]||0,0,KARMA_MAX);for(const k in KARMA[s]){const v=d.n&&d.n[k]|0;if(v>0)karma.n[k]=v;}}
+ if(Array.isArray(d.a)){angelCome=angelById(d.a[0]);angelAlly=angelById(d.a[1]);}}
 const devilLuck=()=>1+2*karma.bad/KARMA_MAX; /* 악업 0이면 1배, 가득이면 3배 */
 function addKarma(side,k){
  const K=KARMA[side][k];karma.n[k]=(karma.n[k]||0)+1;karma[side]=Math.min(KARMA_MAX,karma[side]+K[2]);
  if(K[2]>=1)floater(player.x,player.y-134,(side==="bad"?"악업 +":"선행 +")+K[2],side==="bad"?"#ff6b81":"#ffe08a");
  const b=$(side==="bad"?"kmBad":"kmGood");if(b){b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");}
- karmaFull();karmaHud();}
+ karmaFull();angelFull();karmaHud();}
 function karmaFull(){ /* 악업이 가득 차면 초대장. 가방이 꽉 찼으면 자리가 날 때까지 가득 찬 채로 기다린다 */
  if(karma.bad<KARMA_MAX||invites.length>=INV_MAX)return;const d=invitePick();if(!d)return;
  karma.bad=0;invites.push({d,n:true,w:1.6});toast("🩸 <b>악업이 가득 찼다</b><br>지옥에서 누군가 너를 눈여겨본다…",3000);karmaHud();saveGame(true);}
@@ -22803,7 +22815,7 @@ function saveGame(show){
    hp:Math.round(player.hp),maxhp:player.maxhp,mp:Math.round(player.mp),maxmp:player.maxmp,
    st:Math.round(player.st),clean:Math.round(player.clean===undefined?100:player.clean),money:player.money,level:player.level,exp:Math.floor(player.exp),
    jailed:!!player.jailed,prison:!!player.prison},
-  karma:{bad:Math.round(karma.bad*100)/100,good:Math.round(karma.good*100)/100,n:karma.n},magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
+  karma:{bad:Math.round(karma.bad*100)/100,good:Math.round(karma.good*100)/100,n:karma.n,a:[angelCome&&angelCome.id,angelAlly&&angelAlly.id]},magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,wx:1,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
