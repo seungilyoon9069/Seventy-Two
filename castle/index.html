@@ -4533,6 +4533,7 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
  raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,cape:1,front:"assets/raphael-front-v1.png"},
  uriel:{src:"assets/uriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,burn:1,front:"assets/uriel-front-v1.png"},
  raguel:{src:"assets/raguel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,glit:1,front:"assets/raguel-front-v1.png"},
+ sariel:{src:"assets/sariel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/sariel-front-v1.png"},
  beelzebub:{src:"assets/beelzebub-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v2.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -5009,6 +5010,30 @@ function drawGoldTrail(c,x,y,ent,moving,run){
  for(const o of T.L){const a=(timeNow-o.t)/GOLD_LIFE,X=o.x+o.vx*a+Math.sin(a*6+o.s)*3,Y=o.y+o.vy*a-o.h*(1-a*a*.75),tw=.55+.45*Math.sin(timeNow*12+o.s*1.9),al=(1-a)*2*tw;
   if(o.s%5===0)drawGoldStar(c,X,Y,1-a,Math.min(1,al));
   else{const w=a<.5?u*1.6:u;c.globalAlpha=a0*Math.min(1,al);px(c,Math.round(X/u)*u,Math.round(Y/u)*u,w,w,o.s%2?"#ffd34a":"#fff0a8");c.globalAlpha=a0;}}}
+/* 사리엘: 은은한 달빛이 몸 둘레와 발밑을 비춘다. 빛은 네모 점으로 된 그림을 한 번만 만들어 두고 숨쉬듯 천천히 밝기만 바꾼다 */
+let _moonGlow=null;
+function moonGlow(){
+ if(_moonGlow)return _moonGlow;
+ const R=26,cv=document.createElement("canvas");cv.width=cv.height=R*2;const g=cv.getContext("2d"),im=g.createImageData(R*2,R*2),d=im.data;
+ for(let y=0;y<R*2;y++)for(let x=0;x<R*2;x++){
+  const q=1-Math.hypot(x+.5-R,y+.5-R)/R;if(q<=0)continue;
+  const v=Math.pow(q,1.25)*9+(((x+y)&1)?.22:-.22),a=Math.max(0,Math.round(v))/9,o=(y*R*2+x)*4; /* 단계 사이는 바둑판 점으로 부드럽게 */
+  d[o]=172+a*50;d[o+1]=196+a*40;d[o+2]=255;d[o+3]=a*255;}
+ g.putImageData(im,0,0);return _moonGlow=cv;}
+function drawMoonlight(c,x,y){
+ const g=moonGlow(),a0=c.globalAlpha,g0=c.globalCompositeOperation,b=.5+.5*Math.sin(timeNow*1.1),W=g.width*BLOCK;
+ c.save();c.imageSmoothingEnabled=false;c.globalCompositeOperation="lighter";
+ const X=snapB(x),Y=snapB(y);
+ c.globalAlpha=a0*(.40+b*.10);c.drawImage(g,X-W*.9,Y-46-W*.9,W*1.8,W*1.8); /* 몸 둘레 */
+ c.globalAlpha=a0*(.42+b*.10);c.drawImage(g,X-W*.72,Y+3-W*.2,W*1.44,W*.4); /* 발밑에 고인 빛 */
+ c.restore();c.globalAlpha=a0;c.globalCompositeOperation=g0;}
+/* 달빛 속을 천천히 내려오는 작은 빛 */
+function drawMoonMotes(c,x,y){
+ const u=BLOCK*.6,a0=c.globalAlpha;
+ for(let i=0;i<7;i++){const v=timeNow*(.13+hash2(i,31)*.07)+hash2(i,37),p=v%1,s=Math.floor(v)*7+i,z=Math.sin(p*Math.PI);
+  const ex=Math.round((x+(hash2(s,41)*2-1)*54+Math.sin(p*5+i)*5)/u)*u,ey=Math.round((y-96+p*88)/u)*u;
+  c.globalAlpha=a0*z*.75;px(c,ex,ey,u,u,"#ffffff");c.globalAlpha=a0*z*.35;px(c,ex-u,ey,u*3,u,"#c4d6ff");px(c,ex,ey-u,u,u*3,"#c4d6ff");}
+ c.globalAlpha=a0;}
 /* 벨제붑: 걸으면 발 옆에 음식물 쓰레기가 툭툭 떨어지고, 파리는 가만히 있어도 늘 맴돈다 */
 const TRASH_IMG=new Image();TRASH_IMG.src="assets/beelzebub-trash-v1.png";
 const TRASH_CUT=[[0,0,58,35],[58,18,32,17],[90,23,15,12],[105,24,24,11],[129,17,20,18],[149,26,14,9]];
@@ -5137,6 +5162,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const drawW=spr.w*B,drawH=spr.h*B,visH=(spr.bodyH||spr.h)*B;
  if(fswp&&c===ctx)drawSwampTrail(c,x,y,ent,moving,c.globalAlpha>.9);
  if(d.key==="raguel"&&c===ctx)drawGoldTrail(c,x,y,ent,moving,c.globalAlpha>.9);
+ const moon=d.key==="sariel";if(moon)drawMoonlight(c,x,y);
  const holy=d.key==="michael";if(holy)drawLightTrail(c,x,y,c===ctx?ent:null,moving,c.globalAlpha>.9);
  if(d.key==="mammon"&&c===ctx)drawCoinTrail(c,x,y,ent,moving,c.globalAlpha>.9);
  /* 바닥 그림자: 빛은 좌상단이라 우하단으로 길게, 코어는 진하게.
@@ -5185,6 +5211,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
      c.drawImage(frame,0,ry,spr.w,hh,
        offX+Math.round(lean*(1-v))*B,top+ry*B,drawW,hh*B);}}
  c.restore();
+ if(moon)drawMoonMotes(c,x+lx,y+ly);
  if(holy)drawLightMotes(c,x+lx,y+ly,atkT>0?1.6:1);
  if(lily)drawLilies(c,lily,y,true,B);
  if(frame._fl)drawWingFire(c,frame._fl,x+lx+offX,y+ly+top,B);
@@ -14554,14 +14581,15 @@ const KARMA_MAX=100,KARMA={bad:{
    악업이 가득 차면 함께하던 천사도, 오고 있던 천사도 사라진다 (angelLeave).
    천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
    길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
-   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘), 몸을 도는 물고기(라파엘), 날개와 발밑의 불(우리엘), 흩날리는 빛가루(라구엘)까지 나온다.
+   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘), 몸을 도는 물고기(라파엘), 날개와 발밑의 불(우리엘), 흩날리는 빛가루(라구엘), 은은한 달빛(사리엘)까지 나온다.
    남은 일: 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const MICHAEL={id:"michael",name:"미카엘",w:1,lv:0,d:{no:201,key:"michael",name:"미카엘",greater:true,color:"#fff3c2",g:{color:"#fff3c2",power:5}}};
 const GABRIEL={id:"gabriel",name:"가브리엘",w:1,lv:0,d:{no:202,key:"gabriel",name:"가브리엘",greater:true,color:"#ffe08a",g:{color:"#ffe08a",power:5}}};
 const RAPHAEL={id:"raphael",name:"라파엘",w:1,lv:0,d:{no:203,key:"raphael",name:"라파엘",greater:true,color:"#8fe3a8",g:{color:"#8fe3a8",power:5}}};
 const URIEL={id:"uriel",name:"우리엘",w:1,lv:0,d:{no:204,key:"uriel",name:"우리엘",greater:true,color:"#ffb347",g:{color:"#ffb347",power:5}}};
 const RAGUEL={id:"raguel",name:"라구엘",w:1,lv:0,d:{no:205,key:"raguel",name:"라구엘",greater:true,color:"#ffd34a",g:{color:"#ffd34a",power:5}}};
-const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL, URIEL, RAGUEL을 넣는다. 라구엘의 북서·북동은 그림이 없어 뒷모습을 같이 쓴다 */
+const SARIEL={id:"sariel",name:"사리엘",w:1,lv:0,d:{no:206,key:"sariel",name:"사리엘",greater:true,color:"#c9b8ff",g:{color:"#c9b8ff",power:5}}};
+const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL, URIEL, RAGUEL, SARIEL을 넣는다. 라구엘과 사리엘의 북서·북동은 그림이 없어 뒷모습을 같이 쓴다 */
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
 const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
