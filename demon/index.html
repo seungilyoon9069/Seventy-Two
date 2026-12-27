@@ -23889,7 +23889,7 @@ const RACE_K=BLOCK*2,RACE_HALF=108; /* 그림 한 점 = 네모 픽셀 두 칸 */
 /* 맵: w·h=그림 크기, laps=바퀴 수, hard=상대 차 빠르기, prize=1~5등 상금 */
 const RACE_MAPS=[
  {name:"심야 서울 서킷",diff:"보통",col:"#8fd19e",img:"race-track-v1.webp",w:1920,h:1080,laps:3,hard:.835,prize:[30000000,15000000,7000000,2000000,2000000]},
- {name:"한강 야경 서킷",diff:"어려움",col:"#ff8fab",img:"race-track-v2.webp",w:1792,h:1344,laps:6,hard:.885,prize:[60000000,30000000,14000000,4000000,4000000]}];
+ {name:"한강 야경 서킷",diff:"어려움",col:"#ff8fab",img:"race-track-v2.webp",w:1792,h:1344,laps:6,hard:.865,prize:[60000000,30000000,14000000,4000000,4000000]}];
 let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* 하루(한국 시간) 5번까지. 출발하면 한 번으로 센다. 밤 12시에 다시 채워진다 */
 const RACE_DAY=5;
@@ -24061,9 +24061,9 @@ function raceRender(){
   if(c.me)for(let k=0;k<4;k++)px(ctx,c.x-7+k*1.75,y+4+k*1.75,14-k*3.5,1.9,"#e2bd78");});
  ctx.restore();
  let big="",sub="";
- if(R.t<0){big=R.t<-3?"준비":String(Math.ceil(-R.t));if(R.t<-3)sub=isTouch()?"왼쪽 스틱을 가고 싶은 쪽으로 밀어라":"방향키·WASD 또는 오른쪽 마우스를 누르고 있기";}
+ if(R.t<0){big=R.t<-3?"준비":String(Math.ceil(-R.t));if(R.t<-3)sub=isTouch()?"오른쪽 악셀을 누르고, 왼쪽 스틱으로 방향!":"방향키·WASD 또는 오른쪽 마우스를 누르고 있기";}
  else if(R.t<1)big="출발!";else if(R.msgT>0)big=R.msg;else if(R.wrong>.7){big="반대 방향!";}
- if(big){const s=Math.min(84,VW/6);ctx.font="bold "+Math.round(s)+"px Galmuri11,sans-serif";const y=VH*.36;
+ if(big){ctx.textAlign="center";const s=Math.min(84,VW/6);ctx.font="bold "+Math.round(s)+"px Galmuri11,sans-serif";const y=VH*.36;
   ctx.fillStyle="#0a0908";for(const[a,b]of[[-4,0],[4,0],[0,-4],[0,4],[4,4],[-4,4]])ctx.fillText(big,VW/2+a,y+b);
   ctx.fillStyle=R.wrong>.7&&R.t>1&&R.msgT<=0?"#ff6b6b":"#f6e3b4";ctx.fillText(big,VW/2,y);
   if(sub){ctx.font="bold 14px Galmuri11,sans-serif";const w=ctx.measureText(sub).width+24;ctx.fillStyle="rgba(12,10,9,.85)";ctx.fillRect(VW/2-w/2,y+22,w,28);ctx.fillStyle="#f7efe0";ctx.fillText(sub,VW/2,y+41);}}}
