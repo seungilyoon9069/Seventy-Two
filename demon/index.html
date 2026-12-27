@@ -19535,6 +19535,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"동물 열 종 새 모습과 몸집",items:["코끼리, 코뿔소, 하마, 고릴라, 불곰, 북극곰, 사자, 호랑이, 표범, 하이에나가 가는 쪽을 바라본다. 앞모습과 뒷모습도 나온다.","모든 동물의 몸집을 사람 키에 맞춰 다시 정했다. 큰 동물은 사람보다 훨씬 크고, 토끼와 새는 작다."]},
  {date:"2026-12-27",title:"밀렵꾼 쫄병 넷",items:["동물원 이야기에서 두건 쓴 밀렵꾼 셋을 잡으면 검은 모자 쫄병 넷이 몰려온다. 둘은 그물을, 둘은 마취총을 쏜다."]},
  {date:"2026-12-27",title:"사나워진 동물들",items:["탈출한 동물은 작은 동물만 빼고 모두 덤빈다. 코끼리, 코뿔소, 하마, 들소, 고릴라는 땅을 구르다가 곧장 돌진한다. 바닥에 붉은 길이 보이면 옆으로 피하자.","얼룩말, 캥거루, 타조, 침팬지, 뱀은 가까이 가면 덤빈다. 틈을 봐서 달랠 수도 있다.","독수리와 부엉이는 하늘을 날다가 내리꽂는다. 높이 있을 때는 때릴 수 없고, 땅에 내려왔을 때만 칠 수 있다.","동물원 사람들이 새 모습으로 나온다. 사육사 팀장 윤하늘, 수의사 서도윤, 막내 사육사 한별, 밀렵꾼 두목 표도식과 부하 셋이다.","밀렵꾼들이 총을 쏜다. 붉은 동그라미는 그물, 붉은 줄은 마취 침이 날아올 자리다. 옆으로 피하자.","그물에 한 번 걸리면 여러 번 다치던 오류를 고쳤다."]},
  {date:"2026-12-27",title:"동물원 탈출 사건과 사파리차",items:["우리 울타리를 부수면 동물이 뛰쳐나온다. 가끔은 저절로 사고가 나기도 한다. 맹수는 사람을 덮치고 순한 동물은 놀라 뛰어다닌다.","동물은 죽지 않는다. 맹수는 지치게 하거나 힘이 반 아래로 떨어졌을 때 기절시키면 잡힌다. 순한 동물은 다가가 달랜다. 사육사도 돕는다.","쓰러진 사람은 45초 안에 응급 처치하면 산다. 다치거나 숨진 사람이 많으면 동네 집값이 떨어진다. 내가 낸 사고가 아니면 사례금과 선행을 받는다.","이야기 「우리가 열린 밤」이 생겼다. 사육사 팀장에게 말을 걸면 시작한다. 이야기를 마치면 명예 사육사가 되어 입장료와 먹이가 공짜다.","사육사에게 말을 걸면 미아 찾기, 지갑 찾기, 먹이 주기 부탁을 받을 수 있다. 하나에 100만원이다.","정문 안쪽에 사파리 버스(2만원)와 사파리 지프(3만원)가 생겼다."]},
@@ -21519,6 +21520,12 @@ const ZOO_ANI={"elephant":["코끼리","w",119,93,[[525,0],[645,0],[765,0],[885,
 const ZOO_INFO={grand:{name:"서울대공원 동물원",icon:"🦁",fee:20000,night:12,people:36},child:{name:"어린이대공원",icon:"🐼",fee:20000,night:12,people:36}};
 const ZOO_K=BLOCK*2,ZOO_C=ZOO_K*4,ZOO_N=400,ZOO_ATLAS="assets/zoo-animals-v1.webp";
 const ZOO_KEYS=Object.keys(ZOO_ANI);
+/* 몸집: 사람 키 72를 기준으로 큰 동물은 크게, 작은 동물은 작게 */
+const ZOO_SCALE={"giraffe":0.92,"panda":1.12,"seal":1.25,"bison":1.14,"buffalo":1.2,"muskox":1.1,"gnu":1.1,"cow":1.08,"horse":1.1,"camel":1.08,"moose":1.1,"croc":1.15,"nile":1.15,"shark":1.2,"dolphin":1.15,"rabbit":0.62,"sparrow":0.5,"pigeon":0.6,"crow":0.68,"magpie":0.66,"squirrel":0.58,"chipmunk":0.5,"hedgehog":0.6,"gecko":0.5,"frog":0.52,"treefrog":0.45,"toad":0.52,"salamander":0.52,"axolotl":0.52,"lizard":0.62,"chameleon":0.62,"iguana":0.8,"snake":0.8,"pond":0.65,"turtle":0.75,"meerkat":0.72,"prairie":0.72,"marmoset":0.6,"tamarin":0.6,"skunk":0.75,"echidna":0.75,"platypus":0.7,"armadillo":0.75,"porcupine":0.85,"hen":0.8,"rooster":0.8,"duck":0.78,"goose":0.9,"macaw":0.72,"toucan":0.72,"hornbill":0.75,"owl":0.78,"eagle":0.95,"penguin":0.9,"koala":0.82,"redpanda":0.82,"raccoon":0.82,"beaver":0.82,"otter":0.85,"fox":0.92,"monkey":0.82,"lemur":0.82,"gibbon":0.88,"sloth":0.85,"turkey":0.88,"peacock":0.95,"swan":0.9,"cobra":0.85,"python":1.1,"boa":1.05,"lynx":0.95,"bobcat":0.88,"gazelle":0.95};
+/* 여덟 방향을 따로 그려 준 동물: 칸 너비, 칸 높이, 발밑 여백, 배율, 몸 너비, 몸 높이 (가로 3칸: 서기, 걷기 둘 · 세로 8줄) */
+const ANI8={"hippo":[268,247,34,0.6897,101,57],"rhino":[272,260,34,0.6951,102,65],"elephant":[261,264,34,0.9259,131,100],"gorilla":[221,286,20,0.4077,48,58],"bear":[207,234,27,0.5073,55,55],"polarbear":[217,232,27,0.5736,63,61],"hyena":[213,237,27,0.3549,41,39],"tiger":[224,248,27,0.4978,61,51],"leopard":[231,245,27,0.4018,50,41],"lion":[201,221,27,0.531,58,55]},ANI8_ROW=["front","frontL","left","backL","back","backR","right","frontR"],ANI8_IM={};
+ZOO_KEYS.forEach(k=>{const M=ZOO_ANI[k],z=ZOO_SCALE[k]||1,A=ANI8[k];M.aw=M[2];M.ah=M[3];M[2]=A?A[4]:M[2]*z;M[3]=A?A[5]:M[3]*z;});
+function ani8Im(k){let i=ANI8_IM[k];if(!i){i=ANI8_IM[k]=new Image();i.src="assets/ani8-"+k+"-v1.webp";}return i.complete&&i.naturalWidth?i:null;}
 const ZOO_WET={seal:1,otter:1,hippo:1,duck:1,swan:1,dolphin:1,shark:1,pelican:1,croc:1,nile:1,caiman:1,beaver:1,goose:1,polarbear:1},ZOO_SEA={dolphin:1,shark:1,swan:1,duck:1};
 const ZOO_SPD={w:34,b:30,c:20,n:24,h:62,s:22,p:26,u:24,f:22,d:52,y:20};
 let zoo=null,zooDex=new Set();
@@ -21536,7 +21543,7 @@ function zooLoad(id){
  Z.pens.forEach(q=>{q.landA=q.land.length?zooBig(q.land):[];q.waterA=q.water.length?zooBig(q.water):[];q.land=q.landA.flat();q.water=q.waterA.flat();const L=q.land.length?q.land:q.water;L.forEach(c=>{q.cx+=c%ZOO_N;q.cy+=c/ZOO_N|0;});q.cx=(q.cx/L.length+.5)*ZOO_C;q.cy=(q.cy/L.length+.5)*ZOO_C;
   q.all.forEach(k=>{const wet=!!(q.water.length>0&&(ZOO_SEA[k]||!q.land.length||ZOO_WET[k]&&Math.random()<.6));
    let c=null,bd=-1;for(let i=0;i<14;i++){const t=pick(wet?q.water:q.land),x=(t%ZOO_N+.5)*ZOO_C,y=((t/ZOO_N|0)+.5)*ZOO_C;let d=1e9;Z.ani.forEach(a=>{if(a.pen===q)d=Math.min(d,Math.hypot(a.x-x,a.y-y));});if(d>bd){bd=d;c=[x,y];}} /* 서로 떨어져서 */
-   Z.ani.push({k,pen:q,wet,x:c[0],y:c[1],tx:c[0],ty:c[1],flip:Math.random()<.5?-1:1,sh:0,go:0,t:rand(0,5),w:rand(0,9),z:0,eat:0,m:ZOO_ANI[k][1]});});});
+   Z.ani.push({k,pen:q,wet,x:c[0],y:c[1],tx:c[0],ty:c[1],flip:Math.random()<.5?-1:1,dir:Math.floor(Math.random()*8)*Math.PI/4,sh:0,go:0,t:rand(0,5),w:rand(0,9),z:0,eat:0,m:ZOO_ANI[k][1]});});});
  Z.nodes=[];for(let i=0;i<D.nodes.length;i+=2)Z.nodes.push({x:D.nodes[i]*ZOO_K,y:D.nodes[i+1]*ZOO_K,to:[],pen:null,seat:null});
  for(let i=0;i<D.ed.length;i+=2){Z.nodes[D.ed[i]].to.push(D.ed[i+1]);Z.nodes[D.ed[i+1]].to.push(D.ed[i]);}
  Z.nodes.forEach(n=>{let bd=92*ZOO_K;Z.pens.forEach(q=>{const d=Math.min(Math.hypot(q.x-n.x,q.y-n.y)*1.6,Math.hypot(q.cx-n.x,q.cy-n.y));if(d<bd){bd=d;n.pen=q;}});});
@@ -21615,7 +21622,7 @@ else if(!a.way){const P=zooRoute(Z,a.x,a.y,f.x,f.y,2+a.pen.i*2+(a.wet?1:0));a.wa
   if(a.sh){a.sh=Math.abs(a.sh)<dt*3?0:a.sh-Math.sign(a.sh)*dt*3;}}
  else{const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy),s=ZOO_SPD[a.m]*(a.wet&&a.m!=="d"&&a.m!=="u"?.8:1)*(a.go===2?1.9:1)*(ZOO_ANI[a.k][3]>70?1.25:1);
   if(d<4){a.go=0;a.t=f?.1:rand(1.2,5);if(a.way&&!a.way.length)a.way=null;}
-  else{const m=Math.min(d,s*dt);a.x+=dx/d*m;a.y+=dy/d*m;if(Math.abs(dx)>d*.16)a.flip=dx<0?-1:1;const w=Math.abs(dy)<d*.2?0:clamp(dy/d,-1,1);a.sh+=clamp(w-a.sh,-dt*4,dt*4);a.step=(a.step||0)+m;}}
+  else{const m=Math.min(d,s*dt);a.x+=dx/d*m;a.y+=dy/d*m;a.dir=Math.atan2(dy,dx);if(Math.abs(dx)>d*.16)a.flip=dx<0?-1:1;const w=Math.abs(dy)<d*.2?0:clamp(dy/d,-1,1);a.sh+=clamp(w-a.sh,-dt*4,dt*4);a.step=(a.step||0)+m;}}
  a.z=0;if(a.go&&!a.wet){if(a.m==="h")a.z=Math.abs(Math.sin(a.w*7))*(ZOO_ANI[a.k][3]>30?15:8);else if(a.m==="s")a.z=Math.abs(Math.sin(a.w*8))*3.3;else if(a.m==="p")a.z=Math.abs(Math.sin(a.w*8))*10;}
  if(a.k==="dolphin"){if(a.jump>0){a.jump-=dt;const u=1-a.jump/1.1;a.z=Math.sin(Math.max(0,u)*Math.PI)*62;if(a.jump<=0)zooSplash(a.x,a.y);}else if(a.go&&Math.random()<dt*.22){a.jump=1.1;zooSplash(a.x,a.y);}}}
 function zooSplash(x,y){for(let i=0;i<9;i++)particles.push({x:x+rand(-16,16),y,vx:rand(-60,60),vy:rand(-150,-70),t:0,life:rand(.35,.6),col:i%2?"#e8f6ff":"#9ad4f2",size:4});}
@@ -21636,13 +21643,13 @@ function zooTick(dt){
 /* 동물 그림 한 장: 위아래로 갈 때는 앞쪽이 내려오거나 올라가게 비스듬히 세워 여덟 방향을 만든다 */
 function zooFrame(Z,k,f,s){
  const key=k+f+"|"+s;let c=Z.fr.get(key);if(c)return c;if(!Z.at.complete||!Z.at.naturalWidth)return null;
- const M=ZOO_ANI[k],w=M[2],h=M[3],q=M[4][f]||M[4][0],m=Math.min(9,Math.round(w*.15))*s/2,e=Math.ceil(Math.abs(m));
+ const M=ZOO_ANI[k],w=M.aw,h=M.ah,q=M[4][f]||M[4][0],m=Math.min(9,Math.round(w*.15))*s/2,e=Math.ceil(Math.abs(m));
  c=document.createElement("canvas");c.width=w;c.height=h+e*2;const g=c.getContext("2d");
  if(!s)g.drawImage(Z.at,q[0],q[1],w,h,0,e,w,h);else for(let i=0;i<w;i++)g.drawImage(Z.at,q[0]+i,q[1],1,h,i,e+Math.round((i/w-.5)*2*m),1,h);
  c._e=e;Z.fr.set(key,c);return c;}
 function zooDrawAni(Z,a){
  const M=ZOO_ANI[a.k],w=M[2]*BLOCK,h=M[3]*BLOCK,walk=a.go&&M[4].length>1,stride=clamp(M[3]*.34,5,17)*BLOCK/4,f=walk?1+Math.floor((a.step||0)/stride)%4:0,s=Math.round(a.sh*2);
- const c=zooFrame(Z,a.k,f,s);if(!c)return;const x=snapB(a.x),y=snapB(a.y),wet=a.wet&&!(a.jump>0);
+ const A=ANI8[a.k],im8=A&&ani8Im(a.k),c=im8?null:zooFrame(Z,a.k,f,s);if(!c&&!im8)return;const x=snapB(a.x),y=snapB(a.y),wet=a.wet&&!(a.jump>0);
  let up=a.z,sy=1;
  if(!a.wet)pxEllipse(ctx,x,y-1,w*(a.k==="giraffe"?.3:.36),Math.max(4,w*.085),"rgba(16,20,14,"+(up>30?.12:.25)+")",BLOCK);
  if(!a.go&&!a.wet&&Math.sin(a.w*1.7)>.35)sy=1-1/M[3]; /* 숨쉬기 */
@@ -21650,8 +21657,10 @@ function zooDrawAni(Z,a){
  if(a.fly>0)sy=Math.sin(a.w*26)>0?.72:1.12; /* 날갯짓 */
  ctx.save();ctx.translate(x,y-snapB(up));
  if(wet){const cut=a.k==="dolphin"||a.k==="shark"?.52:a.m==="u"?.16:.42,b=snapB(Math.sin(a.w*2.1)*1.6);ctx.beginPath();ctx.rect(-w,-h*2,w*2,h*2);ctx.clip();ctx.translate(0,snapB(h*cut)+b);}
- ctx.scale(a.flip*(a.m==="y"&&a.go?1+Math.sin(a.w*8)*.06:1),sy);if(a.m==="n"&&a.go)ctx.rotate(Math.sin(a.w*9)*.07);
- ctx.drawImage(c,-w/2,-h-c._e*BLOCK,w,h+c._e*2*BLOCK);ctx.restore();
+ if(im8){const d=a.dir===undefined?(a.flip<0?Math.PI:0):a.dir,r=ANI8_ROW.indexOf(dirFromFace(d)),k=a.go?Math.floor((a.step||0)/Math.max(9,h*.13))%4:0,W=A[0]*A[3],H=A[1]*A[3];
+  if(k===1||k===3)ctx.translate(0,-BLOCK);ctx.scale(1,sy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im8,[0,1,0,2][k]*A[0],r*A[1],A[0],A[1],-W/2,-H+A[2]*A[3],W,H);ctx.restore();}
+ else{ctx.scale(a.flip*(a.m==="y"&&a.go?1+Math.sin(a.w*8)*.06:1),sy);if(a.m==="n"&&a.go)ctx.rotate(Math.sin(a.w*9)*.07);
+ const e8=c._e*h/M.ah;ctx.drawImage(c,-w/2,-h-e8,w,h+e8*2);ctx.restore();}
  if(wet){const r=w*(a.m==="u"?.36:.4)+Math.sin(a.w*2.4)*3;ctx.globalAlpha=.75;for(let i=-1;i<2;i+=2)px(ctx,x+i*r*.62-r*.32,y+(i>0?1:-1),r*.64,BLOCK,"#e8f6ff");ctx.globalAlpha=.4;px(ctx,x-r*1.05,y+BLOCK*2.5,r*2.1,BLOCK,"#bfe6fb");ctx.globalAlpha=1;}}
 function zooSnackMark(n){const v=n.zv;if(!(v&&v.snack>0)||n.sit)return;const s=Math.cos(n.face)<-.3?-15:15,x=snapB(n.x+s),y=snapB(n.y-34); /* 손에 든 간식 */
  if(v.sk===0){px(ctx,x-2,y,5,8,"#d8a05a");px(ctx,x-4,y-7,9,7,"#fff0f3");px(ctx,x-2,y-10,5,3,"#ffd0da");}
@@ -21707,7 +21716,7 @@ function zooPoints(){
  P.push({x:D.door[0]*K,y:D.door[1]*K,r:70,label:"E 🚪 동물원 나가기",fn:exitInterior});
  return P;}
 const zooName=k=>ZOO_ANI[k][0];
-function zooIcon(cv2,k){const Z=zooOn();if(!Z)return;const go=()=>{if(zoo!==Z||!cv2.isConnected)return;const M=ZOO_ANI[k],s=Math.max(1,Math.min(3,Math.floor(Math.min(108/M[2],80/M[3])*2)/2)),g=cv2.getContext("2d");cv2.width=112;cv2.height=84;g.imageSmoothingEnabled=false;const q=M[4][0],f=Math.min(1,108/M[2],80/M[3]),t=s>=1&&f===1?s:f;g.drawImage(Z.at,q[0],q[1],M[2],M[3],Math.round(56-M[2]*t/2),Math.round(82-M[3]*t),Math.round(M[2]*t),Math.round(M[3]*t));};if(Z.at.complete&&Z.at.naturalWidth)go();else Z.at.addEventListener("load",go);}
+function zooIcon(cv2,k){const Z=zooOn();if(!Z)return;const go=()=>{if(zoo!==Z||!cv2.isConnected)return;const M=ZOO_ANI[k],s=Math.max(1,Math.min(3,Math.floor(Math.min(108/M.aw,80/M.ah)*2)/2)),g=cv2.getContext("2d");cv2.width=112;cv2.height=84;const A=ANI8[k];if(A){const i=ani8Im(k),dr=()=>{if(!cv2.isConnected)return;const t=Math.min(106/(M[2]*BLOCK),78/(M[3]*BLOCK))*A[3];g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(ANI8_IM[k],0,6*A[1],A[0],A[1],56-A[0]*t/2,81-(A[1]-A[2])*t,A[0]*t,A[1]*t);};if(i)dr();else ANI8_IM[k].addEventListener("load",dr,{once:true});return;}g.imageSmoothingEnabled=false;const q=M[4][0],f=Math.min(1,108/M.aw,80/M.ah),t=s>=1&&f===1?s:f;g.drawImage(Z.at,q[0],q[1],M.aw,M.ah,Math.round(56-M.aw*t/2),Math.round(82-M.ah*t),Math.round(M.aw*t),Math.round(M.ah*t));};if(Z.at.complete&&Z.at.naturalWidth)go();else Z.at.addEventListener("load",go);}
 function zooMeet(L){const n=L.filter(k=>!zooDex.has(k));if(!n.length)return 0;n.forEach(k=>zooDex.add(k));const v=n.length*50000;player.money+=v;gainExp(n.length*10);sCoin();
  floater(player.x,player.y-96,"📖 새 동물 "+n.length+" · +"+wonKo(v),"#ffd60a");
  if(zooDex.size===ZOO_KEYS.length){player.money+=50000000;toast("🏆 <b>동물 도감을 모두 채웠다!</b><br>축하금 <b>5,000만 원</b>을 받았다",6000);}updateHUD();saveGame(false);return n.length;}
@@ -21866,6 +21875,7 @@ function zooSkyAct(n,dt){
 function zBeastPose(n){
  if(!n.caught&&!n.fly)for(const o of interiorNPCs)if(o!==n&&o.beast&&!o.caught&&!o.fly){const dx=n.x-o.x,dy=n.y-o.y,d=Math.hypot(dx,dy)||1,R=(ZOO_ANI[n.beast.k][2]+ZOO_ANI[o.beast.k][2])*BLOCK*.34;if(d<R){n.x+=dx/d*Math.min(2,R-d);n.y+=dy/d*Math.min(2,R-d);}} /* 서로 겹치지 않게 */
  const a=n.beast,v=Math.hypot(n.vx,n.vy),dt=1/60;a.x=n.x;a.y=n.y;a.go=v>9&&!n.caught?1:0;a.step=(a.step||0)+v*dt;if(Math.abs(n.vx)>6)a.flip=n.vx<0?-1:1;else if(n.prey&&!n.caught)a.flip=n.prey.x<n.x?-1:1;
+ if(v>9)a.dir=Math.atan2(n.vy,n.vx);if(n.paw>0||n.ram>0)a.dir=n.ramA;else if(n.prey&&!n.caught&&(v<=9||n.wind>0))a.dir=Math.atan2(n.prey.y-n.y,n.prey.x-n.x);
  a.sh=v>9?clamp(Math.abs(n.vy)<v*.2?0:n.vy/v,-1,1):0;a.z=n.fly?n.alt:n.paw>0?Math.abs(Math.sin(a.w*15))*5:n.attackT>0&&!n.big?Math.sin(n.attackT/.3*Math.PI)*20:a.m==="h"&&a.go?Math.abs(Math.sin(a.w*7))*12:0;}
 /* 덮친 사람은 바로 죽지 않는다. 쓰러져서 도움을 기다린다 */
 const ZOO_BLEED=45;
@@ -25577,7 +25587,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-119";
+const BUILD="20261227-120";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
