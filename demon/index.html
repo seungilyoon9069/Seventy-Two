@@ -4535,6 +4535,7 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
  michael:{src:"assets/michael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v1.png"}, /* 천사 */
  gabriel:{src:"assets/gabriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v1.png"},
  raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,cape:1,front:"assets/raphael-front-v1.png"},
+ uriel:{src:"assets/uriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,burn:1,front:"assets/uriel-front-v1.png"},
  beelzebub:{src:"assets/beelzebub-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v2.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -4742,6 +4743,11 @@ function greatSprite(d,blocksH,dirs){
      const farWing=opp&&au>0.42&&v<0.72?0.94:1;
      const dim=(farLeg&&A.flame<5?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
      dd[o]=src[so]*dim;dd[o+1]=src[so+1]*dim;dd[o+2]=src[so+2]*dim;dd[o+3]=src[so+3];}
+   if(A.burn){ /* 날개 가장자리의 금빛 자리마다 불씨를 둔다 */
+     const L=[];for(let x=2;x<W2-2;x++){if(Math.abs(x-cx0)/halfW<.36)continue;
+       for(let y=dy0;y<H2*.86;y++){const o=(y*W2+x)*4;if(!dd[o+3]||dd[o-W2*4+3])continue;
+         if(dd[o]>215&&dd[o+1]>130&&dd[o+1]<222&&dd[o+2]<150&&!L.some(q=>Math.hypot(q[0]-x,q[1]-y)<11))L.push([x,y]);}}
+     cv2._fl=L;}
    cc.putImageData(img,0,0);return cv2;};
   const made={walk:[],idle:[],atk:[]};
   const get=(kind,dir,f)=>{const row=made[kind][dir]||(made[kind][dir]=[]);
@@ -4751,7 +4757,7 @@ function greatSprite(d,blocksH,dirs){
 }
 /* 발밑에서 타오르는 불길: 루시퍼는 보라, 사탄은 붉은 불.
    세로줄마다 높이가 따로 출렁여 혀처럼 갈라지고, 밑동은 밝고 끝은 어둡다. 뒤쪽 불은 크게, 앞쪽 불은 발이 보이게 낮게 탄다 */
-const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"],mammon:["#fffbd0","#ffe873","#ffcb2e","#e79a12","#a86408","#5f3606"]};
+const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"],uriel:["#fffdf0","#fff0a0","#ffd34a","#ffab2e","#f27a12","#b84a08"],mammon:["#fffbd0","#ffe873","#ffcb2e","#e79a12","#a86408","#5f3606"]};
 /* 마몬이 걸으면 코트에서 금화가 흘러 바닥에 통통 튀고, 지나온 길에 남아 반짝이다 사라진다.
    좌표가 세계 기준이라 마몬이 지나가도 금화는 제자리에 남는다. 저장되지 않게 WeakMap에 둔다 */
 /* 레비아탄: 발밑에 물이 고여 파문이 퍼지고, 뒤로 물결이 출렁이며 물방울이 떠올라 톡 터진다. 싸울 때는 파도가 솟는다 */
@@ -4969,6 +4975,16 @@ function drawKoi(c,x,y,front,B){
   c.globalAlpha=a0*(front?.92:.72);c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;c.translate(X,Y);if(flip<0)c.scale(-1,1);
   c.drawImage(KOI_IMG,f*68,tilt*64,68,64,-w/2,-32*B,w,64*B);c.restore();});
  c.globalAlpha=a0;}
+/* 우리엘: 날개 몇 곳에서 불이 타오르고 불티가 떠오른다. 불씨 자리는 프레임을 만들 때 그림에서 찾는다 */
+function drawWingFire(c,L,X0,Y0,B){
+ const t=Math.floor(timeNow*14)/14,u=BLOCK*.6,a0=c.globalAlpha,P=FIRE_PAL.uriel;
+ L.forEach(([fx,fy],i)=>{const x=X0+fx*B,y=Y0+fy*B,on=.5+.5*Math.sin(timeNow*1.3+i*2.4); /* 옮겨 붙듯 자리마다 번갈아 커진다 */
+  const H=Math.round((3+on*9)*(.75+.25*Math.sin(t*11+i*1.7)));
+  for(let k=-2;k<=2;k++){const h=Math.round(H*(1-Math.abs(k)*.3)*(.7+.3*Math.sin(t*13+k*2+i)));
+   for(let j=0;j<h;j++){const v=j/h,sw=Math.round(Math.sin(t*6+j*.5+i)*v*1.6);
+    px(c,Math.round((x+k*u)/u)*u+sw*u,Math.round(y/u)*u-(j-1)*u,u+.05,u+.05,P[v<.22?1:v<.5?2:v<.78?3:4]);}}
+  const p=(timeNow*(.5+hash2(i,31)*.3)+hash2(i,37))%1;c.globalAlpha=a0*(1-p);
+  px(c,Math.round((x+Math.sin(p*7+i)*4)/u)*u,Math.round((y-6-p*20)/u)*u,p<.5?u*1.5:u,p<.5?u*1.5:u,P[p<.4?1:2]);c.globalAlpha=a0;});}
 /* 벨제붑: 걸으면 발 옆에 음식물 쓰레기가 툭툭 떨어지고, 파리는 가만히 있어도 늘 맴돈다 */
 const TRASH_IMG=new Image();TRASH_IMG.src="assets/beelzebub-trash-v1.png";
 const TRASH_CUT=[[0,0,58,35],[58,18,32,17],[90,23,15,12],[105,24,24,11],[129,17,20,18],[149,26,14,9]];
@@ -5120,7 +5136,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const lunge=atkT>0?Math.sin(clamp(1-atkT/0.45,0,1)*Math.PI)*(isLuc?7:10):0;
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
- const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:1);
+ const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:d.key==="uriel"?.62:1);
  const wake=fsea&&c===ctx?seaWakeStep(x,y,ent,moving,c.globalAlpha>.9):null,wakeFront=moving&&face!==undefined&&Math.sin(face)<-.3; /* 위로 갈 땐 물살이 몸 앞쪽에 보인다 */
  if(wake&&!wakeFront)drawSeaWake(c,wake);
  const bones=d.key==="mephisto"&&d.greater&&c===ctx?boneStep(x,y,ent,moving,c.globalAlpha>.9,lucOct,SKULL_SET):null;if(bones)drawBones(c,bones,y,false,B,atkT>0?1:0);
@@ -5146,6 +5162,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  c.restore();
  if(holy)drawLightMotes(c,x+lx,y+ly,atkT>0?1.6:1);
  if(lily)drawLilies(c,lily,y,true,B);
+ if(frame._fl)drawWingFire(c,frame._fl,x+lx+offX,y+ly+top,B);
  if(koi)drawKoi(c,x+lx,y+ly,true,B);
  if(bones)drawBones(c,bones,y,true,B,atkT>0?1:0);
  if(trash)drawTrash(c,trash,y,true,B);if(flies)drawFlies(c,flies,true,B);
@@ -14511,12 +14528,13 @@ const KARMA_MAX=100,KARMA={bad:{
    악업이 가득 차면 함께하던 천사도, 오고 있던 천사도 사라진다 (angelLeave).
    천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
    길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
-   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘), 몸을 도는 물고기(라파엘)까지 나온다.
+   그림은 악마와 같은 틀(drawDemonImg)로 그린다. MICHAEL.d를 넘기면 8방향·걷기·지나간 자리의 빛(미카엘)과 백합(가브리엘), 몸을 도는 물고기(라파엘), 날개와 발밑의 불(우리엘)까지 나온다.
    남은 일: 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const MICHAEL={id:"michael",name:"미카엘",w:1,lv:0,d:{no:201,key:"michael",name:"미카엘",greater:true,color:"#fff3c2",g:{color:"#fff3c2",power:5}}};
 const GABRIEL={id:"gabriel",name:"가브리엘",w:1,lv:0,d:{no:202,key:"gabriel",name:"가브리엘",greater:true,color:"#ffe08a",g:{color:"#ffe08a",power:5}}};
 const RAPHAEL={id:"raphael",name:"라파엘",w:1,lv:0,d:{no:203,key:"raphael",name:"라파엘",greater:true,color:"#8fe3a8",g:{color:"#8fe3a8",power:5}}};
-const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL을 넣는다 */
+const URIEL={id:"uriel",name:"우리엘",w:1,lv:0,d:{no:204,key:"uriel",name:"우리엘",greater:true,color:"#ffb347",g:{color:"#ffb347",power:5}}};
+const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL, URIEL을 넣는다 */
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
 const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
