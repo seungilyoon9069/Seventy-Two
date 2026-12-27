@@ -10595,6 +10595,7 @@ function updateWanted(dt){
  }
 }
 function damageHeli(dmg,opts){
+ if(angelAtk)return false;
  opts=opts||{};const h=helicopter;
  if(!h||h.burning||dmg<=0)return false;
  h.hp-=dmg;h.hurtT=0.25;
@@ -10918,6 +10919,7 @@ function witnessThanks(x,y,kind){
  }
 }
 function damageEntity(e,dmg,ang,kind,byPlayer,src){
+ if(angelAtk&&!isEvil(e))return; /* 천사의 공격은 악인만 맞는다 */
 if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다치지 않는다 */
  if(byPlayer===undefined)byPlayer=true; /* NPC 차가 친 건 플레이어 범죄가 아니다 */
  if(e._st&&e._st!=="foe"&&(byPlayer||src===player||isThrall(src)||e._st!=="ally"))return; /* 이야기 속 사람과 우리 편은 다치게 하지 않는다 */
@@ -11104,6 +11106,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
 /* 건물 안 사람도 공격할 수 있다. 경찰·군인·서장·청장은 반격하고,
    수배 중이면 경찰·군인이 건물 안까지 쫓아 들어온다 (안전지대 아님). */
 function damageInteriorNPC(n,dmg,ang,byPlayer){
+ if(angelAtk&&!isEvil(n))return;
  if(n.dead||isThrall(n))return;
  if((GANG[n.npcId]||n.npcId==="hg-sera")&&inInterior){gangIndoorHit(n,ang);return;}
  if(byPlayer===undefined)byPlayer=true;
@@ -12093,6 +12096,7 @@ function skillCarDmg(dmg,power,falloff){
 function carLabel(c){return c.kind==="tank"?"탱크":c.police?"경찰차":c.kind==="super"?"슈퍼카":
  c.kind==="bus"?"버스":c.kind==="truck"?"트럭":c.kind==="amb"?"구급차":c.kind==="fire"?"소방차":"차";}
 function damageCar(c,dmg,opts){
+ if(angelAtk)return false;
  opts=opts||{};
  if(!c||c.dead||c.burning||dmg<=0)return false;
  if(toughCar(c)){burst(c.x+rand(-18,18),c.y-14,c.leopard||isRudolph(c)?"#ffffff":"#d9b8ff",5,150);return false;} /* 내 부가티와 루돌프카는 절대 부서지지 않는다 */
@@ -14421,11 +14425,16 @@ const KARMA_MAX=100,KARMA={bad:{
    선행이 가득 차면 천사가 온다. 악마는 거래(계약·대가)지만 천사는 협력이다: 대가 없이 함께 싸우고 돕는다.
    ANGELS에 천사를 넣으면 켜진다. 비어 있는 동안 선행은 100에서 멈춰 기다리므로, 그동안 쌓은 것은 사라지지 않는다.
    넣는 꼴: {id:"michael",name:"미카엘",w:나올 확률 무게,lv:필요한 레벨}
+   천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
+   길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
    남은 일: 8방향 그림, 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const ANGELS=[];
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
 const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
+let angelAtk=false;
+/* 악인: 하급 악마, 빙의된 것, 적 계약자와 시장, 강도, 한강파, 살인마, 시장 경호원, 이야기 속 적 */
+const isEvil=e=>!!e&&!isThrall(e)&&(e._st?e._st==="foe":["lesser","possessed","contractor"].includes(e.kind)||["robber","gang","killer","guard"].includes(e.sub)||!!GANG[e.npcId]);
 function angelFull(){
  if(karma.good<KARMA_MAX||angelCome||angelAlly)return;
  const l=ANGELS.filter(a=>player.level>=(a.lv||0));let q=Math.random()*l.reduce((n,a)=>n+a.w,0);
@@ -22575,6 +22584,7 @@ function initBuildingState(b){
  return b;}
 BUILDINGS.forEach(initBuildingState);
 function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
+ if(angelAtk)return;
  if(inInterior||inStation)return;
  BUILDINGS.forEach(b=>{initBuildingState(b);
   const nx=clamp(cx,b.x,b.x+b.w),ny=clamp(cy,b.y,b.y+b.h);
