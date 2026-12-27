@@ -3838,8 +3838,8 @@ function drawRat(c,e){
    assets/birds-v1.webp: 한 칸 176×176. 열은 서기·걷기 2장·쪼기·날갯짓 4장, 줄은 8방향(ANI8_ROW 순서).
    q=그림 배율, p=무리가 나타날 확률, n=무리 크기, s=울음 글자, ht=나는 높이 */
 const BIRDS={
- sparrow:{name:"참새",col:0,row:0,q:.27,h:20,hp:14,p:.45,n:[4,7],s:["짹짹!","포르르!","짹!"],ht:[70,110],run:26,step:7,tint:"#e8c39a"},
- pigeon:{name:"비둘기",col:0,row:8,q:.37,h:34,hp:30,p:.35,n:[3,6],s:["푸드덕!","구구!","푸드드득!"],ht:[80,130],run:32,step:7,tint:"#a8c8ec"},
+ sparrow:{name:"참새",col:0,row:0,q:.27,h:20,hp:14,p:.45,n:[3,5],s:["짹짹!","포르르!","짹!"],ht:[70,110],run:26,step:7,tint:"#e8c39a"},
+ pigeon:{name:"비둘기",col:0,row:8,q:.37,h:34,hp:30,p:.35,n:[2,4],s:["푸드덕!","구구!","푸드드득!"],ht:[80,130],run:32,step:7,tint:"#a8c8ec"},
  magpie:{name:"까치",col:8,row:0,q:.32,h:33,hp:36,p:.15,n:[1,2],s:["깍깍!","깍!"],ht:[80,130],run:40,step:12,tint:"#9fc4e8"},
  crow:{name:"까마귀",col:8,row:8,q:.44,h:44,hp:52,p:.05,n:[1,2],s:["까악!","까아악!"],ht:[110,170],run:34,step:9,tint:"#a9b4cc"}};
 const BIRD_DIR=["front","frontL","left","backL","back","backR","right","frontR"],BIRD_IMG=new Image();BIRD_IMG.src="assets/birds-v1.webp";
@@ -3848,7 +3848,12 @@ let birdFl=1;
 function pickBird(){let r=Math.random();for(const k in BIRDS)if((r-=BIRDS[k].p)<0)return k;return"sparrow";}
 function makeBird(k,x,y,fl){const e=makeCityEnemy("pigeon",x,y),B=BIRDS[k];e.bird=k;e.fl=fl;e.mtype={...CITY_TYPES.pigeon,name:B.name,h:B.h,hp:B.hp,col:B.tint};e.hp=e.maxhp=B.hp;e.tripT=rand(8,26);return e;}
 /* 참새와 비둘기는 늘 떼로, 까치는 한두 마리, 까마귀는 한두 마리지만 가끔 셋에서 다섯 마리 떼로 온다 */
-function birdFlock(x,y,k){k=k||pickBird();const B=BIRDS[k],n=k==="crow"&&Math.random()<.3?irand(3,5):irand(B.n[0],B.n[1]),fl=birdFl++,w=k==="sparrow"?46:64;for(let i=0;i<n;i++)enemies.push(makeBird(k,x+rand(-w,w),y+rand(-w*.7,w*.7),fl));return n;}
+function birdFlock(x,y,k){k=k||pickBird();const B=BIRDS[k],n=k==="crow"&&Math.random()<.3?irand(3,5):irand(B.n[0],B.n[1]),fl=birdFl++,P=[];for(let i=0;i<n;i++){const p=birdSpot(k,x,y,P);P.push(p);enemies.push(makeBird(k,p.x,p.y,fl));}return n;}
+/* 떼 한가운데를 중심으로 둥글게 흩어진 자리. 서로 겹치지 않는 곳을 고른다 */
+const birdR=k=>k==="sparrow"?44:k==="pigeon"?58:66;
+function birdSpot(k,x,y,P){let b=null,bs=-1;for(let i=0;i<7;i++){const a=rand(0,6.28),m=Math.sqrt(Math.random())*birdR(k),p={x:x+Math.cos(a)*m,y:y+Math.sin(a)*m*.7},q=P.reduce((v,o)=>Math.min(v,Math.hypot(o.x-p.x,(o.y-p.y)*1.4)),99);if(q>bs){bs=q;b=p;}}return b;}
+function birdMates(e){return e.fl?enemies.filter(o=>o!==e&&o.fl===e.fl&&!o.dead&&!isThrall(o)&&dist(o,e)<700):[];}
+function birdMid(L,e){let x=e.x,y=e.y;L.forEach(o=>{x+=o.x;y+=o.y;});const n=L.length+1;return{x:x/n,y:y/n};}
 /* st: 0 서기 1·2 걷기 3 쪼기 4~7 날기 */
 function drawBirdSprite(c,k,x,y,z,face,st,o){
  const B=BIRDS[k];pxEllipse(c,x+2,y+1,B.h*(z>8?.3:.42),B.h*(z>8?.09:.14),"rgba(16,20,14,"+(z>8?Math.max(.08,.2-z*.0008):.28)+")",BLOCK);
@@ -3869,10 +3874,12 @@ function birdTrip(e,dt){
  if(!e.trip){e.tripT=(e.tripT===undefined?rand(10,30):e.tripT)-dt;if(e.tripT>0||e.flyH>0||e.charmedT>0||isThrall(e)||e.stunT>0)return false;e.tripT=rand(16,38);
   let g=null;for(let i=0;i<12&&!g;i++){const a=rand(0,6.28),m=rand(380,820),x=clamp(e.x+Math.cos(a)*m,130,W-130),y=clamp(e.y+Math.sin(a)*m*.8,170,H-170);if(!onRoad(x,y,16)&&!BUILDINGS.some(b=>x>b.x-24&&x<b.x+b.w+24&&y>b.y-14&&y<b.y+b.h+24))g=[x,y];}
   if(!g)return false;const z=rand(B.ht[0],B.ht[1]);
-  enemies.forEach(o=>{if(o!==e&&(!e.fl||o.fl!==e.fl)||o.dead||o.provoked||isThrall(o)||o.trip||o.sub!=="pigeon"||dist(o,e)>420)return;o.tripT=rand(16,38);o.trip={x:g[0]+rand(-50,50),y:g[1]+rand(-36,36),z:z+rand(-14,14),w:o===e?0:rand(.05,.6),t:0};});
+  const P=[],k=e.bird||"pigeon";[e,...birdMates(e)].forEach(o=>{if(o.provoked||o.trip)return;const p=birdSpot(k,g[0],g[1],P);P.push(p);o.tripT=rand(16,38);o.trip={x:p.x,y:p.y,gx:g[0],gy:g[1],z:z+rand(-16,16),w:rand(0,.14),t:0};});
   if(e.trip&&inView(e.x,e.y,0)&&Math.random()<.4)floater(e.x,e.y-B.h-12,pick(B.s),"#d9ecff");}
  const T=e.trip;if(!T)return false;if(T.w>0){T.w-=dt;e.vx*=.8;e.vy*=.8;return true;}
- T.t+=dt;const dx=T.x-e.x,dy=T.y-e.y,d=Math.hypot(dx,dy)||1,sp=(e.bird==="sparrow"?230:205)*Math.min(1,.35+T.t)*(d<90?.6:1),a=Math.atan2(dy,dx),u=Math.min(1,dt*4);
+ T.t+=dt;const dx=T.x-e.x,dy=T.y-e.y,d=Math.hypot(dx,dy)||1;let a=Math.atan2(dy,dx),sp=(e.bird==="sparrow"?230:205)*Math.min(1,.35+T.t)*(d<90?.6:1);const u=Math.min(1,dt*4);
+ if(d>150){ /* 날 때도 둥글게 뭉친다: 떼 한가운데 둘레의 제자리를 지킨다 */
+  const L=birdMates(e).filter(o=>o.trip);if(L.length){const m=birdMid(L,e),ox=m.x+(T.x-T.gx)-e.x,oy=m.y+(T.y-T.gy)-e.y,A=Math.atan2(T.gy-m.y,T.gx-m.x),vx=Math.cos(A)*sp+clamp(ox*1.6,-80,80),vy=Math.sin(A)*sp+clamp(oy*1.6,-80,80);a=Math.atan2(vy,vx);sp=Math.hypot(vx,vy);}}
  e.vx+=(Math.cos(a)*sp-e.vx)*u;e.vy+=(Math.sin(a)*sp-e.vy)*u;e.face=Math.atan2(e.vy,e.vx);
  if(d>190)e.flyH=Math.min(T.z,(e.flyH||0)+dt*110);else e.flyH=Math.max(d<16?0:4,Math.min(e.flyH,d*.6+4));
  if(d<16||T.t>14){e.trip=null;e.vx*=.2;e.vy*=.2;if(T.t>14)return true;e.flyH=0;e.homeX=e.wx=e.x;e.homeY=e.wy=e.y;e.peckT=rand(0,2);collide(e,9);}
@@ -16956,7 +16963,7 @@ function update(dt){
        if(ok)enemies.push(makeEnemy("city",x+rand(-46,46),y+rand(-36,36),sub));}};
    if(nearSub("rat")<(night?9:6))spawnAt2("rat",irand(3,5),false);
    {const g=new Set();enemies.forEach(e=>{if(!e.dead&&e.sub==="pigeon"&&e.kind==="city"&&dist(e,player)<1500)g.add(e.fl||0);});
-    if(g.size<(night?2:isTouch()?4:5)){const n0=enemies.length;spawnAt2("pigeon",1,true);if(enemies.length>n0){const p=enemies.pop();birdFlock(p.x,p.y);}}} /* 무리마다 참새 45·비둘기 35·까치 15·까마귀 5% */
+    if(g.size<(night?1:2)&&Math.random()<.6){const n0=enemies.length;spawnAt2("pigeon",1,true);if(enemies.length>n0){const p=enemies.pop();birdFlock(p.x,p.y);}}} /* 무리마다 참새 45·비둘기 35·까치 15·까마귀 5% */
    if(nearSub("robber")<(night?6:4)&&Math.random()<0.85)spawnAt2("robber",Math.random()<(night?.45:.25)?2:1,true); /* 가끔 둘이 함께 다닌다 */
    if(nearSub("drunk")<(night?5:2)&&Math.random()<0.8)spawnAt2("drunk",1,true);
    /* 너무 멀어진 도시형 적은 정리 (다음 보충 때 근처에 다시 나타난다) */
@@ -17162,26 +17169,32 @@ function updateCityEnemy(e,d,t,dt){
        if(e.cool<=0&&d<300){e.diveT=0.62;e._diveHit=false;
          e.face=Math.atan2(player.y-e.y,player.x-e.x);beep(740,.08,"square",.025);}}
    }else{
-     e._ct=(e._ct||rand(0,.3))-dt;if(e._ct<=0){e._ct=.3;if(!e.flyH&&!(e.scaredT>0)&&d<1100&&cars.some(c=>!c.dead&&Math.abs(c.speed||0)>40&&Math.abs(c.x-e.x)<105&&Math.abs(c.y-e.y)<105))e.scaredT=rand(.9,1.6);} /* 차가 오면 피한다 */
+     e._ct=(e._ct||rand(0,.3))-dt;if(e._ct<=0){e._ct=.3;if(!e.flyH&&!(e.scaredT>0)&&d<1100&&cars.some(c=>!c.dead&&Math.abs(c.speed||0)>40&&Math.abs(c.x-e.x)<105&&Math.abs(c.y-e.y)<105))e.scaredT=rand(.9,1.6);
+       if(!e.flyH&&!(e.scaredT>0)&&d<1100){let b=null,bd=62;const see=o=>{if(o.dead||Math.abs(o.x-e.x)>120||Math.abs(o.y-e.y)>120)return;const v=Math.hypot(o.vx||0,o.vy||0);if(v<14)return;const q=dist(o,e);if(v>125&&q<105)e.scaredT=rand(.7,1.3);else if(q<bd){bd=q;b=o;}};
+        citizens.forEach(see);police.forEach(see);enemies.forEach(o=>{if(o.sub!=="pigeon"&&o.sub!=="rat")see(o);});
+        if(b){ /* 걷는 사람 앞에서는 옆으로 비켜선다 */const va=Math.atan2(b.vy,b.vx),sd=Math.sin(Math.atan2(e.y-b.y,e.x-b.x)-va)<0?-1:1;e.avA=va+sd*1.35;e.avT=.55;if(bd<24)e.scaredT=rand(.5,.9);}}} /* 차와 사람이 오면 피한다 */
+     if(e.avT>0)e.avT-=dt;
      const scare=!isThrall(e)&&d<(player.inCar?170:Math.hypot(player.vx,player.vy)>150?135:e.bird==="crow"?80:96)&&stealthT<=0&&!(e.trip&&e.flyH>50);
      if(scare&&!e.flyH&&e.fl)enemies.forEach(o=>{if(o.fl===e.fl&&o!==e&&!o.dead&&!o.flyH&&!(o.scaredT>0)&&dist(o,e)<200)o.scaredT=rand(.5,1.3);}); /* 하나가 날면 떼가 같이 난다 */
      if((scare||e.scaredT>0)&&!player.jailed&&!player.dead){e.trip=null;
        /* 가까이 가면 푸드덕 흩어져 날아간다 */
        e.flyH=Math.min(62,(e.flyH||0)+dt*190);
-       const a=Math.atan2(e.y-player.y,e.x-player.x)+Math.sin(e.seed*9)*0.8;
+       const L=birdMates(e),m=birdMid(L,e),ma=Math.atan2(m.y-player.y,m.x-player.x)+Math.sin((e.fl||e.seed)*9)*.5,a=L.length?Math.atan2(Math.sin(ma)*150+(m.y-e.y),Math.cos(ma)*150+(m.x-e.x)):ma; /* 떼가 같은 쪽으로 뭉쳐 달아난다 */
        steer(e,e.x+Math.cos(a)*260,e.y+Math.sin(a)*190,168,dt);
        if(Math.random()<dt*(e.bird==="sparrow"?.3:.6))floater(e.x,e.y-e.flyH-BIRDS[e.bird||"pigeon"].h,pick(BIRDS[e.bird||"pigeon"].s),"#d9ecff");
+     }else if(e.avT>0&&!e.flyH&&!e.trip){e.peckT=0;e.wt=Math.min(e.wt,.4);steer(e,e.x+Math.cos(e.avA)*90,e.y+Math.sin(e.avA)*90,112,dt);
      }else if(birdTrip(e,dt)){
      }else if(e.flyH>0){ /* 멀어지면 내려앉는다 */
        e.flyH=Math.max(0,e.flyH-dt*95);
-       steer(e,e.homeX+Math.sin(e.seed)*160,e.homeY+Math.cos(e.seed)*110,120,dt);
+       {const L=birdMates(e),m=birdMid(L,e);if(L.length&&dist(m,e)>birdR(e.bird||"pigeon")*.7)steer(e,m.x,m.y,120,dt);else{e.vx*=.94;e.vy*=.94;}}
        if(e.flyH===0){e.homeX=e.x;e.homeY=e.y;}
      }else{ /* 땅에서 쪼아 먹으며 돌아다닌다 */
        e.wt-=dt;
-       if(e.wt<=0){e.wt=rand(1.6,4);e.wx=e.homeX+rand(-220,220);e.wy=e.homeY+rand(-160,160);
-         if(Math.random()<0.55)e.peckT=rand(1.2,2.4);}
+       if(e.wt<=0){e.wt=rand(1.6,4);const L=birdMates(e),m=birdMid(L,e);e.fw=(e.fw||0)-1;if(e.fw<0){e.fw=irand(3,6);const a=rand(0,6.28);L.concat(e).forEach(o=>{o.fw=e.fw;o.fx=Math.cos(a)*34;o.fy=Math.sin(a)*24;});} /* 떼가 같이 조금씩 자리를 옮긴다 */
+         const p=birdSpot(e.bird||"pigeon",m.x+(e.fx||0),m.y+(e.fy||0),L);e.wx=p.x;e.wy=p.y;e.far=dist(m,e)>birdR(e.bird||"pigeon")*1.7;if(e.far)e.peckT=0;
+         if(!e.far&&Math.random()<0.55)e.peckT=rand(1.2,2.4);}
        if(e.peckT>0){e.vx*=0.82;e.vy*=0.82;}
-       else if(Math.hypot(e.wx-e.x,e.wy-e.y)>22)steer(e,e.wx,e.wy,BIRDS[e.bird||"pigeon"].run,dt);
+       else if(Math.hypot(e.wx-e.x,e.wy-e.y)>22)steer(e,e.wx,e.wy,BIRDS[e.bird||"pigeon"].run*(e.far?2.4:1),dt);
        else e.vx*=0.85,e.vy*=0.85;
      }
    }
@@ -19586,6 +19599,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"새는 적당히, 뭉쳐서",items:["거리의 새 수를 절반 아래로 줄였다. 둘레에 한두 무리만 머문다.","떼가 한 줄로 늘어서지 않고 둥글게 뭉쳐서 걷고 난다.","사람이 걸어오면 옆으로 비켜서고, 뛰어오면 함께 날아간다."]},
  {date:"2026-12-27",title:"거리의 새 네 종류",items:["참새, 비둘기, 까치, 까마귀가 거리에 산다. 참새를 가장 자주 만나고 까마귀는 드물다.","참새와 비둘기는 떼로 다니고, 까치는 한두 마리, 까마귀는 한두 마리씩 다니다 가끔 떼로 온다.","걷고, 콩콩 뛰고, 모이를 쪼고, 떼로 날아올라 다른 곳에 내려앉는다. 사람이나 차가 다가오면 함께 날아간다.","동물원의 새들도 새 그림으로 바뀌었다."]},
  {date:"2026-12-27",title:"뒤로 갈수록 강한 보스",items:["서울시장이 더 튼튼해졌다. 1번 스토리에서 가장 강한 상대다.","시즌 2와 시즌 3의 보스는 나오는 차례대로 시장보다 더 강하다. 우의 살인마부터 악마가 된 차무영까지 전투등급 9~12단계다.","보스마다 특수 공격이 생겼다. 연속 돌진, 그림자 이동, 집중 포격, 내려찍기 같은 공격이고, 붉은 원을 피하면 맞지 않는다.","보스는 체력이 절반 아래로 떨어지면 더 빨라진다. 졸개들도 이야기가 뒤로 갈수록 튼튼해진다."]},
  {date:"2026-12-27",title:"코끼리·코뿔소·하마의 돌진",items:["코끼리는 코를 치켜들고, 코뿔소는 뿔을 낮추고, 하마는 입을 크게 벌리고 달려든다. 발밑에 흙먼지가 인다.","땅을 구르기 시작하면 옆으로 피하자. 걷는 모습도 새 그림으로 바뀌었다."]},
@@ -25679,7 +25693,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-130";
+const BUILD="20261227-131";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
