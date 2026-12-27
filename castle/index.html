@@ -10605,7 +10605,7 @@ function sellHome(h){
  player.money+=v;sCoin();toast("💸 <b>"+h.name+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(ownedHomes.size?"":"<br>이제 돌아갈 집이 없다"),4600);updateHUD();saveGame(true);openProperty(h);}
 /* 지금 들어와 있는 가게 */
 function bizInside(){const d=inInterior;if(!d)return null;if(d.homeId==="home8"&&!d.roof&&!d.hall)return bizList().find(z=>z.gold===(d.floor||1))||null;const a=String(d.shopKey||"").split("|");return a.length>2&&bizGet(bizKey(+a[a.length-2],+a[a.length-1]))||null;}
-function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);{const R=shopRoom();if(R)return{x:R.q.b[0]*SHOP_K,y:R.q.b[1]*SHOP_K};}if(d.golden){const D=interiorDoor(),R=roomMap(),q=R&&R.search&&R.search[0];return q?{x:q[0],y:q[1]}:{x:D.x+120,y:D.y-40};}return{x:1085,y:foodHall()?434:470};}
+function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);{const R=shopRoom();if(R)return{x:R.q.b[0]*SHOP_K,y:R.q.b[1]*SHOP_K};}if(d.golden){const D=interiorDoor(),R=roomMap(),q=R&&R.search&&(R.search.find(p=>Math.hypot(p[0]-D.x,p[1]-D.y)>120&&!(R.lift&&Math.hypot(p[0]-R.lift.x,p[1]-R.lift.y)<100))||R.search[0]);return q?{x:q[0],y:q[1]}:{x:D.x+120,y:D.y-40};}return{x:1085,y:foodHall()?434:470};}
 const bizNear=()=>{let q=bizInside();if(q)return q;if(inInterior||inStation)return null;let bd=170;for(const z of bizList()){if(z.gold)continue;const r=z.b||z.f,d=Math.hypot(Math.max(r.x-player.x,0,player.x-r.x-r.w),Math.max(r.y-player.y,0,player.y-r.y-r.h));if(d<bd){bd=d;q=z;}}return q;};
 const bizDist=z=>{const p=inInterior&&interiorReturn||player;return Math.round(Math.hypot(z.x-p.x,z.y-p.y)/10);};
 const bizRow=(a,b,c)=>'<div style="display:flex;justify-content:space-between;gap:10px"><span>'+a+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+b+'</b></div>';
@@ -18078,7 +18078,12 @@ function petSetTarget(t){
  if(!t||t.dead)return;const M=petMain();
  for(const q of [M,...petPals])if(q.kind&&q.follow)q.target=t;}
 /* 집 안에서 벽·가구에 끼지 않게: 곧장 걸어갈 수 있는 곳만 고른다 */
-function petSpot(cx,cy,a,b){for(let i=0;i<24;i++){const an=rand(0,6.28),d=rand(a,b),x=cx+Math.cos(an)*d,y=cy+Math.sin(an)*d;if(!clickBlocked(x,y)&&clickClear(cx,cy,x,y))return{x,y};}return null;}
+/* 현관과 엘리베이터 앞은 비워 둔다: 펫은 그 둘레 안에 서지 않는다 */
+const PET_GATE=150;
+function petGate(x,y,r){if(!inInterior||inInterior.kind==="zoo"||inInterior.roof)return null;const D=interiorDoor(),R=roomMap(),L=inInterior.golden?R?R.lift:{x:180,y:495}:null;
+ for(const g of [D,L])if(g&&Math.hypot(g.x-x,g.y-y)<(r||PET_GATE))return g;return null;}
+function petSpot(cx,cy,a,b){let bk=null;for(let i=0;i<54;i++){const far=i>=18,an=rand(0,6.28),d=far?rand(b,b+130+i*5):rand(a,b),x=cx+Math.cos(an)*d,y=cy+Math.sin(an)*d;if(clickBlocked(x,y)||!clickClear(cx,cy,x,y))continue;
+  const g=petGate(x,y);if(!g)return{x,y};const q=Math.hypot(g.x-x,g.y-y);if(!bk||q>bk.q)bk={x,y,q};}return bk;}
 function petUnstick(){const s=petSpot(player.x,player.y,34,90)||{x:player.x,y:player.y};pet.x=s.x;pet.y=s.y;pet.tx=s.x;pet.ty=s.y;pet.path=null;pet.stk=0;}
 function updatePet(dt){
  if(!pet||!pet.kind)return;
@@ -18114,6 +18119,10 @@ function updatePet(dt){
      const FS=[[58,44],[62,-46],[112,8],[108,86],[112,-84]][pet.ix||0]||[130,0]; /* 여러 마리면 뒤로 부채꼴 */
      tx=player.x-Math.cos(player.face)*FS[0]+Math.cos(player.face+Math.PI/2)*FS[1];
      ty=player.y-Math.sin(player.face)*FS[0]*.69+Math.sin(player.face+Math.PI/2)*FS[1]*.68+14;
+     if(petGate(tx,ty)||petGate(player.x,player.y)){ /* 내가 현관에 서면 떨어져서 기다린다 */
+       if(!petGate(pet.x,pet.y)){tx=pet.x;ty=pet.y;pet.gs=null;pet.path=null;}
+       else{if(!pet.gs||petGate(pet.gs.x,pet.gs.y,PET_GATE-1))pet.gs=petSpot(pet.x,pet.y,60,190);if(pet.gs){tx=pet.gs.x;ty=pet.gs.y;const q=Math.hypot(tx-pet.x,ty-pet.y)||1;tx+=(tx-pet.x)/q*30;ty+=(ty-pet.y)/q*30;}}
+     }else pet.gs=null;
      const d=Math.hypot(tx-pet.x,ty-pet.y);
      speed=d>260?340:d>120?240:150;
      if(d>900){pet.x=tx;pet.y=ty;} /* 너무 멀면 순간이동으로 따라붙는다 */
@@ -18121,7 +18130,7 @@ function updatePet(dt){
        pet.walkBondT+=dt;
        if(pet.walkBondT>20){pet.walkBondT=0;petAddIntimacy(1);}}
    }else{ /* 펜트하우스에서 돌아다닌다 */
-     pet.wait-=dt;
+     pet.wait-=dt;if(petGate(pet.x,pet.y)&&petGate(pet.tx,pet.ty))pet.wait=Math.min(pet.wait,.2);
      if(pet.wait<=0){pet.wait=rand(2.5,6);
        const s=petSpot(pet.x,pet.y,40,190);if(s){pet.tx=s.x;pet.ty=s.y;}else petUnstick();}
      tx=pet.tx;ty=pet.ty;speed=96;
@@ -20738,7 +20747,7 @@ function interiorPoints(){
   P(660,300,84,inInterior.golden?"E 👗 옷방 — 모든 옷·시계 갈아입기":"E 👗 옷방 — 옷 갈아입기",()=>{
     if(inInterior.golden)CLOTH_ITEMS.forEach(it=>wardrobe.owned.add(it.id));
     openClothingShop("wardrobe");}),
-  ...(inInterior.golden&&pet.kind?[pet,...petPals].filter(q=>!q.follow).map(q=>({x:q.x,y:q.y,r:70,label:"E "+petIcon(q.kind)+" "+escHtml(q.name||PETS[q.kind][0])+" — 밥·놀이·산책·이름",fn:()=>{if(q!==pet){const f=pet.follow,x=q.x,y=q.y;petPick(q.kind);pet.follow=false;pet.x=x;pet.y=y;petSync();}openPetPanel("mine");}})):[]),
+  ...(inInterior.golden&&pet.kind?[pet,...petPals].filter(q=>!q.follow&&!petGate(player.x,player.y,112)).map(q=>({x:q.x,y:q.y,r:70,label:"E "+petIcon(q.kind)+" "+escHtml(q.name||PETS[q.kind][0])+" — 밥·놀이·산책·이름",fn:()=>{if(q!==pet){const f=pet.follow,x=q.x,y=q.y;petPick(q.kind);pet.follow=false;pet.x=x;pet.y=y;petSync();}openPetPanel("mine");}})):[]),
   P(911,862,62,"E 🛋 소파에 앉아 TV 보기",tv(866,866,RT,911,862,"소파에 앉았다")),
   P(1250,820,46,tvOn?"E 📺 TV 끄기":"E 📺 TV 켜기",()=>{tvOn=!tvOn;beep(tvOn?784:392,.12,"triangle",.05);}),
   P(1096,1142,46,"E 🎹 피아노 앞에 앉기",rest("🎹 <b>그랜드 피아노 앞에 앉았다.</b>",1130,1112,UP,1096,1142,"피아노 앞에 앉았다")),
@@ -25333,7 +25342,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p112";
+const BUILD="20261227-p113";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
