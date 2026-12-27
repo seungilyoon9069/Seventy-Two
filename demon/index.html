@@ -972,7 +972,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  --lux:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath fill='%23141110' d='M4 0h12v4h4v12h-4v4H4v-4H0V4h4z'/%3E%3Cpath fill='%23f6e3b4' d='M4 0h12v1H4zM0 4h5v1H0zM4 0h1v5H4zM15 4h5v1h-5z'/%3E%3Cpath fill='%23d2ab68' d='M0 5h1v11H0z'/%3E%3Cpath fill='%238a6534' d='M15 0h1v4h-1zM19 5h1v11h-1zM4 19h12v1H4zM0 15h5v1H0zM4 15h1v5H4zM15 15h5v1h-5zM15 15h1v5h-1z'/%3E%3Cpath fill='%23d2ab68' fill-opacity='.36' d='M7 3h6v1H7zM7 16h6v1H7zM3 7h1v6H3zM16 7h1v6h-1zM3 7h5v1H3zM7 3h1v5H7zM12 7h5v1h-5zM12 3h1v5h-1zM3 12h5v1H3zM7 12h1v5H7zM12 12h5v1h-5zM12 12h1v5h-1z'/%3E%3C/svg%3E");
  --luxp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23141110' d='M3 0h8v3h3v8h-3v3H3v-3H0V3h3z'/%3E%3Cpath fill='%23f6e3b4' d='M3 0h8v1H3zM0 3h4v1H0zM3 0h1v4H3zM10 3h4v1h-4z'/%3E%3Cpath fill='%23d2ab68' d='M0 4h1v7H0z'/%3E%3Cpath fill='%238a6534' d='M10 0h1v3h-1zM13 4h1v7h-1zM3 13h8v1H3zM0 10h4v1H0zM3 10h1v4H3zM10 10h4v1h-4zM10 10h1v4h-1z'/%3E%3C/svg%3E")}
 .ui,.ski{display:inline-block;flex:none;font-style:normal;image-rendering:pixelated;pointer-events:none;background-repeat:no-repeat}
-.ui{--z:16px;width:var(--z);height:var(--z);background-image:url(assets/ui-icons-v2.png);background-size:calc(var(--z)*27) var(--z);background-position:calc(var(--z)*var(--i)*-1) 0;vertical-align:middle}
+.ui{--z:16px;width:var(--z);height:var(--z);background-image:url(assets/ui-icons-v3.png);background-size:calc(var(--z)*28) var(--z);background-position:calc(var(--z)*var(--i)*-1) 0;vertical-align:middle}
 .ski{--z:26px;width:var(--z);height:var(--z);background-image:url(assets/skill-icons-v1.png);background-size:calc(var(--z)*40) var(--z);background-position:calc(var(--z)*var(--k)*-1) 0}
 #statBox,#infoBox{border:8px solid transparent!important;border-image:var(--lux) 8!important;background:var(--lac) padding-box!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));position:relative;color:var(--cr);text-shadow:1px 1px 0 rgba(0,0,0,.7)}
 #statBox::before,#infoBox::before{content:"";position:absolute;left:50%;top:-11px;width:7px;height:7px;margin-left:-3px;background:linear-gradient(135deg,#fff3cf,#d2ab68 60%,#8a6534);transform:rotate(45deg)}
@@ -982,7 +982,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #wanted{font-size:13px;letter-spacing:2px;color:#4b3f30;text-shadow:none;text-align:center;margin-bottom:2px}#wanted .on{color:#f0c96f}
 #statBox .bar{height:8px!important;margin:5px 66px 9px 19px!important;border:1px solid var(--g3)!important;background:#080605!important;box-shadow:none!important}
 #statBox .bar i{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(246,227,180,.8)}
-#statBox .bar::before{content:"";position:absolute;left:-20px;top:-5px;width:16px;height:16px;background:url(assets/ui-icons-v2.png) calc(var(--i)*-16px) 0/432px 16px no-repeat;image-rendering:pixelated}
+#statBox .bar::before{content:"";position:absolute;left:-20px;top:-5px;width:16px;height:16px;background:url(assets/ui-icons-v3.png) calc(var(--i)*-16px) 0/448px 16px no-repeat;image-rendering:pixelated}
 #statBox .bar span{inset:auto!important;left:100%!important;top:-5px!important;width:67px;height:16px;display:block!important;text-align:right!important;font-size:11px!important;line-height:16px!important;font-weight:normal!important;color:var(--cr);text-shadow:1px 1px 0 rgba(0,0,0,.7)!important;white-space:nowrap}
 #hpBar{--i:20}#mpBar{--i:21}#magiBar{--i:22}#kmBad{--i:23}#kmGood{--i:24}
 #hpFill{background:linear-gradient(#d9606c,#9c2438 55%,#611222)}#mpFill{background:linear-gradient(#86aee6,#3b63a8 55%,#1f3869)}#magiFill{background:linear-gradient(#a98be0,#5f3da3 55%,#341c66)}
@@ -1174,6 +1174,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnFull"><i class="ui" style="--i:16"></i><span>전체화면</span></button>
   <button id="btnRace"><i class="ui" style="--i:25"></i><span>레이싱</span></button>
   <button id="btnLotto"><i class="ui" style="--i:26"></i><span>로또</span></button>
+  <button id="btnBiz"><i class="ui" style="--i:27"></i><span>내 사업</span></button>
   <button id="btnInstall"><i class="ui" style="--i:17"></i><span>홈 화면</span></button>
 </div>
 <div id="demonTag" class="panel"></div>
@@ -1321,6 +1322,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>🎯 스킬 범위</b> — 보이는 동그라미가 곧 실제 맞는 범위다 (차도 중심이 원 안에 있을 때만 맞는다). 피해는 중심이 가장 세고 가장자리는 45%로 줄어들어, 왕급이라도 범위 전체가 한 번에 죽지는 않는다.<br>
     <b>💼 알바·직업</b> — 메뉴의 <b>알바·직업</b> 버튼에서 카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관 일을 볼 수 있다. 각 근무지(카페/편의점/약국/음식점 카운터, 오피스 로비, 병원 안내데스크, 경찰서 민원실, 광화문 소방서)에 들어가 근무를 시작하면 주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·타이밍 같은 장소별 업무 8개를 하고, 시급+팁+보너스를 받는다. 직업마다 숙련도·직급·시급이 따로 오르고, 근무하면 피로도가 쌓인다 (자거나 샤워하면 풀린다).<br>
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
+    <b>🏢 내 사업</b> — 가게와 건물을 사서 사장이 된다. 돈을 걷고, 직원과 가격을 정하고, 언제든 되판다. 메뉴 <b>내 사업</b>.<br>
     <b>🏦 은행</b> — 광화문·강남·잠실의 <b>한강은행</b>에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자 0.2%가 붙는다. 지점장에게 레벨에 맞는 대출을 받고, 금고를 털 수도 있다. 안쪽 사람을 모두 제압하고 다이얼을 돌리거나, 바로 부순다. 달아나야 돈이 된다.<br>
     <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 100곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 F로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
@@ -1595,8 +1597,8 @@ function districtBuildings(x0,y0,cols,rows,bw,bh,gx,gy,signs,foodEvery){
   const i=r*cols+c, col=DISTRICT_COLS[(i*3+r)%DISTRICT_COLS.length];
   const food=foodEvery&&i%foodEvery===2;
   out.push({x:x0+c*(bw+gx),y:y0+r*(bh+gy),w:bw,h:bh,
-   name:food?pick(["🍜 맛집","☕ 카페","🍔 버거","🍢 분식","🥟 만두집"]):signs[i%signs.length],
-   c:col[0],roof:col[1],sign:"#223",food:food,price:food?irand(4,11)*1000:0,heal:food?irand(22,55):0});
+   name:food?["🍜 맛집","☕ 카페","🍔 버거","🍖 고깃집","🍢 분식","🥟 만두집","🍗 치킨집"][Math.floor(hash2((x0+c*(bw+gx))*.31,(y0+r*(bh+gy))*.17)*7)%7]:signs[i%signs.length],
+   c:col[0],roof:col[1],sign:"#223",food:food,price:food?4000+Math.floor(hash2((x0+c*(bw+gx))*.7,(y0+r*(bh+gy))*.3)*8)*1000:0,heal:food?22+Math.floor(hash2((x0+c*(bw+gx))*.2,(y0+r*(bh+gy))*.9)*34):0});
  }
  return out;
 }
@@ -1836,8 +1838,8 @@ function expBlockBuildings(x0,y0,x1,y1){
    const col=DISTRICT_COLS[Math.abs(i*3+r)%DISTRICT_COLS.length];
    const food=((i%4)+4)%4===2;
    BUILDINGS.push({x:bx,y:by,w:bwid,h:bhei,
-     name:food?pick(["🍜 맛집","☕ 카페","🍔 버거","🍢 분식","🏪 편의점","🥟 만두집"]):signs[Math.abs(i)%signs.length],
-     c:col[0],roof:col[1],sign:"#223",food:food,price:food?irand(4,12)*1000:0,heal:food?irand(22,58):0});
+     name:food?["🍜 맛집","☕ 카페","🍔 버거","🍖 고깃집","🍢 분식","🏪 편의점","🥟 만두집","🍗 치킨집"][Math.floor(hash2(bx*.31,by*.17)*8)%8]:signs[Math.abs(i)%signs.length],
+     c:col[0],roof:col[1],sign:"#223",food:food,price:food?4000+Math.floor(hash2(bx*.7,by*.3)*9)*1000:0,heal:food?22+Math.floor(hash2(bx*.2,by*.9)*37):0});
  }
 }
 (function buildExpansion(){
@@ -3504,6 +3506,7 @@ function resetWorld(){
  wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
+ if(ownedHomes.has("home8"))bizGift();
  resetPet();
  appliedOutfitBonus={hp:0,mp:0};
  remielN=0;if(rainT>0){rainT=1e-9;rainTick(1);}
@@ -8993,7 +8996,7 @@ function addCrime(points,why,x,y){
    crimeBatchX=x!==undefined?x:player.x;crimeBatchY=y!==undefined?y:player.y;return;}
  /* GTA식: 신고된 범죄는 무조건 최소 1성. 계속 저지르면 점수가 쌓여
     별이 단계별로 오르고, 쿨다운 중에 쌓인 점수도 버려지지 않는다. */
- crimePoints=Math.min(60,crimePoints+points);
+ crimePoints=Math.min(60,crimePoints+points);mkCrime(x!==undefined?x:player.x,y!==undefined?y:player.y,points);
  if(wanted===0)crimeLog={};
  crimeLog[why]=(crimeLog[why]||0)+1; /* 재판에서 읽을 혐의 */
  lastCrimeT=timeNow;wantedT=0;unseenT=0;
@@ -9652,7 +9655,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);tickBank(dt);koTick(dt);tickCrooks(dt);tickMyCars(dt);
+ tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);tickBank(dt);tickBiz(dt);koTick(dt);tickCrooks(dt);tickMyCars(dt);
  story.jh=Math.max(0,(story.jh||0)-dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
@@ -10141,7 +10144,7 @@ function clashStart(big){
   collide(e,14);e.face=sx<0?0:Math.PI;e._cl=clash.id;e._clp=sx<0?luck*HG_MUL:IC_MUL/luck;enemies.push(e);});
  put(hg,-1);put(ic,1);
  citizens.forEach(c=>{if(!c.dead&&dist(c,p)<340)c.panic=Math.max(c.panic||0,7);});
- toast("⚔ <b>한강파와 흑조파가 맞붙었다!</b> "+spotTxt(p)+"<br>구경해도 되고, 한쪽을 도우면 이겼을 때 사례한다",5200);
+ mkCrime(p.x,p.y,big?22:12);toast("⚔ <b>한강파와 흑조파가 맞붙었다!</b> "+spotTxt(p)+"<br>구경해도 되고, 한쪽을 도우면 이겼을 때 사례한다",5200);
  news("속보: "+placeName()+" 인근에서 두 조직이 맞붙었습니다. 시민들은 멀리 피해 주시기 바랍니다.");updateHUD();return true;}
 function clashEnd(win){ /* win: 0 한강파 · 1 흑조파 · -1 무승부 */
  const C=clash,h=hgOf(),z0=h.z;clash=null;clashT=rand(150,270);
@@ -10191,7 +10194,7 @@ function bankRaid(){ /* 가까운 은행에서 셋이 돈 가방을 들고 뛰�
   e.look=i*3+1;e.heat=45;e.vx0=x;e.vy0=y;collide(e,14);enemies.push(e);});
  citizens.forEach(c=>{if(!c.dead&&Math.hypot(c.x-x,c.y-y)<360)c.panic=Math.max(c.panic||0,8);});
  police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y)).slice(0,3).forEach(q=>{q.investigate={x,y:y+40,t:18};});
- toast("🏦 <b>은행이 털렸다!</b> "+spotTxt({x,y})+"<br>강도 셋이 달아난다. 잡으면 한 명에 사례금 <b>"+wonKo(VIL_PAY)+"</b>",5200);
+ mkCrime(x,y,25);toast("🏦 <b>은행이 털렸다!</b> "+spotTxt({x,y})+"<br>강도 셋이 달아난다. 잡으면 한 명에 사례금 <b>"+wonKo(VIL_PAY)+"</b>",5200);
  news("속보: "+b.b.name.replace(/^\S+ /,"")+"에 무장 강도 세 명이 들어 현금을 훔쳐 달아났습니다. 한 명은 총을 갖고 있습니다.");return true;}
 const arsonOk=b=>b.fire<=0&&b.hp>b.maxhp*.6&&b.w>=150&&b.h>=110&&!/캐슬|한강물산|은행|경찰|소방|병원|법원|교도소|구치소/.test(b.name||"");
 function arsonStart(){
@@ -10236,7 +10239,7 @@ function updateVil(e,d,t,dt,finish){
  if((e._lit-=dt)<=0){startBuildingFire(e.tb,false);e.outed=true;e.heat=40;
   if(d<700)setTimeout(()=>{if(!e.dead)toast("🔥 <b>방화범이 불을 지르고 달아난다!</b><br>잡으면 사례금 <b>"+wonKo(VIL_PAY)+"</b>",4200);},1600);}
  finish(14);}
-function vilDown(e,mine){if(!mine||e.gone)return;player.money+=VIL_PAY;sCoin();addKarma("good","robber");
+function vilDown(e,mine){mkCrime(e.x,e.y,mine?-8:0);if(!mine||e.gone)return;player.money+=VIL_PAY;sCoin();addKarma("good","robber");
  const n=vils("bank").filter(o=>o!==e).length;
  toast(e.vil==="fire"?"🏅 <b>방화범을 잡았다!</b><br>사례금 <b>+"+wonKo(VIL_PAY)+"</b>":"🏅 <b>"+e.mtype.name+(e.gun?"을":"를")+" 잡았다!</b> 사례금 <b>+"+wonKo(VIL_PAY)+"</b><br>"+(n?"남은 강도 "+n+"명":"훔친 돈을 모두 되찾았다"),4200);}
 let guardT=1;
@@ -10404,7 +10407,7 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=true; /* 공개용(castle/)에서는 false */
-const NOTICE={id:"1227g",title:MY_GAME?"레미엘과 한강희":"천사 레미엘 24시간 체험",items:[
+const NOTICE={id:"1227h",title:MY_GAME?"레미엘과 한강희":"천사 레미엘 24시간 체험",items:[
  MY_GAME?["🕊 천사 레미엘","메뉴 <b>악마 소환</b>과 <b>천사 소환</b>으로 루시퍼와 바꿔 가며 데리고 다닌다. 스킬을 쓸 때마다 벼락이 떨어지고, 여덟 번 쓰면 30초 동안 비가 온다."]
   :["🕊 천사 레미엘 24시간 체험","<b>지금부터 24시간 동안</b> 천사 레미엘을 데리고 다닐 수 있다. 스킬을 쓸 때마다 벼락이 떨어지고, 여덟 번 쓰면 30초 동안 비가 온다. 시간이 다 되면 저절로 돌아간다."],
  ["✨ 악마와 천사 바꾸기","계약한 악마가 있으면 메뉴 <b>악마 소환</b>과 <b>천사 소환</b>으로 언제든 바꿔 쓸 수 있다. 계약은 그대로 남는다."],
@@ -10412,6 +10415,7 @@ const NOTICE={id:"1227g",title:MY_GAME?"레미엘과 한강희":"천사 레미�
  ...(MY_GAME?[["👤 한강희","옷장의 <b>캐릭터 바꾸기</b>와 시작 화면에서 바로 고를 수 있다."]]:[]),
  ["⚔ 한강파 대 흑조파","두 조직이 거리에서 몇 분마다 맞붙는다. 구경해도 되고, 한쪽을 도와 이기면 <b>사례금</b>을 받는다. 이긴 쪽이 구역을 가져간다."],
  ["🔪 위험해진 거리","강도가 늘었고 둘이 함께 다니기도 한다. 연쇄 살인마도 더 자주 나타난다. 등 뒤를 조심하자."],
+ ["🏢 사장이 되자","노점부터 큰 건물까지 거의 다 살 수 있다. 가게가 버는 돈을 걷고, 직원과 가격을 정하고, 집과 가게를 되팔자. 시세는 동네마다 오르내리고, 범죄가 많으면 떨어진다."],
  ["🤫 조용히 기절시키기","새 기절 버튼(PC는 V)으로 죽이지 않고 20초 동안 재운다. 가까이서 본 사람이 없으면 아무도 내가 한 줄 모른다."],
  ["🔐 금고 털기 두 가지 방법","안쪽 사람을 모두 제압하면 다이얼을 돌려 열 수 있다. 바로 부술 수도 있지만 금고가 단단하고 돈은 60%만 얻는다. 보안요원도 네 명으로 늘었다. 은행에서 160m 달아나야 돈이 내 것이 된다."],
  ["🏦 새 악당 둘","<b>은행 강도단</b> 셋이 돈을 들고 달아나고, <b>방화범</b>은 건물에 몰래 불을 지른다. 잡으면 한 명에 300만원을 받는다."],
@@ -10446,6 +10450,178 @@ function openMyCars(){
  on("cf",c=>{closePanel();if(carFind===c){carFind=null;return;}carFind=c;carKeyChirp(c);toast("🔑 <b>삑삑!</b> 화살표를 따라가라 · 내 "+myCarName(c)+(inInterior||inStation?"<br>밖으로 나가면 화살표가 보인다":" · "+carFar(c).toLocaleString()+"m"),3800);});
  on("cn",c=>{closePanel();if(player.inCar){toast("🚗 타고 있는 차에서 먼저 내려라",3000);return;}carFind=c;startAutoNav({x:c.x,y:c.y,fare:0,dist:carFar(c)*10,label:"내 "+myCarName(c)});});
  on("cc",callMyCar);}
+/* ===== 내 사업: 가게·건물을 사고, 운영하고, 판다 ===== */
+/* y=10분에 버는 돈(값의 비율). 작은 가게일수록 빨리 본전을 뽑는다 */
+const BIZ_KIND={stall:["🍢","노점",.04],conv:["🏪","편의점",.025],food:["🍽","음식점",.022],shop:["🛍","가게",.018],car:["🏎","자동차 매장",.013],cine:["🎬","영화관",.014],tower:["🏢","건물",.011],hospital:["🏥","병원",.009],bank:["🏦","은행",.008],zoo:["🦁","동물원",.013]};
+const BIZ_TICK=5,BIZ_UNIT=600,BIZ_CAP=18,BIZ_PR=[["싸게",.75,5],["보통",1,0],["비싸게",1.35,-5]],BIZ_MAT={stall:.35,conv:.6,food:.38,shop:.5,car:.7,cine:.4,tower:.15,hospital:.45,bank:.3,zoo:.35},BIZ_SH=[["전부",1,0],["70%",.7,6],["50%",.5,12]];
+/* 나라 건물과 한강파 본거지는 살 수 없다 */
+const BIZ_PUBLIC=/정부서울청사|서울시청|세종문화회관|우체국|역사박물관|프레스센터|명동성당|탑골공원|덕수궁|시립미술관|^서울역$|안내|체육관|운동장|마을회관|한강물산|디자인플라자|법조타운|남산서울타워/;
+let biz={own:{},ev:300},_bizL=null,_bizM=null,_bizT=0;
+function bizReset(){mkLoad(null);biz={own:{},ev:300};_bizT=0;if(typeof ownedHomes!=="undefined"&&ownedHomes.has("home8"))bizGift();}
+const bizHash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const bizKey=(x,y)=>"b|"+Math.round(x)+"|"+Math.round(y); /* 이름이 바뀌어도 같은 건물 */
+const bizRound=v=>{const p=Math.pow(10,Math.max(4,Math.floor(Math.log10(v))-2));return Math.round(v/p)*p;};
+function bizList(){
+ if(_bizL)return _bizL;const L=[],H=PROPERTIES.find(h=>h.id==="home8");
+ const add=(id,n,k,x,y,v,o)=>L.push({id,n,k,x,y,v:bizRound(v),...o});
+ for(const b of BUILDINGS){const k=buildingKind(b);if(/^(police|army|fire|home)$/.test(k)||BIZ_PUBLIC.test(b.name))continue;
+  const id=bizKey(b.x,b.y),q=(bizHash(id)%1000)/1000,x=b.x+b.w/2,y=b.y+b.h+30;
+  const z=(x>9800&&x<17500&&y>7000&&y<11000)?1.6:(x<CORE_W&&y<CORE_H)?1.3:/농|정미|비닐|직판/.test(b.name)?.5:1; /* 강남권·도심은 비싸다 */
+  
+  if(b.carshop)add(id,b.name,"car",x,y,8e9,{b});
+  else if(k==="bank")add(id,b.name,"bank",x,y,(2.5+q)*1e10,{b});
+  else if(k==="hospital")add(id,b.name,"hospital",x,y,1.5e10,{b});
+  else if(k==="conv")add(id,b.name,"conv",x,y,(5+q*4)*1e7*z,{b});
+  else if(k==="food")add(id,b.name,"food",x,y,(6+q*9)*1e7*z,{b});
+  else if(/극장|소극장/.test(b.name))add(id,b.name,"cine",x,y,(9+q*4)*1e8,{b});
+  else if(k==="shop")add(id,b.name,"shop",x,y,b.lux?(4+q*3)*1e9:/백화점/.test(b.name)?1.2e10:(1.2+q*2)*1e8*z,{b});
+  else add(id,b.name,"tower",x,y,/타워|무역센터|테헤란|테크노|쇼핑몰/.test(b.name)?(2+q*2)*1e10:(5+q*9)*1e8*z,{b});}
+ FACILITIES.forEach(f=>{if(f.type==="stall")add("st|"+f.x+"|"+f.y,f.name,"stall",f.x+f.w/2,f.y+f.h+24,1.2e7+(bizHash(f.name)%8)*1e6,{f});});
+ if(H){add("g1","☕ 골든캐슬 카페","food",H.x,H.y+20,6e8,{gold:1});add("g5","🎬 골든캐슬 영화관","cine",H.x,H.y+20,4.5e9,{gold:5});}
+ _bizM=new Map(L.map(z=>[z.id,z]));return _bizL=L;}
+const bizGet=id=>(bizList(),_bizM.get(id));
+const bizOwn=z=>biz.own[z.id];
+const bizMine=()=>Object.keys(biz.own).map(bizGet).filter(Boolean);
+const bizName=z=>{const o=bizOwn(z);return escHtml(o&&o.nm||z.n);};
+/* ===== 부동산 시장: 동네마다 시세가 따로 움직인다. 급등·급락이 있고, 범죄가 잦으면 떨어진다 ===== */
+let mk={z:{},city:1,ev:420,t:0,last:0};
+function mkZone(x,y){
+ if(x<CORE_W&&y<CORE_H)return y<3000?(x<2800?"광화문":x<5200?"종로":"대학로·동대문"):(x<3300?"시청·서울역":x<5400?"명동":"을지로·남산");
+ return expDistrictName(x,y).split(" · ")[0].replace(/ (방향|들판|동쪽|남쪽|자락)$/,"");}
+const mkAt=n=>mk.z[n]||(mk.z[n]={v:1,cr:0,h:[]});
+const mkSafe=q=>1-.5*(1-Math.exp(-q.cr/120)); /* 치안: 범죄가 쌓일수록 최대 -50% */
+const mkFire=b=>b&&(b.fire>0||b.repairT>0&&b.hp<b.maxhp*.55)?.7:1;
+function mkFactor(id,x,y,b){const q=mkAt(mkZone(x,y)),h=bizHash(id)%628/100;return mk.city*q.v*mkSafe(q)*mkFire(b)*(1+.03*Math.sin(Date.now()/18e5+h));}
+const bizMood=z=>z.gold?mkFactor(z.id,z.x,z.y):mkFactor(z.id,z.x,z.y,z.b);
+const homeMood=h=>mkFactor(h.id,h.x,h.y);
+function mkCrime(x,y,p){if(inInterior&&interiorReturn){x=interiorReturn.x;y=interiorReturn.y;}if(!Number.isFinite(x)||!Number.isFinite(y))return;const n=mkZone(x,y),q=mkAt(n),a=mkSafe(q);q.cr=clamp(q.cr+p,0,600);
+ if(a>.8&&mkSafe(q)<=.8)toast("📉 <b>"+n+"</b>에 사건이 잦아 집값과 가게 값이 떨어지고 있다",4200);}
+function mkStep(quiet){ /* 1분마다 한 걸음 */
+ const go=(v,s)=>clamp(v*Math.exp((Math.random()+Math.random()-1)*s*1.7+(1-v)*.008),.35,2.4);mk.city=clamp(go(mk.city,.007),.6,1.6);
+ BUILDINGS.forEach(b=>{if(b.fire>0){const q=mkAt(mkZone(b.x,b.y+b.h));q.cr=Math.min(600,q.cr+5);}});
+ for(const n in mk.z){const q=mk.z[n];q.v=go(q.v,.012);q.cr*=.975;if(q.cr<.5)q.cr=0;q.h.push(Math.round(mk.city*q.v*mkSafe(q)*100));if(q.h.length>40)q.h.shift();}}
+function mkEvent(){
+ const own=[...bizMine().map(z=>mkZone(z.x,z.y)),...PROPERTIES.filter(h=>ownedHomes.has(h.id)).map(h=>mkZone(h.x,h.y))],all=[...new Set(bizList().map(z=>mkZone(z.x,z.y)))],n=own.length&&Math.random()<.45?pick(own):pick(all),q=mkAt(n),r=Math.random(),mine=own.includes(n);
+ let up=true,m,why;
+ if(r<.12){m=rand(.8,.9);mk.city=clamp(mk.city*m,.6,1.6);toast("📉 <b>금리가 크게 올랐다!</b><br>서울 전체 부동산이 <b>"+Math.round((1-m)*100)+"%</b> 떨어졌다",5200);news("속보: 금리 인상으로 서울 부동산이 일제히 하락했습니다.");return;}
+ if(r<.22){m=rand(1.08,1.18);mk.city=clamp(mk.city*m,.6,1.6);toast("📈 <b>금리가 내렸다!</b><br>서울 전체 부동산이 <b>"+Math.round((m-1)*100)+"%</b> 올랐다",5200);news("속보: 금리 인하로 서울 부동산이 상승했습니다.");return;}
+ if(r<.58){up=false;const hard=Math.random()<.3;m=hard?rand(.55,.7):rand(.75,.9);why=hard?pick(["전세 사기 사건이 터졌다","큰 재개발이 취소됐다","땅 꺼짐 사고가 났다"]):pick(["상권이 식었다","빈 가게가 늘었다","큰 회사가 떠났다"]);}
+ else{const hot=Math.random()<.3;m=hot?rand(1.35,1.6):rand(1.1,1.25);why=hot?pick(["재개발이 확정됐다","새 지하철역이 들어선다"]):pick(["유명 맛집 거리로 떴다","큰 회사가 이사 온다","공원이 새로 생긴다"]);}
+ q.v=clamp(q.v*m,.35,2.4);const s="<b>"+n+"</b> "+why+"<br>부동산 값 <b>"+(up?"+"+Math.round((m-1)*100):"-"+Math.round((1-m)*100))+"%</b>"+(mine?" · 내 부동산이 있는 곳이다":"");
+ toast((up?"📈 ":"📉 ")+(m<.7?"<b>급락!</b> ":m>1.3?"<b>급등!</b> ":"")+s,5200);}
+function mkTick(k){mk.t+=k;while(mk.t>=60){mk.t-=60;mkStep();}if((mk.ev-=k)<=0){mk.ev=rand(420,780);if(!race&&!player.dead)mkEvent();}}
+/* 최근 40분 동네 시세 그림 */
+function mkChart(x,y){const q=mkAt(mkZone(x,y)),h=q.h.length>1?q.h:[100,Math.round(mk.city*q.v*mkSafe(q)*100)],a=Math.min(...h)-3,b=Math.max(...h)+3,W=40,n=h.length;let r="";
+ h.forEach((v,i)=>{const t=Math.max(2,Math.round((v-a)/(b-a)*28));r+='<rect x="'+(W-n+i)*6+'" y="'+(30-t)+'" width="5" height="'+t+'" fill="'+(i&&v<h[i-1]?"#5f8fd0":"#c33a4d")+'"/>';});
+ return'<svg viewBox="0 0 240 30" style="display:block;width:100%;height:44px;margin:6px 0 2px;background:#100a09" preserveAspectRatio="none" shape-rendering="crispEdges" aria-label="최근 동네 시세">'+r+'</svg>';}
+function mkInfo(x,y,f){const n=mkZone(x,y),q=mkAt(n),d=Math.round((f-1)*100),s=mkSafe(q);
+ return bizRow("시세 ("+n+")",(d>0?"▲ +":d<0?"▼ ":"")+d+"%",d>0?"#ff8fa3":d<0?"#7dd3fc":"")+bizRow("동네 치안",s>.95?"좋음":s>.85?"조금 불안 · 값 -"+Math.round((1-s)*100)+"%":"나쁨 · 값 -"+Math.round((1-s)*100)+"%",s>.95?"#4ade80":"#ff8fa3")+mkChart(x,y);}
+function mkSave(){const z={};for(const n in mk.z){const q=mk.z[n];z[n]=[+q.v.toFixed(3),Math.round(q.cr),q.h];}return{z,c:+mk.city.toFixed(3),e:Math.round(mk.ev),l:Date.now()};}
+function mkLoad(d){mk={z:{},city:1,ev:420,t:0,last:0};if(!d||typeof d!=="object")return;const f=(v,a,b,c)=>Number.isFinite(+v)?clamp(+v,a,b):c;mk.city=f(d.c,.6,1.6,1);mk.ev=f(d.e,20,780,420);
+ if(d.z&&typeof d.z==="object")for(const n of Object.keys(d.z).slice(0,60)){const a=d.z[n];if(Array.isArray(a))mk.z[n.slice(0,20)]={v:f(a[0],.35,2.4,1),cr:f(a[1],0,600,0),h:Array.isArray(a[2])?a[2].slice(-40).map(v=>f(v,10,400,100)):[]};}
+ for(let i=0,n=Math.min(120,Math.floor((Date.now()-f(d.l,0,Date.now(),Date.now()))/6e5));i<n;i++)mkStep();} /* 쉬는 동안에도 시세는 조금씩 움직인다 */
+const bizPrice=z=>bizRound(z.v*bizMood(z));
+const bizUp=z=>Math.round(z.v*.1*bizOwn(z).lv);
+const bizSell=z=>Math.round(bizPrice(z)*.97+bizOwn(z).up*.7+bizOwn(z).fund);
+const bizNew=(z,paid)=>({lv:1,st:0,gd:0,pr:1,rep:50,till:0,up:0,paid,nm:"",sh:0,fund:0});
+function bizGift(){["g1","g5"].forEach(id=>{const z=bizGet(id);if(z&&!biz.own[id])biz.own[id]=bizNew(z,0);});} /* 골든캐슬 주인은 안의 카페·영화관도 갖는다 */
+function bizClosed(z){
+ const b=z.b;if(b&&(b.fire>0||b.repairT>0&&b.hp<b.maxhp*.55))return"🔥 수리 중";
+ if(z.k==="stall"){const h=gameHour();return h>=8&&h<23?"":"영업 끝 (8~23시)";}
+ if(z.k==="tower"||z.k==="car"||z.k==="zoo")return"";
+ const kd=b?buildingKind(b):z.k==="cine"?"home":"food",nm=b?b.name:z.n;return shopOpen(kd,nm)?"":"영업 끝 ("+shopHours(kd,nm).label+")";}
+/* 10분 동안의 매출과 비용. 매출에서 재료비와 인건비를 빼고 남은 돈 가운데 사장이 정한 만큼만 내 몫이다 */
+function bizFlow(z){
+ const o=bizOwn(z),G=z.v*BIZ_KIND[z.k][2],wet=(weather==="rain"||weather==="snow")&&z.k!=="tower"&&z.k!=="bank"?(z.k==="stall"?.65:.88):1;
+ const sale=G*(1+.2*(o.lv-1))*(1+.25*o.st)*BIZ_PR[o.pr][1]*(.5+o.rep/100)*wet,cost=G*(.12*o.st+(o.gd?.08:0));
+ const all=sale/(1-BIZ_MAT[z.k]),left=sale-cost,mine=left>0?left*BIZ_SH[o.sh][1]:left;
+ return{all,mat:all-sale,cost,left,net:mine,keep:left-mine,cap:z.v*BIZ_KIND[z.k][2]*BIZ_CAP};}
+function tickBiz(dt){
+ _bizT+=dt;if(_bizT<BIZ_TICK)return;const k=_bizT;_bizT=0;mkTick(k);const L=bizMine();if(!L.length)return;
+ for(const z of L){const o=bizOwn(z);if(bizClosed(z))continue;const f=bizFlow(z);
+  o.fund=Math.min(z.v,o.fund+f.keep*k/BIZ_UNIT);if(o.till<f.cap)o.till=clamp(o.till+f.net*k/BIZ_UNIT,0,f.cap);
+  const to=50+BIZ_PR[o.pr][2]*8+o.lv*3+BIZ_SH[o.sh][2];o.rep+=(to-o.rep)*Math.min(1,k/900);}
+ if((biz.ev-=k)<=0){biz.ev=rand(300,480);if(!wanted&&!player.dead&&!race)bizEvent(pick(L));}}
+function bizEvent(z){
+ if(bizClosed(z))return;const o=bizOwn(z),n="<b>"+bizName(z)+"</b>",G=z.v*BIZ_KIND[z.k][2],r=Math.random();
+ if(r<.3){if(o.gd){toast("🛡 "+n+"에 도둑이 들었지만 경비원이 막았다",3600);return;}
+  const v=Math.floor(o.till*rand(.3,.6));if(v<1e4)return;o.till-=v;toast("🚨 "+n+"에 도둑이 들었다! 금고에서 <b>"+wonKo(v)+"</b>이 사라졌다<br>경비원을 두면 막을 수 있다",4600);}
+ else if(r<.6){const v=Math.round(G*rand(.3,.7));o.till+=v;toast(z.k==="tower"?"🏢 "+n+"에 새 회사가 들어왔다. 계약금 <b>+"+wonKo(v)+"</b>":"👥 "+n+"에 단체 손님이 몰려왔다! <b>+"+wonKo(v)+"</b>",4000);}
+ else if(r<.8){o.rep=Math.min(100,o.rep+12);toast("📱 "+n+"이(가) 입소문을 탔다. 평판이 올랐다",3600);}
+ else{const bad=o.rep<45;o.rep=clamp(o.rep+(bad?-8:6),0,100);toast(bad?"📝 "+n+"에 불만 후기가 올라왔다. 평판이 내렸다":"⭐ "+n+"에 좋은 후기가 올라왔다. 평판이 올랐다",3600);}}
+function bizTake(L){let v=0;L.forEach(z=>{const o=bizOwn(z);v+=Math.floor(o.till);o.till-=Math.floor(o.till);});if(v>0){player.money+=v;sCoin();floater(player.x,player.y-90,"+"+wonKo(v),"#ffd60a");updateHUD();saveGame(false);}return v;}
+function bizBuy(z){
+ const v=bizPrice(z);if(bizOwn(z))return;if(player.money<v){toast("💰 돈이 모자란다. <b>"+wonKo(v)+"</b>이 필요하다",3000);return;}
+ player.money-=v;biz.own[z.id]=bizNew(z,v);sContract();burst(player.x,player.y-40,"#ffd60a",40,240);
+ toast("👑 <b>"+escHtml(z.n)+"</b>의 새 사장이 됐다!<br>번 돈은 가게 금고에 쌓인다. 메뉴 <b>내 사업</b>에서 걷는다",5200);
+ if(v>=1e9)news("속보: "+z.n.replace(/^\S*[^\w가-힣]\S*\s/,"")+"의 주인이 바뀌었습니다.");updateHUD();saveGame(true);openBizOne(z);}
+function bizSellOff(z){
+ const o=bizOwn(z);if(!o)return;const v=bizSell(z)+Math.floor(o.till);delete biz.own[z.id];player.money+=v;sCoin();
+ toast("💸 <b>"+escHtml(z.n)+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(o.paid?"<br>산 값보다 "+(v>=o.paid?"<b>"+wonKo(v-o.paid)+"</b> 더 받았다":"<b>"+wonKo(o.paid-v)+"</b> 덜 받았다"):""),4600);updateHUD();saveGame(true);openBiz();}
+/* 한 번 누르면 되묻고, 다시 누르면 실행한다 */
+function sureBtn(b,txt,fn){if(b._sure){fn();return;}const t=b.textContent;b._sure=true;b.textContent=txt;b.style.background="#8f2d2d";setTimeout(()=>{if(b.isConnected){b._sure=false;b.textContent=t;b.style.background="";}},3500);}
+const homePrice=h=>bizRound(h.price*homeMood(h));
+const homeSell=h=>Math.round(homePrice(h)*.97);
+function sellHome(h){
+ if(!ownedHomes.has(h.id))return;if(wanted>0){toast("🚨 쫓기는 동안에는 집을 팔 수 없다",3000);return;}
+ let v=homeSell(h);ownedHomes.delete(h.id);if(h.id==="home8")["g1","g5"].forEach(id=>{const o=biz.own[id];if(o&&!o.paid){v+=Math.floor(o.till);delete biz.own[id];}});
+ player.money+=v;sCoin();toast("💸 <b>"+h.name+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(ownedHomes.size?"":"<br>이제 돌아갈 집이 없다"),4600);updateHUD();saveGame(true);openProperty(h);}
+/* 지금 들어와 있는 가게 */
+function bizInside(){const d=inInterior;if(!d)return null;if(d.homeId==="home8"&&!d.roof&&!d.hall)return bizList().find(z=>z.gold===(d.floor||1))||null;const a=String(d.shopKey||"").split("|");return a.length>2&&bizGet(bizKey(+a[a.length-2],+a[a.length-1]))||null;}
+function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);if(d.golden){const D=interiorDoor(),R=roomMap(),q=R&&R.search&&R.search[0];return q?{x:q[0],y:q[1]}:{x:D.x+120,y:D.y-40};}return{x:1085,y:foodHall()?434:470};}
+const bizNear=()=>{let q=bizInside();if(q)return q;if(inInterior||inStation)return null;let bd=170;for(const z of bizList()){if(z.gold)continue;const r=z.b||z.f,d=Math.hypot(Math.max(r.x-player.x,0,player.x-r.x-r.w),Math.max(r.y-player.y,0,player.y-r.y-r.h));if(d<bd){bd=d;q=z;}}return q;};
+const bizDist=z=>{const p=inInterior&&interiorReturn||player;return Math.round(Math.hypot(z.x-p.x,z.y-p.y)/10);};
+const bizRow=(a,b,c)=>'<div style="display:flex;justify-content:space-between;gap:10px"><span>'+a+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+b+'</b></div>';
+function bizCell(z){
+ const o=bizOwn(z),c=bizClosed(z),K=BIZ_KIND[z.k];
+ return'<div class="dcell got" style="text-align:left;padding:9px 11px"><b>'+K[0]+" "+bizName(z).replace(/^[^\w가-힣]+\s*/,"")+'</b><div class="sk">'+K[1]+" · "+bizDist(z).toLocaleString()+"m"+(o?(c?" · "+c:"")+"<br>금고 <b>"+wonKo(o.till)+"</b> · 10분에 "+wonKo(bizFlow(z).net):"<br>값 <b>"+wonKo(bizPrice(z))+"</b> · 10분에 약 "+wonKo(z.v*K[2]))+'</div><button class="dBtn'+(o?" gold":"")+'" data-bz="'+escHtml(z.id)+'">'+(o?"👑 운영하기":"🤝 살펴보기")+"</button></div>";}
+const BIZ_MATN={conv:"물건값",shop:"물건값",car:"차 들여오는 값",cine:"필름값·전기",tower:"관리비",hospital:"약값·장비",bank:"예금 이자",zoo:"먹이값"};
+let bizTab="mine",bizPg=0;
+function openBiz(tab){
+ if(tab){bizTab=tab;bizPg=0;}const M=bizMine(),near=bizNear(),till=M.reduce((a,z)=>a+Math.floor(bizOwn(z).till),0),T=[["mine","내 사업"],["stall","노점"],["conv","편의점"],["food","음식점"],["shop","가게"],["cine","극장·영화관"],["tower","건물"],["big","큰 사업"]];
+ let L=bizTab==="mine"?M:bizList().filter(z=>!bizOwn(z)&&(bizTab==="big"?/^(car|bank|hospital|zoo)$/.test(z.k):z.k===bizTab)).sort((a,b)=>bizDist(a)-bizDist(b));
+ const all=L.length;bizPg=clamp(bizPg,0,Math.max(0,Math.ceil(all/8)-1));L=L.slice(bizPg*8,bizPg*8+8);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏢 내 사업</h2><div class="sk">'+bizRow("가진 곳",M.length+"곳")+bizRow("지금 팔면",wonKo(M.reduce((a,z)=>a+bizSell(z),0)))+bizRow("10분 수입",wonKo(M.reduce((a,z)=>a+(bizClosed(z)?0:bizFlow(z).net),0)),"#4ade80")+bizRow("금고에 쌓인 돈",wonKo(till),"#ffd60a")+'</div>'+
+  (M.length?'<button class="dBtn gold" id="bzAll"'+(till?"":" disabled")+'>💰 모두 걷기 '+wonKo(till)+'</button>':'<div class="sk">노점부터 큰 건물까지 거의 다 살 수 있다. 사장이 되면 가만히 있어도 돈이 쌓인다.</div>')+
+  (near&&!bizOwn(near)?'<div class="gradeTitle" style="color:#e2bd78">지금 여기</div><div class="dgrid">'+bizCell(near)+'</div>':"")+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px">'+T.map(t=>'<button class="dBtn'+(t[0]===bizTab?" gold":"")+'" data-bt="'+t[0]+'" style="width:auto;margin:0;padding:7px 11px;font-size:12px">'+t[1]+'</button>').join("")+'</div>'+
+  (L.length?'<div class="dgrid">'+L.map(bizCell).join("")+'</div>':'<div class="sk">'+(bizTab==="mine"?"아직 내 사업이 없다. 위에서 종류를 골라 가까운 매물을 보자.":"살 수 있는 매물이 없다.")+'</div>')+
+  (all>8?'<div class="dgrid"><button class="dBtn" id="bzP"'+(bizPg?"":" disabled")+'>◀ 앞</button><button class="dBtn" id="bzN"'+((bizPg+1)*8<all?"":" disabled")+'>다음 ▶ ('+(bizPg+1)+"/"+Math.ceil(all/8)+')</button></div>':""));
+ $("uiClose").onclick=closePanel;const a=$("bzAll");if(a)a.onclick=()=>{const v=bizTake(bizMine());openBiz();if(v)toast("💰 가게 금고에서 <b>"+wonKo(v)+"</b>을 걷었다",2600);};
+ $("uiCard").querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>openBiz(b.dataset.bt));$("uiCard").querySelectorAll("[data-bz]").forEach(b=>b.onclick=()=>openBizOne(bizGet(b.dataset.bz)));
+ if($("bzP")){$("bzP").onclick=()=>{bizPg--;openBiz();};$("bzN").onclick=()=>{bizPg++;openBiz();};}}
+function openBizOne(z){
+ const o=bizOwn(z),K=BIZ_KIND[z.k],here=bizNear()===z,v=bizPrice(z),mood=mkInfo(z.x,z.y,bizMood(z));
+ const nav=here?"":'<button class="dBtn" id="bzGo">🧭 가 보기 ('+bizDist(z).toLocaleString()+'m)</button>',X='<button class="panelX" id="uiClose" aria-label="닫기">✕</button>';
+ if(!o){openPanel(X+'<h2>'+K[0]+" "+escHtml(z.n).replace(/^[^\w가-힣]+\s*/,"")+'</h2><div class="sk">'+bizRow("종류",K[1])+bizRow("인수 값",wonKo(v),"#ffd60a")+mood+bizRow("10분 매출","약 "+wonKo(z.v*K[2]/(1-BIZ_MAT[z.k])))+bizRow("그중 내 몫","약 "+wonKo(z.v*K[2]),"#4ade80")+bizRow("가진 돈",wonKo(player.money))+
+   '<div style="margin-top:8px">쌀 때 사서 비쌀 때 팔면 남지만, 급락하면 크게 잃는다. 범죄와 사건이 많은 동네는 값이 떨어진다. 팔 때는 수수료 3%를 뗀다.</div></div><button class="dBtn gold" id="bzBuy"'+(player.money<v?" disabled":"")+'>🤝 '+wonKo(v)+"에 인수하기"+(player.money<v?" (돈 부족)":"")+'</button>'+nav+'<button class="dBtn" id="bzBack">목록</button>');
+  $("bzBuy").onclick=()=>bizBuy(z);}
+ else{const f=bizFlow(z),c=bizClosed(z),full=bizUp(z),up=Math.max(0,full-Math.floor(o.fund)),btn=(k,i,t,on)=>'<button class="dBtn'+(on?" gold":"")+'" data-'+k+'="'+i+'" style="margin:0;padding:9px 4px;text-align:center">'+t+'</button>',tri='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:5px 0 9px">',rent=z.k==="tower";
+  openPanel(X+'<h2>👑 '+bizName(z)+'</h2><div class="sk">'+bizRow("상태",c||"영업 중",c?"#ff8fa3":"#4ade80")+bizRow("평판",Math.round(o.rep)+"/100")+'<div style="margin:6px 0;padding:6px 0;border-top:1px solid #6b4a2f;border-bottom:1px solid #6b4a2f">'+bizRow("10분 매출",wonKo(f.all))+bizRow(BIZ_MATN[z.k]||"재료비","-"+wonKo(f.mat))+bizRow("인건비","-"+wonKo(f.cost))+(f.keep>0?bizRow("가게에 다시 투자","-"+wonKo(f.keep)):"")+bizRow("내 몫 (매출의 "+Math.round(f.net/f.all*100)+"%)",wonKo(f.net),"#4ade80")+'</div>'+(o.paid?bizRow("산 값 → 지금",wonKo(o.paid)+" → "+wonKo(v),v>=o.paid?"#4ade80":"#ff8fa3"):"")+bizRow("금고",wonKo(o.till)+" / "+wonKo(f.cap),"#ffd60a")+mood+'</div>'+
+   '<button class="dBtn gold" id="bzTake"'+(o.till>=1?"":" disabled")+'>💰 돈 걷기 '+wonKo(o.till)+'</button>'+
+   '<div class="sk"><b>내가 가져갈 몫</b> · 덜 가져가면 나머지는 투자금으로 쌓이고 평판이 오른다'+(o.fund>=1?'<br>모인 투자금 <b>'+wonKo(o.fund)+'</b>':"")+'</div>'+tri.replace("4,","3,")+BIZ_SH.map((q,i)=>btn("sh",i,q[0],o.sh===i)).join("")+'</div>'+
+   '<div class="sk"><b>'+(rent?"임대료":"가격")+'</b> · 싸면 평판이 오르고 비싸면 내린다</div>'+tri.replace("4,","3,")+BIZ_PR.map((q,i)=>btn("pr",i,q[0],o.pr===i)).join("")+'</div>'+
+   '<div class="sk"><b>직원</b> · 한 명마다 매출 +25%</div>'+tri+[0,1,2,3].map(i=>btn("st",i,i+"명",o.st===i)).join("")+'</div>'+
+   '<button class="dBtn'+(o.gd?" gold":"")+'" id="bzGd">🛡 경비원 '+(o.gd?"근무 중 (누르면 내보낸다)":"두기 · 도둑을 막는다")+'</button>'+
+   (o.lv<5?'<button class="dBtn" id="bzUp"'+(player.money<up?" disabled":"")+'>🔨 새로 꾸미기 '+o.lv+"→"+(o.lv+1)+'단계 '+(up<full?"투자금 쓰고 ":"")+wonKo(up)+' · 매출 +20%</button>':'<div class="sk">🔨 최고 단계까지 꾸몄다</div>')+
+   '<button class="dBtn" id="bzNm">✏️ 가게 이름 바꾸기</button>'+nav+(z.gold&&!o.paid?'<div class="sk">골든캐슬을 팔면 함께 넘어간다</div>':'<button class="dBtn" id="bzSell" style="border-color:#ff9f8a">💸 팔기 '+wonKo(bizSell(z))+'</button>')+'<button class="dBtn" id="bzBack">목록</button>');
+  const re=()=>{updateHUD();saveGame(false);const t=$("uiCard").scrollTop;openBizOne(z);$("uiCard").scrollTop=t;};
+  $("bzTake").onclick=()=>{bizTake([z]);re();};$("bzGd").onclick=()=>{o.gd=o.gd?0:1;re();};
+  $("uiCard").querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{o.sh=+b.dataset.sh;re();});$("uiCard").querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{o.pr=+b.dataset.pr;re();});$("uiCard").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{o.st=+b.dataset.st;re();});
+  const u=$("bzUp");if(u)u.onclick=()=>{if(player.money<up||o.lv>4)return;player.money-=up;o.fund-=full-up;o.up+=full;o.lv++;o.rep=Math.min(100,o.rep+6);sCoin();toast("🔨 <b>"+bizName(z)+"</b>을(를) 새로 꾸몄다. "+o.lv+"단계",2800);re();};
+  $("bzNm").onclick=()=>{const e=$("bzNm");e.outerHTML='<input id="bzIn" class="vdIn" maxlength="14" autocomplete="off" placeholder="새 이름"><button class="dBtn gold" id="bzOk">이름 정하기</button>';$("bzIn").value=o.nm||"";$("bzOk").onclick=()=>{o.nm=$("bzIn").value.trim().slice(0,14);re();};};
+  const sb=$("bzSell");if(sb)sb.onclick=()=>sureBtn(sb,"정말 팔기? "+wonKo(bizSell(z)),()=>bizSellOff(z));}
+ $("uiClose").onclick=closePanel;$("bzBack").onclick=()=>openBiz();const g=$("bzGo");if(g)g.onclick=()=>{closePanel();if(player.inCar){toast("🚗 타고 있는 차에서 먼저 내려라",3000);return;}startAutoNav({x:z.x,y:z.y,fare:0,dist:bizDist(z)*10,label:z.n});};}
+/* 내 가게 위에는 금색 왕관 팻말이 붙는다 */
+function drawBizSigns(){
+ if(inInterior||inStation)return;for(const z of bizMine()){const r=z.b||z.f;if(!r||!inView(r.x+r.w/2,r.y+r.h/2,300))continue;
+  const t=bizOwn(z).nm||"내 "+BIZ_KIND[z.k][1],x=r.x+r.w/2,y=r.y+(z.f?-34:-26);
+  labelQueue.push(()=>{ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const w=Math.round(ctx.measureText(t).width/2)*2+38,l=snapB(x-w/2);px(ctx,l-2,y-2,w+4,26,"#1a1424");px(ctx,l,y,w,22,"#ffd60a");px(ctx,l+2,y+2,w-4,18,"#3a2412");
+   const c=l+8;px(ctx,c,y+7,3,8,"#ffd60a");px(ctx,c+5,y+5,3,10,"#ffd60a");px(ctx,c+10,y+7,3,8,"#ffd60a");px(ctx,c,y+12,13,4,"#ffd60a");ctx.fillStyle="#fff3cf";ctx.textAlign="left";ctx.fillText(t,l+26,y+16);});}}
+function bizSave(){const w={};for(const k in biz.own){const o=biz.own[k];w[k]=[o.lv,o.st,o.gd,o.pr,Math.round(o.rep),Math.floor(o.till),o.up,o.paid,o.nm,o.sh,Math.floor(o.fund)];}return{own:w,ev:Math.round(biz.ev)};}
+function bizLoad(d){
+ biz={own:{},ev:300};if(d&&typeof d==="object"&&d.own&&typeof d.own==="object"){const n=(v,a,m)=>Number.isFinite(+v)?clamp(Math.floor(+v),a,m):a;biz.ev=clamp(+d.ev||300,20,480);
+  for(const k in d.own){const z=bizGet(k),a=d.own[k];if(z&&Array.isArray(a))biz.own[k]={lv:n(a[0],1,5),st:n(a[1],0,3),gd:n(a[2],0,1),pr:n(a[3],0,2),rep:n(a[4],0,100),till:n(a[5],0,1e13),up:n(a[6],0,1e13),paid:n(a[7],0,1e13),nm:String(a[8]||"").slice(0,14),sh:n(a[9],0,2),fund:n(a[10],0,1e13)};}}}
 /* ===== 한강은행: 예금·이자·대출·ATM·금고 털기 ===== */
 const BANK_TICK=600,BANK_CAP=1e9; /* 10분마다 정산, 이자는 10억 원까지만 붙는다 */
 const newBank=()=>({dep:0,loan:0,t:0,late:0,shut:0,rob:0,bag:null}); /* bag: 아직 내 돈이 아닌 훔친 돈 가방 */
@@ -12354,7 +12530,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){stReset();bank=newBank();heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){stReset();bank=newBank();bizReset();heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,v:4,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -14316,11 +14492,12 @@ const MAP_WORDS=[
  [/서점|^책$/,p=>/서점|문고/.test(p.n)],
  [/마법진|악마|계약|소환/,p=>p.k==="circle"],
  [/알바|일자리|직업/,p=>["food","conv","hospital","police","fire"].includes(p.k)&&!/케이블카|비닐|정미소|농기구|회관/.test(p.n)||/약국/.test(p.n)]];
-const MAP_ICON={gang:"🚩",house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢",bank:"🏦",mycar:"🔑"};
+const MAP_ICON={biz:"👑",gang:"🚩",house:"🏠",bus:"🚌",subway:"🚇",food:"🍚",stall:"🍢",conv:"🏪",shop:"🛍",hospital:"🏥",police:"🚔",fire:"🚒",army:"🪖",vending:"🥤",circle:"🔮",carshop:"🏎",lobby:"🏢",bank:"🏦",mycar:"🔑"};
 function mapPlaces(){
  const L=[];
  myCars().forEach(c=>{if(c!==player.inCar)L.push({k:"mycar",n:"내 "+myCarName(c),x:c.x,y:c.y,d:c.dead?"터졌다":"잠겨 있다"});});
- PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+(h.room?ROOM_KIND[h.room][0]+" ":"")+wonKo(h.price)}));
+ bizMine().forEach(z=>L.push({k:"biz",n:"내 "+bizName(z),x:z.x,y:z.y,d:"내 사업"}));
+ PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+(h.room?ROOM_KIND[h.room][0]+" ":"")+wonKo(homePrice(h))}));
  BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home")return;
    if(b.carshop){L.push({k:"carshop",n:b.name,x:b.x+b.w+30,y:b.y+60,d:"차 사기 · 24시간"});return;}
    L.push({k,n:b.name,lux:!!b.lux,x:b.x+b.w/2,y:b.y+b.h+26,d:k==="lobby"?"":shopOpen(k,b.name)?"영업 중":"영업 종료 ("+shopHours(k,b.name).label+")"});});
@@ -14663,7 +14840,7 @@ function nearestInteract(){
      x:c.x,y:c.y,fn:()=>(c.kind==="taxi"&&c.driver)?openTaxiPanel(c):enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
-   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+wonKo(h.price)+")",
+   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+wonKo(homePrice(h))+")",
      x:h.x,y:h.y,fn:()=>openProperty(h)};}
  if(thralls.length&&!player.inCar&&Math.hypot(player.vx,player.vy)<20){
    const s=thralls.filter(s=>!s.t.dead&&!s.stowed&&!s.job&&dist(s.t,player)<58).sort((a,b)=>dist(a.t,player)-dist(b.t,player))[0];
@@ -16296,7 +16473,8 @@ function update(dt){
        n.panic=Math.max(0,(n.panic||0)-dt);
        if(n.sit){n.sit=null;n.wait=0;}if(roomMap()){const q=interiorDoor();pentSteer(n,q.x,q.y,118,dt);}else steer(n,n.x+(n.x-player.x)*1.4,664,118,dt); /* 출구 쪽으로 도망 */
        if(Math.random()<dt*0.5)floater(n.x,n.y-88,pick(["꺄악!","경찰 불러!","도망쳐!"]),"#fff");
-     }else if(n.wait>0&&n.wait<900){n.wait-=dt;n.vx*=0.85;n.vy*=0.85;
+     }else if(n.fd)fhAct(n,dt);
+     else if(n.wait>0&&n.wait<900){n.wait-=dt;n.vx*=0.85;n.vy*=0.85;
        n.face=angLerp(n.face,Math.atan2(player.y-n.y,player.x-n.x),dt*1.4);}
      else if(n.wait>=900){n.vx*=0.85;n.vy*=0.85; /* 제자리 근무 */
        if(d<340&&!n.sit)n.face=angLerp(n.face,Math.atan2(player.y-n.y,player.x-n.x),dt*2);}
@@ -16306,7 +16484,8 @@ function update(dt){
        if(dd<22){n.tx=rand(150,1090);n.ty=rand(200,620);n.wait=rand(1,4);}}
      n.x+=n.vx*dt;n.y+=n.vy*dt;n.walk+=dt*Math.hypot(n.vx,n.vy)*WALK_RATE;
      if(!roomMap()){n.x=clamp(n.x,70,interiorW()-70);n.y=clamp(n.y,150,680);}
-     if(inInterior&&!(roomMap()&&(n.sit||n.clerk)))collideInterior(n,13);});
+     if(inInterior&&!(roomMap()&&(n.sit||n.clerk))&&!(n.fd&&n.panic<=0))collideInterior(n,13);});
+   if(inInterior&&fh&&foodHall()){fhTick(dt);if(interiorNPCs.some(n=>n.gone&&n.fd))interiorNPCs=interiorNPCs.filter(n=>!(n.gone&&n.fd));}
    /* 실내 체포 */
    arresting=false;
    if(wanted>0&&stealthT<=0&&arrestNear>0&&Math.hypot(player.vx,player.vy)<65&&!player.dead){
@@ -18131,18 +18310,20 @@ function render(){
        ctx.drawImage(snap,0,0,snap.width,snap.height,sx,sy,snap.width,snap.height);
        ctx.restore();}});
    });
+   fhDraw(drawables);
    interiorNPCs.filter(n=>!n.dead).forEach(n=>drawables.push({y:n.y,f:()=>{
      if(isThrall(n))drawThrallMark(n,true);
      if(isThrall(n)&&n.kind==="lesser")drawLesser(ctx,n);
      else if(isThrall(n)&&n.kind==="city")drawCityEnemy(ctx,n);
      else if(isThrall(n)&&n.kind==="possessed")drawPossessed(ctx,n);
-     else if(n.sit){drawSitting(n,NPC_SHEETS[n.sprite||"cit0"],n.x,n.y,n.sit.face,1,n.hurtT||0);if(n.sit.front)drawSitFront(n.sit.front);}
-     else{drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,n.attackT||0,n.hurtT||0);if(n.front)drawSitFront(n.front);}
+     else if(n.sit){drawSitting(n,NPC_SHEETS[n.sprite||"cit0"],n.x,n.y,n.sit.face,1,n.hurtT||0);if(n.sit.front)drawSitFront(n.sit.front);if(n.fd)labelQueue.push(()=>fhMark(n));}
+     else{drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,n.attackT||0,n.hurtT||0);if(n.front)drawSitFront(n.front);if(n.fd)fhMark(n);}
      if(n.hp<n.maxhp)hpBar(n.x,n.y-94,n.hp/n.maxhp,36,n.hostileKind?"#38bdf8":"#4ade80");
      drawTip(n,n.y-118);
      const role=n.npcId&&nameKnown(n)?n.title+" "+n.npcName:n.title||n.role||"손님";
      labelQueue.push(()=>{ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
        const tw=ctx.measureText(role).width;
+       if(n.quiet&&!isThrall(n))return;
        if(thralls.length>2&&isThrall(n))return; /* 여럿이면 금색 고리로만 알아본다 */
        px(ctx,n.x-tw/2-7,n.y-112,tw+14,19,"rgba(10,14,30,.78)");
        if(n.hostileKind==="chief")px(ctx,n.x-tw/2-7,n.y-112,tw+14,3,"#ffd60a");
@@ -18293,7 +18474,7 @@ function render(){
        px(ctx,f.x+Math.cos(a)*30-2,f.y+4+Math.sin(a)*10-2,4,4,f.d.g.color);}
    }
    ctx.restore();});
- drawKoRing();labelQueue.forEach(f=>f());labelQueue.length=0; /* 이름표 최상단 */
+ drawBizSigns();drawKoRing();labelQueue.forEach(f=>f());labelQueue.length=0; /* 이름표 최상단 */
  drawCarFind();
  if(!inStation&&!inInterior)drawHelicopter();
  /* 영혼 구슬 */
@@ -19323,6 +19504,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"사장이 되자: 내 사업",items:["메뉴에 내 사업이 생겼다. 노점, 편의점, 음식점, 가게, 극장, 건물, 병원, 은행까지 거의 다 살 수 있다. 나라 건물만 살 수 없다.","산 가게는 돈을 벌어 금고에 쌓는다. 매출에서 재료비와 인건비를 뺀 돈이 내 몫이다. 얼마를 가져갈지, 가격과 직원 수를 정하고, 경비원을 두고, 새로 꾸미고, 이름도 바꿀 수 있다.","가게도 집도 언제든 다시 팔 수 있다. 동네마다 시세가 따로 움직이고 급등과 급락도 있어, 투자로 벌 수도 크게 잃을 수도 있다.","범죄와 사건이 많은 동네는 치안이 나빠져 집값과 가게 값이 떨어진다. 악당을 잡으면 치안이 좋아진다.","음식점이 진짜로 장사한다. 테이블이 13개로 늘었고, 손님이 들어와 앉으면 직원이 음식을 나르고, 다 먹으면 계산하고 나간다. 고깃집은 불판에서 고기를 굽는다.","고깃집과 치킨집이 생겼고, 게임을 다시 켜도 동네 가게가 바뀌지 않는다.","가게 안의 인수 상담 자리에서도 살 수 있고, 내 가게에는 금색 왕관 팻말이 붙는다."]},
  {date:"2026-12-27",title:"조용히 기절시키기",items:["공격 버튼에 기절 버튼을 더했다. PC는 V키다. 죽이지 않고 20초 동안 기절시킨다.","가까운 범위(노란 동그라미) 안에서 본 사람이 없으면 아무도 내가 한 줄 모른다. 깨어난 사람도 모른다.","나를 쫓고 있는 상대는 6초만 기절하고, 우두머리와 괴물은 기절하지 않는다."]},
  {date:"2026-12-27",title:"금고 털기 두 가지 방법",items:["금고 앞에 서 있기만 하면 열리던 방식을 없앴다. 다이얼을 돌리거나, 부수거나 둘 중 하나를 고른다.","다이얼 돌리기: 안쪽 사람을 모두 제압한 뒤에만 할 수 있다. 다이얼을 잡고 빙글 돌리다가 떨리고 금빛이 튀는 곳에서 멈추면 풀린다. 숫자는 4개이고 매번 바뀐다. 돌리는 순간 비상벨이 울리고, 세 번 틀리면 10분 동안 잠긴다.","은행에 보안요원을 네 명으로 늘렸다. 맷집도 세졌다.","지점장을 홀리면 첫 숫자를 알려 준다. 겁먹은 손님은 문으로 달아난다.","부수기: 바로 할 수 있다. 금고에 체력바가 있고 아주 단단하다. 때릴수록 금이 가고, 첫 타에 비상벨이 울려 특공대가 계속 들어온다. 돈은 60%만 얻는다.","어느 쪽이든 은행에서 160m 달아나야 내 돈이 된다. 잡히거나 쓰러지면 모두 잃는다. 금고에 든 돈은 5,000만~1억 2,000만원으로 늘었다."]},
  {date:"2026-12-27",title:"세력 다툼과 위험해진 거리",items:["한강파와 흑조파가 거리에서 몇 분마다 맞붙는다. 가끔 행동대장과 흑조파 보스도 나온다. 한쪽을 도와 이기면 사례금 300만원, 큰 싸움은 600만원을 받는다.","이긴 쪽이 구역을 하나 가져간다. 한강파가 지면 맡은 구역이 줄어든다.","강도가 늘었다. 낮에는 넷, 밤에는 여섯까지 주변에 나타나고 둘이 함께 다니기도 한다. 소매치기, 차 도둑, 강도 사건도 더 자주 일어난다.","연쇄 살인마가 더 빨리 나타나고, 쓰러뜨려도 8분 뒤 다시 나타난다.","새 악당 은행 강도단이 나온다. 은행 근처에서 셋이 돈을 들고 달아나고 두목은 총을 쏜다. 한 명 잡을 때마다 사례금 300만원.","새 악당 방화범이 나온다. 평범하게 걷다가 건물에 불을 지르고 달아난다. 잡으면 사례금 300만원."]},
@@ -19733,7 +19915,7 @@ function catalogFor(desc){
  if(desc.kind==="conv")return[["삼각김밥",1500],["컵라면",1800],["생수",1000],["음료",1500],["우유",1800],["오렌지주스",2500],["에너지드링크",2500],["도시락",5500],["초콜릿",1200],["상비약",5000]];
  if(desc.kind==="food"){
    const base=desc.price||6000;
-   const dish=/국밥/.test(name)?"국밥":/버거/.test(name)?"버거세트":/카페|커피/.test(name)?"커피":/디저트|케이크/.test(name)?"케이크":"한상차림";
+   const dish=/국밥/.test(name)?"국밥":/버거/.test(name)?"버거세트":/떡볶이|분식/.test(name)?"떡볶이":/카페|커피/.test(name)?"커피":/디저트|케이크/.test(name)?"케이크":"한상차림";
    return[[dish,base],...(dish==="커피"?[["오렌지주스",3500],["우유",2500]]:[["생수",1000]]),["음료",2000],["디저트",3500],["도시락",5500]];}
  if(/화장품/.test(name))return[["선크림",9000],["립밤",6000],["향수",24000]];
  if(/서점/.test(name))return[["소설책",14000],["만화책",9000]];
@@ -20226,10 +20408,10 @@ function openProperty(h){
   '<div style="font-size:13px;color:#e2bd78">🏠 부동산 매물</div><h2>'+h.name+'</h2>'+
   '<img src="'+(homeRoomKey(homeDesc(h))?ROOMS[h.room]:ROOMS.pent).img+'" alt="집 안 모습" style="display:block;margin:4px auto 8px;max-width:100%;max-height:min(210px,32vh);image-rendering:pixelated;border:2px solid #6b4a2f">'+
   '<div class="sk">'+(h.room?'<b>'+ROOM_KIND[h.room][0]+'</b> · ':'')+'🛡 경찰 <b style="color:#7dd3fc">별 '+homeDef(homeDesc(h))+'개까지 방어</b> (넘으면 문을 부순다)<br>'+h.desc+'<br>침대에서 자면 체력 회복 · 냉장고·TV·샤워 사용 가능<br>'+
-  (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#e2bd78">'+wonKo(h.price)+'</b> · 보유 '+wonKo(player.money))+'</div>'+
-  (owned?'<button class="dBtn gold" id="uiEnter">🏠 집 들어가기</button>'
-        :'<button class="dBtn gold" id="uiBuy" '+(player.money<h.price?"disabled":"")+'>💰 '+
-          wonKo(h.price)+'에 사기'+(player.money<h.price?" (돈 부족)":"")+'</button>'+
+  (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#e2bd78">'+wonKo(homePrice(h))+'</b> · 보유 '+wonKo(player.money))+'</div><div class="sk">'+mkInfo(h.x,h.y,homeMood(h))+'</div>'+
+  (owned?'<button class="dBtn gold" id="uiEnter">🏠 집 들어가기</button><button class="dBtn" id="uiSell">💸 팔기 '+wonKo(homeSell(h))+'</button>'
+        :'<button class="dBtn gold" id="uiBuy" '+(player.money<homePrice(h)?"disabled":"")+'>💰 '+
+          wonKo(homePrice(h))+'에 사기'+(player.money<homePrice(h)?" (돈 부족)":"")+'</button>'+
           (h.id==="home8"?'<button class="dBtn" data-visit="5">🎬 5층 영화관 구경 가기 (누구나 무료)</button><button class="dBtn" data-visit="1">☕ 1층 카페 들어가기</button>':""))); /* 닫기는 우상단 X만 */
  $("uiClose").onclick=closePanel;
  document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>{closePanel();if(wanted>0){toast("🚨 <b>경찰에 쫓기는 손님은 들어올 수 없다</b><br>별을 없앤 뒤 다시 오자",3600);return;}
@@ -20237,15 +20419,103 @@ function openProperty(h){
  const eb=$("uiEnter");if(eb)eb.onclick=()=>{closePanel();
    interiorReturn={x:player.x,y:player.y};
    enterInterior(homeDesc(h,h.id==="home8"?1:undefined));};
+ const sb=$("uiSell");if(sb)sb.onclick=()=>sureBtn(sb,"정말 팔기? "+wonKo(homeSell(h)),()=>sellHome(h));
  const bb=$("uiBuy");if(bb)bb.onclick=()=>{
-   if(player.money<h.price)return;
-   player.money-=h.price;ownedHomes.add(h.id);sContract();
+   if(player.money<homePrice(h))return;
+   player.money-=homePrice(h);ownedHomes.add(h.id);if(h.id==="home8")bizGift();sContract();
    burst(h.x,h.y-40,"#ffd60a",44,260);
    toast("🏠 <b>"+h.name+"</b>을(를) 샀다!<br>이제 내 집이다. 들어가서 자고 쉬어라",5200);
    news("속보: 광화문 계약자가 "+h.name+"의 새 주인이 됐습니다.");
    updateHUD();saveGame(true);openProperty(h);};
  beep(523,.14,"triangle",.05);
 }
+const BIZ_EAT=/카페|찻집|떡|국밥|맛집|먹거리|먹자|족발|분식|디저트|노포|호프|갈치|포장마차|순대/;
+/* ===== 장사하는 음식점: 손님이 들어와 앉고, 직원이 음식을 나르고, 먹고 나간다 ===== */
+const FH_T=[[200,490],[400,490],[620,490],[840,490],[1040,490],[200,582],[400,582],[840,582],[1040,582],[200,674],[400,674],[840,674],[1040,674]],FH_DX=54;
+let FH_SOLIDS=null,fh=null;
+const foodHall=d=>{d=d||inInterior;return!!d&&d.kind==="food"&&!d.golden&&!/케이블카|비닐|정미소|농기구|회관/.test(d.name||"")&&(d.floor||1)===1;}; /* 꼭대기 층은 옥상 전망대라 그대로 둔다 */
+function fhSolids(){return FH_SOLIDS||(FH_SOLIDS=SHOP_SOLIDS.slice(0,3).concat(FH_T.map(q=>({x:q[0]-38,y:q[1]-24,w:76,h:26})),WING_SOLIDS));}
+const fhKind=n=>/고깃|갈비|맛집|먹자|족발|순대/.test(n)?"meat":/카페|커피|찻집|디저트|떡카페/.test(n)?"cafe":/버거/.test(n)?"burger":/치킨|호프|포장마차/.test(n)?"chick":/분식|떡|먹거리/.test(n)?"snack":/만두/.test(n)?"dump":"soup";
+const FH_PRICE={meat:32000,cafe:6500,burger:9500,chick:21000,snack:7000,dump:9000,soup:10000};
+const fhSeat=i=>({x:FH_T[i>>1][0]+(i&1?FH_DX:-FH_DX),y:FH_T[i>>1][1]}),fhLane=y=>y<540?528:620;
+const fhBusy=()=>{const h=gameHour();return h<9?.2:h<11?.4:h<14?.85:h<17?.45:h<21?.9:.6;};
+const fhWay=i=>{const s=fhSeat(i),l=fhLane(s.y);return[[620,l],[s.x,l],[s.x,s.y]];};
+function fhGuest(mk,i,at){ /* at: 이미 앉아 있으면 "wait"·"eat" */
+ const s=fhSeat(i),q=at?s:{x:620+rand(-14,14),y:662},n=mk(q.x,q.y,{role:"손님",stay:true});n.quiet=true;n.face=at?(i&1?Math.PI:0):-Math.PI/2;
+ n.fd={k:"g",seat:i,s:at||"in",t:at==="eat"?rand(4,30):at?rand(0,8):0,way:at?null:fhWay(i)};if(at)n.sit={face:i&1?Math.PI:0};return n;}
+function fhSetup(mk,desc){
+ const z=(desc.floor||1)===1?bizInside():null,o=z&&bizOwn(z),kind=fhKind(desc.name||"");
+ fh={mk,kind,z,t:rand(2,5),dish:Array(FH_T.length*2).fill(0),wipe:[]};
+ const c=mk(620,266,{clerk:true,stay:true,look:0,acc:null,role:o?"매니저":"직원"});if(o)c.boss=true;
+ const f=fhBusy();for(let i=0;i<FH_T.length*2;i+=2)if(Math.random()<f){const g=()=>Math.random()<.7?"eat":"wait",a=g();
+  [0,1].forEach(k=>{if(k&&Math.random()<.25)return;fhGuest(mk,i+k,a);if(a==="eat")fh.dish[i+k]=1;});}
+ for(let i=0,w=o?1+o.st:2;i<Math.min(3,w);i++){const x=460+i*110,n=mk(x,366,{role:"직원",stay:true,look:0,acc:null});n.fd={k:"w",hx:x,s:"idle",t:rand(0,2)};}}
+/* 정해진 길을 따라 걷는다. 다 왔으면 true */
+function fhWalk(n,sp,dt){
+ const q=n.fd.way&&n.fd.way[0];if(!q){n.vx=n.vy=0;return true;}
+ const dx=q[0]-n.x,dy=q[1]-n.y,d=Math.hypot(dx,dy);if(d<7||n.fd.pd!==undefined&&d<20&&d>n.fd.pd){n.fd.pd=undefined;n.fd.way.shift();return!n.fd.way.length;}
+ n.fd.pd=d;n.vx=dx/d*sp;n.vy=dy/d*sp;n.face=angLerp(n.face,Math.atan2(dy,dx),dt*12);return false;}
+const fhGone=n=>n.dead||isThrall(n);
+function fhTick(dt){ /* 새 손님 */
+ if(!fh||!foodHall())return;
+ fh.wipe=fh.wipe.filter(w=>{if((w[1]-=dt)>0)return true;fh.dish[w[0]]=0;return false;}); /* 빈 그릇을 치운다 */
+ if((fh.t-=dt)>0||interiorAlertT>0)return;fh.t=rand(3,7);
+ const g=interiorNPCs.filter(n=>n.fd&&n.fd.k==="g"&&!fhGone(n));if(g.length>=fhBusy()*FH_T.length*2*.85)return;
+ const used=new Set(g.map(n=>n.fd.seat)),L=FH_T.map((q,i)=>i*2).filter(i=>!used.has(i)&&!used.has(i+1)&&!fh.dish[i]&&!fh.dish[i+1]);if(!L.length)return;
+ const i=pick(L);fhGuest(fh.mk,i);if(Math.random()<.65){const b=fhGuest(fh.mk,i+1);b.y=680;}}
+function fhAct(n,dt){
+ const f=n.fd;if(!fh)return;
+ if(f.k==="w"){
+  if(f.s==="idle"){n.vx=n.vy=0;n.face=angLerp(n.face,Math.PI/2,dt*5);if((f.t-=dt)>0)return;
+   const g=interiorNPCs.filter(q=>q.fd&&q.fd.s==="wait"&&!q.fd.by&&!fhGone(q)&&q.fd.t>3).sort((a,b)=>b.fd.t-a.fd.t)[0];if(!g){f.t=.6;return;}
+   const s=fhSeat(g.fd.seat),l=fhLane(s.y),x=s.x+(g.fd.seat&1?4:-4);g.fd.by=n;f.g=g;f.s="go";f.carry=true;
+   f.way=[[510,372],[510,l],[x,l]];return;}
+  if(f.s==="go"){if(!f.g||fhGone(f.g)||f.g.fd.s!=="wait"){f.carry=false;f.s="back";f.way=[[n.x,fhLane(n.y)],[510,fhLane(n.y)],[510,372],[f.hx,366]];return;}
+   if(fhWalk(n,96,dt)){f.s="put";f.t=.7;n.face=-Math.PI/2;}return;}
+  if(f.s==="put"){n.vx=n.vy=0;if((f.t-=dt)>0)return;const g=f.g;f.carry=false;if(g&&!fhGone(g)&&g.fd.s==="wait"){g.fd.s="eat";g.fd.t=rand(18,34);fh.dish[g.fd.seat]=1;}
+   f.s="back";f.g=null;const l=fhLane(n.y);f.way=[[510,l],[510,372],[f.hx,366]];return;}
+  if(fhWalk(n,104,dt)){f.s="idle";f.t=rand(.3,1.2);}return;}
+ if(f.s==="in"){if(fhWalk(n,72,dt)){f.s="wait";f.t=0;const s=fhSeat(f.seat);n.x=s.x;n.y=s.y;n.face=f.seat&1?Math.PI:0;n.sit={face:n.face};n.vx=n.vy=0;}return;}
+ if((f.s==="wait"||f.s==="eat")&&!n.sit){f.s="out";fh.dish[f.seat]=0;f.way=[[clamp(n.x,150,1090),fhLane(n.y)],[620,fhLane(n.y)],[620,668]];} /* 놀라서 일어났다 */
+ if(f.s==="wait"){n.vx=n.vy=0;f.t+=dt;if(f.by&&(fhGone(f.by)||f.by.fd.g!==n))f.by=null;
+  if(f.t>70){f.angry=true;f.s="up";}return;}
+ if(f.s==="eat"){n.vx=n.vy=0;if((f.t-=dt)<=0)f.s="up";return;}
+ if(f.s==="up"){n.sit=null;const s=fhSeat(f.seat),l=fhLane(s.y);f.way=[[s.x,l],[620,l],[620,668]];f.s="out";
+  if(f.angry)floater(n.x,n.y-88,"너무 늦네. 갈래요","#ff9f8a");
+  else{fh.dish[f.seat]=2;fh.wipe.push([f.seat,4]);const z=fh.z,o=z&&bizOwn(z);
+   if(o){const v=FH_PRICE[fh.kind];o.till=Math.min(bizFlow(z).cap,o.till+v*(1-BIZ_MAT.food));floater(n.x,n.y-88,"+"+wonKo(v),"#ffd60a");}
+   else if(Math.random()<.4)floater(n.x,n.y-88,pick(["잘 먹었습니다!","맛있다!","또 와야지"]),"#fff");}return;}
+ if(fhWalk(n,78,dt)){n.fd.s="gone";n.gone=true;}}
+/* 음식 그림: 종류마다 다르다 */
+function fhDish(k,x,y,e){
+ const P=(a,b,w,h,c)=>px(ctx,x+a,y+b,w,h,c);P(-11,-1,22,9,"rgba(30,20,12,.3)");
+ if(k==="cafe"){P(-9,-2,18,8,"#f4efe4");P(-9,4,18,2,"#b9ad98");P(-5,-9,10,10,"#fff");P(5,-7,3,5,"#fff");P(-4,-8,8,3,e?"#d8cdb8":"#6b3f22");return;}
+ if(k==="burger"){P(-11,-3,22,9,"#b0402f");if(!e){P(-8,-10,11,4,"#e0a04a");P(-8,-6,11,2,"#5fa348");P(-8,-4,11,3,"#6b3a22");P(4,-9,6,8,"#c8362c");P(5,-12,1,4,"#ffd76a");P(7,-13,2,5,"#ffd76a");}return;}
+ P(-11,-3,22,9,k==="soup"?"#3a3230":"#f4efe4");P(-11,4,22,2,k==="soup"?"#221c1a":"#b9ad98");if(e)return;
+ if(k==="soup"){P(-8,-5,16,6,"#c8702f");P(-5,-5,4,3,"#f0dcc0");P(2,-4,3,2,"#5fa348");}
+ else if(k==="chick"){P(-8,-8,7,7,"#c07a2c");P(-1,-9,7,7,"#d8923c");P(-4,-5,8,5,"#b06a24");}
+ else if(k==="snack"){P(-8,-6,16,6,"#c8362c");P(-6,-5,5,2,"#f6e3d0");P(1,-3,5,2,"#f6e3d0");}
+ else if(k==="dump"){[-8,-2,4].forEach(a=>{P(a,-7,5,5,"#f6ead4");P(a+1,-8,3,1,"#d8c4a0");});}
+ else{P(-8,-5,7,5,"#d86a5a");P(0,-5,7,5,"#c8503f");P(-6,-4,3,1,"#f6d0c0");}}
+function fhTable(i){
+ const [x,y]=FH_T[i],k=fh.kind,wood=k==="cafe"?["#d8b98c","#eacfa4","#9a7748"]:k==="burger"?["#c9ccd4","#e6e9ee","#7d838e"]:["#9a6b3c","#b98550","#5d3e22"],d=[fh.dish[i*2],fh.dish[i*2+1]];
+ px(ctx,x-40,y-1,80,5,"rgba(30,20,12,.28)");px(ctx,x-32,y-20,6,21,wood[2]);px(ctx,x+26,y-20,6,21,wood[2]);
+ px(ctx,x-38,y-24,76,8,wood[2]);px(ctx,x-38,y-44,76,20,wood[0]);px(ctx,x-36,y-42,72,14,wood[1]);px(ctx,x-38,y-26,76,2,"rgba(255,255,255,.18)");
+ if(k==="meat"){ /* 가운데 불판 */
+  px(ctx,x-12,y-43,24,17,"#2a2a30");px(ctx,x-10,y-41,20,13,d[0]===1||d[1]===1?(Math.floor(timeNow*5+i)%2?"#ff7a2c":"#e85a1c"):"#4a4a52");for(let a=-8;a<10;a+=4)px(ctx,x+a,y-41,2,13,"#6d6d78");
+  if(d[0]===1||d[1]===1){px(ctx,x-8,y-39,7,4,"#b0503c");px(ctx,x+2,y-35,7,4,"#8a3a28");px(ctx,x+1,y-40,6,3,"#c8685a");
+   for(let s=0;s<3;s++){const p=(timeNow*.5+s/3+i*.17)%1;ctx.globalAlpha=.26*(1-p);px(ctx,x-4+Math.sin(p*6+s*2)*5,y-46-p*34,7,6,"#f0ece4");}ctx.globalAlpha=1;}}
+ else px(ctx,x-3,y-41,6,9,k==="cafe"?"#6fa35a":"#e8e2d2");
+ [0,1].forEach(s=>{if(d[s])fhDish(k,x+(s?24:-24),y-33,d[s]===2);else px(ctx,x+(s?20:-26),y-35,7,4,"rgba(255,255,255,.5)");});}
+function fhChair(x,y,r){ /* r: 등받이 쪽 1 오른쪽 */
+ px(ctx,x-13,y-1,26,4,"rgba(30,20,12,.28)");px(ctx,x-11,y-12,4,13,"#4a3020");px(ctx,x+7,y-12,4,13,"#4a3020");px(ctx,x-12,y-18,24,7,"#8a5a34");px(ctx,x-12,y-18,24,2,"#b07a4a");
+ px(ctx,r?x+9:x-13,y-40,4,27,"#6b4226");px(ctx,r?x+9:x-13,y-40,4,8,"#8a5a34");}
+function fhDraw(D){
+ if(!fh||!foodHall())return;FH_T.forEach((q,i)=>{D.push({y:q[1]-.6,f:()=>{fhChair(q[0]-FH_DX,q[1],0);fhChair(q[0]+FH_DX,q[1],1);}});D.push({y:q[1]+.5,f:()=>fhTable(i)});});}
+function fhMark(n){ /* 쟁반과 기다리는 말풍선 */
+ const f=n.fd;if(!f||!fh)return;
+ if(f.carry){const s=Math.cos(n.face)<-.3?-16:16;px(ctx,n.x+s-14,n.y-37,28,4,"#8d939e");px(ctx,n.x+s-14,n.y-37,28,1,"#dfe6ee");fhDish(fh.kind,n.x+s,n.y-43,false);}
+ if(f.s==="wait"&&n.sit){const y=n.y-96;px(ctx,n.x-15,y,30,16,"#1a1424");px(ctx,n.x-13,y+2,26,12,"#fff");px(ctx,n.x-3,y+16,6,3,"#1a1424");for(let a=0;a<3;a++)if(Math.floor(timeNow*2+n.fd.seat)%4>a)px(ctx,n.x-9+a*7,y+7,4,4,f.t>45?"#c8362c":"#5d4a38");}}
 function buildingKind(b){
  if(b.cloth)return"shop";
  if(/은행/.test(b.name))return"bank";
@@ -20254,7 +20524,7 @@ function buildingKind(b){
  if(b.army||/군부대/.test(b.name))return"army";
  if(b.hospital||/병원/.test(b.name))return"hospital";
  if(/편의점/.test(b.name))return"conv";
- if(b.food)return"food";
+ if(b.food||BIZ_EAT.test(b.name))return"food";
  if(/화장품|패션|옷가게|운동화|액세서리|귀금속|한복|아동복|안경|꽃상가|그릇|수입상가|시장|상가|서점|약국|악기|공예|갤러리|공방|도자기|부채|환전|기념품|K-POP|백화점/.test(b.name))return"shop";
  return"lobby";
 }
@@ -20396,9 +20666,11 @@ function makeInteriorNPCs(kind,desc){
  if(kind==="lobby"&&floor>1){
    guest(380,420,"직원");guest(620,460,"직원");guest(860,420,"직원");
    mk(620,270,{role:"팀장",hp:55,sprite:"cit"+irand(0,7),stay:true});return;}
+ if(foodHall(desc)){fhSetup(mk,desc);return;}
  const clerk=mk(620,266,{clerk:true,stay:true,look:0,acc:null,
    role:kind==="fire"?"소방관":kind==="hospital"?"간호사":kind==="lobby"?"안내원":kind==="food"?"직원":"점원"});
  guest(320,520);guest(920,520);
+ if(kind==="shop"||kind==="conv"||kind==="lobby"){guest(560,430);guest(380,400);guest(860,440);if(kind!=="conv")guest(660,590);}
  if(kind==="lobby")cop(880,360,"경비",110);
  if(kind==="shop"&&floor>1){guest(620,470,"직원");}
 }
@@ -20821,6 +21093,7 @@ function interiorInteract(){
      pts.push({x:D.x,y:D.y,r:rm&&rm.home?58:104,label:"E 🔒 현관문 (잠김) — 열고 나가기",fn:exitInterior});
  }
  if(inInterior.kind==="bank")pts.push({x:D.x,y:D.y,r:52,label:"E 🚪 밖으로 나가기",fn:exitInterior});
+ {const z=bizInside();if(z&&(inInterior.floor||1)===1||z&&z.gold)pts.push({...bizDesk(),r:z.gold||inInterior.kind==="bank"?44:84,label:bizOwn(z)?"E 👑 사장 업무 보기":"E 🤝 인수 상담 ("+wonKo(bizPrice(z))+")",fn:()=>openBizOne(z)});}
  if((inInterior.floor||1)===1&&inInterior.kind!=="home"&&inInterior.kind!=="bank"){
   const jid=jobForInterior(inInterior);
   if(jid&&jid!=="fire"&&jid!=="hospital")
@@ -21232,7 +21505,7 @@ function interiorW(){const R=roomMap();return R?roomW(R):inInterior&&(inInterior
 function interiorSolids(){if(roomMap())return roomMap().solids;if(inInterior&&inInterior.golden&&(inInterior.floor||1)<9)return GOLDEN_SOLIDS;
  if(inInterior&&inInterior.kind==="home"){
   if(isPenthouse(inInterior))return PENT_SOLIDS;
-  return HOME_SOLIDS;}return SHOP_SOLIDS.concat(WING_SOLIDS);}
+  return HOME_SOLIDS;}if(foodHall())return fhSolids();return SHOP_SOLIDS.concat(WING_SOLIDS);}
 function interiorLOS(x1,y1,x2,y2){
  const solids=interiorSolids();
  for(let t=0.1;t<0.95;t+=0.07){const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;
@@ -21365,7 +21638,7 @@ function drawCheongdamTower(h,owned){
    if(night){pxEllipse(ctx,tx,gy-32,30,34,"rgba(255,220,140,.14)",3);
      px(ctx,tx-3,gy+14,6,4,"#ffe9a8");}});
  /* 내 집 표지: 캐노피 위 */
- const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(h.price);
+ const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h));
  ctx.font="bold 14px Galmuri11,sans-serif";
  const tw=ctx.measureText(label).width;
  px(ctx,cx-tw/2-9,gy-126,tw+18,27,"rgba(10,14,30,.85)");
@@ -21397,7 +21670,7 @@ function drawHouseDoors(drawables){
      px(ctx,h.x-70,h.y+14,134,4,"#a89d84");
      px(ctx,h.x+56,h.y-2,16,20,"#2e6da8");px(ctx,h.x+56,h.y-2,16,5,"#7fb3d5");
      px(ctx,h.x+62,h.y+18,4,12,"#5d4a2e");
-     const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(h.price);
+     const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h));
      ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
      const tw=ctx.measureText(label).width;
      px(ctx,h.x-tw/2-9,h.y-112,tw+18,27,"rgba(10,14,30,.85)");
@@ -21522,17 +21795,17 @@ function drawInteriorDetail(kind,desc){
    for(let i=0;i<5;i++){pxEllipse(ctx,458+i*17,282,9,3.4,"rgba(30,20,12,.30)",3);
      px(ctx,452+i*17,262,12,18,"#ffffff");jarShade(452+i*17,262,12,18);} /* 종이컵 줄 */
    px(ctx,560,256,34,26,"#e8e2d2");px(ctx,566,248,22,10,"#fff"); /* 냅킨 */
-   poster(96,430,64,84,"#c2543a","오늘의 메뉴");
-   poster(1080,430,64,84,"#2e6da8","신메뉴");
-   tableSet(485,514,true);tableSet(755,514,true);
+   if(!foodHall(desc)){poster(96,430,64,84,"#c2543a","오늘의 메뉴");
+   poster(1080,430,64,84,"#2e6da8","신메뉴");}
+   if(!foodHall(desc)){tableSet(485,514,true);tableSet(755,514,true);
    tableSet(292,606,true);tableSet(948,606,true);
    plant(96,566,1.15);plant(1144,566,1.15);
-   boxes(1064,648);
-   groundShadow(150,700,40,0.22);depthFaces(150,648,40,52,8,"#8d939e","#3a3f4a");
+   boxes(1064,648);}
+   if(!foodHall(desc)){groundShadow(150,700,40,0.22);depthFaces(150,648,40,52,8,"#8d939e","#3a3f4a");
    px(ctx,150,648,40,52,"#565d6a");px(ctx,156,640,28,10,"#33333d"); /* 쓰레기통 */
    px(ctx,150,648,9,52,"rgba(255,255,255,.28)");frontShade(150,648,40,52);
    ctx.fillStyle="#fff";ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";
-   ctx.fillText("휴지",170,676);
+   ctx.fillText("휴지",170,676);}
  }else if(kind==="conv"){
    shelf(262,138,104,2);shelf(874,138,104,2);
    /* 카운터: 전자레인지·온장고·컵라면 */
@@ -21966,9 +22239,9 @@ function interiorOccluders(desc){
  if(!upper){
    list.push(R(300,271,652,55,326),R(742,248,54,36,326),    /* 계산대·포스기 */
      R(120,183,143,223,406),R(990,183,143,223,406));        /* 진열대 */
-   if(kind==="food"||kind==="shop"||kind==="conv")
+   if(kind==="food"&&!foodHall(desc)||kind==="shop"||kind==="conv")
      list.push(R(430,468,121,81,549),R(700,468,121,81,549)); /* 진열/테이블 */
-   if(kind==="food")list.push(R(244,576,96,64,644),R(900,576,96,64,644));
+   if(kind==="food"&&!foodHall(desc))list.push(R(244,576,96,64,644),R(900,576,96,64,644));
    if(kind==="lobby"||kind==="police")
      list.push(R(572,484,96,64,552));                       /* 가운데 테이블 */
    if(kind==="shop")list.push(R(146,464,178,67,620),        /* 옷걸이 옷·봉 */
@@ -22334,7 +22607,7 @@ function drawInterior(){
      ctx.fillText("🍽 메뉴",620,172);
      ctx.fillStyle="#fff";ctx.font="13px Galmuri11,sans-serif";
      ctx.fillText(catalogFor(desc).map(c=>c[0]).join(" · "),620,196);
-     [[485,514],[755,514]].forEach(([tx,ty])=>{
+     if(!foodHall(desc))[[485,514],[755,514]].forEach(([tx,ty])=>{
        groundShadow(tx-58,ty+34,116,0.22);
        [[-78,-14],[52,-14],[-16,44]].forEach(([ox,oy])=>{
          pxEllipse(ctx,tx+ox+15,ty+oy+28,17,5,"rgba(24,18,12,.30)",3);
@@ -22440,7 +22713,7 @@ function drawInterior(){
      px(ctx,lx-17,366,34,15,"#f2d492");px(ctx,lx-17,366,34,5,"#e8b84e");
      px(ctx,lx+8,366,9,15,"rgba(150,100,30,.35)");});
    px(ctx,500,640,240,30,"#5a4a3a");px(ctx,512,646,216,18,"#6d5a44");
-   [[96,620],[1070,620]].forEach(([fx,fy])=>{
+   (foodHall(desc)?[]:[[96,620],[1070,620]]).forEach(([fx,fy])=>{
      groundShadow(fx,fy+44,34,0.22);
      px(ctx,fx,fy,34,44,"#b06a3b");px(ctx,fx,fy,34,7,"#c98352");
      px(ctx,fx+26,fy,8,44,"rgba(70,38,18,.35)");
@@ -23918,7 +24191,7 @@ function saveGame(show){
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,wx:1,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
-  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},
+  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},biz:bizSave(),mkt:mkSave(),
   ...jobsStocksSaveData(),
   devil:devilSave(),kills,destroyCount,story:storySave(),ate:!!window._ate,hs:getSlots(),thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
@@ -24098,6 +24371,7 @@ function applySave(d){
        else if(id&&CLOTH_BY_ID[id]&&accSlotOf(CLOTH_BY_ID[id])===sl.key){
          wardrobe.equipped.accSlots[sl.key]=id;wardrobe.owned.add(id);}});
    ensureAccSlots(); /* 옛 액세서리 1칸 저장도 슬롯으로 옮긴다 */}
+ if(ownedHomes.has("home8"))bizGift();
  if(ownedHomes.has("home8"))CLOTH_ITEMS.forEach(it=>wardrobe.owned.add(it.id)); /* 옷방에 모든 옷·시계 */
  applyOutfitStats(true); /* 저장된 최대 체력·마력에 옷 보너스가 이미 포함돼 있다 */
  restoreJobsStocks(d);
@@ -24115,7 +24389,7 @@ function applySave(d){
    .filter(r=>r&&POP_CAPS[r.role]&&isFinite(r.at))
    .map(r=>({role:r.role,at:+r.at})); /* 새로고침해도 환생 타이머 유지 */
  processRespawns();
- storyLoad(d.story);bankLoad(d.bank);
+ storyLoad(d.story);bizLoad(d.biz);mkLoad(d.mkt);bankLoad(d.bank);
  window._ate=!!d.ate;resetHeal();if(Array.isArray(d.hs))healSlots=[0,1,2,3,4].map(i=>slotOk(d.hs[i])?d.hs[i]:null);
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
@@ -24532,7 +24806,7 @@ $("btnMenu").onclick=()=>{
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
-$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
+$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
 /* 악셀: 스틱과 함께 눌러야 해서 손가락 번호로 따로 기억한다. 손가락이 조금 미끄러져도 풀리지 않는다 */
 {const g=$("rcGas"),off=e=>{if(e&&e.pointerId!==raceGas)return;raceGas=null;g.classList.remove("on");};
 g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();raceGas=e.pointerId;g.classList.add("on");try{g.setPointerCapture(e.pointerId);}catch(_){}});
@@ -24604,7 +24878,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-113";
+const BUILD="20261227-114";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
