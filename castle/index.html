@@ -21158,10 +21158,10 @@ const ZOO_KEYS=Object.keys(ZOO_ANI);
 /* 몸집: 사람 키 72를 기준으로 큰 동물은 크게, 작은 동물은 작게 */
 const ZOO_SCALE={"giraffe":0.92,"panda":1.12,"seal":1.25,"bison":1.14,"buffalo":1.2,"muskox":1.1,"gnu":1.1,"cow":1.08,"horse":1.1,"camel":1.08,"moose":1.1,"croc":1.15,"nile":1.15,"shark":1.2,"dolphin":1.15,"rabbit":0.62,"sparrow":0.5,"pigeon":0.6,"crow":0.68,"magpie":0.66,"squirrel":0.58,"chipmunk":0.5,"hedgehog":0.6,"gecko":0.5,"frog":0.52,"treefrog":0.45,"toad":0.52,"salamander":0.52,"axolotl":0.52,"lizard":0.62,"chameleon":0.62,"iguana":0.8,"snake":0.8,"pond":0.65,"turtle":0.75,"meerkat":0.72,"prairie":0.72,"marmoset":0.6,"tamarin":0.6,"skunk":0.75,"echidna":0.75,"platypus":0.7,"armadillo":0.75,"porcupine":0.85,"hen":0.8,"rooster":0.8,"duck":0.78,"goose":0.9,"macaw":0.72,"toucan":0.72,"hornbill":0.75,"owl":0.78,"eagle":0.95,"penguin":0.9,"koala":0.82,"redpanda":0.82,"raccoon":0.82,"beaver":0.82,"otter":0.85,"fox":0.92,"monkey":0.82,"lemur":0.82,"gibbon":0.88,"sloth":0.85,"turkey":0.88,"peacock":0.95,"swan":0.9,"cobra":0.85,"python":1.1,"boa":1.05,"lynx":0.95,"bobcat":0.88,"gazelle":0.95};
 /* 여덟 방향을 따로 그려 준 동물: 칸 너비, 칸 높이, 발밑 여백, 배율, 몸 너비, 몸 높이 (가로 3칸: 서기, 걷기 둘 · 세로 8줄) */
-const ANI8={"hippo":[268,247,34,0.6897,101,57],"rhino":[272,260,34,0.6951,102,65],"elephant":[261,264,34,0.9259,131,100],"gorilla":[221,286,20,0.4077,48,58],"bear":[186,195,27,0.6348,63,55,"bear2"],"polarbear":[217,232,27,0.5736,63,61],"hyena":[213,237,27,0.3549,41,39],"tiger":[207,221,27,0.5137,57,51,"tiger2"],"leopard":[231,245,27,0.4018,50,41],"lion":[200,217,27,0.543,58,55,"lion2"],"croc":[318,231,10,0.5752,101,40],"nile":[318,231,10,0.6209,109,43,"croc"],"caiman":[318,231,10,0.3987,70,28,"croc"],"python":[209,169,6,0.3846,43,33],"boa":[227,169,6,0.3641,45,30],"cobra":[189,188,6,0.3651,37,35],"wolf":[280,272,27,0.4115,63,42]},ANI8_ROW=["front","frontL","left","backL","back","backR","right","frontR"],ANI8_IM={};
+const ANI8={"hippo":[268,247,34,0.6897,101,57],"rhino":[272,260,34,0.6951,102,65],"elephant":[261,264,34,0.9259,131,100],"gorilla":[221,286,20,0.4077,48,58],"bear":[186,195,27,0.6348,63,55,"bear2"],"polarbear":[217,232,27,0.5736,63,61],"hyena":[282,254,22,0.3846,56,39,"hyena2"],"tiger":[207,221,27,0.5137,57,51,"tiger2"],"leopard":[231,245,27,0.4018,50,41],"lion":[200,217,27,0.543,58,55,"lion2"],"croc":[318,231,10,0.5752,101,40],"nile":[318,231,10,0.6209,109,43,"croc"],"caiman":[318,231,10,0.3987,70,28,"croc"],"python":[209,169,6,0.3846,43,33],"boa":[227,169,6,0.3641,45,30],"cobra":[189,188,6,0.3651,37,35],"wolf":[280,272,27,0.4115,63,42]},ANI8_ROW=["front","frontL","left","backL","back","backR","right","frontR"],ANI8_IM={};
 ZOO_KEYS.forEach(k=>{const M=ZOO_ANI[k],z=ZOO_SCALE[k]||1,A=ANI8[k];M.aw=M[2];M.ah=M[3];M[2]=A?A[4]:M[2]*z;M[3]=A?A[5]:M[3]*z;});
 /* 공격 그림: [칸 너비, 칸 높이, 뒷발 자리, 배율] */
-const ANI8A={"tiger":[432,230,24,.4366],"lion":[416,257,48,.4453],"bear":[383,267,4,.5205]},ANI8A_IM={};
+const ANI8A={"tiger":[432,230,24,.4366],"lion":[416,257,48,.4453],"bear":[383,267,4,.5205],"hyena":[368,217,35,.3654]},ANI8A_IM={};
 function ani8Atk(k){if(!ANI8A[k])return null;let i=ANI8A_IM[k];if(!i){i=ANI8A_IM[k]=new Image();i.src="assets/ani8a-"+k+"-v1.webp";}return i.complete&&i.naturalWidth?i:null;}
 function ani8Im(k){let i=ANI8_IM[k];if(!i){i=ANI8_IM[k]=new Image();i.src="assets/ani8-"+(ANI8[k][6]||k)+"-v1.webp";}return i.complete&&i.naturalWidth?i:null;}
 const ZOO_WET={seal:1,otter:1,hippo:1,duck:1,swan:1,dolphin:1,shark:1,pelican:1,croc:1,nile:1,caiman:1,beaver:1,goose:1,polarbear:1},ZOO_SEA={dolphin:1,shark:1,swan:1,duck:1};
@@ -25245,7 +25245,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p106";
+const BUILD="20261227-p107";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
