@@ -4530,6 +4530,7 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
   palm:[[162,95],[161,97],[80,97],[81,97],[78,95]]},
  michael:{src:"assets/michael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v1.png"}, /* 천사 */
  gabriel:{src:"assets/gabriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v1.png"},
+ raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/raphael-front-v1.png"},
  beelzebub:{src:"assets/beelzebub-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v2.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
@@ -14488,7 +14489,8 @@ const KARMA_MAX=100,KARMA={bad:{
    남은 일: 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
 const MICHAEL={id:"michael",name:"미카엘",w:1,lv:0,d:{no:201,key:"michael",name:"미카엘",greater:true,color:"#fff3c2",g:{color:"#fff3c2",power:5}}};
 const GABRIEL={id:"gabriel",name:"가브리엘",w:1,lv:0,d:{no:202,key:"gabriel",name:"가브리엘",greater:true,color:"#ffe08a",g:{color:"#ffe08a",power:5}}};
-const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL을 넣는다 */
+const RAPHAEL={id:"raphael",name:"라파엘",w:1,lv:0,d:{no:203,key:"raphael",name:"라파엘",greater:true,color:"#8fe3a8",g:{color:"#8fe3a8",power:5}}};
+const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL을 넣는다 */
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
 const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
