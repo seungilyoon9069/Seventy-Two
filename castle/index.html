@@ -1045,9 +1045,12 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .hs{border:4px solid transparent!important;border-image:var(--luxp) 4!important;border-radius:0!important;background:var(--lac) padding-box!important;box-shadow:none!important}
 .hs em{border-radius:0;color:var(--g1);font-weight:normal}.hs u{right:0;bottom:-1px;color:var(--g1)}.hsPlus{color:var(--g3)}.hsKey{color:var(--sub);left:0;top:-2px;font-weight:normal}.itPic{width:28px;height:28px}
 .hs.empty{opacity:.8}.hs.low{animation:luxGlow .5s ease-in-out infinite alternate}
+.skA{background-image:url(assets/atk-icons-v1.png);background-size:calc(var(--z)*2) var(--z)}#btnKick{display:none}#btns.hasFoot #btnKick{display:block}
 @media(pointer:coarse){#btns{width:220px;height:210px}
  #btnAtk{right:0;bottom:0;width:72px;height:72px;--up:9px;--nb:6px}#btnAtk .ski{--z:45px}#btnAtk .skNm{font-size:12px}
  #btnAct{right:78px;bottom:0;width:54px;height:54px;--nb:3px}#btnDash{right:139px;bottom:-1px;width:48px;height:48px;--nb:2px}
+ #btnKick{right:76px;bottom:0;width:62px;height:62px;--up:8px;--nb:4px}#btnKick .ski{--z:38px!important}#btnKick .skNm{font-size:12px}
+ #btns.hasFoot #btnAct{right:139px;width:50px;height:50px}#btns.hasFoot #btnDash{right:168px;bottom:52px}
  #btnForm{right:0;bottom:81px;width:56px;height:56px;--nb:3px}#btnForm .ski{--z:34px}
  #btnSkill{right:57px;bottom:64px;width:52px;height:52px}#btnSkill2{right:114px;bottom:57px;width:52px;height:52px}
  #btnSkill3{right:57px;bottom:128px;width:52px;height:52px}#btnSkill4{right:112px;bottom:120px;width:52px;height:52px}#btnSkill5{right:0;bottom:146px;width:52px;height:52px}
@@ -1169,7 +1172,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>공격</b> 클릭/J · <b>스킬</b> Q W E R · <b>악마 현현</b> T · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I</div>
+  <div id="keyHint"><b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · <b>스킬</b> Q W E R · <b>악마 현현</b> T · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I</div>
   <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (Q)"><span class="key">Q</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (W)"><span class="key">W</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (E)"><span class="key">E</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i><span class="skCd"></span></button>
@@ -1212,7 +1215,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <button class="tbtn" id="btnForm"><i class="ski" style="--k:35"></i><em class="skNm">악마 현현</em></button>
     <button class="tbtn" id="btnAct"><i class="ski" style="--k:36"></i><em class="skNm">상호작용</em></button>
     <button class="tbtn" id="btnSkill"><span class="skName">스킬1</span><span class="skCd"></span></button>
-    <button class="tbtn" id="btnAtk"><i class="ski" style="--k:32"></i><em class="skNm">공격</em></button>
+    <button class="tbtn" id="btnAtk"><i class="ski skA" style="--k:0"></i><em class="skNm">주먹</em></button>
+    <button class="tbtn" id="btnKick"><i class="ski skA" style="--k:1"></i><em class="skNm">발</em></button>
     <button class="tbtn" id="btnSkill2"><span class="skName">스킬2</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill3"><span class="skName">스킬3</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill4"><span class="skName">스킬4</span><span class="skCd"></span></button>
@@ -1259,7 +1263,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="btnChangelogTitle" style="background:#2a2119;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px;min-height:48px">📝 변경 내역</button><button id="installBtn" style="background:#2a2119;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px">📱 홈 화면에 추가하기</button></div>
   <div id="installNote" style="font-size:12px;color:#cbbda3;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
-    <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>공격</b> J · 클릭 · 공격 버튼 (3연타 콤보)<br>
+    <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>주먹</b> J · 클릭 · 주먹 버튼 (3연타 콤보) &nbsp; <b>발</b> A · 휠 클릭 · 발 버튼 (한강희)<br>
     <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 정신지배 · E 은신 · R 검은 불꽃 난사 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 3명까지)<br>
     <b>⚖ 악업·선행</b> — 죽이거나 부수면 <b>악업</b>, 사람들을 도우면 <b>선행</b>이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온다. 메뉴 <b>⚖ 악업·선행</b>에서 종류를 볼 수 있다.<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
@@ -3518,6 +3522,7 @@ function sirenLevel(){ /* [크기 0~1, 왼쪽 -1 ~ 오른쪽 1] */
  if(inside)v*=.4;if(performance.now()<sirenBurst&&v<.45){v=.45;}
  return[v,pan,inside];}
 function sirenTick(quiet){
+ if((quiet||!soundOn)&&thNow){thNow.g.gain.setTargetAtTime(0,AC.currentTime,.05);thNow.q.stop(AC.currentTime+.4);thNow=null;} /* 멈추거나 소리를 끄면 천둥도 그친다 */
  const [v,pan,inside]=quiet||!soundOn?[0,0,false]:sirenLevel(),now=performance.now();
  if(v>.01&&!siren)sirenOn();if(!siren)return;
  const T=AC.currentTime;siren.g.gain.setTargetAtTime(v*.12,T,quiet?.04:.14);siren.lp.frequency.setTargetAtTime(inside?620:2300,T,.12);if(siren.pan)siren.pan.pan.setTargetAtTime(pan,T,.12);
@@ -4297,7 +4302,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));CHAR_SHEETS[7].tall=1.17;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));CHAR_SHEETS[7].tall=1.17;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k;set[k]._prio=true;}));
 /* 기본 액세서리 분리: 사각형으로 덮지 않는다. 액세서리 픽셀만 골라 마스킹하고
@@ -5039,7 +5044,7 @@ function drawMoonMotes(c,x,y){
 function zapLine(c,x0,y0,x1,y1,u,col){
  const n=Math.max(1,Math.round(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))/u));
  for(let i=0;i<=n;i++)px(c,Math.round((x0+(x1-x0)*i/n)/u)*u,Math.round((y0+(y1-y0)*i/n)/u)*u,u,u,col);}
-function drawZap(c,x,y,front,boost){
+function drawZap(c,x,y,front,boost){thunderReady();
  const u=BLOCK*.72,a0=c.globalAlpha,g0=c.globalCompositeOperation;
  if(!front){const g=moonGlow(),W=g.width*BLOCK;c.save();c.imageSmoothingEnabled=false;c.globalCompositeOperation="lighter";
   c.globalAlpha=a0*(.34+.12*hash2(Math.floor(timeNow*11),5));c.drawImage(g,snapB(x)-W*.65,snapB(y)+2-W*.17,W*1.3,W*.34);c.restore();}
@@ -5058,11 +5063,20 @@ function drawZap(c,x,y,front,boost){
  }
  c.globalAlpha=a0;c.globalCompositeOperation=g0;}
 /* 레미엘이 스킬을 쓸 때마다 remielThunder(맞는 곳 x, y)를 부른다. 화면이 번개로 번쩍이고 그 자리에 벼락이 떨어진다.
-   눈이 아프지 않게 번쩍임은 두 번, 0.7초에 한 번까지만. 천둥소리는 사용자가 듣고 정한 뒤에 넣는다 */
+   눈이 아프지 않게 번쩍임은 두 번, 0.7초에 한 번까지만 */
+/* 천둥소리: 진짜 천둥 녹음(CC0, freesound 347853 "thunder crack" by cognito perceptu)을 자른 것. 겹치면 앞 소리를 줄인다 */
+let thBuf=null,thLoad=0,thNow=null;
+function thunderReady(){ /* 레미엘이 나타나면 미리 읽어 둔다 */
+ if(thBuf||thLoad>performance.now())return;thLoad=performance.now()+15000;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();fetch("assets/thunder-v1.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n))).then(b=>{thBuf=b;}).catch(()=>{});}catch(e){}}
+function sThunder(){
+ if(!soundOn)return;thunderReady();if(!thBuf)return;
+ try{if(AC.state==="suspended")AC.resume();const T=AC.currentTime;if(thNow){thNow.g.gain.setTargetAtTime(0,T,.12);thNow.q.stop(T+.7);}
+  const q=AC.createBufferSource(),g=AC.createGain();q.buffer=thBuf;g.gain.value=.5;q.connect(g);g.connect(AC.destination);q.start();thNow={q,g};q.onended=()=>{if(thNow&&thNow.q===q)thNow=null;};}catch(e){}}
 let boltFx=null;
 function remielThunder(x,y){
  if(boltFx&&timeNow>=boltFx.t0&&timeNow-boltFx.t0<.7)return false;
- boltFx={x,y,t0:timeNow,s:Math.floor(timeNow*97)%9973};shake=Math.max(shake,6);
+ boltFx={x,y,t0:timeNow,s:Math.floor(timeNow*97)%9973};shake=Math.max(shake,6);sThunder();
  burst(x,y-12,"#9fe8ff",26,260);rings.push({x,y,r:12,max:110,t:0,col:"#8be4ff"});return true;}
 function drawBoltFx(){
  if(!boltFx)return;const t=timeNow-boltFx.t0;if(t<0||t>.75){boltFx=null;return;}
@@ -6066,21 +6080,27 @@ const ATK_PHASES=[{wind:.040,strike:.040,rec:.130,fwd:1,reach:27},
                   {wind:.050,strike:.045,rec:.140,fwd:3,reach:32},
                   {wind:.080,strike:.060,rec:.190,fwd:5,reach:34}];
 const ATK_DUR=0.27;
-/* 한강희(8번)는 주먹 대신 발로 찬다. seq: [그림 번호, 끝나는 때(초), 떠 있는 높이]. 중간을 잇지 않고 툭툭 끊어 친다 */
+/* 한강희(8번)는 주먹과 발을 따로 쓴다 (전용 그림). hf: 닿는 그림, hx: 닿는 자리. seq: [그림 번호, 끝나는 때(초), 떠 있는 높이]. 중간을 잇지 않고 툭툭 끊어 친다 */
 const KICK_PHASES=[{wind:.09,strike:.09,rec:.13,seq:[[0,.045],[1,.09],[3,.21],[4,.31]]},
                    {wind:.06,strike:.09,rec:.13,seq:[[1,.06],[3,.18],[4,.28]]},
                    {wind:.13,strike:.10,rec:.19,seq:[[0,.05],[5,.13],[3,.27,20],[6,.34],[7,.42]]}];
-const isKicker=()=>selChar===7,atkP=()=>(isKicker()?KICK_PHASES:ATK_PHASES)[player.combo]||(isKicker()?KICK_PHASES:ATK_PHASES)[0];
-function kickNow(set,attackT,face){ /* 지금 보일 발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
- const im=set.kick;if(!im)return null;if(im._ensure)im._ensure();
+const FIST_PHASES=[{wind:.07,strike:.08,rec:.13,hf:3,hx:49,seq:[[1,.045],[2,.075],[3,.18],[6,.28]]},
+                   {wind:.05,strike:.08,rec:.13,hf:4,hx:41,seq:[[1,.05],[4,.17],[6,.26]]},
+                   {wind:.11,strike:.10,rec:.19,hf:5,hx:46,seq:[[0,.06],[1,.11],[5,.27],[6,.34],[7,.40]]}];
+const canKick=()=>selChar===7&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
+const atkSet=()=>isKicker()?KICK_PHASES:canKick()?FIST_PHASES:ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
+function kickNow(set,attackT,face){ /* 지금 보일 주먹·발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
+ if(!set.kick)return null;[set.kick,set.punch].forEach(m=>{if(m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
+ const foot=isKicker(),im=foot?set.kick:set.punch;
  if(!(attackT>0)||!im._ready||!im._comp||!im._comp.width)return null;
- const P=atkP(),t=(player.atkDur||.3)-attackT,q=P.seq.find(q=>t<q[1])||P.seq[P.seq.length-1],c=Math.cos(face);
+ const P=atkP();if(!P.seq)return null;const t=(player.atkDur||.3)-attackT,q=P.seq.find(q=>t<q[1])||P.seq[P.seq.length-1],c=Math.cos(face);
  if(Math.abs(c)>.2)player._kickS=c<0?-1:1;
- return{im,frame:q[0],lift:q[2]||0,s:player._kickS||1,hit:q[0]===3?t-P.wind:-1};}
+ return{im,frame:q[0],lift:q[2]||0,s:player._kickS||1,fist:!foot,hx:P.hx||49,hit:q[0]===(P.hf||3)?t-P.wind:-1};}
 function drawKickHit(c,K,k){ /* 발끝에 튀는 네모 별과 짧은 잔상 */
- if(K.hit<0||K.hit>.075)return;const w=BLOCK*1.5,x=K.s*49*k,y=-61*k;
+ if(K.hit<0||K.hit>.075)return;const w=BLOCK*1.5,x=K.s*K.hx*k,y=-61*k;
  [[0,0],[2,0],[-2,0],[0,2],[0,-2],[3,-3],[3,3],[-3,-3]].forEach((q,i)=>px(c,x+q[0]*w-w/2,y+q[1]*w-w/2,w,w,i&1?"#ffe58a":"#ffffff"));
- for(let i=0;i<4;i++)px(c,K.s*(14+i*8)*k,-34*k-i*3*k,w*2,w,"rgba(255,255,255,"+(.25+i*.14)+")");}
+ if(K.fist)for(let i=0;i<3;i++)px(c,K.s*(K.hx-26+i*7)*k,(-70+i%2*20)*k,w*2,w,"rgba(255,255,255,"+(.3+i*.15)+")");
+ else for(let i=0;i<4;i++)px(c,K.s*(14+i*8)*k,-34*k-i*3*k,w*2,w,"rgba(255,255,255,"+(.25+i*.14)+")");}
 let hitstopT=0,hitstopDelay=0;
 function atkPhase(pr,combo){
  const P=ATK_PHASES[combo]||ATK_PHASES[0],dur=P.wind+P.strike+P.rec,t=pr*dur;
@@ -12613,12 +12633,13 @@ function explodeShell(p){
 
 /* 공격 */
 let atkCool=0,skillCool=0;
-function playerAttack(){
+function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
  if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;else{standUp();return;}}
  const _aim=aimTarget();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
  player.combo=(player.comboT>0?(player.combo+1)%3:0);player.comboT=0.9;
+ player.atkKind=kind==="foot"&&canKick()?"foot":"fist";
  const _P=atkP(),kick=isKicker();
  player.atkDur=_P.wind+_P.strike+_P.rec;
  atkCool=player.atkDur-0.03; /* 회수 끝 무렵 다음 타 연결 */
@@ -18231,7 +18252,7 @@ function skFace(b,ty,nm,full){
  discFit(b,DISC_OF[ty]||"base",full);}
 const actPic=s=>/말|대화|부탁|조사/.test(s)?"talk":/차 |경찰차|슈퍼카|택시|버스|탱크|운전/.test(s)?"car":/먹|마시|자판기|식당|팝콘/.test(s)?"food":/거래|계약|퀘스트/.test(s)?"pledge":/문|들어|나가|내려|엘리베이터|상영관|집|옥상/.test(s)?"door":"hand";
 function actFace(b,s){skFace(b,s==="상호작용"?"hand":actPic(s),s,b.classList.contains("ready"));}
-function discAll(){discFit($("btnAtk"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
+function discAll(){$("btns").classList.toggle("hasFoot",canKick());discFit($("btnAtk"),"atk");discFit($("btnKick"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
 function updateSkillUI(force){
  discAll();
  const d=followers.length?followers[0].d:null;
@@ -18360,8 +18381,8 @@ function updateHUD(){
    ?(isTouch()?"<b>운전</b> 왼쪽 스틱 하나로 운전 — 민 방향으로 가고 놓으면 멈춤 · <b>내리기</b> 차에서 내리기 버튼"
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
-   ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>공격</b> 공격 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>공격</b> 클릭/J · <b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
+   ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>주먹</b> 주먹 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
+   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · "+(canKick()?"<b>발</b> 휠 클릭/A · ":"")+"<b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -18434,6 +18455,7 @@ addEventListener("keydown",e=>{
  if(player.inCar&&player.inCar.kind==="tank"&&(k===" "||k==="f"||k==="j"||k==="z")){
    if(!e.repeat)fireTank();e.preventDefault();return;}
  if(k==="j"||k==="z")playerAttack();
+ if(k==="a"||k==="x")playerAttack("foot");
  if(e.repeat)return;
  const skSlot=player.inCar?0:SKILL_KEYS[k]||0;
  if(skSlot){ /* 누른 동안 마우스 자리에 실제 동그라미, 놓으면 그 자리에 사용 */
@@ -18553,11 +18575,13 @@ function onCanvasDown(e){
      player.inCar.turret=Math.atan2(w.y-player.inCar.y,w.x-player.inCar.x);
      fireTank();}
    return;}
- if(e.pointerType==="mouse"&&e.button!==0){e.preventDefault();return;} /* 가운데 버튼은 아무것도 하지 않는다 */
+ const foot=e.pointerType==="mouse"&&e.button===1; /* 휠 클릭 = 발차기 */
+ if(e.pointerType==="mouse"&&e.button!==0&&!(foot&&canKick())){e.preventDefault();return;}
+ if(foot)e.preventDefault();
  const wx=cam.x+(e.clientX-VW/2)/ZOOM,wy=cam.y+(e.clientY-VH/2)/ZOOM;
  /* 대상 위 말풍선(모바일에서는 대상 자체도)을 누르면 상호작용 — 공격으로 새지 않는다 */
  const bub=window._bubble;
- if(bub&&window._inter&&!arresting){
+ if(bub&&window._inter&&!arresting&&!foot){
    const inBubble=wx>bub.x-16&&wx<bub.x+bub.w+16&&wy>bub.y-16&&wy<bub.y+bub.h+16;
    const onTarget=isTouch()&&Math.hypot(wx-bub.tx,wy-(bub.ty-24))<52;
    if(inBubble||onTarget){window._inter.fn();return;}
@@ -18565,7 +18589,7 @@ function onCanvasDown(e){
  clickGo=null; /* 공격하면 걸음을 멈춘다 */
  /* 클릭한 쪽(마우스 커서)을 바라보며 공격 */
  if(!player.inCar&&Math.hypot(player.vx,player.vy)<35)player.face=Math.atan2(wy-player.y,wx-player.x);
- playerAttack();
+ playerAttack(foot?"foot":"fist");
 }
 $("prompt").addEventListener("click",()=>{if(window._inter&&!arresting)window._inter.fn();});
 /* 가상 스틱 (플로팅): 왼쪽 아래 영역 어디를 눌러도 그 자리가 중심이 된다.
@@ -18609,7 +18633,7 @@ function bindBtn(id,down,up){const b=$(id);
  new MutationObserver(()=>{const on=el.style.display!=="none"&&el.style.display!=="";if(on&&!was){at=performance.now();own=false;}was=on;}).observe(el,{attributes:true,attributeFilter:["style"]});
  addEventListener("pointerdown",e=>{own=el.contains(e.target)&&performance.now()-at>700;},true);
  el.addEventListener("click",e=>{if(e.isTrusted&&e.detail>0&&!own){e.preventDefault();e.stopPropagation();}},true);});
-bindBtn("btnAtk",()=>playerAttack());
+bindBtn("btnAtk",()=>playerAttack("fist"));bindBtn("btnKick",()=>playerAttack("foot"));
 /* ===== 스킬 취소: 조준하는 동안만 작은 ✕가 나온다. 거기에 손을 놓거나 ✕·Esc·오른쪽 클릭으로 취소 ===== */
 const aimXBtn=document.createElement("button");aimXBtn.type="button";aimXBtn.id="aimX";aimXBtn.textContent="✕";aimXBtn.setAttribute("aria-label","스킬 취소");document.body.appendChild(aimXBtn);
 let aimXFor=null;
@@ -18756,8 +18780,8 @@ $("btnCodex").onclick=toggleCodex;
 $("codexClose").onclick=toggleCodex;$("codexClose2").onclick=toggleCodex;
 $("btnSound").onclick=()=>{soundOn=!soundOn;$("btnSound").lastElementChild.textContent=soundOn?"소리":"무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
- ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>공격</b> 공격 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>공격</b> 클릭/J (커서 방향) · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>주먹</b> 주먹 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
+ :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -23639,7 +23663,7 @@ if(isTouch()){ /* 타이틀 도움말도 터치 버튼 안내로 */
  helpEl.innerHTML=helpEl.innerHTML
   .replace("<b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱","<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱")
   .replace("<b>달리기</b> Space · Shift","<b>달리기</b> 달리기 버튼")
-  .replace("<b>공격</b> J · 클릭 · 공격 버튼","<b>공격</b> 공격 버튼 (가까운 적 자동 조준)")
+  .replace("<b>발</b> A · 휠 클릭 · 발 버튼","<b>발</b> 발 버튼").replace("<b>주먹</b> J · 클릭 · 주먹 버튼","<b>주먹</b> 주먹 버튼 (가까운 적 자동 조준)")
   .replace("<b>악마 스킬1</b> F (또는 우클릭)","<b>악마 스킬1</b> 스킬 버튼")
   .replace("<b>악마 스킬2</b> G","<b>악마 스킬2</b> 아래쪽 스킬2 버튼")
   .replace("<b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향","<b>조준</b> 가까운 적 자동 조준")
@@ -23792,7 +23816,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p87";
+const BUILD="20261227-p88";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
