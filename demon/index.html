@@ -4366,8 +4366,10 @@ const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:
  satan:{src:"assets/satan-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:2,front:"assets/satan-front-v2.png"},
  mammon:{src:"assets/mammon-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:3,front:"assets/mammon-front-v2.png"},
  leviathan:{src:"assets/leviathan-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:11,flame:4,front:"assets/leviathan-front-v2.png"},
- belphegor:{src:"assets/belphegor-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:5,front:"assets/belphegor-front-v2.png"}};
-["beelzebub","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
+ belphegor:{src:"assets/belphegor-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:5,front:"assets/belphegor-front-v2.png"},
+ mephisto:{src:"assets/mephisto-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:6,front:"assets/mephisto-front-v2.png",
+  palm:[[162,95],[161,97],[80,97],[81,97],[78,95]]}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
+["beelzebub"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
 for(let i=1;i<=72;i++)if(!DM_OLD.includes(i))GREAT_ART[i]={src:"assets/dm-"+i+"-v1.png",cw:122,ch:122,blocks:61};
@@ -4569,7 +4571,7 @@ function greatSprite(d,blocksH,dirs){
        if(fy<H2){const q=(fy*W2+isx)*4,fl=k=>A.flame===2?src[k]>175&&src[k+1]>50&&src[k+2]<src[k+1]*.8:src[k+2]>src[k+1]*1.7&&src[k+2]>70;if(src[q+3]&&fl(q)&&(!src[so+3]||fl(so)))so=q;}}
      if(!src[so+3])continue;
      const farWing=opp&&au>0.42&&v<0.72?0.94:1;
-     const dim=(farLeg&&A.flame!==5?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
+     const dim=(farLeg&&A.flame<5?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
      dd[o]=src[so]*dim;dd[o+1]=src[so+1]*dim;dd[o+2]=src[so+2]*dim;dd[o+3]=src[so+3];}
    cc.putImageData(img,0,0);return cv2;};
   const made={walk:[],idle:[],atk:[]};
@@ -4580,7 +4582,7 @@ function greatSprite(d,blocksH,dirs){
 }
 /* 발밑에서 타오르는 불길: 루시퍼는 보라, 사탄은 붉은 불.
    세로줄마다 높이가 따로 출렁여 혀처럼 갈라지고, 밑동은 밝고 끝은 어둡다. 뒤쪽 불은 크게, 앞쪽 불은 발이 보이게 낮게 탄다 */
-const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"],mammon:["#fffbd0","#ffe873","#ffcb2e","#e79a12","#a86408","#5f3606"]};
+const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"],mammon:["#fffbd0","#ffe873","#ffcb2e","#e79a12","#a86408","#5f3606"],mephisto:["#ffe6ff","#ffa6f2","#de50e2","#9c2cd0","#5a1690","#2a0a48"]};
 /* 마몬이 걸으면 코트에서 금화가 흘러 바닥에 통통 튀고, 지나온 길에 남아 반짝이다 사라진다.
    좌표가 세계 기준이라 마몬이 지나가도 금화는 제자리에 남는다. 저장되지 않게 WeakMap에 둔다 */
 /* 레비아탄: 발밑에 물이 고여 파문이 퍼지고, 뒤로 물결이 출렁이며 물방울이 떠올라 톡 터진다. 싸울 때는 파도가 솟는다 */
@@ -4682,6 +4684,46 @@ function drawSwampFoot(c,x,y,span,front,boost){
  for(let i=0;i<(front?4:4);i++){const v=t*(.42+hash2(i,127)*.25)*(big?2:1)+hash2(i,front?131:137),p=v%1,s=Math.floor(v)*7+i+(front?300:0),d=hash2(s,139)*2-1;
   mudBubble(c,x+(front?Math.sign(d||1)*(.35+Math.abs(d)*.55):d*.9)*span,y+(front?6:0)+hash2(s,149)*2,p,4+hash2(s,151)*4,a0);}
  c.globalAlpha=a0;}
+/* 메피스토펠레스의 손바닥 불꽃: 그림에서 떼어 내 매 순간 새로 그린다. 밑은 희고 끝은 짙은 보라, 끝이 갈라져 일렁인다 */
+function drawPalmFire(c,x,y,boost){
+ const u=BLOCK*.5,t=Math.floor(timeNow*16)/16,a0=c.globalAlpha,X0=Math.round(x/u)*u,Y0=Math.round(y/u)*u;
+ const H=(23+Math.sin(t*7.3)*2.5+Math.sin(t*17)*1.5)*boost,W=6.6*Math.sqrt(boost),n=Math.round(H/u);
+ c.globalAlpha=a0*(.17+Math.sin(t*11)*.04);pxEllipse(c,x,y-H*.38,W*2.3,H*.75,"#8b3dff",2);
+ c.globalAlpha=a0*(.24+Math.sin(t*9)*.05);pxEllipse(c,x,y-H*.3,W*1.5,H*.5,"#a86bff",2);c.globalAlpha=a0;
+ const prof=v=>v<.22?.62+v*1.73:Math.pow((1-v)/.78,.8); /* 물방울꼴 */
+ for(const[top,wide,col]of[[1,1,"#4a14b8"],[.86,.78,"#7b2ff7"],[.64,.56,"#ab78ff"],[.4,.36,"#f1e6ff"]])for(let j=0;j<n*top;j++){
+  const v=j/(n*top),sway=(Math.sin(t*6.1-v*4)*2.6+Math.sin(t*10.7-v*7)*1.1)*(j/n)*1.35;
+  const w=W*wide*prof(v)*(1+.16*Math.sin(t*13+j*.8)),L=Math.round((sway-w)/u),R=Math.round((sway+w)/u);
+  if(R<=L)continue;c.fillStyle=col;c.fillRect(X0+L*u,Y0-(j+1)*u,(R-L)*u,u+.05);}
+ /* 옆으로 갈라지는 작은 혀 두 갈래 */
+ for(const s of[-1,1]){const p=(t*1.5+(s>0?.5:0))%1,h=Math.round(H*.34*Math.sin(p*Math.PI)/u);for(let j=0;j<h;j++){const v=j/h;c.fillStyle=v<.5?"#7b2ff7":"#4a14b8";c.fillRect(X0+Math.round((s*(W*.75+v*2.2+p*1.2))/u)*u,Y0-Math.round(H*(.22+p*.3)/u)*u-j*u,u*(v<.5?2:1),u+.05);}}
+ /* 떨어져 나와 떠오르는 불씨 */
+ for(let i=0;i<5;i++){const v=t*(.8+hash2(i,161)*.5)+hash2(i,163),p=v%1,s=Math.floor(v)*5+i,ex=x+(hash2(s,167)*2-1)*5+Math.sin(p*7+i*2)*3,ey=y-H*.7-p*18*boost,w=p<.4?3:p<.75?2:1;
+  c.globalAlpha=a0*(1-p*.6);c.fillStyle=p<.35?"#cfa8ff":p<.7?"#8b3dff":"#4a14b8";c.fillRect(Math.round(ex/u)*u,Math.round(ey/u)*u,w*u,w*u);}
+ c.globalAlpha=a0;}
+/* 메피스토펠레스가 걸으면 계약서가 팔랑팔랑 떨어져 바닥에 눕고, 보랏빛 불에 타서 사라진다. 자리는 세계 좌표 */
+const PAPER_PIX=[["PPPPPPP","PTTTTTP","PPPPPPP","PTTTTPP","PPPPPPP","PTTTPPP","PPPPPRP","PPPPPPP"],["..PPPPP",".PTTTP.",".PPPPP.","PTTPP..","PPPRP.."],["PPPPPPPP","SSSSSSSS"],[".PPPPPPPP","PTTTTTTPP","PPTTTPPRP","PPPPPPPP."]];
+const PAPER_COL={P:"#f3e6c4",T:"#9a8460",R:"#c0203a",S:"#b9a47a"},_paperTrail=new WeakMap(),PAPER_LIFE=2.9;
+function drawPaperTrail(c,x,y,ent,moving,run){
+ if(!ent||(!x&&!y))return; /* 메뉴 속 초상 */
+ let T=_paperTrail.get(ent);if(!T)_paperTrail.set(ent,T={x,y,d:0,n:0,L:[]});
+ const mv=Math.hypot(x-T.x,y-T.y);
+ if(mv>140){T.L.length=0;T.d=0;}
+ else if(moving&&run&&mv>0){const ux=(x-T.x)/mv,uy=(y-T.y)/mv;T.d+=mv;
+  while(T.d>24){T.d-=24;const s=T.n++,k=hash2(s,173)*2-1;T.L.push({t:timeNow,s,x:x-ux*20-uy*k*22,y:y+2-uy*10+ux*k*10,h:38+hash2(s,179)*22});}
+  if(T.L.length>26)T.L.splice(0,T.L.length-26);}
+ T.x=x;T.y=y;T.L=T.L.filter(o=>timeNow>=o.t&&timeNow-o.t<PAPER_LIFE);
+ const u=BLOCK*.6,a0=c.globalAlpha;
+ for(const o of T.L){const a=timeNow-o.t,fall=1.15,f=Math.min(1,a/fall),burn=Math.max(0,(a-2.05)/(PAPER_LIFE-2.05));
+  const sw=Math.sin(a*6.5+o.s*2)*(1-f)*11,z=o.h*(1-f)*(1+.08*Math.sin(a*13)),k=f>=1?3:[0,1,2,1][Math.floor(a*7+o.s)%4],m=PAPER_PIX[k];
+  c.globalAlpha=a0*.28*f*(1-burn);pxEllipse(c,o.x+sw,o.y+1,6,2,"#120a18",2);c.globalAlpha=a0;
+  const X=Math.round((o.x+sw-m[0].length*u/2)/u)*u,Y=Math.round((o.y-z-m.length*u)/u)*u,flip=(o.s&1)&&k!==3;
+  for(let j=0;j<m.length;j++)for(let i=0;i<m[j].length;i++){const h=m[j][flip?m[j].length-1-i:i];if(h===".")continue;
+   const g=burn>0?hash2(o.s*13+i,j+3)*.55+i/m[j].length*.45-burn*1.15:1; /* 한쪽부터 타 들어간다 */
+   if(g<0)continue;c.fillStyle=g<.1?"#ff9df0":g<.2?"#5a1a4e":PAPER_COL[h];c.fillRect(X+i*u,Y+j*u,u+.05,u+.05);}
+  if(burn>0){const e=Math.sin(Math.min(1,burn*1.1)*Math.PI);for(let i=-2;i<=3;i++){const H=Math.round((4+9*hash2(i+3,Math.floor(timeNow*12)+o.s))*Math.max(0,e)/u);if(H<1)continue;
+    c.fillStyle="#7a1fae";c.fillRect(X+(i+3)*u*1.3,o.y-H*u,u*1.35,H*u);c.fillStyle="#e35cf0";c.fillRect(X+(i+3)*u*1.3,o.y-Math.ceil(H*.6)*u,u*1.35,Math.ceil(H*.6)*u);}}}
+ c.globalAlpha=a0;}
 /* 동전 도트: 정면·비스듬·옆날·바닥에 누운 모습 (D 테두리, Y 금, L 빛, S 새김) */
 const COIN_PIX=[["..DDDD..",".DLLYYD.","DLYSSYYD","DLYSYYYD","DYYYSYYD","DYYSSYSD",".DYYYSD.","..DDDD.."],
  ["..DD..",".DLYD.","DLYSYD","DLSYYD","DYYSYD","DYSYSD",".DYSD.","..DD.."],[".D.","DLD","DLD","DYD","DYD","DYD","DSD",".D."],
@@ -4780,6 +4822,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
     다른 악마는 이동 중엔 크게, 정지 중엔 숨쉬듯 작게 */
  const bobB=isLuc?0:Math.round(Math.sin(walk||0)*(moving?1.7:0.9))-2;
  const drawW=spr.w*B,drawH=spr.h*B,visH=(spr.bodyH||spr.h)*B;
+ if(d.key==="mephisto"&&d.greater&&c===ctx)drawPaperTrail(c,x,y,ent,moving,c.globalAlpha>.9);
  if(fswp&&c===ctx)drawSwampTrail(c,x,y,ent,moving,c.globalAlpha>.9);
  if(d.key==="mammon"&&c===ctx)drawCoinTrail(c,x,y,ent,moving,c.globalAlpha>.9);
  /* 바닥 그림자: 빛은 좌상단이라 우하단으로 길게, 코어는 진하게.
@@ -4804,7 +4847,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const lunge=atkT>0?Math.sin(clamp(1-atkT/0.45,0,1)*Math.PI)*(isLuc?7:10):0;
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
- const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:1);
+ const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:d.key==="mephisto"?.62:1);
  const wake=fsea&&c===ctx?seaWakeStep(x,y,ent,moving,c.globalAlpha>.9):null,wakeFront=moving&&face!==undefined&&Math.sin(face)<-.3; /* 위로 갈 땐 물살이 몸 앞쪽에 보인다 */
  if(wake&&!wakeFront)drawSeaWake(c,wake);
  if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,false,fbst);
@@ -4823,6 +4866,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
      c.drawImage(frame,0,ry,spr.w,hh,
        offX+Math.round(lean*(1-v))*B,top+ry*B,drawW,hh*B);}}
  c.restore();
+ if(A&&A.palm&&A.palm[lucOct]){const P=A.palm[lucOct],pd=spr.pad||0;drawPalmFire(c,x+lx+offX+(P[0]+pd)*B,y+ly+top+(P[1]+pd)*B,atkT>0?1.7:1);}
  if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,true,fbst);
  if(fswp)drawSwampFoot(c,x+lx,y+ly,38,true,fbst);
  if(wake&&wakeFront)drawSeaWake(c,wake);
@@ -18147,6 +18191,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"메피스토펠레스 개편",items:["메피스토펠레스가 새 모습으로 바뀌었다. 검은 뿔과 붉은 날개, 긴 머리를 8방향으로 새로 그렸다.","손바닥 위에서 보라색 불꽃이 일렁인다. 싸울 때는 크게 타오른다.","걸으면 계약서가 팔랑팔랑 떨어져 보랏빛 불에 타서 사라진다."]},
  {date:"2026-12-27",title:"벨페고르 개편",items:["벨페고르가 새 모습으로 바뀌었다. 나무늘보 안대와 인형, 슬리퍼까지 8방향으로 새로 그렸다.","발밑에서 늪이 부글거린다. 걸으면 지나온 길이 늪으로 번졌다가 천천히 스며든다."]},
  {date:"2026-12-27",title:"레비아탄 개편",items:["레비아탄이 새 모습으로 바뀌었다. 지느러미 귀와 푸른 머리, 물결무늬 긴 코트를 8방향으로 새로 그렸다.","발밑에서 물결이 출렁이고 물방울이 떠오른다. 싸울 때는 파도가 솟는다.","레비아탄은 걷지 않고 물 위를 미끄러지듯 떠서 다닌다. 지나간 뒤로 작은 해일이 솟았다 가라앉는다."]},
  {date:"2026-12-27",title:"마몬 개편",items:["마몬이 새 모습으로 바뀌었다. 금화 머리 장식과 털 달린 붉은 금무늬 코트를 8방향으로 새로 그렸다.","발밑에서 금빛 불길이 타오르고 금화가 튀어 오른다.","마몬이 걸으면 금화가 뒤로 떨어져 통통 튀고, 지나온 길에 잠시 남아 반짝인다."]},
@@ -23375,7 +23420,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-86";
+const BUILD="20261227-87";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
