@@ -971,7 +971,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  --lux:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath fill='%23141110' d='M4 0h12v4h4v12h-4v4H4v-4H0V4h4z'/%3E%3Cpath fill='%23f6e3b4' d='M4 0h12v1H4zM0 4h5v1H0zM4 0h1v5H4zM15 4h5v1h-5z'/%3E%3Cpath fill='%23d2ab68' d='M0 5h1v11H0z'/%3E%3Cpath fill='%238a6534' d='M15 0h1v4h-1zM19 5h1v11h-1zM4 19h12v1H4zM0 15h5v1H0zM4 15h1v5H4zM15 15h5v1h-5zM15 15h1v5h-1z'/%3E%3Cpath fill='%23d2ab68' fill-opacity='.36' d='M7 3h6v1H7zM7 16h6v1H7zM3 7h1v6H3zM16 7h1v6h-1zM3 7h5v1H3zM7 3h1v5H7zM12 7h5v1h-5zM12 3h1v5h-1zM3 12h5v1H3zM7 12h1v5H7zM12 12h5v1h-5zM12 12h1v5h-1z'/%3E%3C/svg%3E");
  --luxp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23141110' d='M3 0h8v3h3v8h-3v3H3v-3H0V3h3z'/%3E%3Cpath fill='%23f6e3b4' d='M3 0h8v1H3zM0 3h4v1H0zM3 0h1v4H3zM10 3h4v1h-4z'/%3E%3Cpath fill='%23d2ab68' d='M0 4h1v7H0z'/%3E%3Cpath fill='%238a6534' d='M10 0h1v3h-1zM13 4h1v7h-1zM3 13h8v1H3zM0 10h4v1H0zM3 10h1v4H3zM10 10h4v1h-4zM10 10h1v4h-1z'/%3E%3C/svg%3E")}
 .ui,.ski{display:inline-block;flex:none;font-style:normal;image-rendering:pixelated;pointer-events:none;background-repeat:no-repeat}
-.ui{--z:16px;width:var(--z);height:var(--z);background-image:url(assets/ui-icons-v1.png);background-size:calc(var(--z)*25) var(--z);background-position:calc(var(--z)*var(--i)*-1) 0;vertical-align:middle}
+.ui{--z:16px;width:var(--z);height:var(--z);background-image:url(assets/ui-icons-v2.png);background-size:calc(var(--z)*27) var(--z);background-position:calc(var(--z)*var(--i)*-1) 0;vertical-align:middle}
 .ski{--z:26px;width:var(--z);height:var(--z);background-image:url(assets/skill-icons-v1.png);background-size:calc(var(--z)*40) var(--z);background-position:calc(var(--z)*var(--k)*-1) 0}
 #statBox,#infoBox{border:8px solid transparent!important;border-image:var(--lux) 8!important;background:var(--lac) padding-box!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));position:relative;color:var(--cr);text-shadow:1px 1px 0 rgba(0,0,0,.7)}
 #statBox::before,#infoBox::before{content:"";position:absolute;left:50%;top:-11px;width:7px;height:7px;margin-left:-3px;background:linear-gradient(135deg,#fff3cf,#d2ab68 60%,#8a6534);transform:rotate(45deg)}
@@ -981,7 +981,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #wanted{font-size:13px;letter-spacing:2px;color:#4b3f30;text-shadow:none;text-align:center;margin-bottom:2px}#wanted .on{color:#f0c96f}
 #statBox .bar{height:8px!important;margin:5px 66px 9px 19px!important;border:1px solid var(--g3)!important;background:#080605!important;box-shadow:none!important}
 #statBox .bar i{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(246,227,180,.8)}
-#statBox .bar::before{content:"";position:absolute;left:-20px;top:-5px;width:16px;height:16px;background:url(assets/ui-icons-v1.png) calc(var(--i)*-16px) 0/400px 16px no-repeat;image-rendering:pixelated}
+#statBox .bar::before{content:"";position:absolute;left:-20px;top:-5px;width:16px;height:16px;background:url(assets/ui-icons-v2.png) calc(var(--i)*-16px) 0/432px 16px no-repeat;image-rendering:pixelated}
 #statBox .bar span{inset:auto!important;left:100%!important;top:-5px!important;width:67px;height:16px;display:block!important;text-align:right!important;font-size:11px!important;line-height:16px!important;font-weight:normal!important;color:var(--cr);text-shadow:1px 1px 0 rgba(0,0,0,.7)!important;white-space:nowrap}
 #hpBar{--i:20}#mpBar{--i:21}#magiBar{--i:22}#kmBad{--i:23}#kmGood{--i:24}
 #hpFill{background:linear-gradient(#d9606c,#9c2438 55%,#611222)}#mpFill{background:linear-gradient(#86aee6,#3b63a8 55%,#1f3869)}#magiFill{background:linear-gradient(#a98be0,#5f3da3 55%,#341c66)}
@@ -1083,11 +1083,34 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #codex{background:repeating-linear-gradient(45deg,rgba(243,223,178,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(243,223,178,.035) 0 1px,transparent 1px 9px),rgba(12,10,9,.96)}
 #codexBreak{background:linear-gradient(#7d2236,#3c0a17)!important;color:var(--g1)!important;border:1px solid var(--g3)!important}#mapQ{border:1px solid var(--g2)}
 @media(min-width:761px) and (max-height:700px){#keyHint{right:268px!important;width:min(420px,60vw)!important}}
+
+/* 심야 서울 서킷 */
+#raceHud{display:none}#wrap.racing #raceHud{display:block}
+#wrap.racing :is(#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
+.rcBox{position:absolute;z-index:6;border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;color:var(--cr);pointer-events:none;top:calc(6px + env(safe-area-inset-top,0px))}
+#rcL{left:calc(7px + env(safe-area-inset-left,0px));padding:2px 8px 4px;line-height:1.25;font-size:14px;min-width:92px}
+#rcPos{color:var(--g1)}#rcPos b{font-size:34px;font-weight:normal;line-height:36px}#rcLap b{font-size:20px;font-weight:normal;color:var(--g1)}#rcTime,#rcSpd{color:var(--sub);font-size:13px}
+#rcR{right:calc(7px + env(safe-area-inset-right,0px));padding:2px}#rcMap{display:block;width:148px;height:83px;image-rendering:pixelated}
+#rcQuit{position:absolute;z-index:6;right:calc(7px + env(safe-area-inset-right,0px));top:calc(114px + env(safe-area-inset-top,0px));min-width:64px;height:36px;border:4px solid transparent;border-image:var(--luxp) 4;background:var(--lac) padding-box;color:var(--cr);font:12px Galmuri11,sans-serif}
+@media(min-width:761px) and (min-height:521px){#rcMap{width:192px;height:108px}#rcQuit{top:139px}}
+.raceMoney{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:8px 0;padding:8px 10px;border:1px solid var(--g3);background:rgba(0,0,0,.34);font-size:13px;color:var(--sub)}.raceMoney b{color:var(--g1);font-size:16px;font-weight:normal;flex-basis:100%}
+.rcRow{display:flex;gap:10px;padding:5px 8px;border-bottom:1px solid rgba(210,171,104,.22);font-size:13px}.rcRow b{width:20px;color:var(--g2)}.rcRow span{flex:1}.rcRow i{font-style:normal;color:var(--sub)}.rcRow.on{background:rgba(226,189,120,.18);color:var(--g1)}
+/* 로또 */
+.lb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:1px;border-radius:50%;font:bold 12px Galmuri11,sans-serif;font-style:normal;color:#1a120a;vertical-align:middle;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.25)}
+.lb.c0{background:#f2bf3a}.lb.c1{background:#5b93dd;color:#fff}.lb.c2{background:#d9525c;color:#fff}.lb.c3{background:#8d8f98;color:#fff}.lb.c4{background:#63ad55}.lb.off{opacity:.3}
+.lb.pop,.ltSum.pop{animation:lbPop .35s backwards steps(4)}.ltSum.pop{animation-delay:2.2s}@keyframes lbPop{from{transform:scale(0);opacity:0}}
+.ltLast{text-align:center;padding:6px;border:1px solid var(--g3);background:rgba(0,0,0,.34)}.ltBalls .lb{width:32px;height:32px;font-size:14px}.ltBalls em{font-style:normal;margin:0 4px;color:var(--g1)}.ltBalls small{display:block;color:var(--sub);font-size:11px;text-align:right;padding-right:6px}.ltSum b{color:var(--g1)}
+.ltGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.ltGrid button{height:34px;padding:0;min-width:0;border:1px solid var(--g3);background:#1a1613;color:var(--cr);font:13px Galmuri11,sans-serif;border-radius:0}.ltGrid button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#fff3cf}
+.ltIn,.ltBtns{display:flex;gap:6px;margin-top:6px}.ltIn input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid var(--g2);border-radius:0;background:#0f0d0b;color:#fff;font:16px Galmuri11,sans-serif}.ltIn .dBtn{width:auto;flex:none}.ltBtns .dBtn{flex:1;min-width:0;padding:8px 2px;text-align:center;font-size:12px}.ltIn .dBtn,.ltBtns .dBtn{margin:0}
+.ltRow{display:flex;align-items:center;gap:8px;padding:3px 6px;border-bottom:1px solid rgba(210,171,104,.18)}.ltRow b{width:22px;color:var(--sub);font-weight:normal;font-size:12px}.ltRow span{flex:1}.ltRow small{color:var(--sub)}.ltRow.win{background:rgba(226,189,120,.18)}.ltRow.win small{color:var(--g1)}
+.ltHelp div{display:flex;gap:8px;padding:4px 6px;font-size:12.5px;border-bottom:1px solid rgba(210,171,104,.18)}.ltHelp b{width:30px;color:var(--g1);font-weight:normal}.ltHelp span{flex:1}.ltHelp i{font-style:normal}.ltHelp small{width:66px;text-align:right;color:var(--sub)}
+.rcStat{display:grid;grid-template-columns:26px 1fr;gap:3px 5px;align-items:center;font-size:11px;margin:4px 2px 6px;text-align:left}.rcStat i{height:6px;border:1px solid var(--g3);background:#080605}.rcStat u{display:block;height:100%;background:linear-gradient(#fff1cc,#d2ab68 55%,#8a6534)}
 </style>
 </head>
 <body>
 <div id="wrap">
 <canvas id="game"></canvas>
+<div id="raceHud"><div class="rcBox" id="rcL"><div id="rcPos"></div><div id="rcLap"></div><div id="rcTime"></div><div id="rcSpd"></div></div><div class="rcBox" id="rcR"><canvas id="rcMap" width="192" height="108"></canvas></div><button id="rcQuit">기권</button></div>
 
 <div id="hud">
   <div class="panel" id="statBox">
@@ -1136,6 +1159,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnHelp"><i class="ui" style="--i:14"></i><span>조작</span></button>
   <button id="btnChangelog"><i class="ui" style="--i:15"></i><span>변경 내역</span></button>
   <button id="btnFull"><i class="ui" style="--i:16"></i><span>전체화면</span></button>
+  <button id="btnRace"><i class="ui" style="--i:25"></i><span>레이싱</span></button>
+  <button id="btnLotto"><i class="ui" style="--i:26"></i><span>로또</span></button>
   <button id="btnInstall"><i class="ui" style="--i:17"></i><span>홈 화면</span></button>
 </div>
 <div id="demonTag" class="panel"></div>
@@ -1444,14 +1469,16 @@ function clampLabelX(x,halfW){const hw=Math.max(0,halfW||0);
  return lo>hi?cam.x:clamp(x,lo,hi);}
 let _lastResizeKey="";
 function pentNow(){try{return !!(inInterior&&roomMap());}catch(e){return false;}} /* 그림으로 만든 방: 바깥과 같은 거리로 넓게 본다 */
+function raceNow(){try{return !!race;}catch(e){return false;}}
 function resize(){VW=innerWidth;VH=innerHeight;const coarse=matchMedia("(pointer:coarse)").matches;
- const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+(indoorZoom?1:0)+(filmOn()?"m":"")+(pentNow()?"p":"");
+ const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+(indoorZoom?1:0)+(filmOn()?"m":"")+(pentNow()?"p":"")+(raceNow()?"r":"");
  if(_rk===_lastResizeKey&&cv.width>0)return; /* 같은 크기면 캔버스를 다시 만들지 않는다 (화면 튕김 방지) */
  _lastResizeKey=_rk;
  DPR=Math.min(devicePixelRatio||1,1.5); /* 발열·프레임: 촘촘한 픽셀아트라 1.5면 충분 */
  const wantZoom=pentNow()?(VW<640?0.8:VH<520?0.9:1.2):indoorZoom?(VW<640?0.72:VH<520?0.85:1.08):(VH<520?1.0:(VW<640?0.8:1.08)); /* 모바일 세로: 멀리 빼서 주변이 넓게 보이게 */
  PIX=Math.max(2,Math.min(5,Math.round(wantZoom*DPR*BLOCK))); /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
  if(/mp$/.test(_rk))PIX=Math.max(1,PIX>>1); /* 영화 볼 때: 스크린이 다 보이게 멀리 */
+ if(raceNow())PIX=Math.max(1.5,Math.round((VW<640?.57:VH<520?.6:.86)*DPR*BLOCK*2)/2); /* 경주: 앞길이 보이게 멀리 */
  SCALE=PIX/BLOCK;ZOOM=SCALE/DPR;
  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
  if(!mouse.active){mouse.x=VW*0.68;mouse.y=VH*0.42;} /* 마우스를 아직 안 움직였어도 조준 위치는 있다 */}
@@ -3455,7 +3482,7 @@ function resetWorld(){
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
- items.clear();quests={};panelCircle=null;ownedHomes.clear();cineLoad();seraLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();resetKarma();
+ items.clear();quests={};panelCircle=null;ownedHomes.clear();raceLoad();lottoLoad();cineLoad();seraLoad();garage=[];inv={};resetHeal();inInterior=null;tvOn=false;window._ate=false;resetStory();resetThralls();trial=null;crimeLog={};skill5Cool=0;resetUnique();resetKarma();
  wardrobe={owned:new Set(CLOTH_ITEMS.map(it=>it.id)),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
  /* 옷방에 모든 옷·시계가 다 들어 있다 */
  ownedHomes.add("home8"); /* 골든캐슬 9층 전체 내 소유 */
@@ -7675,7 +7702,7 @@ function drawPngCar(c,imgs,beamD){
 function drawSuperCar(c){drawPngCar(c,c.leopard?WHITE_IMGS:superModel(c).imgs,58);
  if(!isRudolph(c))return;
  const k=c._fitScale||1,fx=Math.cos(c.angle),fy=Math.sin(c.angle);
- if(c===player.inCar){const d=pngDir(c.angle).dir,face={U:-Math.PI/2,D:Math.PI/2,L:Math.PI,R:0}[d]; /* 지붕 없는 썰매: 운전하는 내가 보인다 */
+ if(c===player.inCar||race&&c===race.me){const d=pngDir(c.angle).dir,face={U:-Math.PI/2,D:Math.PI/2,L:Math.PI,R:0}[d]; /* 지붕 없는 썰매: 운전하는 내가 보인다 */
    drawSitting(player,CHAR_SHEETS[selChar],c.x-fx*32*k,c.y-fy*32*k+(d==="U"?12:d==="D"?20:16),face,1,0,"bath");}
  const p=.10+.05*Math.sin(timeNow*5),nx=c.x+fx*46*k,ny=c.y+fy*46*k; /* 빨간 코 불빛 */
  ctx.save();for(let i=1;i<4;i++){ctx.globalAlpha=p*(1+nightFactor()*1.4);pxEllipse(ctx,nx,ny,5+i*6,5+i*6,"#ff2a3c",BLOCK);}ctx.restore();}
@@ -8516,7 +8543,7 @@ function drawStation(){
  ctx.fillText(msg,620,449);
 }
 
-function nightFactor(){const h=gameHour();
+function nightFactor(){if(race)return .62;const h=gameHour();
  if(h>=19.5||h<5.5)return 0.62;if(h>=18)return 0.38;if(h>=6.5)return 0;if(h>=5.5)return 0.3;return 0;}
 /* ================= 로직 ================= */
 const $=id=>document.getElementById(id);
@@ -9942,7 +9969,9 @@ function cineTick(dt){
  beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
-const NOTICE={id:"1227b",title:"화면 새 단장",items:[
+const NOTICE={id:"1227c",title:"레이싱과 로또",items:[
+ ["🏁 심야 서울 서킷","메뉴 <b>레이싱</b>에서 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 1등 상금 3,000만 원."],
+ ["🎱 로또","메뉴 <b>로또</b>에서 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 1등 50억 원."],
  ["✨ 화면 새 단장","블랙과 샴페인 골드로 새로 꾸몄다. 스킬마다 그림이 생겼고 버튼에 스킬 이름이 다 나온다."],
  ["😈 위대한 악마 7명의 새 모습","루시퍼·사탄·마몬·레비아탄·벨페고르·메피스토펠레스·벨제붑을 8방향으로 새로 그렸다. 불길, 금화, 물결, 늪, 해골, 파리 떼가 저마다 따라다닌다."],
  ["📜 악마의 초대장","이제 악마는 레벨만 올린다고 찾아오지 않는다. 아주 드물게 불타는 두루마리가 하늘에서 날아온다. 퀘스트를 해내면 그 악마와 계약할 수 있다."],
@@ -18076,7 +18105,7 @@ addEventListener("keydown",e=>{
    if([" ","tab","arrowup","arrowdown","arrowleft","arrowright"].includes(k)&&
      !(e.target&&e.target.tagName==="BUTTON"))e.preventDefault();
    return;}
- if(!/^[wasd]$/.test(k)||player.inCar){keys[k]=true;keyReleased[k]=false;}
+ if(!/^[wasd]$/.test(k)||player.inCar||race){keys[k]=true;keyReleased[k]=false;}
  keyHold[k]=performance.now()+140; /* 톡 눌러도 한 걸음은 움직이되, 뗀 뒤 오래 끌지 않는다 */
  if(["arrowup","arrowdown","arrowleft","arrowright"," ","tab"].includes(k))e.preventDefault();
  if(k==="escape"&&cancelAim())return;
@@ -18084,8 +18113,9 @@ addEventListener("keydown",e=>{
    if($("mapOverlay").style.display==="flex"){if(mapMode)closeMapPick();
      else $("mapOverlay").style.display="none";}
    else if($("uiPanel").style.display==="flex")closePanel();
+   else if(race)raceQuit();
    return;}
- if(mode!=="play")return;
+ if(mode!=="play"||race)return; /* 경주 중에는 방향키만 쓴다 */
  if($("uiPanel").style.display==="flex"&&/^[1-9]$/.test(k)){ /* 재판·수하 창: 숫자 키로 고른다 */
    const nb=$("uiCard").querySelector('[data-nk="'+k+'"]');
    if(nb){if(!e.repeat&&!nb.disabled)nb.click();return;}}
@@ -18190,7 +18220,8 @@ function clickGoDir(dt){
  const k=last?(g.car?clamp(d/260,0.35,1):clamp(d/26,0.35,1)):1;
  return{x:dx/d*k,y:dy/d*k};}
 addEventListener("pointerup",e=>{if(e.pointerType==="mouse"&&!(e.buttons&2))clickHeld=false;});
-addEventListener("blur",()=>{clickHeld=false;});
+addEventListener("blur",()=>{clickHeld=false;if(race)race.mouse=false;});
+addEventListener("pointerup",e=>{if(race&&e.pointerType==="mouse"&&!e.buttons)race.mouse=false;});
 /* 한 버튼을 누른 채 다른 버튼을 누르면 브라우저는 pointerdown 대신 pointermove로 알려 준다.
    오른쪽으로 걸으면서 왼쪽으로 공격할 수 있게 여기서 받는다 */
 cv.addEventListener("pointermove",e=>{
@@ -18201,6 +18232,7 @@ cv.addEventListener("pointerdown",onCanvasDown);
 function onCanvasDown(e){
  trackMouse(e);
  if(mode!=="play")return;
+ if(race){if(e.pointerType==="mouse"){e.preventDefault();race.mouse=true;}return;}
  if(e.pointerType==="mouse"&&e.button===2&&cancelAim()){e.preventDefault();return;}
  if(e.pointerType==="mouse"&&e.button===2){e.preventDefault();clickHeld=true;setClickGo(true);return;} /* 오른쪽 버튼 = 이동 */
  if(player.inCar&&player.inCar.kind==="tank"){
@@ -18538,6 +18570,8 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"심야 서울 서킷",items:["메뉴 레이싱에서 상대 9대와 3바퀴를 겨룬다. 내 차를 가져가거나 차를 빌려 탈 수 있다. 차마다 속도·가속·코너링이 다르고, 루돌프카는 너무 빨라서 출전할 수 없다.","상금은 1등 3,000만 원, 2등 1,500만 원, 3등 700만 원, 4·5등 200만 원."]},
+ {date:"2026-12-27",title:"로또",items:["메뉴 로또에서 1부터 45까지 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 5분마다 추첨한다.","당첨번호 4개와 보너스 번호 1개가 나온다. 1등 50억, 2등 15억, 3등 1억, 4등 1만, 5등 5천 원. 1·2·3등은 진짜 로또보다 100배 잘 된다."]},
  {date:"2026-12-27",title:"화면 새 단장",items:["화면을 블랙과 샴페인 골드로 새로 꾸몄다. 상태창, 시계와 지도, 회복 칸, 메뉴, 가방과 대화창이 모두 바뀌었다.","스킬마다 어울리는 그림이 생겼고 버튼에 스킬 이름이 다 나온다. 계약한 악마가 바뀌면 그림도 바뀐다.","메뉴는 아이콘으로 한눈에 보이고, 회복 칸과 겹치지 않는다."]},
  {date:"2026-12-27",title:"업데이트 공지",items:["이어하기로 들어오면 새 업데이트 내용을 공지창으로 한 번 알려 준다. 변경 내역 맨 위에서도 다시 볼 수 있다."]},
  {date:"2026-12-27",title:"벨제붑 개편",items:["벨제붑이 새 모습으로 바뀌었다. 연둣빛 머리와 검은 뿔, 무지갯빛 파리 날개를 8방향으로 새로 그렸다.","파리들이 가만히 있을 때도 몸 둘레를 맴돌고, 싸울 때는 더 빨리 난다.","걸으면 발 옆에 음식물 쓰레기가 떨어지고, 지나가면 곧 사라진다."]},
@@ -23089,7 +23123,7 @@ function saveGame(show){
   v:1,savedAt:Date.now(),selChar,charVer:2,playerName,goldenReset:1,weatherMode,goldBonus1b:goldBonusGranted,
   greaterContract:greaterContract,greaterSeen:[...greaterSeen],
   pet:(M=>({name:M.name,intimacy:Math.round(M.intimacy),follow:M.follow,kind:M.kind,own:petKeep()}))(petMain()),
-  garage:garageSave(),xm:xmasSeen?1:0,cine:cineEv,sera:{s:sera.s,k:sera.k},
+  garage:garageSave(),xm:xmasSeen?1:0,cine:cineEv,race:raceRec,lotto,sera:{s:sera.s,k:sera.k},
   bugatti:(()=>{const bc=cars.find(c=>c.bugatti);
     return bc?{x:Math.round(bc.x),y:Math.round(bc.y),angle:bc.angle}:null;})(),
   leopard:(()=>{const lc=cars.find(c=>c.leopard);
@@ -23181,7 +23215,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
- garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);noticeLoad();seraLoad(d.sera);
+ garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);noticeLoad();raceLoad(d.race);lottoLoad(d.lotto);seraLoad(d.sera);
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -23714,6 +23748,7 @@ $("btnMenu").onclick=()=>{
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
+$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
 $("btnKarma").onclick=()=>{openKarma();$("topBtns").classList.remove("open");};
 $("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
 $("btnChangelog").onclick=()=>{openChangelog();$("topBtns").classList.remove("open");};
@@ -23779,7 +23814,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-98";
+const BUILD="20261227-99";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23821,6 +23856,263 @@ const STEP=1/60; /* 고정 타임스텝: 기기 주사율과 무관하게 같은
 $("btnJobs").onclick=()=>openJobs();
 $("btnQuest").onclick=()=>openQuestPanel();
 $("btnStocks").onclick=()=>openStocks();
+/* ===================== 심야 서울 서킷 =====================
+   도시와 따로 도는 경주장. 경주하는 동안 도시는 그대로 멈춰 있다. 세 바퀴를 먼저 도는 차가 이긴다.
+   RACE_PTS: 그림(1920×1080)에서 뽑은 도로 가운데 선. 출발선에서 시작해 달리는 방향으로 돈다 */
+const RACE_PTS=[[125,547.2],[125,521.3],[124.9,495.4],[124.8,469.4],[124.5,443.5],[124,417.6],[123,391.7],[122,365.8],[121.1,339.9],[121,313.9],[122,288.1],[124.7,262.3],[128.8,236.7],[134.3,211.4],[141.7,186.6],[151.9,162.8],[166.3,141.2],[185.3,123.7],[207.9,111.2],[232.6,103.1],[258,98.2],[283.8,95.3],[309.6,93.7],[335.6,92.7],[361.4,92],[387.4,91.9],[413.3,92.5],[439.1,93.7],[465,95.6],[490.8,98.3],[516.5,102],[542,106.6],[567.2,112.2],[592.3,118.9],[617.1,126.5],[641.6,134.9],[665.8,144.3],[689.3,155.2],[711.7,168.2],[731.2,185.2],[744.9,207],[750.4,232.2],[747.8,257.9],[738.4,282.1],[722.7,302.6],[701.6,317.4],[677.3,326.4],[651.9,331.1],[626,333.2],[600.1,332.9],[574.6,328.6],[550.9,318.3],[530.4,302.5],[511.6,284.8],[490.8,269.2],[466.8,259.6],[441.1,256.9],[415.4,260],[391.1,268.8],[369.7,283.4],[352.4,302.5],[338.8,324.6],[328.4,348.3],[321.9,373.4],[321.1,399.2],[327.4,424.2],[339.9,446.9],[356.6,466.6],[376.3,483.5],[398.4,496.9],[422.6,506.3],[448,511.1],[473.9,511.5],[499.7,508.9],[525.2,504.6],[550.6,499.4],[576,493.9],[601.3,488.3],[626.6,482.9],[652,477.9],[677.5,473.1],[703,468.4],[728.5,463.6],[753.9,458.4],[779,452.1],[803.8,444.4],[827.9,434.8],[851,423.2],[873.2,409.9],[894.4,394.9],[914.5,378.4],[933.1,360.5],[950,340.8],[963.2,318.6],[970.6,293.8],[970.9,267.9],[966,242.6],[959.6,217.4],[956.8,191.7],[961.6,166.3],[975.5,144.6],[995.2,128],[1017.9,115.4],[1041.8,105.5],[1066.5,97.5],[1091.7,91.3],[1117.2,87],[1143,84.6],[1168.9,84],[1194.8,84.7],[1220.7,86.2],[1246.5,88.3],[1272.3,90.7],[1298.2,92.8],[1324,94.4],[1350,95.3],[1375.9,95.8],[1401.8,95.8],[1427.7,95.8],[1453.7,95.7],[1479.5,95.7],[1505.5,96.3],[1531.3,97.7],[1557.2,100.2],[1582.8,104],[1608.2,109.2],[1633.3,115.5],[1658.2,122.8],[1682.8,131.2],[1706.8,140.9],[1730,152.4],[1751.8,166.4],[1771.2,183.5],[1787.2,203.8],[1799.2,226.8],[1807.2,251.4],[1812.2,276.9],[1814.5,302.6],[1814.3,328.6],[1811.6,354.4],[1806.2,379.7],[1798.3,404.4],[1787.9,428.1],[1775,450.6],[1759.7,471.4],[1741.2,489.6],[1719.2,503.1],[1694.3,510.4],[1668.5,510.9],[1643,506.6],[1618.1,499.4],[1593.7,490.6],[1569.5,481.2],[1545.7,471.2],[1522,460.4],[1499.2,448.1],[1477.4,434.1],[1456.6,418.7],[1436.2,402.6],[1415.5,387.1],[1393.3,373.8],[1369.2,364.5],[1343.5,360.9],[1317.7,362.7],[1292.5,368.6],[1268.2,377.6],[1245.3,389.9],[1225.1,405.9],[1209.4,426.5],[1199.8,450.4],[1195.9,476.1],[1196.7,501.9],[1201.5,527.4],[1210.9,551.5],[1225.5,572.9],[1244.7,590.1],[1267,603.4],[1290.8,613.5],[1315.3,622],[1340.2,629.4],[1365.2,635.9],[1390.6,641.4],[1416.1,645.9],[1441.8,649.3],[1467.6,651.9],[1493.5,654],[1519.2,656.4],[1545,659.4],[1570.5,663.6],[1595.8,669.3],[1620.8,676.4],[1645.4,684.5],[1669.7,693.5],[1693.7,703.5],[1717.1,714.5],[1739.5,727.4],[1760.3,742.9],[1777.9,761.9],[1790.5,784.5],[1797.4,809.4],[1799.2,835.2],[1796.7,861],[1789.6,885.9],[1777.7,908.9],[1761,928.6],[1740.8,944.8],[1718.2,957.5],[1694.3,967.6],[1669.7,975.5],[1644.5,981.6],[1618.9,986],[1593.2,988.8],[1567.2,990.2],[1541.3,990.6],[1515.5,990.1],[1489.5,988.8],[1463.7,986.7],[1438,984],[1412.2,980.4],[1386.8,975.9],[1361.5,970.2],[1336.5,963.4],[1311.8,955.4],[1287.5,946.5],[1263.5,936.8],[1239.8,926.2],[1216.4,914.9],[1193.5,903],[1171,889.9],[1149.8,875],[1130.2,858.1],[1111.9,839.7],[1094.2,820.8],[1075.3,803],[1053.7,789],[1029,781.5],[1003.1,781.8],[978,788.4],[954.5,799.2],[932.5,813],[912.9,829.8],[896.6,849.9],[884.4,872.8],[874.4,896.6],[863.4,920.1],[848.5,941.2],[828.4,957.5],[804.9,968.2],[779.8,974.6],[754.1,978.4],[728.3,980.5],[702.4,981.3],[676.5,980.6],[650.6,978.6],[625,975],[599.6,969.4],[574.9,961.8],[550.8,952.2],[527.5,940.8],[505.2,927.5],[484.4,912.2],[465.8,894.1],[451.4,872.7],[442.2,848.5],[437.2,823],[433.6,797.4],[427.1,772.4],[414.3,750],[394.8,733.1],[370.6,723.9],[344.9,724.2],[321.9,735.8],[306.1,756.1],[296.7,780.2],[290.3,805.4],[284.2,830.6],[277.3,855.5],[268.8,880],[258.6,903.9],[247.2,927.1],[233.2,948.9],[214.2,966.5],[190.1,975.1],[164.6,971.9],[143.3,957.4],[130,935.4],[124.6,910],[123.8,884.1],[124.5,858.2],[124.8,832.4],[124.5,806.4],[124.2,780.5],[124.2,754.5],[124.3,728.6],[124.4,702.8],[124.5,676.8],[124.6,650.9],[124.8,625],[125,599],[125,573.1]];
+const RACE_K=BLOCK*2,RACE_W=1920*RACE_K,RACE_H=1080*RACE_K,RACE_HALF=108,RACE_LAPS=3; /* 그림 한 점 = 네모 픽셀 두 칸 */
+const RACE_PRIZE=[30000000,15000000,7000000,2000000,2000000];
+const RACE_RENT=[[-1,300000],[8,1000000],[4,2000000],[2,5000000]]; /* 빌리는 차: 차종, 값 */
+const RACE_GRID=[[211.5,1130],[250.5,1144],[289.5,1158],[211.5,1234],[250.5,1248],[289.5,1262],[211.5,1338],[250.5,1352],[289.5,1366],[250.5,1442]]; /* 바닥에 그려진 출발 칸 */
+const RACE_RIVALS=[4,2,6,8,7,0,1,3,9]; /* 출발 칸 순서대로 상대 차 */
+let race=null,raceRec={n:0,win:0,best:0},_raceImg=null;
+function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best)};race=null;$("wrap").classList.remove("racing");}
+let RACE_AI=0; /* 시험용 */
+const raceHard=()=>RACE_AI||.86+Math.min(6,raceRec.win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
+const TRK=(()=>{ /* 가운데 선을 월드 좌표로. s=출발선에서 달린 거리, a=방향, r=굽은 정도 */
+ const P=RACE_PTS.map(p=>({x:p[0]*RACE_K,y:p[1]*RACE_K})),N=P.length;let s=0;
+ P.forEach((p,i)=>{const q=P[(i+1)%N];p.s=s;p.l=Math.hypot(q.x-p.x,q.y-p.y);s+=p.l;});
+ P.forEach((p,i)=>{const a=P[(i+N-1)%N],b=P[(i+1)%N];p.a=Math.atan2(b.y-a.y,b.x-a.x);});
+ const df=(a,b)=>{let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d;};
+ P.forEach((p,i)=>{const a=P[(i+N-2)%N],b=P[(i+2)%N];p.r=df(a.a,b.a)/(a.l+P[(i+N-1)%N].l+p.l+P[(i+1)%N].l);});
+ return{P,N,L:s};})();
+function trkAt(s){s=((s%TRK.L)+TRK.L)%TRK.L;const P=TRK.P;let lo=0,hi=TRK.N-1;while(lo<hi){const m=lo+hi+1>>1;if(P[m].s<=s)lo=m;else hi=m-1;}
+ const p=P[lo],q=P[(lo+1)%TRK.N],t=(s-p.s)/p.l;return{i:lo,x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,a:angLerp(p.a,q.a,t),r:p.r+(q.r-p.r)*t};}
+function trkFind(x,y,i0){ /* 지금 자리에서 가까운 도로 위치: 지난 자리 둘레만 살펴 옆 도로로 건너뛰지 않는다 */
+ let b=null;for(let k=i0===undefined?0:-5;k<(i0===undefined?TRK.N:7);k++){const i=((i0||0)+k+TRK.N)%TRK.N,p=TRK.P[i],q=TRK.P[(i+1)%TRK.N],dx=q.x-p.x,dy=q.y-p.y,t=clamp(((x-p.x)*dx+(y-p.y)*dy)/(p.l*p.l),0,1),ex=x-p.x-dx*t,ey=y-p.y-dy*t,d=Math.hypot(ex,ey);
+  if(!b||d<b.ad)b={i,ad:d,s:p.s+p.l*t,d:(ex*-dy+ey*dx)>0?d:-d,x:p.x+dx*t,y:p.y+dy*t};}
+ return b;}
+/* 경주용 성능: 최고 속도, 가속, 코너링. 빠른 차는 코너가 약하고, 느린 차는 다른 장점이 있다 */
+const RACE_STAT={"-2":[568,.88,.95],"-1":[582,.94,.98],0:[606,1,1.03],1:[602,.98,1],2:[632,1.08,.94],3:[600,1.16,.95],4:[616,1.04,1.01],5:[594,1.04,.96],6:[620,1.03,.99],7:[612,1.02,1.05],8:[604,1.06,1.06],9:[602,.95,1]};
+const raceStat=c=>RACE_STAT[c.kind==="super"?c.model||0:c.gm===-2?-2:-1]||RACE_STAT[-1];
+const raceBars=c=>{const t=raceStat(c);return'<div class="rcStat">'+[["속도",(t[0]-545)/95],["가속",(t[1]-.78)/.4],["코너",(t[2]-.88)/.2]].map(([n,v])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.08,1)*100)+'%"></u></i>').join("")+'</div>';};
+const raceName=c=>c.bugatti||c.leopard?myCarName(c):garageName(c.gm);
+function raceBlock(){return wanted>0?"🚔 수배 중에는 참가할 수 없다":inInterior||inStation?"🏁 건물 밖에서 참가할 수 있다":player.dead||player.jailed||player.prison||ride||devil?"🏁 지금은 참가할 수 없다":"";}
+function openRace(){
+ if(race)return;const l=myCars(),no=raceBlock(),bad=c=>c.dead||c.burning;
+ const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+(m===null?carShopPic(2,70,36):carShopPic(m,70,36))+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
+ const sp=raceBars;
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 심야 서울 서킷</h2>'+
+  '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.</div>'+
+  '<div class="raceMoney"><b>1등 '+wonKo(RACE_PRIZE[0])+'</b><span>2등 '+wonKo(RACE_PRIZE[1])+'</span><span>3등 '+wonKo(RACE_PRIZE[2])+'</span><span>4·5등 '+wonKo(RACE_PRIZE[3])+'</span></div>'+
+  '<div class="sk">내 기록: '+(raceRec.n?raceRec.n+"번 참가 · 우승 "+raceRec.win+"번"+(raceRec.best?" · 최고 "+raceTime(raceRec.best):""):"아직 없다")+'</div>'+
+  (no?'<div class="sk" style="color:#ff8fab"><b>'+no+'</b></div>':"")+
+  '<div class="gradeTitle" style="color:#e2bd78">내 차로 참가 (무료)</div>'+
+  (l.length?'<div class="dgrid">'+l.map((c,i)=>cell(c.bought?c.gm:c.leopard?null:2,c,'<button class="dBtn gold" data-rm="'+i+'" '+(no||bad(c)||isRudolph(c)?"disabled":"")+'>🏁 참가</button>',isRudolph(c)?"너무 빨라서 출전할 수 없다":bad(c)?"💥 고쳐야 탈 수 있다":sp(c))).join("")+'</div>':'<div class="sk">내 차가 없다. 아래에서 빌려 탈 수 있다.</div>')+
+  '<div class="gradeTitle" style="color:#e2bd78">차 빌리기</div><div class="dgrid">'+RACE_RENT.map(([m,f],i)=>cell(m,null,'<button class="dBtn gold" data-rr="'+i+'" '+(no||player.money<f?"disabled":"")+'>'+wonKo(f)+'</button>',sp({kind:m<0?"sedan":"super",model:m,gm:m}))).join("")+'</div>');
+ $("uiClose").onclick=closePanel;const card=$("uiCard");card.querySelectorAll("[data-carm]").forEach(drawCarPic);
+ l.forEach((c,i)=>{if(!c.bought&&c.leopard){const cv=card.querySelector('[data-rm="'+i+'"]').parentNode.querySelector("canvas"),g=cv.getContext("2d");g.clearRect(0,0,70,36);const im=WHITE_IMGS.R;if(im)g.drawImage(im,Math.round((70-im.width)/2),Math.round((36-im.height)/2));}});
+ card.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>raceEnter(l[+b.dataset.rm],0));
+ card.querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{const[m,f]=RACE_RENT[+b.dataset.rr];raceEnter(garageCar(m,0,0,0),f);});}
+function raceTime(t){return Math.floor(t/60)+":"+String((t%60).toFixed(2)).padStart(5,"0");}
+function raceEnter(src,fee){
+ if(raceBlock()||player.money<fee||isRudolph(src))return;
+ const go=()=>{if(raceBlock()||player.money<fee)return;player.money-=fee;closePanel();raceStart(src,fee);};
+ if(_raceImg&&_raceImg.complete&&_raceImg.naturalWidth)return go();
+ const im=_raceImg=new Image();$("uiCard").querySelectorAll("[data-rm],[data-rr]").forEach(b=>{b.disabled=true;});
+ im.onload=go;im.onerror=()=>{_raceImg=null;closePanel();toast("경주장을 불러오지 못했다. 잠시 뒤 다시 해 보자");};im.src="assets/race-track-v1.webp";}
+function raceCar(src,k){
+ const c=Object.assign({},src,{parked:false,dead:false,burning:false,dent:0,police:false,braking:false,owned:false,vx:0,vy:0,speed:0,hp:9999,maxhp:9999,_fitScale:0,top:raceStat(src)[0],acc:raceStat(src)[1],grip:raceStat(src)[2]});
+ const g=RACE_GRID[k];c.x=g[0]*RACE_K/2;c.y=(g[1]+4)*RACE_K/2+c.h/2;c.angle=-Math.PI/2;
+ const f=trkFind(c.x,c.y);c.i=f.i;c.d=f.d;c.p=f.s>TRK.L/2?f.s-TRK.L:f.s;c.fin=0;return c;}
+function raceStart(src,fee){
+ clickHeld=false;clickGo=null;cancelAim();
+ const me=raceCar(src,9);me.me=true;
+ const sk=[1,.985,.97,.955,.94,.925,.91,.895,.88].sort(()=>Math.random()-.5);
+ const ai=RACE_RIVALS.map((m,k)=>{const c=raceCar(garageCar(m,0,0,0),k);c.sk=sk[k];c.v=0;c.lane=c.d;c.want=c.d;c.wT=rand(1,3);
+  c.top=(c.top*.4+me.top*.45+600*.15)*c.sk*raceHard();return c;}); /* 상대는 내 차에 조금 맞춰 빨라진다 */
+ race={src,fee,me,ai,all:[...ai,me],t:-3.6,skid:[],wrong:0,endT:0,done:false,order:[],mouse:false,lap0:0,laps:[],msg:"",msgT:0};
+ raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];raceMini();raceHud();saveGame(false);}
+function raceExit(){if(!race)return;race=null;$("wrap").classList.remove("racing");keys.w=keys.a=keys.s=keys.d=false;joy.x=joy.y=0;particles=[];floaters=[];shake=0;resize();cam.x=player.x;cam.y=player.y;updateHUD();saveGame(true);}
+function raceRank(){return[...race.all].sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.p-a.p);}
+function raceInput(){
+ for(const k in keys)if(keys[k]&&keyReleased[k]&&performance.now()>=(keyHold[k]||0))keys[k]=false;
+ let x=0,y=0;if(keys.a||keys.arrowleft)x--;if(keys.d||keys.arrowright)x++;if(keys.w||keys.arrowup)y--;if(keys.s||keys.arrowdown)y++;
+ if(joy.active){const m=Math.hypot(joy.x,joy.y);if(m>.1){const k=Math.min(1,(m-.1)/.8)/m;x=joy.x*k;y=joy.y*k;}else x=y=0;}
+ else if(!x&&!y&&race.mouse){const w=mouseWorld(),dx=w.x-race.me.x,dy=w.y-race.me.y,d=Math.hypot(dx,dy);if(d>30){const k=clamp(d/170,.35,1)/d;x=dx*k;y=dy*k;}}
+ const m=Math.hypot(x,y);return m>1?[x/m,y/m]:[x,y];}
+function raceDrive(c,ix,iy,dt){ /* 미는 쪽으로 간다. 빠를수록 크게 돌아서 굽은 길에서는 미리 꺾어야 한다 */
+ const il=Math.hypot(ix,iy),off=Math.abs(c.d)>RACE_HALF-14,top=c.top*(off?.62:1);
+ const sp=Math.hypot(c.vx,c.vy),fx=sp>8?c.vx/sp:Math.cos(c.angle),fy=sp>8?c.vy/sp:Math.sin(c.angle);
+ const T=il>.08?top*Math.pow(il,1.3):0,ux=il>.08?ix/il*T:0,uy=il>.08?iy/il*T:0;
+ let al=(ux-c.vx)*fx+(uy-c.vy)*fy,la=-(ux-c.vx)*fy+(uy-c.vy)*fx;
+ al=clamp(al,-(off?1100:il>.08?820:560)*dt,(430-300*Math.min(1,sp/c.top))*dt*c.acc);la=clamp(la,-920*c.grip*dt,920*c.grip*dt);
+ c.vx+=fx*al-fy*la;c.vy+=fy*al+fx*la;c.x+=c.vx*dt;c.y+=c.vy*dt;c.speed=Math.hypot(c.vx,c.vy);c.braking=al<-120*dt&&c.speed>60;
+ const slip=Math.abs(la)>700*dt&&c.speed>260;
+ if(c.speed>14)c.angle=angLerp(c.angle,Math.atan2(c.vy+(il>.08?iy*c.speed*.45:0),c.vx+(il>.08?ix*c.speed*.45:0)),Math.min(1,dt*9)); /* 차 앞머리는 꺾는 쪽을 조금 더 본다 */
+ const f=trkFind(c.x,c.y,c.i);let ds=f.s-(c.p%TRK.L+TRK.L)%TRK.L;if(ds>TRK.L/2)ds-=TRK.L;if(ds<-TRK.L/2)ds+=TRK.L;c.p+=ds;c.i=f.i;c.d=f.d;
+ const W=RACE_HALF+14;let hit=0;
+ if(f.ad>W){const nx=(c.x-f.x)/f.ad,ny=(c.y-f.y)/f.ad,vn=c.vx*nx+c.vy*ny;c.x=f.x+nx*W;c.y=f.y+ny*W;c.d=Math.sign(c.d)*W;
+  if(vn>0){hit=vn;const k=1-Math.min(.35,vn/900);c.vx=(c.vx-nx*vn*1.25)*k;c.vy=(c.vy-ny*vn*1.25)*k;c.speed=Math.hypot(c.vx,c.vy);}}
+ return{off,slip,hit,ds};}
+function raceAi(c,dt){
+ const R=race,here=trkAt(c.p);let vmax=c.top;
+ for(let k=1;k<=6;k++){const a=trkAt(c.p+k*62),lim=Math.sqrt(900*c.grip*c.sk/Math.max(.0004,Math.abs(a.r))*1.12);vmax=Math.min(vmax,Math.sqrt(lim*lim+2*560*Math.max(0,k*62-60)));} /* 굽은 길 앞에서 미리 줄인다 */
+ const gap=c.p-R.me.p;vmax*=1-clamp(gap/2600,-1,1)*(gap>0?.06:.05); /* 너무 벌어지면 조금 좁혀 끝까지 겨룬다 */
+ if((c.wT-=dt)<0){c.wT=rand(1.6,4);c.lane=rand(-58,58);}
+ const bend=trkAt(c.p+170).r;let want=clamp(c.lane*.55+clamp(bend*21000,-62,62),-74,74),slow=1e9;
+ for(const o of R.all){if(o===c)continue;const ds=o.p-c.p,dd=o.d-c.d;
+  if(ds>0&&ds<210&&Math.abs(dd)<62){const v=o.me?o.speed:o.v;if(v<c.v+30){const side=o.d>12?-1:o.d<-12?1:dd>0?-1:1;want=clamp(o.d+side*68,-78,78);if(ds<112&&Math.abs(dd)<50)slow=Math.min(slow,v*.98);}}
+  else if(Math.abs(ds)<96&&Math.abs(dd)<64)want=clamp(c.d-Math.sign(dd||1)*30,-82,82);}
+ if(c.fin)vmax*=.7;
+ vmax=Math.min(vmax,Math.max(70,slow));c.v+=clamp(vmax-c.v,-900*dt,(400-270*Math.min(1,c.v/c.top))*c.acc*dt);
+ const od=c.d;c.d+=clamp((want-c.d)*2.2,-120,120)*Math.min(1,c.v/220)*dt+(c.push||0)*dt;c.push=(c.push||0)*Math.pow(.02,dt);c.d=clamp(c.d,-RACE_HALF+16,RACE_HALF-16);
+ c.p+=c.v*dt/clamp(1-c.d*here.r,.55,1.5);const n=trkAt(c.p),ox=c.x,oy=c.y;c.i=n.i;c.x=n.x-Math.sin(n.a)*c.d;c.y=n.y+Math.cos(n.a)*c.d;
+ c.speed=c.v;c.angle=angLerp(c.angle,n.a+clamp((c.d-od)/Math.max(1,c.v*dt),-.35,.35),Math.min(1,dt*10));c.vx=(c.x-ox)/dt;c.vy=(c.y-oy)/dt;c.braking=c.v>vmax+25;}
+function raceBump(){ /* 차끼리 부딪히면 서로 밀려난다 */
+ const R=race,A=R.me;
+ for(const o of R.ai){const dx=o.x-A.x,dy=o.y-A.y;if(Math.abs(dx)>130||Math.abs(dy)>130)continue;
+  const n=trkAt(A.p),ca=Math.cos(n.a),sa=Math.sin(n.a),lon=dx*ca+dy*sa,lat=-dx*sa+dy*ca,lo=(A.h+o.h)*.42,la=(A.w+o.w)*.46;
+  if(Math.abs(lon)>=lo||Math.abs(lat)>=la)continue;
+  const pl=lo-Math.abs(lon),pa=la-Math.abs(lat),rel=Math.hypot(A.vx-o.vx,A.vy-o.vy);
+  if(pa<pl*1.2){const s=Math.sign(lat||1),k=pa*.5;A.x+=sa*k*s;A.y-=ca*k*s;o.d=clamp(o.d+k*s,-RACE_HALF+16,RACE_HALF-16);o.push=clamp((o.push||0)+s*50,-160,160);const vl=-A.vx*sa+A.vy*ca;if(vl*s>0){A.vx+=sa*vl*.6;A.vy-=ca*vl*.6;}}
+  else if(lon>0){A.x-=ca*pl;A.y-=sa*pl;const v=A.vx*ca+A.vy*sa,d=v-o.v;if(d>0){A.vx-=ca*d*.75;A.vy-=sa*d*.75;o.v+=Math.min(60,d*.35);}}
+  else{o.p-=pl*.6;const v=A.vx*ca+A.vy*sa,d=o.v-v;if(d>0){o.v-=d*.75;A.vx+=ca*Math.min(60,d*.3);A.vy+=sa*Math.min(60,d*.3);}}
+  if(rel>90&&timeNow-(A._bT||0)>.35){A._bT=timeNow;sHit();shake=Math.max(shake,3);burst((A.x+o.x)/2,(A.y+o.y)/2,"#ffd98a",8,150);}}}
+function raceUpdate(dt){
+ const R=race;if(!R)return;timeNow+=dt;shake=Math.max(0,shake-dt*26);
+ particles=particles.filter(p=>{p.t+=dt;p.x+=(p.vx||0)*dt;p.y+=(p.vy||0)*dt;return p.t<p.life;});
+ if(R.done&&$("uiPanel").style.display!=="flex"){raceExit();return;}
+ const was=R.t;R.t+=dt;R.msgT-=dt;
+ if(R.t>=0){
+  if(was<0)R.lap0=0;
+  let[ix,iy]=raceInput();const me=R.me;
+  if(me.fin){const n=trkAt(me.p+150);const a=Math.atan2(n.y-me.y,n.x-me.x);ix=Math.cos(a)*.5;iy=Math.sin(a)*.5;} /* 들어온 뒤에는 저절로 천천히 돈다 */
+  const lap=Math.floor(me.p/TRK.L),r=raceDrive(me,ix,iy,dt);
+  if(r.hit>110&&timeNow-(me._wT||0)>.3){me._wT=timeNow;sHit();shake=Math.max(shake,Math.min(6,r.hit/60));burst(me.x,me.y,"#ffd60a",10,190);}
+  if(r.slip)for(const s of[-1,1])R.skid.push({x:me.x-Math.cos(me.angle)*me.h*.32-Math.sin(me.angle)*me.w*.36*s,y:me.y-Math.sin(me.angle)*me.h*.32+Math.cos(me.angle)*me.w*.36*s});
+  if(R.skid.length>420)R.skid.splice(0,R.skid.length-420);
+  if(r.off&&me.speed>150&&Math.random()<dt*30)particles.push({x:me.x-Math.cos(me.angle)*40+rand(-14,14),y:me.y-Math.sin(me.angle)*40+rand(-8,8),vx:rand(-30,30),vy:rand(-40,0),t:0,life:rand(.3,.6),col:pick(["#6b5a3c","#8a7650","#4d5e38"]),size:rand(4,8)});
+  if((ix||iy)&&!me.fin&&me.kind==="super"&&timeNow-(me._engT||0)>.15){me._engT=timeNow;beep(58+me.speed*.19,.14,"sawtooth",.038);beep(29+me.speed*.09,.14,"square",.02);} /* 도시에서 몰 때와 같은 엔진 소리 */
+  R.wrong=r.ds<-1&&me.speed>90?R.wrong+dt:Math.max(0,R.wrong-dt*3);
+  R.ai.forEach(c=>{raceAi(c,dt);if(!c.fin&&c.p>=TRK.L*RACE_LAPS)c.fin=R.t;});raceBump();
+  const now=Math.floor(me.p/TRK.L);
+  if(!me.fin&&now>lap&&now>R.laps.length){R.laps.push(R.t-R.lap0);R.lap0=R.t;
+   if(now>=RACE_LAPS){me.fin=R.t;R.rank=raceRank().indexOf(me)+1;R.msg=R.rank+"등!";R.msgT=2.4;R.endT=2.2;if(R.rank<=3)burst(me.x,me.y-20,"#ffd60a",50,320);}
+   else{R.msg=now===RACE_LAPS-1?"마지막 바퀴!":(now+1)+"바퀴째";R.msgT=1.6;}}
+  if(R.endT>0&&(R.endT-=dt)<=0&&!R.done)raceResult();
+ }
+ const me=R.me,hw=VW/ZOOM/2,hh=VH/ZOOM/2,lx=me.x+me.vx*.3,ly=me.y+me.vy*.3,k=1-Math.pow(.002,dt);
+ cam.x+=(lx-cam.x)*k;cam.y+=(ly-cam.y)*k;
+ cam.x=hw*2>=RACE_W?RACE_W/2:clamp(cam.x,hw,RACE_W-hw);cam.y=hh*2>=RACE_H?RACE_H/2:clamp(cam.y,hh,RACE_H-hh);
+ if((R.hT=(R.hT||0)-dt)<=0){R.hT=.1;raceHud();}}
+function raceRender(){
+ const R=race;if(!R||!_raceImg)return;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle="#0b0c10";ctx.fillRect(0,0,VW,VH);
+ const sx=shake?rand(-shake,shake):0,sy=shake?rand(-shake,shake):0,q=v=>Math.round(v*SCALE)/SCALE;
+ ctx.save();ctx.translate(Math.round(VW/2*DPR)/DPR+sx,Math.round(VH/2*DPR)/DPR+sy);ctx.scale(ZOOM,ZOOM);ctx.translate(-q(cam.x),-q(cam.y));labelQueue.length=0;
+ ctx.drawImage(_raceImg,0,0,RACE_W,RACE_H);
+ R.skid.forEach((s,i)=>{ctx.globalAlpha=.4*Math.min(1,i/120+.15);px(ctx,s.x-4,s.y-4,8,8,"#08080a");});ctx.globalAlpha=1;
+ const list=R.all.filter(c=>inView(c.x,c.y,140)).sort((a,b)=>a.y-b.y);list.forEach(drawCar);
+ particles.forEach(p=>{ctx.globalAlpha=1-p.t/p.life;px(ctx,p.x-p.size/2,p.y-p.size/2,p.size,p.size,p.col);});ctx.globalAlpha=1;
+ const rk=raceRank();ctx.textAlign="center";
+ list.forEach(c=>{const n=rk.indexOf(c)+1,y=c.y-Math.max(38,Math.abs(Math.sin(c.angle))*c.h/2+14);
+  ctx.font=(c.me?"bold 20px":"bold 16px")+" Galmuri11,sans-serif";const t=String(n),w=ctx.measureText(t).width+14;
+  px(ctx,c.x-w/2,y-18,w,22,c.me?"#e2bd78":"rgba(12,10,9,.82)");ctx.fillStyle=c.me?"#1a120a":n===1?"#ffd98a":"#f7efe0";ctx.fillText(t,c.x,y);
+  if(c.me)for(let k=0;k<4;k++)px(ctx,c.x-7+k*1.75,y+4+k*1.75,14-k*3.5,1.9,"#e2bd78");});
+ ctx.restore();
+ let big="",sub="";
+ if(R.t<0){big=R.t<-3?"준비":String(Math.ceil(-R.t));if(R.t<-3)sub=isTouch()?"왼쪽 스틱을 가고 싶은 쪽으로 밀어라":"방향키·WASD 또는 오른쪽 마우스를 누르고 있기";}
+ else if(R.t<1)big="출발!";else if(R.msgT>0)big=R.msg;else if(R.wrong>.7){big="반대 방향!";}
+ if(big){const s=Math.min(84,VW/6);ctx.font="bold "+Math.round(s)+"px Galmuri11,sans-serif";const y=VH*.36;
+  ctx.fillStyle="#0a0908";for(const[a,b]of[[-4,0],[4,0],[0,-4],[0,4],[4,4],[-4,4]])ctx.fillText(big,VW/2+a,y+b);
+  ctx.fillStyle=R.wrong>.7&&R.t>1&&R.msgT<=0?"#ff6b6b":"#f6e3b4";ctx.fillText(big,VW/2,y);
+  if(sub){ctx.font="bold 14px Galmuri11,sans-serif";const w=ctx.measureText(sub).width+24;ctx.fillStyle="rgba(12,10,9,.85)";ctx.fillRect(VW/2-w/2,y+22,w,28);ctx.fillStyle="#f7efe0";ctx.fillText(sub,VW/2,y+41);}}}
+function raceMini(){ /* 작은 서킷 지도 바탕 */
+ const c=document.createElement("canvas");c.width=192;c.height=108;const x=c.getContext("2d"),P=TRK.P,k=192/RACE_W;x.lineJoin="round";
+ for(const[w,col]of[[9,"#0a0908"],[6,"#8a6534"],[3,"#f6e3b4"]]){x.lineWidth=w;x.strokeStyle=col;x.beginPath();P.forEach((p,i)=>x[i?"lineTo":"moveTo"](p.x*k,p.y*k));x.closePath();x.stroke();}
+ x.fillStyle="#fff";x.fillRect(P[0].x*k-6,P[0].y*k-1,12,3);race.mini=c;}
+function raceHud(){
+ const R=race;if(!R)return;const me=R.me,rk=raceRank(),n=R.rank||rk.indexOf(me)+1,lap=clamp(Math.floor(me.p/TRK.L)+1,1,RACE_LAPS);
+ $("rcPos").innerHTML="<b>"+n+"</b>/"+R.all.length+"등";$("rcLap").innerHTML="<b>"+lap+"</b>/"+RACE_LAPS+"바퀴";
+ $("rcTime").textContent=raceTime(Math.max(0,me.fin||R.t));$("rcSpd").textContent=Math.round(me.speed*.5)+" km/h";
+ const x=$("rcMap").getContext("2d"),k=192/RACE_W;x.clearRect(0,0,192,108);x.drawImage(R.mini,0,0);
+ for(const c of[...R.ai,me]){const s=c.me?9:6;x.fillStyle="#0a0908";x.fillRect(c.x*k-s/2-1,c.y*k-s/2-1,s+2,s+2);x.fillStyle=c.me?"#4ade80":c.color||"#fff";x.fillRect(c.x*k-s/2,c.y*k-s/2,s,s);}}
+function raceResult(){
+ const R=race,me=R.me;R.done=true;const pz=RACE_PRIZE[R.rank-1]||0,rec=!raceRec.best||me.fin<raceRec.best;
+ if(rec)raceRec.best=me.fin;if(R.rank===1)raceRec.win++;if(pz){player.money+=pz;sCoin();gainExp([80,50,35,20,20][R.rank-1]);}
+ const rows=raceRank().map((c,i)=>{const t=c.fin||R.t+(TRK.L*RACE_LAPS-c.p)/(c.top*.8);return'<div class="rcRow'+(c.me?" on":"")+'"><b>'+(i+1)+'</b><span>'+raceName(c)+(c.me?" (나)":"")+'</span><i>'+raceTime(t)+'</i></div>';}).join("");
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 '+(R.rank===1?"우승!":R.rank+"등으로 들어왔다")+'</h2>'+
+  '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span></div>'+rows+
+  '<button class="dBtn gold" id="rcAgain">🏁 한 번 더 '+(R.fee?"(빌리기 "+wonKo(R.fee)+")":"")+'</button><button class="dBtn" id="rcOut">도시로 돌아가기</button>');
+ $("uiClose").onclick=$("rcOut").onclick=()=>{closePanel();raceExit();};
+ const ag=$("rcAgain");ag.disabled=player.money<R.fee;ag.onclick=()=>{if(player.money<R.fee)return;player.money-=R.fee;closePanel();raceStart(R.src,R.fee);};
+ saveGame(false);}
+function raceQuit(){if(!race||race.done)return;
+ openPanel('<h2>🏁 기권할까?</h2><div class="sk">그만두면 상금은 없고 도시로 돌아간다.</div><button class="dBtn gold" id="rcGo">계속 달리기</button><button class="dBtn" id="rcStop">기권하기</button>');
+ $("rcGo").onclick=closePanel;$("rcStop").onclick=()=>{closePanel();raceExit();};}
+
+/* ===================== 로또 =====================
+   1~45 가운데 4개. 추첨은 당첨번호 4개 + 보너스 1개. 5분마다 추첨한다.
+   1·2·3등 확률은 진짜 로또(6/45)의 1·2·3등보다 100배 높다. 4·5등도 자주 나온다 */
+const LOTTO_T=300,LOTTO_PRICE=5000,LOTTO_MAX=20;
+const LOTTO_WIN=[0,5000000000,1500000000,100000000,10000,5000];
+const LOTTO_P=[0,100/8145060,600/8145060,22800/8145060,.05,.2];
+const lottoNew=()=>({no:1,t:LOTTO_T,tk:[],last:null});
+let lotto=lottoNew(),lottoPick=[],lottoShow=0;
+const lottoOk=a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(n=>Number.isInteger(n)&&n>=1&&n<=45);
+function lottoLoad(d){lotto=lottoNew();lottoPick=[];if(!d||typeof d!=="object")return;
+ lotto.no=Math.max(1,d.no|0);lotto.t=clamp(+d.t||LOTTO_T,1,LOTTO_T);
+ const tk=a=>(Array.isArray(a)?a:[]).filter(t=>t&&lottoOk(t.n)).slice(0,LOTTO_MAX).map(t=>({n:t.n,a:t.a?1:0,r:clamp(t.r|0,0,5)}));lotto.tk=tk(d.tk);
+ const l=d.last;if(l&&lottoOk(l.w)&&l.b>=1&&l.b<=45)lotto.last={no:l.no|0,w:l.w,b:l.b|0,tk:tk(l.tk),sum:Math.max(0,+l.sum||0)};}
+function lottoSome(n,no){const p=[];for(let i=1;i<=45;i++)if(!no||!no.includes(i))p.push(i);const o=[];while(o.length<n)o.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);return o;}
+const lottoSort=a=>[...a].sort((x,y)=>x-y);
+function lottoRank(n,w,b){const h=n.filter(v=>w.includes(v)).length;const x=n.includes(b);return h===4?1:h===3?x?2:3:h===2?x?4:5:0;}
+function lottoRoll(tk){ /* 당첨번호를 뽑는다. 정해진 확률로 산 번호 하나에 맞춘 결과가 나온다 */
+ const kinds=[...new Map(tk.map(t=>[lottoSort(t.n).join(),t.n])).values()],m=kinds.length;
+ if(m){let u=Math.random();const nat=k=>k*.73/148995,P=[0,(LOTTO_P[1]-nat(1))*m,(LOTTO_P[2]-nat(4))*m,(LOTTO_P[3]-nat(160))*m,Math.min(.22,LOTTO_P[4]*m),Math.min(.45,LOTTO_P[5]*m)];
+  for(let r=1;r<6;r++){if((u-=P[r])>=0)continue;
+   const t=kinds[Math.floor(Math.random()*m)],hit=[...t].sort(()=>Math.random()-.5).slice(0,[0,4,3,3,2,2][r]),w=[...hit,...lottoSome(4-hit.length,t)];
+   return{w:lottoSort(w),b:r===2||r===4?t.find(v=>!w.includes(v)):lottoSome(1,[...w,...t])[0]};}}
+ const a=lottoSome(5);return{w:lottoSort(a.slice(0,4)),b:a[4]};}
+const lottoBall=(n,cls,i)=>'<i class="lb c'+Math.min(4,Math.floor((n-1)/10))+(cls?" "+cls:"")+'"'+(i===undefined?"":' style="animation-delay:'+i*.45+'s"')+'>'+n+'</i>';
+const lottoLeft=()=>Math.floor(lotto.t/60)+":"+String(Math.floor(lotto.t%60)).padStart(2,"0");
+function lottoDraw(){
+ const tk=lotto.tk,{w,b}=lottoRoll(tk);let sum=0;const c=[0,0,0,0,0,0];
+ tk.forEach(t=>{t.r=lottoRank(t.n,w,b);c[t.r]++;sum+=LOTTO_WIN[t.r];});
+ const no=lotto.no;lotto={no:no+1,t:LOTTO_T,tk:[],last:{no,w,b,tk,sum}};
+ const open=!!document.getElementById("ltRoot")&&$("uiPanel").style.display==="flex";
+ if(tk.length){const best=[1,2,3,4,5].find(r=>c[r]);player.money+=sum;
+  if(!open)toast('<i class="ui" style="--i:26"></i> <b>로또 '+no+'회 추첨</b><br>'+w.map(n=>lottoBall(n)).join("")+' + '+lottoBall(b)+'<br>'+(best?[1,2,3,4,5].filter(r=>c[r]).map(r=>"<b>"+r+"등</b> "+c[r]+"장").join(" · ")+" · +"+wonKo(sum):"아쉽게 다 빗나갔다"),7500);
+  if(sum&&!open)sCoin();
+  if(best&&best<=2&&!open&&!race)burst(player.x,player.y-34,"#ffd60a",70,320);
+  updateHUD();saveGame(false);}
+ if(open){lottoShow=tk.length?1:0;openLotto();if(sum)setTimeout(sCoin,2300);}}
+function lottoTick(dt){if(race)return; /* 경주 중에는 추첨을 미룬다 */
+ lotto.t-=dt;if(lotto.t<=0)lottoDraw();const e=document.getElementById("ltLeft");if(e){const s=lottoLeft();if(e._s!==s){e._s=s;e.textContent=s;}}}
+function lottoBuy(list){
+ const n=Math.min(list.length,LOTTO_MAX-lotto.tk.length,Math.floor(player.money/LOTTO_PRICE));
+ if(n<=0){toast(lotto.tk.length>=LOTTO_MAX?"이번 회차는 "+LOTTO_MAX+"장까지 살 수 있다":"돈이 부족하다");return;}
+ player.money-=n*LOTTO_PRICE;lotto.tk.push(...list.slice(0,n));sCoin();updateHUD();saveGame(false);openLotto();}
+function openLotto(){
+ const card=$("uiCard"),was=document.getElementById("ltRoot")?card.scrollTop:0,show=lottoShow;lottoShow=0;
+ const L=lotto.last,room=LOTTO_MAX-lotto.tk.length,row=(t,i,w,b)=>'<div class="ltRow'+(t.r?" win":"")+'"><b>'+(i+1)+'</b><span>'+t.n.map(n=>lottoBall(n,w&&!w.includes(n)&&!((t.r===2||t.r===4)&&n===b)?"off":"")).join("")+'</span><small>'+(w?t.r?t.r+"등":"꽝":t.a?"자동":"직접")+'</small></div>';
+ const win=L?[...L.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="ltRoot"></div><h2><i class="ui" style="--z:24px;--i:26"></i> 로또</h2>'+
+  '<div class="raceMoney"><b>'+lotto.no+'회 추첨까지 <span id="ltLeft">'+lottoLeft()+'</span></b><span>한 장 '+LOTTO_PRICE.toLocaleString()+'원 · 보유 '+wonKo(player.money)+'</span></div>'+
+  (L?'<div class="ltLast"><div class="sk">'+L.no+'회 당첨번호</div><div class="ltBalls">'+L.w.map((n,i)=>lottoBall(n,show?"pop":"",show?i:undefined)).join("")+'<em>+</em>'+lottoBall(L.b,show?"pop":"",show?4:undefined)+'<small>보너스</small></div>'+
+    (L.tk.length?'<div class="sk ltSum'+(show?" pop":"")+'">'+(L.sum?'🎉 <b>당첨금 +'+wonKo(L.sum)+'</b>':"내 번호는 모두 빗나갔다")+'</div>':"")+'</div>':"")+
+  '<div class="gradeTitle" style="color:#e2bd78">번호 고르기 <span class="sk" id="ltN">'+lottoPick.length+'/4</span></div>'+
+  '<div class="ltGrid">'+Array.from({length:45},(_,i)=>'<button data-ln="'+(i+1)+'" class="'+(lottoPick.includes(i+1)?"on":"")+'">'+(i+1)+'</button>').join("")+'</div>'+
+  '<div class="ltIn"><input id="ltIn" type="text" inputmode="text" autocomplete="off" maxlength="20" placeholder="직접 입력: 3 11 27 45" value="'+lottoPick.join(" ")+'"><button class="dBtn" id="ltClear">지우기</button></div>'+
+  '<div class="ltBtns"><button class="dBtn gold" id="ltBuy" '+(lottoPick.length===4&&room>0?"":"disabled")+'>이 번호로 사기</button><button class="dBtn" id="ltFill">'+(lottoPick.length&&lottoPick.length<4?"나머지 자동":"자동으로 고르기")+'</button></div>'+
+  '<div class="ltBtns">'+[1,5,10,20].map(n=>'<button class="dBtn" data-la="'+n+'" '+(room>=n&&player.money>=n*LOTTO_PRICE?"":"disabled")+'>자동 '+n+'장</button>').join("")+'</div>'+
+  '<div class="gradeTitle" style="color:#e2bd78">이번 회차 내 번호 <span class="sk">'+lotto.tk.length+'/'+LOTTO_MAX+'</span></div>'+(lotto.tk.length?lotto.tk.map((t,i)=>row({n:t.n,a:t.a},i)).join(""):'<div class="sk">아직 산 번호가 없다.</div>')+
+  (win.length?'<div class="gradeTitle" style="color:#e2bd78">'+L.no+'회 내 결과</div>'+win.map((t,i)=>row(t,i,L.w,L.b)).join(""):"")+
+  '<div class="gradeTitle" style="color:#e2bd78">당첨 안내</div><div class="ltHelp">'+[["1등","4개 모두","1/"+Math.round(1/LOTTO_P[1]).toLocaleString()],["2등","3개 + 보너스","1/"+Math.round(1/LOTTO_P[2]).toLocaleString()],["3등","3개","1/"+Math.round(1/LOTTO_P[3])],["4등","2개 + 보너스","약 1/20"],["5등","2개","약 1/5"]].map((r,i)=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span><i>'+wonKo(LOTTO_WIN[i+1])+'</i><small>'+r[2]+'</small></div>').join("")+'</div>'+
+  '<div class="sk">1·2·3등은 진짜 로또보다 <b>100배</b> 잘 된다. 4·5등 확률은 한 장만 샀을 때이고, 많이 사면 한 장당 확률은 낮아진다. 당첨금은 추첨할 때 바로 들어온다.</div>');
+ $("uiClose").onclick=closePanel;card.scrollTop=show?0:was;
+ card.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const n=+b.dataset.ln;if(lottoPick.includes(n))lottoPick=lottoPick.filter(v=>v!==n);else if(lottoPick.length<4)lottoPick=lottoSort([...lottoPick,n]);else{toast("4개를 다 골랐다. 바꾸려면 고른 번호를 다시 눌러라",2200);return;}openLotto();});
+ /* 쓰는 동안 창을 다시 그리지 않고 고른 번호만 맞춘다 */
+ const nums=()=>[...new Set(($("ltIn").value.match(/\d+/g)||[]).map(Number))];
+ $("ltIn").oninput=()=>{const a=nums();lottoPick=lottoSort(a.filter(n=>n>=1&&n<=45).slice(0,4));$("ltBuy").disabled=!lottoOk(a)||room<=0||player.money<LOTTO_PRICE;$("ltN").textContent=lottoPick.length+"/4";
+  card.querySelectorAll("[data-ln]").forEach(b=>b.classList.toggle("on",lottoPick.includes(+b.dataset.ln)));};
+ $("ltIn").onchange=()=>{const a=nums();if(a.some(n=>n<1||n>45))toast("번호는 1부터 45까지다",2200);else if(a.length>4)toast("번호는 4개까지다",2200);};
+ $("ltIn").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("ltIn").blur();}};
+ $("ltClear").onclick=()=>{lottoPick=[];openLotto();};
+ $("ltFill").onclick=()=>{lottoPick=lottoPick.length===4?lottoSort(lottoSome(4)):lottoSort([...lottoPick,...lottoSome(4-lottoPick.length,lottoPick)]);openLotto();};
+ $("ltBuy").onclick=()=>{if(lottoPick.length!==4)return;const n=lottoPick;lottoPick=[];lottoBuy([{n,a:0,r:0}]);};
+ card.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>lottoBuy(Array.from({length:+b.dataset.la},()=>({n:lottoSort(lottoSome(4)),a:1,r:0}))));}
 function loop(now){
  requestAnimationFrame(loop);
  let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now; /* 백그라운드 복귀·터치 폭주로 dt가 커지지 않게 0.05초 상한 */
@@ -23830,12 +24122,13 @@ function loop(now){
    $("demonPanel").style.display==="flex"||
    ($("uiPanel").style.display==="flex"&&!$("uiPanel").classList.contains("trialField")); /* 재판 선택 창은 필드를 멈추지 않는다 */
  sirenTick(paused||mode!=="play");
+ if(mode==="play")try{lottoTick(dt);}catch(e){}
  if(hitstopDelay>0)hitstopDelay-=dt;
  if(mode==="play"&&!paused&&hitstopT>0){hitstopT-=dt;acc=0;}
  else if(mode==="play"&&!paused){
    acc+=dt;let steps=0;
    while(acc>=STEP&&steps<4){
-     try{update(STEP);}catch(err){ /* 오류 한 번으로 화면이 멈춰 튕긴 것처럼 보이지 않게 */
+     try{if(race)raceUpdate(STEP);else update(STEP);}catch(err){ /* 오류 한 번으로 화면이 멈춰 튕긴 것처럼 보이지 않게 */
        loop.errN=(loop.errN||0)+1;
        if(loop.errN===1&&window.console)console.error("update error",err);
        particles.length=0;projectiles.length=0;acc=0;break;}
@@ -23843,7 +24136,7 @@ function loop(now){
    if(acc>=STEP)acc=0; /* 너무 밀리면 버려서 순간이동 방지 */
  }else{timeNow+=dt;acc=0;}
  if(mode==="play"){
-   try{render();}catch(err){
+   try{if(race)raceRender();else render();}catch(err){
      loop.errN=(loop.errN||0)+1;
      if(loop.errN===1&&window.console)console.error("render error",err);
      try{ctx.restore();}catch(e2){}}
