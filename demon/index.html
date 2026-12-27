@@ -3575,7 +3575,8 @@ function sirenTick(quiet){
    시선처리: 방향 모션은 총 8컷 — 위(뒷모습)·아래(정면)·왼쪽·오른쪽 옆모습에
    대각선 동북·서북·남동·서남 3/4 모습까지, 이동 방향 그대로 바뀐다. */
 /* BLOCK·snapB는 위 resize 쪽에 정의됨 — 모든 사물을 이 격자에 맞춘다 */
-function px(c,x,y,w,h,col){c.fillStyle=col;
+let _gc=null; /* 바닥을 띠로 나눠 그릴 때 그 띠 [왼쪽,위,오른쪽,아래]. 밖의 네모는 건너뛴다 */
+function px(c,x,y,w,h,col){if(_gc&&(y>_gc[3]||x>_gc[2]||y+h<_gc[1]||x+w<_gc[0]))return;c.fillStyle=col;
  c.fillRect(snapB(x),snapB(y),Math.max(BLOCK,snapB(w)),Math.max(BLOCK,snapB(h)));}
 function shade(hex,amt){if(!hex||hex[0]!=="#")return hex;
  const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
@@ -3584,6 +3585,7 @@ function shade(hex,amt){if(!hex||hex[0]!=="#")return hex;
 function hash2(x,y){const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);}
 /* 픽셀 타원(계단형) — 매끈한 ellipse 대신 네모 점으로 찍는다 */
 function pxEllipse(c,cx,cy,rx,ry,col,step){
+ if(_gc&&(cy-ry>_gc[3]||cy+ry<_gc[1]||cx-rx>_gc[2]||cx+rx<_gc[0]))return;
  c.fillStyle=col;
  for(let y=-ry;y<ry;y+=BLOCK){const t=y/ry,w=rx*Math.sqrt(Math.max(0,1-t*t));
   c.fillRect(snapB(cx-w),snapB(cy+y),Math.max(BLOCK,snapB(w*2)),BLOCK);}}
@@ -3694,8 +3696,9 @@ function texFill(x,y,w,h,name){if(w<=0||h<=0||!TEX[name])return;
  if(_bake){ctx.fillStyle=TEX[name];ctx.fillRect(x,y,w,h);return;}
  const vx0=cam.x-VW/ZOOM/2-90,vy0=cam.y-VH/ZOOM/2-90;
  const vx1=cam.x+VW/ZOOM/2+90,vy1=cam.y+VH/ZOOM/2+90;
- const x0=Math.max(x,vx0),y0=Math.max(y,vy0);
- const x1=Math.min(x+w,vx1),y1=Math.min(y+h,vy1);
+ let x0=Math.max(x,vx0),y0=Math.max(y,vy0);
+ let x1=Math.min(x+w,vx1),y1=Math.min(y+h,vy1);
+ if(_gc){x0=Math.max(x0,_gc[0]);y0=Math.max(y0,_gc[1]);x1=Math.min(x1,_gc[2]);y1=Math.min(y1,_gc[3]);}
  if(x1<=x0||y1<=y0)return;
  ctx.fillStyle=TEX[name];ctx.fillRect(x0,y0,x1-x0,y1-y0);}
 /* 바닥 잔디테일: 낙엽·균열·자갈·풀포기·꽃을 보이는 화면에 촘촘히 */
@@ -6952,8 +6955,8 @@ function gndPart(x,y,pw,ph){
  const main=ctx,vw0=VW,vh0=VH,cx0=cam.x,cy0=cam.y,g=GND.g,s=GND.s,P=150;
  try{ctx=g;cam.x=GND.cx+(x+pw/2-GND.ox)/s;cam.y=GND.cy+(y+ph/2-GND.oy)/s;VW=(pw/s+P*2)*ZOOM;VH=(ph/s+P*2)*ZOOM;
   g.setTransform(1,0,0,1,0,0);g.save();g.beginPath();g.rect(x,y,pw,ph);g.clip();g.globalAlpha=1;g.globalCompositeOperation="source-over";g.imageSmoothingEnabled=false;
-  g.fillStyle="#8f8772";g.fillRect(x,y,pw,ph);g.setTransform(s,0,0,s,GND.ox-GND.cx*s,GND.oy-GND.cy*s);drawMap();}
- catch(e){GND.s=0;throw e;}finally{g.restore();ctx=main;VW=vw0;VH=vh0;cam.x=cx0;cam.y=cy0;}}
+  g.fillStyle="#8f8772";g.fillRect(x,y,pw,ph);g.setTransform(s,0,0,s,GND.ox-GND.cx*s,GND.oy-GND.cy*s);_gc=[(x-GND.ox)/s+GND.cx-6,(y-GND.oy)/s+GND.cy-6,(x+pw-GND.ox)/s+GND.cx+6,(y+ph-GND.oy)/s+GND.cy+6];drawMap();}
+ catch(e){GND.s=0;throw e;}finally{_gc=null;g.restore();ctx=main;VW=vw0;VH=vh0;cam.x=cx0;cam.y=cy0;}}
 function drawGround(shx,shy){
  if(player.prison||_bake){GND.t=-1e9;drawMap();return;}
  const s=ZOOM*DPR,cx=snapB(cam.x),cy=snapB(cam.y),m=Math.ceil(GND.M*s),w=Math.ceil(VW*DPR)+m*2,h=Math.ceil(VH*DPR)+m*2,now=performance.now();
@@ -7658,8 +7661,30 @@ const _bldCache=new Map();let _bldBytes=0,_bldFrame=0,_bldBaked=0;
 const _bldMax=()=>(isTouch()?28:72)*1048576;
 function dropBuildingCache(b){const e=_bldCache.get(b);if(!e)return;_bldBytes-=e.bytes;e.cv.width=0;e.cv.height=0;_bldCache.delete(b);}
 function clearBuildingCache(idle){[..._bldCache.entries()].forEach(([b,e])=>{if(!idle||_bldFrame-e.at>idle||inInterior)dropBuildingCache(b);});}
-if(document.fonts){document.fonts.ready.then(()=>clearBuildingCache(0)).catch(()=>{});
- if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>clearBuildingCache(0));}
+/* 나무·장식·소품·동상·가로등도 네모 수십~수백 개라 한 번 그려 두고 다시 쓴다. q=[왼쪽,위,오른쪽,아래] */
+const _objCache=new Map();let _objBytes=0,_objN=0,_objOff=false;
+function dropObj(k){const e=_objCache.get(k);if(!e)return;_objBytes-=e.bytes;e.cv.width=0;e.cv.height=0;_objCache.delete(k);}
+function clearObjCache(){[..._objCache.keys()].forEach(dropObj);}
+function bakeObj(o,q,sig,fn){
+ if(_objOff||_bake){fn();return;}
+ sig=SCALE+"|"+sig;let e=_objCache.get(o);if(e&&e.sig!==sig){dropObj(o);e=null;}
+ if(!e){const ox=snapB(q[0]),oy=snapB(q[1]),cw=Math.ceil((q[2]-ox)*SCALE),ch=Math.ceil((q[3]-oy)*SCALE),bytes=cw*ch*4,max=(isTouch()?14:36)*1048576;
+  if(_objN>=6||!(cw>0&&ch>0)){fn();return;} /* 한 화면에 여섯 개까지만 새로 만든다 */
+  while(_objBytes+bytes>max){const f=_objCache.entries().next().value;if(!f||_bldFrame-f[1].at<3){fn();return;}dropObj(f[0]);}
+  const cv2=document.createElement("canvas");cv2.width=cw;cv2.height=ch;const g=cv2.getContext("2d"),main=ctx;if(!g){fn();return;}_objN++;
+  g.imageSmoothingEnabled=false;g.setTransform(SCALE,0,0,SCALE,-Math.round(ox*SCALE),-Math.round(oy*SCALE));
+  try{ctx=g;_bake=true;fn();}finally{ctx=main;_bake=false;}
+  e={cv:cv2,ox,oy,bytes,sig,at:0};_objBytes+=bytes;}
+ else _objCache.delete(o);
+ e.at=_bldFrame;_objCache.set(o,e);ctx.drawImage(e.cv,e.ox,e.oy,e.cv.width/SCALE,e.cv.height/SCALE);}
+const STAT_OBJ=[{},{},{}];
+const treeS=t=>bakeObj(t,[t.x-t.r*1.7-8,t.y-t.r*3.4-40,t.x+t.r*1.9+8,t.y+t.r+34],"t"+t.r+t.x+t.y,()=>drawTree(t));
+const lampS=l=>bakeObj(l,[l.x-90,l.y-64,l.x+90,l.y+34],"l"+(nightFactor()>.3),()=>drawLamp(l));
+const decorS=d=>d.type==="flag"?drawDecor(d):bakeObj(d,[d.x-48,d.y-80,d.x+48,d.y+26],d.type,()=>drawDecor(d));
+const propS=p=>p.shake>0||p.type!=="vending"&&p.type!=="crate"?drawProp(p):bakeObj(p,[p.x-30,p.y-24,p.x+p.w+34,p.y+p.h+24],p.type+p.x+p.y,()=>drawProp(p));
+const facS=f=>{if(f.type==="traffic"){drawFacility(f);return;}if(!inView(f.x+f.w/2,f.y+f.h/2,240))return;bakeObj(f,[f.x-46,f.y-104,f.x+f.w+56,f.y+f.h+f.w*.22+16],f.type+f.price+f.name+f.label+isTouch(),()=>drawFacility(f));};
+if(document.fonts){document.fonts.ready.then(()=>{clearBuildingCache(0);clearObjCache();}).catch(()=>{});
+ if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{clearBuildingCache(0);clearObjCache();});}
 function drawBuilding(b){
  if(b.zoo){drawZooGate(b);return;}
  const nf=nightFactor(),rm=Math.max(52,b.w*.13+12),bm=Math.max(46,b.w*.2+16);
@@ -10338,7 +10363,7 @@ function crewFolTick(){
 const crewThreat=e=>{let b=null,bd=e._sn?1700:520;for(const o of enemies){if(o.dead||o._tf||o===e||isThrall(o)||o.charmedT>0||!(o.aggro||o._foe===player)||o.mayor&&!rivalAngry(o))continue;if(dist(o,player)>(e._sn?850:620))continue;const d=dist(o,e);if(d<bd){bd=d;b=o;}}return b;};
 function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으면 메뉴 세력에서 나중에 부른다 */
  const h=hgOf();if(tmHas(k))return true;if(h.team.length>=CREW_CAP)return false;h.team.push({k,z:-1,r:0});crewFix(h);tfMenT=0;return true;}
-function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){P.im=new Image();P.im.src="assets/folk8-"+D.s+"-v"+(P.v||1)+".webp";} /* 그림을 미리 불러온다 */
+function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){folkLoad(P,D.s);} /* 그림을 미리 불러온다 */
  e.mtype={...e.mtype,name:tmName(m),hp,dmg:e.mtype.dmg*D.dm,speed:e.mtype.speed*D.sp};
  return Object.assign(e,{_tf:"my",_mm:m,title:tmName(m),sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,_ds:D.ds||0,_sg:D.sg||0,_sn:D.sn||0,_ck:D.sn?0:1,tier:D.w>=6?6:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
 function crewPick(z){const out=tfMen("my").map(e=>e._mm),l=crewOk(z).filter(m=>!out.includes(m)&&!(TM[m.k].nm&&(c=>c&&dist(c,player)<1300)(storyNpc(m.k))));
@@ -19124,7 +19149,7 @@ let rainDrops=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),s:ra
 let snowFlakes=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:rand(.5,1.2),p:rand(0,6)}));
 let labelQueue=[]; /* 이름표는 나무·사물에 가려지지 않게 맨 마지막에 그린다 */
 function render(){
- _bldFrame++;_bldBaked=0;
+ _bldFrame++;_bldBaked=0;_objN=0;
  render._snapIdx=0; /* 오류가 나도 다음 프레임에 스냅 풀이 계속 늘지 않게 */
  if(render._snapPool&&render._snapPool.length>24){
   render._snapPool.splice(24).forEach(c=>{c.width=0;c.height=0;});}
@@ -19218,14 +19243,14 @@ function render(){
        ctx.fillStyle="#bfe0ff";ctx.fillText(n.role,n.x,n.y-86);}}}));
  }else{
  BUILDINGS.forEach(b=>{if(inView(b.x+b.w/2,b.y+b.h/2,620))drawables.push({y:b.y+b.h,f:()=>{drawBuilding(b);drawBuildingDamage(b);}});});
- TREES.forEach(t=>{if(inView(t.x,t.y,140))drawables.push({y:t.y+10,f:()=>drawTree(t)});});
- LAMPS.forEach(l=>{if(inView(l.x,l.y,120))drawables.push({y:l.y,f:()=>drawLamp(l)});});
- DECOR.forEach(d=>{if(inView(d.x,d.y,150))drawables.push({y:d.y+6,f:()=>drawDecor(d)});});
- PROPS.forEach(p=>{if(!p.dead&&inView(p.x+p.w/2,p.y+p.h/2,140))drawables.push({y:p.y+p.h,f:()=>drawProp(p)});});
- FACILITIES.forEach(f=>{if(inView(f.x+f.w/2,f.y+f.h/2,300))drawables.push({y:f.y+f.h,f:()=>drawFacility(f)});});
- drawables.push({y:1064,f:()=>drawSejong(1300,1062)});
- drawables.push({y:1330,f:()=>drawYiSunSin(1300,1328)});
- drawables.push({y:308,f:()=>drawHaetae(1056,306)});
+ TREES.forEach(t=>{if(inView(t.x,t.y,140))drawables.push({y:t.y+10,f:()=>treeS(t)});});
+ LAMPS.forEach(l=>{if(inView(l.x,l.y,120))drawables.push({y:l.y,f:()=>lampS(l)});});
+ DECOR.forEach(d=>{if(inView(d.x,d.y,150))drawables.push({y:d.y+6,f:()=>decorS(d)});});
+ PROPS.forEach(p=>{if(!p.dead&&inView(p.x+p.w/2,p.y+p.h/2,140))drawables.push({y:p.y+p.h,f:()=>propS(p)});});
+ FACILITIES.forEach(f=>{if(inView(f.x+f.w/2,f.y+f.h/2,300))drawables.push({y:f.y+f.h,f:()=>facS(f)});});
+ if(inView(1300,1000,220))drawables.push({y:1064,f:()=>bakeObj(STAT_OBJ[0],[1190,860,1410,1130],"s",()=>drawSejong(1300,1062))});
+ if(inView(1300,1260,220))drawables.push({y:1330,f:()=>bakeObj(STAT_OBJ[1],[1190,1110,1410,1400],"y",()=>drawYiSunSin(1300,1328))});
+ if(inView(1056,270,160))drawables.push({y:308,f:()=>bakeObj(STAT_OBJ[2],[980,190,1130,340],"h",()=>drawHaetae(1056,306))});
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>drawCar(c)});});
  drawHouseDoors(drawables);
  BILLBOARDS.forEach(b=>{if(inView(b.x,b.y,260))drawables.push({y:b.y+70,f:()=>drawBillboard(b)});});
@@ -19697,7 +19722,7 @@ function discUrl(D,col,full,ring){
  if(ring){const q=(a,b)=>{x.fillStyle="#d2ab68";for(let k=0;k<5;k++)for(let m=-k;m<=k;m++)x.fillRect(Math.round(r+(a?a*(r-10-k):m)),Math.round(r+(b?b*(r-10-k):m)),1,1);};q(0,-1);q(0,1);q(-1,0);q(1,0);}
  if(col==="knob")for(let k=-6;k<=6;k++){x.fillStyle=k<0?"#f6e3b4":"#d2ab68";x.fillRect(Math.round(r-6+Math.abs(k)),Math.round(r+k),(6-Math.abs(k))*2+1,1);}
  return _disc[id]="url("+c.toDataURL()+")";}
-function discFit(b,col,full,ring){const D=b.offsetWidth;if(!D)return;const id=D+col+!!full;if(b._disc===id)return;b._disc=id;b.style.backgroundImage=discUrl(D,col,!!full,!!ring);}
+function discFit(b,col,full,ring){const dq=col+!!full+innerWidth,dn=performance.now();if(b._dq===dq&&b._disc&&dn-b._dt<1000)return;b._dq=dq;b._dt=dn;const D=b.offsetWidth;if(!D)return;const id=D+col+!!full;if(b._disc===id)return;b._disc=id;b.style.backgroundImage=discUrl(D,col,!!full,!!ring);}
 /* 다섯 글자까지는 한 줄, 더 길면 띄어쓰기에서 두 줄로 */
 function skName2(n){
  if(n.length<=5||!n.includes(" "))return escHtml(n);
@@ -20383,6 +20408,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"끊김 줄이기",items:["나무, 가로등, 장식, 동상을 매번 새로 그리지 않고 한 번 그려 둔 그림을 다시 쓴다. 광화문처럼 물건이 많은 곳이 부드러워진다.","용병 그림을 미리 풀어 두어 처음 나타날 때 덜 멈칫한다."]},
  {date:"2026-12-27",title:"용병과 가드 이름",items:["용병과 가드가 별명 대신 사람 이름을 쓴다. 참새는 박준서, 제비는 이소담, 부엉이는 곽동혁, 황조롱이는 루카스, 백로는 엘레나, 까마귀는 신재윤이다.","솔개는 나탈리, 공작은 스칼렛, 독수리는 말릭, 매는 천무혁, 흰머리수리는 아킬라다. 블라인드는 그대로 별명을 쓴다.","같은 옷을 입은 가드나 하급 용병을 더 고용하면 다른 이름의 사람이 온다."]},
  {date:"2026-12-27",title:"하급 가드 네 명",items:["가드 강도진, 서태오, 차유진, 빅터를 고용할 수 있다. 값이 싸고 튼튼하며 맨주먹으로 싸운다. 여러 명 고용할 수 있다."]},
  {date:"2026-12-27",title:"병원 접수대",items:["병원 접수대에 간호사가 앉아 안내한다. 의사는 진료실에 있다."]},
@@ -23117,8 +23143,10 @@ function shootGun(e,f,ang,o){if(msMute)return;const p=gunTip(e,ang,f),near=dist(
 let LKT=-1,ARM=null;
 function drawArm(F,s){const A=LSA[ARM.i],q=F.at[8][ARM.fire?A[3]:A[2]],m=A[2]?-1:1,p=A[2]?[258,177]:[235,188],g=ARM.i<4;ctx.save();ctx.translate((A[0]-280)*s,A[1]*s); /* m=1 그림은 왼쪽을 본다 */
  if(m>0){if(g)ctx.rotate(ARM.q-Math.PI);else{ctx.rotate(ARM.q);ctx.scale(-1,1);}}else ctx.rotate(ARM.q);ctx.drawImage(F.im,q[0],q[1],q[2],q[3],(q[4]-p[0])*s,(q[5]-p[1])*s,q[2]*s,q[3]*s);ctx.restore();}
+/* 큰 그림은 다른 일을 하는 사이에 풀어 둔다. 처음 나올 때 화면이 멈칫하지 않는다 */
+function folkLoad(F,n){const im=F.im=new Image(),ok=()=>{if(im.naturalWidth)F.ok=1;};im.onload=()=>{if(im.decode)im.decode().then(ok,ok);else ok();};im.src="assets/folk8-"+n+"-v"+(F.v||1)+".webp";}
 function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
- const F=FOLK8[e.sprite];if(!F.im){F.im=new Image();F.im.src="assets/folk8-"+e.sprite+"-v"+(F.v||1)+".webp";}if(!F.im.complete||!F.im.naturalWidth)return;
+ const F=FOLK8[e.sprite];if(!F.im)folkLoad(F,e.sprite);if(!F.ok)return;
  const d=dirFromFace(face),r=F.one?0:F.tip&&e.shot>0?Math.cos(face)<0?8:9:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
  if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
  let row=r,fl=0;
@@ -26716,7 +26744,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-161";
+const BUILD="20261227-162";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
