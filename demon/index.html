@@ -14448,7 +14448,7 @@ function openKarma(){
  $("uiClose").onclick=closePanel;}
 /* ===== 악마의 초대장: 레벨이 오를 때 낮은 확률로 악마가 나타나 건네준다.
    펼쳐서 받아들이면 퀘스트를 하고, 다 하면 그 악마를 직접 만나 계약할지 정한다 ===== */
-const INV_MAX=5,INV_CHANCE=.05,INV_W={knight:50,president:26,count:13,marquis:7,prince:3,duke:1.5,king:.7,greater:5};
+const INV_MAX=5,INV_CHANCE=.05,INV_W={knight:42,president:24,count:13,marquis:8,prince:5,duke:3.5,king:2.5,greater:2}; /* 합 100. 높은 악마일수록 낮다 */
 let invites=[],invVisit=null; /* invites=[{d,n:아직 건네받기 전}] */
 function invitePick(){
  const has=d=>invites.some(v=>v.d===d),w=Object.entries(INV_W).map(([k,n])=>{
@@ -18584,6 +18584,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"초대장 확률 조정",items:["초대장은 높은 악마일수록 드물게 온다. 기사 42%, 총재 24%, 백작 13%, 후작 8%, 왕자 5%, 공작 3.5%, 왕 2.5%, 위대한 악마 2%. 위대한 악마는 레벨 50부터 나온다."]},
  {date:"2026-12-27",title:"레이싱 새 맵: 한강 야경 서킷",items:["레이싱에서 맵을 고를 수 있다. 새 맵 한강 야경 서킷은 난이도 어려움이고 6바퀴를 돈다. 상대가 더 빠른 만큼 상금도 두 배라 1등이 6,000만 원이다.","최고 기록과 우승 횟수는 맵마다 따로 센다. 하루 참가 5번은 두 맵을 합쳐서 센다."]},
  {date:"2026-12-27",title:"레이싱 악셀 버튼",items:["폰으로 레이싱을 할 때 오른쪽에 악셀 버튼이 생겼다. 누르면 전속력으로 달리고 떼면 느려진다. 스틱만 밀면 천천히 간다."]},
  {date:"2026-12-27",title:"로또 자동 구매 확인",items:["로또 자동을 누르면 번호를 먼저 보여 준다. 보고 나서 사거나, 다시 뽑거나, 취소할 수 있다."]},
@@ -23838,7 +23839,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-104";
+const BUILD="20261227-105";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

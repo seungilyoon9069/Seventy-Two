@@ -14444,7 +14444,7 @@ function openKarma(){
  $("uiClose").onclick=closePanel;}
 /* ===== 악마의 초대장: 레벨이 오를 때 낮은 확률로 악마가 나타나 건네준다.
    펼쳐서 받아들이면 퀘스트를 하고, 다 하면 그 악마를 직접 만나 계약할지 정한다 ===== */
-const INV_MAX=5,INV_CHANCE=.05,INV_W={knight:50,president:26,count:13,marquis:7,prince:3,duke:1.5,king:.7,greater:5};
+const INV_MAX=5,INV_CHANCE=.05,INV_W={knight:42,president:24,count:13,marquis:8,prince:5,duke:3.5,king:2.5,greater:2}; /* 합 100. 높은 악마일수록 낮다 */
 let invites=[],invVisit=null; /* invites=[{d,n:아직 건네받기 전}] */
 function invitePick(){
  const has=d=>invites.some(v=>v.d===d),w=Object.entries(INV_W).map(([k,n])=>{
@@ -23489,7 +23489,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p84";
+const BUILD="20261227-p85";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
