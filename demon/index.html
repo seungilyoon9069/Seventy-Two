@@ -4702,8 +4702,8 @@ function drawPalmFire(c,x,y,boost){
   c.globalAlpha=a0*(1-p*.6);c.fillStyle=p<.35?"#cfa8ff":p<.7?"#8b3dff":"#4a14b8";c.fillRect(Math.round(ex/u)*u,Math.round(ey/u)*u,w*u,w*u);}
  c.globalAlpha=a0;}
 /* 메피스토펠레스가 걸으면 발 바로 옆 땅에서 해골이 솟고, 지나가면 곧 가라앉는다. 길게 남지 않는다 */
-const SKULL_IMG=new Image();SKULL_IMG.src="assets/mephisto-skulls-v1.png";
-const SKULL_CUT=[[0,0,40,42],[40,11,35,31],[75,9,34,33],[109,9,31,33],[140,23,23,19],[163,26,18,16]];
+const SKULL_IMG=new Image();SKULL_IMG.src="assets/mephisto-skulls-v2.png";
+const SKULL_CUT=[[0,0,49,31],[49,3,42,28],[91,3,42,28],[133,3,41,28],[174,12,32,19],[206,15,29,16]],SOIL_Y=31,SOIL_H=11;
 const _boneTrail=new WeakMap();
 /* 방향(동·남동·남·남서·서·북서·북·북동)마다 발 옆 해골 자리: [가로, 세로, 모양]. 0 큰 무더기, 1~3 무더기, 4~5 낱개 */
 const SKULL_SET=[[[-26,5,0],[21,1,3],[31,6,4]],[[-24,0,2],[17,-9,5],[27,3,4]],[[25,0,3],[-23,-10,5]],[[26,0,3],[-24,4,5]],
@@ -4725,10 +4725,11 @@ function drawBones(c,L,y,front,B,hop){
  const a0=c.globalAlpha;
  for(const o of L.filter(o=>o.y>y+1===front).sort((a,b)=>a.y-b.y)){
   const[sx,sy,w,h]=SKULL_CUT[o.k],a=timeNow-o.t,up=a<.2?a/.2:1,dn=o.out?1-(timeNow-o.out)/.28:1,v=Math.max(0,Math.min(up*(1.6-.6*up),dn));
-  const rows=Math.max(1,Math.min(h,Math.round(h*v))),jump=hop*(3+hash2(o.s,199)*5)*Math.abs(Math.sin(timeNow*18+o.s)),X=Math.round((o.x-w*B/2)/B)*B,Y=Math.round((o.y-rows*B-jump)/B)*B;
-  c.globalAlpha=a0*.36*v;pxEllipse(c,o.x,o.y-1,w*B*.62,w*B*.2,"#0d1410",2);
-  c.globalAlpha=a0;c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;c.translate(o.f?X+w*B:X,Y);if(o.f)c.scale(-1,1);
-  c.drawImage(SKULL_IMG,sx,sy,w,rows,0,0,w*B,rows*B);c.restore();
+  /* 흙더미가 먼저 볼록해지고 그 뒤로 해골이 밀려 올라온다. 밑동은 늘 흙에 묻혀 있다 */
+  const rows=Math.max(0,Math.min(h,Math.round(h*v))),jump=hop*2*Math.abs(Math.sin(timeNow*18+o.s)),X=Math.round((o.x-w*B/2)/B)*B,Y=Math.round(o.y/B)*B,soil=Math.max(1,Math.round(SOIL_H*Math.min(1,v*1.8)));
+  c.save();c.imageSmoothingEnabled=B*ZOOM*DPR<1;
+  if(rows)c.drawImage(SKULL_IMG,sx,sy,w,rows,X,Y-Math.round(rows+jump)*B,w*B,rows*B);
+  c.drawImage(SKULL_IMG,sx,SOIL_Y,w,soil,X,Y-(soil-3)*B,w*B,soil*B);c.restore();
   if(a<.45){const q=a/.45;for(const s of[-1,-.3,.6,1])px(c,o.x+s*(w*B*.4+q*8),o.y-Math.sin(q*Math.PI)*(6+hash2(o.s,s*9+20)*7),2,2,s>0?"#4a3a2a":"#6d5a3e");} /* 솟을 때 튀는 흙 */
  }
  c.globalAlpha=a0;}
@@ -18200,7 +18201,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-27",title:"메피스토펠레스 개편",items:["메피스토펠레스가 새 모습으로 바뀌었다. 검은 뿔과 붉은 날개, 긴 머리를 8방향으로 새로 그렸다.","손바닥 위에서 보라색 불꽃이 일렁인다. 싸울 때는 크게 타오른다.","걸으면 발 주변 땅에서 해골 무더기가 솟아 깔리고, 지나가면 다시 가라앉는다."]},
+ {date:"2026-12-27",title:"메피스토펠레스 개편",items:["메피스토펠레스가 새 모습으로 바뀌었다. 검은 뿔과 붉은 날개, 긴 머리를 8방향으로 새로 그렸다.","손바닥 위에서 보라색 불꽃이 일렁인다. 싸울 때는 크게 타오른다.","걸으면 발 옆 땅에서 흙에 반쯤 묻힌 해골 무더기가 솟고, 지나가면 곧 가라앉는다."]},
  {date:"2026-12-27",title:"벨페고르 개편",items:["벨페고르가 새 모습으로 바뀌었다. 나무늘보 안대와 인형, 슬리퍼까지 8방향으로 새로 그렸다.","발밑에서 늪이 부글거린다. 걸으면 지나온 길이 늪으로 번졌다가 천천히 스며든다."]},
  {date:"2026-12-27",title:"레비아탄 개편",items:["레비아탄이 새 모습으로 바뀌었다. 지느러미 귀와 푸른 머리, 물결무늬 긴 코트를 8방향으로 새로 그렸다.","발밑에서 물결이 출렁이고 물방울이 떠오른다. 싸울 때는 파도가 솟는다.","레비아탄은 걷지 않고 물 위를 미끄러지듯 떠서 다닌다. 지나간 뒤로 작은 해일이 솟았다 가라앉는다."]},
  {date:"2026-12-27",title:"마몬 개편",items:["마몬이 새 모습으로 바뀌었다. 금화 머리 장식과 털 달린 붉은 금무늬 코트를 8방향으로 새로 그렸다.","발밑에서 금빛 불길이 타오르고 금화가 튀어 오른다.","마몬이 걸으면 금화가 뒤로 떨어져 통통 튀고, 지나온 길에 잠시 남아 반짝인다."]},
@@ -23429,7 +23430,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-89";
+const BUILD="20261227-90";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
