@@ -1027,7 +1027,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  #infoBox{width:152px;padding-bottom:104px!important}#minimap{width:134px!important;height:102px!important;top:calc(var(--ib,150px) - 110px)!important;right:16px!important}#btnHome{right:7px!important;width:152px!important}#clock{font-size:17px!important;line-height:20px}#place,#weatherTxt{font-size:11px!important}
  #objective,#objective.open,#objective.alert{max-width:340px}}
 @media(pointer:coarse) and (max-height:520px){#btnHome,#btnMenu{top:calc(6px + env(safe-area-inset-top,0px))!important}#btnHome{right:calc(188px + env(safe-area-inset-right,0px))!important}#btnMenu{right:calc(127px + env(safe-area-inset-right,0px))!important}
- #weatherTxt{display:none}#wrap.playing #topBtns{top:calc(42px + env(safe-area-inset-top,0px))!important;right:calc(127px + env(safe-area-inset-right,0px));width:min(430px,60vw);grid-template-columns:repeat(6,minmax(0,1fr));max-height:calc(100dvh - 48px)}#topBtns button{min-height:54px!important}
+ #weatherTxt{display:none}#wrap.playing #topBtns{top:calc(42px + env(safe-area-inset-top,0px))!important;right:calc(127px + env(safe-area-inset-right,0px));width:min(430px,60vw);grid-template-columns:repeat(6,minmax(0,1fr));max-height:calc(100dvh - 48px)}#topBtns button{min-height:54px!important;gap:4px}
  #saveTag{left:200px;right:auto;transform:none;top:8px}#objective,#objective.open,#objective.alert{max-width:290px}}
 /* 둥근 버튼: 바탕과 금테는 discFit()이 네모 픽셀로 그려 넣는다 */
 .tbtn,.skillSlot,#stick,#knob,#btnFire{border:0!important;box-shadow:none!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;image-rendering:pixelated;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
@@ -1082,7 +1082,8 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .skillSlot .skNm br{display:inline!important}
 #statBox #stBar{margin-bottom:3px!important}#karmaBar .bar{margin-top:0!important}#karmaBar{margin-top:-1px}
 #wrap:has(#topBtns.open) #topBtns{z-index:14}#wrap.playing #topBtns.open{display:grid!important}
-@media(min-width:761px) and (min-height:521px) and (max-height:700px){#wrap.playing #topBtns{max-height:calc(100dvh - var(--ib,150px) - 205px)}}
+@media(min-width:761px) and (min-height:521px) and (max-height:700px){#wrap.playing #topBtns{max-height:calc(100dvh - var(--ib,150px) - 205px)}#wrap.playing #topBtns button{min-height:39px!important;padding:1px 0!important;gap:2px}#topBtns .ui{--z:20px}}
+@media(max-width:760px) and (max-height:620px){#topBtns button{min-height:54px!important;gap:4px}}
 #codex{background:repeating-linear-gradient(45deg,rgba(243,223,178,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(243,223,178,.035) 0 1px,transparent 1px 9px),rgba(12,10,9,.96)}
 #codexBreak{background:linear-gradient(#7d2236,#3c0a17)!important;color:var(--g1)!important;border:1px solid var(--g3)!important}#mapQ{border:1px solid var(--g2)}
 @media(min-width:761px) and (max-height:700px){#keyHint{right:268px!important;width:min(420px,60vw)!important}}
@@ -1157,6 +1158,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnName"><i class="ui" style="--i:5"></i><span>이름</span></button>
   <button id="btnPet"><i class="ui" style="--i:6"></i><span>펫</span></button>
   <button id="btnSummon"><i class="ui" style="--i:7"></i><span>악마 소환</span></button>
+  <button id="btnAngel"><i class="ui" style="--i:24"></i><span>천사 소환</span></button>
   <button id="btnQuest"><i class="ui" style="--i:8"></i><span>스토리</span></button>
     <button id="btnJobs"><i class="ui" style="--i:9"></i><span>알바·직업</span></button>
     <button id="btnStocks"><i class="ui" style="--i:10"></i><span>주식</span></button>
@@ -1392,10 +1394,10 @@ const SKILL_META={
  gold:{icon:"💰",name:"보물 변환",mp:14,cd:12,desc:"돈을 만들어냄"},
  time:{icon:"⏳",name:"시간 예지",mp:13,cd:9,desc:"적·경찰이 느려짐"},
  /* 루시퍼 최상위 스킬 4개 */
- blackflame:{icon:"🖤",name:"검은 불꽃 폭발",mp:18,cd:3.2,desc:"검은 불꽃 기둥이 솟아 광역 대폭발"},
+ blackflame:{icon:"🖤",name:"검은 불꽃 폭발",mp:18,cd:3.2,desc:"검은 불꽃 기둥이 솟아 광역 대폭발. 불은 30초 동안 꺼지지 않는다"},
  mindcontrol:{icon:"🧠",name:"정신지배",mp:22,cd:10,desc:"넓은 범위 시민·경찰·적을 전부 지배해 내 편으로"},
  lucStealth:{icon:"🌑",name:"루시퍼의 은신",mp:16,cd:12,desc:"18초간 완전 은신 — 아무도 감지 못 함"},
- blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 9발을 부채꼴로 난사"},
+ blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 9발을 부채꼴로 난사. 맞으면 30초 동안 탄다"},
  /* 위대한 악마 고유 스킬 (sk5) */
  soulbind:{icon:"👑",name:"영혼 종속",mp:40,cd:60,desc:"한 명을 골라 죽을 때까지 내 수하로 삼는다 (3명까지, 시간 제한 없음)"},
  wrath:{icon:"😡",name:"지옥의 분노",mp:40,cd:150,desc:"15초간 주는 피해 1.6배 · 받는 피해 30% 감소. 쓰러뜨릴 때마다 2초 연장(최대 25초)"},
@@ -2140,7 +2142,7 @@ const ITEM_APPEARANCE=false;
 let wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null,acc:null,watch:null,accSlots:{face:null,neck:null,bag:null,hand:null,cape:null}}};
 let demonSummonT=0; /* 악마 소환 남은 시간: 평소엔 안 보이고 오라만 피어오른다 */
 /* 내 게임의 루시퍼는 소환하지 않아도 늘 곁에 있다 (차·탈것에 탔을 때만 숨는다) */
-function demonAlways(){return MY_GAME&&!!followers.length&&followers[0].d.key==="lucifer";}
+function demonAlways(){return !!followers.length&&(MY_GAME&&followers[0].d.key==="lucifer"||angelOn());}
 function demonOut(){return demonSummonT>0||(demonAlways()&&!player.inCar&&!ride);}
 /* 마기·악마 현현: 죽이거나 악마를 잡으면 차고, 가득 차면 본체로 변신한다.
    현현 중에는 마기가 계속 소모돼 지속시간이 제한된다 */
@@ -3412,6 +3414,7 @@ function rivalAI(e,d,dt){
 }
 
 function resetWorld(){
+ groundFire=[];
  player.pose=null;player.clean=100;timeOffsetH=0;_phaseCache=null;
  /* 시민은 적당히: 너무 많지 않게 절반으로 줄였다. 근처 시민만 AI를 돌리고
     먼 시민은 화면 밖으로 재활용돼 어디를 가도 거리가 비어 보이지는 않는다. */
@@ -10018,7 +10021,7 @@ const SERA_AT={x:520,y:8520},SERA_WHO=["ic-boss","ic-1","ic-2"];
 let sera={s:0,t:0,k:[]}; /* s: 0 모름 · 1 만났다 · 2 납치됐다 · 3 구했다. k = 쓰러뜨린 흑조파 */
 const SERA_AFTER={nm:"한강희. 강희라고 불러도 돼.",hello:"어, 내 생명의 은인! 오늘은 무슨 일이야?",say:["그날 이후로 아빠가 경호원을 열 명이나 붙였어. 화장실도 못 가겠어.","밧줄 자국 다 없어졌어. 고마워, 진짜로.","나도 이제 싸우는 법 배울 거야. 다음엔 내가 구해 줄게.","흑조파? 다시 오라 그래. 이번엔 굽으로 밟아 줄 거야."]};
 function seraLoad(d){sera={s:0,t:0,k:[]};if(d&&typeof d==="object")sera={s:clamp(d.s|0,0,3),t:0,k:Array.isArray(d.k)?d.k.filter(k=>SERA_WHO.includes(k)):[]};}
-function seraOpen(){if(sera.s===3)return true;try{return localStorage.getItem("castle-sera")==="1";}catch(e){return false;}}
+function seraOpen(){if(MY_GAME||sera.s===3)return true;try{return localStorage.getItem("castle-sera")==="1";}catch(e){return false;}}
 const seraLeft=()=>SERA_WHO.filter(k=>!sera.k.includes(k)&&!gangThrall(k)).length;
 const seraSpot=()=>sera.s===2&&!inInterior&&!inStation?{x:SERA_AT.x,y:SERA_AT.y,flag:true}:null;
 const icPost=()=>sera.s===2?SERA_AT:IC_POST;
@@ -10272,25 +10275,27 @@ function cineTick(dt){
  beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
-const NOTICE={id:"1227d",title:"레이싱 새 맵",items:[
- ["🏁 새 맵 한강 야경 서킷","메뉴 <b>레이싱</b>에서 맵을 고를 수 있다. 새 맵은 <b>어려움</b>이라 상대가 더 빠르고, 1등 상금이 6,000만 원이다."],
- ["🏁 심야 서울 서킷","난이도 <b>보통</b>. 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 두 맵을 합쳐 하루 5번까지, 1등 상금 3,000만 원."],
- ["🎱 로또","메뉴 <b>로또</b>에서 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 1등 50억 원."],
- ["✨ 화면 새 단장","블랙과 샴페인 골드로 새로 꾸몄다. 스킬마다 그림이 생겼고 버튼에 스킬 이름이 다 나온다."],
- ["😈 위대한 악마 7명의 새 모습","루시퍼·사탄·마몬·레비아탄·벨페고르·메피스토펠레스·벨제붑을 8방향으로 새로 그렸다. 불길, 금화, 물결, 늪, 해골, 파리 떼가 저마다 따라다닌다."],
- ["📜 악마의 초대장","이제 악마는 레벨만 올린다고 찾아오지 않는다. 아주 드물게 불타는 두루마리가 하늘에서 날아온다. 퀘스트를 해내면 그 악마와 계약할 수 있다."],
- ["👑 최상위 악마는 레벨 50부터","위대한 악마의 초대장은 레벨 50이 넘어야 낮은 확률로 온다."],
- ["⚖ 악업과 선행","죽이거나 부수면 악업, 사람을 도우면 선행이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 반드시 온다."],
- ["🖋 사망 선고","메피스토펠레스의 고유 스킬 사망 선고는 다시 쓰기까지 10분으로 길어졌다."]]};
+const MY_GAME=true; /* 공개용(castle/)에서는 false */
+const NOTICE={id:"1227e",title:MY_GAME?"레미엘과 한강희":"천사 레미엘 24시간 체험",items:[
+ MY_GAME?["🕊 천사 레미엘","메뉴 <b>악마 소환</b>과 <b>천사 소환</b>으로 루시퍼와 바꿔 가며 데리고 다닌다. 스킬을 쓸 때마다 벼락이 떨어지고, 여덟 번 쓰면 30초 동안 비가 온다."]
+  :["🕊 천사 레미엘 24시간 체험","<b>지금부터 24시간 동안</b> 천사 레미엘을 데리고 다닐 수 있다. 스킬을 쓸 때마다 벼락이 떨어지고, 여덟 번 쓰면 30초 동안 비가 온다. 시간이 다 되면 저절로 돌아간다."],
+ ["✨ 악마와 천사 바꾸기","계약한 악마가 있으면 메뉴 <b>악마 소환</b>과 <b>천사 소환</b>으로 언제든 바꿔 쓸 수 있다. 계약은 그대로 남는다."],
+ ["⚖ 악인만 다친다","천사의 스킬은 악마와 강도 같은 악인에게만 닿는다. 시민과 건물, 차는 다치지 않는다."],
+ ...(MY_GAME?[["👤 한강희","옷장의 <b>캐릭터 바꾸기</b>와 시작 화면에서 바로 고를 수 있다."]]:[]),
+ ["🔥 루시퍼와 사탄의 불","<b>루시퍼</b>의 검은 불은 30초 동안 비로도 물로도 꺼지지 않고 1초마다 체력을 0.5%씩 깎는다. <b>사탄</b>의 지옥불은 땅과 사람, 옆 건물로 빠르게 번진다."],
+ ["👊 주먹과 발","공격 버튼이 주먹으로 바뀌었다. 한강희는 <b>발</b> 버튼이 따로 있어 발차기와 섞어 쓴다."],
+ ["❄ 현실 날씨","서울에 눈이나 비가 오면 게임에도 온다. 불난 건물이 비를 10초 맞으면 꺼진다."],
+ ["🏁 레이싱과 로또","레이싱 새 맵 한강 야경 서킷이 열렸다. 메뉴 <b>로또</b>에서 번호 4개를 골라 살 수 있다."]]};
 let noticeOn=false,noticeT=0;
 function noticeLoad(){noticeOn=false;noticeT=0;try{noticeOn=localStorage.getItem("castle-notice")!==NOTICE.id;}catch(_){}}
 const noticeHtml=()=>NOTICE.items.map(([h,s])=>'<div class="chgEntry"><div class="chgTitle">'+h+'</div><div class="sk" style="line-height:1.7">'+s+'</div></div>').join("");
 function openNotice(){
+ tryStart();
  noticeOn=false;try{localStorage.setItem("castle-notice",NOTICE.id);}catch(_){}
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2 style="color:#e2bd78">📢 업데이트 공지</h2>'+
-  '<div style="display:flex;justify-content:center;align-items:flex-end;margin:4px auto 8px;max-width:560px">'+["beelzebub","leviathan","mammon","lucifer","satan","belphegor","mephisto"].map(k=>'<img src="'+GREAT_ART[k].front+'" alt="" onload="this.style.flexGrow=this.naturalWidth" style="flex:0 1 0;min-width:0;height:auto;image-rendering:pixelated">').join("")+'</div>'+
-  noticeHtml()+'<button class="dBtn gold" id="noticeOk">확인</button>');
- $("uiClose").onclick=$("noticeOk").onclick=closePanel;}
+  '<img src="'+GREAT_ART.remiel.front+'" alt="레미엘" style="display:block;height:168px;max-width:80%;object-fit:contain;margin:2px auto 6px;image-rendering:pixelated">'+
+  noticeHtml()+(angelAlly&&!angelOn()&&!demonForm?'<button class="dBtn gold" id="noticeGo">🕊 레미엘과 함께하기</button><button class="dBtn" id="noticeOk">나중에</button>':'<button class="dBtn gold" id="noticeOk">확인</button>'));
+ $("uiClose").onclick=$("noticeOk").onclick=closePanel;if($("noticeGo"))$("noticeGo").onclick=()=>{closePanel();angelTake(true);};}
 function noticeTick(dt){
  if(!noticeOn||!xmasSeen||player.dead||trial||skillAim||$("uiPanel").style.display==="flex"||introOpen())return;
  const busy=wanted>0||joy.active||player.inCar||ride||player.jailed||player.pose||elevatorRide;
@@ -11236,6 +11241,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
    if(dmg<=0){e.hurtT=0.18;return;}}
  if(e.mayor&&dmg>0&&mayorWard()){dmg*=.05;if(timeNow-(e._wfT||-9)>1.6){e._wfT=timeNow;floater(e.x,e.y-132,"📕 명부가 시장을 지킨다","#c9a8ff");if(byPlayer&&timeNow-(e._wtT||-99)>30){e._wtT=timeNow;toast("📕 <b>명부가 시장을 지키고 있다.</b> 지금은 거의 다치지 않는다<br>1번 스토리를 따라가 <b>세 파수꾼</b>을 쓰러뜨려야 한다",5200);}}}
  if(e.mayor&&dmg>0&&guardsNear(e)){dmg*=.4;if(timeNow-(e._gfT||-9)>1.6){e._gfT=timeNow;floater(e.x,e.y-116,"🕶 경호원이 막았다","#ffe9a8");}}
+ if(byPlayer&&(flameK||wrathT>0&&!angelAtk))setFlame(e,flameK||"satan",0); /* 루시퍼·사탄의 불이 옮겨붙는다 */
  e.hp-=dmg;if(e.sub==="gang"&&e.hp<=0&&gangPledge(e))return;e.hurtT=0.3;e._lastHitT=timeNow;e.vx=(e.vx||0)+Math.cos(ang)*150;e.vy=(e.vy||0)+Math.sin(ang)*150;
  floater(e.x,e.y-78,"-"+Math.round(dmg),"#ffd60a");
  burst(e.x,e.y-30,(kind==="lesser"||kind==="contractor"||kind==="possessed")?"#c084fc":kind==="city"?e.mtype.col:"#ff8fa3",12,190);sHit();
@@ -11415,6 +11421,7 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
  if(byPlayer===undefined)byPlayer=true;
  if(byPlayer&&wrathT>0)dmg*=1.6;
  if(n._asleep){n._asleep=false;n.stunT=0;}
+ if(byPlayer&&(flameK||wrathT>0&&!angelAtk))setFlame(n,flameK||"satan",0);
  n.hp-=dmg;n.hurtT=0.3;n.vx=(n.vx||0)+Math.cos(ang)*120;n.vy=(n.vy||0)+Math.sin(ang)*120;
  floater(n.x,n.y-84,"-"+Math.round(dmg),"#ffd60a");
  burst(n.x,n.y-30,"#ff8fa3",12,180);sHit();
@@ -13101,7 +13108,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
  opts=opts||{};let hit=0;
  if(inInterior||inStation){ /* 실내에서는 같은 층 사람에게만 닿는다 */
    const list=inInterior?interiorNPCs:stationNPCs;
-   list.filter(n=>!n.dead&&!isThrall(n)&&Math.hypot(n.x-cx,n.y-cy)<radius).forEach(n=>{
+   list.filter(n=>!n.dead&&!isThrall(n)&&(!angelAtk||isEvil(n))&&Math.hypot(n.x-cx,n.y-cy)<radius).forEach(n=>{
      hit++;if(opts.stun)n.stunT=Math.max(n.stunT||0,opts.stun);
      if(opts.slow)n.slowT=Math.max(n.slowT||0,opts.slow);
      if(opts.charm)n.charmedT=Math.max(n.charmedT||0,opts.charm);
@@ -13116,7 +13123,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
  const lists=opts.enemiesOnly?[[enemies,null]]
    :[[enemies,null],[citizens,"citizen"],[police,"police"]];
  for(const [list,kind] of lists)
-  list.filter(e=>!e.dead&&!isThrall(e)&&Math.hypot(e.x-cx,e.y-cy)<radius).forEach(e=>{
+  list.filter(e=>!e.dead&&!isThrall(e)&&(!angelAtk||isEvil(e))&&Math.hypot(e.x-cx,e.y-cy)<radius).forEach(e=>{
    hit++;if(opts.stun)e.stunT=Math.max(e.stunT||0,opts.stun);
    if(opts.slow)e.slowT=Math.max(e.slowT||0,opts.slow);
    if(opts.poison){e.poisonT=Math.max(e.poisonT||0,opts.poison);e.poisonDps=Math.max(e.poisonDps||0,dmg*0.22);}
@@ -13130,7 +13137,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
    damageEntity(e,_d,Math.atan2(e.y-cy,e.x-cx),kind||e.kind);});
  return hit;}
 function skillBreakProps(cx,cy,radius,power,hitMonster){
- if(inInterior||inStation)return; /* 실내에서는 바깥 시설이 부서지지 않는다 */
+ if(inInterior||inStation||angelAtk)return; /* 실내에서는 바깥 시설이 부서지지 않는다 */
  let broken=0;
  PROPS.filter(pr=>!pr.dead&&Math.hypot(pr.x+pr.w/2-cx,pr.y+pr.h/2-cy)<radius).forEach(pr=>{
    pr.hp-=55*power;pr.shake=.3;
@@ -13229,7 +13236,10 @@ function skillAimStart(slot){
  if(t)return{x:t.x,y:t.y};
  const dd=Math.min(210,range);
  return{x:player.x+Math.cos(player.face)*dd,y:player.y+Math.sin(player.face)*dd};}
-function playerSkill(slot,aimOverride){
+function playerSkill(slot,aimOverride){ /* 천사의 스킬은 악인에게만 닿는다 */
+ if(!angelOn()){try{return playerSkillDo(slot,aimOverride);}finally{flameK=null;}}
+ angelAtk=true;try{playerSkillDo(slot,aimOverride);}finally{angelAtk=false;}}
+function playerSkillDo(slot,aimOverride){
  slot=clamp(slot|0,1,5);
  if(mode!=="play"||player.dead)return;
  /* 안 나갈 때는 이유를 화면에 꼭 보여준다 (조용히 무시하면 버그로 보인다) */
@@ -13271,7 +13281,7 @@ function playerSkill(slot,aimOverride){
  else if(slot===4){skill4Cool=skill4CoolMax=cd;}
  else if(slot===5){skill5Cool=skill5CoolMax=meta.cd;} /* 고유 스킬은 현현 중에도 쿨타임이 줄지 않는다 */
  else{skillCool=skillCoolMax=cd;}
- if(type!=="lucStealth")powerSeen();
+ if(type!=="lucStealth"&&!angelAtk)powerSeen();
  if(!demonForm)demonSummonT=Math.max(demonSummonT,25); /* 스킬을 쓰면 악마 모습이 나타난다 (현현 중엔 내가 본체) */
  player.attackT=Math.min(player.attackT,atkP().rec); /* 스킬은 회수 캔슬로 이어진다 */
  if(demonForm)formEnt.castT=0.45;
@@ -13306,6 +13316,9 @@ function playerSkill(slot,aimOverride){
        col:i%2?col:"#ffffff",size:6,smoke:true});}
    rings.push({x:pt.x,y:pt.y,r:6,max:46,t:0,col:col});}
  const snd=(f,t)=>setTimeout(()=>beep(f,.22,"sawtooth",.05),t||0);
+ flameK=type==="blackflame"||type==="blackdragon"?"lucifer":type==="blast"&&d.key==="satan"?"satan":null;
+ if(flameK&&type!=="blackdragon")layFire(flameK,pt.x,pt.y,radius);
+ if(angelAtk){const f=range===0&&followers[0];remielThunder(f?f.x:pt.x,f?f.y:pt.y);}
  if(type==="blackflame"){ /* 검은 불꽃 폭발: 검은 기둥이 솟아오른다 */
    shake=Math.max(shake,13);
    for(let i=0;i<26;i++){const a=rand(0,Math.PI*2),rr=rand(0,radius*0.92);
@@ -13406,7 +13419,7 @@ function playerSkill(slot,aimOverride){
  }else if(type==="storm"){
    const targets=[...enemies.map(e=>[e,e.kind]),
        ...citizens.map(e=>[e,"citizen"]),...police.map(e=>[e,"police"])]
-     .filter(([e])=>!e.dead&&Math.hypot(e.x-pt.x,e.y-pt.y)<radius)
+     .filter(([e])=>!e.dead&&(!angelAtk||isEvil(e))&&Math.hypot(e.x-pt.x,e.y-pt.y)<radius)
      .sort((a,b)=>Math.hypot(a[0].x-pt.x,a[0].y-pt.y)-Math.hypot(b[0].x-pt.x,b[0].y-pt.y))
      .slice(0,2+Math.round(power*0.6)); /* 최대 기사 3명 · 왕 5명 */
    skillDamageCars(pt.x,pt.y,radius,14+6*power,power);
@@ -14561,7 +14574,6 @@ const DEVIL_SAY={
  mammon:"돈 냄새가 나는군. 그런데 아직 모자라 보여. 내가 더 불려 주지.",
  belphegor:"귀찮은 놈들은 다 재워 버리면 돼. 하암… 어때, 편하게 살래?",
  mephisto:"반갑습니다. 좋은 조건을 가져왔습니다. 서명은 아주 간단하죠."};
-const MY_GAME=true; /* 공개용(castle/)에서는 false */
 let luciBack=true; /* 떠난 루시퍼를 한 번 돌려줬나 */
 let dgame=null; /* 악마가 시킨 놀이(계약 조건) */
 let devil=null,devilT=2400,devilMurders=0,devilKi=0,devilQueue=[]; /* devil=지금 와 있는 악마 */
@@ -14740,24 +14752,101 @@ const RAPHAEL={id:"raphael",name:"라파엘",w:1,lv:0,d:{no:203,key:"raphael",na
 const URIEL={id:"uriel",name:"우리엘",w:1,lv:0,d:{no:204,key:"uriel",name:"우리엘",greater:true,color:"#ffb347",g:{color:"#ffb347",power:5}}};
 const RAGUEL={id:"raguel",name:"라구엘",w:1,lv:0,d:{no:205,key:"raguel",name:"라구엘",greater:true,color:"#ffd34a",g:{color:"#ffd34a",power:5}}};
 const SARIEL={id:"sariel",name:"사리엘",w:1,lv:0,d:{no:206,key:"sariel",name:"사리엘",greater:true,color:"#c9b8ff",g:{color:"#c9b8ff",power:5}}};
-const REMIEL={id:"remiel",name:"레미엘",w:1,lv:0,d:{no:207,key:"remiel",name:"레미엘",greater:true,color:"#8be4ff",g:{color:"#8be4ff",power:5}}};
-const ANGELS=[]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL, URIEL, RAGUEL, SARIEL, REMIEL을 넣는다. 라구엘과 사리엘의 북서·북동은 그림이 없어 뒷모습을 같이 쓴다 */
+const REMIEL={id:"remiel",name:"레미엘",w:1,lv:0,d:{no:207,key:"remiel",name:"레미엘",greater:true,color:"#8be4ff",skill:"천둥과 번개 · 악인만 다친다",g:{name:"천사",color:"#8be4ff",power:5},sk1:"storm",sk2:"quake",sk3:"heal",sk4:"shield"}};
+const ANGELS=[REMIEL]; /* 장면과 도움이 다 되면 여기에 MICHAEL, GABRIEL, RAPHAEL, URIEL, RAGUEL, SARIEL, REMIEL을 넣는다. 라구엘과 사리엘의 북서·북동은 그림이 없어 뒷모습을 같이 쓴다 */
 const angelById=id=>ANGELS.find(a=>a.id===id)||null;
+/* 친구용은 레미엘을 공지를 본 때부터 24시간 써 볼 수 있다. 새로 시작해도 시간은 그대로 흐른다 */
+const TRY_MS=864e5;let tryAt=0;try{tryAt=+localStorage.getItem("castle-remiel-try")||0;}catch(e){}
+const tryLeft=()=>MY_GAME?Infinity:tryAt?Math.min(TRY_MS,tryAt+TRY_MS-Date.now()):0,allyStart=()=>tryLeft()>0?REMIEL:null;
+const tryTxt=()=>{const m=Math.max(1,Math.ceil(tryLeft()/6e4));return m>=60?Math.floor(m/60)+"시간"+(m%60?" "+m%60+"분":""):m+"분";};
+function tryStart(){if(MY_GAME||tryAt)return;tryAt=Date.now();try{localStorage.setItem("castle-remiel-try",String(tryAt));}catch(e){}angelAlly=REMIEL;}
+function tryTick(){
+ if(MY_GAME||angelAlly!==REMIEL||tryLeft()>0)return;
+ if(angelOn())angelTake(false,true);angelAlly=null;toast("🕊 <b>레미엘</b> 24시간 체험이 끝났다<br>함께 싸워 줘서 고마웠다고 한다",5200);updateHUD();saveGame(false);}
 let karma,angelCome=null,angelAlly=null; /* 오고 있는 천사, 함께하는 천사 */
-const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};resetKarma();
+const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=null;angelAlly=allyStart();};resetKarma();
 let angelAtk=false;
+/* ===== 꺼지지 않는 불과 번지는 불 =====
+   루시퍼의 검은 불: 30초 동안 비로도 물로도 꺼지지 않고 1초마다 최대 체력의 0.5%씩 깎는다.
+   사탄의 지옥불: 세지 않지만 빨리 번진다. 땅을 타고 퍼지고 옆 사람과 옆 건물로 옮겨붙는다. 비를 맞으면 금방 꺼진다 */
+const LUC_FIRE=30,LUC_BURN=.005,SAT_FIRE=9,SAT_BURN=.01,SAT_GEN=4,FIRE_CAP=48;
+let flameK=null,groundFire=[]; /* flameK: 지금 들어가는 공격에 붙은 불 */
+const canBurn=e=>!e.dead&&!isThrall(e)&&!(e._st&&e._st!=="foe")&&!calmId(e.npcId);
+const flameLists=()=>inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[enemies,null],[citizens,"citizen"],[police,"police"]];
+function setFlame(e,k,gen){
+ if(!e||!canBurn(e))return false;const f=e.flame;
+ if(f&&f.k==="lucifer"&&f.t>0&&k!=="lucifer")return false; /* 검은 불 위에는 다른 불이 붙지 않는다 */
+ const fresh=!f||f.t<=0||f.k!==k;
+ e.flame={k,t:k==="lucifer"?LUC_FIRE:SAT_FIRE,gen:fresh?gen||0:Math.min(f.gen,gen||0),mh:Math.max(e.maxhp||0,e.hp,1),tk:fresh?0:f.tk,sp:.7};
+ if(e.panic!==undefined&&fresh)e.panic=Math.max(e.panic||0,5);return fresh;}
+function groundFlame(x,y,k,gen){
+ if(inInterior||inStation)return;if(groundFire.length>=FIRE_CAP)groundFire.shift();
+ groundFire.push({x,y,k,gen:gen||0,t:0,life:k==="lucifer"?LUC_FIRE:rand(5,7),sp:rand(.25,.5),s:Math.floor(rand(0,999))});}
+function layFire(k,x,y,r){ /* 스킬이 터진 자리에 불을 깐다 */
+ const n=k==="lucifer"?8:6;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rand(-.3,.3),q=r*rand(.3,.8);groundFlame(x+Math.cos(a)*q,y+Math.sin(a)*q*.62,k,0);}}
+function tickFlames(dt){
+ const wet=weather==="rain"&&!inInterior&&!inStation;
+ if(!inInterior&&!inStation)groundFire=groundFire.filter(g=>{
+  g.t+=dt*(wet&&g.k!=="lucifer"?4:1);
+  if(g.k==="satan"&&!wet&&g.gen<SAT_GEN&&g.t<g.life*.7&&(g.sp-=dt)<=0){g.sp=rand(.55,.9);const a=rand(0,Math.PI*2);
+   const x=g.x+Math.cos(a)*rand(34,52),y=g.y+Math.sin(a)*rand(22,36);
+   if(!groundFire.some(o=>Math.hypot(o.x-x,(o.y-y)*1.5)<26)&&groundFire.length+_newFire.length<FIRE_CAP)_newFire.push([x,y,"satan",g.gen+1]);}
+  return g.t<g.life;});
+ while(_newFire.length)groundFlame(..._newFire.pop());
+ const L=flameLists(),burn=[];
+ L.forEach(([l,kd])=>l.forEach(e=>{if(e.flame){if(e.dead||e.flame.t<=0)e.flame=null;else burn.push([e,kd]);}}));
+ if(!inInterior&&!inStation&&groundFire.length&&(_gfT-=dt)<=0){_gfT=.3; /* 불을 밟으면 옮겨붙는다 */
+  L.forEach(([l])=>l.forEach(e=>{if(e.dead||e.flame&&e.flame.k==="lucifer")return;const g=groundFire.find(g=>Math.abs(g.x-e.x)<24&&Math.abs(g.y-e.y)<16);if(g)setFlame(e,g.k,g.gen+1);}));}
+ for(const [e,kd] of burn){const f=e.flame;f.t-=dt*(wet&&f.k!=="lucifer"?4:1);f.tk+=dt;
+  if(f.tk>=1){f.tk-=1;let d=f.mh*(f.k==="lucifer"?LUC_BURN:SAT_BURN);if(e.mayor&&mayorWard())d*=.05;
+   if(e.hp-d>0){e.hp-=d;if(e.shieldHp===undefined&&Math.round(f.t)%3===0)floater(e.x,e.y-78,"-"+(d<1?d.toFixed(1):Math.round(d)),f.k==="lucifer"?"#cf8bff":"#ff9a4a");}
+   else{const k0=flameK;flameK=null;if(kd==="in")damageInteriorNPC(e,d+1,0,true);else damageEntity(e,d+1,0,kd||e.kind,true);flameK=k0;}
+   if(e.dead)continue;}
+  if(f.k==="satan"&&!wet&&f.gen<SAT_GEN&&(f.sp-=dt)<=0){f.sp=.7; /* 가장 가까운 사람에게 번진다 */
+   let b=null,bd=115;L.forEach(([l])=>l.forEach(o=>{if(o===e||o.flame||!canBurn(o))return;const q=dist(o,e);if(q<bd){bd=q;b=o;}}));
+   if(b&&burn.length<30&&setFlame(b,"satan",f.gen+1)){burst(b.x,b.y-20,"#ff8a1f",10,150);
+    if(kd!=="in"&&f.gen<2)groundFlame((e.x+b.x)/2,(e.y+b.y)/2,"satan",f.gen+2);}}
+  if((inInterior||inStation)&&Math.random()<dt*14)particles.push({x:e.x+rand(-12,12),y:e.y-rand(0,30),vx:rand(-10,10),vy:rand(-70,-34),t:0,life:rand(.3,.6),col:pick(FIRE_PAL[f.k].slice(1,4)),size:rand(4,7)});}}
+let _gfT=0;const _newFire=[];
+function drawFlame(x,y,k,s,z,w,al){const bed=fireBed(k),u=BLOCK*.8*w,f=Math.floor(timeNow*13+s*3)%8,a0=ctx.globalAlpha,sm=ctx.imageSmoothingEnabled;
+ ctx.imageSmoothingEnabled=false;ctx.globalAlpha=a0*al;ctx.drawImage(bed,f*FBW,z*FBH,FBW,FBH,snapB(x)-FBW*u/2,snapB(y)-(FBH-3)*u,FBW*u,FBH*u);ctx.globalAlpha=a0;ctx.imageSmoothingEnabled=sm;}
+function drawGroundFire(){
+ if(inInterior||inStation||!groundFire.length)return;
+ groundFire.slice().sort((a,b)=>a.y-b.y).forEach(g=>{if(!inView(g.x,g.y,80))return;const l=g.life-g.t,z=g.t<.25?3:l<1.6?Math.min(5,Math.floor((1.6-l)/1.6*6)):g.s%2;
+  ctx.globalAlpha=.2*Math.min(1,l);pxEllipse(ctx,g.x,g.y+1,24,8,FIRE_PAL[g.k][3],3);ctx.globalAlpha=1;drawFlame(g.x,g.y,g.k,g.s,z,1,Math.min(1,l+.25));});}
+function drawBodyFire(){ /* 몸에 붙은 불은 발치에만 얹어 얼굴을 가리지 않는다 */
+ if(inInterior||inStation)return;
+ [enemies,citizens,police].forEach(l=>l.forEach(e=>{const f=e.flame;if(!f||e.dead||f.t<=0||!inView(e.x,e.y,80))return;
+  drawFlame(e.x,e.y+4,f.k,Math.round((e.x*7)%50),f.t<1.2?4:2,1,.9);}));}
+/* 내 게임: 레미엘과 루시퍼(계약한 악마) 가운데 한 명을 골라 데리고 다닌다. 레미엘을 데려가도 악마와의 계약은 그대로다 */
+const angelOn=()=>followers.length>0&&followers[0].d===REMIEL.d;
+const devilOwn=()=>greaterContract?devilById(greaterContract):contracted.size?DEMONS[[...contracted][0]-1]:null;
+const besideMe=d=>[{d,x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];
+function angelTake(on,quiet){
+ if(on&&!angelAlly||on===angelOn())return;const d=on?REMIEL.d:devilOwn();
+ if(demonForm)revertDemonForm("manual");followers=d?besideMe(d):[];skillAim=null;demonSummonT=!on&&d&&!quiet?25:0;
+ if(quiet)return;if(d)burst(player.x-44,player.y,d.color||d.g.color,40,260);beep(on?880:196,.24,"triangle",.05);
+ toast(on?"🕊 <b>레미엘</b>과 함께한다<br>스킬은 악인에게만 닿는다. 여덟 번 쓰면 비가 온다":d?"🔮 <b>"+d.name+"</b>와(과) 함께한다":"레미엘이 물러났다",4200);updateHUD();saveGame(false);}
+function openBeside(){ /* 누구와 다닐지 고르기 */
+ const own=devilOwn(),card=(d,on,k)=>'<button class="dBtn'+(on?" gold":"")+'" data-bs="'+k+'">'+(d.greater?'<img src="'+greatFront(d)+'" alt="" style="height:128px;max-width:100%;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 4px">':"")+
+   "<b>"+d.name+"</b>"+(on?" · 지금 함께":"")+"<br><small>"+[1,2,3,4].slice(0,d.greater?4:2).map(i=>skillLabel(d,i)).join("<br>")+"</small></button>";
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>함께할 존재</h2><div class="sk">언제든 바꿀 수 있다. 악마와의 계약은 그대로 남는다'+(MY_GAME?"":"<br>🕊 레미엘 체험 남은 시간 <b>"+tryTxt()+"</b>")+'</div><div class="dgrid">'+(own?card(own,!angelOn(),"d"):"")+card(REMIEL.d,angelOn(),"a")+"</div>"+(!own&&angelOn()?'<button class="dBtn" data-bs="d">혼자 다니기</button>':""));
+ $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{const a=b.dataset.bs==="a";closePanel();if(!a&&!angelOn())summonDemon(true,true);else angelTake(a);});}
 /* 악인: 하급 악마, 빙의된 것, 적 계약자와 시장, 강도, 한강파, 살인마, 시장 경호원, 이야기 속 적 */
 const isEvil=e=>!!e&&!isThrall(e)&&(e._st?e._st==="foe":["lesser","possessed","contractor"].includes(e.kind)||["robber","gang","killer","guard"].includes(e.sub)||!!GANG[e.npcId]);
 function angelLeave(){ /* 악업이 가득 차면 천사가 사라진다. 알림이 덮이지 않게 초대장 다음에 부른다 */
- const a=angelAlly||angelCome;if(!a)return;
- angelAlly=angelCome=null;angelAtk=false;toast("🕊 <b>"+a.name+"</b> 천사가 떠났다<br>악업이 가득 찬 사람 곁에는 머물 수 없다",4200);saveGame(true);}
+ const a=angelAlly||angelCome;if(!a||!MY_GAME)return; /* 친구용 체험 중에는 떠나지 않는다 */
+ if(angelOn())angelTake(false,true);
+ angelAlly=angelCome=null;angelAtk=false;toast("🕊 <b>"+a.name+"</b> 천사가 떠났다<br>악업이 가득 찬 사람 곁에는 머물 수 없다<br>선행을 가득 채우면 돌아온다",4200);saveGame(true);}
 function angelFull(){
- if(karma.good<KARMA_MAX||angelCome||angelAlly)return;
+ if(!MY_GAME||karma.good<KARMA_MAX||angelCome||angelAlly)return;
  const l=ANGELS.filter(a=>player.level>=(a.lv||0));let q=Math.random()*l.reduce((n,a)=>n+a.w,0);
- const a=l.find(a=>(q-=a.w)<0);if(!a)return;angelCome=a;karma.good=0;karmaHud();saveGame(true);}
-function karmaLoad(d){resetKarma();if(!d||typeof d!=="object")return;
+ const a=l.find(a=>(q-=a.w)<0);if(!a)return;karma.good=0;
+ angelAlly=a;toast("🕊 <b>"+a.name+"</b>이 돌아왔다<br>메뉴의 <b>천사 소환</b>으로 함께할 수 있다",4600);karmaHud();saveGame(true);}
+function karmaLoad(d){resetKarma();if(!d||typeof d!=="object")return; /* rm: 레미엘이 들어온 뒤의 저장 */
  for(const s of["bad","good"]){karma[s]=clamp(+d[s]||0,0,KARMA_MAX);for(const k in KARMA[s]){const v=d.n&&d.n[k]|0;if(v>0)karma.n[k]=v;}}
- if(Array.isArray(d.a)){angelCome=angelById(d.a[0]);angelAlly=angelById(d.a[1]);}}
+ if(MY_GAME&&d.rm&&Array.isArray(d.a))angelAlly=angelById(d.a[1]);
+ if(d.on&&angelAlly)angelTake(true,true);}
 const devilLuck=()=>1+2*karma.bad/KARMA_MAX; /* 악업 0이면 1배, 가득이면 3배 */
 function addKarma(side,k){
  const K=KARMA[side][k];karma.n[k]=(karma.n[k]||0)+1;karma[side]=Math.min(KARMA_MAX,karma[side]+K[2]);
@@ -14956,7 +15045,7 @@ function contractGreater(d,at){
  burst(at.x,at.y-30,d.color,70,340);shake=10;sContract();demonSummonT=25;
  toast("🔮 <b>위대한 악마 "+d.name+"</b>와(과) 계약 완료!<br>"+(isTouch()?"스킬 네 개와 고유 스킬을 쓸 수 있다":"스킬 Q·W·E·R과 고유 스킬 Y를 쓸 수 있다"),5600);
  gainMagi(25,"악마 계약",player.x,player.y,true);gainExp(18);checkObjective();updateHUD();saveGame(true);}
-function currentDemon(){return followers.length?followers[0].d:
+function currentDemon(){return angelOn()?devilOwn():followers.length?followers[0].d:
  contracted.size?DEMONS[[...contracted][0]-1]:null;}
 function breakContract(){
  const cur=currentDemon();if(!cur)return;
@@ -14981,7 +15070,7 @@ function openBreakPanel(){
  $("uiBreak").onclick=()=>{closePanel();breakContract();};
 }
 function contract(cl,via){const d=cl.d;
- if(followers.length&&!contracted.has(d.no)){
+ if(currentDemon()&&!contracted.has(d.no)){
    toast("⚠️ 이미 <b>"+currentDemon().name+"</b>와 계약 중이다<br>계약을 파기해야 다른 악마와 계약할 수 있다",4600);
    return;}
  if(claimedDemonNos().has(d.no)&&!quests[d.no]&&via!=="놀이 성공"){
@@ -15523,6 +15612,7 @@ function updatePossessed(e,d,t,dt){
 function update(dt){
  timeNow+=dt;
  rememberPlayerThreats(); /* 위협한 상대는 정신지배 여부와 상관없이 적으로 기억 */
+ flameK=null;tickFlames(dt);
  if(typeof updateBuildingsFire==="function"&&!inInterior&&!inStation)updateBuildingsFire(dt);
  disguiseT=Math.max(0,disguiseT-dt);
  if(elevatorRide){updateElevator(dt);updateWanted(dt);return;}
@@ -15584,6 +15674,7 @@ function update(dt){
      projectiles.push({x:sm.x,y:sm.y-24,vx:Math.cos(a)*520,vy:Math.sin(a)*520,t:0,maxT:1.1,dmg:5+3*sm.d.g.power,col:sm.d.g.color,friendly:true,size:8});}
    return sm.t<sm.life;});
  rainTick(dt);
+ if((update._tryT=(update._tryT||0)+dt)>1){update._tryT=0;tryTick();}
  if((update._skT=(update._skT||0)+dt)>0.08){update._skT=0;updateSkillUI();}
  if(player.dead){player.respawnT-=dt;
    if(player.respawnT<=0){player.dead=false;player.hp=player.maxhp;player.mp=player.maxmp;
@@ -16792,7 +16883,7 @@ function updateCityEnemy(e,d,t,dt){
  });
  }
  /* ---- 투사체·파티클·영혼 ---- */
- projectiles=projectiles.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+ projectiles=projectiles.filter(p=>{flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
    if(particles.length<900)particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
    if(p.shell){
      /* 포탄은 건물·차에 부딪혀도 그 자리에서 터진다 */
@@ -17579,6 +17670,7 @@ function toggleDemonForm(){
  if(demonForm){revertDemonForm("manual");return;}
  const fail=msg=>{toast(msg,4200);beep(220,.15,"square",.04);
    floater(player.x,player.y-112,msg.replace(/<[^>]+>/g,""),"#ffd9d9");};
+ if(angelOn()){fail("🕊 현현은 악마와 함께할 때만 할 수 있다");return;}
  if(!followers.length){fail("🔮 계약한 악마가 없어 현현할 수 없다 — 악마가 다가오면 계약해라");return;}
  if(player.inCar||ride){fail("🚗 차·이동 중에는 현현할 수 없다 — 내려서 해라");return;}
  if(player.pose){fail("일어나서 현현해라");return;}
@@ -17604,7 +17696,18 @@ function toggleDemonForm(){
  if(wit>=3&&!inInterior&&!inStation)
    news("속보: "+placeName()+"에서 사람이 악마의 모습으로 변했다는 목격담이 이어지고 있습니다.");
  updateHUD();saveGame(false);}
-function summonDemon(announce){
+/* 천사 소환. 천사를 얻는 방법은 아직 정해지지 않았다: 내 게임은 레미엘이 처음부터, 친구용은 24시간 체험만 있다 */
+function summonAngel(){
+ if(demonForm){toast("🕊 악마 현현 중에는 천사가 다가오지 못한다",3400);return;}
+ if(!angelAlly){if(!MY_GAME&&!tryAt){openNotice();return;}
+  toast(MY_GAME?"🕊 레미엘은 악업 때문에 떠났다<br><b>선행</b>을 가득 채우면 돌아온다":"🕊 아직 함께하는 천사가 없다<br>천사를 만나는 방법은 준비 중이다",4200);return;}
+ if(!angelOn()){angelTake(true);return;}
+ if(!player.inCar&&!ride)followers=besideMe(REMIEL.d);
+ toast("🕊 <b>레미엘</b>이 곁에 있다"+(MY_GAME?"":"<br>체험 남은 시간 <b>"+tryTxt()+"</b>"),3000);}
+function summonDemon(announce,go){
+ if(announce&&go&&angelOn()){ /* 천사와 다니다가 악마를 부르면 악마로 바뀐다 */
+  if(devilOwn())angelTake(false);else if(MY_GAME&&!dgame){luciferReturn();saveGame(false);}else toast("🔮 계약한 악마가 없다<br>악마의 초대장이 오면 계약할 수 있다",4200);return;}
+ if(announce&&!go&&angelAlly&&!demonForm&&mode==="play"){if(!currentDemon()&&!dgame)luciferReturn();openBeside();return;}
  if(demonForm){if(announce)toast("😈 <b>악마 현현 중</b>이다 — 따로 소환되지 않는다. 내가 곧 악마다",4200);return;}
  if(announce&&MY_GAME&&!currentDemon()&&!dgame){luciferReturn();saveGame(false);return;} /* 내 게임은 소환하면 루시퍼가 온다 */
  if(!followers.length){
@@ -17701,7 +17804,7 @@ function render(){
  /* 카메라를 픽셀 격자에 맞춰 프레임 깨짐(시머링)을 줄인다 */
  ctx.translate(-snapB(cam.x),-snapB(cam.y)); /* 카메라를 픽셀 격자에 고정해 시머링 제거 */
  labelQueue.length=0;
- if(inStation)drawStation();else if(inInterior)drawInterior();else drawGround(shx,shy);
+ if(inStation)drawStation();else if(inInterior)drawInterior();else{drawGround(shx,shy);drawGroundFire();}
  /* 깊이 정렬해서 그리기 */
  const drawables=[];
  courtDrawables(drawables);
@@ -17938,6 +18041,7 @@ function render(){
  ctx.globalAlpha=1;
  /* 스킬 효과: 독구름·충격파·번개·사역마·보호막·탐지 표시 */
  if(!inInterior&&!inStation)drawEpZones();
+ drawBodyFire();
  zones.forEach(z=>{ctx.globalAlpha=0.20+Math.sin(timeNow*4+z.x)*0.05;
    ctx.fillStyle=z.col;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*0.55,0,0,7);ctx.fill();ctx.globalAlpha=1;});
  rings.forEach(r=>{ctx.globalAlpha=Math.max(0,0.75-r.t*1.2);ctx.strokeStyle=r.col;ctx.lineWidth=5;
@@ -18379,7 +18483,7 @@ function updateHUD(){
      (followers[0].d.greater?"<br><span style='color:#e2bd78'><b>"+(isTouch()?"스킬3":"E")+"</b></span> "+skillLabel(followers[0].d,3)+
        "<br><span style='color:#e2bd78'><b>"+(isTouch()?"스킬4":"R")+"</b></span> "+skillLabel(followers[0].d,4)+(followers[0].d.sk5?"<br><span style='color:#e2bd78'><b>"+(isTouch()?"고유":"Y")+"</b></span> "+skillLabel(followers[0].d,5):""):"")+
      (isTouch()?"<br><span style='color:#cbbda3'>누르면 실제 범위 · 움직여서 놓으면 그곳에 사용 · 톡=자동</span>":"<br><span style='color:#cbbda3'>키를 누른 채 마우스로 범위 이동 · 놓으면 사용</span>")+
-     '<br><span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> <span style="display:inline-block;padding:4px 8px;color:#cbbda3;border:1px solid #b9bee855">▴ 접기</span>';
+     (angelAlly?'<br><span data-beside="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#8be4ff;border:1px solid #8be4ff66">바꾸기</span> ':'<br>')+(angelOn()?"":'<span data-break="1" style="display:inline-block;margin-top:4px;padding:4px 8px;color:#ff8fab;border:1px solid #ff8fab66">계약 파기</span> ')+'<span style="display:inline-block;padding:4px 8px;color:#cbbda3;border:1px solid #b9bee855">▴ 접기</span>';
  /* 평소에는 이름만 작게 접어 둔다. 누르면 펼쳐진다 */
  const dtTxt=dtFull||(followers.length
    ?(followers[0].d.greater?'<img src="'+greatFront(followers[0].d)+'" alt="" style="height:24px!important;vertical-align:middle;margin-right:4px">':followers[0].d.icon?followers[0].d.icon+" ":"")+
@@ -18775,7 +18879,7 @@ function toggleCodex(){const c=$("codex");
  if(c.style.display==="block"){closeCodex();return;}
  trimMemory(false);
  $("codexSub").innerHTML="<b>"+escHtml(displayName())+"</b>의 도감 · 계약은 <b>한 마리만</b> 가능하다 · 현재 "+
-   (followers.length?"<b>"+followers[0].d.g.name+" "+followers[0].d.name+"</b>와 계약 중 "+
+   (currentDemon()?"<b>"+currentDemon().g.name+" "+currentDemon().name+"</b>와 계약 중 "+
      '<button id="codexBreak" style="background:#ff4d6d;color:#fff;border:3px solid #000;font-size:14px;padding:8px 16px;min-height:44px;margin-left:6px">계약 파기</button>'
      :"계약한 악마 없음")+"<br>악마는 드물게 나타나고, 높은 등급일수록 더 드물다. 거래 계약은 쉽고, 어려운 미션은 보상이 크다";
  const cb2=$("codexBreak");if(cb2)cb2.onclick=()=>{closeCodex();openBreakPanel();};
@@ -18939,6 +19043,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"레미엘과 한강희",items:["천사 레미엘과 함께할 수 있다. 메뉴의 천사 소환과 악마 소환, G 키로 계약한 악마와 바꿔 가며 데리고 다닌다. 스킬을 쓸 때마다 벼락이 떨어지고 천둥이 친다. 악인만 다치고 시민과 건물은 다치지 않는다. 스킬을 여덟 번 쓰면 30초 동안 비가 온다.","악업이 가득 차면 레미엘이 떠나고, 선행을 가득 채우면 돌아온다.","루시퍼의 검은 불은 30초 동안 비로도 물로도 꺼지지 않고 1초마다 최대 체력의 0.5%씩 깎는다.","사탄의 지옥불은 빠르게 번진다. 땅을 타고 퍼지고 옆 사람과 옆 건물로 옮겨붙는다. 비를 맞으면 금방 꺼진다.","한강희를 처음부터 고를 수 있다. 옷장의 캐릭터 바꾸기와 시작 화면에서 고른다."]},
  {date:"2026-12-27",title:"현실 날씨 더 정확하게",items:["서울에 눈이 오는데 게임은 맑게 나오던 문제를 고쳤다. 날씨를 한 곳이 아니라 여러 곳에 물어보고, 한 곳이 답하지 않아도 다른 곳의 날씨로 비와 눈을 내린다."]},
  {date:"2026-12-27",title:"비가 오면 꺼지는 불",items:["불이 난 건물이 비를 10초 맞으면 불이 꺼진다. 불길이 점점 줄어들고, 비를 맞는 동안에는 건물이 더 타지 않는다. 현실 날씨로 오는 비도 똑같다."]},
  {date:"2026-12-27",title:"주먹과 발",items:["공격 버튼이 주먹으로 바뀌었다. 한강희는 옆에 발 버튼이 하나 더 있어서 주먹과 발차기를 골라 쓴다. 섞어서 이어 쳐도 된다.","주먹은 빠르고, 발은 조금 느린 대신 더 아프고 멀리 닿는다. PC에서는 클릭이 주먹, 휠 클릭이나 A가 발이다."]},
@@ -23284,12 +23389,13 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
   burst(nx,ny,"#c9a86a",10,220);
   if(ignite&&b.fire<=0&&Math.random()<0.75)startBuildingFire(b,byPlayer);
   else if(b.hp<=0&&b.fire<=0)startBuildingFire(b,byPlayer);
+  if(b.fire>0&&flameK){if(flameK==="lucifer")b._luc=LUC_FIRE;if(b._fk!=="lucifer"||!(b._luc>0))b._fk=flameK;if(flameK==="lucifer")b._fk=flameK;b._fgen=0;}
   if(byPlayer&&hit>60&&timeNow-(b._crimeT||-99)>8){b._crimeT=timeNow;reportCrime(6,b.name+" 건물 파손",{x:cx,y:cy,chance:0.65});}
  });}
 function startBuildingFire(b,byPlayer){
  initBuildingState(b);
  if(b.fire>0)return;
- b.fire=28;b._wet=0;b._fireNews=true;b.repairT=0;
+ b.fire=28;b._wet=0;b._luc=0;b._fk=null;b._fgen=0;b._fireNews=true;b.repairT=0;
  news("속보: "+b.name+"에 화재가 발생했습니다. 소방차가 출동 중입니다.");
  toast("🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-(b.x+b.w/2),ci.y-(b.y+b.h/2))<420)ci.panic=Math.max(ci.panic,6);});
@@ -23323,7 +23429,7 @@ function updateFireTruck(c,dt){
   c.speed=0;c.braking=true;
   c.angle=angLerp(c.angle,Math.atan2((b.y+b.h/2)-c.y,(b.x+b.w/2)-c.x),Math.min(1,dt*2));
   if(b.fire>0){
-   b.fire=Math.max(0,b.fire-dt*7);
+   if(!(b._luc>0))b.fire=Math.max(0,b.fire-dt*7);
    for(let i=0;i<3;i++)particles.push({
     x:c.x+Math.cos(c.angle)*46,y:c.y+Math.sin(c.angle)*46-18,
     vx:Math.cos(c.angle)*rand(260,360)+rand(-30,30),
@@ -23349,7 +23455,10 @@ function onFireOut(b,who){
 function updateBuildingsFire(dt){
  BUILDINGS.forEach(b=>{initBuildingState(b);
   if(b.fire>0){
-   if(weather==="rain"){ /* 비를 10초 맞으면 꺼진다. 불길이 그동안 고르게 줄어들고 건물도 더 타지 않는다 */
+   if(b._luc>0){ /* 루시퍼의 불: 30초 동안 비로도 물로도 꺼지지 않는다 */
+    b._luc-=dt;b._wet=0;b.hp=Math.max(0,b.hp-dt*b.maxhp*LUC_BURN);
+    if(b._luc<=0)b._fk=null;
+   }else if(weather==="rain"){ /* 비를 10초 맞으면 꺼진다. 불길이 그동안 고르게 줄어들고 건물도 더 타지 않는다 */
     b._wet=(b._wet||0)+dt;b.fire=Math.max(.01,b.fire*(1-Math.min(1,dt/Math.max(dt,RAIN_OUT-b._wet+dt))));
     if(inView(b.x+b.w/2,b.y+b.h/2,360)&&Math.random()<dt*16)particles.push({x:b.x+Math.random()*b.w,y:b.y+rand(-20,b.h*.4),vx:rand(-10,10),vy:rand(-60,-34),t:0,life:rand(.7,1.2),col:Math.random()<.5?"rgba(236,240,244,.5)":"rgba(190,200,210,.45)",size:rand(5,9)});
     if(b._wet>=RAIN_OUT){onFireOut(b,"비");return;}
@@ -23361,15 +23470,18 @@ function updateBuildingsFire(dt){
     for(let i=0;i<n;i++)if(Math.random()<dt*(14+b.fire*0.5))
      particles.push({x:b.x+rand(10,b.w-10),y:b.y+rand(0,b.h*0.7),
       vx:rand(-16,16),vy:rand(-120,-60),t:0,life:rand(.5,1.1),
-      col:Math.random()<0.6?pick(["#ff7b3c","#ffb347","#ff4d2e"]):"rgba(60,60,68,.9)",
+      col:Math.random()<0.6?pick(b._fk==="lucifer"?FIRE_PAL.lucifer.slice(1,4):["#ff7b3c","#ffb347","#ff4d2e"]):"rgba(60,60,68,.9)",
       size:rand(6,13),smoke:true});
     if(Math.random()<dt*0.5)floater(b.x+b.w/2,b.y-26,"🔥 "+b.name+" 화재 "+Math.round(b.fire)+"%","#ffb347");}
    /* 옆 건물로 번질 수 있다 */
+   if(b._fk==="satan"&&(b._fgen||0)<2&&b.fire>32&&weather!=="rain"&&Math.random()<dt*.16){ /* 사탄의 불은 옆 건물로 빨리 번진다 (두 번까지) */
+    const o=BUILDINGS.filter(o=>o!==b&&o.fire<=0&&o.hp>0&&!(o.repairT>0)&&Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<620).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
+    if(o){startBuildingFire(o,false);o._fk="satan";o._fgen=(b._fgen||0)+1;b._fgen=9;}}
    if(b.fire>72&&Math.random()<dt*0.012){
     const near=BUILDINGS.filter(o=>o!==b&&o.fire<=0&&
      Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<560);
     if(near.length)startBuildingFire(pick(near),false);}
-   if(b.hp<=0&&b.fire>0){b.fire=Math.max(0,b.fire-dt*4);
+   if(b.hp<=0&&b.fire>0&&!(b._luc>0)){b.fire=Math.max(0,b.fire-dt*4);
     if(b.fire<=0)onFireOut(b,"전소");}
   }else if(b.repairT>0){
    b.repairT-=dt;
@@ -23396,8 +23508,8 @@ function drawBuildingDamage(b){
  if(b.fire>0){
   for(let i=0;i<9;i++){const fx=b.x+16+hash2(b.x,i)*(b.w-32);
    const fh=(26+b.fire*0.9)*(0.7+hash2(i,b.y+Math.floor(timeNow*6))*0.6);
-   px(ctx,fx,b.y+20-fh,13,fh,pick(["#ff7b3c","#ffb347","#ff4d2e"]));
-   px(ctx,fx+3,b.y+20-fh*0.62,7,fh*0.62,"#ffe08a");}
+   px(ctx,fx,b.y+20-fh,13,fh,pick(b._fk==="lucifer"?["#9d3df2","#6a1fd0","#3f1289"]:["#ff7b3c","#ffb347","#ff4d2e"]));
+   px(ctx,fx+3,b.y+20-fh*0.62,7,fh*0.62,b._fk==="lucifer"?"#cf8bff":"#ffe08a");}
   ctx.fillStyle="rgba(50,50,58,.5)";
   for(let i=0;i<4;i++)px(ctx,b.x+b.w*0.2+i*b.w*0.18,b.y-70-i*22-Math.sin(timeNow*2+i)*6,42,20,"rgba(50,50,58,.45)");
   hpBar(b.x+b.w/2,b.y-52,b.fire/100,Math.min(180,b.w*0.6),"#ff7b3c");
@@ -23423,14 +23535,14 @@ function sprayBuildingFire(b){
  if(!b||b.fire<=0)return;
  const isFireJob=jobRank("fire")>0||inJobPlace("fire");
  const power=isFireJob?16:10;
- b.fire=Math.max(0,b.fire-power);
+ const keep=b._luc>0;if(!keep)b.fire=Math.max(0,b.fire-power);
  for(let i=0;i<26;i++)particles.push({
   x:player.x,y:player.y-30,
   vx:Math.cos(player.face)*rand(240,380)+rand(-40,40),
   vy:Math.sin(player.face)*rand(240,380)-rand(50,120),
   t:0,life:rand(.45,.8),col:pick(["#7dd3fc","#bfe0ff","#fff"]),size:rand(4,7)});
  beep(520,.18,"sine",.04);
- floater(b.x+b.w/2,b.y-40,"💦 화재 "+Math.round(b.fire)+"%","#bfe0ff");
+ floater(b.x+b.w/2,b.y-40,keep?"🖤 꺼지지 않는 불 "+Math.ceil(b._luc)+"초":"💦 화재 "+Math.round(b.fire)+"%",keep?"#cf8bff":"#bfe0ff");
  if(b.fire<=0){
   onFireOut(b,"플레이어");
   const reward=isFireJob?irand(30000,60000):irand(8000,15000);
@@ -23519,7 +23631,7 @@ function saveGame(show){
    hp:Math.round(player.hp),maxhp:player.maxhp,mp:Math.round(player.mp),maxmp:player.maxmp,
    st:Math.round(player.st),clean:Math.round(player.clean===undefined?100:player.clean),money:player.money,level:player.level,exp:Math.floor(player.exp),
    jailed:!!player.jailed,prison:!!player.prison},
-  karma:{bad:Math.round(karma.bad*100)/100,good:Math.round(karma.good*100)/100,n:karma.n,a:[angelCome&&angelCome.id,angelAlly&&angelAlly.id]},magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
+  karma:{bad:Math.round(karma.bad*100)/100,good:Math.round(karma.good*100)/100,n:karma.n,rm:1,on:angelOn()?1:0,a:[angelCome&&angelCome.id,angelAlly&&angelAlly.id]},magi:Math.round(magi*10)/10,demonForm:!!demonForm,objClosed:!!objClosed,
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,wx:1,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
@@ -23881,13 +23993,14 @@ function startPlay(msg){
  setTimeout(()=>beep(784,.2,"triangle",.06),140);
  if(msg)toast(msg,5600);
 }
-function startNewGame(){
+function startNewGame(){if(!MY_GAME)noticeLoad(); /* 친구용은 새로 시작한 사람도 체험 공지를 한 번 본다 */
+
  window._saveOverwriteOk=true; /* 확인을 거친 명시적 새 시작만 덮어쓰기 허용 */
  const ni=$("nameInput");
  playerName=ni?ni.value.trim().slice(0,12):"";
  resetWorld();indoorZoom=false;resize();addItem("상비약",3);addItem("도시락",2);
  if(MY_GAME){ /* 내 게임은 루시퍼와 함께 시작한다 (공개용은 악마 없이) */
-  greaterContract="lucifer";greaterSeen.add("lucifer");
+  greaterContract="lucifer";greaterSeen.add("lucifer");angelAlly=REMIEL;
   followers=[{d:devilById("lucifer"),x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:[]}];}
  bestHomeGranted=false;grantBestHome(true);
  /* 타이틀에서 고른 날씨 적용 */
@@ -24095,6 +24208,7 @@ $("continueBtn").onclick=()=>{
 };
 $("demonTag").style.pointerEvents="auto";$("demonTag").style.cursor="pointer";
 $("demonTag").onclick=e=>{if(!followers.length)return;
+ if(e.target.closest("[data-beside]")){openBeside();return;}
  if(e.target.closest("[data-break]")){openBreakPanel();return;}
  tagOpen=!tagOpen;try{localStorage.setItem("castle-tag-open",tagOpen?"1":"0");}catch(_){}
  updateHUD();};
@@ -24150,7 +24264,8 @@ $("btnWardrobe").onclick=()=>{openClothingShop("wardrobe");$("topBtns").classLis
 $("btnItems").onclick=()=>{openItemWindow();$("topBtns").classList.remove("open");};
 $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");};
 $("btnPet").onclick=()=>{openPetPanel("mine");$("topBtns").classList.remove("open");};
-$("btnSummon").onclick=()=>{summonDemon(true);$("topBtns").classList.remove("open");};
+$("btnAngel").onclick=()=>{$("topBtns").classList.remove("open");summonAngel();};
+$("btnSummon").onclick=()=>{summonDemon(true,true);$("topBtns").classList.remove("open");};
 $("btnExitCar").onclick=()=>exitCar();
 function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, 자리가 없으면 왼쪽에 작게 */
  const w=$("wrap").getBoundingClientRect(),h=$("btnHome").getBoundingClientRect(),m=$("btnMenu").getBoundingClientRect(),tb=$("topBtns").getBoundingClientRect(),R=Math.max(h.right,m.width?m.right:0);
@@ -24206,7 +24321,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-110";
+const BUILD="20261227-111";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
