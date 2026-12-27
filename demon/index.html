@@ -1002,6 +1002,12 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #btnHome .ui,#btnMenu .ui{margin-right:4px;margin-top:-2px}
 #btnHome{right:calc(66px + env(safe-area-inset-right,0px))!important}#btnMenu{right:calc(7px + env(safe-area-inset-right,0px))!important;width:56px!important}
 #btnHome:active,#btnMenu:active,#topBtns button:active{filter:brightness(1.4)}
+/* 악마·천사 숨기기: 시계 상자 바로 왼쪽 빈칸 */
+#btnMate{position:absolute;z-index:7;display:none;top:calc(6px + env(safe-area-inset-top,0px));right:calc(126px + env(safe-area-inset-right,0px));width:32px;height:32px;padding:0;border:4px solid transparent;border-image:var(--luxp) 4;background:var(--lac) padding-box;box-shadow:none;line-height:0}
+#btnMate::before{content:"";position:absolute;inset:-8px -5px -10px -8px}#btnMate .ui{--z:20px;margin:0}#btnMate.off .ui{filter:grayscale(1) brightness(.65)}
+#btnMate.off::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#e0584f;box-shadow:0 0 0 1px #14110f;transform:rotate(-45deg)}#btnMate:active{filter:brightness(1.4)}
+@media(min-width:761px) and (min-height:521px){#btnMate{right:164px}}
+@media(pointer:coarse) and (max-height:520px){#btnMate{right:calc(247px + env(safe-area-inset-right,0px))}}
 /* 목표 */
 #objective,#demonTag,#sentence,#keyHint,#doorBell,#rideUI,#speedo{border:5px solid transparent!important;border-image:var(--luxp) 4!important;background:var(--lac) padding-box!important;box-shadow:none!important;color:var(--cr);border-radius:0!important}
 #objective{left:calc(7px + env(safe-area-inset-left,0px))!important;top:calc(var(--sb,112px) + 6px)!important;padding:2px 24px 2px 7px!important;font-size:11px!important;line-height:1.45;opacity:.95;max-width:min(300px,58vw)}
@@ -1094,7 +1100,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 
 /* 심야 서울 서킷 */
 #raceHud{display:none}#wrap.racing #raceHud{display:block}
-#wrap.racing :is(#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
+#wrap.racing :is(#btnMate,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
 .rcBox{position:absolute;z-index:6;border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;color:var(--cr);pointer-events:none;top:calc(6px + env(safe-area-inset-top,0px))}
 #rcL{left:calc(7px + env(safe-area-inset-left,0px));padding:2px 8px 4px;line-height:1.25;font-size:14px;min-width:92px}
 #rcPos{color:var(--g1)}#rcPos b{font-size:34px;font-weight:normal;line-height:36px}#rcLap b{font-size:20px;font-weight:normal;color:var(--g1)}#rcTime,#rcSpd{color:var(--sub);font-size:13px}
@@ -1150,6 +1156,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><div id="mapFind"><input id="mapQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="20" placeholder="🔍 찾기: 매물, 정류장, 햄버거…" aria-label="지도에서 장소 찾기"><div id="mapChips"></div><div id="mapHits"></div></div><canvas id="bigmap" width="720" height="576" role="button" aria-label="지도에서 목적지 찍기"></canvas><div id="mapLegend">🟡 나 · 보라 점 마법진 · 🟦 경찰 · 🟪 악마 계약자 · 👑 서울시장 · 🚇 지하철역 · 🚌 버스정류장 · 🏠 내 집<br>지도를 누르면 닫힌다</div><div id="mapBtns"><button id="mapConfirm" type="button">여기로 가기</button><button id="mapCancel" type="button">취소</button></div><button id="mapClose" type="button">닫기</button></div></div>
 <button id="newBuild" type="button">🔄 새 버전이 나왔다 — 눌러서 바로 바꾸기</button>
 <button id="btnHome" aria-label="내 집으로 이동"><i class="ui" style="--i:18"></i>집</button>
+<button id="btnMate" type="button" aria-label="악마 숨기기"><i class="ui" style="--i:7"></i></button>
 <button id="btnMenu" aria-label="메뉴 열기"><i class="ui" style="--i:19"></i>메뉴</button>
 <div id="rideUI"><div id="rideTxt"></div><div id="rideBar"><div id="rideFill"></div></div><button id="btnRideExit" type="button">중간에 내리기</button></div>
 <div id="saveTag">💾 저장됨</div>
@@ -2155,7 +2162,14 @@ let wardrobe={owned:new Set(),equipped:{top:null,bottom:null,hat:null,shoes:null
 let demonSummonT=0; /* 악마 소환 남은 시간: 평소엔 안 보이고 오라만 피어오른다 */
 /* 내 게임의 루시퍼는 소환하지 않아도 늘 곁에 있다 (차·탈것에 탔을 때만 숨는다) */
 function demonAlways(){return !!followers.length&&(MY_GAME&&followers[0].d.key==="lucifer"||angelOn());}
-function demonOut(){return demonSummonT>0||(demonAlways()&&!player.inCar&&!ride);}
+function demonOut(){return !mateHide&&(demonSummonT>0||(demonAlways()&&!player.inCar&&!ride));}
+/* 곁의 악마·천사 모습 숨기기. 숨겨도 스킬은 그대로 쓸 수 있다 */
+let mateHide=false;try{mateHide=localStorage.getItem("castle-matehide")==="1";}catch(_){}
+function setMate(h,quiet){if(mateHide===h)return;mateHide=h;try{localStorage.setItem("castle-matehide",h?"1":"0");}catch(_){}
+ const f=followers[0];if(!h&&f){if(!player.inCar&&!ride){f.x=player.x-44;f.y=player.y+30;f.trail=null;}if(!demonAlways()&&!demonForm)demonSummonT=Math.max(demonSummonT,25);}
+ if(!quiet&&f)toast(h?"🙈 <b>"+f.d.name+"</b> 모습을 숨겼다<br>스킬은 그대로 쓸 수 있다":"👁 <b>"+f.d.name+"</b> 모습이 보인다",2200);mateBtn();updateHUD();}
+function mateBtn(){const b=$("btnMate");if(!b)return;const f=followers[0],on=mode==="play"&&!!f&&!demonForm,k=(on?1:0)+"|"+(mateHide?1:0)+"|"+(f&&angelOn()?24:7);if(b._k===k)return;b._k=k;
+ b.style.display=on?"block":"none";b.classList.toggle("off",mateHide);b.firstElementChild.style.setProperty("--i",f&&angelOn()?24:7);const t=(f&&angelOn()?"천사":"악마")+(mateHide?" 보이기":" 숨기기");b.title=t;b.setAttribute("aria-label",t);}
 /* 마기·악마 현현: 죽이거나 악마를 잡으면 차고, 가득 차면 본체로 변신한다.
    현현 중에는 마기가 계속 소모돼 지속시간이 제한된다 */
 let magi=0,demonForm=false,formScareT=0,objClosed=false;
@@ -12815,7 +12829,7 @@ function doRevive(g){
 
 /* ===== 화면 표시 ===== */
 function storyTick(dt){
- checkObjective();tickNamedCops(dt);stTick(dt);if(epZ.length)epZones(dt);if(story.hello&&mode==="play"&&$("uiPanel").style.display!=="flex"){story.hello=0;toast("👹 <b>72악마 연대기</b>가 열렸다<br>시장에게 가려면 먼저 72악마의 이야기를 풀어야 한다. 지금까지 한 이야기는 그대로 남아 있다",7000);}const s=storyNow();
+ checkObjective();mateBtn();tickNamedCops(dt);stTick(dt);if(epZ.length)epZones(dt);if(story.hello&&mode==="play"&&$("uiPanel").style.display!=="flex"){story.hello=0;toast("👹 <b>72악마 연대기</b>가 열렸다<br>시장에게 가려면 먼저 72악마의 이야기를 풀어야 한다. 지금까지 한 이야기는 그대로 남아 있다",7000);}const s=storyNow();
  if(s&&story.on&&s.k==="chase"&&!player.jailed&&!player.dead){if(wanted>0)story.cur+=dt;if(story.cur>=s.n||wanted<=0)storyDone();}
  else if(!late()&&(s&&s.k==="rival"||s&&s.k==="mayor")){const e=enemies.find(e=>e.rival&&e.dead&&(s.k==="mayor"?e.mayor:!e.mayor&&e.rivalIdx===s.idx));if(e&&e.defeatedUntil>Date.now()&&!story.hold){story.hold=true;setTimeout(()=>{story.hold=false;if(storyNow()===s)e.defeatedUntil=0;},4000);}
   if(s.k==="mayor"&&!story.met){const m=getMayor();if(m&&dist(m,player)<430&&!player.inCar&&!player.dead&&!player.jailed&&$("uiPanel").style.display!=="flex"){story.met=true;
@@ -15353,7 +15367,7 @@ const besideMe=d=>[{d,x:player.x-44,y:player.y+34,face:player.face,walk:0,trail:
 function angelTake(on,quiet){
  if(on&&!angelAlly||on===angelOn())return;const d=on?REMIEL.d:devilOwn();
  if(demonForm)revertDemonForm("manual");followers=d?besideMe(d):[];skillAim=null;demonSummonT=!on&&d&&!quiet?25:0;
- if(quiet)return;if(d)burst(player.x-44,player.y,d.color||d.g.color,40,260);beep(on?880:196,.24,"triangle",.05);
+ if(quiet)return;setMate(false,true);if(d)burst(player.x-44,player.y,d.color||d.g.color,40,260);beep(on?880:196,.24,"triangle",.05);
  toast(on?"🕊 <b>레미엘</b>과 함께한다<br>스킬은 악인에게만 닿는다. 여덟 번 쓰면 비가 온다":d?"🔮 <b>"+d.name+"</b>와(과) 함께한다":"레미엘이 물러났다",4200);updateHUD();saveGame(false);}
 function openBeside(){ /* 누구와 다닐지 고르기 */
  const own=devilOwn(),card=(d,on,k)=>'<button class="dBtn'+(on?" gold":"")+'" data-bs="'+k+'">'+(d.greater?'<img src="'+greatFront(d)+'" alt="" style="height:128px;max-width:100%;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 4px">':"")+
@@ -18252,9 +18266,11 @@ function summonAngel(){
  if(!angelAlly){if(!MY_GAME&&!tryAt){openNotice();return;}
   toast(MY_GAME?"🕊 레미엘은 악업 때문에 떠났다<br><b>선행</b>을 가득 채우면 돌아온다":"🕊 아직 함께하는 천사가 없다<br>천사를 만나는 방법은 준비 중이다",4200);return;}
  if(!angelOn()){angelTake(true);return;}
+ setMate(false,true);
  if(!player.inCar&&!ride)followers=besideMe(REMIEL.d);
  toast("🕊 <b>레미엘</b>이 곁에 있다"+(MY_GAME?"":"<br>체험 남은 시간 <b>"+tryTxt()+"</b>"),3000);}
 function summonDemon(announce,go){
+ if(announce&&mateHide&&followers.length&&!demonForm&&(go||!angelAlly)&&!(go&&angelOn())){setMate(false);return;} /* 숨긴 채로 부르면 다시 보인다 */
  if(announce&&go&&angelOn()){ /* 천사와 다니다가 악마를 부르면 악마로 바뀐다 */
   if(devilOwn())angelTake(false);else if(MY_GAME&&!dgame){luciferReturn();saveGame(false);}else toast("🔮 계약한 악마가 없다<br>악마의 초대장이 오면 계약할 수 있다",4200);return;}
  if(announce&&!go&&angelAlly&&!demonForm&&mode==="play"){if(!currentDemon()&&!dgame)luciferReturn();openBeside();return;}
@@ -19030,7 +19046,7 @@ function updateHUD(){
      :demonHiHtml(followers[0].d.no,"height:56px;width:"+Math.round(56*demonHiW(followers[0].d.no)/188)+"px;max-width:96px;margin-right:6px"))+
      '<span style="color:'+followers[0].d.g.color+'">●</span> '+followers[0].d.g.name+" "+followers[0].d.name+
      (demonForm?" <span style='color:#f5d76e'>(악마 현현 중 — 내가 본체 · 마기 "+Math.floor(magi)+")</span>"
-       :demonAlways()?" <span style='color:#f5d76e'>(늘 곁에 있음)</span>":demonSummonT>0?" <span style='color:#f5d76e'>(소환 중 "+Math.ceil(demonSummonT)+"초)</span>":" <span style='color:#cbbda3'>(오라만 보임 · G 소환)</span>")+
+       :mateHide?" <span style='color:#cbbda3'>(모습 숨김)</span>":demonAlways()?" <span style='color:#f5d76e'>(늘 곁에 있음)</span>":demonSummonT>0?" <span style='color:#f5d76e'>(소환 중 "+Math.ceil(demonSummonT)+"초)</span>":" <span style='color:#cbbda3'>(오라만 보임 · G 소환)</span>")+
      "<br><span style='color:#cbbda3'>특징: "+followers[0].d.skill+"</span>"+
      "<br><span style='color:#e2bd78'><b>"+(isTouch()?"스킬1 버튼":"Q")+"</b></span> "+skillLabel(followers[0].d,1)+
      "<br><span style='color:#e2bd78'><b>"+(isTouch()?"스킬2 버튼":"W")+"</b></span> "+skillLabel(followers[0].d,2)+
@@ -19599,6 +19615,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"악마·천사 숨기기",items:["오른쪽 위 시계 상자 옆의 작은 버튼으로 곁에 있는 악마나 천사를 숨기고 다시 보이게 할 수 있다. 숨겨도 스킬은 그대로 쓴다."]},
  {date:"2026-12-27",title:"새는 적당히, 뭉쳐서",items:["거리의 새 수를 절반 아래로 줄였다. 둘레에 한두 무리만 머문다.","떼가 한 줄로 늘어서지 않고 둥글게 뭉쳐서 걷고 난다.","사람이 걸어오면 옆으로 비켜서고, 뛰어오면 함께 날아간다."]},
  {date:"2026-12-27",title:"거리의 새 네 종류",items:["참새, 비둘기, 까치, 까마귀가 거리에 산다. 참새를 가장 자주 만나고 까마귀는 드물다.","참새와 비둘기는 떼로 다니고, 까치는 한두 마리, 까마귀는 한두 마리씩 다니다 가끔 떼로 온다.","걷고, 콩콩 뛰고, 모이를 쪼고, 떼로 날아올라 다른 곳에 내려앉는다. 사람이나 차가 다가오면 함께 날아간다.","동물원의 새들도 새 그림으로 바뀌었다."]},
  {date:"2026-12-27",title:"뒤로 갈수록 강한 보스",items:["서울시장이 더 튼튼해졌다. 1번 스토리에서 가장 강한 상대다.","시즌 2와 시즌 3의 보스는 나오는 차례대로 시장보다 더 강하다. 우의 살인마부터 악마가 된 차무영까지 전투등급 9~12단계다.","보스마다 특수 공격이 생겼다. 연속 돌진, 그림자 이동, 집중 포격, 내려찍기 같은 공격이고, 붉은 원을 피하면 맞지 않는다.","보스는 체력이 절반 아래로 떨어지면 더 빨라진다. 졸개들도 이야기가 뒤로 갈수록 튼튼해진다."]},
@@ -25637,6 +25654,7 @@ $("btnItems").onclick=()=>{openItemWindow();$("topBtns").classList.remove("open"
 $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");};
 $("btnPet").onclick=()=>{openPetPanel("mine");$("topBtns").classList.remove("open");};
 $("btnAngel").onclick=()=>{$("topBtns").classList.remove("open");summonAngel();};
+$("btnMate").onclick=e=>{setMate(!mateHide);e.currentTarget.blur();};
 $("btnSummon").onclick=()=>{summonDemon(true,true);$("topBtns").classList.remove("open");};
 $("btnExitCar").onclick=()=>exitCar();
 function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, 자리가 없으면 왼쪽에 작게 */
@@ -25693,7 +25711,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-131";
+const BUILD="20261227-132";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
