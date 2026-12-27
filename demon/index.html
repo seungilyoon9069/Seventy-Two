@@ -14429,6 +14429,7 @@ const KARMA_MAX=100,KARMA={bad:{
    선행이 가득 차면 천사가 온다. 악마는 거래(계약·대가)지만 천사는 협력이다: 대가 없이 함께 싸우고 돕는다.
    ANGELS에 천사를 넣으면 켜진다. 비어 있는 동안 선행은 100에서 멈춰 기다리므로, 그동안 쌓은 것은 사라지지 않는다.
    넣는 꼴: {id:"michael",name:"미카엘",w:나올 확률 무게,lv:필요한 레벨}
+   악업이 가득 차면 함께하던 천사도, 오고 있던 천사도 사라진다 (angelLeave).
    천사의 공격은 악인만 맞는다. 공격하는 동안 angelAtk=true로 켜면 시민·경찰·건물·차·헬기는 다치지 않는다.
    길거리 시설(가로등·벤치)은 스킬마다 따로 부수므로 천사 스킬에서는 그 부분을 부르지 않는다.
    남은 일: 8방향 그림, 찾아오는 장면(angelCome을 보고 시작), 협력하는 동안의 도움과 스킬(angelAlly), 도감 */
@@ -14439,6 +14440,9 @@ const resetKarma=()=>{karma={bad:0,good:0,n:{}};angelCome=angelAlly=null;};reset
 let angelAtk=false;
 /* 악인: 하급 악마, 빙의된 것, 적 계약자와 시장, 강도, 한강파, 살인마, 시장 경호원, 이야기 속 적 */
 const isEvil=e=>!!e&&!isThrall(e)&&(e._st?e._st==="foe":["lesser","possessed","contractor"].includes(e.kind)||["robber","gang","killer","guard"].includes(e.sub)||!!GANG[e.npcId]);
+function angelLeave(){ /* 악업이 가득 차면 천사가 사라진다. 알림이 덮이지 않게 초대장 다음에 부른다 */
+ const a=angelAlly||angelCome;if(!a)return;
+ angelAlly=angelCome=null;angelAtk=false;toast("🕊 <b>"+a.name+"</b> 천사가 떠났다<br>악업이 가득 찬 사람 곁에는 머물 수 없다",4200);saveGame(true);}
 function angelFull(){
  if(karma.good<KARMA_MAX||angelCome||angelAlly)return;
  const l=ANGELS.filter(a=>player.level>=(a.lv||0));let q=Math.random()*l.reduce((n,a)=>n+a.w,0);
@@ -14451,7 +14455,7 @@ function addKarma(side,k){
  const K=KARMA[side][k];karma.n[k]=(karma.n[k]||0)+1;karma[side]=Math.min(KARMA_MAX,karma[side]+K[2]);
  if(K[2]>=1)floater(player.x,player.y-134,(side==="bad"?"악업 +":"선행 +")+K[2],side==="bad"?"#ff6b81":"#ffe08a");
  const b=$(side==="bad"?"kmBad":"kmGood");if(b){b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");}
- karmaFull();angelFull();karmaHud();}
+ const fell=karma.bad>=KARMA_MAX;karmaFull();if(fell)angelLeave();angelFull();karmaHud();}
 function karmaFull(){ /* 악업이 가득 차면 초대장. 가방이 꽉 찼으면 자리가 날 때까지 가득 찬 채로 기다린다 */
  if(karma.bad<KARMA_MAX||invites.length>=INV_MAX)return;const d=invitePick();if(!d)return;
  karma.bad=0;invites.push({d,n:true,w:1.6});toast("🩸 <b>악업이 가득 찼다</b><br>지옥에서 누군가 너를 눈여겨본다…",3000);karmaHud();saveGame(true);}
