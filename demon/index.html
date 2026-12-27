@@ -11570,7 +11570,7 @@ function defendTarget(self){
  return best;}
 function hurtPlayer(dmg,fromAngle,src){
  markPlayerEnemy(src); /* 맞지 않고 피했어도 공격한 상대는 적으로 기억한다 */
- if(player.dead||player.dashT>0.12)return;
+ if(player.dead||player.dashT>0.12||zooBus())return;
  if(src&&src.kind==="contractor")dmg*=CONTRACTOR_DMG;
  if(shieldHp>0){const absorbed=Math.min(shieldHp,dmg);shieldHp-=absorbed;dmg-=absorbed;
    burst(player.x,player.y-30,"#7dd3fc",10,160);
@@ -11827,6 +11827,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
 function damageInteriorNPC(n,dmg,ang,byPlayer){
  if(angelAtk&&!isEvil(n))return;
  if(n.dead||isThrall(n))return;
+ if(n.beast||n.zfoe){zooHurt(n,dmg,ang,byPlayer);return;}if(n.zs)return; /* 동물원 사람들은 다치지 않는다 */
  if((GANG[n.npcId]||n.npcId==="hg-sera")&&inInterior){gangIndoorHit(n,ang);return;}
  if(byPlayer===undefined)byPlayer=true;
  if(byPlayer&&wrathT>0)dmg*=1.6;
@@ -12537,7 +12538,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){stReset();bank=newBank();bizReset();zooDex=new Set();heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){stReset();bank=newBank();bizReset();zooDex=new Set();zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,v:4,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -12780,7 +12781,7 @@ function storyHud(){
  if(side){const p=sideSpot();out+="<br>📜 "+(side.t!==undefined?"⏱"+Math.ceil(side.t)+"초 ":"")+spotTxt(p)+SIDE_KIND[side.k](side.c)+" <b>"+side.cur+"/"+side.c+"</b>"+nav("side",side.t===undefined?p:null)+" <button type='button' class='dgQuit' data-nav='quit'>그만두기</button>";}
  return out;}
 function storyNav(w){
- if(w==="taxi"){epTaxi();return;}if(w==="call"){storyTalk();return;}if(w==="s2"||w==="s3"){storySwitch(+w[1]);return;}
+ if(w==="taxi"){epTaxi();return;}if(w==="call"){storyTalk();return;}if(w==="zoo"){const Z=zooOn(),g=Z&&zooGoal(Z);if(g)zooWalk(g.x,g.y+(g.zs?44:0),"목적지");return;}if(w==="s2"||w==="s3"){storySwitch(+w[1]);return;}
  if(w==="quit"){if(side)sideFail("그만뒀다");return;}
  if(w==="clash"){const p=clashSpot();if(p)startAutoNav({x:p.x,y:p.y+90,label:"세력 다툼"});return;}
  if(w==="sera"){if(seraSpot())startAutoNav({x:SERA_AT.x,y:SERA_AT.y+44,label:"한강희"});return;}
@@ -13075,12 +13076,13 @@ const koOn=e=>e._ko>timeNow&&e.stunT>0;
 const koChasing=e=>e.hostileKind?e.aiState==="chase":!!(e.chase||e.aggro||e._foe===player);
 function koLists(){return inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[citizens,"citizen"],[police,"police"],[enemies,"enemy"]];}
 /* 우두머리·괴물·이름난 사람은 한 번에 기절하지 않는다 */
-const koTough=(e,k)=>!!(e.bossDmg||e.boss||e.mayor||e.rival||e.swatBoss||e.npcId||k==="enemy"&&(e.kind!=="city"||e.sub==="rat"||e.sub==="killer"));
+const koTough=(e,k)=>!!(e.beast&&e.meat&&e.hp>e.maxhp*.5||e.bossDmg||e.boss||e.mayor||e.rival||e.swatBoss||e.npcId||k==="enemy"&&(e.kind!=="city"||e.sub==="rat"||e.sub==="killer"));
 function koAttack(){
+ if(zooRide()){toast("🚙 내려야 싸울 수 있다",1800);return;}
  if(mode!=="play"||player.dead||player.jailed||player.inCar||ride||koCool>0||atkCool>0)return;
  if(player.pose){standUp();return;}
  const aim=aimTarget(),P=aim.mouse?aim:player;let best=null,bd=1e9,kind="";
- for(const [l,k] of koLists())for(const e of l){if(e.dead||isThrall(e)||e.charmedT>0||koOn(e)||dist(e,player)>KO_REACH)continue;if(k==="enemy"&&(e.sub==="pigeon"||e.kind==="possessed"&&!e.revealed))continue;
+ for(const [l,k] of koLists())for(const e of l){if(e.dead||e.caught||e.zkid||isThrall(e)||e.charmedT>0||koOn(e)||dist(e,player)>KO_REACH)continue;if(k==="enemy"&&(e.sub==="pigeon"||e.kind==="possessed"&&!e.revealed))continue;
   const d=Math.hypot(e.x-P.x,e.y-(aim.mouse?28:0)-P.y);if(d<bd){bd=d;best=e;kind=k;}}
  if(!best){koCool=.4;toast("🤫 가까이 다가가야 기절시킬 수 있다",1800);return;}
  const ang=Math.atan2(best.y-player.y,best.x-player.x);player.face=ang;player.combo=0;player.atkKind="fist";const _P=atkP();
@@ -13092,6 +13094,7 @@ function koAttack(){
  if(best.hostileKind){best.aiState="calm";best.sawChase=false;best.suspect=0;best.lastSeen=null;best.searchPt=null;}else if(kind==="police")best.chase=false;
  burst(best.x,best.y-50,"#ffd60a",8,110);floater(best.x,best.y-96,"기절 "+T+"초","#ffd60a");
  koRing={x:player.x,y:player.y,t:timeNow};
+ if(best.beast||best.zfoe)return; /* 동물과 밀렵꾼은 범죄가 아니다 */
  /* 목격: 이 동그라미 안에서 나를 볼 수 있는 사람만 안다 */
  if(stealthT>0)return;const inside=!!(inInterior||inStation),cops=[],civ=[];
  for(const [l,k] of koLists())for(const e of l){if(e===best||e.dead||isThrall(e)||e.charmedT>0||e.stunT>0||dist(e,player)>KO_SEE)continue;if(k==="enemy")continue;
@@ -13116,6 +13119,7 @@ function drawKoRing(){if(!koRing)return;const a=(timeNow-koRing.t)/.7;if(a>=1){k
 function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
+ if(zooRide()){toast("🚙 내려야 싸울 수 있다",1800);return;}
  if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;else{standUp();return;}}
  const _aim=aimTarget();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
  player.combo=(player.comboT>0?(player.combo+1)%3:0);player.comboT=0.9;
@@ -13143,6 +13147,7 @@ function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
    if(hits.length)petSetTarget(hits[0]);
    onHit(hits);
    hits.forEach(n=>damageInteriorNPC(n,dmg*rand(.9,1.15),player.face));
+   if(!hits.length&&inInterior&&inInterior.kind==="zoo"&&!angelAtk){const p=zooFence(player.x,player.y,104,player.face);if(p&&!(p.hitT>timeNow)){p.hitT=timeNow+.3;zooFenceHit(p,player.combo===2?170:110);}}
    if(!hits.length&&vaultNear(player.x,player.y,reach+18)){if(isTouch())player.face=-Math.PI/2;if(Math.sin(player.face)<-.35)if(!(heist.fiT>timeNow)){heist.fiT=timeNow+.38;vaultHit(player.combo===2?170:110);}}
    return;}
  /* 몬스터를 노린 공격은 몬스터에게만 닿는다. 옆에 붙어 있던 시민·경찰이
@@ -13541,12 +13546,12 @@ function drawThrallMark(e,indoor){ /* 금색 고리 + 왕관 이름표 + 체력 
 function mouseWorld(){return{x:cam.x+(mouse.x-VW/2)/ZOOM,y:cam.y+(mouse.y-VH/2)/ZOOM};}
 function nearestEnemyFrom(from,maxD){let best=null,bd=maxD||460;
  if(inInterior||inStation){(inInterior?interiorNPCs:stationNPCs).forEach(e=>{
-   if(e.dead||!e.hostileKind)return;const d=Math.hypot(e.x-from.x,e.y-from.y);
+   if(e.dead||!e.hostileKind&&!e.hot)return;const d=Math.hypot(e.x-from.x,e.y-from.y);
    if(d<bd){bd=d;best=e;}});return best;}
  enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=Math.hypot(e.x-from.x,e.y-from.y);if(d<bd){bd=d;best=e;}});return best;}
 function nearestEnemy(maxD){let best=null,bd=maxD||560;
  if(inInterior||inStation){(inInterior?interiorNPCs:stationNPCs).forEach(e=>{
-   if(e.dead||!e.hostileKind)return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
+   if(e.dead||!e.hostileKind&&!e.hot)return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
  enemies.forEach(e=>{if(e.dead||isThrall(e)||gangCalm(e)||!contractorSeen(e))return;if(e.kind==="possessed"&&!e.revealed&&!hasContract())return;const d=dist(e,player);if(d<bd){bd=d;best=e;}});return best;}
 function aimTarget(){ /* {angle,x,y,enemy} */
  /* PC는 항상 마우스 커서 위치로 조준한다. 터치 기기라도 최근에 마우스를 움직였으면 마우스가 우선이다 */
@@ -13566,6 +13571,7 @@ function aimPoint(aim,maxDist){
 function skillDamageEnemies(cx,cy,radius,dmg,opts){
  opts=opts||{};let hit=0;
  if(inInterior||inStation){ /* 실내에서는 같은 층 사람에게만 닿는다 */
+   if(!opts.enemiesOnly&&!angelAtk&&inInterior&&inInterior.kind==="zoo"&&zoo&&!zoo.ev&&!interiorNPCs.some(n=>n.hot||n.hostileKind)){const p=zooFence(cx,cy,radius+20);if(p&&!(p.hitT>timeNow)){p.hitT=timeNow+.5;zooFenceHit(p,280);}}
    if(!opts.enemiesOnly&&vaultNear(cx,cy,radius+30)&&!(heist.skT>timeNow)){heist.skT=timeNow+.5;vaultHit(300);}
    const list=inInterior?interiorNPCs:stationNPCs;
    list.filter(n=>!n.dead&&!isThrall(n)&&(!angelAtk||isEvil(n))&&Math.hypot(n.x-cx,n.y-cy)<radius).forEach(n=>{
@@ -13708,6 +13714,7 @@ function playerSkillDo(slot,aimOverride){
    const now=performance.now();
    if(now-(playerSkill._failT||0)>650){playerSkill._failT=now;
      floater(player.x,player.y-104,msg.replace(/<[^>]+>/g,""),"#ffd9d9");}};
+ if(zooRide()){fail("🚙 내려야 스킬을 쓸 수 있다");return;}
  if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;
    else{standUp();fail("일어나서 써라");return;}}
  if(player.inCar){fail(player.inCar.kind==="tank"
@@ -14871,7 +14878,7 @@ function nearestInteract(){
  if(nearB&&nearB.carshop)return{label:"E 🏎 자동차 매장 — 차 사기 · 내 차 부르기",
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),fn:openCarShop};
  if(nearB){const kind=buildingKind(nearB),hh=shopHours(kind,nearB.name),open=shopOpen(kind,nearB.name);
-   return{label:"E 🚪 "+nearB.name+(kind==="home"?"":nearB.zoo?" 들어가기 ("+(bizOwn(bizGet(bizKey(nearB.x,nearB.y)))?"주인은 무료":"입장권 "+ZOO_INFO[nearB.zoo].fee/1e4+"만원")+")":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
+   return{label:"E 🚪 "+nearB.name+(kind==="home"?"":nearB.zoo?" 들어가기 ("+(bizOwn(bizGet(bizKey(nearB.x,nearB.y)))?"주인은 무료":zqEnd()?"명예 사육사 무료":"입장권 "+ZOO_INFO[nearB.zoo].fee/1e4+"만원")+")":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),
    fn:()=>enterBuilding(nearB)};}
  for(const p of PROPS){if(p.type!=="vending"||p.dead)continue;
@@ -15196,9 +15203,9 @@ function openDevilPanel(){
    악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온 뒤 0부터 다시 찬다 ===== */
 const KARMA_MAX=100,KARMA={bad:{
  kill:["🩸","시민 해치기",.5],cop:["🚓","경찰·군인 해치기",.7],verdict:["🖋","이름을 적어 죽이기",1.5],car:["💥","차 터뜨리기",.3],prop:["🔨","길거리 시설 부수기",.08],
- fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3]},good:{
+ fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3],beast:["🦁","맹수를 풀어 놓기",1.5]},good:{
  help:["🤝","부탁 들어주기",4],robber:["👮","강도 제압",1],drunk:["🍾","취객 말리기",.6],killer:["🏅","살인마 잡기",6],free:["✨","빙의 풀어 주기",1.5],lesser:["👹","하급 악마 물리치기",.4],
- loot:["🙏","빼앗긴 돈 돌려주기",1.5],revive:["🌅","죽은 사람 되살리기",3],name:["🕊","묶인 이름 풀어 주기",3],save:["💗","납치된 사람 구하기",12]}};
+ loot:["🙏","빼앗긴 돈 돌려주기",1.5],revive:["🌅","죽은 사람 되살리기",3],name:["🕊","묶인 이름 풀어 주기",3],save:["💗","납치된 사람 구하기",12],zoo:["🐾","달아난 동물 돌려보내기",1],aid:["🩹","다친 사람 살리기",1]}};
 /* ===== 천사 (개발 중: 뼈대만 있고 게임에는 아직 나오지 않는다) =====
    선행이 가득 차면 천사가 온다. 악마는 거래(계약·대가)지만 천사는 협력이다: 대가 없이 함께 싸우고 돕는다.
    ANGELS에 천사를 넣으면 켜진다. 비어 있는 동안 선행은 100에서 멈춰 기다리므로, 그동안 쌓은 것은 사라지지 않는다.
@@ -15295,7 +15302,7 @@ function openBeside(){ /* 누구와 다닐지 고르기 */
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>함께할 존재</h2><div class="sk">언제든 바꿀 수 있다. 악마와의 계약은 그대로 남는다'+(MY_GAME?"":"<br>🕊 레미엘 체험 남은 시간 <b>"+tryTxt()+"</b>")+'</div><div class="dgrid">'+(own?card(own,!angelOn(),"d"):"")+card(REMIEL.d,angelOn(),"a")+"</div>"+(!own&&angelOn()?'<button class="dBtn" data-bs="d">혼자 다니기</button>':""));
  $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{const a=b.dataset.bs==="a";closePanel();if(!a&&!angelOn())summonDemon(true,true);else angelTake(a);});}
 /* 악인: 하급 악마, 빙의된 것, 적 계약자와 시장, 강도, 한강파, 살인마, 시장 경호원, 이야기 속 적 */
-const isEvil=e=>!!e&&!isThrall(e)&&(e._st?e._st==="foe":["lesser","possessed","contractor"].includes(e.kind)||["robber","gang","killer","guard"].includes(e.sub)||!!GANG[e.npcId]);
+const isEvil=e=>!!e&&!isThrall(e)&&(e.zfoe||e._st?e._st==="foe":["lesser","possessed","contractor"].includes(e.kind)||["robber","gang","killer","guard"].includes(e.sub)||!!GANG[e.npcId]);
 function angelLeave(){ /* 악업이 가득 차면 천사가 사라진다. 알림이 덮이지 않게 초대장 다음에 부른다 */
  const a=angelAlly||angelCome;if(!a||!MY_GAME)return; /* 친구용 체험 중에는 떠나지 않는다 */
  if(angelOn())angelTake(false,true);
@@ -16179,6 +16186,7 @@ function update(dt){
  else{const cg=clickGoDir(dt);if(cg){ix=cg.x;iy=cg.y;}}
  const il0=Math.hypot(ix,iy);
  if(player.pose&&updatePose(dt,il0)){ix=0;iy=0;}
+ if(zooBus()){ix=0;iy=0;clickGo=null;}
  player.clean=clamp((player.clean===undefined?100:player.clean)-dt*0.02,0,100); /* 시작 100 · 분당 약 1.2씩만 준다 */
  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
  if(il>0.08&&player.attackT>0&&player.attackT<atkP().rec){
@@ -16191,7 +16199,7 @@ function update(dt){
  else if(autoNav){updateAutoNav(dt);} /* 지도 자동 이동: 도보/차량 길 따라 */
  else if(player.inCar){updateDriving(dt,ix,iy);}
  else if(!player.dead&&!player.pose){
-   const spdMul=(1+Math.min(0.15,(player.level-1)*0.01))*(1+(outfitStats().spd+petB("spd"))/100)*(demonForm?1.2:1)*(playerSlowT>0?0.55:1); /* 레벨+옷 속도 */
+   const spdMul=(1+Math.min(0.15,(player.level-1)*0.01))*(1+(outfitStats().spd+petB("spd"))/100)*(demonForm?1.2:1)*(playerSlowT>0?0.55:1)*(zooRide()?1.6:1); /* 레벨+옷 속도 */
    /* 걷기 138 · 달리기 224. 스틱을 살짝 기울이면 그만큼 천천히 걷는다 */
    const terr=player.prison?"city":terrainAt(player.x,player.y);
    const terrMul=terr==="mountain"?0.58:terr==="field"?0.82:terr==="stream"?0.5:1; /* 산 오르기·밭·개천은 느리다 */
@@ -16396,7 +16404,8 @@ function update(dt){
      n.cool=(n.cool||0)-dt;n.stunT=Math.max(0,(n.stunT||0)-dt);
      n.charmedT=Math.max(0,(n.charmedT||0)-dt);
      const d=dist(n,player);
-     if(n.stunT>0){n.vx*=0.8;n.vy*=0.8;}
+     if(n.stunT>0){n.vx*=0.8;n.vy*=0.8;if(n.beast)zBeastPose(n);}
+     else if(n.beast)zooBeastAct(n,dt);
      else if(n.charmedT>0){ /* 매혹·정신지배: 나를 잡으려는 경찰·군인이나
          공격자가 있으면 달려들어 막고 반격해 플레이어를 지킨다 */
        const t=defendTarget(n);
@@ -16409,6 +16418,9 @@ function update(dt){
          if(Math.hypot(tx-n.x,ty-n.y)>20)steer(n,tx,ty,thrallSpeed(n,92),dt);else{n.vx*=0.7;n.vy*=0.7;n.face=angLerp(n.face,Math.atan2(player.y-n.y,player.x-n.x),dt*5);}}
        else if(d>64)steer(n,player.x,player.y,thrallSpeed(n,92),dt);else{n.vx*=0.85;n.vy*=0.85;}
        if(Math.random()<dt*thrallChat(n,0.2))floater(n.x,n.y-(isThrall(n)?132:88),thrallTalk(n,"💗 좋아해요!"),"#ff8fab");}
+     else if(n.zfoe)zooFoeAct(n,dt);
+     else if(n.zkid)zooKid(n,dt);
+     else if(n.zv&&n.role==="사육사"&&zoo&&zoo.ev&&zooKeeper(n,dt)){}
      else if(n.hostileKind&&stealthT<=0&&!player.dead&&
         (n.aiState==="chase"||n.aiState==="search"||n.sawChase)){
        /* 경비·경찰 AI: 추격을 직접 봤거나 범죄를 목격했을 때만 적대한다.
@@ -18140,6 +18152,7 @@ function toggleDemonForm(){
  if(angelOn()){fail("🕊 현현은 악마와 함께할 때만 할 수 있다");return;}
  if(!followers.length){fail("🔮 계약한 악마가 없어 현현할 수 없다 — 악마가 다가오면 계약해라");return;}
  if(player.inCar||ride){fail("🚗 차·이동 중에는 현현할 수 없다 — 내려서 해라");return;}
+ if(zooRide()){fail("내려서 현현해라");return;}
  if(player.pose){fail("일어나서 현현해라");return;}
  if(magi<MAGI_MAX){fail("🖤 마기가 부족하다 (<b>"+Math.floor(magi)+"/"+MAGI_MAX+
    "</b>)<br>죽이면 조금, <b>악마를 잡으면 더 많이</b> 찬다. 가득 차야 현현한다");return;}
@@ -18321,13 +18334,14 @@ function render(){
    });
    fhDraw(drawables);const zo=!!zooOn();if(zo)zooDrawables(drawables);
    interiorNPCs.filter(n=>!n.dead&&!(zo&&!inView(n.x,n.y-40,130))).forEach(n=>drawables.push({y:n.y,f:()=>{
+     if(zo&&zooNpcDraw(n))return;
      if(isThrall(n))drawThrallMark(n,true);
      if(isThrall(n)&&n.kind==="lesser")drawLesser(ctx,n);
      else if(isThrall(n)&&n.kind==="city")drawCityEnemy(ctx,n);
      else if(isThrall(n)&&n.kind==="possessed")drawPossessed(ctx,n);
      else if(n.sit){drawSitting(n,NPC_SHEETS[n.sprite||"cit0"],n.x,n.y,n.sit.face,1,n.hurtT||0);if(n.sit.front)drawSitFront(n.sit.front);if(n.fd)labelQueue.push(()=>fhMark(n));}
      else{drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,n.attackT||0,n.hurtT||0);if(n.front)drawSitFront(n.front);if(n.fd)fhMark(n);if(n.zv)zooSnackMark(n);}
-     if(n.hp<n.maxhp)hpBar(n.x,n.y-94,n.hp/n.maxhp,36,n.hostileKind?"#38bdf8":"#4ade80");
+     if(n.hp<n.maxhp&&!n.lose)hpBar(n.x,n.y-94,n.hp/n.maxhp,n.zboss?70:36,n.zfoe?"#ff5c5c":n.hostileKind?"#38bdf8":"#4ade80");
      drawTip(n,n.y-118);
      const role=n.npcId&&nameKnown(n)?n.title+" "+n.npcName:n.title||n.role||"손님";
      labelQueue.push(()=>{ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
@@ -18438,7 +18452,7 @@ function render(){
  if(inInterior&&roomMap()===ROOMS.pent){const im=pixelRoom("assets/pent-plant-v1.png"),u=1360/583; /* 거실 화분: 막지 않고 앞뒤로 지나갈 수 있다 */
   if(im&&(im.naturalWidth||im.width))drawables.push({y:978,f:()=>ctx.drawImage(im,319*u,376*u,38*u,48*u)});}
  if(petPals.length)eachPal(q=>{if(petVisible())drawables.push({y:q.y+3,f:()=>{const M=pet;pet=q;try{drawPet();}finally{pet=M;}}});});
- if(!player.inCar&&!ride)drawables.push({y:player.y+2,f:()=>{ /* 이동 중엔 차 안에 탄 상태 */
+ if(!player.inCar&&!ride&&!zooRide())drawables.push({y:player.y+2,f:()=>{ /* 이동 중엔 차 안에 탄 상태 */
    if(player.dead){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(Math.PI/2.3);ctx.translate(-player.x,-player.y);}
    if(stealthT>0)ctx.globalAlpha=0.38;
    if(demonForm&&!player.pose)drawFormPlayer(); /* 내 모습 자체가 악마 본체 */
@@ -18919,7 +18933,7 @@ function updateHUD(){
  if($("money")._last!==mTxt){$("money")._last=mTxt;$("money").innerHTML="<span>"+mTxt+"</em>";}
  const hnEl=$("hudName"),hnTxt=demonForm&&followers.length?"😈 "+followers[0].d.name+" 현현 중":"👤 "+displayName();
  if(hnEl&&hnEl._last!==hnTxt){hnEl._last=hnTxt;hnEl.textContent=hnTxt;}
- let objTxt=storyHud()+probeHud();
+ let objTxt=storyHud()+probeHud()+zooHud();
  const qNos=Object.keys(quests);
  if(qNos.length){const d=DEMONS[qNos[0]-1],q=quests[qNos[0]],pr=questProgress(q);
    objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 마법진으로":"");}
@@ -20554,7 +20568,7 @@ function enterBuilding(b){
  if(!shopOpen(kind,b.name)){const hh=shopHours(kind,b.name);
    toast("🔒 <b>"+b.name+"</b>은(는) 영업이 끝났다 ("+hh.label+")<br>편의점과 자판기는 24시간 열려 있다",4400);
    floater(player.x,player.y-88,"영업 종료 · "+hh.label,"#ffd9d9");beep(220,.14,"square",.04);return;}
- if(b.zoo){const c=bizOwn(bizGet(bizKey(b.x,b.y)))?0:ZOO_INFO[b.zoo].fee;if(player.money<c){toast("🎫 입장료 <b>"+c.toLocaleString()+"원</b>이 필요하다",3000);return;}if(c){player.money-=c;floater(player.x,player.y-88,"🎫 입장료 -"+c.toLocaleString()+"원","#ffd60a");}}
+ if(b.zoo){const c=bizOwn(bizGet(bizKey(b.x,b.y)))||zqEnd()?0:ZOO_INFO[b.zoo].fee;if(player.money<c){toast("🎫 입장료 <b>"+c.toLocaleString()+"원</b>이 필요하다",3000);return;}if(c){player.money-=c;floater(player.x,player.y-88,"🎫 입장료 -"+c.toLocaleString()+"원","#ffd60a");}}
  interiorReturn={x:player.x,y:player.y};
  enterInterior({kind:buildingKind(b),zoo:b.zoo||null,name:b.name,shopKey:b.name+"|"+b.x+"|"+b.y,price:b.price||0,heal:b.heal||0,brand:b.lux||null});
 }
@@ -21096,6 +21110,7 @@ function interiorInteract(){
   if(n)return{label:"E 💬 "+showName(n)+"에게 말 걸기",x:n.x,y:n.y,fn:()=>openGangPanel(n)};}
  {const n=wanted<=0&&interiorNPCs.find(n=>NAMED_COPS[n.npcId]&&!isThrall(n)&&!n.dead&&n.aiState==="calm"&&Math.hypot(n.x-player.x,n.y+40-player.y)<92);
   if(n)return{label:"E 💬 "+showName(n)+"에게 말 걸기",x:n.x,y:n.y,fn:()=>openPolicePanel(n)};}
+ {const c=zooRide();if(c)return{label:c.k==="bus"?"E 🚌 버스에서 내리기":"E 🚙 지프에서 내리기",x:c.x,y:c.y,fn:safOff};}
  const pts=interiorPoints(),D=interiorDoor(),rm=roomMap(),LF=rm?rm.lift:{x:180,y:495};
  if(inInterior.golden&&!inInterior.roof&&!inInterior.hall){
    pts.push({x:LF.x,y:LF.y,r:rm?46:112,label:"E 🛗 엘리베이터 (골든캐슬 "+(inInterior.floor||1)+"층 "+floorLabel(inInterior)+" · 총 9층)",fn:openElevator});
@@ -21548,7 +21563,7 @@ function zooCollide(Z,e,r){
     const x=clamp(e.x,a*C+.5,a*C+C-.5),y=clamp(e.y,b*C+.5,b*C+C-.5),d=(x-e.x)**2+(y-e.y)**2;if(d<bd){bd=d;bx=x;by=y;}}
    if(bd<(s*C)**2)break;}
   if(bd<1e9){e.x=bx;e.y=by;i=e.x/C|0;j=e.y/C|0;}}
- r=Math.min(r,C*.46);
+ zooCarPush(Z,e);r=Math.min(r,C*.46);i=e.x/C|0;j=e.y/C|0;
  for(let b=j-1;b<=j+1;b++)for(let a=i-1;a<=i+1;a++){if(ok(a,b))continue;
   const nx=clamp(e.x,a*C,a*C+C),ny=clamp(e.y,b*C,b*C+C),dx=e.x-nx,dy=e.y-ny,d=Math.hypot(dx,dy);if(d<r&&d>.01){e.x=nx+dx/d*r;e.y=ny+dy/d*r;}}}
 /* ---- 손님: 길목을 따라 돌아다니고, 동물을 구경하고, 벤치에서 쉰다 ---- */
@@ -21557,7 +21572,7 @@ function zooPeople(mk){
  for(let i=0;i<n;i++){const a=irand(0,Z.nodes.length-1),q=Z.nodes[a],p=mk(q.x+rand(-10,10),q.y+rand(-8,8),{role:"손님"});p.quiet=true;p.zv={at:a,from:-1,look:Math.random()<.35&&q.pen?rand(2,7):0,pen:q.pen,spd:rand(40,58),ox:rand(-9,9),oy:rand(-7,7)};}
  for(let i=0;i<3;i++){const q=pick(Z.pens),b=Z.nodes.reduce((m,v,k)=>{const d=Math.hypot(v.x-q.x,v.y-q.y);return d<m[0]?[d,k]:m;},[1e9,0])[1],p=mk(Z.nodes[b].x,Z.nodes[b].y,{role:"사육사",hp:60,acc:"cap",accCol:"#4a7a3a"});p.zv={at:b,from:-1,look:4,pen:q,spd:46,ox:0,oy:0};}
  Z.shop.forEach(s=>{if(!s.kx)return;s.who=mk(s.x,s.ky-16,{clerk:true,stay:true,look:0,acc:"cap",accCol:"#c8443a",role:"직원"});const i=interiorNPCs.indexOf(s.who);if(i>=0)interiorNPCs.splice(i,1);s.who.x=s.x;s.who.y=s.ky-16;s.who.face=Math.PI/2;}); /* 매점 직원은 계산대 뒤에 서 있다 */
- const d=Z.D.desk;mk(d[0]*ZOO_K,d[1]*ZOO_K,{clerk:true,stay:true,look:0,acc:null,role:"동물원 안내원"});}
+ const d=Z.D.desk;mk(d[0]*ZOO_K,d[1]*ZOO_K,{clerk:true,stay:true,look:0,acc:null,role:"동물원 안내원"});zooFolk(mk);}
 const ZOO_SAY=["우와, @이다!","@ 정말 귀엽다","사진 찍어야지","저기 봐, @!","또 오고 싶다","@ 처음 봐"];
 function zvAct(n,dt){
  const Z=zooOn(),v=n.zv,run=n.panic>0;if(!Z)return;
@@ -21605,7 +21620,8 @@ function zooBirdStep(Z,b,dt){
 function zooTick(dt){
  if(zoo&&!inInterior)return zooFree();const Z=zooOn();if(!Z)return;
  const rx=VW/ZOOM/2+260,ry=VH/ZOOM/2+260;Z.t+=dt;
- for(const a of Z.ani)if(Math.abs(a.x-cam.x)<rx&&Math.abs(a.y-cam.y)<ry||a.pen.food.length)zooAniStep(Z,a,dt); /* 가까운 동물만 움직인다 */
+ zooWildTick(Z,dt);if(zoo!==Z)return;
+ for(const a of Z.ani)if(!a.out&&!a.sc)if(Math.abs(a.x-cam.x)<rx&&Math.abs(a.y-cam.y)<ry||a.pen.food.length)zooAniStep(Z,a,dt); /* 가까운 동물만 움직인다 */
  for(const b of Z.birds)if(b.fly>0||Math.abs(b.x-cam.x)<rx&&Math.abs(b.y-cam.y)<ry)zooBirdStep(Z,b,dt);
  for(const p of Z.pens)if(p.food.length){p.food.forEach(q=>q.t-=dt);p.food=p.food.filter(q=>q.n>0&&q.t>0);}}
 /* 동물 그림 한 장: 위아래로 갈 때는 앞쪽이 내려오거나 올라가게 비스듬히 세워 여덟 방향을 만든다 */
@@ -21659,7 +21675,8 @@ function zooBoard(x,y,t,big){ctx.font="bold 12px Galmuri11,sans-serif";const w=M
 function zooDrawables(L){
  const Z=zooOn();if(!Z)return;const v=(x,y,m)=>inView(x,y,m||190),K=ZOO_K,D=Z.D;
  Z.pens.forEach(p=>p.food.forEach(q=>L.push({y:q.y-6,f:()=>{pxEllipse(ctx,q.x,q.y,9,4.5,"rgba(20,16,8,.25)",BLOCK);px(ctx,q.x-7,q.y-6,5,5,"#d8903a");px(ctx,q.x-1,q.y-8,6,6,"#7fbf4a");px(ctx,q.x+3,q.y-4,5,4,"#e8c25a");}})));
- Z.ani.forEach(a=>{if(v(a.x,a.y,240))L.push({y:a.y,f:()=>zooDrawAni(Z,a)});});
+ zooWildDraw(Z,L);
+ Z.ani.forEach(a=>{if((!a.out||a.sc)&&v(a.x,a.y,240))L.push({y:a.y,f:()=>zooDrawAni(Z,a)});});
  Z.birds.forEach(b=>{if(v(b.x,b.y-b.z,120))L.push({y:b.y+(b.fly>0?400:0),f:()=>zooDrawAni(Z,b)});});
  Z.bench.forEach(b=>{if(v(b.x,b.y))L.push({y:b.y-9,f:()=>{const x=snapB(b.x-37),y=snapB(b.y-25);pxShadow(ctx,b.x,b.y+7,34);px(ctx,x,y,74,7,"#96603f");px(ctx,x,y+9,74,6,"#8a6234");for(let i=0;i<6;i++)px(ctx,x+3+i*13,y,3.3,15,"rgba(70,46,24,.5)");px(ctx,x-2,y+17,78,7,"#a97c46");px(ctx,x-2,y+24,78,3.3,"#7d5a2e");px(ctx,x+5,y+24,6,8,"#33333d");px(ctx,x+63,y+24,6,8,"#33333d");}});});
  Z.shop.forEach(s=>{if(!v(s.x,s.y,260))return;if(s.kx)L.push({y:s.ky,f:()=>drawZooKiosk(s)});else L.push({y:s.y-22,f:()=>zooBoard(s.x+46,s.y-20,s.n)});});
@@ -21677,6 +21694,7 @@ function zooPoints(){
  Z.shop.forEach(s=>P.push({x:s.x,y:s.y,r:58,label:"E "+ZOO_MENU[s.m][0]+" "+s.n+" — 메뉴 보기",fn:()=>openZooSnack(s)}));
  Z.vend.forEach(p=>P.push({x:p.x+17,y:p.y+58,r:44,label:"E 자판기 음료 "+(mine?"공짜":"1,500원")+" (체력+18)",fn:()=>eat(zooMine()?0:1500,18,"자판기 음료","음료")}));
  Z.bench.forEach(b=>P.push({x:b.x,y:b.y+14,r:44,label:"E 🪑 벤치에서 쉬기",fn:()=>{const i=b.use[0]?1:0;if(b.use[0]&&b.use[1]){toast("🪑 벤치에 자리가 없다",2200);return;}sitPose(b.x+(i?17:-17),b.y+2,Math.PI/2,b.x+(i?17:-17),b.y+16,"벤치에 앉았다");}}));
+ zooWildPoints(Z,P);
  P.push({x:D.door[0]*K,y:D.door[1]*K,r:70,label:"E 🚪 동물원 나가기",fn:exitInterior});
  return P;}
 const zooName=k=>ZOO_ANI[k][0];
@@ -21687,14 +21705,14 @@ function zooMeet(L){const n=L.filter(k=>!zooDex.has(k));if(!n.length)return 0;n.
 const ZOO_CARD=k=>'<div class="dcell got" style="display:flex;gap:10px;align-items:center;margin:6px 0"><canvas data-zi="'+k+'" width="112" height="84" style="flex:0 0 112px;width:112px;height:84px;image-rendering:pixelated;background:#35522f"></canvas><div><b>'+zooName(k)+'</b><div class="sk" style="font-size:13px">'+ZOO_ANI[k][5]+'</div></div></div>';
 function zooIcons(){$("uiCard").querySelectorAll("[data-zi]").forEach(c=>zooIcon(c,c.dataset.zi));}
 function openZooPen(p){
- const nw=p.k.filter(k=>!zooDex.has(k)).length;zooMeet(p.k);const free=zooMine(),c=free?0:3000;
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🐾 '+p.n+'</h2><div class="sk">'+(nw?"새로 만난 동물 <b>"+nw+"</b> · ":"")+"동물 도감 <b>"+zooDex.size+"/"+ZOO_KEYS.length+'</b></div><button class="dBtn gold" id="zFeed">🥕 먹이 주기'+(c?" "+c.toLocaleString()+"원":" (주인은 공짜)")+"</button>"+p.k.map(ZOO_CARD).join(""));
+ const nw=p.k.filter(k=>!zooDex.has(k)).length;zooMeet(p.k);const free=zooMine()||zqEnd(),c=free?0:3000;
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🐾 '+p.n+'</h2><div class="sk">'+(nw?"새로 만난 동물 <b>"+nw+"</b> · ":"")+"동물 도감 <b>"+zooDex.size+"/"+ZOO_KEYS.length+'</b></div><button class="dBtn gold" id="zFeed">🥕 먹이 주기'+(c?" "+c.toLocaleString()+"원":" (공짜)")+"</button>"+p.k.map(ZOO_CARD).join(""));
  $("uiClose").onclick=closePanel;zooIcons();$("zFeed").onclick=()=>{closePanel();zooFeed(p,c);};}
 function zooFeed(p,c){
  const Z=zooOn();if(!Z)return;if(player.money<c){toast("💰 돈이 모자란다",2200);return;}if(p.food.length>5){toast("🥕 아직 먹이가 남아 있다",2200);return;}
  player.money-=c;const near=L=>[...L].sort((a,b)=>Math.hypot((a%ZOO_N)*ZOO_C-p.x,(a/ZOO_N|0)*ZOO_C-p.y)-Math.hypot((b%ZOO_N)*ZOO_C-p.x,(b/ZOO_N|0)*ZOO_C-p.y)).slice(0,Math.min(90,Math.ceil(L.length*.35)));
  [...p.landA.map(L=>[L,false]),...p.waterA.map(L=>[L,true])].forEach(([L,wet])=>{const S=new Set(L);if(!Z.ani.some(a=>a.pen===p&&a.wet===wet&&S.has((a.y/ZOO_C|0)*ZOO_N+(a.x/ZOO_C|0))))return;const N=near(L);const m=clamp(Z.ani.filter(a=>a.pen===p&&a.wet===wet).length+1,3,7);for(let i=0;i<m;i++){const q=pick(N);p.food.push({x:(q%ZOO_N+.5)*ZOO_C,y:((q/ZOO_N|0)+.5)*ZOO_C,n:1,t:40,wet});}});
- player.face=Math.atan2(p.cy-player.y,p.cx-player.x);sCoin();floater(player.x,player.y-88,"🥕 먹이를 던졌다","#ffd60a");updateHUD();}
+ player.face=Math.atan2(p.cy-player.y,p.cx-player.x);sCoin();floater(player.x,player.y-88,"🥕 먹이를 던졌다","#ffd60a");zooFed(p);updateHUD();}
 function openZooGuide(){
  const Z=zooOn(),z=bizInside();
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🗺 '+inInterior.name+'</h2><div class="sk">누르면 그 동물 앞까지 저절로 걸어간다 · 동물 도감 <b>'+zooDex.size+"/"+ZOO_KEYS.length+'</b></div><button class="dBtn" id="zDex">📖 동물 도감 보기</button>'+
@@ -21725,6 +21743,301 @@ function drawZooGate(b){
 for(const b of BUILDINGS)if(b.zoo){const hit=(x,y,m)=>x>b.x-m&&x<b.x+b.w+m&&y>b.y-m&&y<b.y+b.h+130;
  for(const[L,m]of[[TREES,36],[PROPS,24],[DECOR,30],[LAMPS,10]])for(let i=L.length-1;i>=0;i--)if(hit(L[i].x,L[i].y,m))L.splice(i,1);} /* 정문 앞은 비워 둔다 */
 /* ===== 동물원 끝 ===== */
+/* ===== 동물원 사건 =====
+   우리가 부서지면 동물이 나온다. 나온 동물은 interiorNPCs에 beast로 들어가 주먹·스킬·기절이 그대로 통한다.
+   동물은 죽지 않는다: 지치면 쓰러지고 사육사가 데려간다. 이야기와 부탁, 사파리 버스와 지프도 여기에 있다 */
+const ZOO_MEAT={lion:[24,176],tiger:[27,182],bear:[30,150],polarbear:[32,148],wolf:[15,186],hyena:[15,176],leopard:[21,190],snowleopard:[20,186],puma:[19,188],jaguar:[22,184],cheetah:[17,214],croc:[26,104],nile:[27,104],caiman:[20,108],komodo:[17,112],lynx:[11,176],bobcat:[10,174],wolfmane:[11,176]};
+const ZOO_STAY={seal:1,otter:1,dolphin:1,shark:1,swan:1,sloth:1,axolotl:1,macaw:1,toucan:1,hornbill:1,eagle:1,owl:1};
+const zooRide=()=>{const Z=inInterior&&inInterior.kind==="zoo"?zooOn():null;return Z&&Z.ride||null;},zooBus=()=>{const r=zooRide();return!!(r&&r.k==="bus");};
+const zNode=(Z,x,y)=>Z.nodes.reduce((m,n)=>Math.hypot(n.x-x,n.y-y)<Math.hypot(m.x-x,m.y-y)?n:m);
+const zBeasts=()=>interiorNPCs.filter(n=>n.beast&&!n.caught);
+const zPenBeasts=(Z,p)=>Z.ani.filter(a=>a.pen===p&&!a.out&&!ZOO_STAY[a.k]);
+/* ---- 울타리 ---- */
+const FENCE_HP=1100;
+function zooFence(x,y,r,f){ /* 주먹이나 스킬이 닿는 우리 */
+ const Z=zooOn();if(!Z)return null;let b=null,bd=r;
+ for(const p of Z.pens){if(p.brk||!zPenBeasts(Z,p).length)continue;const d=Math.hypot(p.x-x,p.y-y);if(d>=bd)continue;
+  if(f!==undefined&&Math.cos(Math.atan2(p.cy-y,p.cx-x)-f)<.35)continue;bd=d;b=p;}
+ return b;}
+function zooFenceHit(p,pow){
+ const Z=zooOn();if(!Z||p.brk)return;if(p.hp===undefined)p.hp=FENCE_HP;const g=zGap(Z,p),hit=Math.round(pow*(demonForm?1.3:1)*rand(.9,1.1));p.hp-=hit;shake=Math.max(shake,3);sHit();
+ burst(g.x,g.y-16,"#b98452",9,170);floater(g.x+rand(-12,12),g.y-60,"-"+hit,"#ffe0a8");
+ if(!p.warn){p.warn=1;toast("⚠ <b>우리 울타리가 흔들린다!</b><br>부서지면 동물이 뛰쳐나온다",3200);if(!zooMine())reportCrime(5,"동물원 시설 파손",{indoor:true});}
+ if(p.hp<=0)zooBreak(p,"me");}
+function zGap(Z,p){ /* 울타리가 뚫리는 자리와 바로 안쪽 */
+ if(p.gap)return p.gap;const L=p.land.length?p.land:p.water;let b=null,bd=1e18;for(const c of L){const x=(c%ZOO_N+.5)*ZOO_C,y=((c/ZOO_N|0)+.5)*ZOO_C,d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;b=[x,y];}}
+ const o={ix:b[0],iy:b[1]},u=Math.hypot(b[0]-p.x,b[1]-p.y)||1;let k=0;for(let i=0;i<=20;i++)if(zooCell(Z,p.x+(b[0]-p.x)*i/20,p.y+(b[1]-p.y)*i/20)===1)k=i/20;
+ const q=Math.min(1,k+18/u);o.x=p.x+(b[0]-p.x)*q;o.y=p.y+(b[1]-p.y)*q;return p.gap=o;}
+/* why: me 내가 부숨 · acc 사고 · story 이야기 · boss 표도식 */
+function zooBreak(p,why,max){
+ const Z=zooOn();if(!Z||p.brk)return;p.brk=1;p.hp=0;const g=zGap(Z,p);shake=Math.max(shake,7);burst(g.x,g.y-14,"#b98452",34,300);burst(g.x,g.y-10,"#8a6234",20,200);
+ const L=zPenBeasts(Z,p).sort((a,b)=>(ZOO_MEAT[b.k]?1:0)-(ZOO_MEAT[a.k]?1:0)).slice(0,max||4),meat=L.some(a=>ZOO_MEAT[a.k]);
+ if(!Z.ev)Z.ev={t:0,why,all:0,got:0,mine:0,dead:0,hurt:0,save:0,meat:0,z:Z.id};const E=Z.ev;if(why==="me")E.why="me";E.all+=L.length;E.t=0;if(meat)E.meat=1;
+ L.forEach((a,i)=>{a.out=1;const P=zooRoute(Z,a.x,a.y,g.ix,g.iy,2+p.i*2+(a.wet?1:0))||[];a.sc={k:"out",P,i:0,t:-i*.7,sp:meat?230:190};});
+ interiorNPCs.forEach(n=>{if(n.zv&&n.role!=="사육사"&&Math.hypot(n.x-p.x,n.y-p.y)<800)n.panic=Math.max(n.panic||0,meat?16:5);});
+ const nm=[...new Set(L.map(a=>zooName(a.k)))].join(", ");
+ toast((meat?"🚨 <b>맹수가 탈출했다!</b><br>":"🐾 <b>동물이 우리를 나왔다!</b><br>")+p.n+"의 "+nm+(meat?"<br>사람을 덮치기 전에 막아라":"<br>다가가서 달래면 돌아간다"),5600);
+ if(why==="me"){addKarma("bad","beast");if(!zooMine())reportCrime(9,"동물원 우리 파손",{indoor:true});}
+ updateHUD();}
+/* 우리 안에서 울타리까지 걸어와 훌쩍 뛰어넘는다 */
+function zooScene(Z,a,dt){
+ const s=a.sc,p=a.pen,g=zGap(Z,p);s.t+=dt;a.w+=dt;if(s.t<0){a.go=0;return;}
+ if(s.i<s.P.length){let m=s.sp*dt;a.go=1;while(m>0&&s.i<s.P.length){const q=s.P[s.i],dx=q.x-a.x,dy=q.y-a.y,d=Math.hypot(dx,dy);if(Math.abs(dx)>1)a.flip=dx<0?-1:1;if(d<=m){a.x=q.x;a.y=q.y;m-=d;s.i++;}else{a.x+=dx/d*m;a.y+=dy/d*m;a.step=(a.step||0)+m;m=0;}}if(s.i>=s.P.length)s.j=0;return;}
+ if(s.j===undefined)s.j=0;
+ if(!s.fx){s.fx=a.x;s.fy=a.y;s.wet=a.wet;}
+ const back=s.k==="back",to=back?{x:g.ix,y:g.iy}:s.to||{x:p.x+rand(-1,1),y:p.y};if(!s.to&&!back)s.to=to;
+ s.j=Math.min(1,s.j+dt/.55);a.wet=false;a.x=s.fx+(to.x-s.fx)*s.j;a.y=s.fy+(to.y-s.fy)*s.j;a.z=Math.sin(s.j*Math.PI)*46;a.go=1;a.step=(a.step||0)+200*dt;a.flip=to.x<s.fx?-1:1;
+ if(s.j<1)return;a.z=0;
+ if(s.k==="out"){a.sc=null;zooOut(Z,a);}
+ else if(back){a.wet=!!s.wet0;a.sc=null;a.out=0;a.go=0;a.t=2;}
+ else{s.h=(s.h||0)+dt;a.go=0;a.z=Math.abs(Math.sin(s.h*9))*10;if(s.on)s.on(s.h,dt);if(s.h>s.hold)a.sc={k:"back",P:[],i:0,t:0,sp:200,wet0:s.wet0};}}
+function zooOut(Z,a){
+ const m=ZOO_MEAT[a.k],lv=player.level,big=ZOO_ANI[a.k][3]*ZOO_ANI[a.k][2]>3600,hp=Math.round(m?130+lv*16+m[0]*4:(big?150:60)+lv*8);
+ const n={beast:a,meat:!!m,x:a.x,y:a.y,vx:0,vy:0,face:Math.atan2(player.y-a.y,player.x-a.x),walk:0,blink:3,wait:0,tx:a.x,ty:a.y,clerk:false,role:zooName(a.k),hostileKind:null,aiState:"calm",suspect:0,hp,maxhp:hp,dead:false,hurtT:0,attackT:0,cool:rand(.3,1),charmedT:0,panic:0,sprite:"cit0",spriteH:68,look:0,acc:null,accCol:"#000",pal:{},age:0,hot:!!m,rest:0};
+ interiorNPCs.push(n);if(m&&Math.random()<.8)floater(n.x,n.y-90,pick(["크아앙!","으르렁…","크르릉!"]),"#ff8fa3");}
+function zooCatch(n,by){ /* 잡힌 동물은 잠깐 누웠다가 우리로 돌아간다 */
+ if(n.caught)return;const Z=zooOn(),E=Z&&Z.ev;n.caught=2.6;n.by=by;n.hp=Math.max(1,n.hp);n.vx=n.vy=0;n.hot=false;n._ko=0;n.stunT=0;
+ if(E){E.got++;if(by==="me")E.mine++;}if(by==="me"&&E&&E.why!=="me")addKarma("good","zoo");
+ floater(n.x,n.y-86,by==="me"?"잡았다!":"사육사가 붙잡았다","#a7f3c9");}
+/* ---- 동물의 움직임 ---- */
+const zPrey=n=>!n.dead&&!n.beast&&!n.zfoe&&!n.down&&n.role!=="사육사"&&!n.zs&&(n.zv||n.hostileKind)&&!isThrall(n);
+function zooBeastAct(n,dt){
+ const Z=zooOn(),a=n.beast;if(!Z)return;a.w+=dt;
+ if(n.caught){n.caught-=dt;n.vx=n.vy=0;if(n.caught<=0){n.gone2=true;const g=zGap(Z,a.pen);a.x=g.ix;a.y=g.iy;a.out=0;a.go=0;a.z=0;a.t=2;a.wet=!a.pen.land.length;burst(n.x,n.y-14,"#e2e8f0",14,150);}zBeastPose(n);return;}
+ if(n.charmedT>0){zooCatch(n,"me");return;}
+ if(!n.meat){ /* 초식 동물: 놀라서 뛰어다니다가 멈춘다 */
+  const near=dist(n,player)<120&&Math.hypot(player.vx,player.vy)>170;if(n.rest>0&&!near){n.rest-=dt;n.vx*=.8;n.vy*=.8;}
+  else{const N=n.nd||(n.nd=pick(Z.nodes.filter(q=>{const d=Math.hypot(q.x-n.x,q.y-n.y);return d>160&&d<620;}))||pick(Z.nodes));pentSteer(n,N.x,N.y,near?165:112,dt);n.st=(n.st||0)+dt;if(Math.hypot(N.x-n.x,N.y-n.y)<26||n.st>9){n.nd=null;n.st=0;n.rest=rand(1.5,5);}}
+  zBeastPose(n);return;}
+ const M=ZOO_MEAT[a.k];n.cool-=0;
+ if(n.wind>0){n.wind-=dt;n.vx*=.7;n.vy*=.7;if(n.wind<=0){const t=n.prey;n.attackT=.3;n.cool=rand(1.1,1.7);
+   if(t&&!t.dead&&!t.down){const an=Math.atan2(t.y-n.y,t.x-n.x);n.vx=Math.cos(an)*330;n.vy=Math.sin(an)*330;if(Math.hypot(t.x-n.x,t.y-n.y)<88){if(t===player){if(!zooBus())hurtPlayer(M[0]*(1+Math.min(.8,player.level*.03)),an,n);}else zooMaul(n,t,an);}}}
+  zBeastPose(n);return;}
+ if(n.rest>0){n.rest-=dt;n.vx*=.8;n.vy*=.8;if(n.mad>0)n.rest=0;zBeastPose(n);return;}
+ n.mad=Math.max(0,(n.mad||0)-dt);n.pick=(n.pick||0)-dt;
+ if(n.pick<=0||!n.prey||n.prey.dead||n.prey.down){n.pick=1.1;let b=null,bd=760;const see=!player.dead&&stealthT<=0&&!zooBus();
+  if(see){const d=dist(n,player)*(n.mad>0?.25:.8);if(d<bd){bd=d;b=player;}}
+  if(!(n.mad>0&&b))for(const c of interiorNPCs)if(zPrey(c)){const d=dist(n,c);if(d<bd){bd=d;b=c;}}
+  n.prey=b;}
+ const t=n.prey;if(!t){const N=n.nd||(n.nd=pick(Z.nodes));pentSteer(n,N.x,N.y,90,dt);if(Math.hypot(N.x-n.x,N.y-n.y)<30)n.nd=null;zBeastPose(n);return;}
+ const d=dist(n,t);if(d<64&&n.cool<=0){n.wind=.42;n.face=Math.atan2(t.y-n.y,t.x-n.x);}else if(d>46)pentSteer(n,t.x,t.y,M[1]*(d<70?.55:1),dt);else{n.vx*=.8;n.vy*=.8;n.face=angLerp(n.face,Math.atan2(t.y-n.y,t.x-n.x),dt*6);}
+ if(Math.random()<dt*.16)floater(n.x,n.y-86,pick(["크르릉…","크아앙!","으르렁!"]),"#ff8fa3");zBeastPose(n);}
+function zBeastPose(n){
+ const a=n.beast,v=Math.hypot(n.vx,n.vy),dt=1/60;a.x=n.x;a.y=n.y;a.go=v>9&&!n.caught?1:0;a.step=(a.step||0)+v*dt;if(Math.abs(n.vx)>6)a.flip=n.vx<0?-1:1;else if(n.prey&&!n.caught)a.flip=n.prey.x<n.x?-1:1;
+ a.sh=v>9?clamp(Math.abs(n.vy)<v*.2?0:n.vy/v,-1,1):0;a.z=n.attackT>0?Math.sin(n.attackT/.3*Math.PI)*20:a.m==="h"&&a.go?Math.abs(Math.sin(a.w*7))*12:0;}
+/* 덮친 사람은 바로 죽지 않는다. 쓰러져서 도움을 기다린다 */
+const ZOO_BLEED=45;
+function zooMaul(n,t,an){
+ const Z=zooOn(),E=Z&&Z.ev;t.hurtT=.4;burst(t.x,t.y-26,"#ff4d6d",14,190);sHit();floater(t.x,t.y-88,"꺄악!","#fff");
+ if(t.zv&&t.zv.b){t.zv.b.use[t.zv.bi]=0;t.zv.b=null;}t.sit=null;t.down=true;t.bleed=ZOO_BLEED;t.stunT=999;t._ko=timeNow+ZOO_BLEED;t.vx=t.vy=0;t.panic=0;n.prey=null;n.rest=rand(7,12);
+ if(E)E.hurt++;mkCrime(0,0,8);
+ interiorNPCs.forEach(o=>{if(o.zv&&!o.down&&o.role!=="사육사"&&dist(o,t)<520)o.panic=Math.max(o.panic||0,9);});updateHUD();}
+function zooAid(t){
+ if(!t.down)return;const Z=zooOn(),E=Z&&Z.ev;t.down=false;t.bleed=0;t.stunT=0;t._ko=0;t.hp=t.maxhp;t.panic=5;burst(t.x,t.y-30,"#4ade80",22,170);
+ floater(t.x,t.y-96,"고맙습니다!","#a7f3c9");if(E)E.save++;if(E&&E.why!=="me"){addKarma("good","aid");player.money+=200000;gainExp(12);sCoin();floater(player.x,player.y-112,"사례금 +20만 원","#ffd60a");}updateHUD();}
+/* 때렸을 때: 동물과 밀렵꾼은 범죄가 아니다 */
+function zooHurt(n,dmg,ang,byPlayer){
+ if(n.caught||n.down&&n.beast)return;if(byPlayer!==false&&wrathT>0)dmg*=1.6;n.hp-=dmg;n.hurtT=.3;n.mad=9;n.on=1;if(n.beast&&byPlayer!==false){n.prey=player;n.pick=1.5;n.rest=0;}
+ n.vx+=Math.cos(ang)*(n.zboss?40:120);n.vy+=Math.sin(ang)*(n.zboss?40:120);floater(n.x,n.y-84,"-"+Math.round(dmg),"#ffd60a");burst(n.x,n.y-26,n.beast?"#ffe0a8":"#ff8fa3",10,170);sHit();
+ if(n.hp>0)return;if(n.beast){n.hp=0;zooCatch(n,"me");return;}
+ zooFoeDown(n);}
+/* ---- 사육사: 가까운 동물을 달래서 데려간다 ---- */
+function zooKeeper(n,dt){
+ const L=zBeasts();if(!L.length)return false;let b=null,bd=900;for(const q of L){if(q.meat&&q.hp>q.maxhp*.35||q.kp&&q.kp!==n)continue;const d=dist(q,n);if(d<bd){bd=d;b=q;}}
+ if(!b)return false;b.kp=n;n.zv.look=0;if(bd>50){pentSteer(n,b.x,b.y,132,dt);n.kt=0;}else{n.vx*=.8;n.vy*=.8;b.rest=Math.max(b.rest,.4);n.kt=(n.kt||0)+dt;if(n.kt>1.4){n.kt=0;zooCatch(b,"kp");}}return true;}
+/* ---- 사건이 끝나는 때 ---- */
+const ZOO_EV_T=170;
+function zooEvTick(Z,dt){
+ for(const n of interiorNPCs)if(n.beast){if(!n.caught&&koOn(n))zooCatch(n,"me");}
+  else if(n.down){n.bleed-=dt;n.stunT=Math.max(n.stunT,2);if(n.bleed<=0){n.dead=true;n.down=false;n._ko=0;if(Z.ev)Z.ev.dead++;queueRespawn("citizen");mkCrime(0,0,20);if(Z.ev&&Z.ev.why==="me")addKarma("bad","kill");floater(n.x,n.y-70,"…","#c9c9d6");updateHUD();}}
+ if(interiorNPCs.some(n=>n.gone2||n.beast&&n.dead))interiorNPCs=interiorNPCs.filter(n=>!(n.gone2||n.beast&&n.dead));
+ const E=Z.ev;if(!E)return;E.t+=dt;
+ if(E.t>ZOO_EV_T)zBeasts().forEach(n=>zooCatch(n,"kp"));
+ if(E.got<E.all||interiorNPCs.some(n=>n.beast))return;zooEvEnd(Z);}
+function zooEvEnd(Z){
+ const E=Z.ev;Z.ev=null;Z.acc=rand(260,420);let up=0;interiorNPCs.forEach(n=>{if(n.down){up++;n.down=false;n.bleed=0;n.stunT=0;n._ko=0;n.hp=n.maxhp;}});
+ Z.pens.forEach(p=>{if(p.brk){p.brk=0;p.hp=FENCE_HP;p.warn=0;}});const mine=zooMine();let t="🐾 <b>동물이 모두 우리로 돌아갔다</b><br>",pay=0;
+ if(E.hurt)t+="다친 사람 "+E.hurt+"명 · 숨진 사람 "+E.dead+"명<br>";
+ if(E.why==="me")t+="내가 낸 사고라 사례금은 없다";else if(E.mine){pay=Math.max(500000,E.mine*(E.meat?3000000:800000)-E.dead*1000000);player.money+=pay;gainExp(E.mine*(E.meat?45:14));sCoin();t+="사례금 <b>+"+wonKo(pay)+"</b>";}else t+="사육사들이 모두 붙잡았다";
+ if(mine){const fix=Math.min(player.money,5000000);player.money-=fix;t+="<br>울타리 수리비 -"+wonKo(fix);}
+ toast(t,6200);if(E.hurt)news("속보: "+ZOO_INFO[E.z].name+"에서 동물이 탈출해 "+E.hurt+"명이 다쳤습니다.");
+ const s=zqNow();if(s&&s.k==="esc"&&s.w===Z.id){if(E.mine)zqNext();else{Z.redo=14;toast("🐅 <b>한 마리도 내 손으로 막지 못했다</b><br>곧 다시 우리가 열린다",3600);}}
+ updateHUD();saveGame(false);}
+/* ===== 이야기 「우리가 열린 밤」 ===== */
+const ZFOLK={sky:{id:"z-sky",name:"윤하늘",age:31,title:"사육사 팀장",sprite:"cit5",w:"grand",at:[520,1268]},vet:{id:"z-vet",name:"서도윤",age:38,title:"동물원 수의사",sprite:"cit1",w:"grand",at:[972,560]},
+ star:{id:"z-star",name:"한별",age:23,title:"막내 사육사",sprite:"cit6",w:"child",at:[800,1236]},boss:{id:"z-boss",name:"표도식",age:47,title:"밀렵꾼 두목",sprite:"hg-n1"},gang:{title:"밀렵꾼",sprite:"info"}};
+const ZQ=[
+ {w:"grand",who:"sky",t:"사육사 팀장 만나기",say:["어서 오세요. 저는 여기 사육사 팀장 <b>윤하늘</b>입니다.","며칠 전부터 밤마다 우리 자물쇠가 풀려 있어요. 동물들이 잔뜩 겁을 먹었습니다.","손이 모자라서 그런데, 우리 <b>세 곳</b>에 먹이를 주면서 달래 주시겠어요?"]},
+ {w:"grand",k:"feed",c:3,t:"겁먹은 동물에게 먹이 주기",after:"동물들이 조금 차분해졌다. <b>사자 언덕</b>의 수의사에게 가 보자"},
+ {w:"grand",who:"vet",t:"사자 언덕의 수의사 만나기",say:["수의사 <b>서도윤</b>입니다. 윤 팀장이 보냈군요.","약장에서 <b>마취약</b>이 열두 병 사라졌습니다. 코끼리도 재울 양이에요.","누가 동물을 훔쳐 가려는 것 같습니다. 호랑이 숲, 곰 숲, 표범 언덕 근처를 살펴봐 주세요."]},
+ {w:"grand",k:"clue",c:3,t:"수상한 흔적 찾기",after:"잘린 자물쇠, 빈 약병, 그물 조각. <b>팀장</b>에게 알리자"},
+ {w:"grand",who:"sky",t:"팀장에게 흔적 보여 주기",say:["그물이라니… 이건 <b>밀렵꾼</b> 짓이에요.","잠깐, 저 소리 들었어요? <b>호랑이 숲</b> 쪽이에요!"]},
+ {w:"grand",k:"esc",pen:1,t:"달아난 호랑이 막기"},
+ {w:"grand",who:"sky",t:"팀장에게 돌아가기",say:["덕분에 살았어요. 호랑이도 사람도 지켜 주셨네요.","울타리가 톱으로 잘려 있었어요. 놈들이 차에 흘린 쪽지에는 <b>어린이대공원 늑대 동굴</b>이라고 적혀 있고요.","거기 막내 사육사 <b>한별</b>이 있어요. 혼자 두면 위험합니다."]},
+ {w:"child",who:"star",t:"어린이대공원에서 한별 만나기",say:["윤 팀장님이 보내신 분이죠? 저 <b>한별</b>이에요.","아까부터 검은 두건을 쓴 사람들이 <b>늑대 동굴</b> 앞을 서성여요. 저 혼자서는 못 막아요!"]},
+ {w:"child",k:"foe",c:3,pen:7,t:"늑대 동굴 앞의 밀렵꾼 막기"},
+ {w:"child",k:"boss",pen:7,t:"밀렵꾼 두목 잡기"},
+ {w:"child",who:"star",t:"한별에게 알리기"}];
+let zq={s:0,n:0,c:[],e:0};
+const zqNow=()=>ZQ[zq.s]||null,zqEnd=()=>zq.s>=ZQ.length;
+function zqLoad(d){zq={s:0,n:0,c:[],e:0};if(d&&typeof d==="object"){zq.s=clamp(d.s|0,0,ZQ.length);zq.n=Math.max(0,d.n|0);zq.c=Array.isArray(d.c)?d.c.filter(v=>v>=0&&v<9):[];zq.e=d.e|0;}}
+function zqNext(){const s=zqNow();if(!s)return;zq.s++;zq.n=0;zq.c=[];const n=zqNow();if(n)toast("🦁 "+(s.after?s.after:"다음: <b>"+n.t+"</b>"),4600);updateHUD();saveGame(true);}
+function zqStepUp(){const s=zqNow();zq.n++;if(zq.n>=s.c)zqNext();else{updateHUD();saveGame(false);}}
+function zooFolk(mk){ /* 이야기 속 사람들은 늘 그 자리에 있다 */
+ const Z=zooOn();for(const k of["sky","vet","star"]){const F=ZFOLK[k];if(F.w!==Z.id)continue;const q=zNode(Z,F.at[0]*ZOO_K,F.at[1]*ZOO_K),n=mk(q.x,q.y,{role:F.title,stay:true,sprite:F.sprite,acc:null,hp:120});n.npcId=F.id;n.npcName=F.name;n.age=F.age;n.title=F.title;n.zs=k;}
+ Z.acc=rand(240,400);zooCarsInit(Z);}
+function zooTalk(k){
+ const F=ZFOLK[k],s=zqNow(),o={sprite:F.sprite,name:nameKnownIds.has(F.id)?F.name:F.title,sub:F.title};
+ if(s&&s.who===k){
+  if(s.say)storyDlg({...o,lines:s.say,end:()=>{nameKnownIds.add(F.id);if(zqNow()!==s)return;zqNext();if(zq.s===5)zooEscStory(zooOn());}});
+  else{const good=zq.e!==2,pay=good?30000000:0;storyDlg({...o,lines:good?["표도식이 경찰에 잡혀갔대요! 늑대들도 모두 무사해요.","윤 팀장님이 이걸 꼭 드리래요. <b>명예 사육사증</b>이에요. 두 동물원 어디든 <b>공짜</b>로 들어오실 수 있어요."]:["표도식이 도망쳤다고요…? 정말 아무것도 못 보셨어요?","…그래도 늑대들은 지켜 주셨으니까요. 이 <b>명예 사육사증</b>은 받아 주세요."],end:()=>{if(zqNow()!==s)return;zq.s=ZQ.length;if(pay){player.money+=pay;addKarma("good","help");sCoin();}gainExp(200);
+    toast("🏅 <b>「우리가 열린 밤」 끝</b><br>명예 사육사가 되었다. 입장료와 먹이가 공짜다"+(pay?"<br>사례금 <b>+"+wonKo(pay)+"</b>":""),6500);updateHUD();saveGame(true);}});}
+  return;}
+ zooAsk(k,o);}
+function zooEscStory(Z){if(Z&&Z.id==="grand"&&!Z.ev)zooBreak(Z.pens[1],"story");}
+/* ---- 작은 부탁: 미아, 지갑, 먹이 ---- */
+let zAskT=0;
+function zooAsk(k,o){
+ const Z=zooOn(),j=Z.job;
+ if(j){if(j.done){storyDlg({...o,lines:[j.k==="kid"?"찾아 주셨군요! 부모님이 안내소에서 기다리고 계세요. 정말 고맙습니다.":j.k==="purse"?"맞아요, 이 지갑이에요. 손님이 정말 좋아하시겠네요.":"동물들이 배가 불러 보이네요. 고맙습니다."],end:()=>{Z.job=null;if(j.kid)j.kid.gone2=true;const v=1000000;player.money+=v;gainExp(25);addKarma("good","help");sCoin();zAskT=timeNow+75;toast("🤝 <b>부탁을 들어줬다</b> +"+wonKo(v),3200);updateHUD();saveGame(false);}});return;}
+  storyDlg({...o,lines:[j.say]});return;}
+ if(Z.ev){storyDlg({...o,lines:["지금은 위험해요! 동물부터 막아 주세요!"]});return;}
+ if(timeNow<zAskT){storyDlg({...o,lines:["지금은 별일 없어요. 천천히 둘러보세요."]});return;}
+ const w=pick(["kid","purse","feed"]),far=()=>{const L=Z.nodes.filter(q=>{const d=Math.hypot(q.x-player.x,q.y-player.y);return d>900&&d<2900;});return pick(L.length?L:Z.nodes);};
+ const J=w==="kid"?{k:w,at:far(),t:"길 잃은 아이 찾기",say:"아이가 부모님을 잃어버렸대요. <b>길 잃은 아이</b>를 찾아서 여기로 데려와 주세요."}:w==="purse"?{k:w,at:far(),t:"잃어버린 지갑 찾기",say:"손님이 <b>지갑</b>을 잃어버렸대요. 길에 떨어져 있을 거예요. 찾아서 가져다주세요."}:{k:w,c:3,n:0,seen:[],t:"우리 세 곳에 먹이 주기",say:"오늘 먹이 당번이 못 나왔어요. 서로 다른 <b>우리 세 곳</b>에 먹이를 줄 수 있을까요?"};
+ storyDlg({...o,lines:[J.say],btns:[{t:"좋아, 해 볼게",fn:()=>{closePanel();if(zooOn()!==Z)return;Z.job=J;if(w==="kid"){const i=interiorNPCs.length,P={hair:"#3a2a1c",hairD:"#2a1c10",style:"short",jacket:"#ffd76a",shirt:"#fff",pants:"#4a5a7a",shoes:"#fff",skin:"#ffe3c8"};J.kid={x:J.at.x,y:J.at.y,vx:0,vy:0,face:Math.PI/2,walk:0,blink:3,wait:999,tx:0,ty:0,clerk:false,role:"길 잃은 아이",aiState:"calm",suspect:0,hostileKind:null,hp:40,maxhp:40,dead:false,hurtT:0,attackT:0,cool:1,charmedT:0,panic:0,sprite:"cit6",spriteH:68,small:true,look:0,acc:null,accCol:"#fff",pal:P,zkid:1,zs:"kid",age:7};interiorNPCs.push(J.kid);}
+   toast("📋 <b>"+J.t+"</b><br>왼쪽 위 안내에 방향과 거리가 나온다",3600);updateHUD();}},{t:"다음에 할게",fn:closePanel}]});}
+function zooKid(n,dt){const Z=zooOn(),j=Z&&Z.job;if(!j||j.kid!==n){n.gone2=true;return;}if(!n.fol){n.vx=n.vy=0;if(Math.random()<dt*.35)floater(n.x,n.y-74,pick(["엄마…","흑흑","여기 어디지?"]),"#fff");return;}
+ const d=dist(n,player);if(d>58)pentSteer(n,player.x,player.y,d>220?235:150,dt);else{n.vx*=.8;n.vy*=.8;}
+ const F=interiorNPCs.find(q=>q.zs==="sky"||q.zs==="star");j.done=!!(F&&dist(n,F)<230);}
+/* ---- 밀렵꾼 ---- */
+function zooFoeSpawn(Z,boss,i){
+ const p=Z.pens[7],N=Z.nodes.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<330),q=N.length?N[i%N.length]:p,F=boss?ZFOLK.boss:ZFOLK.gang,lv=player.level,hp=Math.round(boss?420+lv*44:90+lv*14),c=pick(CIT_PAL);
+ const n={zfoe:1,zboss:!!boss,x:boss?p.x:q.x+rand(-14,14),y:boss?p.y:q.y+rand(-10,10),vx:0,vy:0,face:Math.PI/2,walk:0,blink:3,wait:999,tx:0,ty:0,clerk:false,role:F.title,title:F.title,hostileKind:null,aiState:"calm",suspect:0,hp,maxhp:hp,dead:false,hurtT:0,attackT:0,cool:rand(.3,1),charmedT:0,panic:0,sprite:F.sprite,spriteH:68,look:0,acc:null,accCol:"#000",pal:{hair:"#111",hairD:"#000",style:"short",jacket:"#222",shirt:"#333",pants:"#222",shoes:"#111",skin:"#ffd9b3"},hot:true,net:3};
+ if(boss){n.npcId=F.id;n.npcName=F.name;n.age=F.age;}interiorNPCs.push(n);return n;}
+function zooFoeAct(n,dt){
+ const Z=zooOn(),d=dist(n,player);if(!Z)return;
+ if(player.dead||stealthT>0||!n.on&&d>330){n.vx*=.8;n.vy*=.8;return;}
+ if(!n.on){n.on=1;floater(n.x,n.y-96,n.zboss?"늑대는 내가 가져간다!":pick(["저놈 잡아!","방해하지 마!","뭘 봐?"]),"#ffb3b3");}
+ if(n.wind>0){n.wind-=dt;n.vx*=.7;n.vy*=.7;if(n.wind<=0){n.attackT=.26;n.cool=n.zboss?1:rand(1,1.5);const an=Math.atan2(player.y-n.y,player.x-n.x);if(d<78)hurtPlayer((n.zboss?21:12)*(1+Math.min(.7,player.level*.025)),an,n);}return;}
+ if(n.zboss){n.net-=dt;if(n.net<=0&&d>110&&d<420&&!Z.net){n.net=rand(4.5,6.5);n.attackT=.26;Z.net={x:player.x,y:player.y,t:0,fx:n.x,fy:n.y};floater(n.x,n.y-96,"그물 받아라!","#ffb3b3");}
+  if(!n.half&&n.hp<n.maxhp*.5){n.half=1;const p=Z.pens[7];if(!p.brk){floater(n.x,n.y-112,"이렇게 된 거, 다 풀어 주마!","#ff8fa3");zooBreak(p,"boss",2);}}}
+ if(d<56&&n.cool<=0){n.wind=.34;n.face=Math.atan2(player.y-n.y,player.x-n.x);}else if(d>44)pentSteer(n,player.x,player.y,n.zboss?122:132,dt);else{n.vx*=.8;n.vy*=.8;n.face=angLerp(n.face,Math.atan2(player.y-n.y,player.x-n.x),dt*6);}}
+function zooFoeDown(n){
+ if(n.lose)return;n.lose=1;n.hp=1;n.hot=false;n.down=false;const s=zqNow();
+ if(!n.zboss){n.stunT=4;n._ko=timeNow+4;n.bye=3.6;gainExp(30);addKarma("good","robber");if(s&&s.k==="foe")zqStepUp();return;}
+ n.stunT=999;n._ko=timeNow+999;n.bye=1e9;gainExp(160);nameKnownIds.add(n.npcId);const F=ZFOLK.boss,end=e=>()=>{closePanel();if(zqNow()&&zqNow().k==="boss"){zq.e=e;if(e===2){player.money+=50000000;sCoin();for(let i=0;i<3;i++)addKarma("bad","beast");toast("💰 <b>5,000만 원</b>을 받고 표도식을 보내 줬다<br>악업이 쌓였다",4600);}else{addKarma("good","killer");toast("🚓 <b>표도식을 경찰에 넘겼다</b>",3600);}zqNext();}n.gone2=true;burst(n.x,n.y-20,"#e2e8f0",20,170);};
+ n.ask={sprite:F.sprite,name:F.name,sub:F.title,lines:["크윽… 졌다, 졌어. 내가 <b>표도식</b>이다.","이봐, 서로 좋게 가자고. 여기 <b>5,000만 원</b>이 있어. 못 본 걸로 해 주면 다 네 거야."],btns:[{t:"🚓 경찰에 넘긴다",fn:end(1)},{t:"💰 돈을 받고 보내 준다",fn:end(2)}]};n.askT=1.3;}
+/* ---- 단서와 부탁 물건 ---- */
+const ZCLUE=[[1,"✂ 톱으로 잘린 자물쇠다. 새것처럼 날카롭게 잘렸다"],[10,"💊 텅 빈 마취약 병이다. 라벨에 동물원 도장이 찍혀 있다"],[12,"🕸 찢어진 그물 조각이다. 표범 털이 붙어 있다"]];
+const zcAt=(Z,i)=>{const p=Z.pens[ZCLUE[i][0]];return Z.nodes.reduce((m,n)=>{const d=Math.hypot(n.x-p.x,n.y-p.y);return d>105&&d<m[0]?[d,n]:m;},[1e9,p])[1];};
+function zooJobPts(Z){ /* 화면 표시와 상호작용이 같이 쓴다 */
+ const P=[],s=zqNow(),j=Z.job;if(s&&s.w===Z.id&&s.k==="clue")ZCLUE.forEach((c,i)=>{if(!zq.c.includes(i)){const q=zcAt(Z,i);P.push({k:"clue",x:q.x,y:q.y,i});}});
+ if(j&&j.k==="purse"&&!j.done)P.push({k:"purse",x:j.at.x,y:j.at.y});return P;}
+function zooGoal(Z){ /* 안내가 가리키는 곳 */
+ const E=Z.ev,B=E&&zBeasts();if(B&&B.length){const m=B.filter(n=>n.meat),L=m.length?m:B;return L.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b);}
+ const j=Z.job;if(j){if(j.done||j.kid&&j.kid.fol)return interiorNPCs.find(n=>n.zs==="sky"||n.zs==="star");if(j.kid)return j.kid;if(j.at)return j.at;}
+ const s=zqNow();if(!s||s.w!==Z.id)return null;if(s.who)return interiorNPCs.find(n=>n.zs===s.who);if(s.k==="clue"){const P=zooJobPts(Z).filter(p=>p.k==="clue");return P.length?P.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b):null;}
+ if(s.k==="foe"||s.k==="boss"){const L=interiorNPCs.filter(n=>n.zfoe&&!n.lose);return L.length?L.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b):Z.pens[7];}return null;}
+function zooHud(){
+ const Z=inInterior&&inInterior.kind==="zoo"?zooOn():null;if(!Z)return"";const E=Z.ev,g=zooGoal(Z),nav=g&&!g.beast&&!zooRide()?" <button type='button' class='dgQuit' data-nav='zoo'>길안내</button>":"";
+ if(E){const n=E.all-E.got,h=E.hurt-E.save;return"<br>🚨 "+spotTxt(g)+"<b>동물 탈출!</b> 남은 동물 "+n+(E.hurt?" · 다친 사람 "+h+(E.dead?" · 숨진 사람 "+E.dead:""):"");}
+ const j=Z.job;if(j)return"<br>📋 "+spotTxt(g)+(j.done?"안내한 사육사에게 돌아가기":j.kid&&j.kid.fol?"아이를 사육사에게 데려가기":j.t+(j.c?" <b>"+j.n+"/"+j.c+"</b>":""))+nav;
+ const s=zqNow();if(!s)return"";return"<br>🦁 "+(s.w===Z.id?spotTxt(g)+s.t+(s.c?" <b>"+zq.n+"/"+s.c+"</b>":"")+nav:ZOO_INFO[s.w].name+"으로 가기: "+s.t);}
+function zooFed(p){const Z=zooOn(),s=zqNow(),j=Z.job;if(s&&s.k==="feed"&&s.w===Z.id&&!zq.c.includes(p.i%9*1)){zq.c.push(p.i%9);zqStepUp();}
+ if(j&&j.k==="feed"&&!j.done&&!j.seen.includes(p.i)){j.seen.push(p.i);j.n++;if(j.n>=j.c)j.done=true;updateHUD();}}
+function zqHtml(){const s=zqNow();return'<div class="gradeTitle" style="color:#8fd48a">🦁 동물원 이야기 「우리가 열린 밤」</div><div class="sk" style="text-align:left">'+(s?(zq.s?"진행 "+zq.s+"/"+ZQ.length+" · ":"")+ZOO_INFO[s.w].name+": "+s.t+(s.c?" "+zq.n+"/"+s.c:""):"✅ 끝 — 명예 사육사")+"</div>"+(s?'<button class="dBtn" id="zqGo">🦁 '+ZOO_INFO[s.w].name+'으로 길안내</button>':"");}
+function zqBind(){const b=$("zqGo");if(b)b.onclick=()=>{const s=zqNow();closePanel();if(inInterior||inStation){toast("밖으로 나가서 길안내를 켜자",2600);return;}const B=BUILDINGS.find(q=>q.zoo===s.w);if(B)startAutoNav({x:B.x+B.w/2,y:B.y+B.h+40,label:B.name});};}
+/* ===== 사파리 버스와 지프 ===== */
+const SAF_IM=new Image();SAF_IM.src="assets/safari-cars-v1.webp";const SAF={bus:{q:[0,0,46,108],fee:20000,n:"사파리 버스"},jeep:{q:[48,0,42,83],fee:30000,n:"사파리 지프"}},SAF_SPR={};
+const SAF_AT={grand:{bus:[640,1262,0],jeep:[440,1268,0],stop:[8,1,10,11,12]},child:{bus:[864,1376,0],jeep:[716,1376,0],stop:[6,16,7,2]}};
+function safSpr(k,d){const id=k+d;if(SAF_SPR[id])return SAF_SPR[id];if(!SAF_IM.complete||!SAF_IM.naturalWidth)return null;const q=SAF[k].q,s=d%2,c=document.createElement("canvas");c.width=s?q[3]:q[2];c.height=s?q[2]:q[3];const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.translate(c.width/2,c.height/2);g.rotate(d*Math.PI/2);g.drawImage(SAF_IM,q[0],q[1],q[2],q[3],-q[2]/2,-q[3]/2,q[2],q[3]);return SAF_SPR[id]=c;} /* 90도씩은 픽셀이 그대로 남는다 */
+function zooCarsInit(Z){const S=SAF_AT[Z.id];Z.cars=["bus","jeep"].map(k=>{const q=zNode(Z,S[k][0]*ZOO_K,S[k][1]*ZOO_K);return{k,x:q.x,y:q.y,hx:q.x,hy:q.y,a:S[k][2],ha:S[k][2],sh:0};});}
+function drawSafari(c,top){
+ const d=((Math.round((c.a+Math.PI/2)/(Math.PI/2))%4)+4)%4,s=safSpr(c.k,d);if(!s)return;let r=c.a+Math.PI/2-d*Math.PI/2;r=Math.atan2(Math.sin(r),Math.cos(r));r=Math.round(r/(Math.PI/24))*(Math.PI/24);
+ const w=s.width*CAR_CELL,h=s.height*CAR_CELL,sx=c.sh>0?snapB(Math.sin(timeNow*46)*4):0;ctx.save();ctx.translate(snapB(c.x)+sx,snapB(c.y));ctx.fillStyle="rgba(14,18,14,.28)";ctx.save();ctx.translate(5,7);ctx.rotate(r);ctx.fillRect(-w*.43,-h*.47,w*.86,h*.94);ctx.restore();ctx.rotate(r);ctx.imageSmoothingEnabled=false;ctx.drawImage(s,-w/2,-h/2,w,h);ctx.restore();
+ if(c.k==="jeep"&&c.on){ /* 운전석에 앉은 내 모습: 가슴 위만 보인다 */
+  const f=c.a,px0=c.x+Math.cos(f)*2+Math.sin(f)*13,py0=c.y+Math.sin(f)*2-Math.cos(f)*13+10;ctx.save();ctx.beginPath();ctx.rect(px0-60,py0-120,120,112);ctx.clip();drawPlayerSprite(px0,py0+22,f,0,false,0,player.hurtT);ctx.restore();}}
+function safOn(c){
+ const Z=zooOn(),free=zooMine()||zqEnd(),fee=free?0:SAF[c.k].fee;if(!Z||Z.ride||player.pose||player.dead)return;if(wanted>0){toast("🚔 수배 중에는 태워 주지 않는다",2400);return;}if(c.k==="bus"&&Z.ev){toast("🚌 동물이 탈출해서 버스가 멈췄다",2600);return;}
+ if(player.money<fee){toast("💰 돈이 모자란다",2200);return;}player.money-=fee;if(demonForm)revertDemonForm("pose");clickGo=null;c.on=1;Z.ride=c;if(fee)floater(player.x,player.y-92,"-"+fee.toLocaleString()+"원","#ffd60a");
+ if(c.k==="bus"){c.P=safTour(Z);c.s=0;c.i=0;c.wait=1.2;c.jump=SAF_AT[Z.id].stop[1];toast("🚌 <b>사파리 버스</b>가 출발한다<br>맹수들이 사는 곳을 한 바퀴 돈다",3600);}
+ else toast("🚙 <b>사파리 지프</b>를 빌렸다<br>평소처럼 움직이면 된다. 싸우려면 내려야 한다",3800);
+ player.x=c.x;player.y=c.y;updateHUD();}
+function safOff(){const Z=zooOn(),c=Z&&Z.ride;if(!c)return;c.on=0;Z.ride=null;const s=c.k==="bus"?58:50;player.x=c.x+Math.sin(c.a)*s;player.y=c.y-Math.cos(c.a)*s+4;player.vx=player.vy=0;zooCollide(Z,player,9);if(c.k==="bus"){c.x=c.hx;c.y=c.hy;c.a=c.ha;c.sh=0;c.P=null;}updateHUD();}
+/* 길목을 이어 붙인 뒤 모서리를 둥글린다 */
+function safTour(Z){
+ const N=Z.nodes,at=(x,y)=>N.indexOf(zNode(Z,x,y)),S=SAF_AT[Z.id],home=at(Z.cars[0].hx,Z.cars[0].hy),go=(a,b)=>{const D=N.map(()=>1e9),F=[],Q=new Set([a]);D[a]=0;while(Q.size){let u=-1;for(const q of Q)if(u<0||D[q]<D[u])u=q;Q.delete(u);if(u===b)break;for(const v of N[u].to){const d=D[u]+Math.hypot(N[u].x-N[v].x,N[u].y-N[v].y);if(d<D[v]){D[v]=d;F[v]=u;Q.add(v);}}}const o=[];for(let c=b;c!==undefined;c=F[c]){o.unshift({x:N[c].x,y:N[c].y});if(c===a)break;}return o;};
+ let P=[{x:N[home].x,y:N[home].y}],c=home;S.stop.forEach(i=>{const p=Z.pens[i],n=at(p.x,p.y),L=go(c,n).slice(1);if(L.length)L[L.length-1].pen=i;else P[P.length-1].pen=i;P=P.concat(L);c=n;});P=P.concat(go(c,home).slice(1));
+ const O=[P[0]];for(let i=1;i<P.length;i++){const a=O[O.length-1],b=P[i],d=Math.hypot(b.x-a.x,b.y-a.y);if(d<26&&b.pen===undefined&&i<P.length-1)continue;if(d<26&&O.length>1&&a.pen===undefined)O.pop();O.push(b);}
+ const R=[O[0]];for(let i=1;i<O.length-1;i++){const a=O[i-1],b=O[i],e=O[i+1],k1=Math.min(.45,46/Math.hypot(a.x-b.x,a.y-b.y)),k2=Math.min(.45,46/Math.hypot(e.x-b.x,e.y-b.y));if(b.pen!==undefined&&Math.hypot(a.x-e.x,a.y-e.y)<30){R.push(b);continue;}const A={x:b.x+(a.x-b.x)*k1,y:b.y+(a.y-b.y)*k1},B={x:b.x+(e.x-b.x)*k2,y:b.y+(e.y-b.y)*k2};R.push(A,{x:(A.x+B.x)/4+b.x/2,y:(A.y+B.y)/4+b.y/2,pen:b.pen},B);}R.push(O[O.length-1]);
+ let s=0;R.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-R[i-1].x,p.y-R[i-1].y);p.s=s;});return R;}
+const safPt=(P,s)=>{if(s<=0)return P[0];for(let i=1;i<P.length;i++)if(P[i].s>=s){const a=P[i-1],b=P[i],u=(s-a.s)/((b.s-a.s)||1);return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};}return P[P.length-1];};
+function safTick(Z,dt){
+ for(const c of Z.cars||[])if(!c.on&&c.k==="jeep"&&c.vv){c.vv=0;}
+ const c=Z.ride;if(!c)return;if(player.dead||player.jailed){c.on=0;Z.ride=null;return;}
+ const push=(R)=>{for(const n of interiorNPCs){if(n.dead||n.sit||n.beast||n.stunT>0||n.clerk)continue;const dx=n.x-c.x,dy=n.y-c.y,d=Math.hypot(dx,dy);if(d>R||d<.1)continue;const cx=Math.cos(c.a),cy=Math.sin(c.a),sd=-dx*cy+dy*cx,k=sd<0?-1:1;n.x+=-cy*k*170*dt;n.y+=cx*k*170*dt;collideInterior(n,13);}}; /* 사람들은 옆으로 비켜 선다 */
+ if(c.k==="jeep"){const v=Math.hypot(player.vx,player.vy);safWide(Z,player,30);c.x=player.x;c.y=player.y;if(v>14)c.a=angLerp(c.a,Math.atan2(player.vy,player.vx),Math.min(1,dt*9));if(v>40)push(74);return;}
+ c.sh=Math.max(0,c.sh-dt);if(Z.ev&&c.wait<.2){c.wait=.3;}else if(c.wait>0)c.wait-=dt;
+ else{c.v=Math.min(215,(c.v||0)+170*dt);const nx=c.P.find(p=>p.pen!==undefined&&!p.ok&&p.s>=c.s-1);if(nx)c.v=Math.min(c.v,Math.max(38,Math.sqrt(2*190*Math.max(0,nx.s-c.s))));c.s+=c.v*dt;
+  if(nx&&nx.s-c.s<3){nx.ok=1;c.v=0;c.wait=4.2;const p=Z.pens[nx.pen];zooMeet(p.k);toast("🚌 <b>"+p.n+"</b><br>"+ZOO_ANI[p.k[0]][5],4000);if(nx.pen===c.jump)safJump(Z,c,p);}
+  const end=c.P[c.P.length-1].s;if(c.s>=end){const w=SAF[c.k].n;safOff();toast("🚌 <b>"+w+"</b> 구경이 끝났다",3000);return;}}
+ const p=safPt(c.P,c.s),a=safPt(c.P,c.s-30),b=safPt(c.P,c.s+44);c.x=p.x;c.y=p.y;if(Math.hypot(b.x-a.x,b.y-a.y)>12)c.a=angLerp(c.a,Math.atan2(b.y-a.y,b.x-a.x),Math.min(1,dt*(c.v>20?6:3)));
+ if((c.v||0)>30)push(112);player.x=c.x;player.y=c.y;player.vx=player.vy=0;player.face=c.a;}
+/* 맹수 한 마리가 버스에 뛰어들어 흔든다 */
+function safJump(Z,c,p){const L=zPenBeasts(Z,p).filter(a=>ZOO_MEAT[a.k]&&!a.sc);if(!L.length)return;const a=pick(L),g=zGap(Z,p),w0=a.wet;a.out=1;c.wait=11;c.sh=0;const an=Math.atan2(g.y-c.y,g.x-c.x),to={x:c.x+Math.cos(an)*30,y:c.y+Math.sin(an)*18+8};
+ a.sc={k:"bus",P:zooRoute(Z,a.x,a.y,g.ix,g.iy,2+p.i*2+(a.wet?1:0))||[],i:0,t:0,sp:330,wet0:w0,to,hold:4,on:(h)=>{if(!a.sc.hit||h>a.sc.hit){a.sc.hit=h+.8;c.sh=.5;shake=Math.max(shake,5);burst(to.x,to.y-20,"#ffb36a",10,150);floater(to.x,to.y-90,pick(["크아앙!","쿵!","크르릉!"]),"#ff8fa3");if(!c.told){c.told=1;toast("🐯 <b>"+zooName(a.k)+"가 버스를 덮쳤다!</b><br>창살이 튼튼해서 안은 안전하다",3600);}}}};
+ const o=a.sc.on;a.sc.on=(h,d)=>{if(a.sc)o(h,d);if(h>3.9)c.wait=1.6;};}
+function safWide(Z,e,R){for(let k=0;k<3;k++){let ax=0,ay=0;for(let i=0;i<12;i++){const t=i*Math.PI/6,x=Math.cos(t),y=Math.sin(t);if(zooCell(Z,e.x+x*R,e.y+y*R)!==1){ax-=x;ay-=y;}}const m=Math.hypot(ax,ay);if(m<.5)return;const nx=e.x+ax/m*2.4,ny=e.y+ay/m*2.4;if(zooCell(Z,nx,ny)!==1)return;e.x=nx;e.y=ny;}} /* 차 몸이 길 밖으로 덜 나가게 가운데로 민다 */
+function zooCarPush(Z,e){ /* 세워 둔 차는 뚫고 지나갈 수 없다 */
+ if(!Z.cars)return;for(const c of Z.cars){if(c.on)continue;const dx=e.x-c.x,dy=e.y-c.y;if(Math.abs(dx)>110||Math.abs(dy)>110)continue;const cx=Math.cos(c.a),cy=Math.sin(c.a),L=(c.k==="bus"?92:70),W=(c.k==="bus"?38:35);let u=dx*cx+dy*cy,v=-dx*cy+dy*cx;if(Math.abs(u)>=L||Math.abs(v)>=W)continue;if(L-Math.abs(u)<W-Math.abs(v))u=L*(u<0?-1:1);else v=W*(v<0?-1:1);const x=c.x+u*cx-v*cy,y=c.y+u*cy+v*cx;if(zooCell(Z,x,y)===1){e.x=x;e.y=y;}}}
+/* ===== 매 순간과 그리기 ===== */
+function zooWildTick(Z,dt){
+ for(const a of Z.ani)if(a.sc)zooScene(Z,a,dt);
+ safTick(Z,dt);zooEvTick(Z,dt);
+ for(const n of interiorNPCs){if(n.zfoe&&!n.lose&&koOn(n)&&!n.zboss)zooFoeDown(n);if(n.bye!==undefined&&(n.bye-=dt)<=0)n.gone2=true;if(n.ask&&(n.askT-=dt)<=0&&!panel_()&&!player.dead){const q=n.ask;n.ask=null;storyDlg(q);}}
+ if(interiorNPCs.some(n=>n.gone2&&!n.beast))interiorNPCs=interiorNPCs.filter(n=>!(n.gone2&&!n.beast));
+ if(Z.net){const q=Z.net;q.t+=dt;if(q.t>=.85){if(Math.hypot(player.x-q.x,player.y-q.y)<58&&!zooBus()){playerSlowT=Math.max(playerSlowT,2.4);hurtPlayer(8,0,null);floater(player.x,player.y-104,"그물에 걸렸다!","#ffd9d9");}Z.net=q.t>1.8?null:q;q.t=Math.max(q.t,.86);}}
+ if(!Z.cars||player.dead)return;const s=zqNow();
+ if(s&&s.w===Z.id&&Z.t>3){
+  if(s.k==="esc"&&!Z.ev&&(Z.redo=(Z.redo===undefined?4:Z.redo)-dt)<=0){Z.redo=14;zooEscStory(Z);}
+  const live=interiorNPCs.filter(n=>n.zfoe&&!n.gone2).length;
+  if(s.k==="foe"&&!live){for(let i=zq.n;i<s.c;i++)zooFoeSpawn(Z,false,i*2);updateHUD();}
+  if(s.k==="boss"&&!interiorNPCs.some(n=>n.zboss)&&live===0){const n=zooFoeSpawn(Z,true,0);toast("😈 <b>밀렵꾼 두목이 나타났다!</b><br>그물이 날아오면 동그라미 밖으로 피해라",4200);updateHUD();}}
+ /* 가끔은 저절로 사고가 난다 */
+ if(!Z.ev&&!Z.ride&&wanted<=0&&!panel_()&&!(s&&s.w===Z.id&&(s.k==="esc"||s.k==="foe"||s.k==="boss"))&&!Z.job&&(Z.acc-=dt)<=0){const L=Z.pens.filter(p=>zPenBeasts(Z,p).length&&Math.hypot(p.x-player.x,p.y-player.y)<2600);if(L.length)zooBreak(pick(L),"acc",3);Z.acc=rand(300,460);}
+ if((Z.hudT=(Z.hudT||0)-dt)<=0){Z.hudT=.5;if(Z.ev||Z.job||s&&s.w===Z.id)updateHUD();}}
+const panel_=()=>$("uiPanel").style.display==="flex";
+function zooSpark(x,y,c){const u=Math.floor(timeNow*4)%4,q=[2,3,4,3][u];px(ctx,x-1,y-q*2-1,3,q*4+2,c);px(ctx,x-q*2-1,y-1,q*4+2,3,c);}
+function zooWildDraw(Z,L){
+ const v=(x,y,m)=>inView(x,y,m||160);
+ Z.pens.forEach(p=>{if(p.hp===undefined||!v(p.x,p.y,260))return;const g=zGap(Z,p);
+  if(p.brk)L.push({y:g.y+4,f:()=>{pxEllipse(ctx,g.x,g.y,42,13,"rgba(26,18,10,.34)",BLOCK);[[-38,4,26,5,"#a8713f"],[-14,-6,8,20,"#7a4f28"],[6,6,30,5,"#96603f"],[22,-10,8,18,"#8a6234"],[-30,-12,7,16,"#7a4f28"],[-6,13,22,5,"#b98452"]].forEach(q=>{px(ctx,snapB(g.x+q[0])-1.75,snapB(g.y+q[1])-1.75,q[2]+3.5,q[3]+3.5,"#2a1a0c");px(ctx,snapB(g.x+q[0]),snapB(g.y+q[1]),q[2],q[3],q[4]);});}});
+  else if(p.hp<FENCE_HP)labelQueue.push(()=>hpBar(g.x,g.y-44,p.hp/FENCE_HP,52,"#e8b35a"));});
+ (Z.cars||[]).forEach(c=>{if(v(c.x,c.y,240))L.push({y:c.y+(c.on?16:0),f:()=>drawSafari(c)});if(!c.on&&v(c.x,c.y,240))labelQueue.push(()=>{const t=SAF[c.k].n,y=c.y-54;ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";const w=Math.round(ctx.measureText(t).width/2)*2+16;px(ctx,c.x-w/2,y-14,w,20,"rgba(10,14,30,.78)");ctx.fillStyle="#ffd98a";ctx.fillText(t,c.x,y);});});
+ zooJobPts(Z).forEach(p=>{if(v(p.x,p.y))L.push({y:p.y,f:()=>{const x=snapB(p.x),y=snapB(p.y);pxEllipse(ctx,x,y+2,13,5,"rgba(16,20,14,.3)",BLOCK);
+  if(p.k==="purse"){px(ctx,x-11,y-12,22,14,"#2a140a");px(ctx,x-9,y-10,18,10,"#a5502c");px(ctx,x-9,y-10,18,3,"#c8703f");px(ctx,x-2,y-6,5,4,"#ffd76a");}
+  else if(p.i===0){px(ctx,x-9,y-10,18,12,"#33333d");px(ctx,x-7,y-8,14,8,"#c8a03a");px(ctx,x-7,y-18,4,8,"#9aa0ae");px(ctx,x-7,y-18,10,4,"#9aa0ae");}
+  else if(p.i===1){px(ctx,x-12,y-8,24,9,"#33333d");px(ctx,x-10,y-6,14,5,"#bfe6fb");px(ctx,x+4,y-6,6,5,"#e8463a");}
+  else{for(let i=0;i<4;i++){px(ctx,x-14+i*8,y-14,2,16,"#d8cba8");px(ctx,x-14,y-13+i*5,26,2,"#d8cba8");}}zooSpark(x+12,y-22,"#ffe9a8");}});});
+ if(Z.net)L.unshift({y:-1e6,f:()=>{const q=Z.net;if(!q)return;const u=Math.min(1,q.t/.85);ctx.globalAlpha=q.t<.85?.35+.3*u:.8;pxEllipse(ctx,q.x,q.y,58,30,q.t<.85?"#ff5c5c":"#d8cba8",BLOCK);ctx.globalAlpha=1;}});
+ if(Z.net&&Z.net.t<.85){const q=Z.net,u=q.t/.85;L.push({y:1e6,f:()=>{const x=snapB(q.fx+(q.x-q.fx)*u),y=snapB(q.fy+(q.y-q.fy)*u-Math.sin(u*Math.PI)*90-20),r=12+u*26;for(let i=-2;i<3;i++){px(ctx,x+i*r/2-1,y-r,3,r*2,"#e8dcb8");px(ctx,x-r,y+i*r/2-1,r*2,3,"#e8dcb8");}}});}}
+/* 탈출한 동물과 쓰러진 사람을 그린다. 그렸으면 true */
+function zooNpcDraw(n){
+ if(n.beast){const Z=zooOn();if(!Z)return true;const a=n.beast,hx=n.hurtT>0?Math.sin(timeNow*70)*3:n.wind>0?Math.sin(timeNow*50)*2:0,h=ZOO_ANI[a.k][3]*BLOCK;a.x=n.x+hx;a.y=n.y;
+  if(n.caught){ctx.save();ctx.translate(n.x,n.y);ctx.scale(1,.62);ctx.translate(-n.x,-n.y);zooDrawAni(Z,a);ctx.restore();}else{if(n.meat)pxEllipse(ctx,n.x,n.y,Math.max(20,ZOO_ANI[a.k][2]*BLOCK*.42),9,n.wind>0?"rgba(255,60,60,.5)":"rgba(255,60,60,.22)",BLOCK);zooDrawAni(Z,a);}a.x=n.x;
+  if(n.hp<n.maxhp&&!n.caught)hpBar(n.x,n.y-h-16,n.hp/n.maxhp,42,n.meat?"#ff5c5c":"#4ade80");
+  labelQueue.push(()=>{const t=n.caught?"붙잡음":n.role,y=n.y-h-(n.hp<n.maxhp?24:14);ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";const w=Math.round(ctx.measureText(t).width/2)*2+14;px(ctx,n.x-w/2,y-14,w,19,n.meat&&!n.caught?"rgba(74,10,16,.86)":"rgba(10,14,30,.78)");ctx.fillStyle=n.meat&&!n.caught?"#ffb3b3":"#e3e6f2";ctx.fillText(t,n.x,y);});return true;}
+ return false;}
+function zooWildPoints(Z,P){
+ for(const n of interiorNPCs){if(n.dead)continue;
+  if(n.beast&&!n.meat&&!n.caught)P.push({x:n.x,y:n.y,r:96,label:"E 🐾 "+n.role+" 달래서 돌려보내기",fn:()=>zooCatch(n,"me")});
+  else if(n.down)P.push({x:n.x,y:n.y,r:70,label:"E 🩹 다친 사람 응급 처치하기",fn:()=>zooAid(n)});
+  else if(n.zkid&&!n.fol)P.push({x:n.x,y:n.y,r:74,label:"E 🧒 아이 데려가기",fn:()=>{n.fol=1;n.wait=0;floater(n.x,n.y-76,"같이 갈래요!","#fff3cf");updateHUD();}});
+  else if(n.zs&&!n.zkid&&!(n.stunT>0))P.push({x:n.x,y:n.y+16,r:72,label:"E 💬 "+showName(n)+"에게 말 걸기",fn:()=>zooTalk(n.zs)});}
+ zooJobPts(Z).forEach(q=>P.push({x:q.x,y:q.y,r:58,label:q.k==="purse"?"E 👛 지갑 줍기":"E 🔍 살펴보기",fn:()=>{if(q.k==="purse"){Z.job.done=true;floater(player.x,player.y-92,"지갑을 찾았다!","#ffd60a");sCoin();updateHUD();}else{zq.c.push(q.i);toast(ZCLUE[q.i][1],3600);const c=[...zq.c];zqStepUp();if(zqNow()&&zqNow().k==="clue")zq.c=c;}}}));
+ (Z.cars||[]).forEach(c=>{const f=zooMine()||zqEnd()?0:SAF[c.k].fee;P.push({x:c.x,y:c.y+(c.k==="bus"?48:44),r:c.k==="bus"?96:78,label:(c.k==="bus"?"E 🚌 사파리 버스 타기 (":"E 🚙 사파리 지프 빌리기 (")+(f?f/1e4+"만원":"공짜")+")",fn:()=>safOn(c)});});}
+/* ===== 동물원 사건 끝 ===== */
 /* ===== 사진으로 만든 가게 안 =====
    좌표는 원본 그림 픽셀. door 나가는 곳, up 위층, b 인수·사장, o 주문·계산, j 알바, j2 배달, s 막힌 곳,
    fs 손님 자리(둘씩 한 상) [x,y,보는 쪽,서는 x,서는 y,앞을 가리는 가구,그릇 x,그릇 y], st 앉아 있는 사람, sit 내가 앉는 곳 */
@@ -24513,7 +24826,7 @@ function saveGame(show){
   wanted,crimePoints,starPoints:Math.round(starPoints*10)/10,lastKnown,sentenceT:Math.ceil(sentenceT),sentenceTotal,extraSentence,trial,crimeLog,prisonKit,wx:1,
   contracted:[...contracted],followerNos:followers.map(f=>f.d.no),
   quests,items:[...items],inv,ownedHomes:[...ownedHomes],
-  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},biz:bizSave(),mkt:mkSave(),zdex:[...zooDex],
+  wardrobe:{owned:[...wardrobe.owned],equipped:{...wardrobe.equipped}},bank:{...bank},biz:bizSave(),mkt:mkSave(),zdex:[...zooDex],zq:{...zq},
   ...jobsStocksSaveData(),
   devil:devilSave(),kills,destroyCount,story:storySave(),ate:!!window._ate,hs:getSlots(),thrall:thrallSaveData(),skill5Cool:Math.max(0,Math.round(skill5Cool)),rivals:rivalSaveData(),
   respawns:respawnQueue.map(r=>({role:r.role,at:r.at})), /* 환생 타이머 유지 */
@@ -24711,7 +25024,7 @@ function applySave(d){
    .filter(r=>r&&POP_CAPS[r.role]&&isFinite(r.at))
    .map(r=>({role:r.role,at:+r.at})); /* 새로고침해도 환생 타이머 유지 */
  processRespawns();
- storyLoad(d.story);bizLoad(d.biz);zooDex=new Set(Array.isArray(d.zdex)?d.zdex.filter(k=>ZOO_ANI[k]):[]);mkLoad(d.mkt);bankLoad(d.bank);
+ storyLoad(d.story);bizLoad(d.biz);zooDex=new Set(Array.isArray(d.zdex)?d.zdex.filter(k=>ZOO_ANI[k]):[]);zqLoad(d.zq);mkLoad(d.mkt);bankLoad(d.bank);
  window._ate=!!d.ate;resetHeal();if(Array.isArray(d.hs))healSlots=[0,1,2,3,4].map(i=>slotOk(d.hs[i])?d.hs[i]:null);
  if(Array.isArray(d.circles)&&d.circles.length===CIRCLES.length&&
     d.circles.every(no=>no>=1&&no<=72)){
