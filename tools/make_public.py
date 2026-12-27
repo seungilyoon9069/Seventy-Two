@@ -47,7 +47,7 @@ r('   (window._goldBonusJust?', '   (window._giftJust?"<br>🎁 <b>1,000만 원�
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="castle-public-save-v1";')
 r("return d&&d.v===1&&d.player", "return d&&d.v===101&&d.player")
 r("  v:1,savedAt:Date.now(),selChar", "  v:101,gift1:1,savedAt:Date.now(),selChar")
-for k in ("castle-tag-open", "castle-reload", "castle-resume", "castle-sera"):
+for k in ("castle-tag-open", "castle-reload", "castle-resume", "castle-sera", "castle-notice"):
     t = t.replace(f'"{k}"', f'"public-{k}"')
 # 변경 내역은 새로 시작
 i = t.index("const CHANGELOG=["); j = t.index("\n];", i)

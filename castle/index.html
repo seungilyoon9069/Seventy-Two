@@ -9743,7 +9743,7 @@ const myPos=()=>inInterior?interiorReturn:inStation?surfaceReturn:player;
 const carFar=c=>Math.round(Math.hypot(c.x-myPos().x,c.y-myPos().y)/10);
 function carKeyChirp(c){c.alarmT=Math.max(c.alarmT||0,1.3);beep(1180,.07,"square",.04);setTimeout(()=>beep(1180,.07,"square",.04),140);}
 function tickMyCars(dt){
- xmasTick(dt);cineTick(dt);seraTick(dt);
+ xmasTick(dt);cineTick(dt);noticeTick(dt);seraTick(dt);
  for(const c of cars){if(!(c.alarmT>0))continue;const a=Math.floor(c.alarmT*2);c.alarmT-=dt;if(c.alarmT>1.3&&a!==Math.floor(c.alarmT*2)&&Math.hypot(c.x-player.x,c.y-player.y)<1100)beep(a%2?820:620,.2,"square",.03);}
  if(carFind){if(!cars.includes(carFind)||player.inCar===carFind)carFind=null;
    else if(!inInterior&&!inStation&&Math.hypot(carFind.x-player.x,carFind.y-player.y)<110&&!carFind.dead){carKeyChirp(carFind);floater(carFind.x,carFind.y-96,"🔑 여기 있다!","#ffd60a");carFind=null;}}}
@@ -9817,6 +9817,26 @@ function cineTick(dt){
   (mine?"":'<button class="dBtn gold" id="cineGo">🧭 골든캐슬로 길 안내</button>')+'<button class="dBtn'+(mine?" gold":"")+'" id="cineOk">확인</button>');
  beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
+/* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
+const NOTICE={id:"1227a",title:"새 악마와 초대장",items:[
+ ["😈 위대한 악마 7명의 새 모습","루시퍼·사탄·마몬·레비아탄·벨페고르·메피스토펠레스·벨제붑을 8방향으로 새로 그렸다. 불길, 금화, 물결, 늪, 해골, 파리 떼가 저마다 따라다닌다."],
+ ["📜 악마의 초대장","이제 악마는 레벨만 올린다고 찾아오지 않는다. 아주 드물게 불타는 두루마리가 하늘에서 날아온다. 퀘스트를 해내면 그 악마와 계약할 수 있다."],
+ ["👑 최상위 악마는 레벨 50부터","위대한 악마의 초대장은 레벨 50이 넘어야 낮은 확률로 온다."],
+ ["⚖ 악업과 선행","죽이거나 부수면 악업, 사람을 도우면 선행이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 반드시 온다."],
+ ["🖋 사망 선고","메피스토펠레스의 고유 스킬 사망 선고는 다시 쓰기까지 10분으로 길어졌다."]]};
+let noticeOn=false,noticeT=0;
+function noticeLoad(){noticeOn=false;noticeT=0;try{noticeOn=localStorage.getItem("public-castle-notice")!==NOTICE.id;}catch(_){}}
+const noticeHtml=()=>NOTICE.items.map(([h,s])=>'<div class="chgEntry"><div class="chgTitle">'+h+'</div><div class="sk" style="line-height:1.7">'+s+'</div></div>').join("");
+function openNotice(){
+ noticeOn=false;try{localStorage.setItem("public-castle-notice",NOTICE.id);}catch(_){}
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2 style="color:#ffd60a">📢 업데이트 공지</h2>'+
+  '<div style="display:flex;justify-content:center;align-items:flex-end;margin:4px auto 8px;max-width:560px">'+["beelzebub","leviathan","mammon","lucifer","satan","belphegor","mephisto"].map(k=>'<img src="'+GREAT_ART[k].front+'" alt="" onload="this.style.flexGrow=this.naturalWidth" style="flex:0 1 0;min-width:0;height:auto;image-rendering:pixelated">').join("")+'</div>'+
+  noticeHtml()+'<button class="dBtn gold" id="noticeOk">확인</button>');
+ $("uiClose").onclick=$("noticeOk").onclick=closePanel;}
+function noticeTick(dt){
+ if(!noticeOn||!xmasSeen||player.dead||trial||skillAim||$("uiPanel").style.display==="flex"||introOpen())return;
+ const busy=wanted>0||joy.active||player.inCar||ride||player.jailed||player.pose||elevatorRide;
+ if((noticeT+=dt)<(busy?14:2))return;joy.active=false;joy.x=joy.y=0;openNotice();}
 function openMyCars(){
  const l=myCars().sort((a,b)=>carFar(a)-carFar(b));
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔑 내 차 찾기</h2><div class="sk"><b>내리면 차키로 저절로 잠긴다.</b> 훔친 차는 차키가 없어 도둑맞을 수 있다.</div>'+
@@ -18366,6 +18386,7 @@ function openChangelog(){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
   '<h2>📝 변경 내역</h2>'+
   '<div class="sk">최근에 바뀐 내용을 최신순으로 남긴다.</div>'+
+  '<h3 style="margin:10px 0 0;color:#ffd60a">📢 이번 업데이트 · '+NOTICE.title+'</h3>'+noticeHtml()+'<h3 style="margin:16px 0 0">지난 내역</h3>'+
   CHANGELOG.map(e=>'<div class="chgEntry"><div class="chgDate">'+e.date+'</div>'+
    '<div class="chgTitle">'+e.title+'</div><ul>'+
    e.items.map(t=>'<li>'+t+'</li>').join("")+'</ul></div>').join("")+
@@ -22665,7 +22686,7 @@ function applySave(d){
  resetWorld();
  selChar=mapSelChar(d);
  playerName=String(d.playerName||"").slice(0,12);
- garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);seraLoad(d.sera);
+ garageLoad(d.garage);xmasSeen=d.xm===undefined?true:!!d.xm;cineLoad(d.cine);noticeLoad();seraLoad(d.sera);
  if(d.bugatti){const bc=cars.find(c=>c.bugatti);
    if(bc){bc.x=num(d.bugatti.x,60,W-60,bc.x);bc.y=num(d.bugatti.y,60,H-60,bc.y);
      bc.angle=num(d.bugatti.angle,-Math.PI*2,Math.PI*2,bc.angle);bc.speed=0;bc.parked=true;}}
@@ -23262,7 +23283,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p76";
+const BUILD="20261227-p77";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23284,7 +23305,7 @@ $("newBuild").onclick=()=>{
 {let at=0;try{at=+sessionStorage.getItem("public-castle-resume")||0;sessionStorage.removeItem("public-castle-resume");}catch(e){}
  if(at&&Date.now()-at<120000&&mode==="title"&&loadSaveData())setTimeout(()=>{
    if(mode!=="title")return;
-   $("continueBtn").click();toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(CHANGELOG[0].title),5200);},0);}
+   $("continueBtn").click();toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(NOTICE.title),5200);},0);}
 checkNewBuild();setInterval(checkNewBuild,60000);
 document.addEventListener("visibilitychange",checkNewBuild);
 if("serviceWorker" in navigator){
