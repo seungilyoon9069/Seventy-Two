@@ -18404,28 +18404,45 @@ setInterval(()=>{
  if(mode==="play")updateHUD();
 },500);
 /* ================= 날씨 (서울 실시간) ================= */
-let wxLast=null,wxRetry=0;
+let wxLast=null,wxRetry=0,wxBusy=false;
+/* 한 곳만 믿으면 요청 한도에 걸리거나 예보가 빗나갈 때 눈이 와도 맑게 나온다. 두 곳에 함께 묻고,
+   하나라도 답이 없거나 서로 다르면 세 번째에 묻는다. 답한 곳 절반 이상이 비·눈이라면 내린다 */
+const WX_AT=[37.5758,126.9769];
+function wxGet(url){const c=typeof AbortController!=="undefined"?new AbortController():null,tm=c&&setTimeout(()=>{try{c.abort();}catch(e){}},7000);
+ return fetch(url,c?{signal:c.signal}:{}).then(r=>{if(!r.ok)throw new Error("weather http "+r.status);return r.json();}).finally(()=>clearTimeout(tm));}
+/* 각 서버의 답을 {temp, wet:비·눈이 오는지, snow, sky} 로 맞춘다 */
+const WX_SRC=[
+ ()=>wxGet("https://api.open-meteo.com/v1/forecast?latitude="+WX_AT[0]+"&longitude="+WX_AT[1]+"&current=weather_code,temperature_2m&timezone=Asia%2FSeoul").then(j=>{
+  const k=j.current.weather_code;return{temp:j.current.temperature_2m,wet:k>=51,snow:[71,73,75,77,85,86].includes(k),sky:k>=45&&k<=48?"안개":k===3?"흐림":k===2?"구름 조금":"맑음"};}),
+ ()=>wxGet("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+WX_AT[0]+"&lon="+WX_AT[1]).then(j=>{
+  const l=j.properties.timeseries,now=Date.now();let t=l[0];for(const q of l)if(Date.parse(q.time)<=now)t=q;else break;
+  const y=(t.data.next_1_hours||t.data.next_6_hours).summary.symbol_code;
+  return{temp:t.data.instant.details.air_temperature,wet:/rain|snow|sleet/.test(y),snow:/snow/.test(y),sky:/^fog/.test(y)?"안개":/^cloudy/.test(y)?"흐림":/^(partly|fair)/.test(y)?"구름 조금":"맑음"};}),
+ ()=>wxGet("https://wttr.in/"+WX_AT.join(",")+"?format=j1").then(j=>{
+  const q=j.current_condition[0],d=q.weatherDesc[0].value.toLowerCase();
+  return{temp:+q.temp_C,wet:/rain|drizzle|snow|sleet|blizzard|ice pellet|thunder/.test(d)&&!/nearby/.test(d),snow:/snow|blizzard/.test(d),sky:/fog|mist/.test(d)?"안개":/overcast/.test(d)?"흐림":/cloud/.test(d)?"구름 조금":"맑음"};})];
+function wxPick(l){ /* l: 답한 곳들 */
+ const wets=l.filter(q=>q.wet),wet=wets.length*2>=l.length&&wets.length>0,t=l.map(q=>q.temp).sort((a,b)=>a-b)[l.length>>1],temp=Math.round(t);
+ const w=!wet?"clear":t<=1||t<=3&&wets.some(q=>q.snow)?"snow":"rain"; /* 영하의 '어는 비'는 서울에서는 눈이다 */
+ return{w,l:"서울 "+temp+"°C "+(w==="rain"?"비":w==="snow"?"눈":(l.find(q=>!q.wet)||l[0]).sky)};}
 async function fetchWeather(){
- if(weatherMode!=="auto")return;
- let ctrl=null,tm=null;
+ if(weatherMode!=="auto"||wxBusy)return;wxBusy=true;
  try{
-   ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-   if(ctrl)tm=setTimeout(()=>{try{ctrl.abort();}catch(e){}},5000); /* 5초 안에 안 오면 폴백 */
-   const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5758&longitude=126.9769&current=weather_code,temperature_2m&timezone=Asia%2FSeoul",ctrl?{signal:ctrl.signal}:{});
-   if(tm)clearTimeout(tm);
-   if(!r.ok)throw new Error("weather http "+r.status);
-   const j=await r.json();const code=j.current.weather_code,temp=Math.round(j.current.temperature_2m);
-   if(!isFinite(temp))throw new Error("weather bad");
-   if([71,73,75,77,85,86].includes(code))weather="snow";
-   else if(code>=51&&code<=82||code>=95)weather="rain";
-   else weather="clear";
-   weatherLabel="서울 "+temp+"°C "+(weather==="rain"?"비":weather==="snow"?"눈":code>=45?"안개":code===3?"흐림":code===2?"구름 조금":"맑음");wxLast={w:weather,l:weatherLabel,t:Date.now()};
- }catch(e){if(tm)clearTimeout(tm);
-   /* 못 받아오면 지어내지 않는다: 3시간 안의 마지막 실제 날씨를 쓰고, 1분 뒤 다시 받아온다 */
+  const ask=f=>{try{return f().then(q=>isFinite(q.temp)?q:null,()=>null);}catch(e){return Promise.resolve(null);}};
+  let l=(await Promise.all([ask(WX_SRC[0]),ask(WX_SRC[1])])).filter(Boolean);
+  if(l.length<2||l[0].wet!==l[1].wet){const q=await ask(WX_SRC[2]);if(q)l.push(q);}
+  if(weatherMode!=="auto")return; /* 기다리는 사이 직접 골랐다 */
+  clearTimeout(wxRetry);
+  if(l.length){const r=wxPick(l);wxLast={w:r.w,l:r.l,t:Date.now()};weather=r.w;weatherLabel=r.l;}
+  else{ /* 못 받아오면 지어내지 않는다: 3시간 안의 마지막 실제 날씨를 쓰고, 1분 뒤 다시 받아온다 */
    if(wxLast&&Date.now()-wxLast.t<108e5){weather=wxLast.w;weatherLabel=wxLast.l;}else{weather="clear";weatherLabel="서울 날씨 확인 중";}
-   clearTimeout(wxRetry);wxRetry=setTimeout(fetchWeather,60000);}
- const wt=$("weatherTxt");if(wt)wt.textContent=weatherLabel;
+   wxRetry=setTimeout(fetchWeather,60000);}
+  if(rainT>0)rainTick(0);
+  const wt=$("weatherTxt");if(wt)wt.textContent=weatherLabel;
+ }finally{wxBusy=false;}
 }
+/* 폰을 껐다 켜면 그사이 바뀐 날씨를 바로 받아온다 */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&(!wxLast||Date.now()-wxLast.t>6e5))fetchWeather();});
 fetchWeather();setInterval(fetchWeather,10*60*1000);
 /* ================= 입력 ================= */
 const keyHold={},keyReleased={};
@@ -23834,7 +23851,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p89";
+const BUILD="20261227-p90";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
