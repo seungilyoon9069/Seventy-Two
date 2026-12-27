@@ -1101,7 +1101,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .lb.pop,.ltSum.pop{animation:lbPop .35s backwards steps(4)}.ltSum.pop{animation-delay:2.2s}@keyframes lbPop{from{transform:scale(0);opacity:0}}
 .ltLast{text-align:center;padding:6px;border:1px solid var(--g3);background:rgba(0,0,0,.34)}.ltBalls .lb{width:32px;height:32px;font-size:14px}.ltBalls em{font-style:normal;margin:0 4px;color:var(--g1)}.ltBalls small{display:block;color:var(--sub);font-size:11px;text-align:right;padding-right:6px}.ltSum b{color:var(--g1)}
 .ltGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.ltGrid button{height:34px;padding:0;min-width:0;border:1px solid var(--g3);background:#1a1613;color:var(--cr);font:13px Galmuri11,sans-serif;border-radius:0}.ltGrid button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#fff3cf}
-.ltIn,.ltBtns{display:flex;gap:6px;margin-top:6px}.ltIn input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid var(--g2);border-radius:0;background:#0f0d0b;color:#fff;font:16px Galmuri11,sans-serif}.ltIn .dBtn{width:auto;flex:none}.ltBtns .dBtn{flex:1;min-width:0;padding:8px 2px;text-align:center;font-size:12px}.ltIn .dBtn,.ltBtns .dBtn{margin:0}
+.ltHold{margin-top:8px;padding:8px;border:1px solid var(--g1);background:rgba(226,189,120,.1)}.ltHold>.dBtn{width:100%;margin-top:6px}.ltIn,.ltBtns{display:flex;gap:6px;margin-top:6px}.ltIn input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid var(--g2);border-radius:0;background:#0f0d0b;color:#fff;font:16px Galmuri11,sans-serif}.ltIn .dBtn{width:auto;flex:none}.ltBtns .dBtn{flex:1;min-width:0;padding:8px 2px;text-align:center;font-size:12px}.ltIn .dBtn,.ltBtns .dBtn{margin:0}
 .ltRow{display:flex;align-items:center;gap:8px;padding:3px 6px;border-bottom:1px solid rgba(210,171,104,.18)}.ltRow b{width:22px;color:var(--sub);font-weight:normal;font-size:12px}.ltRow span{flex:1}.ltRow small{color:var(--sub)}.ltRow.win{background:rgba(226,189,120,.18)}.ltRow.win small{color:var(--g1)}
 .ltHelp div{display:flex;gap:8px;padding:4px 6px;font-size:12.5px;border-bottom:1px solid rgba(210,171,104,.18)}.ltHelp b{width:30px;color:var(--g1);font-weight:normal}.ltHelp span{flex:1}.ltHelp i{font-style:normal}.ltHelp small{width:66px;text-align:right;color:var(--sub)}
 .rcStat{display:grid;grid-template-columns:26px 1fr;gap:3px 5px;align-items:center;font-size:11px;margin:4px 2px 6px;text-align:left}.rcStat i{height:6px;border:1px solid var(--g3);background:#080605}.rcStat u{display:block;height:100%;background:linear-gradient(#fff1cc,#d2ab68 55%,#8a6534)}
@@ -18579,6 +18579,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"로또 자동 구매 확인",items:["로또 자동을 누르면 번호를 먼저 보여 준다. 보고 나서 사거나, 다시 뽑거나, 취소할 수 있다."]},
  {date:"2026-12-27",title:"핸들 보정",items:["자동차 핸들이 부드러워졌다. 조금 틀면 조금만 돌고, 빠르게 달릴수록 완만하게 돈다. 도시와 레이싱 모두 바뀌었다."]},
  {date:"2026-12-27",title:"레이싱 하루 5번",items:["레이싱은 하루 5번까지 나갈 수 있다. 중간에 기권해도 한 번으로 센다. 밤 12시에 다시 채워진다."]},
  {date:"2026-12-27",title:"심야 서울 서킷",items:["메뉴 레이싱에서 상대 9대와 3바퀴를 겨룬다. 내 차를 가져가거나 차를 빌려 탈 수 있다. 차마다 속도·가속·코너링이 다르고, 루돌프카는 너무 빨라서 출전할 수 없다.","상금은 1등 3,000만 원, 2등 1,500만 원, 3등 700만 원, 4·5등 200만 원."]},
@@ -23825,7 +23826,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-101";
+const BUILD="20261227-102";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -24102,14 +24103,18 @@ function lottoDraw(){
  if(open){lottoShow=tk.length?1:0;openLotto();if(sum)setTimeout(sCoin,2300);}}
 function lottoTick(dt){if(race)return; /* 경주 중에는 추첨을 미룬다 */
  lotto.t-=dt;if(lotto.t<=0)lottoDraw();const e=document.getElementById("ltLeft");if(e){const s=lottoLeft();if(e._s!==s){e._s=s;e.textContent=s;}}}
+let lottoHold=null; /* 자동으로 뽑아 두고 아직 사지 않은 번호 */
+const lottoAuto=n=>Array.from({length:n},()=>({n:lottoSort(lottoSome(4)),a:1,r:0}));
 function lottoBuy(list){
  const n=Math.min(list.length,LOTTO_MAX-lotto.tk.length,Math.floor(player.money/LOTTO_PRICE));
  if(n<=0){toast(lotto.tk.length>=LOTTO_MAX?"이번 회차는 "+LOTTO_MAX+"장까지 살 수 있다":"돈이 부족하다");return;}
  player.money-=n*LOTTO_PRICE;lotto.tk.push(...list.slice(0,n));sCoin();updateHUD();saveGame(false);openLotto();}
 function openLotto(){
  const card=$("uiCard"),was=document.getElementById("ltRoot")?card.scrollTop:0,show=lottoShow;lottoShow=0;
+ if(!document.getElementById("ltRoot"))lottoHold=null; /* 창을 새로 열면 사지 않은 번호는 지운다 */
  const L=lotto.last,room=LOTTO_MAX-lotto.tk.length,row=(t,i,w,b)=>'<div class="ltRow'+(t.r?" win":"")+'"><b>'+(i+1)+'</b><span>'+t.n.map(n=>lottoBall(n,w&&!w.includes(n)&&!((t.r===2||t.r===4)&&n===b)?"off":"")).join("")+'</span><small>'+(w?t.r?t.r+"등":"꽝":t.a?"자동":"직접")+'</small></div>';
- const win=L?[...L.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
+ if(lottoHold){lottoHold=lottoHold.slice(0,room);if(!lottoHold.length)lottoHold=null;}
+ const hold=lottoHold,win=L?[...L.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="ltRoot"></div><h2><i class="ui" style="--z:24px;--i:26"></i> 로또</h2>'+
   '<div class="raceMoney"><b>'+lotto.no+'회 추첨까지 <span id="ltLeft">'+lottoLeft()+'</span></b><span>한 장 '+LOTTO_PRICE.toLocaleString()+'원 · 보유 '+wonKo(player.money)+'</span></div>'+
   (L?'<div class="ltLast"><div class="sk">'+L.no+'회 당첨번호</div><div class="ltBalls">'+L.w.map((n,i)=>lottoBall(n,show?"pop":"",show?i:undefined)).join("")+'<em>+</em>'+lottoBall(L.b,show?"pop":"",show?4:undefined)+'<small>보너스</small></div>'+
@@ -24117,8 +24122,11 @@ function openLotto(){
   '<div class="gradeTitle" style="color:#e2bd78">번호 고르기 <span class="sk" id="ltN">'+lottoPick.length+'/4</span></div>'+
   '<div class="ltGrid">'+Array.from({length:45},(_,i)=>'<button data-ln="'+(i+1)+'" class="'+(lottoPick.includes(i+1)?"on":"")+'">'+(i+1)+'</button>').join("")+'</div>'+
   '<div class="ltIn"><input id="ltIn" type="text" inputmode="text" autocomplete="off" maxlength="20" placeholder="직접 입력: 3 11 27 45" value="'+lottoPick.join(" ")+'"><button class="dBtn" id="ltClear">지우기</button></div>'+
-  '<div class="ltBtns"><button class="dBtn gold" id="ltBuy" '+(lottoPick.length===4&&room>0?"":"disabled")+'>이 번호로 사기</button><button class="dBtn" id="ltFill">'+(lottoPick.length&&lottoPick.length<4?"나머지 자동":"자동으로 고르기")+'</button></div>'+
+  '<div class="ltBtns"><button class="dBtn gold" id="ltBuy" '+(lottoPick.length===4&&room>0?"":"disabled")+'>이 번호로 사기 · '+wonKo(LOTTO_PRICE)+'</button><button class="dBtn" id="ltFill">'+(lottoPick.length&&lottoPick.length<4?"나머지 자동":"자동으로 고르기")+'</button></div>'+
   '<div class="ltBtns">'+[1,5,10,20].map(n=>'<button class="dBtn" data-la="'+n+'" '+(room>=n&&player.money>=n*LOTTO_PRICE?"":"disabled")+'>자동 '+n+'장</button>').join("")+'</div>'+
+  (hold?'<div class="ltHold" id="ltHold"><div class="sk"><b>자동 번호 '+hold.length+'장</b> · 아직 사지 않았다</div>'+
+    '<button class="dBtn gold" id="ltHoldBuy" '+(player.money>=hold.length*LOTTO_PRICE?"":"disabled")+'>'+hold.length+'장 사기 · '+wonKo(hold.length*LOTTO_PRICE)+'</button>'+
+    '<div class="ltBtns"><button class="dBtn" id="ltHoldRe">다시 뽑기</button><button class="dBtn" id="ltHoldNo">취소</button></div>'+hold.map((t,i)=>row({n:t.n,a:1},i)).join("")+'</div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">이번 회차 내 번호 <span class="sk">'+lotto.tk.length+'/'+LOTTO_MAX+'</span></div>'+(lotto.tk.length?lotto.tk.map((t,i)=>row({n:t.n,a:t.a},i)).join(""):'<div class="sk">아직 산 번호가 없다.</div>')+
   (win.length?'<div class="gradeTitle" style="color:#e2bd78">'+L.no+'회 내 결과</div>'+win.map((t,i)=>row(t,i,L.w,L.b)).join(""):"")+
   '<div class="gradeTitle" style="color:#e2bd78">당첨 안내</div><div class="ltHelp">'+[["1등","4개 모두","1/"+Math.round(1/LOTTO_P[1]).toLocaleString()],["2등","3개 + 보너스","1/"+Math.round(1/LOTTO_P[2]).toLocaleString()],["3등","3개","1/"+Math.round(1/LOTTO_P[3])],["4등","2개 + 보너스","약 1/20"],["5등","2개","약 1/5"]].map((r,i)=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span><i>'+wonKo(LOTTO_WIN[i+1])+'</i><small>'+r[2]+'</small></div>').join("")+'</div>'+
@@ -24134,7 +24142,10 @@ function openLotto(){
  $("ltClear").onclick=()=>{lottoPick=[];openLotto();};
  $("ltFill").onclick=()=>{lottoPick=lottoPick.length===4?lottoSort(lottoSome(4)):lottoSort([...lottoPick,...lottoSome(4-lottoPick.length,lottoPick)]);openLotto();};
  $("ltBuy").onclick=()=>{if(lottoPick.length!==4)return;const n=lottoPick;lottoPick=[];lottoBuy([{n,a:0,r:0}]);};
- card.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>lottoBuy(Array.from({length:+b.dataset.la},()=>({n:lottoSort(lottoSome(4)),a:1,r:0}))));}
+ card.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>{lottoHold=lottoAuto(+b.dataset.la);openLotto();lottoSee();});
+ if(hold){$("ltHoldBuy").onclick=()=>{const h=lottoHold;lottoHold=null;if(h)lottoBuy(h);};
+  $("ltHoldRe").onclick=()=>{lottoHold=lottoAuto(hold.length);openLotto();lottoSee();};$("ltHoldNo").onclick=()=>{lottoHold=null;openLotto();};}}
+function lottoSee(){const c=$("uiCard"),h=$("ltHold").getBoundingClientRect(),k=c.getBoundingClientRect(),need=Math.min(h.bottom,h.top+230)-k.bottom+14;if(need>0)c.scrollTop+=need;} /* 사기 버튼이 보이게 내린다 */
 function loop(now){
  requestAnimationFrame(loop);
  let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now; /* 백그라운드 복귀·터치 폭주로 dt가 커지지 않게 0.05초 상한 */
