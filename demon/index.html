@@ -10270,7 +10270,7 @@ var TM={
  turna:{on:1,one:1,n:"바예지드 투르나",gr:"최상급",gun:1,gx:.8,rf:1,fee:4.5e8,pay:2.8e6,hp:3.6,dm:4.6,sp:1.45,w:4.8,s:"m-turna",d:"바예지드 용병단. 은빛 머리의 빠른 명사수. 세 발씩 끊어 쏜다"},
  sahin:{on:1,one:1,n:"바예지드 샤힌",gr:"최상급",gun:1,gx:.8,rf:1,fee:5e8,pay:3e6,hp:4.3,dm:5,sp:1.3,w:5.2,s:"m-sahin",d:"바예지드 용병단의 대장. 최상급 가운데 가장 세다"},
  sniper:{on:1,one:1,n:"수인 흰머리수리",gr:"특급",gun:1,gx:5,sn:1,fee:1e9,pay:5e6,hp:4.6,dm:6.5,sp:1.35,w:7,s:"m-sniper",d:"전설의 저격수. 건물 옥상이나 아주 먼 곳에 숨어 한 발씩 쏜다. 적은 어디서 쐈는지 찾지 못한다"},
- lisa:{on:1,one:1,n:"블라인드 리사",gr:"특급",gun:1,gx:2.1,fee:1.2e9,pay:6e6,hp:5,dm:6.2,sp:1.5,w:7.5,s:"m-ls",d:"블라인드 최고의 암살 요원. 금장 권총은 빗나간 적이 없다"},
+ lisa:{on:1,one:1,n:"블라인드 리사",gr:"특급",gun:1,gx:1.2,fee:1.2e9,pay:6e6,hp:5,dm:6.2,sp:1.5,w:7.5,ds:1,s:"m-ls",d:"블라인드 최고의 암살 요원. 금장 권총은 빗나간 적이 없다"},
  c4:{on:1,one:1,n:"블라인드 백야",gr:"최상급",gun:1,gx:4.1,sn:1,fee:4.6e8,pay:2.8e6,hp:2.9,dm:4.6,sp:1.3,w:4.7,s:"m-c4",d:"흰 코트의 저격수. 옥상이나 먼 곳에 숨어 한 발씩 쏜다"},
  c1:{on:1,one:1,n:"블라인드 자정",gr:"최상급",fee:4e8,pay:2.5e6,hp:2.9,dm:4.5,sp:1.55,w:4.6,s:"m-c1",d:"검은 정장의 단검수. 눈 깜짝할 사이에 파고든다"},
  c2:{on:1,one:1,n:"블라인드 천둥",gr:"최상급",gun:1,gx:1.9,fee:4.2e8,pay:2.6e6,hp:3.1,dm:4.4,sp:1.35,w:4.6,s:"m-c2",d:"붉은 코트와 긴 머리. 권총 한 발 한 발이 무겁다"},
@@ -10329,9 +10329,9 @@ function crewFolTick(){
 const crewThreat=e=>{let b=null,bd=e._sn?1700:520;for(const o of enemies){if(o.dead||o._tf||o===e||isThrall(o)||o.charmedT>0||!(o.aggro||o._foe===player)||o.mayor&&!rivalAngry(o))continue;if(dist(o,player)>(e._sn?850:620))continue;const d=dist(o,e);if(d<bd){bd=d;b=o;}}return b;};
 function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으면 메뉴 세력에서 나중에 부른다 */
  const h=hgOf();if(tmHas(k))return true;if(h.team.length>=CREW_CAP)return false;h.team.push({k,z:-1,r:0});crewFix(h);tfMenT=0;return true;}
-function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){P.im=new Image();P.im.src="assets/folk8-"+D.s+"-v1.webp";} /* 그림을 미리 불러온다 */
+function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){P.im=new Image();P.im.src="assets/folk8-"+D.s+"-v"+(P.v||1)+".webp";} /* 그림을 미리 불러온다 */
  e.mtype={...e.mtype,name:D.nm||D.n,hp,dmg:e.mtype.dmg*D.dm,speed:e.mtype.speed*D.sp};
- return Object.assign(e,{_tf:"my",_mm:m,title:D.nm||D.n,sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,_sg:D.sg||0,_sn:D.sn||0,_ck:D.sn?0:1,tier:D.w>=6?6:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
+ return Object.assign(e,{_tf:"my",_mm:m,title:D.nm||D.n,sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,_ds:D.ds||0,_sg:D.sg||0,_sn:D.sn||0,_ck:D.sn?0:1,tier:D.w>=6?6:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
 function crewPick(z){const out=tfMen("my").map(e=>e._mm),l=crewOk(z).filter(m=>!out.includes(m)&&!(TM[m.k].nm&&(c=>c&&dist(c,player)<1300)(storyNpc(m.k))));
  return l.sort((a,b)=>TM[b.k].w+(TM[b.k].b?1:0)-TM[a.k].w-(TM[a.k].b?1:0)+(Math.random()-.5)*.9)[0]||null;}
 const tfMen=f=>enemies.filter(e=>e._tf&&!e.dead&&!isThrall(e)&&(!f||e._tf===f));
@@ -10685,6 +10685,9 @@ function guardDown(e,mine){if(e._st){stDown(e,mine);return;}if(e._tf){if(!e.gone
 function fightMove(e,f,t,dt,finish){
   const fd=dist(e,f),kind=f===player?"":kindOfEnt(f),ang=Math.atan2(f.y-e.y,f.x-e.x),me=f===player,gun=e.gun||e.npcId==="mg-2",bite=Math.min(t.dmg,Math.max(6,player.maxhp*(.05+.013*e.tier)));
   if(e._sd>0){e._sd-=dt;const a=ang+(e._sk||1)*1.45;steer(e,e.x+Math.cos(a)*160,e.y+Math.sin(a)*160,t.speed,dt);finish(14);return;} /* 막히면 옆으로 돌아간다 */
+  if(e._ds){e._evC=Math.max(0,(e._evC||0)-dt);
+   if(e._ev>0){e._ev-=dt;e.vx=Math.cos(e._ea)*520;e.vy=Math.sin(e._ea)*520;e.face=ang;(e._gh=e._gh||[]).push({x:e.x,y:e.y,t:timeNow,f:ang});finish(14);return;}
+   if(fd<92&&!e._evC){let a=ang+Math.PI,b=-1;for(const o of [0,.7,-.7,1.3,-1.3]){let q=0;while(q<120&&lineOfSight(e.x,e.y,e.x+Math.cos(a+o)*(q+20),e.y+Math.sin(a+o)*(q+20)))q+=20;if(q>b){b=q;e._ea=a+o;}}e._evC=rand(2.2,3);if(b>=60)e._ev=.2;}} /* 리사: 적이 붙으면 재빨리 빠진다 */
   if(e._dash>0){e._dash-=dt;e.vx=Math.cos(e._da)*560;e.vy=Math.sin(e._da)*560;e.face=e._da;
    if(fd<58){e._dash=0;e.vx=e.vy=0;e.x=f.x-Math.cos(ang)*48;e.y=f.y-Math.sin(ang)*48;e.cool=.7;e.attackT=.26;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
    finish(14);return;}
@@ -10692,7 +10695,7 @@ function fightMove(e,f,t,dt,finish){
   const GR=e._sg?230:e._rf?410:e.tier>4?380:340; /* 소총은 조금 더 멀리 */
   if(gun&&e._blCd<=0&&fd<GR&&lineOfSight(e.x,e.y,f.x,f.y)){e._blCd=e._st?rand(1.7,2.5):rand(1.2,1.7);e.attackT=.26;e._shotT=timeNow;e.face=ang;
    if(isCrew(e)||!me)for(const o of e._sg?[-.2,-.1,0,.1,.2]:[0])shootGun(e,f,ang,{sp:950,my:true,off:o});else for(const o of [-.05,.05])shootGun(e,f,ang,{off:o,dmg:Math.max(5,bite*.45),far:GR+90});
-   if(!me)damageEntity(f,t.dmg*(e._gx||1),ang,kind,false,e);if(e._rf){e._bst=(e._bst||0)+1;e._blCd=e._bst%3?.13:rand(.9,1.2);}else if(e._gx)e._blCd*=.8;beep(880,.07,"square",.035);}
+   if(!me)damageEntity(f,t.dmg*(e._gx||1),ang,kind,false,e);if(e._rf){e._bst=(e._bst||0)+1;e._blCd=e._bst%3?.13:rand(.9,1.2);}else if(e._ds){e._bst=(e._bst||0)+1;e._blCd=e._bst%2?.19:rand(1,1.3);}else if(e._gx)e._blCd*=.8;beep(880,.07,"square",.035);}
   if(gun&&e._losT!==undefined&&(e._losT-=dt)>0||!gun);else if(gun){e._losT=.3;e._losO=lineOfSight(e.x,e.y,f.x,f.y);}
   if(gun&&fd<150)steer(e,e.x-(f.x-e.x)*3,e.y-(f.y-e.y)*3,t.speed*.7,dt); /* 물러서며 거리를 벌린다 */
   else if(gun&&fd<GR-30&&e._losO){e.vx*=.8;e.vy*=.8;}
@@ -20089,6 +20092,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-27",title:"리사 움직임",items:["블라인드 리사가 싸울 때 총을 겨누고 두 발씩 쏜다. 쏘면 반동으로 몸이 밀리고 탄피가 튄다.","적이 바짝 붙으면 재빨리 뒤로 빠진다.","서 있을 때와 걸을 때 긴 머리가 흔들린다."]},
  {date:"2026-12-27",title:"블라인드 저격수 백야",items:["암살조직 블라인드의 최상급 저격수 백야를 고용할 수 있다. 옥상이나 먼 곳에 숨어서 쏜다."]},
  {date:"2026-12-27",title:"블라인드 폭풍",items:["암살조직 블라인드의 상급 요원 폭풍을 고용할 수 있다. 넓적한 칼을 크게 휘두른다."]},
  {date:"2026-12-27",title:"블라인드 최고 요원 리사",items:["암살조직 블라인드에서 가장 뛰어난 특급 요원 리사를 고용할 수 있다. 금장 권총을 쓴다."]},
@@ -22791,7 +22795,7 @@ function zooFed(p){const Z=zooOn(),s=zqNow(),j=Z.job;if(s&&s.k==="feed"&&s.w===Z
 function zqHtml(){const s=zqNow();return'<div class="gradeTitle" style="color:#8fd48a">🦁 동물원 이야기 「우리가 열린 밤」</div><div class="sk" style="text-align:left">'+(s?(zq.s?"진행 "+zq.s+"/"+ZQ.length+" · ":"")+ZOO_INFO[s.w].name+": "+s.t+(s.c?" "+zq.n+"/"+s.c:""):"✅ 끝 — 명예 사육사")+"</div>"+(s?'<button class="dBtn" id="zqGo">🦁 '+ZOO_INFO[s.w].name+'으로 길안내</button>':"");}
 function zqBind(){const b=$("zqGo");if(b)b.onclick=()=>{const s=zqNow();closePanel();if(inInterior||inStation){toast("밖으로 나가서 길안내를 켜자",2600);return;}const B=BUILDINGS.find(q=>q.zoo===s.w);if(B)startAutoNav({x:B.x+B.w/2,y:B.y+B.h+40,label:B.name});};}
 /* ===== 여덟 방향을 따로 그려 준 사람 (가로: 서기, 걷기 둘, 공격 셋 · 세로: 방향) ===== */
-const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M5=()=>({im:null,w:250,h:160,tall:132,base:10,n:3,hit:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M8=()=>({im:null,w:252,h:230,tall:214,base:5,n:3,a8:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),FOLK8={"m-c4":{...M8(),w:292,h:225},"m-b6":{...M8(),w:276,h:223},"m-ls":{...M8(),w:258,h:225},"m-c1":{...M8(),w:314,h:224},"m-c2":{...M8(),w:314,h:224},"m-c3":{...M8(),w:314,h:224},"m-b1":{...M8(),w:322,h:225},"m-b2":{...M8(),w:322,h:225},"m-b3":{...M8(),w:322,h:225},"m-b4":{...M8(),w:322,h:225},"m-b5":{...M8(),w:322,h:225},"m-h1":{...M8(),w:318,h:226},"m-h2":{...M8(),w:318,h:226},"m-h3":{...M8(),w:318,h:226},"m-h4":{...M8(),w:318,h:226},"m-h5":{...M8(),w:318,h:226},"m-sniper":{...M8(),w:362,h:224},"m-sahin":{...M8(),w:228,h:227},"m-turna":{...M8(),w:228,h:227},"m-hawk":M8(),"m-peacock":M8(),"m-eagle":M8(),"m-kite":M8(),"m-crow":M5(),"m-swallow":M5(),"m-owl":M5(),"m-falcon":M5(),"m-heron":M5(),jol1:JOL([67,50]),jol2:JOL([145,55]),jol3:JOL([145,55]),jol4:JOL([67,50]),pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},"m-sparrow":{im:null,w:300,h:232,tall:192,base:16,n:3,gun:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
+const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M5=()=>({im:null,w:250,h:160,tall:132,base:10,n:3,hit:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),M8=()=>({im:null,w:252,h:230,tall:214,base:5,n:3,a8:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}),FOLK8={"m-c4":{...M8(),w:292,h:225},"m-b6":{...M8(),w:276,h:223},"m-ls":{...M8(),w:258,h:225,v:2,lv:1},"m-c1":{...M8(),w:314,h:224},"m-c2":{...M8(),w:314,h:224},"m-c3":{...M8(),w:314,h:224},"m-b1":{...M8(),w:322,h:225},"m-b2":{...M8(),w:322,h:225},"m-b3":{...M8(),w:322,h:225},"m-b4":{...M8(),w:322,h:225},"m-b5":{...M8(),w:322,h:225},"m-h1":{...M8(),w:318,h:226},"m-h2":{...M8(),w:318,h:226},"m-h3":{...M8(),w:318,h:226},"m-h4":{...M8(),w:318,h:226},"m-h5":{...M8(),w:318,h:226},"m-sniper":{...M8(),w:362,h:224},"m-sahin":{...M8(),w:228,h:227},"m-turna":{...M8(),w:228,h:227},"m-hawk":M8(),"m-peacock":M8(),"m-eagle":M8(),"m-kite":M8(),"m-crow":M5(),"m-swallow":M5(),"m-owl":M5(),"m-falcon":M5(),"m-heron":M5(),jol1:JOL([67,50]),jol2:JOL([145,55]),jol3:JOL([145,55]),jol4:JOL([67,50]),pyo:{im:null,w:300,h:184,tall:175},sky:{im:null,w:130,h:204,tall:198,rows:["front","frontL","left","backL","back","backR","right","frontR"]},glnet:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart1:{im:null,w:500,h:250,tall:200,base:45,one:1},gldart2:{im:null,w:500,h:250,tall:200,base:45,one:1},vet:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},"m-sparrow":{im:null,w:300,h:232,tall:192,base:16,n:3,gun:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]},star:{im:null,w:330,h:250,tall:236,still:1,rows:["front","frontL","left","backL","back","backR","right","frontR"]}},FOLK_ROW={front:0,frontL:1,left:1,backL:2,back:3,backR:4,frontR:5,right:5};
 /* 총구: 총 쏘는 그림의 불빛 자리 [발 가운데에서 옆, 바닥에서 위] */
 const GUN_AT={"m-c4":[[-98,113],[-98,113],[-98,113],[-69,160],[65,178],[69,160],[97,111],[97,111]],"m-ls":[[-46,79],[-96,81],[-97,135],[-61,141],[55,139],[60,141],[96,135],[95,81]],"m-c2":[[83,79],[-84,79],[-87,142],[-85,142],[86,142],[95,143],[93,143],[83,79]],"m-h1":[[-32,110],[-91,35],[-105,108],[-89,169],[88,169],[88,169],[106,103],[78,42]],"m-h4":[[68,100],[-90,52],[-109,123],[-85,187],[76,186],[96,183],[112,120],[89,52]],"m-h5":[[88,76],[-105,38],[-108,117],[-88,179],[77,179],[97,170],[106,109],[90,44]],"m-kite":[[52,98],[-89,55],[-94,112],[-88,160],[67,161],[72,162],[96,112],[83,37]],"m-eagle":[[64,73],[-86,44],[-99,120],[-86,157],[76,173],[76,173],[105,119],[86,43]],"m-sahin":[[38,81],[-56,49],[-83,90],[-57,176],[43,207],[62,170],[90,86],[67,50]],"m-turna":[[49,93],[-64,64],[-82,93],[-68,178],[67,178],[67,178],[81,93],[63,64]],"m-sniper":[[0,83],[-103,33],[-147,118],[-86,193],[85,192],[85,193],[148,120],[99,31]],"m-sparrow":[[111,109],[100,124],[72,80],[86,47],[98,110],[-112,113],[77,169],[-85,167]]};
 function aimRow(face){const L=Math.cos(face)<0,up=-Math.asin(clamp(Math.sin(face),-1,1))*57.3,k=up>=34?L?7:6:up>=15?L?5:4:up>=5?1:up>=-12?0:up>=-38?2:3;return[k,L&&k<4];}
@@ -22803,7 +22807,7 @@ function shootGun(e,f,ang,o){const p=gunTip(e,ang),near=dist(e,f)<80;if(near){p.
  const tx=f.x,ty=f.y-28,a=Math.atan2(ty-p.y,tx-p.x)+(o.off||0),sp=o.sp||560,my=!!o.my;
  projectiles.push({x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:0,maxT:my?Math.max(.09,(Math.hypot(tx-p.x,ty-p.y)-10)/sp):(o.far||440)/sp,dmg:o.dmg||0,col:"#ffe9a8",gun:1,friendly:false,srcEnt:e,_my:my});}
 function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
- const F=FOLK8[e.sprite];if(!F.im){F.im=new Image();F.im.src="assets/folk8-"+e.sprite+"-v1.webp";}if(!F.im.complete||!F.im.naturalWidth)return;
+ const F=FOLK8[e.sprite];if(!F.im){F.im=new Image();F.im.src="assets/folk8-"+e.sprite+"-v"+(F.v||1)+".webp";}if(!F.im.complete||!F.im.naturalWidth)return;
  const d=dirFromFace(face),r=F.one?0:F.tip&&e.shot>0?Math.cos(face)<0?8:9:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
  if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
  let row=r,fl=0;
@@ -22811,8 +22815,15 @@ function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  if(F.a8){if(!e.gun){if(attackT>(e._aL8||0)+.02)e._aS8=timeNow;e._aL8=attackT;}const q=timeNow-((e.gun?e._shotT:e._aS8)===undefined?-9:e.gun?e._shotT:e._aS8);if(q>=0&&q<(e.gun?.24:.34)){f=3;b=q<.08?1:0;}} /* 여덟 방향 공격 */
  if(F.gun){const q=timeNow-(e._shotT===undefined?-9:e._shotT);if(q>=0&&q<.5){ /* 총 쏘는 그림: 겨눈 높이에 맞춰 고른다 */
   const[k,K]=aimRow(face);row=k;fl=K?1:0;f=q<.09||q>.17&&q<.26?3:4;b=0;}}
+ let kx=0,ky=0;if(F.lv){ /* 리사: 서 있을 때 머리가 흔들리고, 싸울 때 총을 겨누고, 쏘면 반동으로 밀린다 */
+  const q=timeNow-(e._shotT===undefined?-9:e._shotT),o=e._foe,near=o&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<430;b=f===1||f===2||!moving?0:b;
+  if(e._ev>0){f=5;}else if(q>=0&&q<.42||near&&!moving){f=q>=0&&q<.075?3:q>=0&&q<.24?5:4;const k=q>=0&&q<.24?q<.075?1:.6:0;kx=-Math.cos(face)*BLOCK*1.6*k;ky=-Math.sin(face)*BLOCK*.8*k;b=0;}
+  else if(!moving)f=[0,6,0,7][Math.floor((timeNow*1.7+(e.homeX||0)*.01)%4)];
+  if(e._gh){e._gh=e._gh.filter(g=>timeNow-g.t<.22);const sg=(HUMAN_H+4)/F.tall;e._gh.forEach((g,i)=>{if(i%3)return;ctx.save();ctx.globalAlpha=.34*(1-(timeNow-g.t)/.22);ctx.drawImage(F.im,5*F.w,row*F.h,F.w,F.h,snapB(g.x)-F.w*sg/2,snapB(g.y)-F.h*sg+2+(F.base||0)*sg,F.w*sg,F.h*sg);ctx.restore();});if(!e._gh.length)e._gh=null;}}
+ x+=kx;y+=ky;
  const s=(HUMAN_H+4)/F.tall,w=F.w*s,h=F.h*s,Q=Math.cos(face);if(F.one&&Math.abs(Q)>.2)e.fs=Q>0?1:-1;const sx=hurt>0?snapB(Math.sin(timeNow*70)*2.5):0;
  pxEllipse(ctx,x+3,y+2,23,8,"rgba(16,20,14,.32)",3);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(snapB(x)+sx,snapB(y)-h+2+(F.base||0)*s+b*BLOCK);if(F.one&&(e.fs||F.one)!==F.one||fl)ctx.scale(-1,1);ctx.drawImage(F.im,f*F.w,row*F.h,F.w,F.h,-w/2,0,w,h);ctx.restore();
+ if(F.lv){const q=timeNow-(e._shotT===undefined?-9:e._shotT);if(q>=0&&q<.45){const S=Math.cos(face)<0?1:-1,X=snapB(x+S*(6+q*62)),Y=snapB(y-58-Math.sin(Math.min(1,q/.45)*2.5)*20+q*70);px(ctx,X,Y,4,2,"#ffcf4a");px(ctx,X,Y,2,2,"#fff2b8");}} /* 튀어나온 탄피 */
  if(F.tip&&e.shot>.38&&e.shot<=.55){const X=snapB(x+(Math.cos(face)<0?-1:1)*F.tip[0]*s),Y=snapB(y-F.tip[1]*s),c=e.gk===1?["#ffffff","#dfe6ee"]:["#fff6c8","#ffb84a"];px(ctx,X-7,Y-3,14,6,c[1]);px(ctx,X-3,Y-7,6,14,c[1]);px(ctx,X-4,Y-4,8,8,c[0]);}}
 /* ===== 사파리 버스와 지프 ===== */
 const SAF_IM=new Image();SAF_IM.src="assets/safari-cars-v1.webp";const SAF={bus:{q:[0,0,46,108],fee:20000,n:"사파리 버스"},jeep:{q:[48,0,42,83],fee:30000,n:"사파리 지프"}},SAF_SPR={};
@@ -26387,7 +26398,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-154";
+const BUILD="20261227-155";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
