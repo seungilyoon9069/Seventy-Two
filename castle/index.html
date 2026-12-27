@@ -9928,7 +9928,7 @@ function hgOf(){return story.hg||(story.hg=TF_NEW());}
 function hgSave(o){const h=TF_NEW();if(o&&typeof o==="object"){if(o.mt&&typeof o.mt==="object"){for(const k of TF_MEET)if(o.mt[k])h.mt[k]=1;}else h.mg=1;if(o.mg)h.mg=1;h.t=clamp(+o.t||0,0,GANG_GROW);h.mk=o.mk?1:0;
   if(Array.isArray(o.o)&&o.o.length===GANG_ZONES.length&&o.o.every(f=>TF[f])){h.o=o.o.slice();h.rt=clamp(o.rt|0,0,2);h.wt=clamp(+o.wt||150,20,300);
    if(o.n&&typeof o.n==="object")for(const f in h.n)h.n[f]=f==="my"?0:clamp(o.n[f]|0||h.n[f],TF_MIN,TF_CAP);
-   if(Array.isArray(o.team))for(const m of o.team){if(m&&TM[m.k]&&h.team.length<CREW_CAP+6&&!((TM[m.k].nm||TM[m.k].one)&&h.team.some(q=>q.k===m.k)))h.team.push({k:m.k,z:Number.isInteger(m.z)?clamp(m.z,-1,7):-1,r:clamp(+m.r||0,0,600),...(m.u?{u:1}:{}),...(m.f?{f:1}:{})});}
+   if(Array.isArray(o.team))for(const m of o.team){if(m&&TM[m.k]&&h.team.length<CREW_CAP+6&&!((TM[m.k].nm||TM[m.k].one)&&h.team.some(q=>q.k===m.k)))h.team.push({k:m.k,z:Number.isInteger(m.z)?clamp(m.z,-1,7):-1,r:clamp(+m.r||0,0,600),...(m.u?{u:1}:{}),...(m.f?{f:1}:{}),...(TM[m.k].ns?{i:Number.isInteger(m.i)?clamp(m.i,0,TM[m.k].ns.length-1):h.team.filter(q=>q.k===m.k).length%TM[m.k].ns.length}:{})});}
    else for(let i=0,k=clamp(o.n&&o.n.my|0,0,CREW_CAP);i<k;i++)h.team.push({k:"guard",z:-1,r:0}); /* 옛 저장: 이미 고용한 팀원은 보안요원이 된다 */
    crewFix(h);if(Array.isArray(o.jb))h.jb=o.jb;if(o.bx&&typeof o.bx==="object")h.bx={n:clamp(o.bx.n|0,0,20),d:clamp(o.bx.d|0,0,20),g:clamp(o.bx.g|0,0,8),h:o.bx.h?1:0};
    for(const id of TF_TOP){h.lv[id]=clamp((o.lv&&o.lv[id])|0,1,TF_MAX);h.xp[id]=clamp(+(o.xp&&o.xp[id])||0,0,9999);}}
@@ -10253,19 +10253,19 @@ const TF_MIN=4,TF_CAP=30,CREW_ZONE=20,CREW_CAP=20,tfCap=f=>f==="my"?CREW_CAP:Mat
 var TM={
  staff:{n:"직원",fee:5e6,pay:1e5,hp:.7,dm:.7,sp:1,w:.6,s:"bteller",d:"싸지만 약하다. 한 명마다 그 구역 세금 +3%"},
  guard:{n:"보안요원",fee:1e7,pay:2e5,hp:1.5,dm:.8,sp:1,w:1,s:"bguard",d:"튼튼해서 오래 버틴다"},
- merc:{on:1,n:"용병 참새",gr:"하급",gun:1,fee:2e7,pay:3e5,hp:1.15,dm:1.2,sp:1.1,w:1.4,s:"m-sparrow",d:"멀리서 총을 쏜다. 가장 낮은 하급 용병"},
- swallow:{on:1,one:1,n:"용병 제비",gr:"중급",fee:4e7,pay:4e5,hp:1.3,dm:1.6,sp:1.45,w:1.7,s:"m-swallow",d:"가장 빠르다. 푸른 기운을 담은 주먹"},
- owl:{on:1,one:1,n:"용병 부엉이",gr:"중급",fee:4.5e7,pay:4e5,hp:2.1,dm:1.6,sp:1.05,w:1.8,s:"m-owl",d:"가장 튼튼하다. 묵직한 주먹"},
- falcon:{on:1,one:1,n:"용병 황조롱이",gr:"중급",fee:5e7,pay:5e5,hp:1.5,dm:1.9,sp:1.25,w:1.9,s:"m-falcon",d:"높은 발차기로 한 번에 날린다"},
- heron:{on:1,one:1,n:"용병 백로",gr:"중상급",fee:7e7,pay:6e5,hp:1.5,dm:2.2,sp:1.35,w:2.2,s:"m-heron",d:"빠르게 파고들어 칼날을 휘두른다"},
- crow:{on:1,one:1,n:"용병 까마귀",gr:"중상급",fee:8e7,pay:7e5,hp:1.7,dm:2.5,sp:1.2,w:2.4,s:"m-crow",d:"붉은 칼 한 자루. 다섯 명 가운데 가장 세다"},
- kite:{on:1,one:1,n:"용병 솔개",gr:"상급",gun:1,gx:1.9,fee:1.5e8,pay:1.2e6,hp:2.1,dm:2.9,sp:1.35,w:3.2,s:"m-kite",d:"발 빠른 권총 명사수"},
- peacock:{on:1,one:1,n:"용병 공작",gr:"상급",fee:1.6e8,pay:1.3e6,hp:2.2,dm:3.1,sp:1.5,w:3.3,s:"m-peacock",d:"가장 빠르다. 단검으로 순식간에 파고든다"},
- eagle:{on:1,one:1,n:"용병 독수리",gr:"상급",gun:1,gx:1.9,fee:1.8e8,pay:1.5e6,hp:3,dm:3.1,sp:1.1,w:3.6,s:"m-eagle",d:"가장 튼튼하다. 물러서지 않고 총을 쏜다"},
- hawk:{on:1,one:1,n:"용병 매",gr:"상급",fee:2e8,pay:1.6e6,hp:2.6,dm:3.7,sp:1.35,w:3.9,s:"m-hawk",d:"긴 칼 한 자루. 상급 가운데 가장 세다"},
+ merc:{on:1,n:"용병 박준서",ns:["박준서","권도윤","하진우","노경민","장세훈"],gr:"하급",gun:1,fee:2e7,pay:3e5,hp:1.15,dm:1.2,sp:1.1,w:1.4,s:"m-sparrow",d:"멀리서 총을 쏜다. 가장 낮은 하급 용병"},
+ swallow:{on:1,one:1,n:"용병 이소담",gr:"중급",fee:4e7,pay:4e5,hp:1.3,dm:1.6,sp:1.45,w:1.7,s:"m-swallow",d:"가장 빠르다. 푸른 기운을 담은 주먹"},
+ owl:{on:1,one:1,n:"용병 곽동혁",gr:"중급",fee:4.5e7,pay:4e5,hp:2.1,dm:1.6,sp:1.05,w:1.8,s:"m-owl",d:"가장 튼튼하다. 묵직한 주먹"},
+ falcon:{on:1,one:1,n:"용병 루카스",gr:"중급",fee:5e7,pay:5e5,hp:1.5,dm:1.9,sp:1.25,w:1.9,s:"m-falcon",d:"높은 발차기로 한 번에 날린다"},
+ heron:{on:1,one:1,n:"용병 엘레나",gr:"중상급",fee:7e7,pay:6e5,hp:1.5,dm:2.2,sp:1.35,w:2.2,s:"m-heron",d:"빠르게 파고들어 칼날을 휘두른다"},
+ crow:{on:1,one:1,n:"용병 신재윤",gr:"중상급",fee:8e7,pay:7e5,hp:1.7,dm:2.5,sp:1.2,w:2.4,s:"m-crow",d:"붉은 칼 한 자루. 다섯 명 가운데 가장 세다"},
+ kite:{on:1,one:1,n:"용병 나탈리",gr:"상급",gun:1,gx:1.9,fee:1.5e8,pay:1.2e6,hp:2.1,dm:2.9,sp:1.35,w:3.2,s:"m-kite",d:"발 빠른 권총 명사수"},
+ peacock:{on:1,one:1,n:"용병 스칼렛",gr:"상급",fee:1.6e8,pay:1.3e6,hp:2.2,dm:3.1,sp:1.5,w:3.3,s:"m-peacock",d:"가장 빠르다. 단검으로 순식간에 파고든다"},
+ eagle:{on:1,one:1,n:"용병 말릭",gr:"상급",gun:1,gx:1.9,fee:1.8e8,pay:1.5e6,hp:3,dm:3.1,sp:1.1,w:3.6,s:"m-eagle",d:"가장 튼튼하다. 물러서지 않고 총을 쏜다"},
+ hawk:{on:1,one:1,n:"용병 천무혁",gr:"상급",fee:2e8,pay:1.6e6,hp:2.6,dm:3.7,sp:1.35,w:3.9,s:"m-hawk",d:"긴 칼 한 자루. 상급 가운데 가장 세다"},
  turna:{on:1,one:1,n:"바예지드 투르나",gr:"최상급",gun:1,gx:.8,rf:1,fee:4.5e8,pay:2.8e6,hp:3.6,dm:4.6,sp:1.45,w:4.8,s:"m-turna",d:"바예지드 용병단. 은빛 머리의 빠른 명사수. 세 발씩 끊어 쏜다"},
  sahin:{on:1,one:1,n:"바예지드 샤힌",gr:"최상급",gun:1,gx:.8,rf:1,fee:5e8,pay:3e6,hp:4.3,dm:5,sp:1.3,w:5.2,s:"m-sahin",d:"바예지드 용병단의 대장. 최상급 가운데 가장 세다"},
- sniper:{on:1,one:1,n:"수인 흰머리수리",gr:"특급",gun:1,gx:5,sn:1,fee:1e9,pay:5e6,hp:4.6,dm:6.5,sp:1.35,w:7,s:"m-sniper",d:"전설의 저격수. 건물 옥상이나 아주 먼 곳에 숨어 한 발씩 쏜다. 적은 어디서 쐈는지 찾지 못한다"},
+ sniper:{on:1,one:1,n:"수인 아킬라",gr:"특급",gun:1,gx:5,sn:1,fee:1e9,pay:5e6,hp:4.6,dm:6.5,sp:1.35,w:7,s:"m-sniper",d:"전설의 저격수. 건물 옥상이나 아주 먼 곳에 숨어 한 발씩 쏜다. 적은 어디서 쐈는지 찾지 못한다"},
  lisa:{on:1,one:1,n:"블라인드 리사",gr:"특급",gun:1,gx:1.05,fee:1.2e9,pay:6e6,hp:5,dm:6.2,sp:1.5,w:7.5,ds:1,s:"m-ls",d:"블라인드의 마담이자 최고의 암살 요원. 금장 권총은 빗나간 적이 없고, 다가오면 발로 걷어찬다"},
  c4:{on:1,one:1,n:"블라인드 백야",gr:"최상급",gun:1,gx:4.1,sn:1,fee:4.6e8,pay:2.8e6,hp:2.9,dm:4.6,sp:1.3,w:4.7,s:"m-c4",d:"흰 코트의 저격수. 옥상이나 먼 곳에 숨어 한 발씩 쏜다"},
  c5:{on:1,one:1,n:"블라인드 황혼",gr:"최상급",gun:1,gx:1.9,fee:4.2e8,pay:2.6e6,hp:3.2,dm:4.5,sp:1.4,w:4.6,s:"m-n1",d:"흰 셔츠에 느긋한 웃음. 한 손을 주머니에 넣은 채 권총을 쏜다"},
@@ -10280,10 +10280,10 @@ var TM={
  b2:{on:1,one:1,n:"블라인드 서리",gr:"상급",fee:1.8e8,pay:1.4e6,hp:2.7,dm:3.2,sp:1.35,w:3.5,s:"m-b2",d:"은빛 머리. 붕대 감은 맨주먹이 무기다"},
  b3:{on:1,one:1,n:"블라인드 안개",gr:"최상급",fee:4.4e8,pay:2.7e6,hp:3.3,dm:4.8,sp:1.45,w:4.7,s:"m-b3",d:"블라인드의 우두머리. 안경과 긴 코트, 칼끝이 언제 나왔는지 보이지 않는다"},
  b1:{on:1,one:1,n:"블라인드 그믐",gr:"상급",fee:2.1e8,pay:1.7e6,hp:2.5,dm:3.8,sp:1.45,w:4,s:"m-b1",d:"얼굴에 흉터. 안개의 오른팔이다"},
- gu2:{on:1,n:"가드 철벽",gr:"하급",fee:2.4e7,pay:3e5,hp:1.95,dm:1.1,sp:.95,w:1.4,s:"m-gu2",d:"팔짱 낀 거구. 하급 가운데 가장 오래 버틴다"},
- gu3:{on:1,n:"가드 단발",gr:"하급",fee:2.1e7,pay:2.5e5,hp:1.3,dm:1.2,sp:1.3,w:1.3,s:"m-gu3",d:"발이 빠르고 주먹이 매섭다. 구두를 신고도 뛴다"},
- gu4:{on:1,n:"가드 무전",gr:"하급",fee:1.9e7,pay:2.5e5,hp:1.45,dm:1.1,sp:1.2,w:1.2,s:"m-gu4",d:"늘 이어폰에 손을 댄다. 먼저 듣고 먼저 막아선다"},
- gu1:{on:1,n:"가드 선글라스",gr:"하급",fee:1.8e7,pay:2e5,hp:1.6,dm:1.05,sp:1.1,w:1.2,s:"m-gu1",d:"밤에도 선글라스를 벗지 않는다. 듬직하게 자리를 지킨다"},
+ gu2:{on:1,n:"가드 빅터",ns:["빅터","마테오","드미트리","브루노","이고르"],gr:"하급",fee:2.4e7,pay:3e5,hp:1.95,dm:1.1,sp:.95,w:1.4,s:"m-gu2",d:"팔짱 낀 거구. 하급 가운데 가장 오래 버틴다"},
+ gu3:{on:1,n:"가드 차유진",ns:["차유진","한세령","민채원","오혜린","신나경"],gr:"하급",fee:2.1e7,pay:2.5e5,hp:1.3,dm:1.2,sp:1.3,w:1.3,s:"m-gu3",d:"발이 빠르고 주먹이 매섭다. 구두를 신고도 뛴다"},
+ gu4:{on:1,n:"가드 서태오",ns:["서태오","류현우","남궁준","문지환","배도훈"],gr:"하급",fee:1.9e7,pay:2.5e5,hp:1.45,dm:1.1,sp:1.2,w:1.2,s:"m-gu4",d:"늘 이어폰에 손을 댄다. 먼저 듣고 먼저 막아선다"},
+ gu1:{on:1,n:"가드 강도진",ns:["강도진","임재혁","백준혁","윤태식","조민석"],gr:"하급",fee:1.8e7,pay:2e5,hp:1.6,dm:1.05,sp:1.1,w:1.2,s:"m-gu1",d:"밤에도 선글라스를 벗지 않는다. 듬직하게 자리를 지킨다"},
  h2:{on:1,n:"청부업자 단검",gr:"하급",fee:2.2e7,pay:0,hp:.9,dm:1.25,sp:1.4,w:1.2,s:"m-h2",d:"발이 빠르다. 짧은 칼로 파고든다"},
  h3:{on:1,n:"청부업자 배트",gr:"하급",fee:2.4e7,pay:0,hp:1.2,dm:1.3,sp:1.05,w:1.3,s:"m-h3",d:"튼튼하다. 방망이를 크게 휘두른다"},
  h1:{on:1,n:"청부업자 후드",gr:"하급",gun:1,gx:1.2,fee:2.6e7,pay:0,hp:.9,dm:1.25,sp:1.15,w:1.3,s:"m-h1",d:"말없이 권총을 쏜다"},
@@ -10298,7 +10298,9 @@ var TM={
  yuna:{nm:"유나",n:"대학로 연극배우",b:1,pay:0,hp:2.6,dm:1.1,sp:1.15,w:2,s:"cit3",d:"적의 눈길을 끌어 대신 맞아 준다"}};
 var TM_HIRE=["staff","guard","gu1","gu4","gu3","gu2","merc","swallow","owl","falcon","heron","crow","kite","peacock","eagle","hawk","turna","sahin","sniper","lisa","c4","b3","c3","c2","c5","c6","c7","c1","b1","b6","b2","b5","b4","h2","h3","h1","h5","h4","hit"].filter(k=>TM[k].on),TM_NAMED=["jiwoo","dohyun","youngsoo","harin","minjun","yuna"],isCrew=e=>!!e&&e._tf==="my";
 /* 계약은 두 가지: 죽으면 끝(싸다) · 다시 살아남(여섯 배). u=1이면 다시 살아난다 */
-const TM_UP=6,TM_FOL=4,tmFee=(k,u)=>TM[k].fee*(u?TM_UP:1),tmBack=m=>!!(TM[m.k].nm||m.u),tmName=m=>TM[m.k].nm||TM[m.k].n;
+const TM_UP=6,TM_FOL=4,tmFee=(k,u)=>TM[k].fee*(u?TM_UP:1),tmBack=m=>!!(TM[m.k].nm||m.u),tmName=m=>{const D=TM[m.k];return D.nm||(D.ns?D.n.split(" ")[0]+" "+D.ns[(m.i||0)%D.ns.length]:D.n);};
+/* 이름 규칙: 용병과 가드는 사람 이름(한국인은 한글 이름, 외국인은 외국 이름), 블라인드는 별명. 여럿 고용하는 사람은 저마다 이름이 다르다 */
+const gdNext=k=>{const D=TM[k];if(!D.ns)return 0;const u=hgOf().team.filter(m=>m.k===k).map(m=>m.i||0);for(let i=0;i<D.ns.length;i++)if(!u.includes(i))return i;return u.length%D.ns.length;};
 const crewIn=z=>hgOf().team.filter(m=>m.z===z),crewOk=z=>hgOf().team.filter(m=>(z<0?m.z>=0:m.z===z)&&!(m.r>0)&&!m.f&&!m.j),crewW=z=>Math.min(24,crewOk(z).reduce((a,m)=>a+TM[m.k].w,0));
 const tmHas=k=>hgOf().team.find(m=>m.k===k),tmOn=(k,z)=>{const m=tmHas(k);return!!(m&&m.z>=0&&!m.f&&!(m.r>0)&&(z===undefined||m.z===z));};
 function crewFix(h){ /* 구역을 잃었거나 기다리던 팀원을 사람이 가장 적은 내 구역으로 보낸다 */
@@ -10310,9 +10312,9 @@ function crewDown(m,quiet){ /* 돈으로 고용한 팀원은 끝, 이름 있는 
  else{h.team.splice(i,1);h.n.my=h.team.length;if(!quiet)toast("🕯 <b>"+D.n+"</b> 한 명을 잃었다. 남은 팀원 "+h.team.length+"명",3000);}}
 function crewLose(k,z){while(k-->0){const l=crewOk(z);if(!l.length)return;crewDown(pick(l),true);}}
 function crewHire(k,u,z){const h=hgOf(),D=TM[k],v=tmFee(k,u);if(h.o[z]!=="my"||h.team.length>=CREW_CAP||player.money<v||D.one&&tmHas(k))return;
- player.money-=v;h.team.push(u?{k,z,r:0,u:1}:{k,z,r:0});h.n.my=h.team.length;tfMenT=0;sCoin();toast("🤝 <b>"+GANG_ZONES[z][0]+"에 "+D.n+"을(를) 배치했다!</b><br>"+(u?"쓰러져도 쉬었다가 돌아온다":"쓰러지면 끝이다")+" · 모두 "+h.team.length+" / "+CREW_CAP+"명",3000);updateHUD();saveGame(true);}
+ player.money-=v;const M={k,z,r:0,...(u?{u:1}:{}),...(D.ns?{i:gdNext(k)}:{})};h.team.push(M);h.n.my=h.team.length;tfMenT=0;sCoin();toast("🤝 <b>"+GANG_ZONES[z][0]+"에 "+tmName(M)+"을(를) 배치했다!</b><br>"+(u?"쓰러져도 쉬었다가 돌아온다":"쓰러지면 끝이다")+" · 모두 "+h.team.length+" / "+CREW_CAP+"명",3000);updateHUD();saveGame(true);}
 const crewNext=z=>{const o=hgOf().o;for(let k=1;k<o.length;k++){const i=(z+k)%o.length;if(o[i]==="my")return i;}return-1;};
-function crewMove(m,to){if(!m||hgOf().o[to]!=="my")return;const a=m.z;m.z=to;m.f=0;tfMenT=0;toast("🚶 <b>"+(TM[m.k].nm||TM[m.k].n)+"</b> · "+GANG_ZONES[a][0]+" ➡ "+GANG_ZONES[to][0],2200);saveGame(true);}
+function crewMove(m,to){if(!m||hgOf().o[to]!=="my")return;const a=m.z;m.z=to;m.f=0;tfMenT=0;toast("🚶 <b>"+tmName(m)+"</b> · "+GANG_ZONES[a][0]+" ➡ "+GANG_ZONES[to][0],2200);saveGame(true);}
 function crewFire(m){const h=hgOf(),i=h.team.indexOf(m);if(i<0)return;h.team.splice(i,1);h.n.my=h.team.length;const e=tfMen("my").find(e=>e._mm===m);if(e){e._ms=null;e._foe=null;e._bye=1;floater(e.x,e.y-112,"그동안 고마웠습니다","#fff");}saveGame(true);}
 /* 따라다니기 · 순찰 */
 const crewFol=()=>hgOf().team.filter(m=>m.f&&!(m.r>0));
@@ -10333,8 +10335,8 @@ const crewThreat=e=>{let b=null,bd=e._sn?1700:520;for(const o of enemies){if(o.d
 function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으면 메뉴 세력에서 나중에 부른다 */
  const h=hgOf();if(tmHas(k))return true;if(h.team.length>=CREW_CAP)return false;h.team.push({k,z:-1,r:0});crewFix(h);tfMenT=0;return true;}
 function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){P.im=new Image();P.im.src="assets/folk8-"+D.s+"-v"+(P.v||1)+".webp";} /* 그림을 미리 불러온다 */
- e.mtype={...e.mtype,name:D.nm||D.n,hp,dmg:e.mtype.dmg*D.dm,speed:e.mtype.speed*D.sp};
- return Object.assign(e,{_tf:"my",_mm:m,title:D.nm||D.n,sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,_ds:D.ds||0,_sg:D.sg||0,_sn:D.sn||0,_ck:D.sn?0:1,tier:D.w>=6?6:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
+ e.mtype={...e.mtype,name:tmName(m),hp,dmg:e.mtype.dmg*D.dm,speed:e.mtype.speed*D.sp};
+ return Object.assign(e,{_tf:"my",_mm:m,title:tmName(m),sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:D.gx||0,_rf:D.rf||0,_ds:D.ds||0,_sg:D.sg||0,_sn:D.sn||0,_ck:D.sn?0:1,tier:D.w>=6?6:D.w>=4.5?5:D.b||D.w>=3?4:D.w>=1.6?3:D.w<1?1:2});}
 function crewPick(z){const out=tfMen("my").map(e=>e._mm),l=crewOk(z).filter(m=>!out.includes(m)&&!(TM[m.k].nm&&(c=>c&&dist(c,player)<1300)(storyNpc(m.k))));
  return l.sort((a,b)=>TM[b.k].w+(TM[b.k].b?1:0)-TM[a.k].w-(TM[a.k].b?1:0)+(Math.random()-.5)*.9)[0]||null;}
 const tfMen=f=>enemies.filter(e=>e._tf&&!e.dead&&!isThrall(e)&&(!f||e._tf===f));
@@ -10400,19 +10402,19 @@ function tfRecruitShow(f){ /* 곁에 있으면 영입하는 모습이 보인다 
  const c=citizens.filter(c=>!c.dead&&!c.npcId&&!c.fightWith&&!(c.panic>0)&&!isThrall(c)&&dist(c,b)<520).sort((p,q)=>dist(p,b)-dist(q,b))[0];
  floater(b.x,b.y-116,f==="mayor"?"시청에서 일해 보겠나?":f==="hg"?"우리 팀에 들어오겠나?":"나랑 같이 돈 벌어 볼래?","#ffe9a8");if(c)setTimeout(()=>{if(!c.dead)floater(c.x,c.y-96,pick(["네, 하겠습니다!","오늘부터 한 팀입니다!","받아 주셔서 고맙습니다"]),"#fff");},1100);
  setTimeout(()=>{if(!b.dead)floater(b.x,b.y-116,"➕ "+TF[f].n+" 팀원 "+hgOf().n[f]+"명","#a7f3c9");},2300);}
-const TM_SAY={staff:["장부는 다 맞춰 놨습니다.","오늘 손님이 많네요. 세금도 잘 걷힙니다."],guard:["이상 없습니다.","문 앞은 제가 지키겠습니다."],merc:["콜사인 참새. 막내지만 총은 똑바로 쏩니다.","작다고 얕보지 마십시오. 참새도 떼로 날면 무섭습니다.","여기는 참새, 이상 없음!"],
+const TM_SAY={staff:["장부는 다 맞춰 놨습니다.","오늘 손님이 많네요. 세금도 잘 걷힙니다."],guard:["이상 없습니다.","문 앞은 제가 지키겠습니다."],merc:["막내지만 총은 똑바로 쏩니다.","작다고 얕보지 마십시오. 여럿이면 더 무섭습니다.","여기는 정찰 끝, 이상 없음!"],
  c7:["의뢰인 이름은 묻지 마.","두 자루면 두 배로 빨리 끝나.","조용히 다녀올게."],c6:["의뢰가 들어오면 끝낸다. 그게 다야.","뒤로 와. 앞은 내가 막는다.","흉터? 상대는 더 심했어."],c5:["서두르지 마. 어차피 우리가 이겨.","한 손이면 충분하잖아?","끝나면 커피나 한잔하자."],c4:["숨 참고, 천천히.","높은 곳이 편해. 다 보이니까.","코트? 밤에도 눈에 안 띄어. 내가 숨으면."],lisa:["리사야. 내 이름을 아는 사람은 많지 않아.","블라인드에서는 다들 마담이라고 불러. 아이들 살림은 내가 챙기거든.","가까이 오지 마. 구두 굽이 총보다 아플 수도 있어.","총이 예쁘지? 구경은 거기까지.","천천히 걸어. 뒤는 내가 보고 있으니까.","한 발이면 돼. 늘 그랬어."],c1:["열두 시 종이 치면 끝나 있을 거야.","정장에 피 묻히는 건 질색이라서.","…시간 됐어. 움직이자."],c2:["내 총소리를 들었다면, 이미 늦었어.","코트가 빨간 이유? 티가 안 나거든.","머리는 안 잘라. 행운의 부적이야."],c3:["달이 밝군. 칼이 잘 보이겠어.","검은 말이 없지. 나도 그렇고.","한 번이면 된다. 두 번은 베지 않아."],
  b1:["…뒤에 있었는데. 몰랐나?","흉터? 상대는 더 크게 남았다.","불을 꺼라. 그다음은 내가 한다."],b2:["칼은 시끄러워. 주먹이면 충분해.","붕대는 갈지 않는다. 습관이야.","…끝났다. 보고할 것도 없다."],b3:["안경을 벗기면 후회하실 겁니다.","코트 안쪽은 묻지 않는 게 예의죠.","계획대로입니다. 늘 그렇듯이."],b4:["머리색이 튄다고? 본 사람이 없으니 괜찮아.","맞는 건 익숙해. 때리는 건 더 익숙하고.","빨리 끝내자. 해 지기 전에."],b6:["비켜. 휘두를 때 옆에 있으면 다쳐.","이 칼? 주방에서 쓰던 거 아니야.","조용히 하는 건 다른 애들한테 맡겨."],b5:["안녕하세요. 아, 놀라셨어요?","저 웃고 있을 때가 제일 위험하대요.","정장은 매일 다려요. 일이 일이니까요."],
  gu1:["선글라스요? 어디를 보는지 들키면 안 되거든요.","뒤는 제가 봅니다. 앞만 보고 걸으세요.","이상 없습니다."],gu2:["제 뒤에 서 계시면 됩니다.","밀어 보세요. 안 밀립니다.","이 흉터요? 문 막다가 생겼습니다."],gu3:["구두 신고도 다 따라잡아요.","수상한 사람 둘. 지금은 하나네요.","제 앞을 그냥 지나간 사람은 없어요."],gu4:["잠깐, 무전 들어왔어요… 이상 없답니다.","들려요? 저쪽에서 발소리 나는데.","네, 여기 이상 무."],
  h1:["…말 걸지 마. 일할 때는.","후드 벗으라고? 싫어.","끝나면 연락해."],h2:["빨리 끝내고 라면 먹으러 가죠.","모자요? 눌린 머리 가리는 거예요.","가까이 가면 제가 이겨요."],h3:["야구요? 한때 4번 타자였어요.","안경은 꼭 피해서 때려 줘요. 비싸요.","홈런 한 방 보여 드릴까요?"],h4:["…신호.","선글라스는 밤에도 쓴다. 이유는 묻지 마.","세 발이면 된다."],h5:["가까이 붙여 줘. 멀면 소용없거든.","소리가 좀 커. 귀 막아.","이 일도 오늘까지만… 이라고 매일 말하지."],
  sniper:["…쉿. 바람이 바뀐다.","내가 안 보인다고? 그럼 잘하고 있는 거다.","한 발이면 된다. 두 발째는 부끄러운 일이지.","후드는 벗지 않는다. 깃털이 눈에 띄거든."],
  turna:["…샤힌보다 내가 먼저 쐈어. 매번 그래.","머리 묶는 데 오래 걸려. 싸움은 금방이고.","바예지드는 돈보다 약속을 먼저 지켜."],sahin:["바예지드 용병단이다. 계약은 끝까지 지킨다.","이 흉터? 약속을 지킨 값이지.","투르나가 조용하면 조심해라. 이미 겨누고 있다."],
- kite:["선글라스는 폼이 아니야. 진짜로 눈이 부셔.","총알보다 내가 빠를걸?","끝나면 햄버거 사 줘. 두 개."],peacock:["머리카락 건드리면 화낼 거예요.","예쁘게 끝낼게요. 금방이에요.","베레모는 행운의 물건이에요."],eagle:["내 뒤에 있어. 그게 제일 안전해.","서두르지 마. 하늘은 도망 안 가.","고향에 보내 줄 돈이야. 허투루 안 쏴."],hawk:["…칼을 뽑으면 끝난 거야.","까마귀? 아직 한참 멀었지.","바람 소리를 들어. 그쪽에서 온다."],
- swallow:["빨리 끝내고 딸기 우유 마시러 가요!","제비는 비 오기 전에 제일 낮게 날아요. 저도 그래요.","주먹이 파랗게 빛나는 이유요? 비밀이에요."],owl:["가방에 뭐가 들었냐고? 밥이지.","밤이 더 편해. 눈이 좋거든.","내 뒤에 서 있어. 안 비켜."],falcon:["발이 먼저 나가는 걸 어떡해.","머리 색? 타고난 거야. 진짜로.","높이 뛰는 놈이 이기는 거야."],
- heron:["우아하게 끝낼게요. 한 번이면 돼요.","서두르는 사람은 발이 젖어요.","칼은 조용할수록 좋아요."],crow:["…조용한 게 좋아.","이 칼은 빌린 거야. 돌려줄 사람을 찾고 있어.","까마귀는 은혜를 잊지 않아."],hit:["…이름은 묻지 마.","일이 생기면 불러. 금방 끝내지."],
+ kite:["선글라스는 폼이 아니야. 진짜로 눈이 부셔.","총알보다 내가 빠를걸?","끝나면 햄버거 사 줘. 두 개."],peacock:["머리카락 건드리면 화낼 거예요.","예쁘게 끝낼게요. 금방이에요.","베레모는 행운의 물건이에요."],eagle:["내 뒤에 있어. 그게 제일 안전해.","말릭이다. 서두르지 마. 하늘은 도망 안 가.","고향에 보내 줄 돈이야. 허투루 안 쏴."],hawk:["…칼을 뽑으면 끝난 거야.","신재윤? 칼은 아직 한참 멀었지.","바람 소리를 들어. 그쪽에서 온다."],
+ swallow:["빨리 끝내고 딸기 우유 마시러 가요!","이소담이에요. 이름은 순해도 주먹은 안 그래요.","주먹이 파랗게 빛나는 이유요? 비밀이에요."],owl:["가방에 뭐가 들었냐고? 밥이지.","밤이 더 편해. 눈이 좋거든.","내 뒤에 서 있어. 안 비켜."],falcon:["발이 먼저 나가는 걸 어떡해.","루카스야. 머리 색? 타고난 거야. 진짜로.","높이 뛰는 놈이 이기는 거야."],
+ heron:["우아하게 끝낼게요. 한 번이면 돼요.","서두르는 사람은 발이 젖어요.","칼은 조용할수록 좋아요."],crow:["…조용한 게 좋아.","이 칼은 빌린 거야. 돌려줄 사람을 찾고 있어.","신재윤. 은혜는 잊지 않아."],hit:["…이름은 묻지 마.","일이 생기면 불러. 금방 끝내지."],
  jiwoo:["명동 상인들이 다 웃으면서 세금 내요. 비결은 비밀!","가짜 파는 사람 또 오면 제가 바로 알아봐요."],dohyun:["장부 정리 끝났습니다. 야근 없는 회사, 최고예요.","옆 구역에서 이상한 움직임이 있어요. 미리 알려 드릴게요."],youngsoo:["다친 데는 없어요? 저한테는 숨기지 마요.","물소리처럼, 천천히 숨 쉬어 봐요."],
  harin:["부르면 바로 가요. 배달보다 빨라요!","엄마가 그쪽 얘기 자꾸 해요. 밥 먹으러 오래요."],minjun:["몸은 다 풀렸어요. 언제든지요!","아이들이 저보고 영웅이래요. 진짜 영웅은 따로 있는데."],yuna:["오늘 무대는 이 거리네요.","무서울 때는 무섭지 않은 사람을 연기해요. 그럼 진짜가 돼요."]};
-function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:D.nm||D.n,sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" 등급 · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{closePanel();const M=opOf(e._mm);if(M)opRecall(M);}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm])},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{closePanel();crewOrder(e._mm,!e._mm.f);}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
+function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:tmName(e._mm),sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" 등급 · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{closePanel();const M=opOf(e._mm);if(M)opRecall(M);}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm])},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{closePanel();crewOrder(e._mm,!e._mm.f);}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
  storyDlg({sprite:e.sprite,name:e.title,sub:(isCrew(e)?"나와 함께하는":TF[e._tf].n)+" 팀원 · 전투등급 2/7",lines:[pick({my:["오늘 구역은 조용합니다. 걱정 마세요.","월급 받은 만큼은 지킵니다!","수상한 사람이 보이면 바로 막겠습니다."],hg:["얼마 전에 팀에 들어왔습니다. 아직 배우는 중이에요.","이 구역은 저희가 맡고 있습니다. 불편한 일 있으면 말씀하세요."],mayor:["시장님이 일자리를 주셨어요. 이 거리만 지키면 됩니다.","세금은 제때 내셨죠? 그냥 여쭤 보는 겁니다."],ic:["형님이 밥은 꼭 챙겨 주셔. 그래서 들어왔어.","여기 우리 구역인 거 알지? 조용히 지나가."]}[e._tf])],btns:[{t:"대화 끝내기",fn:closePanel}]});}
 /* ===== 작전: 팀원에게 목표 제거를 맡긴다 =====
    결과를 바로 정하지 않는다. 팀원이 실제로 지도를 걸어가 살피고, 생각하고, 몰래 다가가 싸운다.
@@ -10652,13 +10654,13 @@ function boxDraw(){
  const b=bxOf(),h=hgOf();if(!b||b.n<1)return null;let r=Math.random()*100,k="low";for(const o of BX_ODDS){if((r-=o[2])<0){k=o[0];break;}}
  if(b.d>=b.g&&!b.h)k="top";b.n--;b.d++;
  if(k==="g5"||k==="g10"){const v=k==="g5"?5e8:1e9;player.money+=v;return{k,v};}
- const top=k==="top",L=TM_HIRE.filter(q=>BX_GR[k].includes(TM[q].gr)&&!/^gu/.test(q)&&!(TM[q].one&&tmHas(q))),B=top?L.filter(q=>/^블라/.test(TM[q].n)):L,m=pick(B.length?B:L);
+ const top=k==="top",L=TM_HIRE.filter(q=>BX_GR[k].includes(TM[q].gr)&&!/^gu/.test(q)&&!(TM[q].one&&tmHas(q))),B=top?L.filter(q=>/^블라/.test(TM[q].n)):L;let nm="",m=pick(B.length?B:L);
  if(!m||!top&&h.team.length>=CREW_CAP-(b.h?0:1)){const v=Math.round((m?TM[m].fee:1e8)*.5/1e6)*1e6;player.money+=v;if(top)b.h=1;return{k,m,v};}
- h.team.push({k:m,z:-1,r:0,...(top?{u:1}:{})});crewFix(h);tfMenT=0;if(top)b.h=1;return{k,m,u:top};}
+ {const M={k:m,z:-1,r:0,...(top?{u:1}:{}),...(TM[m].ns?{i:gdNext(m)}:{})};h.team.push(M);nm=tmName(M);}crewFix(h);tfMenT=0;if(top)b.h=1;return{k,m,u:top,nm};}
 function boxOpen(n){if(bxRun)return;n=Math.min(n,bxLeft());if(!n)return;bxNew=[];for(let i=0;i<n;i++)bxNew.push(boxDraw());updateHUD();saveGame(true);bxRun=1;openBox(true);}
 const BX_ART=(c,w)=>{const M=["..kkkkkkkkkkkk..",".kllllllllllllk.","kllccccyycccclhk","klcccccyycccccdk","klcccccyycccccdk","kkkkkkkyykkkkkkk","kcccccyyyyccccdk","kcccccywwyccccdk","kcccccyyyyccccdk","kccccccyycccccdk","kccccccyycccccdk","kdddddddydddddddk".slice(0,15)+"k","kkkkkkkkkkkkkkkk"],C={k:"#1a1424",l:"#ffe9a8",c,d:"#7a3a22",h:"#ffe9a8",y:"#ffd60a",w:"#fff"};return'<svg viewBox="0 0 16 13" width="'+w+'" shape-rendering="crispEdges" aria-hidden="true">'+M.map((q,y)=>[...q].map((z,x)=>C[z]?'<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+C[z]+'"/>':"").join("")).join("")+'</svg>';};
 function openBox(run){
- const n=bxLeft(),card=(q,i)=>{const o=BX_ODDS.find(o=>o[0]===q.k),D=q.m&&TM[q.m];return'<div class="bxC" data-bx="'+i+'" style="border:2px solid '+(run?"#6b4a2f":o[3])+';background:#1c1311;border-radius:6px;padding:7px 5px;text-align:center;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.3"><div class="bxA"'+(run?"":' hidden')+'>'+BX_ART("#b8472f",52)+'</div><div class="bxB"'+(run?" hidden":"")+'>'+(D?'<div style="display:flex;justify-content:center">'+tmFace(q.m,62)+'</div>':'<div style="font-size:34px">💰</div>')+'<b style="color:'+o[3]+';font-size:12px">'+(D?D.gr:"골드박스")+'</b><br><b style="font-size:13px">'+(D?D.n:wonKo(q.v))+'</b>'+(D?'<br><small>'+(q.v?"자리가 없어 "+wonKo(q.v):q.u?"다시 살아나는 계약":"우리 팀에 들어왔다")+'</small>':"")+'</div></div>';};
+ const n=bxLeft(),card=(q,i)=>{const o=BX_ODDS.find(o=>o[0]===q.k),D=q.m&&TM[q.m];return'<div class="bxC" data-bx="'+i+'" style="border:2px solid '+(run?"#6b4a2f":o[3])+';background:#1c1311;border-radius:6px;padding:7px 5px;text-align:center;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.3"><div class="bxA"'+(run?"":' hidden')+'>'+BX_ART("#b8472f",52)+'</div><div class="bxB"'+(run?" hidden":"")+'>'+(D?'<div style="display:flex;justify-content:center">'+tmFace(q.m,62)+'</div>':'<div style="font-size:34px">💰</div>')+'<b style="color:'+o[3]+';font-size:12px">'+(D?D.gr:"골드박스")+'</b><br><b style="font-size:13px">'+(D?q.nm||D.n:wonKo(q.v))+'</b>'+(D?'<br><small>'+(q.v?"자리가 없어 "+wonKo(q.v):q.u?"다시 살아나는 계약":"우리 팀에 들어왔다")+'</small>':"")+'</div></div>';};
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2 style="font-size:19px;white-space:nowrap">🎁 용병단 오픈 기념 랜덤박스</h2><div style="text-align:center;margin:4px 0">'+(bxNew.length?"":BX_ART("#b8472f",120))+'<div class="sk" style="text-align:center">남은 상자 <b style="color:#ffe9a8;font-size:20px">'+n+'</b> / '+BX_N+'</div></div>'+
   (bxNew.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px;margin:6px 0 10px'+(bxNew.length===1?";max-width:130px;margin-left:auto;margin-right:auto":"")+'">'+bxNew.map(card).join("")+'</div>':"")+
   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><button class="dBtn" id="bx1"'+(n?"":" disabled")+' style="margin:0;text-align:center">🎁 1개 열기</button><button class="dBtn gold" id="bx10"'+(n?"":" disabled")+' style="margin:0;text-align:center">✨ '+(n&&n<10?"남은 "+n:"10")+'개 한 번에 열기</button></div>'+
@@ -10827,7 +10829,7 @@ function openTeam(z){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>👥 '+(W?'우리 팀':GANG_ZONES[z][0]+' 팀')+'</h2><div class="sk">'+(W?'구역이 생기면 자리를 맡는다. 그 전에도 데리고 다니거나 작전에 보낼 수 있다<br>기다리는 팀원':'이 구역')+' <b>'+L.length+'명</b> · 모두 <b>'+h.team.length+' / '+CREW_CAP+'명</b><br>8분 월급 <b>'+wonKo(h.team.reduce((a,m)=>a+(m.z>=0&&!(m.r>0)?TM[m.k].pay:0),0))+'</b> · 가진 돈 <b>'+wonKo(player.money)+'</b></div>'+
   (L.length?'<div class="gradeTitle" style="color:#e2bd78">함께하는 팀원</div>'+L.map((m,i)=>{const D=TM[m.k],rs=m.r>0;return'<div class="dcell got" style="text-align:left;padding:9px 11px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px">'+tmFace(m.k,58)+'<span style="flex:1;line-height:1.35"><b>'+tmName(m)+'</b>'+(D.nm?" · "+D.n:D.gr?" · "+D.gr:"")+'<br><small>'+D.d+'<br><b style="color:'+(rs?"#ff8fa3":m.f?"#7dd3fc":"#4ade80")+'">'+(rs?"쉬는 중 · 약 "+Math.ceil(m.r/60)+"분":m.j?"🎯 작전 중":m.f?"따라다니는 중":W?"기다리는 중":"순찰 중")+'</b> · '+(tmBack(m)?"다시 살아남":"죽으면 끝")+'</small></span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button class="dBtn'+(m.f?"":" gold")+'" data-fo="'+i+'"'+(rs||m.j?" disabled":"")+' '+sb+'>'+(m.f?W?"✋ 기다리기":"🧭 순찰":"🚶 따라다니기")+'</button><button class="dBtn" data-op="'+i+'"'+(rs||m.j?" disabled":"")+' '+sb+'>🎯 목표 제거</button><button class="dBtn" data-fr="'+i+'" '+sb+'>🕊 내보내기</button>'+(to>=0&&!m.j?'<button class="dBtn" data-mv="'+i+'" style="margin:0;padding:8px 2px;text-align:center">➡ '+GANG_ZONES[to][0]+' 구역으로</button>':"")+'</div></div>';}).join(""):'<div class="sk">아직 이 구역에는 아무도 없다.</div>')+
   (W?'':'<div class="gradeTitle" style="color:#e2bd78">돈으로 고용하기</div><div class="sk"><b>죽으면 끝</b>은 싸고, <b>다시 살아남</b>은 비싸지만 쓰러져도 7분 뒤 돌아온다'+(free<=0?'<br><b style="color:#ff8fa3">팀이 가득 찼다</b>':"")+'</div>'+
-  TM_HIRE.map((k,i)=>{const D=TM[k],K=x=>!x?-1:/^청부/.test(TM[x].n)?1:/^블라/.test(TM[x].n)?2:/^가드/.test(TM[x].n)?3:0;return(K(k)!==K(TM_HIRE[i-1])?'<div class="sk" style="margin:10px 0 5px;color:#ffe9a8"><b>'+['⚔ 용병</b> · 월급을 준다','🗡 청부업자</b> · 월급이 없다','🕶 청부 암살 집단 블라인드</b> · 월급을 준다','🛡 가드</b> · 튼튼하고 값이 싸다. 월급을 준다'][K(k)]+'</div>':'')+'<div class="dcell got" style="text-align:left;padding:9px 11px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px">'+tmFace(k,58)+'<span style="flex:1;line-height:1.35"><b>'+D.n+'</b>'+(D.gr?' <b style="color:#c9a071">['+D.gr+']</b>':"")+'<br><small>'+D.d+'<br>월급 '+(D.pay?wonKo(D.pay):"없음")+'</small></span></div>'+(D.one&&tmHas(k)?'<div class="sk" style="margin:6px 0 0;color:#4ade80">✅ 이미 함께하고 있다 · '+(tmHas(k).z>=0?GANG_ZONES[tmHas(k).z][0]:"기다리는 중")+'</div></div>':'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+[0,1].map(u=>'<button class="dBtn'+(u?" gold":"")+'" data-hk="'+k+'" data-hu="'+u+'"'+(free<1||player.money<tmFee(k,u)?" disabled":"")+' style="margin:0;padding:8px 2px;text-align:center;line-height:1.35">'+(u?"다시 살아남":"죽으면 끝")+'<br><b>'+wonKo(tmFee(k,u))+'</b></button>').join("")+'</div></div>');}).join("")+'<div class="sk">새로운 팀원은 하나씩 찾아온다</div>')+
+  TM_HIRE.map((k,i)=>{const D=TM[k],K=x=>!x?-1:/^청부/.test(TM[x].n)?1:/^블라/.test(TM[x].n)?2:/^가드/.test(TM[x].n)?3:0;return(K(k)!==K(TM_HIRE[i-1])?'<div class="sk" style="margin:10px 0 5px;color:#ffe9a8"><b>'+['⚔ 용병</b> · 월급을 준다','🗡 청부업자</b> · 월급이 없다','🕶 청부 암살 집단 블라인드</b> · 월급을 준다','🛡 가드</b> · 튼튼하고 값이 싸다. 월급을 준다'][K(k)]+'</div>':'')+'<div class="dcell got" style="text-align:left;padding:9px 11px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px">'+tmFace(k,58)+'<span style="flex:1;line-height:1.35"><b>'+(D.ns?tmName({k,i:gdNext(k)}):D.n)+'</b>'+(D.gr?' <b style="color:#c9a071">['+D.gr+']</b>':"")+'<br><small>'+D.d+'<br>월급 '+(D.pay?wonKo(D.pay):"없음")+'</small></span></div>'+(D.one&&tmHas(k)?'<div class="sk" style="margin:6px 0 0;color:#4ade80">✅ 이미 함께하고 있다 · '+(tmHas(k).z>=0?GANG_ZONES[tmHas(k).z][0]:"기다리는 중")+'</div></div>':'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+[0,1].map(u=>'<button class="dBtn'+(u?" gold":"")+'" data-hk="'+k+'" data-hu="'+u+'"'+(free<1||player.money<tmFee(k,u)?" disabled":"")+' style="margin:0;padding:8px 2px;text-align:center;line-height:1.35">'+(u?"다시 살아남":"죽으면 끝")+'<br><b>'+wonKo(tmFee(k,u))+'</b></button>').join("")+'</div></div>');}).join("")+'<div class="sk">새로운 팀원은 하나씩 찾아온다</div>')+
   '<button class="dBtn" id="tmBack">🏴 세력 구역으로</button>');
  const T=$("uiCard"),re=()=>{const t=T.scrollTop;openTeam(z);T.scrollTop=t;},at=b=>L[+b];$("uiClose").onclick=closePanel;$("tmBack").onclick=openTurf;
  T.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{crewHire(b.dataset.hk,+b.dataset.hu,z);re();});
@@ -11103,9 +11105,10 @@ const NOTICE={id:"1228g",title:"팀을 꾸려 구역을 점령하라",items:[
  ["#","✨ 새로 생긴 것"],
  ["🏇 서울 경마공원","서울대공원 동물원 오른쪽에 경마장이 문을 열었다. <b>예시장</b>에서 말의 상태를 보고 <b>단승, 연승, 복승</b> 마권을 산다. 배당률은 출발 전까지 계속 바뀌고, 출발하면 화면이 달리는 말들을 따라간다. 지도에서 <b>경마장</b>을 검색하면 된다."],
  ["🏴 세력 구역 싸움","서울 여덟 구역에 주인이 있다. 서울시장, 한강파, 흑조파가 서로 싸우며 자란다. <b>우두머리를 쓰러뜨리면 구역이 내 것</b>이 되어 8분마다 세금을 받고 세율을 정한다. <b>내가 쓰러지면 나를 쓰러뜨린 세력이 가져간다.</b> 메뉴 <b>세력</b>에서 본다."],
- ["👥 내 팀 만들기","<b>죽으면 끝</b>나는 계약은 싸고, <b>다시 살아나는</b> 계약은 비싸다. <b>가드</b>는 튼튼한 하급 <b>선글라스, 무전, 단발, 철벽</b>, 용병은 하급 <b>참새</b>, 중급 <b>제비, 부엉이, 황조롱이, 백로, 까마귀</b>, 상급 <b>매, 독수리, 공작, 솔개</b>, 최상급 바예지드 용병단 <b>샤힌, 투르나</b>, 그리고 특급 수인 저격수 <b>흰머리수리</b>가 있다. 돈을 받고 움직이는 청부 암살 집단 <b>블라인드</b>의 특급 <b>리사</b>, 최상급 <b>백야, 안개, 달빛, 천둥, 황혼, 태산, 월식, 자정</b>과 상급 <b>그믐, 폭풍, 서리, 새벽, 노을</b>, 월급이 없는 하급 <b>청부업자</b> 다섯도 고용할 수 있다. 팀원은 구역을 <b>순찰</b>하거나 나를 <b>따라다닌다</b>. 새로운 팀원은 하나씩 찾아온다."],
+ ["👥 내 팀 만들기","<b>죽으면 끝</b>나는 계약은 싸고, <b>다시 살아나는</b> 계약은 비싸다. <b>가드</b>는 튼튼한 하급 <b>강도진, 서태오, 차유진, 빅터</b>, 용병은 하급 <b>박준서</b>, 중급 <b>이소담, 곽동혁, 루카스, 엘레나, 신재윤</b>, 상급 <b>천무혁, 말릭, 스칼렛, 나탈리</b>, 최상급 바예지드 용병단 <b>샤힌, 투르나</b>, 그리고 특급 수인 저격수 <b>아킬라</b>가 있다. 돈을 받고 움직이는 청부 암살 집단 <b>블라인드</b>의 특급 <b>리사</b>, 최상급 <b>백야, 안개, 달빛, 천둥, 황혼, 태산, 월식, 자정</b>과 상급 <b>그믐, 폭풍, 서리, 새벽, 노을</b>, 월급이 없는 하급 <b>청부업자</b> 다섯도 고용할 수 있다. 팀원은 구역을 <b>순찰</b>하거나 나를 <b>따라다닌다</b>. 새로운 팀원은 하나씩 찾아온다."],
  ["🎯 목표 제거 작전","팀원에게 <b>누구를 처리하고 와라</b> 하고 시킬 수 있다. 혼자 보내도 되고 여섯 명까지 묶어 보내도 된다. 팀원은 직접 길을 찾아가 숨어서 살피고, 부하를 끌어내거나 등 뒤로 돌아가 <b>기습</b>한다. 위험하면 물러나 숨을 고른 뒤 다시 노린다. 우두머리를 처리하면 <b>그 세력의 구역이 내 것</b>이 된다. 메뉴 <b>세력</b>이나 팀원과의 대화에서 보낸다."],
- ["🛡 하급 가드 네 명","검은 정장의 <b>선글라스, 무전, 단발, 철벽</b>을 고용할 수 있다. 값이 싸고 튼튼해서 앞을 막아 준다. 여러 명 고용할 수 있다."],
+ ["📛 용병 이름","용병과 가드가 이제 <b>사람 이름</b>을 쓴다. 얼굴과 실력은 그대로다. 블라인드는 정체를 숨기려고 계속 별명을 쓴다."],
+ ["🛡 하급 가드 네 명","검은 옷의 <b>강도진, 서태오, 차유진, 빅터</b>를 고용할 수 있다. 값이 싸고 튼튼해서 앞을 막아 준다. 여러 명 고용할 수 있고 저마다 이름이 다르다."],
  ["💃 블라인드의 마담 리사","리사가 새 모습으로 돌아왔다. 총구가 적을 정확히 따라가고, 적이 붙으면 연속 발차기로 걷어찬다."],
  ["👮 건물 경비","은행, 병원, 백화점, 빌딩, 동물원에 경비원 다섯 명이 근무를 시작했다."],
  ["🏪 내 가게 습격","다른 세력의 구역에 산 가게는 습격받을 수 있다. 부서지면 고치는 동안 장사를 못 한다. 달려가 물리치거나 경비원을 두면 된다. 내 구역의 가게는 안전하다."],
@@ -26309,7 +26312,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p140";
+const BUILD="20261227-p141";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
