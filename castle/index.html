@@ -1096,6 +1096,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #rcGas i{position:absolute;left:30px;top:16px;width:52px;height:52px;background:url(assets/race-gas-v1.png) 0 0/52px 52px no-repeat;image-rendering:pixelated;pointer-events:none}#rcGas .skNm{bottom:20px;font-size:14px;line-height:16px;pointer-events:none}#rcGas.on{filter:brightness(1.45)}#rcGas.on i{top:21px;height:46px;background-size:52px 46px}
 @media(pointer:coarse){#rcGas{display:block}}@media(pointer:coarse) and (max-height:520px){#rcGas{bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:761px) and (min-height:521px){#rcMap{width:192px;height:108px}#rcQuit{top:139px}}
+.rcMaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}.rcMaps button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:6px 4px;border:1px solid var(--g3);border-radius:0;background:rgba(0,0,0,.34);color:var(--sub);font:12px Galmuri11,sans-serif}.rcMaps canvas{width:132px;max-width:100%;height:auto;image-rendering:pixelated}.rcMaps b{color:var(--cr);font-size:14px;font-weight:normal}.rcMaps em{font-style:normal}.rcMaps button.on{border-color:var(--g1);background:rgba(226,189,120,.18);box-shadow:inset 0 0 0 1px var(--g1)}.rcMaps button.on b{color:var(--g1)}
 .raceMoney{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:8px 0;padding:8px 10px;border:1px solid var(--g3);background:rgba(0,0,0,.34);font-size:13px;color:var(--sub)}.raceMoney b{color:var(--g1);font-size:16px;font-weight:normal;flex-basis:100%}
 .rcRow{display:flex;gap:10px;padding:5px 8px;border-bottom:1px solid rgba(210,171,104,.22);font-size:13px}.rcRow b{width:20px;color:var(--g2)}.rcRow span{flex:1}.rcRow i{font-style:normal;color:var(--sub)}.rcRow.on{background:rgba(226,189,120,.18);color:var(--g1)}
 /* 로또 */
@@ -9968,8 +9969,9 @@ function cineTick(dt){
  beep(659,.14,"triangle",.05);$("uiClose").onclick=$("cineOk").onclick=closePanel;
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
-const NOTICE={id:"1227c",title:"레이싱과 로또",items:[
- ["🏁 심야 서울 서킷","메뉴 <b>레이싱</b>에서 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 하루 5번까지, 1등 상금 3,000만 원."],
+const NOTICE={id:"1227d",title:"레이싱 새 맵",items:[
+ ["🏁 새 맵 한강 야경 서킷","메뉴 <b>레이싱</b>에서 맵을 고를 수 있다. 새 맵은 <b>어려움</b>이라 상대가 더 빠르고, 1등 상금이 6,000만 원이다."],
+ ["🏁 심야 서울 서킷","난이도 <b>보통</b>. 상대 9대와 3바퀴를 겨룬다. 내 차로 나가거나 빌려 탄다. 두 맵을 합쳐 하루 5번까지, 1등 상금 3,000만 원."],
  ["🎱 로또","메뉴 <b>로또</b>에서 번호 4개를 직접 고르거나 자동으로 산다. 한 장 5,000원, 1등 50억 원."],
  ["✨ 화면 새 단장","블랙과 샴페인 골드로 새로 꾸몄다. 스킬마다 그림이 생겼고 버튼에 스킬 이름이 다 나온다."],
  ["😈 위대한 악마 7명의 새 모습","루시퍼·사탄·마몬·레비아탄·벨페고르·메피스토펠레스·벨제붑을 8방향으로 새로 그렸다. 불길, 금화, 물결, 늪, 해골, 파리 떼가 저마다 따라다닌다."],
@@ -23487,7 +23489,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p83";
+const BUILD="20261227-p84";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -23529,12 +23531,17 @@ const STEP=1/60; /* 고정 타임스텝: 기기 주사율과 무관하게 같은
 $("btnJobs").onclick=()=>openJobs();
 $("btnQuest").onclick=()=>openQuestPanel();
 $("btnStocks").onclick=()=>openStocks();
-/* ===================== 심야 서울 서킷 =====================
-   도시와 따로 도는 경주장. 경주하는 동안 도시는 그대로 멈춰 있다. 세 바퀴를 먼저 도는 차가 이긴다.
-   RACE_PTS: 그림(1920×1080)에서 뽑은 도로 가운데 선. 출발선에서 시작해 달리는 방향으로 돈다 */
-const RACE_PTS=[[125,547.2],[125,521.3],[124.9,495.4],[124.8,469.4],[124.5,443.5],[124,417.6],[123,391.7],[122,365.8],[121.1,339.9],[121,313.9],[122,288.1],[124.7,262.3],[128.8,236.7],[134.3,211.4],[141.7,186.6],[151.9,162.8],[166.3,141.2],[185.3,123.7],[207.9,111.2],[232.6,103.1],[258,98.2],[283.8,95.3],[309.6,93.7],[335.6,92.7],[361.4,92],[387.4,91.9],[413.3,92.5],[439.1,93.7],[465,95.6],[490.8,98.3],[516.5,102],[542,106.6],[567.2,112.2],[592.3,118.9],[617.1,126.5],[641.6,134.9],[665.8,144.3],[689.3,155.2],[711.7,168.2],[731.2,185.2],[744.9,207],[750.4,232.2],[747.8,257.9],[738.4,282.1],[722.7,302.6],[701.6,317.4],[677.3,326.4],[651.9,331.1],[626,333.2],[600.1,332.9],[574.6,328.6],[550.9,318.3],[530.4,302.5],[511.6,284.8],[490.8,269.2],[466.8,259.6],[441.1,256.9],[415.4,260],[391.1,268.8],[369.7,283.4],[352.4,302.5],[338.8,324.6],[328.4,348.3],[321.9,373.4],[321.1,399.2],[327.4,424.2],[339.9,446.9],[356.6,466.6],[376.3,483.5],[398.4,496.9],[422.6,506.3],[448,511.1],[473.9,511.5],[499.7,508.9],[525.2,504.6],[550.6,499.4],[576,493.9],[601.3,488.3],[626.6,482.9],[652,477.9],[677.5,473.1],[703,468.4],[728.5,463.6],[753.9,458.4],[779,452.1],[803.8,444.4],[827.9,434.8],[851,423.2],[873.2,409.9],[894.4,394.9],[914.5,378.4],[933.1,360.5],[950,340.8],[963.2,318.6],[970.6,293.8],[970.9,267.9],[966,242.6],[959.6,217.4],[956.8,191.7],[961.6,166.3],[975.5,144.6],[995.2,128],[1017.9,115.4],[1041.8,105.5],[1066.5,97.5],[1091.7,91.3],[1117.2,87],[1143,84.6],[1168.9,84],[1194.8,84.7],[1220.7,86.2],[1246.5,88.3],[1272.3,90.7],[1298.2,92.8],[1324,94.4],[1350,95.3],[1375.9,95.8],[1401.8,95.8],[1427.7,95.8],[1453.7,95.7],[1479.5,95.7],[1505.5,96.3],[1531.3,97.7],[1557.2,100.2],[1582.8,104],[1608.2,109.2],[1633.3,115.5],[1658.2,122.8],[1682.8,131.2],[1706.8,140.9],[1730,152.4],[1751.8,166.4],[1771.2,183.5],[1787.2,203.8],[1799.2,226.8],[1807.2,251.4],[1812.2,276.9],[1814.5,302.6],[1814.3,328.6],[1811.6,354.4],[1806.2,379.7],[1798.3,404.4],[1787.9,428.1],[1775,450.6],[1759.7,471.4],[1741.2,489.6],[1719.2,503.1],[1694.3,510.4],[1668.5,510.9],[1643,506.6],[1618.1,499.4],[1593.7,490.6],[1569.5,481.2],[1545.7,471.2],[1522,460.4],[1499.2,448.1],[1477.4,434.1],[1456.6,418.7],[1436.2,402.6],[1415.5,387.1],[1393.3,373.8],[1369.2,364.5],[1343.5,360.9],[1317.7,362.7],[1292.5,368.6],[1268.2,377.6],[1245.3,389.9],[1225.1,405.9],[1209.4,426.5],[1199.8,450.4],[1195.9,476.1],[1196.7,501.9],[1201.5,527.4],[1210.9,551.5],[1225.5,572.9],[1244.7,590.1],[1267,603.4],[1290.8,613.5],[1315.3,622],[1340.2,629.4],[1365.2,635.9],[1390.6,641.4],[1416.1,645.9],[1441.8,649.3],[1467.6,651.9],[1493.5,654],[1519.2,656.4],[1545,659.4],[1570.5,663.6],[1595.8,669.3],[1620.8,676.4],[1645.4,684.5],[1669.7,693.5],[1693.7,703.5],[1717.1,714.5],[1739.5,727.4],[1760.3,742.9],[1777.9,761.9],[1790.5,784.5],[1797.4,809.4],[1799.2,835.2],[1796.7,861],[1789.6,885.9],[1777.7,908.9],[1761,928.6],[1740.8,944.8],[1718.2,957.5],[1694.3,967.6],[1669.7,975.5],[1644.5,981.6],[1618.9,986],[1593.2,988.8],[1567.2,990.2],[1541.3,990.6],[1515.5,990.1],[1489.5,988.8],[1463.7,986.7],[1438,984],[1412.2,980.4],[1386.8,975.9],[1361.5,970.2],[1336.5,963.4],[1311.8,955.4],[1287.5,946.5],[1263.5,936.8],[1239.8,926.2],[1216.4,914.9],[1193.5,903],[1171,889.9],[1149.8,875],[1130.2,858.1],[1111.9,839.7],[1094.2,820.8],[1075.3,803],[1053.7,789],[1029,781.5],[1003.1,781.8],[978,788.4],[954.5,799.2],[932.5,813],[912.9,829.8],[896.6,849.9],[884.4,872.8],[874.4,896.6],[863.4,920.1],[848.5,941.2],[828.4,957.5],[804.9,968.2],[779.8,974.6],[754.1,978.4],[728.3,980.5],[702.4,981.3],[676.5,980.6],[650.6,978.6],[625,975],[599.6,969.4],[574.9,961.8],[550.8,952.2],[527.5,940.8],[505.2,927.5],[484.4,912.2],[465.8,894.1],[451.4,872.7],[442.2,848.5],[437.2,823],[433.6,797.4],[427.1,772.4],[414.3,750],[394.8,733.1],[370.6,723.9],[344.9,724.2],[321.9,735.8],[306.1,756.1],[296.7,780.2],[290.3,805.4],[284.2,830.6],[277.3,855.5],[268.8,880],[258.6,903.9],[247.2,927.1],[233.2,948.9],[214.2,966.5],[190.1,975.1],[164.6,971.9],[143.3,957.4],[130,935.4],[124.6,910],[123.8,884.1],[124.5,858.2],[124.8,832.4],[124.5,806.4],[124.2,780.5],[124.2,754.5],[124.3,728.6],[124.4,702.8],[124.5,676.8],[124.6,650.9],[124.8,625],[125,599],[125,573.1]];
-const RACE_K=BLOCK*2,RACE_W=1920*RACE_K,RACE_H=1080*RACE_K,RACE_HALF=108,RACE_LAPS=3; /* 그림 한 점 = 네모 픽셀 두 칸 */
-const RACE_PRIZE=[30000000,15000000,7000000,2000000,2000000];
+/* ===================== 레이싱 =====================
+   도시와 따로 도는 경주장. 경주하는 동안 도시는 그대로 멈춰 있다. 정해진 바퀴를 먼저 도는 차가 이긴다.
+   RACE_PTS: 맵마다 그림에서 뽑은 도로 가운데 선. 출발선에서 시작해 달리는 방향으로 돈다 */
+const RACE_PTS=[[[125,547.2],[125,521.3],[124.9,495.4],[124.8,469.4],[124.5,443.5],[124,417.6],[123,391.7],[122,365.8],[121.1,339.9],[121,313.9],[122,288.1],[124.7,262.3],[128.8,236.7],[134.3,211.4],[141.7,186.6],[151.9,162.8],[166.3,141.2],[185.3,123.7],[207.9,111.2],[232.6,103.1],[258,98.2],[283.8,95.3],[309.6,93.7],[335.6,92.7],[361.4,92],[387.4,91.9],[413.3,92.5],[439.1,93.7],[465,95.6],[490.8,98.3],[516.5,102],[542,106.6],[567.2,112.2],[592.3,118.9],[617.1,126.5],[641.6,134.9],[665.8,144.3],[689.3,155.2],[711.7,168.2],[731.2,185.2],[744.9,207],[750.4,232.2],[747.8,257.9],[738.4,282.1],[722.7,302.6],[701.6,317.4],[677.3,326.4],[651.9,331.1],[626,333.2],[600.1,332.9],[574.6,328.6],[550.9,318.3],[530.4,302.5],[511.6,284.8],[490.8,269.2],[466.8,259.6],[441.1,256.9],[415.4,260],[391.1,268.8],[369.7,283.4],[352.4,302.5],[338.8,324.6],[328.4,348.3],[321.9,373.4],[321.1,399.2],[327.4,424.2],[339.9,446.9],[356.6,466.6],[376.3,483.5],[398.4,496.9],[422.6,506.3],[448,511.1],[473.9,511.5],[499.7,508.9],[525.2,504.6],[550.6,499.4],[576,493.9],[601.3,488.3],[626.6,482.9],[652,477.9],[677.5,473.1],[703,468.4],[728.5,463.6],[753.9,458.4],[779,452.1],[803.8,444.4],[827.9,434.8],[851,423.2],[873.2,409.9],[894.4,394.9],[914.5,378.4],[933.1,360.5],[950,340.8],[963.2,318.6],[970.6,293.8],[970.9,267.9],[966,242.6],[959.6,217.4],[956.8,191.7],[961.6,166.3],[975.5,144.6],[995.2,128],[1017.9,115.4],[1041.8,105.5],[1066.5,97.5],[1091.7,91.3],[1117.2,87],[1143,84.6],[1168.9,84],[1194.8,84.7],[1220.7,86.2],[1246.5,88.3],[1272.3,90.7],[1298.2,92.8],[1324,94.4],[1350,95.3],[1375.9,95.8],[1401.8,95.8],[1427.7,95.8],[1453.7,95.7],[1479.5,95.7],[1505.5,96.3],[1531.3,97.7],[1557.2,100.2],[1582.8,104],[1608.2,109.2],[1633.3,115.5],[1658.2,122.8],[1682.8,131.2],[1706.8,140.9],[1730,152.4],[1751.8,166.4],[1771.2,183.5],[1787.2,203.8],[1799.2,226.8],[1807.2,251.4],[1812.2,276.9],[1814.5,302.6],[1814.3,328.6],[1811.6,354.4],[1806.2,379.7],[1798.3,404.4],[1787.9,428.1],[1775,450.6],[1759.7,471.4],[1741.2,489.6],[1719.2,503.1],[1694.3,510.4],[1668.5,510.9],[1643,506.6],[1618.1,499.4],[1593.7,490.6],[1569.5,481.2],[1545.7,471.2],[1522,460.4],[1499.2,448.1],[1477.4,434.1],[1456.6,418.7],[1436.2,402.6],[1415.5,387.1],[1393.3,373.8],[1369.2,364.5],[1343.5,360.9],[1317.7,362.7],[1292.5,368.6],[1268.2,377.6],[1245.3,389.9],[1225.1,405.9],[1209.4,426.5],[1199.8,450.4],[1195.9,476.1],[1196.7,501.9],[1201.5,527.4],[1210.9,551.5],[1225.5,572.9],[1244.7,590.1],[1267,603.4],[1290.8,613.5],[1315.3,622],[1340.2,629.4],[1365.2,635.9],[1390.6,641.4],[1416.1,645.9],[1441.8,649.3],[1467.6,651.9],[1493.5,654],[1519.2,656.4],[1545,659.4],[1570.5,663.6],[1595.8,669.3],[1620.8,676.4],[1645.4,684.5],[1669.7,693.5],[1693.7,703.5],[1717.1,714.5],[1739.5,727.4],[1760.3,742.9],[1777.9,761.9],[1790.5,784.5],[1797.4,809.4],[1799.2,835.2],[1796.7,861],[1789.6,885.9],[1777.7,908.9],[1761,928.6],[1740.8,944.8],[1718.2,957.5],[1694.3,967.6],[1669.7,975.5],[1644.5,981.6],[1618.9,986],[1593.2,988.8],[1567.2,990.2],[1541.3,990.6],[1515.5,990.1],[1489.5,988.8],[1463.7,986.7],[1438,984],[1412.2,980.4],[1386.8,975.9],[1361.5,970.2],[1336.5,963.4],[1311.8,955.4],[1287.5,946.5],[1263.5,936.8],[1239.8,926.2],[1216.4,914.9],[1193.5,903],[1171,889.9],[1149.8,875],[1130.2,858.1],[1111.9,839.7],[1094.2,820.8],[1075.3,803],[1053.7,789],[1029,781.5],[1003.1,781.8],[978,788.4],[954.5,799.2],[932.5,813],[912.9,829.8],[896.6,849.9],[884.4,872.8],[874.4,896.6],[863.4,920.1],[848.5,941.2],[828.4,957.5],[804.9,968.2],[779.8,974.6],[754.1,978.4],[728.3,980.5],[702.4,981.3],[676.5,980.6],[650.6,978.6],[625,975],[599.6,969.4],[574.9,961.8],[550.8,952.2],[527.5,940.8],[505.2,927.5],[484.4,912.2],[465.8,894.1],[451.4,872.7],[442.2,848.5],[437.2,823],[433.6,797.4],[427.1,772.4],[414.3,750],[394.8,733.1],[370.6,723.9],[344.9,724.2],[321.9,735.8],[306.1,756.1],[296.7,780.2],[290.3,805.4],[284.2,830.6],[277.3,855.5],[268.8,880],[258.6,903.9],[247.2,927.1],[233.2,948.9],[214.2,966.5],[190.1,975.1],[164.6,971.9],[143.3,957.4],[130,935.4],[124.6,910],[123.8,884.1],[124.5,858.2],[124.8,832.4],[124.5,806.4],[124.2,780.5],[124.2,754.5],[124.3,728.6],[124.4,702.8],[124.5,676.8],[124.6,650.9],[124.8,625],[125,599],[125,573.1]],
+ [[953.4,300.7],[928.4,293.6],[903.5,286.5],[878.5,279.4],[853.6,272.4],[828.6,265.4],[803.6,258.4],[778.6,251.4],[753.6,244.5],[728.6,237.5],[703.7,230.5],[678.7,223.5],[653.7,216.5],[628.8,209.4],[603.8,202.2],[578.9,195.1],[553.9,188.1],[528.8,181.5],[503.5,176.1],[477.7,173.0],[451.8,173.0],[426.2,176.8],[401.5,184.8],[378.9,197.3],[359.5,214.5],[343.9,235.2],[331.6,258.0],[321.2,281.7],[311.3,305.7],[301.4,329.7],[291.3,353.6],[281.1,377.5],[271.0,401.3],[260.7,425.1],[250.1,448.8],[239.4,472.5],[229.4,496.4],[221.3,521.0],[217.1,546.6],[218.6,572.4],[226.5,597.0],[240.7,618.7],[259.7,636.2],[281.9,649.6],[305.5,660.4],[329.5,670.1],[353.7,679.6],[377.9,688.9],[402.0,698.5],[425.5,709.4],[447.7,722.8],[467.5,739.6],[483.4,760.0],[494.7,783.3],[502.0,808.2],[507.1,833.6],[512.6,858.9],[520.5,883.6],[531.8,907.0],[546.7,928.1],[565.0,946.5],[585.7,962.0],[608.4,974.7],[632.2,985.0],[656.6,993.7],[681.2,1001.8],[705.9,1009.8],[730.6,1017.8],[755.2,1026.0],[779.8,1034.3],[804.3,1042.6],[828.9,1051.0],[853.4,1059.4],[878.0,1067.7],[902.6,1076.0],[927.1,1084.3],[951.7,1092.7],[976.2,1101.1],[1000.8,1109.5],[1025.3,1117.9],[1049.9,1126.2],[1074.5,1134.5],[1099.1,1142.6],[1123.9,1150.1],[1149.1,1156.2],[1174.8,1159.7],[1200.7,1159.9],[1226.4,1156.4],[1251.4,1149.5],[1275.3,1139.5],[1297.9,1126.7],[1318.8,1111.4],[1337.7,1093.6],[1354.2,1073.6],[1368.0,1051.7],[1378.8,1028.1],[1386.2,1003.3],[1390.2,977.7],[1390.6,951.8],[1386.9,926.1],[1379.6,901.2],[1369.6,877.3],[1357.5,854.4],[1343.7,832.4],[1329.0,811.0],[1314.5,789.5],[1300.9,767.4],[1289.1,744.4],[1280.2,720.0],[1275.6,694.6],[1276.9,668.7],[1284.9,644.1],[1298.7,622.2],[1316.7,603.6],[1337.2,587.7],[1358.6,573.1],[1380.2,558.7],[1401.8,544.3],[1423.4,529.9],[1444.9,515.4],[1466.0,500.4],[1486.0,483.8],[1503.1,464.4],[1515.6,441.7],[1521.7,416.6],[1520.5,390.8],[1511.9,366.4],[1496.9,345.3],[1477.5,328.1],[1455.2,315.0],[1431.0,305.7],[1405.6,300.6],[1379.7,299.6],[1353.9,302.2],[1328.6,307.9],[1303.9,315.9],[1279.8,325.4],[1255.8,335.1],[1231.2,343.5],[1206.0,349.4],[1180.2,352.1],[1154.3,351.6],[1128.6,348.2],[1103.2,342.7],[1078.1,336.1],[1053.2,329.1],[1028.2,322.0],[1003.3,314.9],[978.3,307.8]]];
+const RACE_K=BLOCK*2,RACE_HALF=108; /* 그림 한 점 = 네모 픽셀 두 칸 */
+/* 맵: w·h=그림 크기, laps=바퀴 수, hard=상대 차 빠르기, prize=1~5등 상금 */
+const RACE_MAPS=[
+ {name:"심야 서울 서킷",diff:"보통",col:"#8fd19e",img:"race-track-v1.webp",w:1920,h:1080,laps:3,hard:.835,prize:[30000000,15000000,7000000,2000000,2000000]},
+ {name:"한강 야경 서킷",diff:"어려움",col:"#ff8fab",img:"race-track-v2.webp",w:1792,h:1344,laps:6,hard:.885,prize:[60000000,30000000,14000000,4000000,4000000]}];
+let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* 하루(한국 시간) 5번까지. 출발하면 한 번으로 센다. 밤 12시에 다시 채워진다 */
 const RACE_DAY=5;
 const RACE_GIFT=5; /* 하루 횟수를 다 쓴 뒤 쓰는 덤 기회. 한 번만 준다 */
@@ -23543,20 +23550,23 @@ const raceToday=()=>raceRec.day===raceDay()?Math.max(0,RACE_DAY-raceRec.used):RA
 const raceLeft=()=>raceToday()+raceRec.gift;
 const raceLeftTxt=()=>"오늘 남은 참가 "+raceToday()+"/"+RACE_DAY+"번"+(raceRec.gift?" + 연습 기회 "+raceRec.gift+"번":"");
 const RACE_RENT=[[-1,300000],[8,1000000],[4,2000000],[2,5000000]]; /* 빌리는 차: 차종, 값 */
-const RACE_GRID=[[211.5,1130],[250.5,1144],[289.5,1158],[211.5,1234],[250.5,1248],[289.5,1262],[211.5,1338],[250.5,1352],[289.5,1366],[250.5,1442]]; /* 바닥에 그려진 출발 칸 */
+const RACE_GRID=[[-38.5,36],[.5,50],[39.5,64],[-38.5,140],[.5,154],[39.5,168],[-38.5,244],[.5,258],[39.5,272],[.5,348]]; /* 바닥에 그려진 출발 칸: 가운데 선에서 옆으로, 출발선에서 뒤로 (네모 픽셀) */
 const RACE_RIVALS=[4,2,6,8,7,0,1,3,9]; /* 출발 칸 순서대로 상대 차 */
 let raceGas=null; /* 악셀을 누르고 있는 손가락 */
-let race=null,raceRec={n:0,win:0,best:0,day:0,used:0,gift:RACE_GIFT},_raceImg=null;
-function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={n:n(d.n)|0,win:n(d.win)|0,best:n(d.best),day:n(d.day)|0,used:n(d.used)|0,gift:d.gift===undefined?RACE_GIFT:Math.min(RACE_GIFT,n(d.gift)|0)};race=null;$("wrap").classList.remove("racing");}
+let race=null,raceRec,_raceImg=null;const _raceImgs=[];
+function raceLoad(d){d=d&&typeof d==="object"?d:{};const n=v=>Number.isFinite(+v)?Math.max(0,+v):0;raceRec={m:RACE_MAPS.map((_,i)=>{const o=Array.isArray(d.m)?d.m[i]||{}:i?{}:d;return{n:n(o.n)|0,win:n(o.win)|0,best:n(o.best)};}),day:n(d.day)|0,used:n(d.used)|0,gift:d.gift===undefined?RACE_GIFT:Math.min(RACE_GIFT,n(d.gift)|0)};race=null;$("wrap").classList.remove("racing");}
+raceLoad();
 let RACE_AI=0; /* 시험용 */
-const raceHard=()=>RACE_AI||.835+Math.min(6,raceRec.win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
-const TRK=(()=>{ /* 가운데 선을 월드 좌표로. s=출발선에서 달린 거리, a=방향, r=굽은 정도 */
- const P=RACE_PTS.map(p=>({x:p[0]*RACE_K,y:p[1]*RACE_K})),N=P.length;let s=0;
+const raceHard=()=>RACE_AI||RACE_MAPS[raceMap].hard+Math.min(6,raceRec.m[raceMap].win)*.01; /* 우승할수록 상대가 조금씩 빨라진다 */
+const RACE_TRKS=RACE_PTS.map(pts=>{ /* 가운데 선을 월드 좌표로. s=출발선에서 달린 거리, a=방향, r=굽은 정도 */
+ const P=pts.map(p=>({x:p[0]*RACE_K,y:p[1]*RACE_K})),N=P.length;let s=0;
  P.forEach((p,i)=>{const q=P[(i+1)%N];p.s=s;p.l=Math.hypot(q.x-p.x,q.y-p.y);s+=p.l;});
  P.forEach((p,i)=>{const a=P[(i+N-1)%N],b=P[(i+1)%N];p.a=Math.atan2(b.y-a.y,b.x-a.x);});
  const df=(a,b)=>{let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d;};
  P.forEach((p,i)=>{const a=P[(i+N-2)%N],b=P[(i+2)%N];p.r=df(a.a,b.a)/(a.l+P[(i+N-1)%N].l+p.l+P[(i+1)%N].l);});
- return{P,N,L:s};})();
+ return{P,N,L:s};});
+function raceSetMap(i){const m=RACE_MAPS[i];raceMap=i;TRK=RACE_TRKS[i];RACE_W=m.w*RACE_K;RACE_H=m.h*RACE_K;RACE_LAPS=m.laps;_raceImg=_raceImgs[i]||null;}
+raceSetMap(0);
 function trkAt(s){s=((s%TRK.L)+TRK.L)%TRK.L;const P=TRK.P;let lo=0,hi=TRK.N-1;while(lo<hi){const m=lo+hi+1>>1;if(P[m].s<=s)lo=m;else hi=m-1;}
  const p=P[lo],q=P[(lo+1)%TRK.N],t=(s-p.s)/p.l;return{i:lo,x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,a:angLerp(p.a,q.a,t),r:p.r+(q.r-p.r)*t};}
 function trkFind(x,y,i0){ /* 지금 자리에서 가까운 도로 위치: 지난 자리 둘레만 살펴 옆 도로로 건너뛰지 않는다 */
@@ -23570,20 +23580,22 @@ const raceBars=c=>{const t=raceStat(c);return'<div class="rcStat">'+[["속도",(
 const raceName=c=>c.bugatti||c.leopard?myCarName(c):garageName(c.gm);
 function raceBlock(){return raceLeft()<1?"🏁 오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다":wanted>0?"🚔 수배 중에는 참가할 수 없다":inInterior||inStation?"🏁 건물 밖에서 참가할 수 있다":player.dead||player.jailed||player.prison||ride||devil?"🏁 지금은 참가할 수 없다":"";}
 function openRace(){
- if(race)return;const l=myCars(),no=raceBlock(),bad=c=>c.dead||c.burning;
+ if(race)return;const M=RACE_MAPS[raceMap],rec=raceRec.m[raceMap],l=myCars(),no=raceBlock(),bad=c=>c.dead||c.burning;
  const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+(m===null?carShopPic(2,70,36):carShopPic(m,70,36))+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
  const sp=raceBars;
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 심야 서울 서킷</h2>'+
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 레이싱</h2>'+
+  '<div class="rcMaps">'+RACE_MAPS.map((m,i)=>'<button data-rmap="'+i+'" class="'+(i===raceMap?"on":"")+'" aria-pressed="'+(i===raceMap)+'"><canvas width="132" height="76"></canvas><b>'+m.name+'</b><span><em style="color:'+m.col+'">'+m.diff+'</em> · '+m.laps+'바퀴</span><span>1등 '+wonKo(m.prize[0])+'</span></button>').join("")+'</div>'+
   '<div class="sk" style="line-height:1.7">상대 9대와 <b>'+RACE_LAPS+'바퀴</b>를 돈다. 맨 뒤에서 출발한다.<br>굽은 길에서는 방향을 미리 꺾어라. 벽이나 풀밭에 닿으면 느려진다.'+(isTouch()?"<br><b>악셀</b>을 누르면 전속력, 떼면 느려진다. 방향은 스틱으로 잡는다.":"")+'</div>'+
-  '<div class="raceMoney"><b>1등 '+wonKo(RACE_PRIZE[0])+'</b><span>2등 '+wonKo(RACE_PRIZE[1])+'</span><span>3등 '+wonKo(RACE_PRIZE[2])+'</span><span>4·5등 '+wonKo(RACE_PRIZE[3])+'</span></div>'+
+  '<div class="raceMoney"><b>1등 '+wonKo(M.prize[0])+'</b><span>2등 '+wonKo(M.prize[1])+'</span><span>3등 '+wonKo(M.prize[2])+'</span><span>4·5등 '+wonKo(M.prize[3])+'</span></div>'+
   '<div class="sk"><b>'+raceLeftTxt()+'</b></div>'+
-  '<div class="sk">내 기록: '+(raceRec.n?raceRec.n+"번 참가 · 우승 "+raceRec.win+"번"+(raceRec.best?" · 최고 "+raceTime(raceRec.best):""):"아직 없다")+'</div>'+
+  '<div class="sk">이 맵 기록: '+(rec.n?rec.n+"번 참가 · 우승 "+rec.win+"번"+(rec.best?" · 최고 "+raceTime(rec.best):""):"아직 없다")+'</div>'+
   (no?'<div class="sk" style="color:#ff8fab"><b>'+no+'</b></div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">내 차로 참가 (무료)</div>'+
   (l.length?'<div class="dgrid">'+l.map((c,i)=>cell(c.bought?c.gm:c.leopard?null:2,c,'<button class="dBtn gold" data-rm="'+i+'" '+(no||bad(c)||isRudolph(c)?"disabled":"")+'>🏁 참가</button>',isRudolph(c)?"너무 빨라서 출전할 수 없다":bad(c)?"💥 고쳐야 탈 수 있다":sp(c))).join("")+'</div>':'<div class="sk">내 차가 없다. 아래에서 빌려 탈 수 있다.</div>')+
   '<div class="gradeTitle" style="color:#e2bd78">차 빌리기</div><div class="dgrid">'+RACE_RENT.map(([m,f],i)=>cell(m,null,'<button class="dBtn gold" data-rr="'+i+'" '+(no||player.money<f?"disabled":"")+'>'+wonKo(f)+'</button>',sp({kind:m<0?"sedan":"super",model:m,gm:m}))).join("")+'</div>');
  $("uiClose").onclick=closePanel;const card=$("uiCard");card.querySelectorAll("[data-carm]").forEach(drawCarPic);
  l.forEach((c,i)=>{if(!c.bought&&c.leopard){const cv=card.querySelector('[data-rm="'+i+'"]').parentNode.querySelector("canvas"),g=cv.getContext("2d");g.clearRect(0,0,70,36);const im=WHITE_IMGS.R;if(im)g.drawImage(im,Math.round((70-im.width)/2),Math.round((36-im.height)/2));}});
+ card.querySelectorAll("[data-rmap]").forEach(b=>{const i=+b.dataset.rmap;b.querySelector("canvas").getContext("2d").drawImage(raceMini(i,132,76).c,0,0);b.onclick=()=>{if(i===raceMap)return;const y=card.scrollTop;raceSetMap(i);openRace();card.scrollTop=y;};});
  card.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>raceEnter(l[+b.dataset.rm],0));
  card.querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{const[m,f]=RACE_RENT[+b.dataset.rr];raceEnter(garageCar(m,0,0,0),f);});}
 function raceTime(t){return Math.floor(t/60)+":"+String((t%60).toFixed(2)).padStart(5,"0");}
@@ -23591,11 +23603,11 @@ function raceEnter(src,fee){
  if(raceBlock()||player.money<fee||isRudolph(src))return;
  const go=()=>{if(raceBlock()||player.money<fee)return;player.money-=fee;closePanel();raceStart(src,fee);};
  if(_raceImg&&_raceImg.complete&&_raceImg.naturalWidth)return go();
- const im=_raceImg=new Image();$("uiCard").querySelectorAll("[data-rm],[data-rr]").forEach(b=>{b.disabled=true;});
- im.onload=go;im.onerror=()=>{_raceImg=null;closePanel();toast("경주장을 불러오지 못했다. 잠시 뒤 다시 해 보자");};im.src="assets/race-track-v1.webp";}
+ const mp=raceMap,im=_raceImg=_raceImgs[mp]=new Image();$("uiCard").querySelectorAll("[data-rm],[data-rr],[data-rmap]").forEach(b=>{b.disabled=true;});
+ im.onload=go;im.onerror=()=>{_raceImg=_raceImgs[mp]=null;closePanel();toast("경주장을 불러오지 못했다. 잠시 뒤 다시 해 보자");};im.src="assets/"+RACE_MAPS[mp].img;}
 function raceCar(src,k){
  const c=Object.assign({},src,{parked:false,dead:false,burning:false,dent:0,police:false,braking:false,owned:false,vx:0,vy:0,speed:0,hp:9999,maxhp:9999,_fitScale:0,top:raceStat(src)[0],acc:raceStat(src)[1],grip:raceStat(src)[2]});
- const g=RACE_GRID[k];c.x=g[0]*RACE_K/2;c.y=(g[1]+4)*RACE_K/2+c.h/2;c.angle=-Math.PI/2;
+ const g=RACE_GRID[k],q=trkAt(-(g[1]+4)*RACE_K/2-c.h/2),o=g[0]*RACE_K/2;c.x=q.x-Math.sin(q.a)*o;c.y=q.y+Math.cos(q.a)*o;c.angle=q.a;
  const f=trkFind(c.x,c.y);c.i=f.i;c.d=f.d;c.p=f.s>TRK.L/2?f.s-TRK.L:f.s;c.fin=0;return c;}
 function raceStart(src,fee){
  clickHeld=false;clickGo=null;cancelAim();
@@ -23605,7 +23617,7 @@ function raceStart(src,fee){
   c.top=(c.top*.4+me.top*.45+600*.15)*c.sk*raceHard();return c;}); /* 상대는 내 차에 조금 맞춰 빨라진다 */
  race={src,fee,me,ai,all:[...ai,me],t:-3.6,skid:[],wrong:0,endT:0,done:false,order:[],mouse:false,lap0:0,laps:[],msg:"",msgT:0};
  const td=raceDay();if(raceRec.day!==td){raceRec.day=td;raceRec.used=0;}if(raceRec.used<RACE_DAY)raceRec.used++;else if(raceRec.gift>0)raceRec.gift--;
- raceRec.n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x;cam.y=me.y-120;particles=[];floaters=[];discFit($("rcGas"),"atk",true);raceMini();raceHud();saveGame(false);}
+ raceRec.m[raceMap].n++;$("toast").style.display="none";$("wrap").classList.add("racing");resize();cam.x=me.x+Math.cos(me.angle)*120;cam.y=me.y+Math.sin(me.angle)*120;particles=[];floaters=[];discFit($("rcGas"),"atk",true);race.mini=raceMini(raceMap,192,108);raceHud();saveGame(false);}
 function raceExit(){if(!race)return;race=null;$("wrap").classList.remove("racing");keys.w=keys.a=keys.s=keys.d=false;joy.x=joy.y=0;particles=[];floaters=[];shake=0;resize();cam.x=player.x;cam.y=player.y;updateHUD();saveGame(true);}
 function raceRank(){return[...race.all].sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.p-a.p);}
 function raceInput(){
@@ -23706,19 +23718,20 @@ function raceRender(){
   ctx.fillStyle="#0a0908";for(const[a,b]of[[-4,0],[4,0],[0,-4],[0,4],[4,4],[-4,4]])ctx.fillText(big,VW/2+a,y+b);
   ctx.fillStyle=R.wrong>.7&&R.t>1&&R.msgT<=0?"#ff6b6b":"#f6e3b4";ctx.fillText(big,VW/2,y);
   if(sub){ctx.font="bold 14px Galmuri11,sans-serif";const w=ctx.measureText(sub).width+24;ctx.fillStyle="rgba(12,10,9,.85)";ctx.fillRect(VW/2-w/2,y+22,w,28);ctx.fillStyle="#f7efe0";ctx.fillText(sub,VW/2,y+41);}}}
-function raceMini(){ /* 작은 서킷 지도 바탕 */
- const c=document.createElement("canvas");c.width=192;c.height=108;const x=c.getContext("2d"),P=TRK.P,k=192/RACE_W;x.lineJoin="round";
- for(const[w,col]of[[9,"#0a0908"],[6,"#8a6534"],[3,"#f6e3b4"]]){x.lineWidth=w;x.strokeStyle=col;x.beginPath();P.forEach((p,i)=>x[i?"lineTo":"moveTo"](p.x*k,p.y*k));x.closePath();x.stroke();}
- x.fillStyle="#fff";x.fillRect(P[0].x*k-6,P[0].y*k-1,12,3);race.mini=c;}
+function raceMini(i,w,h){ /* 작은 서킷 지도: 도로가 칸에 꽉 차게. k·x·y=월드 좌표를 지도로 옮기는 값 */
+ const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),P=RACE_TRKS[i].P,xs=P.map(p=>p.x),ys=P.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const k=Math.min((w-18)/(x1-x0),(h-18)/(y1-y0)),x=w/2-(x0+x1)/2*k,y=h/2-(y0+y1)/2*k;g.lineJoin="round";
+ for(const[lw,col]of[[9,"#0a0908"],[6,"#8a6534"],[3,"#f6e3b4"]]){g.lineWidth=lw;g.strokeStyle=col;g.beginPath();P.forEach((p,n)=>g[n?"lineTo":"moveTo"](p.x*k+x,p.y*k+y));g.closePath();g.stroke();}
+ g.translate(P[0].x*k+x,P[0].y*k+y);g.rotate(P[0].a);g.fillStyle="#fff";g.fillRect(-1.5,-6,3,12);return{c,k,x,y};}
 function raceHud(){
  const R=race;if(!R)return;const me=R.me,rk=raceRank(),n=R.rank||rk.indexOf(me)+1,lap=clamp(Math.floor(me.p/TRK.L)+1,1,RACE_LAPS);
  $("rcPos").innerHTML="<b>"+n+"</b>/"+R.all.length+"등";$("rcLap").innerHTML="<b>"+lap+"</b>/"+RACE_LAPS+"바퀴";
  $("rcTime").textContent=raceTime(Math.max(0,me.fin||R.t));$("rcSpd").textContent=Math.round(me.speed*.5)+" km/h";
- const x=$("rcMap").getContext("2d"),k=192/RACE_W;x.clearRect(0,0,192,108);x.drawImage(R.mini,0,0);
- for(const c of[...R.ai,me]){const s=c.me?9:6;x.fillStyle="#0a0908";x.fillRect(c.x*k-s/2-1,c.y*k-s/2-1,s+2,s+2);x.fillStyle=c.me?"#4ade80":c.color||"#fff";x.fillRect(c.x*k-s/2,c.y*k-s/2,s,s);}}
+ const x=$("rcMap").getContext("2d"),m=R.mini;x.clearRect(0,0,192,108);x.drawImage(m.c,0,0);
+ for(const c of[...R.ai,me]){const s=c.me?9:6,mx=c.x*m.k+m.x-s/2,my=c.y*m.k+m.y-s/2;x.fillStyle="#0a0908";x.fillRect(mx-1,my-1,s+2,s+2);x.fillStyle=c.me?"#4ade80":c.color||"#fff";x.fillRect(mx,my,s,s);}}
 function raceResult(){
- const R=race,me=R.me;R.done=true;const pz=RACE_PRIZE[R.rank-1]||0,rec=!raceRec.best||me.fin<raceRec.best;
- if(rec)raceRec.best=me.fin;if(R.rank===1)raceRec.win++;if(pz){player.money+=pz;sCoin();gainExp([80,50,35,20,20][R.rank-1]);}
+ const R=race,me=R.me;R.done=true;const mr=raceRec.m[raceMap],pz=RACE_MAPS[raceMap].prize[R.rank-1]||0,rec=!mr.best||me.fin<mr.best;
+ if(rec)mr.best=me.fin;if(R.rank===1)mr.win++;if(pz){player.money+=pz;sCoin();gainExp([80,50,35,20,20][R.rank-1]);}
  const rows=raceRank().map((c,i)=>{const t=c.fin||R.t+(TRK.L*RACE_LAPS-c.p)/(c.top*.8);return'<div class="rcRow'+(c.me?" on":"")+'"><b>'+(i+1)+'</b><span>'+raceName(c)+(c.me?" (나)":"")+'</span><i>'+raceTime(t)+'</i></div>';}).join("");
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 '+(R.rank===1?"우승!":R.rank+"등으로 들어왔다")+'</h2>'+
   '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b><span>'+raceTime(me.fin)+(rec?" · 내 최고 기록!":"")+'</span><span>'+(raceLeft()?raceLeftTxt():"오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다")+'</span></div>'+rows+
