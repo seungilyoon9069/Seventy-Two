@@ -4360,8 +4360,9 @@ function demonHiHtml(no,style,extra,lazy){
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
 const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v9.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v7.png"},
  satan:{src:"assets/satan-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:2,front:"assets/satan-front-v2.png"},
- mammon:{src:"assets/mammon-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:3,front:"assets/mammon-front-v2.png"}};
-["beelzebub","leviathan","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
+ mammon:{src:"assets/mammon-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:3,front:"assets/mammon-front-v2.png"},
+ leviathan:{src:"assets/leviathan-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:11,flame:4,front:"assets/leviathan-front-v2.png"}};
+["beelzebub","belphegor","mephisto"].forEach(k=>GREAT_ART[k]={src:"assets/"+k+"-dirs-v1.png",cw:122,ch:122,blocks:61,front:"assets/"+k+"-front-v1.png"});
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
 for(let i=1;i<=72;i++)if(!DM_OLD.includes(i))GREAT_ART[i]={src:"assets/dm-"+i+"-v1.png",cw:122,ch:122,blocks:61};
@@ -4577,6 +4578,60 @@ function greatSprite(d,blocksH,dirs){
 const FIRE_PAL={lucifer:["#f3d4ff","#cf8bff","#9d3df2","#6a1fd0","#3f1289","#1f0a45"],satan:["#fff2a6","#ffc53d","#ff8a1f","#f0480f","#b01c0e","#5e0b0e"],mammon:["#fffbd0","#ffe873","#ffcb2e","#e79a12","#a86408","#5f3606"]};
 /* 마몬이 걸으면 코트에서 금화가 흘러 바닥에 통통 튀고, 지나온 길에 남아 반짝이다 사라진다.
    좌표가 세계 기준이라 마몬이 지나가도 금화는 제자리에 남는다. 저장되지 않게 WeakMap에 둔다 */
+/* 레비아탄: 발밑에 물이 고여 파문이 퍼지고, 뒤로 물결이 출렁이며 물방울이 떠올라 톡 터진다. 싸울 때는 파도가 솟는다 */
+const BUB_PIX=[[".bb.","bwcb","bccb",".bb."],["..bb..",".bccb.","bwwccb","bwcccb",".bccs.","..bb.."],["..bbb..",".bcccb.","bwwcccb","bwccccb","bccccsb",".bcssb.","..bbb.."]];
+const BUB_COL={b:"#2f86d6",w:"#ffffff",c:"#a9e4ff",s:"#6fc3f5"};
+function drawSeaFoot(c,x,y,span,front,boost){
+ const t=Math.floor(timeNow*14)/14,u=BLOCK*.8,a0=c.globalAlpha;
+ if(!front){
+  c.globalAlpha=a0*.34;pxEllipse(c,x,y+3,span*1.12,span*.25,"#0f4f9e",3);
+  c.globalAlpha=a0*.4;pxEllipse(c,x,y+3,span*.86,span*.18,"#2f8fe0",3);
+  for(let i=0;i<3;i++){const p=(t*.45+i/3)%1,R=span*(.45+p*.95),n=Math.round(R*.75); /* 퍼지는 파문 */
+   c.globalAlpha=a0*(1-p)*.75;for(let k=0;k<n;k++){const a=k/n*Math.PI*2;if(hash2(k,i+5)<.25)continue;px(c,x+Math.cos(a)*R,y+3+Math.sin(a)*R*.23,u*1.4,u,"#c9f1ff");}}
+  c.globalAlpha=a0;
+  const n=Math.round(span/u),hs=boost>1.3?34:13; /* 뒤쪽 물결: 진한 밑, 밝은 허리, 흰 물마루 */
+  for(let i=-n;i<=n;i++){const q=i/n,e=Math.sqrt(Math.max(0,1-q*q)),w=Math.pow(Math.sin(i*.23-t*4.5)*.5+.5,1.6)*.75+(Math.sin(i*.51+t*3.1)*.5+.5)*.25;
+   const m=Math.round((3+hs*w)*e*boost/u);if(m<2)continue;const X=x+i*u,Y=y+2-Math.round(e*4/u)*u;
+   c.globalAlpha=a0*.82;px(c,X,Y-m*u,u+.4,m*u,"#1c62b8");const k=Math.max(1,Math.round(m*.45));px(c,X,Y-m*u,u+.4,k*u,"#3fa4ea");
+   c.globalAlpha=a0;px(c,X,Y-m*u,u+.4,u,w>.55?"#ffffff":"#a9e4ff");}
+ }
+ const N=front?6:7,H=front?34:58;
+ for(let i=0;i<N;i++){const v=t*(.32+hash2(i,front?21:11)*.3)*(boost>1.3?1.8:1)+hash2(i,13),p=v%1,s=Math.floor(v)*11+i+(front?500:0);
+  const side=hash2(s,29)*2-1,ex=x+(Math.abs(side)<.35&&front?side*2.6:side)*span*1.02+Math.sin(p*9+i)*3,ey=y+(front?4:-3)-p*H*boost;
+  if(p>.93){c.globalAlpha=a0*.9;for(const[dx,dy]of[[-4,0],[4,0],[0,-4],[0,4]])px(c,ex+dx,ey-4+dy,u,u,"#e6faff");continue;}
+  const m=BUB_PIX[p<.18?0:Math.min(2,Math.floor(hash2(s,37)*3))],g=BLOCK*.5,X=Math.round((ex-m.length*g/2)/g)*g,Y=Math.round((ey-m.length*g)/g)*g;
+  for(let j=0;j<m.length;j++)for(let k=0;k<m[j].length;k++){const h=m[j][k];if(h===".")continue;c.globalAlpha=a0*(h==="w"?1:h==="c"?.5:.85);c.fillStyle=BUB_COL[h];c.fillRect(X+k*g,Y+j*g,g+.05,g+.05);}}
+ c.globalAlpha=a0;}
+/* 레비아탄의 물살: 지나간 자리에서 작은 해일이 솟았다 가라앉고 양옆으로 갈라진다. 좌표는 세계 기준 */
+const _seaWake=new WeakMap(),SEA_LIFE=.95;
+function seaWakeStep(x,y,ent,moving,run){
+ if(!ent||(!x&&!y))return null; /* 메뉴 속 초상 */
+ let T=_seaWake.get(ent);if(!T)_seaWake.set(ent,T={x,y,d:0,n:0,L:[]});
+ const mv=Math.hypot(x-T.x,y-T.y);
+ if(mv>140){T.L.length=0;T.d=0;}
+ else if(moving&&run&&mv>0){const ux=(x-T.x)/mv,uy=(y-T.y)/mv;T.d+=mv;
+  while(T.d>9){T.d-=9;T.L.push({t:timeNow,x:x-ux*(20+T.d),y:y+2-uy*(9+T.d),ux,uy,s:T.n++});}
+  if(T.L.length>30)T.L.splice(0,T.L.length-30);}
+ T.x=x;T.y=y;T.L=T.L.filter(o=>timeNow>=o.t&&timeNow-o.t<SEA_LIFE);return T.L;}
+function drawSeaWake(c,L){
+ const u=BLOCK*.8,a0=c.globalAlpha,S=[];
+ for(const o of L){const p=(timeNow-o.t)/SEA_LIFE;
+  c.globalAlpha=a0*.3*(1-p);pxEllipse(c,o.x,o.y+2,17+p*16,6+p*5,"#2f8fe0",3);
+  if(Math.abs(o.uy)>.8){if(o.s%2===0)S.push({x:o.x,y:o.y,p,uy:o.uy,s:o.s,wide:1});continue;} /* 위아래: 넓게 휜 물결 한 줄 */
+  for(const k of[-1,0,1]){const w=6+p*20;S.push({x:o.x-o.uy*k*w,y:o.y+o.ux*k*w*.5,p,k,s:o.s});}}
+ S.sort((a,b)=>a.y-b.y);
+ for(const o of S){
+  if(o.wide){const n=Math.round((13+o.p*24)/u),e=Math.max(0,Math.sin(Math.min(1,o.p*1.1+.1)*Math.PI));
+   for(let i=-n;i<=n;i++){const q=Math.abs(i/n),m=Math.max(1,Math.round((4+13*e*(.45+.55*q))*(1-q**5)*(.85+.15*Math.sin(i*.9+o.s))/u)),X=o.x+i*u,Y=o.y+2-Math.round(q*q*9*o.uy/u)*u;
+    c.globalAlpha=a0*(1-o.p)*.5;px(c,X,Y-m*u,u+.4,m*u,"#1c62b8");c.globalAlpha=a0*(1-o.p)*.8;if(m>2)px(c,X,Y-m*u,u+.4,Math.round(m*.5)*u,"#3fa4ea");
+    c.globalAlpha=a0*(1-o.p*.75);if(q>.3||(i+o.s)%4)px(c,X,Y-m*u,u+.4,u,q>.45?"#ffffff":"#a9e4ff");}
+   continue;}
+  const e=Math.sin(Math.min(1,o.p*1.15+.08)*Math.PI),h=(o.k?17:11)*Math.max(0,e)*(.75+hash2(o.s,o.k+7)*.5);
+  for(let i=-4;i<=4;i++){const m=Math.round(h*(1-i*i/22)/u);if(m<1)continue;const X=o.x+i*u,Y=o.y+2;
+   c.globalAlpha=a0*(.8-o.p*.45);px(c,X,Y-m*u,u+.4,m*u,"#1c62b8");if(m>2)px(c,X,Y-m*u,u+.4,Math.round(m*.5)*u,"#3fa4ea");
+   c.globalAlpha=a0*(1-o.p*.6);px(c,X,Y-m*u,u+.4,u,(i+o.s)%3?"#ffffff":"#a9e4ff");}
+  if(o.k&&o.p<.5&&hash2(o.s,o.k+19)<.5){c.globalAlpha=a0*(1-o.p);px(c,o.x+o.k*o.p*10,o.y-h-4-Math.sin(o.p*2*Math.PI)*8,u,u,"#e6faff");}}
+ c.globalAlpha=a0;}
 /* 동전 도트: 정면·비스듬·옆날·바닥에 누운 모습 (D 테두리, Y 금, L 빛, S 새김) */
 const COIN_PIX=[["..DDDD..",".DLLYYD.","DLYSSYYD","DLYSYYYD","DYYYSYYD","DYYSSYSD",".DYYYSD.","..DDDD.."],
  ["..DD..",".DLYD.","DLYSYD","DLSYYD","DYYSYD","DYSYSD",".DYSD.","..DD.."],[".D.","DLD","DLD","DYD","DYD","DYD","DSD",".D."],
@@ -4649,6 +4704,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const isLuc=dirArt(d); /* 8방향 그림을 쓰는 위대한 악마 */
  const moving=isLuc?(ent&&ent._moving===true):spd>26;
  const atkT=ent?Math.max(ent.castT||0,ent.attackT||0):0;
+ const fsea=d.key==="leviathan"&&!!d.greater,glide=fsea&&moving&&atkT<=0; /* 물 위를 미끄러진다 */
  let frame,lucOct=2;
  if(isLuc){
    /* 8방향: 각도가 경계를 확실히 넘을 때만 방향을 바꿔 대각선에서 떨지 않는다 */
@@ -4662,7 +4718,7 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
    lucOct=oct;
    if(atkT>0){const pr=clamp(1-atkT/0.45,0,0.999);
      frame=spr.get("atk",oct,Math.floor(pr*4));}
-   else if(moving){const ph=((walk||0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+   else if(moving&&!glide){const ph=((walk||0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
      frame=spr.get("walk",oct,Math.floor(ph/(Math.PI*2)*16)%16);}
    else frame=spr.get("idle",oct,Math.floor(timeNow*1.8)%4);
  }else if(atkT>0){const pr=clamp(1-atkT/0.45,0,0.999);frame=spr.atkFrames[Math.floor(pr*4)];}
@@ -4693,14 +4749,17 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
  const flip=!isLuc&&face!==undefined&&Math.cos(face)<-0.35;
  /* 이동 방향으로 몸이 기운다 (위쪽 행일수록 더). 루시퍼는 방향 프레임이 이미 기울어 있다 */
  const vx=ent&&ent._dvx!==undefined?ent._dvx:0;
- const lean=isLuc?0:clamp(Math.round(vx/70),-2,2)*(flip?-1:1);
+ const lean=glide?Math.round(Math.cos(face===undefined?Math.PI/2:face)*7):isLuc?0:clamp(Math.round(vx/70),-2,2)*(flip?-1:1);
  const lunge=atkT>0?Math.sin(clamp(1-atkT/0.45,0,1)*Math.PI)*(isLuc?7:10):0;
  const lx=face!==undefined?Math.cos(face)*lunge:0,ly=face!==undefined?Math.sin(face)*lunge*0.5:0;
  const swayX=isLuc?0:(moving?Math.sin(walk||0)*BLOCK*0.7:Math.sin(timeNow*1.9)*BLOCK*0.4);
  const fire=d.greater&&FIRE_PAL[d.key],fside=lucOct%4===0,fxo=fside?(lucOct?13:-13):0,fgold=d.key==="mammon",fbst=(atkT>0?1.45:moving?1.12:1)*(fgold?.72:1);
+ const wake=fsea&&c===ctx?seaWakeStep(x,y,ent,moving,c.globalAlpha>.9):null,wakeFront=moving&&face!==undefined&&Math.sin(face)<-.3; /* 위로 갈 땐 물살이 몸 앞쪽에 보인다 */
+ if(wake&&!wakeFront)drawSeaWake(c,wake);
+ if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,false,fbst);
  if(fire)drawDemonFire(c,x+lx+fxo,y+ly,fside?40:46,false,fbst,fire);
  c.save();
- c.translate(snapB(x+lx+swayX),snapB(y+ly+bobB*BLOCK));
+ c.translate(snapB(x+lx+swayX),snapB(y+ly+bobB*BLOCK-(glide?3.5+Math.sin(timeNow*3.2)*1.8:0)));
  if(flip)c.scale(-1,1);
  /* 네모 픽셀 그대로. 화면 1픽셀보다 점이 작아지는 저해상도 화면에서만 부드럽게 줄인다 */
  c.imageSmoothingEnabled=hi>1&&B*ZOOM*DPR<1;if(c.imageSmoothingEnabled)c.imageSmoothingQuality="high";
@@ -4710,8 +4769,10 @@ function drawDemonImg(c,x,y,d,delta,face,walk,ent){
    for(let ry=0;ry<spr.h;ry+=strip){
      const hh=Math.min(strip,spr.h-ry),v=ry/spr.h;
      c.drawImage(frame,0,ry,spr.w,hh,
-       offX+Math.round(lean*(1-v))*BLOCK,top+ry*BLOCK,drawW,hh*BLOCK);}}
+       offX+Math.round(lean*(1-v))*B,top+ry*B,drawW,hh*B);}}
  c.restore();
+ if(fsea)drawSeaFoot(c,x+lx+fxo,y+ly,fside?40:44,true,fbst);
+ if(wake&&wakeFront)drawSeaWake(c,wake);
  if(fgold)drawCoinHop(c,x+lx+fxo,y+ly,atkT>0?1.6:1);else if(fire)drawDemonFire(c,x+lx+fxo,y+ly,fside?37:43,true,fbst,fire);
  if(d.key==="belphegor"&&atkT<=0){ /* 졸음: Z가 머리 위로 떠오른다 */
    const Z=["###","..#",".#.","#..","###"];
@@ -22930,7 +22991,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p64";
+const BUILD="20261227-p65";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
