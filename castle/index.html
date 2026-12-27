@@ -119,8 +119,7 @@ button{font-family:inherit;cursor:pointer}
 #wrap.doorbell-on #prompt{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(pointer:coarse){#wrap.doorbell-on #toast{bottom:calc(404px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#wrap.doorbell-on #prompt{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 @media(pointer:coarse) and (max-height:520px){#wrap.doorbell-on #toast{bottom:calc(308px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
-#vaultDial{display:none;position:absolute;left:50%;bottom:310px;width:240px;height:76px;transform:translateX(-50%);z-index:9;pointer-events:none;image-rendering:pixelated}
-@media(pointer:coarse){#vaultDial{bottom:max(36%,120px)}}
+#vaultDial{display:none;position:absolute;left:50%;top:46%;width:256px;height:300px;transform:translate(-50%,-50%);z-index:26;touch-action:none;cursor:grab;image-rendering:pixelated}
 #prompt{position:absolute;left:50%;bottom:238px;transform:translateX(-50%);z-index:9;display:none;background:#e2bd78;color:#111;border:3px solid #000;padding:8px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.5);white-space:nowrap;font-family:inherit;cursor:pointer}
 @keyframes promptPulse{from{box-shadow:0 0 0 3px #fff,5px 5px 0 rgba(0,0,0,.5)}to{box-shadow:0 0 0 5px #fff,0 0 16px rgba(226,189,120,.55),5px 5px 0 rgba(0,0,0,.5)}}
 @keyframes actPulse{from{box-shadow:0 0 0 4px #fff,0 0 9px rgba(226,189,120,.5)}to{box-shadow:0 0 0 6px #fff,0 0 18px rgba(226,189,120,.65)}}
@@ -1019,6 +1018,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #newBuild{background:linear-gradient(#f3dfae,#cfa55f);border:1px solid #fff3cf;box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--g3)}
 #bossBar{color:var(--g1)}#bossBack{border:1px solid var(--g2);box-shadow:0 0 0 2px var(--ink);background:#100a09}#bossFill{background:linear-gradient(#d9606c,#9c2438 55%,#611222)}
 @media(max-width:760px){#bossBar{top:calc(var(--ob,206px) + 8px)}}
+#bossBar.vt{z-index:26;width:min(300px,56vw)}@media(max-height:520px){#bossBar.vt{left:57%!important;width:34vw}}@media(min-width:761px){#bossBar.vt{top:118px}}@media(max-width:760px){#bossBar.vt{top:calc(var(--ob,206px) + 74px);left:50%;transform:translateX(-50%)}}
 /* 메뉴: 아이콘 격자 */
 #wrap.playing #topBtns{border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;padding:0 2px 2px;gap:2px 5px;grid-template-columns:repeat(4,minmax(0,1fr));scrollbar-width:thin;scrollbar-color:var(--g3) transparent;top:calc(var(--ib,130px) + 42px)!important;right:calc(7px + env(safe-area-inset-right,0px));width:276px;max-height:calc(100dvh - var(--ib,130px) - 50px - env(safe-area-inset-bottom,0px))}
 #topBtns::before{content:"메뉴";grid-column:1/-1;text-align:center;color:var(--g1);font-size:13px;line-height:24px;height:26px;margin-bottom:4px;background:linear-gradient(90deg,transparent 22%,rgba(210,171,104,.6) 50%,transparent 78%) 0 100%/100% 1px no-repeat}
@@ -1038,6 +1038,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .tbtn .ski,.skillSlot .ski{position:absolute;left:50%;top:calc(50% - var(--up,8px));transform:translate(-50%,-50%)}
 .skNm{position:absolute;left:50%;bottom:var(--nb,-3px);transform:translateX(-50%);width:max-content;font-size:10px;line-height:11px;font-style:normal;font-weight:normal;letter-spacing:-.4px;text-align:center;color:#fff6e2;white-space:nowrap;z-index:2;text-shadow:1px 0 0 #0a0908,-1px 0 0 #0a0908,0 1px 0 #0a0908,0 -1px 0 #0a0908,1px 1px 0 #0a0908,-1px -1px 0 #0a0908,1px -1px 0 #0a0908,-1px 1px 0 #0a0908,2px 0 0 #0a0908,-2px 0 0 #0a0908,0 2px 1px #0a0908;pointer-events:none}
 .tbtn .skName{position:static;padding:0}
+#btnKo.cooling .skCd{display:flex}
 .tbtn .skCd,.skillSlot .skCd{position:absolute;inset:3px;display:none;align-items:center;justify-content:center;padding:0 0 12px;border-radius:50%;background:rgba(6,5,5,.66);color:var(--g1);font-size:18px;font-weight:normal;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;z-index:1}
 .skillSlot.cooling .skCd{display:flex}.skillSlot.cooling{opacity:1!important}.skillSlot .cdFill,.skillSlot .slotDesc,.skillSlot br{display:none!important}
 #btnForm.ready,#btnForm.on,.skillSlot.formSlot.ready,.skillSlot.formSlot.on{border-radius:50%;box-shadow:0 0 12px 3px rgba(246,227,180,.75)!important;animation:none}
@@ -1047,12 +1048,13 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .hs{border:4px solid transparent!important;border-image:var(--luxp) 4!important;border-radius:0!important;background:var(--lac) padding-box!important;box-shadow:none!important}
 .hs em{border-radius:0;color:var(--g1);font-weight:normal}.hs u{right:0;bottom:-1px;color:var(--g1)}.hsPlus{color:var(--g3)}.hsKey{color:var(--sub);left:0;top:-2px;font-weight:normal}.itPic{width:28px;height:28px}
 .hs.empty{opacity:.8}.hs.low{animation:luxGlow .5s ease-in-out infinite alternate}
-.skA{background-image:url(assets/atk-icons-v1.png);background-size:calc(var(--z)*2) var(--z)}#btnKick{display:none}#btns.hasFoot #btnKick{display:block}
+.skA{background-image:url(assets/atk-icons-v2.png);background-size:calc(var(--z)*3) var(--z)}#btnKick{display:none}#btns.hasFoot #btnKick{display:block}
 @media(pointer:coarse){#btns{width:220px;height:210px}
  #btnAtk{right:0;bottom:0;width:72px;height:72px;--up:9px;--nb:6px}#btnAtk .ski{--z:45px}#btnAtk .skNm{font-size:12px}
  #btnAct{right:78px;bottom:0;width:54px;height:54px;--nb:3px}#btnDash{right:139px;bottom:-1px;width:48px;height:48px;--nb:2px}
  #btnKick{right:76px;bottom:0;width:62px;height:62px;--up:8px;--nb:4px}#btnKick .ski{--z:38px!important}#btnKick .skNm{font-size:12px}
  #btns.hasFoot #btnAct{right:139px;width:50px;height:50px}#btns.hasFoot #btnDash{right:168px;bottom:52px}
+ #btnKo{right:168px;bottom:52px;width:48px;height:48px;--nb:2px}#btns.hasFoot #btnKo{bottom:104px}
  #btnForm{right:0;bottom:81px;width:56px;height:56px;--nb:3px}#btnForm .ski{--z:34px}
  #btnSkill{right:57px;bottom:64px;width:52px;height:52px}#btnSkill2{right:114px;bottom:57px;width:52px;height:52px}
  #btnSkill3{right:57px;bottom:128px;width:52px;height:52px}#btnSkill4{right:112px;bottom:120px;width:52px;height:52px}#btnSkill5{right:0;bottom:146px;width:52px;height:52px}
@@ -1176,20 +1178,21 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 </div>
 <div id="demonTag" class="panel"></div>
 <div id="skillBar">
-  <div id="keyHint"><b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · <b>스킬</b> Q W E R · <b>악마 현현</b> T · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I</div>
+  <div id="keyHint"><b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · <b>기절</b> V · <b>스킬</b> Q W E R · <b>악마 현현</b> T · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I</div>
   <button type="button" class="skillSlot" id="slot1" aria-label="악마 스킬 1 발사 (Q)"><span class="key">Q</span><b>악마 스킬 1</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot" id="slot2" aria-label="악마 스킬 2 발사 (W)"><span class="key">W</span><b>악마 스킬 2</b><br><span class="slotDesc">계약 악마 없음 — 악마가 찾아온다</span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot greaterSlot" id="slot3" aria-label="루시퍼 스킬 3 발사 (E)"><span class="key">E</span><b>스킬 3</b><br><span class="slotDesc"></span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot greaterSlot" id="slot4" aria-label="루시퍼 스킬 4 발사 (R)"><span class="key">R</span><b>스킬 4</b><br><span class="slotDesc"></span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot formSlot" id="slotForm" aria-label="악마 현현 변신 (T)"><span class="key">T</span><b>악마 현현</b><br><span class="slotDesc">마기를 가득 채우면 본체로 변신</span><i class="cdFill"></i><span class="skCd"></span></button>
   <button type="button" class="skillSlot uniqueSlot" id="slot5" style="display:none" aria-label="고유 스킬 발사 (Y)"><span class="key">Y</span><b>고유 스킬</b><br><span class="slotDesc"></span><i class="cdFill"></i><span class="skCd"></span></button>
+  <button type="button" class="skillSlot" id="slotKo" aria-label="조용히 기절시키기 (V)"><span class="key">V</span><i class="ski skA" style="--k:2"></i><em class="skNm">기절</em><span class="skCd"></span></button>
   <button type="button" class="hs hsPc" id="hsPc0"><span class="hsIn"></span><span class="hsKey">1</span></button>
   <button type="button" class="hs hsPc" id="hsPc1"><span class="hsIn"></span><span class="hsKey">2</span></button>
   <button type="button" class="hs hsPc" id="hsPc2"><span class="hsIn"></span><span class="hsKey">3</span></button>
   <button type="button" class="hs hsPc" id="hsPc3"><span class="hsIn"></span><span class="hsKey">4</span></button>
   <button type="button" class="hs hsPc" id="hsPc4"><span class="hsIn"></span><span class="hsKey">5</span></button>
 </div>
-<button id="prompt" type="button" aria-label="상호작용"></button><canvas id="vaultDial" width="240" height="76" aria-hidden="true"></canvas>
+<button id="prompt" type="button" aria-label="상호작용"></button><canvas id="vaultDial" width="128" height="150" aria-label="금고 다이얼"></canvas>
 <div id="toast" class="panel"></div>
 <div id="doorBell" role="alertdialog" aria-label="현관문 초인종">
   <div id="doorBellTitle">🔔 딩동! 현관문 초인종</div>
@@ -1221,6 +1224,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <button class="tbtn" id="btnSkill"><span class="skName">스킬1</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnAtk"><i class="ski skA" style="--k:0"></i><em class="skNm">주먹</em></button>
     <button class="tbtn" id="btnKick"><i class="ski skA" style="--k:1"></i><em class="skNm">발</em></button>
+    <button class="tbtn" id="btnKo" aria-label="조용히 기절시키기"><i class="ski skA" style="--k:2"></i><em class="skNm">기절</em><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill2"><span class="skName">스킬2</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill3"><span class="skName">스킬3</span><span class="skCd"></span></button>
     <button class="tbtn" id="btnSkill4"><span class="skName">스킬4</span><span class="skCd"></span></button>
@@ -1267,7 +1271,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="btnChangelogTitle" style="background:#2a2119;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px;min-height:48px">📝 변경 내역</button><button id="installBtn" style="background:#2a2119;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px">📱 홈 화면에 추가하기</button></div>
   <div id="installNote" style="font-size:12px;color:#cbbda3;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
-    <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>주먹</b> J · 클릭 · 주먹 버튼 (3연타 콤보) &nbsp; <b>발</b> A · 휠 클릭 · 발 버튼 (한강희)<br>
+    <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>주먹</b> J · 클릭 · 주먹 버튼 (3연타 콤보) &nbsp; <b>조용히 기절</b> V · 기절 버튼 (20초) &nbsp; <b>발</b> A · 휠 클릭 · 발 버튼 (한강희)<br>
     <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 정신지배 · E 은신 · R 검은 불꽃 난사 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 3명까지)<br>
     <b>⚖ 악업·선행</b> — 죽이거나 부수면 <b>악업</b>, 사람들을 도우면 <b>선행</b>이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온다. 메뉴 <b>⚖ 악업·선행</b>에서 종류를 볼 수 있다.<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
@@ -1317,7 +1321,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>🎯 스킬 범위</b> — 보이는 동그라미가 곧 실제 맞는 범위다 (차도 중심이 원 안에 있을 때만 맞는다). 피해는 중심이 가장 세고 가장자리는 45%로 줄어들어, 왕급이라도 범위 전체가 한 번에 죽지는 않는다.<br>
     <b>💼 알바·직업</b> — 메뉴의 <b>알바·직업</b> 버튼에서 카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관 일을 볼 수 있다. 각 근무지(카페/편의점/약국/음식점 카운터, 오피스 로비, 병원 안내데스크, 경찰서 민원실, 광화문 소방서)에 들어가 근무를 시작하면 주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·타이밍 같은 장소별 업무 8개를 하고, 시급+팁+보너스를 받는다. 직업마다 숙련도·직급·시급이 따로 오르고, 근무하면 피로도가 쌓인다 (자거나 샤워하면 풀린다).<br>
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
-    <b>🏦 은행</b> — 광화문·강남·잠실의 <b>한강은행</b>에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자 0.2%가 붙는다. 지점장에게 레벨에 맞는 대출을 받고, 금고를 털 수도 있다. 다이얼을 맞추고 달아나야 돈이 된다(수배 5단계).<br>
+    <b>🏦 은행</b> — 광화문·강남·잠실의 <b>한강은행</b>에서 돈을 맡기고 찾는다. 맡긴 돈은 뺏기지 않고 10분마다 이자 0.2%가 붙는다. 지점장에게 레벨에 맞는 대출을 받고, 금고를 털 수도 있다. 안쪽 사람을 모두 제압하고 다이얼을 돌리거나, 바로 부순다. 달아나야 돈이 된다.<br>
     <b>📈 주식</b> — 메뉴의 <b>주식</b> 버튼에서 실제 증권 앱처럼 거래한다. 가상 회사 100곳의 캔들차트(분봉·일봉)와 거래량, 호가창, 시가총액·거래대금·등락률을 보고 시장가/지정가로 주문한다. 수수료·거래세, 미체결 주문과 취소, 보유 손익·평가금액·체결내역, 종목 뉴스·공시, 업종별 움직임, 상한가·하한가(±30%)까지 있다. 뉴스·사건·화재·악마 계약 소문이 가격에 영향을 주고, 계약한 악마가 있으면 가끔 다음 급등·급락을 미리 알려준다. 보유 현황과 손익은 저장된다.<br>
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 F로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
@@ -6869,6 +6873,7 @@ function drawCitizenLife(c){
  if(nameKnown(c))drawNameTag(c,c.y-(seated?92:104)-(weather==="rain"&&c.umbrella?14:0));
 }
 function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
+ if(koOn(e)&&!e._koD){e._koD=true;try{koPose(e,()=>drawHuman(e,x,y,Math.PI/2,0,false,0,0));}finally{e._koD=false;}return;}
  const set=NPC_SHEETS[e.soldier&&/^pol/.test(e.sprite)?(e.soldierSF?"army-sf":"army-maj"):e.swat&&/^pol[01]$/.test(e.sprite)?"pol"+(+e.sprite[3]+2):e.sprite||"cit0"]; /* 일반 특공대원은 검은 제복, 특공대장만 전용 그림 */
  const h=HUMAN_H; /* 시민·경찰·계약자 전부 루시퍼·플레이어와 같은 키·비율 */
  drawSheet(e,set,x,y,face,walk,moving,attackT,hurt,h,
@@ -9643,7 +9648,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);tickBank(dt);tickCrooks(dt);tickMyCars(dt);
+ tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);tickBank(dt);koTick(dt);tickCrooks(dt);tickMyCars(dt);
  story.jh=Math.max(0,(story.jh||0)-dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
@@ -10403,7 +10408,8 @@ const NOTICE={id:"1227g",title:MY_GAME?"레미엘과 한강희":"천사 레미�
  ...(MY_GAME?[["👤 한강희","옷장의 <b>캐릭터 바꾸기</b>와 시작 화면에서 바로 고를 수 있다."]]:[]),
  ["⚔ 한강파 대 흑조파","두 조직이 거리에서 몇 분마다 맞붙는다. 구경해도 되고, 한쪽을 도와 이기면 <b>사례금</b>을 받는다. 이긴 쪽이 구역을 가져간다."],
  ["🔪 위험해진 거리","강도가 늘었고 둘이 함께 다니기도 한다. 연쇄 살인마도 더 자주 나타난다. 등 뒤를 조심하자."],
- ["🔐 어려워진 금고 털기","바늘이 금색 칸을 지날 때 눌러 자물쇠 6개를 풀어야 한다. 특공대가 계속 들어오고, 은행에서 160m 달아나야 돈이 내 것이 된다. 대신 돈이 늘었다."],
+ ["🤫 조용히 기절시키기","새 기절 버튼(PC는 V)으로 죽이지 않고 20초 동안 재운다. 가까이서 본 사람이 없으면 아무도 내가 한 줄 모른다."],
+ ["🔐 금고 털기 두 가지 방법","안쪽 사람을 모두 제압하면 다이얼을 돌려 열 수 있다. 바로 부술 수도 있지만 금고가 단단하고 돈은 60%만 얻는다. 보안요원도 네 명으로 늘었다. 은행에서 160m 달아나야 돈이 내 것이 된다."],
  ["🏦 새 악당 둘","<b>은행 강도단</b> 셋이 돈을 들고 달아나고, <b>방화범</b>은 건물에 몰래 불을 지른다. 잡으면 한 명에 300만원을 받는다."],
  ["🔥 루시퍼와 사탄의 불","<b>루시퍼</b>의 검은 불은 30초 동안 비로도 물로도 꺼지지 않고 1초마다 체력을 0.5%씩 깎는다. <b>사탄</b>의 지옥불은 땅과 사람, 옆 건물로 빠르게 번진다."],
  ["👊 주먹과 발","공격 버튼이 주먹으로 바뀌었다. 한강희는 <b>발</b> 버튼이 따로 있어 발차기와 섞어 쓴다."],
@@ -10454,34 +10460,70 @@ function bankSettle(){
 function tickBank(dt){
  if(bank.dep>0||bank.loan>0){bank.t+=dt;if(bank.t>=BANK_TICK){bank.t=0;bankSettle();}}else bank.t=0;
  bank.shut=Math.max(0,bank.shut-dt);
- bagTick();vaultUi();
- if(!heist)return;
+ bagTick();bankPeople(dt);vaultUi(dt);
+ const q=heist;if(!q)return;
  if(!inInterior||inInterior.kind!=="bank"||player.dead||player.jailed){heist=null;return;}
- const V=heistSpot(),q=heist;
- if(Math.hypot(player.x-V.x,player.y-V.y)>62){heist=null;toast("🔐 금고에서 떨어져 다이얼이 처음으로 돌아갔다",3000);return;}
- q.left-=dt;q.jam=Math.max(0,q.jam-dt);
- if(!q.quiet){interiorCrimeT=lastInteriorSeenT=timeNow;stealthT=0;if((q.wave-=dt)<=0){q.wave=11;bankCop();}}
- if(player.hurtT>.3&&!q.jam){q.jam=.55;q.ok=0;heistZone();floater(player.x,player.y-118,"손이 흔들렸다!","#ffb3b3");}
- if(!q.jam){q.pos+=q.dir*VAULT_SP[q.lock]*dt;if(q.pos>1){q.pos=2-q.pos;q.dir=-1;}else if(q.pos<0){q.pos=-q.pos;q.dir=1;}}
- if(q.left<=0){heist=null;bank.rob=Date.now()-1200000;if(q.quiet)bankAlarm();toast("🔒 <b>금고에 시간 잠금이 걸렸다!</b><br>10분 동안 열 수 없다. 어서 달아나라",4600);beep(110,.5,"sawtooth",.05);saveGame(true);}}
-/* 금고 다이얼: 바늘이 금색 칸을 지날 때 눌러 자물쇠를 하나씩 푼다. 뒤로 갈수록 빠르고 칸이 좁다 */
-const VAULT_SP=[.6,.7,.8,.9,1,1.1],VAULT_W=[.24,.22,.2,.18,.165,.15],VAULT_TIME=75;
-function heistZone(){const w=VAULT_W[heist.lock]*(heist.easy?1.25:1);heist.w=w;heist.c=rand(w/2+.04,1-w/2-.04);}
-function heistTap(){
- const q=heist;if(!q||q.jam>0)return;
- if(Math.abs(q.pos-q.c)<=q.w/2){q.lock++;q.jam=.8;q.ok=1;beep(520+q.lock*90,.09,"square",.05);floater(player.x,player.y-118,"철컥! "+q.lock+"/"+VAULT_SP.length,"#ffd60a");
-  if(q.lock>=VAULT_SP.length){heistOpen();return;}heistZone();return;}
- q.jam=1;q.ok=0;q.left-=6;q.miss++;beep(150,.2,"sawtooth",.05);floater(player.x,player.y-118,"✕ 빗나갔다 -6초","#ff8fa3");
- if(q.quiet&&q.miss>=2){q.quiet=false;q.wave=5;bankAlarm();toast("🚨 <b>두 번 틀려 비상벨이 울렸다!</b> 서둘러 열어라",3800);}
- heistZone();}
-function heistOpen(){
- const got=Math.round(rand(5000,12000))*10000;heist=null;bank.rob=Date.now();bank.shut=600;bank.bag={v:got,x:Math.round(interiorReturn.x),y:Math.round(interiorReturn.y)};
- burst(player.x,player.y-40,"#ffd60a",60,300);sCoin();floater(player.x,player.y-120,"💰 돈 가방 "+wonKo(got),"#ffd60a");stealthT=0;bankAlarm();if(wanted<5){wanted=5;spawnPolice();}bankCop();
+ if(q.k==="smash"){if(q.on){interiorCrimeT=lastInteriorSeenT=timeNow;stealthT=0;if((q.wave-=dt)<=0){q.wave=11;bankCop();}}return;}
+ const V=heistSpot(),L=bankLeft();
+ if(!q.on&&q.run>.6){q.on=true;q.wave=4;bankAlarm();toast("🚨 <b>비상벨이 울렸다!</b> 특공대가 들어온다<br>다이얼을 계속 돌려라",3800);}
+ if(q.on){lastInteriorSeenT=timeNow;stealthT=0;indoorPursuitT=5;if((q.wave-=dt)<=0){q.wave=11;bankCop();}} /* 돌리는 동안은 특공대만 차례로 들어온다 */
+ if(L.some(n=>Math.hypot(n.x-player.x,n.y-player.y)<(q.on?120:1e9))){heist=null;toast(q.on?"🚔 <b>특공대에게 붙잡힐 뻔했다!</b> 손을 뗐다<br>모두 제압해야 다시 돌린다. 푼 숫자는 그대로다":"🔐 <b>아직 "+L.length+"명</b>이 남았다. 제압해야 다시 돌릴 수 있다",3800);return;}
+ if(Math.hypot(player.x-V.x,player.y-V.y)>62){heist=null;toast("🔐 금고에서 손을 뗐다. 푼 숫자는 그대로다",2600);return;}
+ if(player.hurtT>.3){q.a+=rand(-4,4);q.hold=0;}
+ q.t+=dt;q.flash=Math.max(0,q.flash-dt);
+ const sp=Math.abs(q.mv)/Math.max(dt,.001);q.spd+=(sp-q.spd)*Math.min(1,dt*12);q.mv=0;
+ const h=dialNear(q);if(h>.15&&q.spd>.5&&navigator.vibrate&&(q.vib-=dt)<=0){q.vib=.12;try{navigator.vibrate(Math.round(6+h*22));}catch(e){}}
+ if(q.grab&&q.run>2&&q.spd<1.2){q.hold+=dt;if(q.hold>=DIAL_HOLD)dialStop();}else q.hold=Math.max(0,q.hold-dt*3);}
+/* 금고를 여는 두 가지 방법
+   dial  안쪽 사람을 모두 제압한 뒤에만. 돌려서 숨은 숫자 4개를 찾는다. 돌리는 순간 비상벨. 돈을 모두 얻는다
+   smash 바로 가능. 때려 부순다. 첫 타에 비상벨이 울리고 돈은 60% */
+const DIAL_N=40,DIAL_HOLD=.8,DIAL_DIR=[-1,1,-1,1],VAULT_CUT=.6,VAULT_HP=16000;
+let vaultProg=null; /* 은행 안에 있는 동안 남는 진행: 번호·푼 개수·부순 정도 */
+const vProg=()=>vaultProg||(vaultProg={code:DIAL_DIR.map(()=>irand(0,DIAL_N-1)),lock:0,miss:0,hp:VAULT_HP});
+const bankDown=n=>n.dead||isThrall(n)||n.charmedT>0||n.stunT>0||n.yield;
+const bankLeft=()=>interiorNPCs.filter(n=>!bankDown(n));
+function bankPeople(dt){
+ if(!inInterior||inInterior.kind!=="bank"){vaultProg=null;return;}
+ const D=interiorDoor();
+ interiorNPCs=interiorNPCs.filter(n=>{ /* 겁먹은 손님은 문으로 달아나 사라진다 */
+  if(n.dead&&n.pursuit)return(n._gone=(n._gone||0)+dt)<12;
+  if(n.dead||n.clerk||n.hostileKind||isThrall(n)||!(n.panic>0))return true;
+  n.panic=Math.max(n.panic,3);return Math.hypot(n.x-D.x,n.y-D.y)>46;});
+ const c=bankLeft().length+"/"+(vaultProg?vaultProg.lock+"/"+Math.ceil(vaultProg.hp/100):"")+(heist?heist.k:"");if(bankPeople.c!==c){bankPeople.c=c;updateHUD();}}
+const dialGap=q=>{const d=(((q.a-vProg().code[vProg().lock])%DIAL_N)+DIAL_N*1.5)%DIAL_N-DIAL_N/2;return Math.abs(d);};
+/* 가까울수록 1. 도는 방향이 틀리거나 너무 빠르면 느껴지지 않는다 */
+const dialNear=q=>q.dir!==DIAL_DIR[vProg().lock]||q.spd>16?0:Math.max(0,1-dialGap(q)/4.5);
+function dialTurn(d){const q=heist;if(!q||q.k!=="dial")return;q.a=(q.a+d+DIAL_N)%DIAL_N;q.mv+=d;q.run+=Math.abs(d);q.turn=clamp(q.turn+d,-1.5,1.5);if(Math.abs(q.turn)>=1)q.dir=Math.sign(q.turn);}
+function dialStop(){
+ const q=heist,p=vProg();q.hold=0;q.run=0;
+ if(dialGap(q)<=1.1&&q.dir===DIAL_DIR[p.lock]){p.lock++;q.flash=.5;q.ok=true;q.turn=0;q.dir=0;floater(player.x,player.y-118,"철컥! "+p.lock+"/"+DIAL_DIR.length,"#ffd60a");burst(player.x,player.y-60,"#ffd60a",14,160);
+  if(p.lock>=DIAL_DIR.length)heistOpen(1);return;}
+ p.miss++;q.flash=.5;q.ok=false;floater(player.x,player.y-118,"✕ 여기가 아니다 "+Math.min(3,p.miss)+"/3","#ff8fa3");
+ if(p.miss<3){bankCop();return;}
+ heist=null;vaultProg=null;bank.rob=Date.now()-1200000;toast("🔒 <b>세 번 틀려 금고가 잠겼다!</b><br>10분 동안 열 수 없다. 어서 달아나라",4600);saveGame(true);}
+function dialStart(){
+ const V=heistSpot(),p=vProg();heist={k:"dial",a:rand(0,DIAL_N),dir:0,turn:0,mv:0,run:0,spd:0,hold:0,t:0,flash:0,vib:0,ok:false,grab:false};
+ player.vx=player.vy=0;player.face=-Math.PI/2;player._dir="back";
+ const b=bankBoss();if(b&&(isThrall(b)||b.charmedT>0)&&!p.told){p.told=true;floater(b.x,b.y-96,"첫 숫자는 "+p.code[0]+"입니다…","#f5d76e");}}
+/* 부수기: 레벨과 상관없이 몇 번 때렸는지로 금이 간다 */
+function vaultHit(pow){
+ const q=heist;if(!q||q.k!=="smash"||angelAtk||!inInterior||inInterior.kind!=="bank")return;const p=vProg(),V=heistSpot();
+ if(!q.on){q.on=true;bankAlarm();toast("🚨 <b>비상벨이 울렸다!</b> 특공대가 계속 들어온다<br>싸우면서 금고를 부숴라",4200);}
+ const hit=Math.round(pow*(demonForm?1.3:1)*rand(.9,1.1));p.hp=Math.max(0,p.hp-hit);shake=Math.max(shake,3);sHit();burst(V.x,V.y-54,"#c8ccd8",10,200);floater(V.x+rand(-14,14),V.y-92,(Math.random()<.12?"단단하다! ":"")+"-"+hit,"#e2e8f0");
+ if(p.hp<=0)heistOpen(VAULT_CUT);}
+const vaultNear=(x,y,r)=>{const V=heistSpot();return heist&&heist.k==="smash"&&Math.hypot(x-V.x,y-(V.y-34))<r;};
+function heistOpen(mul){
+ const loud=mul<1,got=Math.round(rand(5000,12000)*mul)*10000;heist=null;bank.rob=Date.now();bank.shut=600;bank.bag={v:got,x:Math.round(interiorReturn.x),y:Math.round(interiorReturn.y)};
+ burst(player.x,player.y-40,"#ffd60a",60,300);sCoin();floater(player.x,player.y-120,"💰 돈 가방 "+wonKo(got),"#ffd60a");stealthT=0;bankAlarm();if(loud&&wanted<5){wanted=5;spawnPolice();}bankCop();
  const i=STOCK_DEFS.findIndex(d=>d.name==="한강은행");if(i>=0)stockShock(i,-.06,"금고 강도");
- addKarma("bad","heist");toast("💰 <b>금고를 열었다!</b> 가방에 "+wonKo(got)+"<br>은행에서 <b>"+BAG_FAR/10+"m</b> 달아나야 내 돈이 된다. 잡히거나 쓰러지면 모두 잃는다",6200);updateHUD();saveGame(true);}
+ addKarma("bad","heist");toast("💰 <b>금고를 "+(loud?"부쉈다":"열었다")+"!</b> 가방에 "+wonKo(got)+"<br>은행에서 <b>"+BAG_FAR/10+"m</b> 달아나야 내 돈이 된다. 잡히거나 쓰러지면 모두 잃는다",6200);updateHUD();saveGame(true);}
 const BAG_FAR=1600;
 const bagFar=()=>inInterior||inStation?0:Math.hypot(player.x-bank.bag.x,player.y-bank.bag.y);
-function bagHud(){if(!bank.bag)return"";return"<br>💰 돈 가방 <b>"+wonKo(bank.bag.v)+"</b> · "+(inInterior?"문으로 달아나라":"은행에서 "+Math.min(BAG_FAR/10,Math.round(bagFar()/10))+"/"+BAG_FAR/10+"m");}
+function vaultHud(){
+ if(!inInterior||inInterior.kind!=="bank"||bank.bag)return"";const p=vaultProg;
+ if(heist&&heist.k==="smash")return"<br>🔨 금고를 보고 때려라";
+ const n=bankLeft().length,t=interiorNPCs.length;if(!p&&n===t)return"";return n?"<br>🔐 다이얼까지 남은 사람 <b>"+n+"명</b>":"<br>🔐 <b>모두 제압했다.</b> 다이얼을 돌릴 수 있다";}
+function bagHud(){if(!bank.bag)return vaultHud();return"<br>💰 돈 가방 <b>"+wonKo(bank.bag.v)+"</b> · "+(inInterior?"문으로 달아나라":"은행에서 "+Math.min(BAG_FAR/10,Math.round(bagFar()/10))+"/"+BAG_FAR/10+"m");}
 function bagTick(){
  if(!bank.bag)return;const v=bank.bag.v;
  if(player.dead||player.jailed){bank.bag=null;toast("💸 <b>돈 가방을 빼앗겼다</b><br>훔친 "+wonKo(v)+"은 은행으로 돌아갔다",4600);updateHUD();saveGame(true);return;}
@@ -10505,24 +10547,47 @@ function bankAlarm(){
   else floater(n.x,n.y-92,pick(["꺄악!","비상벨 눌러요!","쏘지 마세요!"]),"#fff");});
  updateHUD();}
 function openVault(){
- if(heist)return;
- const wait=Math.ceil((bank.rob+1800000-Date.now())/60000),b=bankBoss(),mine=b&&(isThrall(b)||b.charmedT>0);
+ const wait=Math.ceil((bank.rob+1800000-Date.now())/60000);
  if(wait>0){toast("🔐 금고가 비어 있다. 현금이 다시 들어오기까지 <b>"+wait+"분</b>쯤 남았다",3600);return;}
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔐 은행 금고</h2><div class="sk">'+(mine
-  ?"지점장이 내 말을 듣는다. <b>비밀번호를 귀띔해 줘서</b> 금색 칸이 넓고 비상벨도 울리지 않는다. 단, <b>두 번 틀리면</b> 벨이 울린다."
-  :"손을 대는 순간 <b>비상벨</b>이 울리고 수배 4단계가 된다. 특공대가 계속 들어오고, 맞으면 손이 흔들린다. 은신도 풀린다. <b>경비원부터 막는 편이 낫다.</b>")+
-  '<br>바늘이 <b>금색 칸</b>을 지날 때 눌러 자물쇠 <b>6개</b>를 '+VAULT_TIME+'초 안에 풀어라. 틀리면 6초를 잃는다.<br>안에는 5,000만~1억 2,000만 원쯤 있다. 은행에서 '+BAG_FAR/10+'m 달아나야 내 돈이 된다.</div><button class="dBtn gold" id="bkRob">💰 금고를 턴다</button><button class="dBtn" id="bkNo">그만둔다</button>');
+ if(heist&&heist.k==="smash"&&heist.on){toast("🔨 이미 부수는 중이다. <b>금고를 보고 때려라</b>",2600);return;}
+ const L=bankLeft(),who={};L.forEach(n=>{const k=n.role||"손님";who[k]=(who[k]||0)+1;});const p=vaultProg;
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🔐 은행 금고</h2><div class="sk">안에는 5,000만~1억 2,000만 원쯤 있다. 은행에서 <b>'+BAG_FAR/10+'m</b> 달아나야 내 돈이 된다. 잡히거나 쓰러지면 모두 잃는다.</div>'+
+  '<div class="sk"><b>🔐 다이얼 돌리기</b> · 돈을 모두 얻는다<br>안쪽 사람을 <b>모두 제압한 뒤에만</b> 돌릴 수 있다. 숨은 숫자 4개에 가까워지면 다이얼이 떨리고 금빛이 튄다. 그 자리에서 잡고 멈추면 풀린다. <b>돌리는 순간 비상벨</b>이 울리고, 세 번 틀리면 10분 동안 잠긴다.'+(p&&p.lock?'<br>푼 숫자 <b>'+p.lock+'/'+DIAL_DIR.length+'</b>':'')+
+  (L.length?'<br><span style="color:#ff8fa3">남은 사람: '+Object.keys(who).map(k=>k+" "+who[k]+"명").join(", ")+'</span>':'<br><span style="color:#4ade80">모두 제압했다</span>')+'</div><button class="dBtn gold" id="bkDial"'+(L.length?' style="opacity:.5"':'')+'>🔐 다이얼 돌리기</button>'+
+  '<div class="sk"><b>🔨 부수기</b> · 돈의 '+VAULT_CUT*100+'%만 얻는다<br><b>바로</b> 할 수 있다. 주먹, 발차기, 스킬로 금고 체력을 깎는다. <b>아주 단단하다.</b> 첫 타에 비상벨이 울리고 특공대가 계속 들어온다.</div><button class="dBtn gold" id="bkSmash">🔨 부수기</button><button class="dBtn" id="bkNo">그만둔다</button>');
  $("uiClose").onclick=$("bkNo").onclick=closePanel;
- $("bkRob").onclick=()=>{closePanel();const V=heistSpot();if(!inInterior||inInterior.kind!=="bank"||Math.hypot(player.x-V.x,player.y-V.y)>62)return;
-  heist={lock:0,pos:0,dir:1,jam:.8,left:VAULT_TIME,quiet:!!mine,easy:!!mine,miss:0,wave:4};heistZone();player.vx=player.vy=0;player.face=-Math.PI/2;player._dir="back";
-  if(!mine)bankAlarm();toast(mine?"🤫 지점장이 비밀번호를 속삭인다<br>바늘이 금색 칸에 올 때 눌러라":"🚨 <b>비상벨이 울렸다!</b><br>바늘이 금색 칸에 올 때 눌러라",3800);};}
-function vaultUi(){ /* 다이얼은 화면에 고정해 언제나 잘 보이게 한다 */
- const c=$("vaultDial"),q=heist,on=!!q&&!!inInterior&&!player.dead&&!player.jailed;if(c.style.display!==(on?"block":"none"))c.style.display=on?"block":"none";if(!on)return;
- const g=c.getContext("2d"),X=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));},w=216;
- X(0,0,240,76,"#1a1424");X(2,2,236,72,"#e2bd78");X(4,4,232,68,"#2a2130");
- VAULT_SP.forEach((_,i)=>{X(12+i*20,12,14,14,i<q.lock?"#ffd60a":"#4b4058");X(16+i*20,16,6,6,i<q.lock?"#8a6a1c":"#2a2130");});
- g.font="bold 16px Galmuri11,sans-serif";g.textAlign="right";g.fillStyle=player.arrest>.05?"#ff8fa3":q.left<15?"#ff8fa3":"#f3e4c4";g.fillText(player.arrest>.05?"체포 "+Math.round(player.arrest*100)+"%":Math.max(0,Math.ceil(q.left))+"초",228,25);
- X(12,38,w,24,"#0e0a14");X(12+(q.c-q.w/2)*w,38,q.w*w,24,q.jam?"#6e5a2a":"#e2b33c");X(12+q.pos*(w-6),34,6,32,q.jam?(q.ok?"#a7f3c9":"#ff8fa3"):"#fff");}
+ const near=()=>{const V=heistSpot();return inInterior&&inInterior.kind==="bank"&&Math.hypot(player.x-V.x,player.y-V.y)<=62;};
+ $("bkDial").onclick=()=>{const n=bankLeft().length;if(n){toast("🔐 <b>"+n+"명</b>을 더 제압해야 한다<br>쓰러뜨리거나, 기절시키거나, 홀리거나, 겁을 줘 내보내라",3400);return;}
+  closePanel();if(near()){dialStart();toast("🔐 다이얼을 <b>잡고 빙글 돌려라</b><br>떨리는 곳에서 잡은 채로 멈추면 풀린다",4200);}};
+ $("bkSmash").onclick=()=>{closePanel();if(!near())return;vProg();heist={k:"smash",on:false,wave:5};player.face=-Math.PI/2;player._dir="back";updateHUD();toast("🔨 <b>금고를 보고 때려라!</b><br>첫 타에 비상벨이 울린다",3400);};}
+function drawVault(){ /* 부술수록 금이 늘어난다 */
+ if(!vaultProg||vaultProg.hp>=VAULT_HP)return;const V=heistSpot(),n=Math.ceil((1-vaultProg.hp/VAULT_HP)*VAULT_CRACK.length);
+ for(let i=0;i<n;i++){const c=VAULT_CRACK[i];px(ctx,V.x+c[0]*3,V.y-58+c[1]*3,3,3,i%3?"#17141f":"#3a3646");}}
+const VAULT_CRACK=(()=>{const o=[];[[-9,-9,1,1],[9,7,-1,-1],[8,-9,-1,1],[-8,8,1,-1],[0,-11,0,1],[-11,0,1,0]].forEach((q,k)=>{let x=q[0],y=q[1];for(let i=0;i<9;i++){o.push([x,y]);const h=(i*7+k*5)%5;if(h<2||!q[3])x+=q[2]||(h%2?1:-1);if(h>=2||!q[2])y+=q[3]||(h%2?1:-1);}});return o;})();
+function vaultUi(dt){ /* 다이얼은 화면 가운데에 크게 띄운다. 네모 픽셀을 두 배로 키워 보여 준다 */
+ const c=$("vaultDial"),q=heist,on=!!q&&q.k==="dial"&&!!inInterior&&!player.dead&&!player.jailed;if(c.style.display!==(on?"block":"none"))c.style.display=on?"block":"none";if(!on)return;
+ const p=vProg(),g=c.getContext("2d"),h=dialNear(q)*(q.spd>.4||q.hold>0?1:.4),X=(x,y,w,v,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,v);};
+ const disc=(x,y,r,k)=>{for(let j=-r;j<=r;j+=2){const w=Math.floor(Math.sqrt(r*r-j*j)/2)*2;X(x-w,y+j,w*2,2,k);}},T=(t,x,y,k,a)=>{g.font="12px Galmuri11,sans-serif";g.textAlign=a||"center";g.fillStyle=k;g.fillText(t,x,y);};
+ X(0,0,128,150,"#1a1424");X(1,1,126,148,"#e2bd78");X(3,3,122,144,"#2a2130");
+ X(109,6,13,13,"#4b4058");for(let i=0;i<7;i++){X(112+i,9+i,1,1,"#fff");X(118-i,9+i,1,1,"#fff");}
+ const d=DIAL_DIR[p.lock]<0,fast=q.spd>16;T(fast?"너무 빠르다":d?"오른쪽으로 돌려라":"왼쪽으로 돌려라",8,17,fast?"#ff8fa3":"#ffd60a","left");
+ const sx=h>.1?Math.round(rand(-1,1)*h*2):0,sy=h>.1?Math.round(rand(-1,1)*h*2):0,cx=64+sx,cy=78+sy,rot=q.a/DIAL_N*Math.PI*2;
+ disc(cx,cy,50,"#0e0a14");disc(cx,cy,48,q.flash>0?(q.ok?"#ffd60a":"#ff4d6d"):"#8d93a3");disc(cx,cy,44,"#23202e");
+ for(let i=0;i<DIAL_N;i++){const a=i/DIAL_N*Math.PI*2-rot,l=i%5?3:6;for(let r=43-l;r<43;r+=2)X(cx+Math.sin(a)*r-1,cy-Math.cos(a)*r-1,2,2,i%5?"#8d93a3":"#fff");if(i%10===0)T(String(i),cx+Math.sin(a)*29,cy-Math.cos(a)*29+4,"#f3e4c4");}
+ disc(cx,cy,18,"#8a6a1c");disc(cx,cy,16,"#e2b33c");disc(cx-2,cy-2,10,"#ffd878");for(let r=-12;r<13;r+=2)X(cx-Math.sin(rot)*r-2,cy-Math.cos(rot)*r-2,4,4,"#8a6a1c");
+ X(61,24,6,4,"#ff4d6d");X(63,28,2,5,"#ff4d6d");
+ if(h>.15)for(let i=0;i<Math.ceil(h*9);i++){const a=rand(0,6.28),r=rand(50,57);X(64+Math.sin(a)*r,78-Math.cos(a)*r,3,3,Math.random()<.5?"#ffd60a":"#fff3cf");}
+ if(q.hold>0){X(40,68,48,8,"#0e0a14");X(41,69,Math.round(46*Math.min(1,q.hold/DIAL_HOLD)),6,"#a7f3c9");}
+ for(let i=0;i<DIAL_DIR.length;i++)X(8+i*14,135,11,8,i<p.lock?"#ffd60a":"#4b4058");
+ if(p.told&&!p.lock)T("첫 숫자 "+p.code[0],120,144,"#a7f3c9","right");else for(let i=0;i<3;i++)X(88+i*11,136,8,6,i<p.miss?"#ff4d6d":"#3a3148");}
+function dialInput(){ /* 손가락이나 마우스로 잡고 돌린다 */
+ const c=$("vaultDial");let id=null,la=0;const ang=e=>{const r=c.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height*78/150,e.clientX-r.left-r.width/2);};
+ c.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(!heist||heist.k!=="dial")return;const r=c.getBoundingClientRect();
+  if(e.clientX-r.left>r.width*.8&&e.clientY-r.top<r.height*.16){heist=null;c.style.display="none";return;}
+  id=e.pointerId;la=ang(e);heist.grab=true;heist.run=0;heist.hold=0;try{c.setPointerCapture(id);}catch(_){}});
+ c.addEventListener("pointermove",e=>{if(e.pointerId!==id||!heist||heist.k!=="dial")return;e.preventDefault();const a=ang(e);let d=a-la;la=a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;dialTurn(-d/(Math.PI*2)*DIAL_N);});
+ const up=e=>{if(e.pointerId!==id)return;id=null;if(heist)heist.grab=false;};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);}
+dialInput();
 function bankClosed(){if(bank.shut<=0)return false;toast("🚧 강도 사건 수습 중이라 창구가 닫혔다. <b>"+Math.ceil(bank.shut/60)+"분</b> 뒤에 다시 연다. ATM은 쓸 수 있다",3600);return true;}
 function openBank(kind){ /* desk 창구 · atm · loan 지점장 */
  if(kind!=="atm"&&bankClosed())return;
@@ -10550,14 +10615,14 @@ function bankPoints(){
  if(live("teller"))[738,915,1093,1270].forEach((x,i)=>L.push(P(x,425,46,"E 🏦 "+(i+1)+"번 창구 — 돈 맡기기·찾기",()=>openBank("desk"))));
  [310,413,517].forEach(x=>L.push(P(x,250,32,"E 🏧 ATM — 돈 맡기기·찾기",()=>openBank("atm"))));
  if(live("boss"))[1540,1880].forEach(x=>L.push(P(x,530,52,"E 💼 지점장 — 대출 상담",()=>openBank("loan"))));
- L.push(heist?P(1560,212,64,"E 🔐 지금 누르기!",heistTap):P(1560,212,46,"E 🔐 금고 — 털기",openVault));
+ if(!heist||heist.k==="smash"&&!heist.on)L.push(P(1560,212,46,"E 🔐 금고 — 털기",openVault));
  [[292,486,372,546],[628,640,726,706],[1632,838,1515,850]].forEach(q=>L.push(P(q[2],q[3],36,"E 🛋 소파에 앉기 (체력·기력 회복)",()=>{const a=bkPt(q[0],q[1]),b=bkPt(q[2],q[3]);sitPose(a.x,a.y,Math.PI/2,b.x,b.y,"소파에 앉았다");})));
  return L;}
 function makeBankNPCs(mk){
  const at=(x,y,o)=>{const p=bkPt(x,y);return mk(p.x,p.y,{acc:null,...o});};
  [738,915,1270].forEach(x=>{const n=at(x,284,{clerk:true,stay:true,look:0,role:"은행원",sprite:"bteller"});n.bank="teller";n.front=[x-62,262,x+62,392];});
  {const n=at(1705,424,{clerk:true,stay:true,look:0,role:"은행 지점장",sprite:"bmanager",hp:70});n.bank="boss";n.front=[1590,408,1812,500];}
- {const n=at(1462,268,{stay:true,look:0,role:"은행 경비원",sprite:"bguard",hostileKind:"police",hp:280});n.bank="guard";}
+ [[1462,268],[1400,560],[1130,800],[640,520]].forEach(([x,y])=>{const n=at(x,y,{stay:true,look:0,role:"은행 보안요원",sprite:"bguard",hostileKind:"police",hp:280+player.level*14});n.bank="guard";});
  [[190,486],[520,640],[1735,838]].forEach(q=>{if(Math.random()<.35)return;const n=at(q[0],q[1],{role:"손님",stay:true});n.face=Math.PI/2;n.sit={face:Math.PI/2};});
  [[1093,430],[413,252],[700,790]].forEach((q,i)=>{const n=at(q[0],q[1],{role:"손님"});n.wait=i<2?rand(8,20):rand(1,5);n.face=-Math.PI/2;});}
 /* ===== 취재진: 별 3개부터 기자와 카메라맨, 기자들이 의심하면 파파라치 =====
@@ -11604,6 +11669,7 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
      reportCrime(isCop?7:4,isCop?(n.role||"경찰")+" 폭행":"시민 폭행",
        {indoor:true,victim:n,policeVictim:isCop});}
    if(!isCop)n.panic=4;
+   if(n.clerk&&inInterior&&inInterior.kind==="bank"&&!n.yield){n.yield=true;floater(n.x,n.y-104,"손 들었어요! 살려 주세요","#fff");}
    return;}
  n.dead=true;n._enemyOfPlayer=false;n.charmedT=0;n.vx=n.vy=0;burst(n.x,n.y-26,"#e2e8f0",26,240);
  if(byPlayer)gainMagi(isCop?7:5,"처치",n.x,n.y);
@@ -12284,7 +12350,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){stReset();bank=newBank();heist=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){stReset();bank=newBank();heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30};killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,v:4,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -12512,9 +12578,10 @@ function storyTick(dt){
  sideTick(dt);bookTick(dt);lifeTick(dt);
  if(s&&(story.fx=(story.fx||0)-dt)<=0){story.fx=3;const p=storySpot();if(p&&!p.flag&&(p.npcId||p.rival)&&!p.aggro)nvFix(p);}
  story.hud=(story.hud||0)-dt;if(story.hud<=0){story.hud=.5;updateHUD();}
- const md=stOut("st-mud"),m=md||getMayor(),bb=$("bossBar"),show=!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
+ const md=stOut("st-mud"),m=md||getMayor(),bb=$("bossBar"),vt=!!(heist&&heist.k==="smash"&&vaultProg&&inInterior),show=vt||!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
  if(bb._on!==show){bb._on=show;bb.style.display=show?"block":"none";}
- if(show){$("bossFill").style.width=clamp(m.hp/m.maxhp*100,0,100)+"%";const t=md?"🦇 악마가 된 차무영":"👑 서울시장 한태석 Lv."+m.rivalLv+(m.shieldHp>0?" 🛡"+Math.round(m.shieldHp):"");if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}}
+ bb.classList.toggle("vt",vt);if(vt){$("bossFill").style.width=vaultProg.hp/VAULT_HP*100+"%";const t="🔐 은행 금고 "+Math.ceil(vaultProg.hp).toLocaleString();if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}
+ else if(show){$("bossFill").style.width=clamp(m.hp/m.maxhp*100,0,100)+"%";const t=md?"🦇 악마가 된 차무영":"👑 서울시장 한태석 Lv."+m.rivalLv+(m.shieldHp>0?" 🛡"+Math.round(m.shieldHp):"");if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}}
 function spotTxt(s){return s?"["+devilWay(s.x,s.y)+" "+Math.round(Math.hypot(s.x-player.x,s.y-player.y)/10)+"m] ":"";}
 function chNo(){const l=storyList(),c=l[story.i].c,a=l.findIndex(q=>q.c===c);return(c+1)+"-"+(story.i-a+1);} /* 9장의 둘째 단계 = 9-2 */
 function storyHud(){
@@ -12814,6 +12881,51 @@ function explodeShell(p){
 
 /* 공격 */
 let atkCool=0,skillCool=0;
+/* ===== 조용히 기절시키기: 죽이지 않고 20초 재운다. 가까이서 본 사람이 없으면 아무도 내가 한 줄 모른다 ===== */
+const KO_T=20,KO_ALERT=6,KO_REACH=88,KO_SEE=170,KO_CD=1.5;
+let koCool=0,koRing=null;
+const koOn=e=>e._ko>timeNow&&e.stunT>0;
+const koChasing=e=>e.hostileKind?e.aiState==="chase":!!(e.chase||e.aggro||e._foe===player);
+function koLists(){return inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[citizens,"citizen"],[police,"police"],[enemies,"enemy"]];}
+/* 우두머리·괴물·이름난 사람은 한 번에 기절하지 않는다 */
+const koTough=(e,k)=>!!(e.bossDmg||e.boss||e.mayor||e.rival||e.swatBoss||e.npcId||k==="enemy"&&(e.kind!=="city"||e.sub==="rat"||e.sub==="killer"));
+function koAttack(){
+ if(mode!=="play"||player.dead||player.jailed||player.inCar||ride||koCool>0||atkCool>0)return;
+ if(player.pose){standUp();return;}
+ const aim=aimTarget(),P=aim.mouse?aim:player;let best=null,bd=1e9,kind="";
+ for(const [l,k] of koLists())for(const e of l){if(e.dead||isThrall(e)||e.charmedT>0||koOn(e)||dist(e,player)>KO_REACH)continue;if(k==="enemy"&&(e.sub==="pigeon"||e.kind==="possessed"&&!e.revealed))continue;
+  const d=Math.hypot(e.x-P.x,e.y-(aim.mouse?28:0)-P.y);if(d<bd){bd=d;best=e;kind=k;}}
+ if(!best){koCool=.4;toast("🤫 가까이 다가가야 기절시킬 수 있다",1800);return;}
+ const ang=Math.atan2(best.y-player.y,best.x-player.x);player.face=ang;player.combo=0;player.atkKind="fist";const _P=atkP();
+ player.atkDur=_P.wind+_P.strike+_P.rec;player.attackT=player.atkDur;atkCool=player.atkDur;koCool=KO_CD;sSwing();
+ if(koTough(best,kind)){floater(best.x,best.y-96,"꿈쩍도 하지 않는다","#ffb3b3");toast("🤫 이 상대는 기절하지 않는다",2200);return;}
+ const alert=koChasing(best),T=alert?KO_ALERT:KO_T;sHit();
+ best.stunT=Math.max(best.stunT||0,T);best._ko=timeNow+T;best.vx=best.vy=0;best.panic=0;if(best.sit){best.sit=null;best.wait=2;}if(kind==="citizen"&&best.act)best.act=null;
+ if(best._tip){tips=tips.filter(t=>t!==best._tip);best._tip=null;}
+ if(best.hostileKind){best.aiState="calm";best.sawChase=false;best.suspect=0;best.lastSeen=null;best.searchPt=null;}else if(kind==="police")best.chase=false;
+ burst(best.x,best.y-50,"#ffd60a",8,110);floater(best.x,best.y-96,"기절 "+T+"초","#ffd60a");
+ koRing={x:player.x,y:player.y,t:timeNow};
+ /* 목격: 이 동그라미 안에서 나를 볼 수 있는 사람만 안다 */
+ if(stealthT>0)return;const inside=!!(inInterior||inStation),cops=[],civ=[];
+ for(const [l,k] of koLists())for(const e of l){if(e===best||e.dead||isThrall(e)||e.charmedT>0||e.stunT>0||dist(e,player)>KO_SEE)continue;if(k==="enemy")continue;
+  if(!(inside?interiorLOS:lineOfSight)(e.x,e.y,player.x,player.y))continue;(k==="police"||e.hostileKind?cops:civ).push(e);}
+ if(!cops.length&&!civ.length){if(!alert)floater(player.x,player.y-112,"아무도 못 봤다","#a7f3c9");return;}
+ [...cops,...civ].forEach(e=>floater(e.x,e.y-108,"!","#ff8fa3"));
+ const ox=inInterior&&interiorReturn?interiorReturn.x:player.x,oy=inInterior&&interiorReturn?interiorReturn.y:player.y,why=kind==="police"||best.hostileKind?(best.role||"경찰")+" 폭행":"시민 폭행";
+ if(cops.length){if(inside){interiorCrimeT=lastInteriorSeenT=timeNow;cops.forEach(n=>{if(n.hostileKind){n.aiState="chase";n.sawChase=true;n.suspect=1;n.lastSeen={x:player.x,y:player.y};n.searchT=26;}});}
+  addCrime(6,why,ox,oy);civ.forEach(c=>c.panic=Math.max(c.panic||0,4));}
+ else addTips(civ.slice(0,2),4,why,ox,oy);
+ updateHUD();}
+function koTick(dt){
+ koCool=Math.max(0,koCool-dt);const on=koCool>.05&&koCool<=KO_CD;
+ for(const id of["btnKo","slotKo"]){const b=$(id);if(b._cl!==on){b._cl=on;b.classList.toggle("cooling",on);}if(on){const t=String(Math.ceil(koCool));if(b._ct!==t){b._ct=t;b.lastElementChild.textContent=t;}}}
+ for(const [l] of koLists())for(const e of l)if(e._ko&&!koOn(e)){e._ko=0;if(!e.dead&&!isThrall(e)){e.wait=e.wait>=900?e.wait:1.5;floater(e.x,e.y-92,pick(["으… 머리야","어… 내가 왜 누워 있지?","무슨 일이지…?"]),"#e3e6f2");}}}
+/* 기절한 사람은 바닥에 눕고 머리 위로 별이 돈다. 아래 막대가 남은 시간이다 */
+function koPose(e,fn){
+ ctx.save();ctx.translate(e.x,e.y);ctx.rotate(Math.PI/2);ctx.translate(-e.x+6,-e.y+34);fn();ctx.restore();
+ labelQueue.push(()=>{const x=snapB(e.x+30),y=snapB(e.y-30);for(let i=0;i<3;i++){const a=timeNow*3+i*2.09,sx=Math.round(x+Math.cos(a)*15),sy=Math.round(y+Math.sin(a)*5);px(ctx,sx-3,sy,9,3,"#ffd60a");px(ctx,sx,sy-3,3,9,"#ffd60a");}
+  px(ctx,e.x-20,e.y+14,40,6,"#1a1424");px(ctx,e.x-18,e.y+16,36*clamp((e._ko-timeNow)/KO_T,0,1),2,"#ffd60a");});}
+function drawKoRing(){if(!koRing)return;const a=(timeNow-koRing.t)/.7;if(a>=1){koRing=null;return;}ctx.globalAlpha=.55*(1-a);for(let i=0;i<44;i++){const q=i/44*6.283;px(ctx,snapB(koRing.x+Math.cos(q)*KO_SEE),snapB(koRing.y+Math.sin(q)*KO_SEE),5,5,"#ffd60a");}ctx.globalAlpha=1;}
 function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
@@ -12844,6 +12956,7 @@ function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
    if(hits.length)petSetTarget(hits[0]);
    onHit(hits);
    hits.forEach(n=>damageInteriorNPC(n,dmg*rand(.9,1.15),player.face));
+   if(!hits.length&&vaultNear(player.x,player.y,reach+18)){if(isTouch())player.face=-Math.PI/2;if(Math.sin(player.face)<-.35)if(!(heist.fiT>timeNow)){heist.fiT=timeNow+.38;vaultHit(player.combo===2?170:110);}}
    return;}
  /* 몬스터를 노린 공격은 몬스터에게만 닿는다. 옆에 붙어 있던 시민·경찰이
     같이 맞아 폭행·살인으로 신고되는 일이 없게 한다 (몬스터 처치는 범죄가 아니다).
@@ -13266,6 +13379,7 @@ function aimPoint(aim,maxDist){
 function skillDamageEnemies(cx,cy,radius,dmg,opts){
  opts=opts||{};let hit=0;
  if(inInterior||inStation){ /* 실내에서는 같은 층 사람에게만 닿는다 */
+   if(!opts.enemiesOnly&&vaultNear(cx,cy,radius+30)&&!(heist.skT>timeNow)){heist.skT=timeNow+.5;vaultHit(300);}
    const list=inInterior?interiorNPCs:stationNPCs;
    list.filter(n=>!n.dead&&!isThrall(n)&&(!angelAtk||isEvil(n))&&Math.hypot(n.x-cx,n.y-cy)<radius).forEach(n=>{
      hit++;if(opts.stun)n.stunT=Math.max(n.stunT||0,opts.stun);
@@ -14556,7 +14670,7 @@ function nearestInteract(){
    x:charmCit.x,y:charmCit.y,fn:()=>openCharmOrderPanel(charmCit)};
  const talkCit=citizens.filter(c=>!c.dead&&!isThrall(c)&&c.panic<=0&&dist(c,player)<60)
    .sort((a,b)=>(b.npcId?1:0)-(a.npcId?1:0)||dist(a,player)-dist(b,player))[0];
- if(talkCit)return{label:"E 💬 "+showName(talkCit)+"에게"+" 말 걸기",
+ if(talkCit&&!koOn(talkCit))return{label:"E 💬 "+showName(talkCit)+"에게"+" 말 걸기",
    x:talkCit.x,y:talkCit.y,fn:()=>openTalkPanel(talkCit)};
  if(wanted<=0){const p=police.find(p=>!p.dead&&!p.chase&&!isThrall(p)&&!(p.stunT>0)&&dist(p,player)<58);
   if(p)return{label:"E 💬 "+showName(p)+"에게 말 걸기",x:p.x,y:p.y,fn:()=>openPolicePanel(p)};}
@@ -16193,7 +16307,7 @@ function update(dt){
    arresting=false;
    if(wanted>0&&stealthT<=0&&arrestNear>0&&Math.hypot(player.vx,player.vy)<65&&!player.dead){
      arresting=true;
-     player.arrest+=dt*(0.16+wanted*0.045+arrestNear*0.05)*(heist?.35:1); /* 금고를 여는 동안은 버틴다 */
+     player.arrest+=dt*(0.16+wanted*0.045+arrestNear*0.05);
      if(player.arrest>=1)arrestPlayer(true);}
    else player.arrest=Math.max(0,player.arrest-dt*2);
  }else{
@@ -17066,6 +17180,7 @@ function updateCityEnemy(e,d,t,dt){
         .forEach(n=>{if((!hit||p.pierce)&&!(p._hit&&p._hit.has(n))&&Math.hypot(n.x-p.x,n.y-26-p.y)<32){
           (p._hit=p._hit||new Set()).add(n);
           damageInteriorNPC(n,p.dmg,Math.atan2(p.vy,p.vx));hit=true;}});
+       if(!p._vault&&vaultNear(p.x,p.y,46)){p._vault=true;hit=true;if(!(heist.skT>timeNow)){heist.skT=timeNow+.3;vaultHit(200);}}
        return p.pierce?true:!hit;}
      /* 악마 기술 투사체는 적·시민·경찰 모두에게 닿는다.
         시민·경찰을 맞히면 폭행·살인으로 신고·수배가 오른다 */
@@ -17133,7 +17248,7 @@ function updateCityEnemy(e,d,t,dt){
  /* 상호작용 프롬프트: 모바일에서는 큰 노란 터치 버튼 + 오른쪽 아래 버튼 강조 */
  const inter=nearestInteract();window._inter=inter;
  const pr=$("prompt"),actBtn=$("btnAct");
- if(arresting&&!heist){
+ if(arresting){
    pr.textContent="🚔 체포 중… 움직여서 빠져나가라! "+Math.round(player.arrest*100)+"%";
    pr.style.display="block";pr.style.pointerEvents="none";
    actBtn.classList.remove("ready");actFace(actBtn,"상호작용");
@@ -18174,7 +18289,7 @@ function render(){
        px(ctx,f.x+Math.cos(a)*30-2,f.y+4+Math.sin(a)*10-2,4,4,f.d.g.color);}
    }
    ctx.restore();});
- labelQueue.forEach(f=>f());labelQueue.length=0; /* 이름표 최상단 */
+ drawKoRing();labelQueue.forEach(f=>f());labelQueue.length=0; /* 이름표 최상단 */
  drawCarFind();
  if(!inStation&&!inInterior)drawHelicopter();
  /* 영혼 구슬 */
@@ -18281,7 +18396,7 @@ function render(){
  ctx.globalAlpha=1;
  /* 상호작용 대상 표시: 발밑 고리 + 머리 위 터치 말풍선 (말풍선 자체를 눌러도 된다) */
  const interNow=window._inter;
- if(interNow&&!interNow.quiet&&interNow.x!==undefined&&(!arresting||heist)&&mode==="play"){
+ if(interNow&&!interNow.quiet&&interNow.x!==undefined&&!arresting&&mode==="play"){
    const tx=interNow.x,ty=interNow.y;
    const ringR=24+Math.sin(timeNow*5)*3;
    if(!player.pose&&!player.inCar&&!cars.some(c=>c.x===tx&&c.y===ty))for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2; /* 차 위에는 고리를 그리지 않는다 */
@@ -18532,7 +18647,7 @@ function skFace(b,ty,nm,full){
  discFit(b,DISC_OF[ty]||"base",full);}
 const actPic=s=>/말|대화|부탁|조사/.test(s)?"talk":/차 |경찰차|슈퍼카|택시|버스|탱크|운전/.test(s)?"car":/먹|마시|자판기|식당|팝콘/.test(s)?"food":/거래|계약|퀘스트/.test(s)?"pledge":/문|들어|나가|내려|엘리베이터|상영관|집|옥상/.test(s)?"door":"hand";
 function actFace(b,s){skFace(b,s==="상호작용"?"hand":actPic(s),s,b.classList.contains("ready"));}
-function discAll(){$("btns").classList.toggle("hasFoot",canKick());discFit($("btnAtk"),"atk");discFit($("btnKick"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
+function discAll(){$("btns").classList.toggle("hasFoot",canKick());discFit($("btnAtk"),"atk");discFit($("btnKick"),"atk");discFit($("btnKo"),"atk");discFit($("slotKo"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
 function updateSkillUI(force){
  discAll();
  const d=followers.length?followers[0].d:null;
@@ -18662,7 +18777,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>주먹</b> 주먹 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · "+(canKick()?"<b>발</b> 휠 클릭/A · ":"")+"<b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · "+(canKick()?"<b>발</b> 휠 클릭/A · ":"")+"<b>기절</b> V · <b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -18758,6 +18873,7 @@ addEventListener("keydown",e=>{
  if(skSlot){ /* 누른 동안 마우스 자리에 실제 동그라미, 놓으면 그 자리에 사용 */
    if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true),aimXTick();
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
+ if(k==="v")koAttack(); /* 조용히 기절 */
  if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
  if(/^[1-5]$/.test(k))useSlot(+k-1); /* 회복 칸 */
  if(k==="t"&&!player.inCar)toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
@@ -18878,7 +18994,7 @@ function onCanvasDown(e){
  const wx=cam.x+(e.clientX-VW/2)/ZOOM,wy=cam.y+(e.clientY-VH/2)/ZOOM;
  /* 대상 위 말풍선(모바일에서는 대상 자체도)을 누르면 상호작용 — 공격으로 새지 않는다 */
  const bub=window._bubble;
- if(bub&&window._inter&&(!arresting||heist)&&!foot){
+ if(bub&&window._inter&&!arresting&&!foot){
    const inBubble=wx>bub.x-16&&wx<bub.x+bub.w+16&&wy>bub.y-16&&wy<bub.y+bub.h+16;
    const onTarget=isTouch()&&Math.hypot(wx-bub.tx,wy-(bub.ty-24))<52;
    if(inBubble||onTarget){window._inter.fn();return;}
@@ -18888,7 +19004,7 @@ function onCanvasDown(e){
  if(!player.inCar&&Math.hypot(player.vx,player.vy)<35)player.face=Math.atan2(wy-player.y,wx-player.x);
  playerAttack(foot?"foot":"fist");
 }
-$("prompt").addEventListener("click",()=>{if(window._inter&&(!arresting||heist))window._inter.fn();});
+$("prompt").addEventListener("click",()=>{if(window._inter&&!arresting)window._inter.fn();});
 /* 가상 스틱 (플로팅): 왼쪽 아래 영역 어디를 눌러도 그 자리가 중심이 된다.
    엄지가 원 밖으로 나가면 중심이 살짝 따라와 방향이 끊기지 않는다. */
 const stick=$("stick"),knob=$("knob"),stickZone=$("stickZone");
@@ -18930,7 +19046,7 @@ function bindBtn(id,down,up){const b=$(id);
  new MutationObserver(()=>{const on=el.style.display!=="none"&&el.style.display!=="";if(on&&!was){at=performance.now();own=false;}was=on;}).observe(el,{attributes:true,attributeFilter:["style"]});
  addEventListener("pointerdown",e=>{own=el.contains(e.target)&&performance.now()-at>700;},true);
  el.addEventListener("click",e=>{if(e.isTrusted&&e.detail>0&&!own){e.preventDefault();e.stopPropagation();}},true);});
-bindBtn("btnAtk",()=>playerAttack("fist"));bindBtn("btnKick",()=>playerAttack("foot"));
+bindBtn("btnAtk",()=>playerAttack("fist"));bindBtn("btnKick",()=>playerAttack("foot"));bindBtn("btnKo",koAttack);bindBtn("slotKo",koAttack);
 /* ===== 스킬 취소: 조준하는 동안만 작은 ✕가 나온다. 거기에 손을 놓거나 ✕·Esc·오른쪽 클릭으로 취소 ===== */
 const aimXBtn=document.createElement("button");aimXBtn.type="button";aimXBtn.id="aimX";aimXBtn.textContent="✕";aimXBtn.setAttribute("aria-label","스킬 취소");document.body.appendChild(aimXBtn);
 let aimXFor=null;
@@ -19078,7 +19194,7 @@ $("codexClose").onclick=toggleCodex;$("codexClose2").onclick=toggleCodex;
 $("btnSound").onclick=()=>{soundOn=!soundOn;$("btnSound").lastElementChild.textContent=soundOn?"소리":"무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>주먹</b> 주먹 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>기절</b> V · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -19993,7 +20109,7 @@ function enterInterior(desc,quiet){
 }
 function exitInterior(){
  player.pose=null;
- const name=inInterior?inInterior.name:"";heist=null;
+ const name=inInterior?inInterior.name:"";heist=vaultProg=null;
  inInterior=null;interiorNPCs=[];indoorZoom=false;resize();
  player.x=interiorReturn.x;player.y=interiorReturn.y+8;if(nearMyHome(player.x,player.y,400))clearHomeFront();
  player.vx=player.vy=0;player.face=Math.PI/2;player._dir="front";
@@ -21613,7 +21729,7 @@ const PENT_TV=[[1318,745],[1338,720],[1345,838],[1318,865]];
 function drawInterior(){
  const desc=inInterior,kind=desc.kind;
  if(desc.golden&&(desc.floor||1)<9){drawGoldenFloor(desc);return;}
- if(kind==="bank"){drawPicRoom(desc,ROOMS.bank);return;}
+ if(kind==="bank"){drawPicRoom(desc,ROOMS.bank);drawVault();return;}
  {const R=homeRoomKey(desc)&&roomMap(desc);if(R){drawPicRoom(desc,R);return;}}
  if(isPenthouse(desc)){drawPenthouse(desc);
    return;}
@@ -24129,7 +24245,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261227-p92";
+const BUILD="20261227-p93";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
