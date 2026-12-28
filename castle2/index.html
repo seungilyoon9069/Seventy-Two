@@ -27004,7 +27004,7 @@ $("objectiveClose").addEventListener("click",e=>{e.stopPropagation();
  objClosed=true;updateHUD();saveGame(false);beep(520,.06,"triangle",.04);});
 $("objectiveMini").addEventListener("click",()=>{
  objClosed=false;updateHUD();saveGame(false);beep(660,.06,"triangle",.04);});
-cv.addEventListener("pointerdown",()=>{if(autoNav&&autoNav.goal.home)finishAutoNav(false,"화면을 눌렀다");}); /* 집에 가다가 다른 곳을 누르면 멈춘다 */
+addEventListener("pointerdown",e=>{if(autoNav&&autoNav.goal.home&&(e.target===cv||e.target.closest&&e.target.closest("#rideUI,#stick,#stickZone,#toast"))&&!e.target.closest("button"))finishAutoNav(false,"화면을 눌렀다");},true); /* 집에 가다가 다른 곳을 누르면 멈춘다 */
 $("btnMenu").onclick=()=>{
  const tb=$("topBtns"),c=tb.classList;
  if(menuVis()){c.remove("open");if(menuVis())c.add("shut");}else{c.remove("shut");if(!menuVis())c.add("open");}
