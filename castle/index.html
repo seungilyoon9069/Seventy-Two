@@ -4573,7 +4573,7 @@ NPC_SHEETS["hg-sera"]=heroSheetSet(7);NPC_SHEETS["hg-sera"].ownWalk=true;NPC_SHE
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc27-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc27-swat-frontSE-sheet.png"+ART_R);
 Object.keys(NPC_SHEETS).forEach(n=>{const s=NPC_SHEETS[n];["front","back","side","frontR","backR","altL","altR"].forEach(k=>{if(s[k]){if(s.ownWalk)s[k]._nine=true;else if(s.partWalk)s[k]._one=true;}});});
-const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v4":/^m-(crow|falcon|owl|heron|swallow|eagle)$/.test(n)?"-v2":n==="m-jin"?"-v3":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc27-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
+const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v4":/^m-(crow|falcon|owl|heron|swallow|eagle)$/.test(n)?"-v2":n==="m-jin"?"-v4":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc27-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
 const CIT_HEIGHTS=[84,84,84,84,84,84,84,84]; /* 루시퍼·플레이어와 같은 비율 */
 /* 확정 악마 이미지: 원본 픽셀을 그대로 6마리씩 시트에 붙였다
    (demon-orig-sheet-0~11 / demon-hi-sheet-0~11). 파일은 144개에서 24개로
@@ -27127,7 +27127,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p168";
+const BUILD="20261228-p169";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
