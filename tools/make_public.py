@@ -22,8 +22,8 @@ def r(a, b, n=1):
 hp, mp = 160 + 14 * (LEVEL - 1), 50 + 8 * (LEVEL - 1)
 r("hp:426,maxhp:426,mp:202,maxmp:202,st:100,money:50000000000,level:20,",
   f"hp:{hp},maxhp:{hp},mp:{mp},maxmp:{mp},st:100,money:{MONEY},level:{LEVEL},")
-t = t.replace("<b>500억 원</b>", f"<b>{MONEY_TXT}</b>").replace("Lv.20 · 💰", f"Lv.{LEVEL} · 💰").replace("<b>Lv.20</b>", f"<b>Lv.{LEVEL}</b>")
-r("시작은 <b>Lv.20 · 500억 원</b>", f"시작은 <b>Lv.{LEVEL} · {MONEY_TXT}</b>")
+t = t.replace("<b>500억 원</b>", f"<b>{MONEY_TXT}</b>").replace("Lv.1 · 💰", f"Lv.{LEVEL} · 💰").replace("<b>Lv.1</b>", f"<b>Lv.{LEVEL}</b>")
+r("시작은 <b>Lv.1 · 500억 원</b>", f"시작은 <b>Lv.{LEVEL} · {MONEY_TXT}</b>")
 r(" /* 리셋 시작: Lv.20 · 500억 · 골든캐슬 앞 */", "")
 r("const MY_GAME=true; /* 공개용(castle/)에서는 false */", "const MY_GAME=false;")
 # 시작 위치: 광화문 이순신 동상 앞 (내 게임은 골든캐슬 앞 그대로)
