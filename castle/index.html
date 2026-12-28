@@ -4387,7 +4387,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");["kick","high"].forEach(k=>["U","D"].forEach(d=>q[k+d]=loadSprite("assets/hero1-"+k+d+"-sheet-20261228v32.png"+ART_R)));["kick","punch"].forEach(k=>["U","D"].forEach(d=>CHAR_SHEETS[7][k+d]=loadSprite("assets/hero8-"+k+d+"-sheet-20261228v32.png"+ART_R)));} /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");} /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
 CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
@@ -6193,9 +6193,8 @@ const HIGH1_PHASES=[{wind:.10,strike:.09,rec:.13,hf:3,hx:45,seq:[[1,.05],[2,.10]
 const canKick=()=>(selChar===7||selChar===0)&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
 const atkSet=()=>isKicker()?(selChar?KICK_PHASES:HIGH1_PHASES):canKick()?(selChar?FIST_PHASES:FIST1_PHASES):ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
 function kickNow(set,attackT,face){ /* 지금 보일 주먹·발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
- if(!set.kick)return null;[set.kick,set.punch,set.high,set.kickU,set.kickD,set.highU,set.highD,set.punchU,set.punchD].forEach(m=>{if(m&&m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
- const high=isKicker()&&set.high,foot=!!high||isKicker()||!set.punch,ud=Math.sin(face)<-.42?"U":Math.sin(face)>.42?"D":""; /* 위로 치면 뒷모습, 아래로 치면 앞모습 */
- let im=high||(foot?set.kick:set.punch);if(ud){const v=set[(high?"high":foot?"kick":"punch")+ud];if(v&&v._ready&&v._comp&&v._comp.width)im=v;}
+ if(!set.kick)return null;[set.kick,set.punch,set.high].forEach(m=>{if(m&&m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
+ const high=isKicker()&&set.high,foot=!!high||isKicker()||!set.punch,im=high||(foot?set.kick:set.punch);
  if(!(attackT>0)||!im._ready||!im._comp||!im._comp.width)return null;
  const P=atkP();if(!P.seq)return null;const t=(player.atkDur||.3)-attackT,q=P.seq.find(q=>t<q[1])||P.seq[P.seq.length-1],c=Math.cos(face);
  if(Math.abs(c)>.2)player._kickS=c<0?-1:1;
@@ -27031,7 +27030,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p147";
+const BUILD="20261228-p148";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
