@@ -10422,7 +10422,16 @@ function crewFolTick(){
   if(!e){if(TM[m.k].nm&&citizens.some(c=>c.npcId===m.k&&!c.dead&&inView(c.x,c.y,60)))return;if(player.inCar||ride)return;const p=gangSpot(player.x,player.y,240,620)||{x,y};e=crewMake(m,p.x,p.y);e._tz=m.z;e.homeX=e.wx=p.x;e.homeY=e.wy=p.y;collide(e,14);enemies.push(e);}
   else if(!(e._sn&&e._foe)&&dist(e,player)>520&&!inView(e.x,e.y,40)&&!player.inCar&&!ride){const p=gangSpot(player.x,player.y,240,560)||{x,y};e.x=p.x;e.y=p.y;e.vx=e.vy=0;e._foe=e._roof=null;collide(e,14);}
   e._fa=(i-(L.length-1)/2)*.8;});}
-const crewThreat=e=>{let b=null,bd=e._sn?1700:520;for(const o of enemies){if(o.dead||o._tf||o===e||isThrall(o)||o.charmedT>0||!(o.aggro||o._foe===player)||o.mayor&&!rivalAngry(o))continue;if(dist(o,player)>(e._sn?850:620))continue;const d=dist(o,e);if(d<bd){bd=d;b=o;}}return b;};
+/* 팀원은 먼저 싸우지 않는다. ① 나를 때리거나 쏜 사람 ② 나를 노리고 바로 앞까지 온 적 ③ 팀원을 때린 사람하고만 싸운다 */
+const crewCan=o=>o&&o!==player&&!o.dead&&!o.gone&&!isCrew(o)&&!isThrall(o)&&!(o.charmedT>0)&&(enemies.includes(o)||police.includes(o)||citizens.includes(o));
+const crewNear=o=>(o.aggro||o._foe===player)&&!o._tf&&!(o.mayor&&!rivalAngry(o))&&!(o.kind==="contractor"&&!rivalAngry(o))&&dist(o,player)<(o.gun||o.kind==="contractor"?400:250);
+function crewThreat(e){const S=e._sn,R=S?1700:750;let b=null,bd=R;const see=o=>{if(!crewCan(o)||dist(o,player)>(S?850:620)&&!(o===e._hb))return;const d=dist(o,e);if(d<bd){bd=d;b=o;}};
+ for(const o of crewHits)if(timeNow-o.t<8)see(o.e);
+ if(e._hb&&timeNow-e._hbT<8)see(e._hb);
+ if(e._mm&&e._mm.f)for(const o of enemies)if(crewNear(o))see(o);
+ return b;}
+let crewHits=[]; /* 방금 나나 팀원을 공격한 사람 */
+function crewMark(o){if(!o||o===player||typeof o!=="object")return;crewHits=crewHits.filter(q=>q.e!==o&&timeNow-q.t<8);crewHits.push({e:o,t:timeNow});}
 function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으면 메뉴 세력에서 나중에 부른다 */
  const h=hgOf();if(tmHas(k))return true;const w=tmOwn(k),M=w||{k,z:-1,r:0};if(h.team.length>=CREW_CAP){if(!w&&h.bn.length<CREW_REST)h.bn.push(M);return false;}if(w)h.bn.splice(h.bn.indexOf(w),1);h.team.push(M);crewFix(h);tfMenT=0;return true;}
 function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),hp=Math.round(e.maxhp*D.hp),P=FOLK8[D.s];if(P&&!P.im){folkLoad(P,D.s);} /* 그림을 미리 불러온다 */
@@ -10473,9 +10482,9 @@ function turfMan(f,k,x,y){ /* 구역을 노리고 온 사람 */
 const crewOut=z=>{const n=crewOk(z).length;return n>=6?3:n>=2?2:n;};
 /* 습격이 오면 팀원이 달려온다. 한 번에 셋까지 나온다 */
 function crewCome(){for(let i=tfMen("my").filter(e=>dist(e,player)<(e._sn?1700:900)&&!(e._mm&&e._mm.f)).length;i<crewOut(war.biz?-1:war.z);i++){const m=crewPick(war.biz?-1:war.z),p=m&&warWay();if(!p)return;const e=crewMake(m,p.x,p.y);e._tz=war.z;{const q=warPt();e.homeX=e.wx=q.x;e.homeY=e.wy=q.y+60;}collide(e,14);enemies.push(e);if(TM[m.k].nm&&!m.said){m.said=1;setTimeout(()=>{if(m)m.said=0;},60000);floater(e.x,e.y-112,{jiwoo:"우리 동네는 못 줘!",dohyun:"야근보다 이게 낫네요!",youngsoo:"다친 사람은 뒤로 와요!",harin:"제일 먼저 도착!",minjun:"출발선은 여기다!",yuna:"나를 봐! 내가 주인공이야!"}[m.k],"#a7f3c9");}else if(!i&&!war.cr)floater(e.x,e.y-112,"팀원들, 막아라!","#a7f3c9");}}
-function crewFoe(e){ /* 팀원이 싸울 상대: 습격자, 또는 방금 나를 때린 사람 */
- const S=e._sn;let b=null,bd=S?1700:850;if(war&&war.on)for(const o of warFoes()){const d=dist(o,e);if(d<bd&&!(o.charmedT>0)){bd=d;b=o;}}
- if(!b&&tfHit&&tfHit.e&&timeNow-tfHit.t<6&&!tfHit.e.dead&&!isThrall(tfHit.e)&&enemies.includes(tfHit.e)&&dist(tfHit.e,e)<(S?1700:700))b=tfHit.e;if(!b&&e._mm&&e._mm.f)b=crewThreat(e);return b;}
+function crewFoe(e){ /* 팀원이 싸울 상대. 습격자는 나나 팀원 가까이 왔을 때부터 상대한다 */
+ let b=crewThreat(e),bd=e._sn?1700:850;if(!b&&war&&war.on)for(const o of warFoes()){const d=dist(o,e);if(d<bd&&!(o.charmedT>0)&&(dist(o,player)<420||d<320)){bd=d;b=o;}}
+ return b;}
 /* 영입한 팀원: 자기 구역에 두세 명씩 서 있다. 먼저 때리지 않으면 싸우지 않는다 */
 let tfFolT=0;
 function tickMen(dt){
@@ -12427,7 +12436,7 @@ function defendTarget(self){
   if(bestKey===null||key<bestKey){bestKey=key;best=t;}}
  return best;}
 function hurtPlayer(dmg,fromAngle,src){
- markPlayerEnemy(src); /* 맞지 않고 피했어도 공격한 상대는 적으로 기억한다 */
+ markPlayerEnemy(src);crewMark(src); /* 맞지 않고 피했어도 공격한 상대는 적으로 기억한다 */
  if(player.dead||player.dashT>0.12||zooBus())return;
  if(src&&src.kind==="contractor")dmg*=CONTRACTOR_DMG;
  if(shieldHp>0){const absorbed=Math.min(shieldHp,dmg);shieldHp-=absorbed;dmg-=absorbed;
@@ -12497,6 +12506,7 @@ function damageEntity(e,dmg,ang,kind,byPlayer,src){
  if(angelAtk&&!isEvil(e))return; /* 천사의 공격은 악인만 맞는다 */
 if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다치지 않는다 */
  if(byPlayer===undefined)byPlayer=true;if(isCrew(e)&&(byPlayer||src===player||isThrall(src)||isCrew(src)))return; /* 내 팀원은 내 공격에 다치지 않는다 */ /* NPC 차가 친 건 플레이어 범죄가 아니다 */
+ if(src&&dmg>0&&isCrew(e)&&!isCrew(src)){e._hb=src;e._hbT=timeNow;crewMark(src);}
  if(e._st&&e._st!=="foe"&&(byPlayer||src===player||isThrall(src)||e._st!=="ally"))return; /* 이야기 속 사람과 우리 편은 다치게 하지 않는다 */
  if(byPlayer&&isThrall(e))return; /* 내 공격·스킬은 수하를 다치게 하지 않는다 */
  if(isThrall(src))dmg*=2;
@@ -20749,6 +20759,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"용병은 먼저 공격하지 않는다",items:["용병은 가만히 있는 상대를 먼저 공격하지 않는다. 누가 나를 때리거나 쏘거나, 나를 노리고 바로 앞까지 오면 그때 막아선다.","용병이 맞으면 스스로 맞서고, 가까운 동료도 돕는다. 작전으로 보낸 목표는 그대로 공격한다."]},
  {date:"2026-12-28",title:"법원 · 시간 표시 · 키",items:["재판이 다시 법원 안에서 열린다. 판사석과 검사석, 변호사와 내가 앉는 피고인석이 있고, 일어나 걸어 다니거나 정문으로 달아날 수도 있다.","감옥의 남은 시간 표시를 한 줄로 줄여 화면을 덜 가린다.","용병마다 키가 달라졌다. 덩치 큰 사람과 키 큰 사람이 더 크다. 한강희는 리사와 같은 키로 맞췄다."]},
  {date:"2026-12-28",title:"1번 캐릭터 레베카",items:["1번 캐릭터의 이름은 레베카. 리사의 동생이고, 블라인드 최고의 요원이었다가 조직을 나와 여행 중이다. 본명은 아무도 모른다."]},
  {date:"2026-12-28",title:"1번 캐릭터 새 모습 + 발차기",items:["1번 캐릭터를 새 그림으로 바꿨다. 금발 단발에 붉은 눈, 검은 블레이저와 주름치마, 체인 가방.","8방향 모두 따로 그린 그림을 쓴다. 가방이 좌우로 옮겨 다니지 않는다.","발로만 싸운다. 공격 버튼은 낮은 앞차기 → 높은 앞차기 → 뛰어 차기, 발 버튼은 하이킥 연속기다. (PC: 공격은 왼쪽 클릭, 하이킥은 휠 클릭 또는 A)"]},
@@ -27102,7 +27113,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-171";
+const BUILD="20261228-172";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
