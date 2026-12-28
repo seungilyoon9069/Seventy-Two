@@ -4782,48 +4782,49 @@ function greatSprite(d,blocksH,dirs){
    {fx:-1,fy:0,back:0},{fx:-0.707,fy:-0.707,back:1},
    {fx:0,fy:-1,back:1},{fx:0.707,fy:-0.707,back:1}];
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  /* 세로줄·가로줄마다 늘 같은 값은 한 번만 계산해 둔다 */
+  const legA=A.cape?0.30:A.flame?0.34:0.40,legB=A.cape?0.46:A.flame?0.62:0.85,legK=A.flame?0.94:0.72;
+  const TX=Array.from({length:W2},(_,x)=>{const u=(x-cx0)/halfW,au=Math.abs(u);return{u,au,sg:Math.sign(u),wing:smooth(0.42,0.95,au),cape:smooth(0.33,0.55,au),leg:1-smooth(legA,legB,au)*legK};});
+  const TY=Array.from({length:H2},(_,y)=>{const v=Math.max(0,(y-dy0)/(H2-dy0)),t=clamp((v-0.655)/0.345,0,1);return{v,head:1-smooth(0.20,0.56,v),up:1-smooth(0.58,0.74,v),wing:1-smooth(0.72,0.92,v),cape:smooth(0.36,0.95,v),arm:smooth(0.46,0.72,v),tw:Math.pow(t,1.3),tl:Math.pow(t,1.55),ts:Math.sin(t*Math.PI)};});
   const lucFrame=(dir,p,amp,atk)=>{
    const D=DIRS[dir],src=odDir[dir];
    const cv2=document.createElement("canvas");cv2.width=W2;cv2.height=H2;
    const cc=cv2.getContext("2d"),img=cc.createImageData(W2,H2),dd=img.data;
    const bob=-(0.5-0.5*Math.cos(2*p))*0.9*sc*amp;
    const sway=Math.sin(p)*0.55*sc*amp*(1-Math.abs(D.fx)*0.45);
-   for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){
-     const u=(x-cx0)/halfW,v=Math.max(0,(y-dy0)/(H2-dy0)),au=Math.abs(u);
+   const sp=Math.sin(p),w1=(Math.sin(p+0.6)*1.5*amp+atk*3.2)*sc,w2=sp*0.4*amp+atk*2.0,ca=Math.max(amp,.45);
+   const legs=[-1,1].map(q=>{const lp=p+(q<0?0:Math.PI),lift=Math.max(0,Math.sin(lp))*amp;return{sw:-Math.cos(lp)*amp,lift,dy:lift*(2.1+0.9*Math.abs(D.fy))*sc};}),arms=[-1,1].map(q=>-Math.cos(p+(q<0?0:Math.PI))*amp);
+   for(let y=0;y<H2;y++){const Y=TY[y],v=Y.v,cX=A.cape?(Math.sin(p-v*3.4)*2.1*ca-D.fx*1.5*amp)*sc:0,cY=A.cape?Math.sin(p-v*3.4+1)*.9*ca*sc:0;for(let x=0;x<W2;x++){
+     const X=TX[x],u=X.u,au=X.au;
      /* 몸통·날개 너비는 원본 그대로. 반대쪽 날개는 좁히지 않고 그늘만 준다 */
      const opp=D.fx!==0&&u*D.fx<0;
      let sx=x;
      let sy=y;
-     const headW=1-smooth(0.20,0.56,v);
-     const upperW=1-smooth(0.58,0.74,v);
+     const headW=Y.head,upperW=Y.up;
      /* 머리·시선은 가는 쪽으로, 몸통은 걸음에 맞춰 흔들린다 */
      sx-=D.fx*0.45*sc*headW;
-     sx-=sway*upperW+Math.sin(p)*0.3*sc*headW*amp;
+     sx-=sway*upperW+sp*0.3*sc*headW*amp;
      sy-=bob*upperW;
      /* 날개: 바깥쪽일수록 작게 젓고, 공격 때는 크게 펼친다 */
-     const wingW=smooth(0.42,0.95,au)*(1-smooth(0.72,0.92,v));
-     sy-=(Math.sin(p+0.6)*1.5*amp+atk*3.2)*sc*wingW;
-     sx-=Math.sign(u)*(Math.sin(p)*0.4*amp+atk*2.0)*sc*wingW;
+     const wingW=X.wing*Y.wing;
+     sy-=w1*wingW;
+     sx-=X.sg*w2*sc*wingW;
      if(A.cape){ /* 망토처럼 긴 날개: 아래로 갈수록 한 박자 늦게 물결친다 */
-       const cw=smooth(0.33,0.55,au)*smooth(0.36,0.95,v),ca=Math.max(amp,.45);
-       sx-=(Math.sin(p-v*3.4)*2.1*ca-D.fx*1.5*amp)*sc*cw;sy-=Math.sin(p-v*3.4+1)*.9*ca*sc*cw;}
+       const cw=X.cape*Y.cape;
+       sx-=cX*cw;sy-=cY*cw;}
      if(atk>0){sx-=D.fx*1.6*sc*atk*upperW;sy+=atk*0.5*sc*upperW;}
      /* 팔: 같은 쪽 다리와 반대로 흔든다 */
      if(v>0.46&&v<0.72&&au>0.20&&au<0.62){
-       const sideS=x<cx0?-1:1,armP=p+(sideS<0?0:Math.PI);
-       const t=smooth(0.46,0.72,v),armSwing=-Math.cos(armP)*amp;
+       const t=Y.arm,armSwing=arms[x<cx0?0:1];
        sx-=D.fx*1.7*sc*armSwing*t;
        sy-=(1-Math.abs(D.fx))*1.1*sc*armSwing*t;}
      /* 다리: 엉덩이는 고정, 발끝으로 갈수록 크게 나가고 든다 */
      let farLeg=0;
      if(v>0.655){
-       const t=clamp((v-0.655)/0.345,0,1),tw=Math.pow(t,1.3);
-       const sideS=sx<cx0?-1:1,legP=p+(sideS<0?0:Math.PI);
-       const swing=-Math.cos(legP)*amp,lift=Math.max(0,Math.sin(legP))*amp;
-       const legMask=1-smooth(A.cape?0.30:A.flame?0.34:0.40,A.cape?0.46:A.flame?0.62:0.85,au)*(A.flame?0.94:0.72); /* 검은 불꽃은 늦게 따라온다 */
-       sx-=(D.fx*3.9*swing+sideS*(1-Math.abs(D.fx))*0.45*swing
-            +D.fx*1.3*lift*Math.sin(t*Math.PI))*sc*tw*legMask;
-       sy+=lift*(2.1+0.9*Math.abs(D.fy))*sc*Math.pow(t,1.55)*legMask;
+       const sideS=sx<cx0?-1:1,G=legs[sideS<0?0:1],legMask=X.leg; /* 검은 불꽃은 늦게 따라온다 */
+       sx-=(D.fx*3.9*G.sw+sideS*(1-Math.abs(D.fx))*0.45*G.sw
+            +D.fx*1.3*G.lift*Y.ts)*sc*Y.tw*legMask;
+       sy+=G.dy*Y.tl*legMask;
        if(D.fx!==0&&sideS*D.fx<0)farLeg=1;}
      let isx=Math.round(sx),isy=Math.round(sy);
      if(isx<0||isy<0||isx>=W2||isy>=H2)continue;
@@ -4834,7 +4835,7 @@ function greatSprite(d,blocksH,dirs){
      if(!src[so+3])continue;
      const farWing=opp&&au>0.42&&v<0.72?0.94:1;
      const dim=(farLeg&&A.flame<5?0.82:1)*farWing; /* 먼 쪽 다리·날개는 그늘져 가까이·멀리가 읽힌다 */
-     dd[o]=src[so]*dim;dd[o+1]=src[so+1]*dim;dd[o+2]=src[so+2]*dim;dd[o+3]=src[so+3];}
+     dd[o]=src[so]*dim;dd[o+1]=src[so+1]*dim;dd[o+2]=src[so+2]*dim;dd[o+3]=src[so+3];}}
    if(A.burn){ /* 날개 가장자리의 금빛 자리마다 불씨를 둔다 */
      const L=[];for(let x=2;x<W2-2;x++){if(Math.abs(x-cx0)/halfW<.36)continue;
        for(let y=dy0;y<H2*.86;y++){const o=(y*W2+x)*4;if(!dd[o+3]||dd[o-W2*4+3])continue;
@@ -4847,9 +4848,14 @@ function greatSprite(d,blocksH,dirs){
      cv2._gl=L;}
    cc.putImageData(img,0,0);return cv2;};
   const made={walk:[],idle:[],atk:[]};
+  let lastT=-1e9,lastMs=0;
   const get=(kind,dir,f)=>{const row=made[kind][dir]||(made[kind][dir]=[]);
-    return row[f]||(row[f]=kind==="walk"?lucFrame(dir,f/16*Math.PI*2,1,0):kind==="atk"?lucFrame(dir,Math.PI/2,0.25,Math.sin(f/3*Math.PI))
-      :lucFrame(dir,f/4*Math.PI*2,0.14,0));};
+    if(row[f])return row[f];
+    /* 새 그림은 한꺼번에 만들지 않는다. 방금 하나 만들었으면 가장 가까운 자세를 잠깐 대신 쓴다 */
+    const t0=performance.now();if(kind!=="atk"&&t0-lastT<lastMs*8){const N=kind==="walk"?16:4;for(let k=1;k<=N>>1;k++){const q=row[(f+k)%N]||row[(f+N-k)%N];if(q)return q;}}
+    const im=build(kind,dir,f);lastT=performance.now();lastMs=lastT-t0;return row[f]=im;};
+  const build=(kind,dir,f)=>(kind==="walk"?lucFrame(dir,f/16*Math.PI*2,1,0):kind==="atk"?lucFrame(dir,Math.PI/2,0.25,Math.sin(f/3*Math.PI))
+      :lucFrame(dir,f/4*Math.PI*2,0.14,0));
   return{get,lucWalk:made.walk,lucIdle:made.idle,lucAtk:made.atk,w:W2,h:H2,pad:PAD,bodyH:bodyB+PAD*2};
 }
 /* 발밑에서 타오르는 불길: 루시퍼는 보라, 사탄은 붉은 불.
@@ -9049,7 +9055,7 @@ function burst(x,y,col,n,spd){if(quietHit&&n<=12)return;if(msMute)return;n=Math.
  if(particles.length>(isTouch()?520:900))n=Math.min(n,10); /* 이미 많으면 줄여서 메모리·프레임 보호 */
  for(let i=0;i<n;i++){const a=rand(0,6.28),s=rand(30,spd||190);
  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:0,life:rand(.3,.8),col,size:rand(3,7)});}}
-let _staticSolids=null,_propSolids=[],_propSolidsT=0,_treeGrid=null,_solidGrid=null;
+const _nearBuf=[];let _nearId=0;let _staticSolids=null,_propSolids=[],_propSolidsT=0,_treeGrid=null,_solidGrid=null;
 function staticSolids(){
  if(_staticSolids)return _staticSolids;
  _staticSolids=[...BUILDINGS.map(b=>({x:b.x,y:b.y+b.h*0.16,w:b.w,h:b.h*0.84})),
@@ -9090,10 +9096,10 @@ function collide(e,r){
      toast("⛓ <b>탈옥 성공!</b> 경찰이 쫓아온다<br>다음 체포 시 형량 +60초 추가",4600);saveGame(true);
      news("속보: 광화문 유치장에서 피의자가 벽을 부수고 탈옥했습니다. 경찰이 추격 중입니다.");}
  }
- const _near=new Set();
+ const _near=_nearBuf,_st=++_nearId;_near.length=0;
  if(_solidGrid){const cgx=Math.floor(e.x/300),cgy=Math.floor(e.y/300);
    for(let gx=cgx-1;gx<=cgx+1;gx++)for(let gy=cgy-1;gy<=cgy+1;gy++){
-     const cell=_solidGrid[gx+","+gy];if(cell)cell.forEach(sol=>_near.add(sol));}}
+     const cell=_solidGrid[gx+","+gy];if(cell)for(const sol of cell)if(sol._ns!==_st){sol._ns=_st;_near.push(sol);}}}
  for(const s of (_solidGrid?_near:solids)){
    if(e.x<s.x-r||e.x>s.x+s.w+r||e.y<s.y-r||e.y>s.y+s.h+r)continue;
    const nx=clamp(e.x,s.x,s.x+s.w),ny=clamp(e.y,s.y,s.y+s.h);
@@ -14208,7 +14214,6 @@ function storyTick(dt){
  else if(s&&s.k==="final"){story.ft=(story.ft||0)+dt;if(story.ft>4&&!player.dead&&!player.jailed&&$("uiPanel").style.display!=="flex"){story.ft=-8;storyFinal();}}
  sideTick(dt);bookTick(dt);lifeTick(dt);knTick(dt);
  if(s&&(story.fx=(story.fx||0)-dt)<=0){story.fx=3;const p=storySpot();if(p&&!p.flag&&(p.npcId||p.rival)&&!p.aggro)nvFix(p);}
- story.hud=(story.hud||0)-dt;if(story.hud<=0){story.hud=.5;updateHUD();}
  const md=enemies.filter(e=>e._st==="foe"&&!e.dead&&!e.dm&&e.tier>7).sort((a,b)=>dist(a,player)-dist(b,player))[0],m=md||getMayor(),bb=$("bossBar"),vt=!!(heist&&heist.k==="smash"&&vaultProg&&inInterior),show=vt||!!(m&&m.aggro&&dist(m,player)<1100&&!inInterior&&!inStation);
  if(bb._on!==show){bb._on=show;bb.style.display=show?"block":"none";}
  bb.classList.toggle("vt",vt);if(vt){$("bossFill").style.width=vaultProg.hp/VAULT_HP*100+"%";const t="🔐 은행 금고 "+Math.ceil(vaultProg.hp).toLocaleString();if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}
@@ -20358,7 +20363,9 @@ function discUrl(D,col,full,ring){
  if(ring){const q=(a,b)=>{x.fillStyle="#d2ab68";for(let k=0;k<5;k++)for(let m=-k;m<=k;m++)x.fillRect(Math.round(r+(a?a*(r-10-k):m)),Math.round(r+(b?b*(r-10-k):m)),1,1);};q(0,-1);q(0,1);q(-1,0);q(1,0);}
  if(col==="knob")for(let k=-6;k<=6;k++){x.fillStyle=k<0?"#f6e3b4":"#d2ab68";x.fillRect(Math.round(r-6+Math.abs(k)),Math.round(r+k),(6-Math.abs(k))*2+1,1);}
  return _disc[id]="url("+c.toDataURL()+")";}
-function discFit(b,col,full,ring){const dq=col+!!full+innerWidth,dn=performance.now();if(b._dq===dq&&b._disc&&dn-b._dt<1000)return;b._dq=dq;b._dt=dn;const D=b.offsetWidth;if(!D)return;const id=D+col+!!full;if(b._disc===id)return;b._disc=id;b.style.backgroundImage=discUrl(D,col,!!full,!!ring);}
+/* 단추 크기는 바뀔 때만 다시 잰다. 그릴 때마다 재면 화면 배치를 통째로 다시 계산해 멈칫한다 */
+const _discRO=typeof ResizeObserver==="undefined"?null:new ResizeObserver(l=>{for(const q of l)q.target._dq=null;});
+function discFit(b,col,full,ring){const dq=col+!!full+VW,dn=performance.now();if(b._dq===dq&&(_discRO&&b._ro||b._disc&&dn-b._dt<1000))return;if(_discRO&&!b._ro){b._ro=1;_discRO.observe(b);}b._dq=dq;b._dt=dn;const D=b.offsetWidth;if(!D)return;const id=D+col+!!full;if(b._disc===id)return;b._disc=id;b.style.backgroundImage=discUrl(D,col,!!full,!!ring);}
 /* 다섯 글자까지는 한 줄, 더 길면 띄어쓰기에서 두 줄로 */
 function skName2(n){
  if(n.length<=5||!n.includes(" "))return escHtml(n);
@@ -20509,7 +20516,6 @@ function updateHUD(){
 setInterval(()=>{
  $("clock").textContent=gameClockStr();
  $("place").textContent=String(hourPhase().label||"").replace(" 시간","")+" · "+placeName().split(" · ")[0];$("place").title=placeName();
- if(mode==="play")updateHUD();
 },500);
 /* ================= 날씨 (서울 실시간) ================= */
 let wxLast=null,wxRetry=0,wxBusy=false;
@@ -20945,20 +20951,20 @@ $("destClose").onclick=()=>{$("destScr").style.display="none";toast("열차에�
 function wonKo(n){const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=Math.round(n%1e4);
  return [e?e.toLocaleString()+"억":"",m?m.toLocaleString()+"만":"",w||!e&&!m?w.toLocaleString():""].filter(Boolean).join(" ")+(w||!e&&!m?"원":" 원");}
 const PROPERTIES=[
- {id:"home14",name:"광화문 반지하",x:540,y:1940,price:8000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
- {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:18000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
- {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:42000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
- {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:120000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
- {id:"home4",name:"명동 아파트",x:5042,y:3260,price:80000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
- {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:650000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
- {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:15000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
- {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:1800000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
- {id:"home8",name:"골든캐슬",x:11380,y:8280,price:9000000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체가 내 소유다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스가 내 집이다. 엘리베이터로 층을 오간다."},
- {id:"home9",name:"잠실 한강뷰 아파트",x:16180,y:8280,price:150000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
- {id:"home10",name:"방배 주택",x:4180,y:9480,price:140000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
- {id:"home11",name:"과천 전원주택",x:4600,y:13300,price:90000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
- {id:"home12",name:"하남 전원주택",x:20980,y:4680,price:55000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
- {id:"home13",name:"성남 들판 주택",x:10400,y:15600,price:60000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
+ {id:"home14",name:"광화문 반지하",x:540,y:1940,price:18000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
+ {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:28000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
+ {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:52000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
+ {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:130000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
+ {id:"home4",name:"명동 아파트",x:5042,y:3260,price:90000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
+ {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:660000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
+ {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:25000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
+ {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:1810000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
+ {id:"home8",name:"골든캐슬",x:11380,y:8280,price:9010000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체가 내 소유다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스가 내 집이다. 엘리베이터로 층을 오간다."},
+ {id:"home9",name:"잠실 한강뷰 아파트",x:16180,y:8280,price:510000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
+ {id:"home10",name:"방배 주택",x:4180,y:9480,price:150000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
+ {id:"home11",name:"과천 전원주택",x:4600,y:13300,price:100000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
+ {id:"home12",name:"하남 전원주택",x:20980,y:4680,price:65000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
+ {id:"home13",name:"성남 들판 주택",x:10400,y:15600,price:70000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
 ];
 /* 골든캐슬: 9층 건물 전체가 플레이어 소유. 집 버튼은 9층 펜트하우스로 간다. */
 const BEST_HOME_ID="home8";
@@ -21046,6 +21052,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"더 부드럽게",items:["큰 악마가 방향을 바꿀 때 멈칫하던 것을 줄였다.","사람들이 몸을 돌릴 때와 화면 단추를 다시 그릴 때 드는 힘을 줄여 느린 폰에서도 덜 끊긴다. 겉모습은 그대로다.","모든 집값이 1,000만 원씩 올랐다. 잠실 한강뷰 아파트는 5억 1,000만 원이 됐다."]},
  {date:"2026-12-29",title:"산과 개천에서도 같은 속도",items:["산과 개천에 들어가도 느려지지 않는다. 잔디밭과 밭에서만 조금 느려진다"]},
  {date:"2026-12-29",title:"차 운전 손맛",items:["차마다 최고 속도, 가속, 코너링이 다르다. 부가티처럼 빠른 차는 속도를 낮추고 더 작게 돌게 해서 다루기 쉬워졌다","포르쉐와 맥라렌은 코너를 잘 돌고, 롤스로이스와 G바겐은 묵직하다. 승용차는 조금 느려진 대신 잘 돈다"]},
  {date:"2026-12-29",title:"레베카 걷는 모습",items:["레베카가 여덟 방향 모두 팔을 흔들며 걷고 뛴다. 차렷 자세로 걷던 것이 없어졌다"]},
@@ -23812,7 +23819,11 @@ function drawArm(F,s){const A=LSA[ARM.i],q=F.at[8][ARM.fire?A[3]:A[2]],m=A[2]?-1
 function folkLoad(F,n){F._nm=n;const im=F.im=new Image(),ok=()=>{if(im.naturalWidth)F.ok=1;};im.onload=()=>{if(im.decode)im.decode().then(ok,ok);else ok();};im.src="assets/folk8-"+n+"-v"+(F.v||1)+".webp";}
 /* 용병 걸음: 주인공처럼 서 있는 그림에서 두 다리를 나눠 번갈아 내딛는다. 주인공 걸음이 바라보는 쪽에 맞춰 그림을 뒤집어 두고, 그릴 때 되돌린다 */
 const FW_FLIP={left:1,frontR:1,backL:1};
-function folkFrame(F,row){const M=F._wf||(F._wf={});if(M[row])return M[row];const q=F.at?F.at[row][0]:null,k=Math.min(1,206/F.h),w=Math.round(F.w*k),h=Math.round(F.h*k),c=document.createElement("canvas");c.width=w;c.height=h;
+/* 한 방향을 그리면 나머지 방향은 한가할 때 한 장씩 미리 만든다. 처음 몸을 돌릴 때 멈칫하지 않게 */
+const _folkQ=[];let _folkT=0;
+function folkWarm(){_folkT=0;const q=_folkQ.shift();if(!q)return;try{folkFrame(q[0],q[1]);}catch(e){}folkNext();}
+function folkNext(){if(!_folkT&&_folkQ.length)_folkT=setTimeout(()=>{if(typeof requestIdleCallback==="function")requestIdleCallback(folkWarm,{timeout:1500});else folkWarm();},90);}
+function folkFrame(F,row){const M=F._wf||(F._wf={});if(M[row])return M[row];if(!F._wq&&F.rows){F._wq=1;F.rows.forEach((d,i)=>{if(i!==row)_folkQ.push([F,i]);});folkNext();}const q=F.at?F.at[row][0]:null,k=Math.min(1,206/F.h),w=Math.round(F.w*k),h=Math.round(F.h*k),c=document.createElement("canvas");c.width=w;c.height=h;
  const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";if(FW_FLIP[F.rows[row]]){g.translate(w,0);g.scale(-1,1);}
  if(q)g.drawImage(F.im,q[0],q[1],q[2],q[3],q[4]*k,q[5]*k,q[2]*k,q[3]*k);else g.drawImage(F.im,0,row*F.h,F.w,F.h,0,0,w,h);
  /* 그림이 있는 데까지만 남긴다. 총·칼·긴 머리도 잘리지 않는다 */
@@ -27493,7 +27504,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-187";
+const BUILD="20261228-188";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -27855,7 +27866,7 @@ function loop(now){
      loop.errN=(loop.errN||0)+1;
      if(loop.errN===1&&window.console)console.error("render error",err);
      try{ctx.restore();}catch(e2){}}
-   if((loop.n=(loop.n||0)+1)%12===0)try{updateHUD();}catch(err){}}
+   if(now-(loop.h||0)>200){loop.h=now;try{updateHUD();}catch(err){}}} /* 상태창은 1초에 다섯 번이면 충분하다 */
 }
 requestAnimationFrame(loop);
 /* 길안내 지도는 시작하고 한가할 때 미리 만들어 둔다 (처음 길을 찾을 때 멈칫하지 않게) */
