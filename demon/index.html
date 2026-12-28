@@ -4391,7 +4391,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");} /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");["kick","high"].forEach(k=>["U","D"].forEach(d=>q[k+d]=loadSprite("assets/hero1-"+k+d+"-sheet-20261228v32.png"+ART_R)));["kick","punch"].forEach(k=>["U","D"].forEach(d=>CHAR_SHEETS[7][k+d]=loadSprite("assets/hero8-"+k+d+"-sheet-20261228v32.png"+ART_R)));} /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
 CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
@@ -6197,17 +6197,13 @@ const HIGH1_PHASES=[{wind:.10,strike:.09,rec:.13,hf:3,hx:45,seq:[[1,.05],[2,.10]
 const canKick=()=>(selChar===7||selChar===0)&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
 const atkSet=()=>isKicker()?(selChar?KICK_PHASES:HIGH1_PHASES):canKick()?(selChar?FIST_PHASES:FIST1_PHASES):ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
 function kickNow(set,attackT,face){ /* 지금 보일 주먹·발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
- if(!set.kick)return null;[set.kick,set.punch,set.high].forEach(m=>{if(m&&m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
- const high=isKicker()&&set.high,foot=!!high||isKicker()||!set.punch,im=high||(foot?set.kick:set.punch);
+ if(!set.kick)return null;[set.kick,set.punch,set.high,set.kickU,set.kickD,set.highU,set.highD,set.punchU,set.punchD].forEach(m=>{if(m&&m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
+ const high=isKicker()&&set.high,foot=!!high||isKicker()||!set.punch,ud=Math.sin(face)<-.42?"U":Math.sin(face)>.42?"D":""; /* 위로 치면 뒷모습, 아래로 치면 앞모습 */
+ let im=high||(foot?set.kick:set.punch);if(ud){const v=set[(high?"high":foot?"kick":"punch")+ud];if(v&&v._ready&&v._comp&&v._comp.width)im=v;}
  if(!(attackT>0)||!im._ready||!im._comp||!im._comp.width)return null;
  const P=atkP();if(!P.seq)return null;const t=(player.atkDur||.3)-attackT,q=P.seq.find(q=>t<q[1])||P.seq[P.seq.length-1],c=Math.cos(face);
  if(Math.abs(c)>.2)player._kickS=c<0?-1:1;
  return{im,frame:q[0],lift:q[2]||0,s:player._kickS||1,fist:!foot,hx:P.hx||49,hit:q[0]===(P.hf||3)?t-P.wind:-1};}
-function drawKickHit(c,K,k){if(!selChar)return; /* 1번은 타격 효과 없이 동작만 보인다 */ /* 발끝에 튀는 네모 별과 짧은 잔상 */
- if(K.hit<0||K.hit>.075)return;const w=BLOCK*1.5,x=K.s*K.hx*k,y=-61*k;
- [[0,0],[2,0],[-2,0],[0,2],[0,-2],[3,-3],[3,3],[-3,-3]].forEach((q,i)=>px(c,x+q[0]*w-w/2,y+q[1]*w-w/2,w,w,i&1?"#ffe58a":"#ffffff"));
- if(K.fist)for(let i=0;i<3;i++)px(c,K.s*(K.hx-26+i*7)*k,(-70+i%2*20)*k,w*2,w,"rgba(255,255,255,"+(.3+i*.15)+")");
- else for(let i=0;i<4;i++)px(c,K.s*(14+i*8)*k,-34*k-i*3*k,w*2,w,"rgba(255,255,255,"+(.25+i*.14)+")");}
 let hitstopT=0,hitstopDelay=0;
 function atkPhase(pr,combo){
  const P=ATK_PHASES[combo]||ATK_PHASES[0],dur=P.wind+P.strike+P.rec,t=pr*dur;
@@ -6603,7 +6599,6 @@ if(set===CHAR_SHEETS[0])sit1Load();
   drawFr(set2.dark[frame]);ctx.globalAlpha=1;}
  ctx.restore();
  if(npcFist&&!fistUp)fistNow();
- if(kick)drawKickHit(ctx,kick,height/98);
  /* 옷 오버레이는 절차적 그림이라 왼쪽 방향(dirFlip) 기준으로 반전한다 —
     시트 반전(sheetFlip)과 섞으면 남동·서남에서 옷이 반대쪽으로 기운다 */
  if(ITEM_APPEARANCE&&ent===player&&!opts.noOutfit){const _o=equippedOutfit();
@@ -14535,8 +14530,8 @@ function koPose(e,fn){
  labelQueue.push(()=>{const x=snapB(e.x+30),y=snapB(e.y-30);for(let i=0;i<3;i++){const a=timeNow*3+i*2.09,sx=Math.round(x+Math.cos(a)*15),sy=Math.round(y+Math.sin(a)*5);px(ctx,sx-3,sy,9,3,"#ffd60a");px(ctx,sx,sy-3,3,9,"#ffd60a");}
   px(ctx,e.x-20,e.y+14,40,6,"#1a1424");px(ctx,e.x-18,e.y+16,36*clamp((e._ko-timeNow)/KO_T,0,1),2,"#ffd60a");});}
 function drawKoRing(){if(!koRing)return;const a=(timeNow-koRing.t)/.7;if(a>=1){koRing=null;return;}ctx.globalAlpha=.55*(1-a);for(let i=0;i<44;i++){const q=i/44*6.283;px(ctx,snapB(koRing.x+Math.cos(q)*KO_SEE),snapB(koRing.y+Math.sin(q)*KO_SEE),5,5,"#ffd60a");}ctx.globalAlpha=1;}
-let quietHit=false; /* 1번의 발차기: 맞을 때 튀는 점과 화면 흔들림이 없다 */
-function playerAttack(kind){quietHit=!selChar;try{meleeAttack(kind);}finally{quietHit=false;}}
+let quietHit=false; /* 1번과 한강희의 공격: 맞을 때 튀는 점과 화면 흔들림이 없다 */
+function playerAttack(kind){quietHit=!selChar||selChar===7;try{meleeAttack(kind);}finally{quietHit=false;}}
 function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 1번·한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
@@ -21019,6 +21014,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"레베카 · 한강희 앞뒤 공격",items:["위쪽을 공격하면 뒷모습으로, 아래쪽을 공격하면 앞모습으로 찬다. 한강희는 주먹도 앞뒤로 뻗는다","한강희가 때릴 때 튀던 별과 하얀 줄을 없앴다"]},
  {date:"2026-12-28",title:"용병 부르기 · 실내 동행 · 용병 계약",items:["부르기 단추(PC는 C)를 누르면 용병이 바로 내 곁에 선다","가게, 집, 동물원, 지하철역에도 용병이 함께 들어온다","내 용병은 다른 조직이 못 데려가고, 다른 조직과 계약한 용병은 그쪽이 계약을 끝내야 고용할 수 있다","동물원과 경마장 바닥 그림이 두 배 또렷해졌다","다른 조직은 하급 용병부터 시작하고, 내가 자라는 만큼만 등급이 오른다. 특급은 데려가지 않는다"]},
  {date:"2026-12-28",title:"용병 걸음걸이 · 멀리서 나는 소리",items:["용병이 내 걸음에 맞춰 걷고, 내가 뛰면 같이 뛴다","용병도 주인공처럼 다리를 번갈아 내디디며 걷고 뛴다","화면 밖에서 벌어지는 싸움은 소리도, 말도, 이름도 나오지 않는다. 가까이 가서 보이면 들린다"]},
  {date:"2026-12-28",title:"리사 새 모습",items:["리사의 얼굴과 머릿결이 더 또렷해졌다. 눈매와 붉은 입술, 금장식이 살아난다. 서기, 걷기, 사격, 발차기 모두 같은 얼굴이다."]},
@@ -27457,7 +27453,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-178";
+const BUILD="20261228-179";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
