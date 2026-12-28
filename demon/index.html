@@ -1467,7 +1467,7 @@ let greaterOmenT=300;
 /* 확정 캐릭터 6명 (1번 금발 단발 · 2번 핑크 롱헤어 · 3번 흑발 남자 ·
    4번 갈색 양갈래 · 5번 갈색 머리 남자 · 6번 붉은 눈 남자) */
 const CHARS=[
- {desc:"1번 금발 단발 · 검은 코트",theme:"#f2c14e",hair:"#f2c14e",hairD:"#d99a2b",style:"bob",jacket:"#1c1c22",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffe3c8"},
+ {desc:"1번 금발 단발 · 검은 블레이저",theme:"#f2c14e",hair:"#f2c14e",hairD:"#d99a2b",style:"bob",jacket:"#1c1c22",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffe3c8"},
  {desc:"2번 핑크 롱헤어 · 크림 재킷",theme:"#f28bb4",hair:"#f28bb4",hairD:"#d95f8e",style:"long",jacket:"#efe3d0",shirt:"#1c1c22",pants:"#1c1c22",shoes:"#ffffff",skin:"#ffe3c8"},
  {desc:"3번 흑발 남자 · 검은 재킷 · 체인",theme:"#a78bfa",hair:"#26222a",hairD:"#17141c",style:"messy",jacket:"#1e1e26",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffd9b3"},
  {desc:"4번 갈색 양갈래 · 크림 니트",theme:"#fb923c",hair:"#b06a3b",hairD:"#8a4f27",style:"pony",jacket:"#f3e9d7",shirt:"#f3e9d7",pants:"#26304d",shoes:"#222228",skin:"#ffe3c8"},
@@ -4347,11 +4347,11 @@ function loadSheetSet(prefix,ver,diag){
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
 const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-",6:"hero7-",7:"hero8-"};
-const HERO_VER={0:"20261226v25",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27",7:"20261227v30"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
+const HERO_VER={0:"20261228v31",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27",7:"20261227v30"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
-0:{src:"assets/hero1-preview-sheet-v25.png",w:964,h:768,cells:{nw:[0,0,240,384],n:[241,0,229,384],ne:[482,0,228,384],w:[723,0,241,384],e:[0,384,240,384],sw:[241,384,226,384],s:[482,384,225,384],se:[723,384,229,384]}},
+0:{src:"assets/hero1-preview-sheet-v31.png",w:1120,h:768,cells:{nw:[0,0,129,384],n:[280,0,135,384],ne:[560,0,143,384],w:[840,0,129,384],e:[0,384,132,384],sw:[280,384,146,384],s:[560,384,145,384],se:[840,384,136,384]}},
 1:{src:"assets/hero2-preview-sheet-v25.png",w:1116,h:768,cells:{nw:[0,0,262,384],n:[279,0,278,384],ne:[558,0,262,384],w:[837,0,249,384],e:[0,384,247,384],sw:[279,384,274,384],s:[558,384,277,384],se:[837,384,279,384]}},
 2:{src:"assets/hero3-preview-sheet-v26.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
 3:{src:"assets/hero4-preview-sheet-v26.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
@@ -4370,9 +4370,10 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));CHAR_SHEETS[7].tall=1.17;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");} /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
+CHAR_SHEETS[7].tall=1.17;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
-CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k;set[k]._prio=true;}));
+CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
 /* 기본 액세서리 분리: 사각형으로 덮지 않는다. 액세서리 픽셀만 골라 마스킹하고
    가장 가까운 원본 픽셀로 메워 얼굴·머리·몸 비율·옷·선명도가 원본 그대로다.
    가방처럼 몸 밖으로 나온 부분은 투명하게 지우고, 손(피부)은 남긴다.
@@ -6080,8 +6081,8 @@ function drawOutfit(c,outfit,dir,walk,moving,u,sit,atk){
 
 function sheetReady(set,dir){
  const im=(dir==="frontR"||dir==="frontL")?((dir==="frontL"?set.altL:set.altR)||set.frontR||set.front)
-  :(dir==="backR"||dir==="backL")?(set.backR||set.back)
-  :dirBack(dir)?set.back:dirSide(dir)?set.side:set.front;
+  :(dir==="backR"||dir==="backL")?(dir==="backL"&&set.backL||set.backR||set.back)
+  :dirBack(dir)?set.back:dirSide(dir)?(dir==="left"&&set.sideL||set.side):set.front;
  if(!im)return null;
  if(im._ensure)im._ensure(); /* 처음 그릴 때, 버려진 뒤 다시 그릴 때 불러온다 */
  if(im._ready&&im._comp&&im._comp.width)return im;
@@ -6165,16 +6166,23 @@ const KICK_PHASES=[{wind:.09,strike:.09,rec:.13,seq:[[0,.045],[1,.09],[3,.21],[4
 const FIST_PHASES=[{wind:.07,strike:.08,rec:.13,hf:3,hx:49,seq:[[1,.045],[2,.075],[3,.18],[6,.28]]},
                    {wind:.05,strike:.08,rec:.13,hf:4,hx:41,seq:[[1,.05],[4,.17],[6,.26]]},
                    {wind:.11,strike:.10,rec:.19,hf:5,hx:46,seq:[[0,.06],[1,.11],[5,.27],[6,.34],[7,.40]]}];
-const canKick=()=>selChar===7&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
-const atkSet=()=>isKicker()?KICK_PHASES:canKick()?FIST_PHASES:ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
+/* 1번(금발 단발)은 발로만 싸운다. 공격 단추 = 앞차기(낮게·높게·뛰어서), 발 단추 = 하이킥 */
+const FIST1_PHASES=[{wind:.09,strike:.08,rec:.11,hf:10,hx:35,seq:[[8,.05],[9,.09],[10,.20],[11,.28]]},
+                   {wind:.07,strike:.08,rec:.13,hf:3,hx:40,seq:[[1,.04],[2,.07],[3,.19],[4,.28]]},
+                   {wind:.13,strike:.10,rec:.19,hf:12,hx:37,seq:[[0,.05],[5,.13],[12,.27,18],[6,.34],[0,.42]]}];
+const HIGH1_PHASES=[{wind:.10,strike:.09,rec:.13,hf:3,hx:45,seq:[[1,.05],[2,.10],[3,.23],[6,.32]]},
+                   {wind:.07,strike:.09,rec:.13,hf:4,hx:45,seq:[[9,.03],[2,.07],[4,.19],[6,.29]]},
+                   {wind:.14,strike:.10,rec:.20,hf:5,hx:45,seq:[[0,.05],[1,.10],[2,.14],[5,.30],[6,.37],[11,.44]]}];
+const canKick=()=>(selChar===7||selChar===0)&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
+const atkSet=()=>isKicker()?(selChar?KICK_PHASES:HIGH1_PHASES):canKick()?(selChar?FIST_PHASES:FIST1_PHASES):ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
 function kickNow(set,attackT,face){ /* 지금 보일 주먹·발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
- if(!set.kick)return null;[set.kick,set.punch].forEach(m=>{if(m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
- const foot=isKicker(),im=foot?set.kick:set.punch;
+ if(!set.kick)return null;[set.kick,set.punch,set.high].forEach(m=>{if(m&&m._ensure)m._ensure();}); /* 둘 다 미리 읽어 둔다 */
+ const high=isKicker()&&set.high,foot=!!high||isKicker()||!set.punch,im=high||(foot?set.kick:set.punch);
  if(!(attackT>0)||!im._ready||!im._comp||!im._comp.width)return null;
  const P=atkP();if(!P.seq)return null;const t=(player.atkDur||.3)-attackT,q=P.seq.find(q=>t<q[1])||P.seq[P.seq.length-1],c=Math.cos(face);
  if(Math.abs(c)>.2)player._kickS=c<0?-1:1;
  return{im,frame:q[0],lift:q[2]||0,s:player._kickS||1,fist:!foot,hx:P.hx||49,hit:q[0]===(P.hf||3)?t-P.wind:-1};}
-function drawKickHit(c,K,k){ /* 발끝에 튀는 네모 별과 짧은 잔상 */
+function drawKickHit(c,K,k){if(!selChar)return; /* 1번은 타격 효과 없이 동작만 보인다 */ /* 발끝에 튀는 네모 별과 짧은 잔상 */
  if(K.hit<0||K.hit>.075)return;const w=BLOCK*1.5,x=K.s*K.hx*k,y=-61*k;
  [[0,0],[2,0],[-2,0],[0,2],[0,-2],[3,-3],[3,3],[-3,-3]].forEach((q,i)=>px(c,x+q[0]*w-w/2,y+q[1]*w-w/2,w,w,i&1?"#ffe58a":"#ffffff"));
  if(K.fist)for(let i=0;i<3;i++)px(c,K.s*(K.hx-26+i*7)*k,(-70+i%2*20)*k,w*2,w,"rgba(255,255,255,"+(.3+i*.15)+")");
@@ -6231,8 +6239,21 @@ function walkParts(img){
  return img._wp={x0,x1,mid,bot,e0,e1,gap,wide};}
 /* 한강희 옆모습은 두 다리가 벌어진 채 그려져 있다. 구두 경계를 따라 두 다리로 나누고,
    앞쪽 구두의 가려진 굽은 같은 모양인 뒤쪽 구두로 채운다. (178×182 기준 좌표) */
+/* 1번(맨다리·구두): 그림마다 두 다리 사이 경계 [세로, 가로]를 재 둔 표. 구두 조각이 떨어지거나 발이 겹치지 않는다 */
+const LEG1={front:[119,92,92,92,92,92,92,93,93,93,93,94,94,94,94,95,95,95,96,96,96,97,97,97,97,98,98,98,98,99,99,99,99,99,99,99,99,99,99,99,100,101,101,102,102,102,102,102,102,102,101,101,101,101,101,100,100,100,100,100,99,97,96,95,93,89,89,89,89,89,89,89,89,89],frontR:[119,91,91,91,92,92,91,92,92,92,92,92,93,93,93,94,94,95,95,95,95,96,96,97,97,97,97,98,98,98,98,98,98,98,98,98,98,98,98,98,99,99,100,101,101,101,101,101,101,101,101,101,100,100,100,100,99,99,99,99,99,98,98,95,94,91,91,91,91,91,91,91,91,91],altR:[120,90,91,91,91,91,91,92,92,92,92,92,93,93,93,93,94,94,95,95,95,96,96,97,97,97,97,98,98,98,98,98,98,98,98,98,98,98,98,99,100,100,101,101,101,101,101,101,100,100,100,100,100,99,99,99,99,99,99,98,95,94,93,91,91,91,91,91,91,91,91,91,91],back:[124,92,92,91,91,91,91,92,92,92,92,92,93,93,93,93,94,94,95,95,95,96,96,96,96,97,97,97,97,98,98,98,97,98,98,98,98,98,98,98,98,98,99,99,99,99,99,99,99,99,99,99,99,98,98,96,96,96,96,96,96,96,99,101,101,101,101,101,101],backR:[125,100,100,100,99,100,99,99,99,99,99,98,98,98,98,97,97,97,96,96,95,95,94,94,94,93,93,93,93,93,93,93,93,92,92,92,92,92,92,92,92,91,91,91,91,90,90,90,91,91,91,91,92,92,92,94,95,95,95,94,92,87,87,87,87,87,87,87],backL:[132,95,95,95,95,95,95,94,94,93,93,92,92,91,91,91,91,90,90,90,90,89,89,89,89,89,89,89,88,88,89,88,88,88,88,88,88,88,88,88,88,88,89,89,89,89,90,92,92,93,93,93,92,84,84,84,84,84,84,84,84],
+ side:[[120,102],[125,102],[135,97],[148,92],[158,89],[172,90],[176,94],[180,98],[181,98],[182,101],[183,103],[185,104],[186,120]],sideL:[[120,130],[158,130],[161,93],[165,93],[170,95],[175,96],[181,99],[182,120]]};
+function legCut(img,y){const L=LEG1[img._lg],k=img.width/190,v=(y-2)/k;let q;
+ if(L[0]>0)q=L[1+clamp(Math.round(v)-L[0],0,L.length-2)]; /* 줄마다 재 둔 값: [시작 줄, 그 줄부터의 경계…] */
+ else{q=L[0][1];for(let i=1;i<L.length;i++){if(v>=L[i][0]){q=L[i][1];continue;}const a=L[i-1],b=L[i];if(v>a[0])q=b[0]-a[0]<3?a[1]:a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]);break;}}
+ return Math.round(q*k);}
+function legMark(set,dir,fr){ /* 1번이 아니면 아무것도 하지 않는다 */
+ if(set!==CHAR_SHEETS[0]||!fr||fr._lg)return;const ok=sit1Load(),im=sheetReady(set,dir),k=["front","frontR","altR","back","backR","backL","side","sideL"].find(k=>set[k]===im);if(k&&(ok||k.slice(0,4)!=="side")){fr._lg=k;fr._two=true;}}
 function sideLegs(img){
- if(img._sl)return img._sl;const w=img.width,h=img.height,kx=w/178,ky=h/182;
+ if(img._sl)return img._sl;
+ if(img._lg){const w=img.width,h=img.height,k=w/190,mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},near=mk(),far=mk(),n=near.getContext("2d"),L=img._lg==="sideL";
+  n.imageSmoothingEnabled=true;n.imageSmoothingQuality="high";const ox=Math.round((L?0:-4)*k);n.drawImage(SIT1,8*190,0,190,192,ox,2,w,192*k); /* 왼쪽 그림에서 떼어 낸 깨끗한 다리 한 짝 */
+  const dx=Math.round(8*k),dy=Math.round(4*k),f=far.getContext("2d");f.drawImage(near,dx,-dy);
+  const fa=80*k+ox,fb=108*k+ox;return img._sl={near,far,ank:Math.round(161*k+2),fn:[fa,fb],ff:[fa+dx,fb+dx]};}const w=img.width,h=img.height,kx=w/178,ky=h/182;
  const L=[[120,95],[127,95],[134,91.5],[140,89.3],[146,87.5],[150,86],[154,88],[158,90],[163,92.5],[165,97.5],[182,98.5]];
  const cut=y=>{const v=y/ky;for(let i=1;i<L.length;i++)if(v<=L[i][0]){const a=L[i-1],b=L[i];return Math.round((a[1]+(b[1]-a[1])*clamp((v-a[0])/(b[0]-a[0]),0,1))*kx);}return Math.round(98.5*kx);};
  const mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},near=mk(),far=mk(),n=near.getContext("2d"),f=far.getContext("2d"),y0=Math.round(h*.68);
@@ -6256,7 +6277,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  const w=img.width,h=img.height,P=walkParts(img),ph=walk||0,pad=16;
  const side=dirSide(dir),diag=!side&&dir!=="front"&&dir!=="back";
  const fwd=dir==="frontL"||dir==="frontR"?-1:1; /* 정면 대각선 그림만 왼쪽을 본다 */
- const hip=Math.round(h*0.745),legTop=hip-5,legH=Math.max(1,P.bot-legTop);
+ const hip=Math.round(h*(img._lg?(side?.637:.655):.745)),legTop=hip-5,legH=Math.max(1,P.bot-legTop);
  const stride=h*(side?(img._two?0.07:P.wide?0.05:0.088):diag?0.042:0.006)*amp,lift=h*(side?0.03:0.05)*amp,two=side&&img._two?sideLegs(img):null;
  if(_walkCv.width<w+pad*2||_walkCv.height<h+pad){_walkCv.width=Math.max(_walkCv.width,w+pad*2);_walkCv.height=Math.max(_walkCv.height,h+pad);}
  const g=_walkCx;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,_walkCv.width,_walkCv.height);
@@ -6269,7 +6290,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
    const src=two?(sd<0?two.far:two.near):img,an=two?two.ank:P.bot-Math.round(h*.068),base=two?(sd<0?-5:5)*w/178*amp:0;
    const L=two?0:P.x0,R=two?w-1:P.x1,fx=Math.round(sw+base),rise=up+heel*.62+toe*.3,O=pad-8;
    /* 신발: 뒤꿈치·앞코 높이 차이만큼 세로줄 묶음으로 기울인다 */
-   const fa=two?(sd<0?80:67)*w/178:P.x0,fb=two?(sd<0?112:99)*w/178:P.x1,len=Math.max(1,fb-fa),dyAt=x=>{const q=clamp((x-fa)/len,0,1);return-Math.round(up+heel*(1-q)+toe*q);};
+   const fq=two&&two.fn?(sd<0?two.ff:two.fn):null,fa=fq?fq[0]:two?(sd<0?80:67)*w/178:P.x0,fb=fq?fq[1]:two?(sd<0?112:99)*w/178:P.x1,len=Math.max(1,fb-fa),dyAt=x=>{const q=clamp((x-fa)/len,0,1);return-Math.round(up+heel*(1-q)+toe*q);};
    for(let x=L;x<=R;){const d=dyAt(x);let e=x+1;while(e<=R&&dyAt(e)===d)e++;g.drawImage(src,x,an,e-x,h-an,x+pad+fx,an+O+d,e-x,h-an);x=e;}
    const span=Math.max(1,an-legTop);
    for(let y=an+1;y>=legTop;y--){
@@ -6279,27 +6300,28 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  const leg=sd=>{ /* sd -1: 그림 왼쪽 다리, 1: 오른쪽 다리 */
    if(side&&(two||!P.wide))return sideLeg(sd);
    const p2=ph+(sd<0?0:Math.PI),sw=-Math.cos(p2)*stride*fwd,up=Math.max(0,Math.sin(p2))*lift;
-   for(let y=legTop;y<h;y++){
-     const t=clamp((y-legTop)/legH,0,1),keep=clamp((0.8-t)/0.35,0,1);
+   for(let y0=legTop;y0<h;y0++){const y=img._lg?Math.max(y0,hip+1):y0; /* 맨다리는 치마 밑 줄부터 쓴다. 손·재킷 끝이 다리에 딸려 가지 않는다 */
+     const t=clamp((y0-legTop)/legH,0,1),keep=clamp((0.8-t)/0.35,0,1);
      /* 위로 갈수록 반대쪽 다리까지 넓게 겹친다 */
      const over=Math.round((x=>x*keep)((P.x1-P.x0)*0.42));
      const L0=P.e0[y]>=0?P.e0[y]:P.x0,R0=(P.e1[y]>=0?P.e1[y]:P.x1)+1;
-     const G=img._two?P.gap[y]:-1,a=sd<0?L0:G>=0?G:Math.max(L0,P.mid-over),b=sd>0?R0:G>=0?G:Math.min(R0,P.mid+over);
+     const G=img._lg?legCut(img,y):img._two?P.gap[y]:-1,a=sd<0?L0:G>=0?G:Math.max(L0,P.mid-over),b=sd>0?R0:G>=0?G:Math.min(R0,P.mid+over);
      if(b<=a)continue;
-     g.drawImage(img,a,y,b-a,1,a+pad+Math.round(sw*Math.pow(t,1.15)),y+pad-8-Math.round(up*t),b-a,1);}};
+     g.drawImage(img,a,y,b-a,1,a+pad+Math.round(sw*Math.pow(t,1.15)),y0+pad-8-Math.round(up*t),b-a,1);}};
  const far=side?-1:(diag?(fwd>0?-1:1):(Math.sin(ph)>0?-1:1)); /* 뒤쪽(또는 든) 다리 먼저 */
  /* 머리카락·가방과 맞닿은 줄은 다리가 비켜도 바닥이 비치지 않게 밑에 깔아 둔다 */
  const pads=Math.ceil(stride)+2;
- for(let y=hip;y<h;y++){
+ if(!img._lg)for(let y=hip;y<h;y++){
    if(P.e0[y]<0)g.drawImage(img,P.x0,y,pads,1,P.x0+pad,y+pad-8,pads,1);
    if(P.e1[y]<0)g.drawImage(img,P.x1+1-pads,y,pads,1,P.x1+1-pads+pad,y+pad-8,pads,1);}
  leg(far);
- if(side||diag){g.globalCompositeOperation="source-atop";const sh=g.createLinearGradient(0,hip+pad-8,0,P.bot+pad-8-h*.05);sh.addColorStop(0,"rgba(6,6,16,0)");sh.addColorStop(1,"rgba(6,6,16,"+(0.32*Math.min(1,amp)).toFixed(2)+")");g.fillStyle=sh; /* 엉덩이 쪽은 옅게 시작해 줄이 생기지 않는다 */
+ if(side||diag){g.globalCompositeOperation="source-atop";const sh=g.createLinearGradient(0,hip+pad-8,0,P.bot+pad-8-h*.05);if(img._lg){const a=Math.min(1,amp),z=[[0,0],[.72,.2*a],[.8,.05*a],[1,.05*a]];z.forEach(q=>sh.addColorStop(q[0],"rgba(120,34,24,"+q[1].toFixed(2)+")"));} /* 맨다리는 붉은 그늘, 구두는 제 색 그대로 */
+  else{sh.addColorStop(0,"rgba(6,6,16,0)");sh.addColorStop(1,"rgba(6,6,16,"+(0.32*Math.min(1,amp)).toFixed(2)+")");};g.fillStyle=sh; /* 엉덩이 쪽은 옅게 시작해 줄이 생기지 않는다 */
    g.fillRect(0,0,_walkCv.width,_walkCv.height);g.globalCompositeOperation="source-over";}
  leg(-far);
  const bob=-Math.round((0.5-0.5*Math.cos(2*ph))*2.4*amp),sway=side?0:Math.round(Math.sin(ph)*1.3*amp);
  const put=(sx,sy,sw2,sh,dx,dy)=>{if(sw2>0&&sh>0)g.drawImage(img,sx,sy,sw2,sh,sx+pad+dx,sy+pad-8+dy,sw2,sh);};
- for(let y=hip;y<h;y++){ /* 다리 옆 머리카락·가방 */
+ for(let y=hip,yE=img._lg?hip:h;y<yE;y++){ /* 다리 옆 머리카락·가방 */
    const a=P.e0[y]>=0?P.e0[y]:P.x0,b=(P.e1[y]>=0?P.e1[y]:P.x1)+1;
    put(0,y,a,1,sway,bob);put(b,y,w-b,1,sway,bob);}
  put(0,0,w,hip,sway,bob);
@@ -6504,6 +6526,7 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  else if(moving&&!(set.partWalk&&!set.ownWalk)){const ph=((walk%(Math.PI*2))+Math.PI*2)%(Math.PI*2);frame=Math.floor(ph/(Math.PI*2)*8)%8;}
  else frame=8; /* 정지 자세. 걷기는 원래 시트 프레임 0~7을 방향별(정면·뒷모습·옆모습,
     왼쪽은 반전)로 그대로 재생한다 — 시선·팔·다리 움직임이 프레임에 들어 있다 */
+if(set===CHAR_SHEETS[0])sit1Load();
  if(!im._framesFor)return false; /* 로딩 중엔 매끈한 원본을 그대로 축소해 그리지 않는다 */
  /* 키는 블록 단위로 확정하되 프레임은 SPRITE_RES배 해상도로 뽑아
     원본 비율·디테일 그대로 그린다 (가로세로 압축·늘림 없음) */
@@ -6544,8 +6567,8 @@ function drawSheet(ent,set,x,y,face,walk,moving,attackT,hurt,height,opts){
  if(!kick&&moving&&atkPr<0&&(isDiag||ent===player||set.partWalk)&&!set.ownWalk){ /* 멈출 땐 amp가 줄어 자연히 멈춘다 */
    const amp=ent===player?clamp(ent.walkAmp||0,0,1.3)
      :clamp(Math.hypot(ent.vx||0,ent.vy||0)/130,0.35,1);
-   if(set.kick)set2.frames[8]._two=true; /* 한강희: 두 다리가 벌어진 그림이라 따로 나눈다 */
-   if(amp>0.04)bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir,ent!==player);
+   if(set.tall&&set.kick)set2.frames[8]._two=true;legMark(set,dir,set2.frames[8]); /* 한강희: 두 다리가 벌어진 그림이라 따로 나눈다 */
+   if(amp>0.04&&(set!==CHAR_SHEETS[0]||SIT1.naturalWidth))bodyOff=drawWalkParts(ctx,set2.frames[8],offX,top,unit,walk,amp,dir,ent!==player);
    else drawFr(set2.frames[8]);
  }else if(npcP>=0)drawNpcLunge(set2.frames[8],dir,npcE,fx,offX,top,unit);
  else if(!punch)drawFr(set2.frames[frame]);
@@ -6604,17 +6627,18 @@ function sitBase(fr){
  if(fr._sit)return fr._sit;
  const w=fr.width,h=fr.height,cv2=document.createElement("canvas");cv2.width=w;cv2.height=h;
  const g=cv2.getContext("2d");g.drawImage(fr,0,0);
- const id=g.getImageData(0,0,w,h),d=id.data,wp=walkParts(fr),hip=Math.round(h*.765);
+ const id=g.getImageData(0,0,w,h),d=id.data,wp=walkParts(fr),hip=Math.round(h*(fr._lg?.64:.765));
  const pick2=(a,b,def)=>{const s=[];for(let y=Math.round(h*a);y<h*b;y++)for(let x=wp.x0+2;x<=wp.x1-2;x++){const i=(y*w+x)*4;if(d[i+3]>200)s.push([d[i],d[i+1],d[i+2]]);}
    s.sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);return s.length>8?s[Math.floor(s.length*.6)]:def;};
  const leg=pick2(.82,.90,[40,40,52]),shoe=pick2(.955,.985,[30,28,34]);
  for(let y=hip;y<h;y++){const a=wp.e0[y]>=0?wp.e0[y]:wp.x0-2,b=wp.e1[y]>=0?wp.e1[y]:wp.x1+2;
    for(let x=Math.max(0,a-3);x<=Math.min(w-1,b+3);x++)d[(y*w+x)*4+3]=0;}
  g.putImageData(id,0,0);
+ if(fr._lg){leg.splice(0,3,250,206,170);shoe.splice(0,3,26,26,38);}
  return fr._sit={cv:cv2,leg,shoe,mid:(wp.x0+wp.x1)/2,half:(wp.x1-wp.x0)/2};}
 const _legCache=new Map(); /* 앉은 다리도 같은 모양이면 만들어 둔 그림을 다시 쓴다 */
-function drawSitLeg(c,H,K,F,leg,shoe,toe,dark){ /* 엉덩이 H → 무릎 K → 발 F. toe: 발끝 방향 */
- const B=BLOCK,lk=[H.x,H.y,K.x,K.y,F.x,F.y].map(v=>Math.round(v*4)).join()+"|"+leg+"|"+shoe+"|"+toe+"|"+(dark?1:0);
+function drawSitLeg(c,H,K,F,leg,shoe,toe,dark,slim){ /* 엉덩이 H → 무릎 K → 발 F. toe: 발끝 방향 */
+ const B=BLOCK,lk=[H.x,H.y,K.x,K.y,F.x,F.y].map(v=>Math.round(v*4)).join()+"|"+leg+"|"+shoe+"|"+toe+"|"+(dark?1:0)+(slim||0);
  const blit=e=>{const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(e.cv,e.x*B,e.y*B,e.cv.width*B,e.cv.height*B);c.imageSmoothingEnabled=sm;};
  const old=_legCache.get(lk);if(old){_legCache.delete(lk);_legCache.set(lk,old);blit(old);return;}
  const _legCv=document.createElement("canvas"),_legCx=_legCv.getContext("2d");
@@ -6622,25 +6646,39 @@ function drawSitLeg(c,H,K,F,leg,shoe,toe,dark){ /* 엉덩이 H → 무릎 K → 
  const seg=(x,y,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,u=clamp(((x-a.x)*vx+(y-a.y)*vy)/l,0,1);return Math.hypot(x-a.x-vx*u,y-a.y-vy*u);};
  const a0=Math.floor((Math.min(H.x,K.x,F.x)-9)/B),a1=Math.ceil((Math.max(H.x,K.x,F.x)+9)/B),b0=Math.floor((Math.min(H.y,K.y)-7)/B),b1=1;
  const A={x:F.x,y:F.y-3.4},kind=(i,j)=>{const x=(i+.5)*B,y=(j+.5)*B;
-   if(y<=F.y+.3&&y>F.y-4.4&&x>F.x-3.9+Math.min(0,toe*4.2)&&x<F.x+3.9+Math.max(0,toe*4.2)&&!(y<F.y-2.6&&toe&&(x-F.x)*toe>5))return"b";
+   if(y<=F.y+.3&&y>F.y-4.4&&x>F.x-(slim?3:3.9)+Math.min(0,toe*4.2)&&x<F.x+(slim?3:3.9)+Math.max(0,toe*4.2)&&!(y<F.y-2.6&&toe&&(x-F.x)*toe>5))return"b";
    if(y>F.y)return"";
-   if(seg(x,y,H,K)<4.5)return"t";if(seg(x,y,K,A)<3.7)return"s";return"";};
+   if(seg(x,y,H,K)<(slim?3.9:4.5))return"t";if(seg(x,y,K,A)<(slim?2.8:3.7))return"s";return"";};
  const aw=a1-a0+1,ah=b1-b0+1;_legCv.width=aw;_legCv.height=ah;
  const o=leg[0]+leg[1]+leg[2]>420?mul(leg,.5):mul(leg,.35);
  for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const k=kind(i,j);let q=null;
    if(!k){if([kind(i-1,j),kind(i+1,j),kind(i,j-1),kind(i,j+1)].some(Boolean))q=o;}
    else if(k==="b")q=!kind(i,j-1)||kind(i,j-1)!=="b"?mul(shoe,1.15,10):mul(shoe,.95);
-   else if(k==="t")q=!kind(i,j-1)?mul(leg,1.18,20):kind(i,j+1)!=="t"?mul(leg,.72):mul(leg,1.05,6);
+   else if(k==="t")q=!kind(i,j-1)?slim?mul(leg,.86):mul(leg,1.18,20):kind(i,j+1)!=="t"?mul(leg,.72):mul(leg,1.05,6);
    else q=!kind(i-1,j)?mul(leg,1.06,6):!kind(i+1,j)?mul(leg,.72):mul(leg,.92);
    if(q){_legCx.fillStyle=q;_legCx.fillRect(i-a0,j-b0,1,1);}}
  const made={cv:_legCv,x:a0,y:b0};_legCache.set(lk,made);blit(made);
  while(_legCache.size>120){const k0=_legCache.keys().next().value;_legCache.get(k0).cv.width=0;_legCache.delete(k0);}}
-function drawSitting(ent,set,x,y,face,prog,hurt,kind){
+/* 1번이 앉은 모습: 여덟 방향을 한 장에 그려 둔 그림을 쓴다 */
+const SIT1=new Image();function sit1Load(){if(!SIT1.src)SIT1.src="assets/hero1-sit-"+HERO_VER[0]+".png"+ART_R;return SIT1.naturalWidth>0;}
+const SIT1_K=["front","frontR","altR","side","sideL","back","backR","backL"];
+function sit1(ent,set,x,y,face,prog,hurt,kind){
+ if(set!==CHAR_SHEETS[0])return null;if(!sit1Load())return drawSheet(ent,set,x,y,face,0,false,0,hurt,HUMAN_H); /* 그림을 읽는 동안은 서 있는다 */
+ const dir=entDir(ent,face),flip=sheetFlip(dir)?-1:1,key=dir==="left"?"sideL":dir==="right"?"side":dir==="frontL"?"frontR":dir==="frontR"?"altR":dir==="backL"?"backL":dir==="backR"?"backR":dirBack(dir)?"back":"front",i=SIT1_K.indexOf(key);
+ const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),u=HUMAN_H*1.07/192,W=190*u,H=192*u,up=(1-e)*6,bath=kind==="bath",br=Math.sin(timeNow*1.8+x*.01)>.2?BLOCK*.5*e:0;
+ if(!bath)pxEllipse(ctx,x+1,y+2,15,5,"rgba(16,20,14,.24)",BLOCK);
+ ctx.save();ctx.translate(snapB(x),snapB(y));if(bath){ctx.beginPath();ctx.rect(-60,-120,120,120-16*e);ctx.clip();}
+ ctx.scale(flip,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ const cut=112; /* 윗몸만 숨 쉬듯 살짝 움직이고 다리는 바닥에 붙어 있다 */
+ ctx.drawImage(SIT1,i*190,cut,190,192-cut,-W/2,-188*u+cut*u-up,W,(192-cut)*u+up);
+ ctx.drawImage(SIT1,i*190,0,190,cut+2,-W/2,-188*u-up+br,W,(cut+2)*u);
+ ctx.restore();return true;}
+function drawSitting(ent,set,x,y,face,prog,hurt,kind){{const z=sit1(ent,set,x,y,face,prog,hurt,kind);if(z)return z;}
  const P=frameParts(ent,set,face,HUMAN_H);if(!P)return false;
- const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=sitBase(P.fr),u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
+ const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=(legMark(set,P.dir,P.fr),sitBase(P.fr)),slim=P.fr._lg?1:0,u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
  const side=dirSide(P.dir),back=dirBack(P.dir),flip=sheetFlip(P.dir)?-1:1,sx=Math.cos(face)<0?-1:1;
  const top=-(P.th+SPRITE_RES)*u,mid=(S.mid-w/2)*u*flip,sp=Math.max(3.4,S.half*u*.52);
- const breath=Math.sin(timeNow*1.8+x*.01)>.2?BLOCK*.5*e:0,drop=e*(back?4:5.2)*k,hipY=top+h*.765*u+drop,L=(a,b)=>a+(b-a)*e;
+ const breath=Math.sin(timeNow*1.8+x*.01)>.2?BLOCK*.5*e:0,drop=e*(back?4:5.2)*k+(slim?e*h*.115*u:0),hipY=top+h*(slim?.65:.765)*u+drop,L=(a,b)=>a+(b-a)*e;
  const bath=kind==="bath";
  if(!bath)pxEllipse(ctx,x+(side?sx*4:1),y+2,side?17:15,5,"rgba(16,20,14,.24)",BLOCK);
  ctx.save();ctx.translate(snapB(x),snapB(y));
@@ -6649,12 +6687,12 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){
    const hx=side?mid-sx*2:mid+s*sp,H={x:hx,y:hipY-1};
    const K=side?{x:L(hx,mid+sx*(11+s)*k),y:L(hipY+9*k,hipY+(s<0?-1:0))}:{x:L(hx,mid+s*(sp+(back?0:1.6))),y:L(hipY+9*k,hipY+(back?3:6.5)*k)};
    const F=side?{x:L(hx,mid+sx*(12+s)*k),y:0}:{x:L(hx,mid+s*(sp+(back?0:1.2))),y:back?-e*2:0};
-   drawSitLeg(ctx,H,K,F,S.leg,S.shoe,side?sx:0,side&&s<0);};
+   drawSitLeg(ctx,H,K,F,S.leg,S.shoe,side?sx:0,side&&s<0,slim);};
  const body=(im)=>{ctx.save();ctx.scale(flip,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
    ctx.drawImage(im,-w/2*u,top+drop+breath,w*u,h*u);ctx.restore();};
  if(back){legs(-1);legs(1);body(S.cv);}
  else{if(side)legs(-1);body(S.cv);if(!side)legs(-1);legs(1);
-   if(side&&ent===player&&e>.35){ /* 손을 무릎에 얹는다 */
+   if(side&&ent===player&&e>.35&&!slim){ /* 손을 무릎에 얹는다 */
      const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.57*u+drop+breath,skin=hexRgb(ch.skin);
      const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin.map(v=>v*.93|0),-1);}}
  if(ITEM_APPEARANCE&&ent===player){const _o=equippedOutfit();
@@ -8958,7 +8996,7 @@ function rivalPlateLift(x,y){ /* 이름표(e.y-124~-94)·체력바가 있는 계
  return y;}
 function floater(x,y,txt,col){if(msMute)return;const cap=isTouch()?30:48;if(floaters.length>cap)floaters.splice(0,floaters.length-cap);
  floaters.push({x,y,txt,col:col||"#fff",t:0});}
-function burst(x,y,col,n,spd){if(msMute)return;n=Math.round((n||14)*(isTouch()?0.65:1));
+function burst(x,y,col,n,spd){if(quietHit&&n<=12)return;if(msMute)return;n=Math.round((n||14)*(isTouch()?0.65:1));
  if(particles.length>(isTouch()?520:900))n=Math.min(n,10); /* 이미 많으면 줄여서 메모리·프레임 보호 */
  for(let i=0;i<n;i++){const a=rand(0,6.28),s=rand(30,spd||190);
  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:0,life:rand(.3,.8),col,size:rand(3,7)});}}
@@ -14244,7 +14282,9 @@ function koPose(e,fn){
  labelQueue.push(()=>{const x=snapB(e.x+30),y=snapB(e.y-30);for(let i=0;i<3;i++){const a=timeNow*3+i*2.09,sx=Math.round(x+Math.cos(a)*15),sy=Math.round(y+Math.sin(a)*5);px(ctx,sx-3,sy,9,3,"#ffd60a");px(ctx,sx,sy-3,3,9,"#ffd60a");}
   px(ctx,e.x-20,e.y+14,40,6,"#1a1424");px(ctx,e.x-18,e.y+16,36*clamp((e._ko-timeNow)/KO_T,0,1),2,"#ffd60a");});}
 function drawKoRing(){if(!koRing)return;const a=(timeNow-koRing.t)/.7;if(a>=1){koRing=null;return;}ctx.globalAlpha=.55*(1-a);for(let i=0;i<44;i++){const q=i/44*6.283;px(ctx,snapB(koRing.x+Math.cos(q)*KO_SEE),snapB(koRing.y+Math.sin(q)*KO_SEE),5,5,"#ffd60a");}ctx.globalAlpha=1;}
-function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 한강희만), 나머지는 주먹 */
+let quietHit=false; /* 1번의 발차기: 맞을 때 튀는 점과 화면 흔들림이 없다 */
+function playerAttack(kind){quietHit=!selChar;try{meleeAttack(kind);}finally{quietHit=false;}}
+function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 1번·한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  if(atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
  if(zooRide()){toast("🚙 내려야 싸울 수 있다",1800);return;}
@@ -14264,7 +14304,7 @@ function playerAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
  const knock=player.combo===2?8:3; /* 넉백 1·2타 3px, 3타 8px */
  const onHit=(list)=>{if(!list.length)return;
   hitstopDelay=_P.wind+_P.strike;hitstopT=player.combo===2?0.075:0.045; /* 역경직 */
-  shake=Math.max(shake,2); /* 카메라 미세 흔들림 2px */
+  if(!quietHit)shake=Math.max(shake,2); /* 카메라 미세 흔들림 2px */
   list.forEach(e=>{e.x+=Math.cos(player.face)*knock;e.y+=Math.sin(player.face)*knock;});};
  const inArc=e=>{const d=Math.hypot(e.x-player.x,e.y-player.y);
    let da=Math.abs(((Math.atan2(e.y-player.y,e.x-player.x)-player.face+Math.PI*3)%(Math.PI*2))-Math.PI);
@@ -20018,7 +20058,7 @@ function skFace(b,ty,nm,full){
  discFit(b,DISC_OF[ty]||"base",full);}
 const actPic=s=>/말|대화|부탁|조사/.test(s)?"talk":/차 |경찰차|슈퍼카|택시|버스|탱크|운전/.test(s)?"car":/먹|마시|자판기|식당|팝콘/.test(s)?"food":/거래|계약|퀘스트/.test(s)?"pledge":/문|들어|나가|내려|엘리베이터|상영관|집|옥상/.test(s)?"door":"hand";
 function actFace(b,s){skFace(b,s==="상호작용"?"hand":actPic(s),s,b.classList.contains("ready"));}
-function discAll(){$("btns").classList.toggle("hasFoot",canKick());discFit($("btnAtk"),"atk");discFit($("btnKick"),"atk");discFit($("btnKo"),"atk");discFit($("slotKo"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
+function discAll(){$("btns").classList.toggle("hasFoot",canKick());{const k=selChar===0&&canKick(),a=$("btnAtk"),b=$("btnKick");a.lastElementChild.textContent=k?"앞차기":"주먹";a.firstElementChild.style.setProperty("--k",k?1:0);b.lastElementChild.textContent=k?"하이킥":"발";}discFit($("btnAtk"),"atk");discFit($("btnKick"),"atk");discFit($("btnKo"),"atk");discFit($("slotKo"),"atk");discFit($("btnDash"),"base");discFit($("btnFire"),"atk");discFit($("stick"),"stick",false,true);discFit($("knob"),"knob");}
 function updateSkillUI(force){
  discAll();
  const d=followers.length?followers[0].d:null;
@@ -20148,7 +20188,7 @@ function updateHUD(){
               :"<b>운전</b> WASD 누른 방향으로 이동 · 놓으면 멈춤 · <b>내리기</b> E · <b>도감</b> Tab · <b>가방</b> I")
    :isTouch()
    ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 · <b>주먹</b> 주먹 버튼 · <b>스킬</b> 누르면 실제 범위, 움직여서 놓으면 그곳에 사용 (톡=자동) · <b>악마 현현</b> 마기 가득 차면 현현 버튼 · <b>지도</b> 미니맵 터치"
-   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>주먹</b> 클릭/J · "+(canKick()?"<b>발</b> 휠 클릭/A · ":"")+"<b>기절</b> V · <b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
+   :"<b>이동</b> 마우스 오른쪽/방향키 · <b>달리기</b> Space/Shift · <b>"+(selChar===0&&canKick()?"앞차기":"주먹")+"</b> 클릭/J · "+(canKick()?"<b>"+(selChar?"발":"하이킥")+"</b> 휠 클릭/A · ":"")+"<b>기절</b> V · <b>스킬</b> Q/W/E/R 누른 채 마우스로 범위 이동, 놓으면 사용 · <b>악마 현현</b> T (마기 가득) · <b>고유 스킬</b> Y · <b>물약</b> 1~5 · <b>상호작용</b> F · <b>도감</b> Tab · <b>가방</b> I";
  if(kh&&kh._last!==khTxt){kh._last=khTxt;kh.innerHTML=khTxt;}
  updateSkillUI();
 }
@@ -20691,6 +20731,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"1번 캐릭터 새 모습 + 발차기",items:["1번 캐릭터를 새 그림으로 바꿨다. 금발 단발에 붉은 눈, 검은 블레이저와 주름치마, 체인 가방.","8방향 모두 따로 그린 그림을 쓴다. 가방이 좌우로 옮겨 다니지 않는다.","발로만 싸운다. 공격 버튼은 낮은 앞차기 → 높은 앞차기 → 뛰어 차기, 발 버튼은 하이킥 연속기다. (PC: 공격은 왼쪽 클릭, 하이킥은 휠 클릭 또는 A)"]},
  {date:"2026-12-28",title:"상급 가드 5명",items:["가드 백무진, 은시우, 차도혁, 서지안, 샬럿이 새로 왔다. 모두 상급이고 용병 도감에서 볼 수 있다.","여덟 방향으로 걷고 싸운다. 몸을 당겼다가 앞으로 내지르는 주먹이다."]},
  {date:"2026-12-28",title:"용병 도감",items:["메뉴에 용병 도감이 생겼다. 가진 용병은 밝게, 없는 용병은 어둡게 보인다.","가진 용병을 누르면 지금 어디에 있는지 나오고, 그 자리에서 따라다니기, 순찰, 구역 옮기기, 쉬게 하기를 고를 수 있다.","없는 용병을 누르면 얻는 방법과 값이 나오고 바로 고용할 수 있다."]},
  {date:"2026-12-28",title:"용병 교체",items:["용병을 20명 넘게 데리고 있을 수 있다. 함께 뛰는 사람은 20명까지이고, 나머지는 쉬는 용병이 된다.","메뉴 세력의 용병 교체에서 뺄 사람과 넣을 사람을 골라 한 번에 바꾼다. 쉬는 동안에는 월급이 없다."]},
@@ -21260,7 +21301,7 @@ function drawClothPreview(now){
    const fu=u/SPRITE_RES; /* 프레임 1px의 미리보기 크기 */
    c.save();c.translate(ox,oy);c.scale(sheetFlip(dir)?-1:1,1);
    if(clothUI.walking&&!clothUI.attacking){
-     const idle=set2.frames[8];
+     const idle=set2.frames[8];legMark(set,dir,idle);
      drawWalkParts(c,idle,-idle.width*fu/2,-(idle.height-SPRITE_RES)*fu,fu,walk,1,dir);
    }else if(clothUI.attacking){
      const fm={right:0,frontR:Math.PI/4,front:Math.PI/2,frontL:Math.PI*3/4,left:Math.PI,backL:-Math.PI*3/4,back:-Math.PI/2,backR:-Math.PI/4};
@@ -27037,7 +27078,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-166";
+const BUILD="20261228-167";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
