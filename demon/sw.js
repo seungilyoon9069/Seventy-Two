@@ -8,7 +8,7 @@ const CORE = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/icon-180.png",
-  "assets/castle-lineup-20261229v1.png",
+  "assets/castle-lineup-20261229v2.png",
   "assets/hero6-base-20261229v1.png",
   "assets/hero6-front-sheet-20261229v1.png?r2",
   "assets/hero6-preview-sheet-v40.png",

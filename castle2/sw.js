@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlethird-cache-20261228-p159"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlethird-cache-20261228-p160"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -8,7 +8,7 @@ const CORE = [
   "../castle/assets/icon-192.png",
   "../castle/assets/icon-512.png",
   "../castle/assets/icon-180.png",
-  "../castle/assets/castle-lineup-20261229v1.png",
+  "../castle/assets/castle-lineup-20261229v2.png",
   "../castle/assets/hero6-base-20261229v1.png",
   "../castle/assets/hero6-front-sheet-20261229v1.png?r2",
   "../castle/assets/hero6-preview-sheet-v40.png",
