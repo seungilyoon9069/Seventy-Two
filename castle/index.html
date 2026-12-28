@@ -10059,19 +10059,19 @@ function crookAct(e,d,dt){ /* true면 이번 걸음은 범죄 행동이 정했�
    보스 → 부보스·행동대장 → 조장 넷 → 조원 일곱. 본거지는 한강물산 건물. 행동대장은 메피스토펠레스의 계약자다. */
 const GANG={
  "hg-boss":{name:"한강철",age:49,title:"한강파 보스",tier:5,hello:"한강 바람이 차군. 용건이 있나?",say:["우리는 시민을 건드리지 않는다. 그게 한강파의 첫째 규칙이야.","주먹은 마지막에 쓰는 거다. 구역은 신뢰로 넓히는 거지.","가게 하나를 지키면 골목이 따라오고, 골목을 지키면 동네가 따라온다."]},
- "hg-shadow":{name:"차무영",age:33,title:"한강파 부보스",tier:4,hello:"…보스를 뵈러 오셨습니까.",say:["보스 곁은 제가 지킵니다.","조장들 보고는 제가 받습니다. 구역은 조용할수록 좋습니다."]},
+ "hg-shadow":{name:"차무영",age:33,title:"한강파 부보스",tier:6,hello:"…보스를 뵈러 오셨습니까.",say:["보스 곁은 제가 지킵니다.","조장들 보고는 제가 받습니다. 구역은 조용할수록 좋습니다."]},
  "hg-ace":{name:"백도진",age:28,title:"한강파 행동대장",tier:7,hello:"무슨 일입니까. 짧게 부탁합니다.",say:["먼저 치지 않으면 저도 움직이지 않습니다. 그뿐입니다.","계약서 이야기라면… 하지 않겠습니다.","보스보다 세냐고요? 그래도 제 보스입니다."]},
- "hg-red":{name:"적우진",age:26,title:"한강파 1조장",tier:3,hello:"어, 무슨 일이야? 우리 구역에서 곤란한 일 있어?",say:["이 구역에서 강도질하는 놈은 내가 쫓아낸다.","상인분들이 밤에도 편하게 문 열게 하는 게 내 일이야."]},
- "hg-gold":{name:"금태오",age:30,title:"한강파 2조장",tier:3,hello:"반갑습니다. 장사 이야기라면 환영입니다.",say:["장부는 깨끗해야 합니다. 그래야 오래 갑니다.","구역 하나 늘리는 데 싸움보다 계약서가 빠르죠."]},
- "hg-pink":{name:"도하림",age:23,title:"한강파 3조장",tier:2,hello:"안녕! 길 잃었어?",say:["소문은 다 나한테 모여. 궁금한 거 있으면 물어봐.","경찰하고 싸울 생각은 없어. 우린 조용히 크는 중이거든."]},
- "hg-blue":{name:"청해준",age:22,title:"한강파 4조장",tier:2,hello:"아, 네! 무슨 일이세요?",say:["넥타이가 자꾸 풀려서 형님들한테 맨날 혼나요.","행동대장님 싸우는 거 본 적 있어요? 안 보는 게 좋아요…"]},
- "hg-m1":{name:"방만수",age:35,title:"한강파 조원",tier:1,lead:"hg-blue",hello:"어이, 무슨 일이여?",say:["배고프다… 순찰 끝나면 국밥이나 한 그릇 할까.","덩치가 이래도 먼저 손대는 일은 없어."]},
- "hg-m2":{name:"오태식",age:31,title:"한강파 조원",tier:2,lead:"hg-red",hello:"뭐 도와줄 거 있나?",say:["운동? 매일 하지. 힘자랑하려는 건 아니고.","1조장님이 싸우라고 할 때만 싸운다."]},
- "hg-m3":{name:"마동팔",age:38,title:"한강파 조원",tier:1,lead:"hg-gold",hello:"…용건.",say:["이 골목은 이제 안전하다.","시민한테 겁주지 말라고 교육받았다. 선글라스는… 햇빛 때문이다."]},
- "hg-m4":{name:"고덕배",age:29,title:"한강파 조원",tier:1,lead:"hg-pink",hello:"오, 안녕하쇼!",say:["두건 멋지지? 3조장님이 골라 줬어.","나도 언젠가 조장 돼서 포르쉐 탈 거야."]},
- "hg-n1":{name:"구본철",age:36,title:"한강파 조원",tier:1,lead:"hg-red",hello:"무슨 일이십니까.",say:["한강물산 영업부 소속입니다. 명함도 있습니다.","정장이 꽉 끼는데… 티 납니까?"]},
- "hg-n2":{name:"강대식",age:32,title:"한강파 조원",tier:2,lead:"hg-gold",hello:"용건부터 말씀하시죠.",say:["시장 상인들 짐 나르는 것도 저희 일입니다.","주먹은 크지만 함부로 안 씁니다."]},
- "hg-n3":{name:"노상혁",age:27,title:"한강파 조원",tier:1,lead:"hg-blue",hello:"아, 예. 말씀하세요.",say:["넥타이는 답답해서 조금 풀었습니다. 회장님껜 비밀입니다.","오늘 순찰만 두 바퀴째예요."]}};
+ "hg-red":{name:"적우진",age:26,title:"한강파 1조장",tier:4,hello:"어, 무슨 일이야? 우리 구역에서 곤란한 일 있어?",say:["이 구역에서 강도질하는 놈은 내가 쫓아낸다.","상인분들이 밤에도 편하게 문 열게 하는 게 내 일이야."]},
+ "hg-gold":{name:"금태오",age:30,title:"한강파 2조장",tier:4,hello:"반갑습니다. 장사 이야기라면 환영입니다.",say:["장부는 깨끗해야 합니다. 그래야 오래 갑니다.","구역 하나 늘리는 데 싸움보다 계약서가 빠르죠."]},
+ "hg-pink":{name:"도하림",age:23,title:"한강파 3조장",tier:4,hello:"안녕! 길 잃었어?",say:["소문은 다 나한테 모여. 궁금한 거 있으면 물어봐.","경찰하고 싸울 생각은 없어. 우린 조용히 크는 중이거든."]},
+ "hg-blue":{name:"청해준",age:22,title:"한강파 4조장",tier:4,hello:"아, 네! 무슨 일이세요?",say:["넥타이가 자꾸 풀려서 형님들한테 맨날 혼나요.","행동대장님 싸우는 거 본 적 있어요? 안 보는 게 좋아요…"]},
+ "hg-m1":{name:"방만수",age:35,title:"한강파 조원",tier:3,lead:"hg-blue",hello:"어이, 무슨 일이여?",say:["배고프다… 순찰 끝나면 국밥이나 한 그릇 할까.","덩치가 이래도 먼저 손대는 일은 없어."]},
+ "hg-m2":{name:"오태식",age:31,title:"한강파 조원",tier:3,lead:"hg-red",hello:"뭐 도와줄 거 있나?",say:["운동? 매일 하지. 힘자랑하려는 건 아니고.","1조장님이 싸우라고 할 때만 싸운다."]},
+ "hg-m3":{name:"마동팔",age:38,title:"한강파 조원",tier:3,lead:"hg-gold",hello:"…용건.",say:["이 골목은 이제 안전하다.","시민한테 겁주지 말라고 교육받았다. 선글라스는… 햇빛 때문이다."]},
+ "hg-m4":{name:"고덕배",age:29,title:"한강파 조원",tier:3,lead:"hg-pink",hello:"오, 안녕하쇼!",say:["두건 멋지지? 3조장님이 골라 줬어.","나도 언젠가 조장 돼서 포르쉐 탈 거야."]},
+ "hg-n1":{name:"구본철",age:36,title:"한강파 조원",tier:3,lead:"hg-red",hello:"무슨 일이십니까.",say:["한강물산 영업부 소속입니다. 명함도 있습니다.","정장이 꽉 끼는데… 티 납니까?"]},
+ "hg-n2":{name:"강대식",age:32,title:"한강파 조원",tier:3,lead:"hg-gold",hello:"용건부터 말씀하시죠.",say:["시장 상인들 짐 나르는 것도 저희 일입니다.","주먹은 크지만 함부로 안 씁니다."]},
+ "hg-n3":{name:"노상혁",age:27,title:"한강파 조원",tier:3,lead:"hg-blue",hello:"아, 예. 말씀하세요.",say:["넥타이는 답답해서 조금 풀었습니다. 회장님껜 비밀입니다.","오늘 순찰만 두 바퀴째예요."]}};
 const GANG_TIER=[0,{hp:500,sp:112,dm:10},{hp:900,sp:120,dm:14},{hp:1500,sp:126,dm:18},{hp:2400,sp:134,dm:24},{hp:3600,sp:140,dm:32},{hp:4700,sp:150,dm:40},{hp:6000,sp:164,dm:50},
  {hp:14000,sp:166,dm:58},{hp:19500,sp:168,dm:66},{hp:25500,sp:172,dm:74},{hp:33000,sp:176,dm:82},{hp:42000,sp:180,dm:92}]; /* 8~12단계는 이야기 보스만 쓴다 */
 const GANG_HQ={x:3700,y:5690},GANG_REST=1800000,GANG_GROW=480; /* 8분마다 구역 하나 */
@@ -10245,8 +10245,8 @@ const GUARDS={
  "hg-sera":{solo:1,name:"한강희",age:23,title:"한강파 보스의 딸",tier:2,hello:"아빠 만나러 왔어? 난 아니고. 그냥 심심해서 앉아 있는 거야.",nm:"한강희. 강희라고 불러도 돼.",say:["아빠는 내가 이 건물 오는 거 싫어해. 그래서 매일 와.","문신? 이레즈미야. 한쪽 다리 전부. 아빠한테는 아직 비밀이고.","인천 쪽 사람들이 요즘 나를 따라다녀. 기분 탓이겠지?","경호 필요 없다고 했는데 도진 오빠가 자꾸 따라와.","나 싸움 못한다고 생각하지? 굽이 10센티야. 맞으면 아파."]},
  "info":{solo:1,name:"구민재",age:29,title:"정보상",tier:1,hello:"쉿, 목소리 낮춰. 뭐가 궁금해? 공짜는 없어.",nm:"구민재. 어디 가서 말하지 마. 그것도 정보니까.",say:["나는 누구 편도 아니야. 돈 내는 사람 편이지.","이 골목에서 삼 년이야. 서울에서 일어나는 일은 다 여기를 지나가.","선글라스? 내가 누구를 보는지 들키면 장사가 안 되거든.","인천 흑조파는 요즘 사람을 데려가서 돈을 뜯어. 조심해."]},
  "ic-boss":{solo:1,name:"장천",age:41,title:"흑조파 보스",tier:6,hello:"…뭘 보니. 돈 빌리러 왔니, 갚으러 왔니.",nm:"장천이다. 다른 사람이랑 헷갈리지 마라.",say:["어디서 많이 봤다고? 사람 잘못 봤다. 나 장천이다.","인천 항구에 들어오는 배는 전부 내 허락을 받는다.","빌린 돈은 바다 밑까지 쫓아가서 받는다. 그게 흑조파다.","한강철이? 점잖은 척하는 늙은이지. 서울도 곧 내 거다.","서울역은 참 좋다. 도망가는 놈들이 다 여기로 오거든."]},
- "ic-1":{solo:1,name:"왕두칠",age:28,title:"흑조파 행동대원",tier:4,hello:"뭐야, 형님한테 볼일 있어?",nm:"왕두칠. 외워 둬.",say:["형님 보고 누구 닮았다고 하지 마라. 진짜 화내신다.","이 추리닝 금줄 보이지? 인천에 딱 한 벌이다.","돈 안 갚은 놈 찾으러 왔다. 너는 아니지?"]},
- "ic-2":{solo:1,name:"피용구",age:26,title:"흑조파 행동대원",tier:3,hello:"어… 길 막지 말아 줄래요?",nm:"피용구요. 형님들은 그냥 용구라고 불러요.",say:["서울은 차가 너무 많아. 항구가 편한데.","형님 뒤에 서 있는 게 제 일입니다. 다리 아파요.","한강파 애들은 정장 입고 안 더운가?"]}};
+ "ic-1":{solo:1,name:"왕두칠",age:28,title:"흑조파 행동대원",tier:6,hello:"뭐야, 형님한테 볼일 있어?",nm:"왕두칠. 외워 둬.",say:["형님 보고 누구 닮았다고 하지 마라. 진짜 화내신다.","이 추리닝 금줄 보이지? 인천에 딱 한 벌이다.","돈 안 갚은 놈 찾으러 왔다. 너는 아니지?"]},
+ "ic-2":{solo:1,name:"피용구",age:26,title:"흑조파 행동대원",tier:5,hello:"어… 길 막지 말아 줄래요?",nm:"피용구요. 형님들은 그냥 용구라고 불러요.",say:["서울은 차가 너무 많아. 항구가 편한데.","형님 뒤에 서 있는 게 제 일입니다. 다리 아파요.","한강파 애들은 정장 입고 안 더운가?"]}};
 /* ===== 한강희 구출: 흑조파가 데려간 보스의 딸을 구하면 8번 캐릭터가 열린다 ===== */
 const SERA_AT={x:520,y:8520},SERA_WHO=["ic-boss","ic-1","ic-2"];
 let sera={s:0,t:0,k:[]}; /* s: 0 모름 · 1 만났다 · 2 납치됐다 · 3 구했다. k = 쓰러뜨린 흑조파 */
@@ -10700,8 +10700,8 @@ const tfTxt=f=>TF[f].ic+" "+TF[f].n,tfTaxOf=i=>Math.round(TF_TAX[i]*1e6*(hgOf().
 function turfAt(x,y){let b=-1,bd=950;GANG_ZONES.forEach((z,i)=>{const q=Math.hypot(z[1]-x,z[2]-y);if(q<bd){bd=q;b=i;}});return b;}
 const tfTax=z=>{const i=turfAt(z.x,z.y);return i<0?1:hgOf().o[i]==="my"?1.1:.9;}; /* 내 구역의 내 가게는 더 벌고, 남의 구역이면 세금을 낸다 */
 function tfGrow(id,T){ /* 우두머리가 자라면 부하도 함께 강해진다 */
- if(/^ic-/.test(id)&&sera.s===2)return T;const k=TF_TOP.includes(id)?id:/^hg-/.test(id)&&GANG[id]?"hg-boss":/^ic-/.test(id)?"ic-boss":null;if(!k)return T;
- const n=(TF_TOP.includes(id)?tfLv(k):tfLv0(k))-1;return n?{...T,hp:Math.round(T.hp*(1+.05*n)),dm:Math.round(T.dm*(1+.025*n))}:T;}
+ if(/^ic-/.test(id)&&sera.s===2)return id==="ic-1"?GANG_TIER[4]:id==="ic-2"?GANG_TIER[3]:T; /* 한강희 구출은 예전 세기 그대로 */const k=TF_TOP.includes(id)?id:/^hg-/.test(id)&&GANG[id]?"hg-boss":/^ic-/.test(id)?"ic-boss":null;if(!k)return T;
+ const n=TF_TOP.includes(id)?tfLv(k)-1:(tfLv0(k)-1)/4;return n?{...T,hp:Math.round(T.hp*(1+.05*n)),dm:Math.round(T.dm*(1+.025*n))}:T;}
 function tfExp(f,v){
  if(f==="mayor"){const m=getMayor();if(m){m.influence=clamp((m.influence||0)+v*.08,0,100);if(!m.aggro)rivalGainExp(m,v,"");}return;}
  const h=hgOf();for(const id of f==="hg"?["hg-boss","hg-ace"]:f==="ic"?["ic-boss"]:[]){let l=tfLv0(id);h.xp[id]=(h.xp[id]||0)+v;let up=false;
@@ -10731,7 +10731,7 @@ const warFoes=()=>enemies.filter(e=>e._tw&&!e.dead&&!isThrall(e));
 function warHud(){if(!war)return"";if(war.biz&&war.on)return"<br>🏪 <b>"+Math.max(0,Math.ceil(war.hp))+"%</b> · 적 "+warFoes().length+"명 · "+spotTxt(warSpot())+bizName(warShop())+" 지키기";return"<br>"+(war.biz?"🏪 ":"🏴 ")+spotTxt(warSpot())+(war.biz?"내 가게 <b>"+bizName(warShop())+"</b>":"내 <b>"+GANG_ZONES[war.z][0]+"</b>")+" 지키기 "+(war.on?"· 남은 적 "+warFoes().length+"명":"⏱"+Math.max(0,Math.ceil(war.t))+"초")+(inInterior||inStation||war.on?"":" <button type='button' class='dgQuit' data-nav='war'>길안내</button>");}
 function turfClear(){warFoes().forEach(e=>{if(e.npcId){e._tw=null;e._cl=0;gangStand(e);}else{e.dead=true;e.gone=true;}});war=null;updateHUD();}
 function turfMan(f,k,x,y){ /* 구역을 노리고 온 사람 */
- const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"],my:["우리 팀원","cit3"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):f==="my"?Math.min(16,player.level*.6|0):tfLv0(TF[f].top)-1,hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
+ const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"],my:["우리 팀원","cit3"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):f==="my"?Math.min(16,player.level*.6|0):Math.max(tfLv0(TF[f].top)-1,Math.min(12,(tfStr("mayor")-3)|0)),hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
  e.mtype={...CITY_TYPES.guard,name:N[0],hp,speed:T.sp,dmg:T.dm,exp:200,money:[1000000,2000000],col:TF[f].col};
  return Object.assign(e,{title:N[0],tier:2,sprite:k?N[1]:f==="my"?"cit0":"cit1",hp,maxhp:hp,speed:T.sp,wt:0},f==="my"?{_clp:1.9}:{});}
 const crewOut=z=>{const n=crewOk(z).length;return n>=6?3:n>=2?2:n;};
@@ -27134,7 +27134,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p165";
+const BUILD="20261228-p166";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

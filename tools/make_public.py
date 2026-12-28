@@ -46,15 +46,19 @@ if not TWO:  # 이미 하고 있던 사람에게도 1,000만 원과 포르쉐를
     r("/* 기존 저장에 10억 딱 한 번 */", """
  window._giftJust=false;if(!d.gift1){player.money+=10000000;const p=garageSpot(),q=garageCar(8,p.x,p.y,Math.PI/2);cars.push(q);garage.push({m:8,car:q,gift:true});window._giftJust=true;}""")
     r('   (window._goldBonusJust?', '   (window._giftJust?"<br>🎁 <b>1,000만 원과 포르쉐 911</b>을 선물로 받았다! 🔑 내 차 버튼으로 찾을 수 있다":"")+(window._goldBonusJust?')
-if not TWO:  # 이 게임만: 시장을 뺀 보스 여섯 명이 레벨 99다. 부하의 세기와 구역 싸움의 힘은 예전 레벨(tfLv0)을 그대로 쓴다
+if not TWO:  # 이 게임만: 시장을 뺀 보스 여섯 명이 레벨 99다. 구역 싸움의 힘은 예전 레벨(tfLv0)을 그대로 쓴다
     r("const tfLv=id=>clamp(hgOf().lv[id]|0,1,TF_MAX),", "const BOSS_LV=99,tfLv0=id=>clamp(hgOf().lv[id]|0,1,TF_MAX),tfLv=id=>TF_TOP.includes(id)?BOSS_LV:tfLv0(id),")
-    r("const n=tfLv(k)-1;return n?{...T,", "const n=(TF_TOP.includes(id)?tfLv(k):tfLv0(k))-1;return n?{...T,")
+    r("const n=tfLv(k)-1;return n?{...T,", "const n=TF_TOP.includes(id)?tfLv(k)-1:(tfLv0(k)-1)/4;return n?{...T,")
     r("let l=tfLv(id);h.xp[id]=(h.xp[id]||0)+v;", "let l=tfLv0(id);h.xp[id]=(h.xp[id]||0)+v;")
     r("h.lv[id]=l;if(!up)continue;", "h.lv[id]=l;continue; /* 보스 본인은 늘 99 */")
     r('f==="ic"?tfLv("ic-boss")+2:f==="hg"?(tfLv("hg-boss")+tfLv("hg-ace"))/2+2', 'f==="ic"?tfLv0("ic-boss")+2:f==="hg"?(tfLv0("hg-boss")+tfLv0("hg-ace"))/2+2')
-    r("tfLv(TF[f].top)-1,hp=", "tfLv0(TF[f].top)-1,hp=")
+    r("tfLv(TF[f].top)-1,hp=", 'Math.max(tfLv0(TF[f].top)-1,Math.min(12,(tfStr("mayor")-3)|0)),hp=')
     r('(f==="mayor"?8:tfLv(TF[f].top))', '(f==="mayor"?8:tfLv0(TF[f].top))')
     for n, lv in ((26, 14), (24, 12), (12, 13)): r(f"demonNo:{n},lv:{lv},", f"demonNo:{n},lv:99,")
+    # 부하도 시장 쪽(경호원 7단계, 용역)과 비슷하게. 등급이 올라간 만큼 레벨로 더 자라는 폭은 줄인다
+    for n, a, b in (("차무영", 4, 6), ("적우진", 3, 4), ("금태오", 3, 4), ("도하림", 2, 4), ("청해준", 2, 4), ("방만수", 1, 3), ("오태식", 2, 3), ("마동팔", 1, 3), ("고덕배", 1, 3), ("구본철", 1, 3), ("강대식", 2, 3), ("노상혁", 1, 3), ("왕두칠", 4, 6), ("피용구", 3, 5)):
+        t, k = re.subn(rf'("(?:hg|ic)-\w+":\{{(?:solo:1,)?name:"{n}",age:\d+,title:"[^"]+",tier:){a},', rf"\g<1>{b},", t); assert k == 1, n
+    r('if(/^ic-/.test(id)&&sera.s===2)return T;', 'if(/^ic-/.test(id)&&sera.s===2)return id==="ic-1"?GANG_TIER[4]:id==="ic-2"?GANG_TIER[3]:T; /* 한강희 구출은 예전 세기 그대로 */')
     r("e.rivalLv=clamp(d.lv|0,1,999);", "e.rivalLv=clamp(d.lv|0,e.mayor?1:BOSS_LV,999);")
 if TWO:  # 처음부터 따라다니는 하급 용병 한 명
     r("\n lv1Test();\n", '\n {const h=hgOf();h.team=[{k:"merc",z:-1,r:0,u:1,f:1}];crewFix(h);tfMenT=0;}\n')
