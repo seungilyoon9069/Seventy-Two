@@ -6266,15 +6266,23 @@ function walkParts(img){
    앞쪽 구두의 가려진 굽은 같은 모양인 뒤쪽 구두로 채운다. (178×182 기준 좌표) */
 /* 1번(맨다리·구두): 그림마다 두 다리 사이 경계 [세로, 가로]를 재 둔 표. 구두 조각이 떨어지거나 발이 겹치지 않는다 */
 const LEG1={front:[119,92,92,92,92,92,92,93,93,93,93,94,94,94,94,95,95,95,96,96,96,97,97,97,97,98,98,98,98,99,99,99,99,99,99,99,99,99,99,99,100,101,101,102,102,102,102,102,102,102,101,101,101,101,101,100,100,100,100,100,99,97,96,95,93,89,89,89,89,89,89,89,89,89],frontR:[119,91,91,91,92,92,91,92,92,92,92,92,93,93,93,94,94,95,95,95,95,96,96,97,97,97,97,98,98,98,98,98,98,98,98,98,98,98,98,98,99,99,100,101,101,101,101,101,101,101,101,101,100,100,100,100,99,99,99,99,99,98,98,95,94,91,91,91,91,91,91,91,91,91],altR:[120,90,91,91,91,91,91,92,92,92,92,92,93,93,93,93,94,94,95,95,95,96,96,97,97,97,97,98,98,98,98,98,98,98,98,98,98,98,98,99,100,100,101,101,101,101,101,101,100,100,100,100,100,99,99,99,99,99,99,98,95,94,93,91,91,91,91,91,91,91,91,91,91],back:[124,92,92,91,91,91,91,92,92,92,92,92,93,93,93,93,94,94,95,95,95,96,96,96,96,97,97,97,97,98,98,98,97,98,98,98,98,98,98,98,98,98,99,99,99,99,99,99,99,99,99,99,99,98,98,96,96,96,96,96,96,96,99,101,101,101,101,101,101],backR:[125,100,100,100,99,100,99,99,99,99,99,98,98,98,98,97,97,97,96,96,95,95,94,94,94,93,93,93,93,93,93,93,93,92,92,92,92,92,92,92,92,91,91,91,91,90,90,90,91,91,91,91,92,92,92,94,95,95,95,94,92,87,87,87,87,87,87,87],backL:[132,95,95,95,95,95,95,94,94,93,93,92,92,91,91,91,91,90,90,90,90,89,89,89,89,89,89,89,88,88,89,88,88,88,88,88,88,88,88,88,88,88,89,89,89,89,90,92,92,93,93,93,92,84,84,84,84,84,84,84,84],
- side:[[120,102],[125,102],[135,97],[148,92],[158,89],[172,90],[176,94],[180,98],[181,98],[182,101],[183,103],[185,104],[186,120]],sideL:[[120,130],[158,130],[161,93],[165,93],[170,95],[175,96],[181,99],[182,120]]};
+ side:[[120,102],[125,102],[135,97],[148,92],[158,89],[172,90],[176,94],[180,98],[181,98],[182,101],[183,103],[185,104],[186,120]],"9front":[126,93,93,93,93,93,93,94,94,94,95,95,95,95,95,95,96,96,96,96,96,96,96,96,96,97,97,97,97,97,97,97,97,97,97,98,98,98,98,98,98,98,98,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99],"9back":[126,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95],"9frontR":[126,92,92,92,93,93,93,93,94,94,94,94,94,94,94,95,95,95,95,96,96,96,96,96,97,97,97,97,97,97,98,98,98,98,98,98,98,99,99,99,99,99,99,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],"9altR":[126,92,92,92,93,93,94,94,94,95,95,95,95,96,96,96,96,96,97,97,97,97,97,98,98,98,98,98,98,99,99,99,99,99,99,99,99,100,100,100,100,100,100,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101],"9backR":[126,92,92,92,92,92,92,92,92,92,91,91,91,91,91,91,91,91,91,91,91,91,91,90,90,90,90,90,89,89,89,89,89,89,89,88,88,88,87,87,87,87,87,87,87,87,87,88,89,89,89,90,91,90,90,90,89,89,87,87,87,87,88,88,88,88,88],"9backL":[126,91,91,91,91,91,91,91,91,90,90,90,91,92,92,90,90,90,90,90,90,90,90,89,89,89,89,89,89,87,87,87,87,87,87,87,87,87,88,88,88,88,87,87,87,88,89,89,90,90,92,92,92,91,90,90,89,88,87,87,87,87,88,88,88,88,88],sideL:[[120,130],[158,130],[161,93],[165,93],[170,95],[175,96],[181,99],[182,120]]};
 function legCut(img,y){const L=LEG1[img._lg],k=img.width/190,v=(y-2)/k;let q;
  if(L[0]>0)q=L[1+clamp(Math.round(v)-L[0],0,L.length-2)]; /* 줄마다 재 둔 값: [시작 줄, 그 줄부터의 경계…] */
  else{q=L[0][1];for(let i=1;i<L.length;i++){if(v>=L[i][0]){q=L[i][1];continue;}const a=L[i-1],b=L[i];if(v>a[0])q=b[0]-a[0]<3?a[1]:a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]);break;}}
  return Math.round(q*k);}
-function legMark(set,dir,fr){ /* 1번이 아니면 아무것도 하지 않는다 */
+function legMark(set,dir,fr){ /* 1번과 9번이 아니면 아무것도 하지 않는다 */
+ if(set===CHAR_SHEETS[8]&&fr&&!fr._lg){const im=sheetReady(set,dir),k=["front","frontR","altR","back","backR","backL","side","sideL"].find(k=>set[k]===im);if(k){fr._lg="9"+k;fr._two=fr._ps=true;}return;} /* 서재환: 긴 바지라 엉덩이부터 신발까지 다리 한 짝씩 나눈다 */
  if(set!==CHAR_SHEETS[0]||!fr||fr._lg)return;const ok=sit1Load(),im=sheetReady(set,dir),k=["front","frontR","altR","back","backR","backL","side","sideL"].find(k=>set[k]===im);if(k&&(ok||k.slice(0,4)!=="side")){fr._lg=k;fr._two=true;}}
 function sideLegs(img){
  if(img._sl)return img._sl;
+ if(img._ps){ /* 서재환 옆모습: 뒤쪽 신발만 덜어 낸 온전한 다리 한 짝을 앞뒤로 같이 쓴다. 두 다리 굵기가 같고 끊기지 않는다 */
+  const w=img.width,h=img.height,k=w/190,o=img._lg==="9sideL"?1:0,mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},near=mk(),far=mk(),n=near.getContext("2d"),y0=Math.round(h*.6);
+  n.drawImage(img,0,y0,w,h-y0,0,y0,w,h-y0);n.globalCompositeOperation="destination-out";n.beginPath();
+  [[96,163],[97,172],[100,177],[104,179.5],[110,182],[113,183],[130,183],[130,163]].forEach(([x,y],i)=>n[i?"lineTo":"moveTo"]((x+o)*k,y*k+2));n.fill();
+  const f=far.getContext("2d");f.drawImage(near,Math.round(2*k),-Math.round(2*k));
+  try{const id=f.getImageData(0,0,w,h),d=id.data,e=Math.round(166*k)*w*4;for(let i=0;i<e;i+=4)if(d[i+3]&&(d[i]>84||d[i+1]>50)){d[i]=48;d[i+1]=33;d[i+2]=45;}f.putImageData(id,0,0);}catch(_){} /* 뒤쪽 다리는 안쪽이 보이므로 줄무늬가 없다 */
+  return img._sl={near,far,ank:Math.round(168*k+2),base:0,fn:[(76+o)*k,(111+o)*k],ff:[(78+o)*k,(113+o)*k]};}
  if(img._lg){const w=img.width,h=img.height,k=w/190,mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},near=mk(),far=mk(),n=near.getContext("2d"),L=img._lg==="sideL";
   n.imageSmoothingEnabled=true;n.imageSmoothingQuality="high";const ox=Math.round((L?0:-4)*k);n.drawImage(SIT1,8*190,0,190,192,ox,2,w,192*k); /* 왼쪽 그림에서 떼어 낸 깨끗한 다리 한 짝 */
   const dx=Math.round(8*k),dy=Math.round(4*k),f=far.getContext("2d");f.drawImage(near,dx,-dy);
@@ -6302,7 +6310,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  const w=img.width,h=img.height,P=walkParts(img),ph=walk||0,pad=16;
  const side=dirSide(dir),diag=!side&&dir!=="front"&&dir!=="back";
  const fwd=dir==="frontL"||dir==="frontR"?-1:1; /* 정면 대각선 그림만 왼쪽을 본다 */
- const hip=Math.round(h*(img._lg?(side?.637:.655):.745)),legTop=hip-5,legH=Math.max(1,P.bot-legTop);
+ const hip=Math.round(h*(img._lg?(side?.637:img._ps?.685:.655):.745)),legTop=hip-5,legH=Math.max(1,P.bot-legTop);
  const stride=h*(side?(img._two?0.07:P.wide?0.05:0.088):diag?0.042:0.006)*amp,lift=h*(side?0.03:0.05)*amp,two=side&&img._two?sideLegs(img):null;
  if(_walkCv.width<w+pad*2||_walkCv.height<h+pad){_walkCv.width=Math.max(_walkCv.width,w+pad*2);_walkCv.height=Math.max(_walkCv.height,h+pad);}
  const g=_walkCx;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,_walkCv.width,_walkCv.height);
@@ -6312,7 +6320,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  const sideLeg=sd=>{
    const p2=ph+(sd<0?0:Math.PI),sw=-Math.cos(p2)*stride,air=Math.max(0,Math.sin(p2)),up=air*lift;
    const heel=Math.pow(Math.max(0,Math.cos(p2-.55)),2)*h*.034*amp,toe=Math.pow(Math.max(0,Math.cos(p2-Math.PI+.4)),3)*h*.016*amp;
-   const src=two?(sd<0?two.far:two.near):img,an=two?two.ank:P.bot-Math.round(h*.068),base=two?(sd<0?-5:5)*w/178*amp:0;
+   const src=two?(sd<0?two.far:two.near):img,an=two?two.ank:P.bot-Math.round(h*.068),base=two&&two.base!==0?(sd<0?-5:5)*w/178*amp:0;
    const L=two?0:P.x0,R=two?w-1:P.x1,fx=Math.round(sw+base),rise=up+heel*.62+toe*.3,O=pad-8;
    /* 신발: 뒤꿈치·앞코 높이 차이만큼 세로줄 묶음으로 기울인다 */
    const fq=two&&two.fn?(sd<0?two.ff:two.fn):null,fa=fq?fq[0]:two?(sd<0?80:67)*w/178:P.x0,fb=fq?fq[1]:two?(sd<0?112:99)*w/178:P.x1,len=Math.max(1,fb-fa),dyAt=x=>{const q=clamp((x-fa)/len,0,1);return-Math.round(up+heel*(1-q)+toe*q);};
@@ -6339,8 +6347,14 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  if(!img._lg)for(let y=hip;y<h;y++){
    if(P.e0[y]<0)g.drawImage(img,P.x0,y,pads,1,P.x0+pad,y+pad-8,pads,1);
    if(P.e1[y]<0)g.drawImage(img,P.x1+1-pads,y,pads,1,P.x1+1-pads+pad,y+pad-8,pads,1);}
+ if(img._ps&&!side){ /* 두 다리가 스칠 때 사이로 바닥이 점점이 비치지 않게, 아주 좁은 틈만 바지색으로 받쳐 둔다 */
+   if(!img._in){const L=[],R=[];try{const d=img.getContext("2d").getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>60;
+     for(let y=0;y<h;y++){let a=legCut(img,Math.max(y,hip)),b=a;while(a>0&&!on(a-1,y))a--;while(b<w-1&&!on(b,y))b++;L[y]=a;R[y]=b;}}catch(e){}img._in=[L,R];}
+   g.fillStyle="#0d1024";const S=t=>Math.round(-Math.cos(ph)*stride*fwd*Math.pow(t,1.15));
+   const A=[],B=[];for(let y=hip-4;y<h*.87;y++){const t=clamp((y-legTop)/legH,0,1);A[y]=img._in[0][y]+S(t);B[y]=img._in[1][y]-S(t);}
+   for(let y=hip-4;y<h*.87;y++){let m=0,n=0;for(let q=y-6;q<=y+6;q++)if(q in A){m+=B[q]-A[q];n++;}if(m/n<1.4&&B[y]>A[y])g.fillRect(A[y]-1+pad,y+pad-8,B[y]-A[y]+2,1);}}
  leg(far);
- if(side||diag){g.globalCompositeOperation="source-atop";const sh=g.createLinearGradient(0,hip+pad-8,0,P.bot+pad-8-h*.05);if(img._lg){const a=Math.min(1,amp),z=[[0,0],[.72,.2*a],[.8,.05*a],[1,.05*a]];z.forEach(q=>sh.addColorStop(q[0],"rgba(120,34,24,"+q[1].toFixed(2)+")"));} /* 맨다리는 붉은 그늘, 구두는 제 색 그대로 */
+ if(side||diag){g.globalCompositeOperation="source-atop";const sh=g.createLinearGradient(0,hip+pad-8,0,P.bot+pad-8-h*.05);if(img._ps){const a=Math.min(1,amp);[[0,0],[.5,.24],[.75,.24],[.84,.12],[1,.12]].forEach(q=>sh.addColorStop(q[0],"rgba(6,6,16,"+(q[1]*a).toFixed(2)+")"));}else if(img._lg){const a=Math.min(1,amp),z=[[0,0],[.72,.2*a],[.8,.05*a],[1,.05*a]];z.forEach(q=>sh.addColorStop(q[0],"rgba(120,34,24,"+q[1].toFixed(2)+")"));} /* 맨다리는 붉은 그늘, 구두는 제 색 그대로 */
   else{sh.addColorStop(0,"rgba(6,6,16,0)");sh.addColorStop(1,"rgba(6,6,16,"+(0.32*Math.min(1,amp)).toFixed(2)+")");};g.fillStyle=sh; /* 엉덩이 쪽은 옅게 시작해 줄이 생기지 않는다 */
    g.fillRect(0,0,_walkCv.width,_walkCv.height);g.globalCompositeOperation="source-over";}
  leg(-far);
@@ -6651,14 +6665,14 @@ function sitBase(fr){
  if(fr._sit)return fr._sit;
  const w=fr.width,h=fr.height,cv2=document.createElement("canvas");cv2.width=w;cv2.height=h;
  const g=cv2.getContext("2d");g.drawImage(fr,0,0);
- const id=g.getImageData(0,0,w,h),d=id.data,wp=walkParts(fr),hip=Math.round(h*(fr._lg?.64:.765));
+ const id=g.getImageData(0,0,w,h),d=id.data,wp=walkParts(fr),hip=Math.round(h*(fr._lg&&!fr._ps?.64:.765));
  const pick2=(a,b,def)=>{const s=[];for(let y=Math.round(h*a);y<h*b;y++)for(let x=wp.x0+2;x<=wp.x1-2;x++){const i=(y*w+x)*4;if(d[i+3]>200)s.push([d[i],d[i+1],d[i+2]]);}
    s.sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);return s.length>8?s[Math.floor(s.length*.6)]:def;};
  const leg=pick2(.82,.90,[40,40,52]),shoe=pick2(.955,.985,[30,28,34]);
  for(let y=hip;y<h;y++){const a=wp.e0[y]>=0?wp.e0[y]:wp.x0-2,b=wp.e1[y]>=0?wp.e1[y]:wp.x1+2;
    for(let x=Math.max(0,a-3);x<=Math.min(w-1,b+3);x++)d[(y*w+x)*4+3]=0;}
  g.putImageData(id,0,0);
- if(fr._lg){leg.splice(0,3,250,206,170);shoe.splice(0,3,26,26,38);}
+ if(fr._lg&&!fr._ps){leg.splice(0,3,250,206,170);shoe.splice(0,3,26,26,38);}
  return fr._sit={cv:cv2,leg,shoe,mid:(wp.x0+wp.x1)/2,half:(wp.x1-wp.x0)/2};}
 const _legCache=new Map(); /* 앉은 다리도 같은 모양이면 만들어 둔 그림을 다시 쓴다 */
 function drawSitLeg(c,H,K,F,leg,shoe,toe,dark,slim){ /* 엉덩이 H → 무릎 K → 발 F. toe: 발끝 방향 */
@@ -6699,7 +6713,7 @@ function sit1(ent,set,x,y,face,prog,hurt,kind){
  ctx.restore();return true;}
 function drawSitting(ent,set,x,y,face,prog,hurt,kind){{const z=sit1(ent,set,x,y,face,prog,hurt,kind);if(z)return z;}
  const P=frameParts(ent,set,face,HUMAN_H);if(!P)return false;
- const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=(legMark(set,P.dir,P.fr),sitBase(P.fr)),slim=P.fr._lg?1:0,u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
+ const pr=clamp(prog,0,1),e=pr*pr*(3-2*pr),S=(legMark(set,P.dir,P.fr),sitBase(P.fr)),slim=P.fr._lg&&!P.fr._ps?1:0,u=P.unit,h=P.fr.height,w=P.fr.width,k=HUMAN_H/82;
  const side=dirSide(P.dir),back=dirBack(P.dir),flip=sheetFlip(P.dir)?-1:1,sx=Math.cos(face)<0?-1:1;if(set===CHAR_SHEETS[8]){S.leg=[50,36,46];S.shoe=[236,214,186];} /* 바지 줄무늬 색을 다리 색으로 집지 않게 */
  const top=-(P.th+SPRITE_RES)*u,mid=(S.mid-w/2)*u*flip,sp=Math.max(3.4,S.half*u*.52);
  const breath=Math.sin(timeNow*1.8+x*.01)>.2?BLOCK*.5*e:0,drop=e*(back?4:5.2)*k+(slim?e*h*.115*u:0),hipY=top+h*(slim?.65:.765)*u+drop,L=(a,b)=>a+(b-a)*e;
@@ -21023,6 +21037,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-29",title:"서재환 걷는 모습",items:["걸을 때 다리와 신발이 끊어져 보이던 것을 고쳤다. 엉덩이부터 신발까지 매끄럽게 이어진다"]},
  {date:"2026-12-28",title:"모든 캐릭터 비율",items:["시민, 경찰, 악마, 천사, 보스와 길에서 만나는 모든 사람의 머리와 몸 비율을 2.7~2.8등신으로 맞췄다","옆으로 걸을 때 긴 머리와 배달 가방이 잘려 보이던 것을 고쳤다"]},
  {date:"2026-12-28",title:"서재환 크기",items:["서재환을 다른 캐릭터와 어울리게 더 크게 바꿨다"]},
  {date:"2026-12-28",title:"새 캐릭터 서재환",items:["과거 블라인드의 수장, 서재환을 고를 수 있다. 시작 화면이나 옷장의 「캐릭터 바꾸기」에서 바로 바꾼다","복싱으로 싸운다. 공격은 잽, 둘째 공격은 훅·훅·어퍼로 이어진다"]},
@@ -27466,7 +27481,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-184";
+const BUILD="20261228-185";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
