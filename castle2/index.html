@@ -1111,6 +1111,10 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 
 /* 심야 서울 서킷 */
 #raceHud{display:none}#wrap.racing #raceHud{display:block}
+/* 메뉴 접기·펴기: 휴대폰이든 PC든 메뉴 버튼으로. PC는 접어 둔 것을 기억한다 */
+#wrap.playing #btnMenu{display:block}#wrap.playing #topBtns.shut:not(.open){display:none!important}
+@media(min-width:761px) and (min-height:521px){#btnHome{width:73px!important;right:86px!important}#btnMenu{width:73px!important;right:7px!important}
+ #btnMenu::after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top:0;border-bottom:5px solid var(--g1)}#btnMenu[aria-expanded=false]::after{border-top:5px solid var(--g1);border-bottom:0}}
 #wrap.racing :is(#btnMate,#btnGm,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
 .rcBox{position:absolute;z-index:6;border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;color:var(--cr);pointer-events:none;top:calc(6px + env(safe-area-inset-top,0px))}
 #rcL{left:calc(7px + env(safe-area-inset-left,0px));padding:2px 8px 4px;line-height:1.25;font-size:14px;min-width:92px}
@@ -2414,13 +2418,14 @@ const PARKED_SPOTS=[
  [1886,2150],[714,2520],[1886,980] /* 광화문경찰서·시청 경찰차, 광화문 슈퍼카 */
 ].forEach(([x,y])=>{
  if(!inParkingBay(x,y,0))PARKING_BAYS.push([x-38,y-62,76,124]);});
+const TRAFFIC_K=1.35; /* 도로를 달리는 차들의 빠르기. 걷는 것보다 조금 빠르고 달리기보다 느리다 */
 function lanePosOf(c){return c.lane.axis==="ns"?c.y:c.x;}
 function assignLane(c,lane,pos){
  c.lane=lane;c.traffic=true;c.driver=true;c.parked=false;c.police=false;c.chaseCar=false;
  c.angle=lane.angle;c.braking=false;c.honkT=0;c.dead=false;c.burning=false;c.burnT=0;
  c.maxhp=carMaxHp(c);c.hp=c.maxhp;
  if(lane.axis==="ns"){c.x=lane.fixed;c.y=pos;}else{c.x=pos;c.y=lane.fixed;}
- c.speed=c.base*rand(0.65,0.95);}
+ c.speed=c.base*TRAFFIC_K*rand(0.65,0.95);}
 /* 화면 밖, 플레이어와 가까운 차선에 차를 배치한다 (팝인 방지) */
 function placeTrafficNear(c,anchor,relax){
  const weights=LANES.map(lane=>{
@@ -15873,9 +15878,7 @@ function goHome(h){
    player.x=interiorReturn.x;player.y=interiorReturn.y;$("minimap").style.display="block";}
  if(inStation){inStation=false;stationNPCs=[];indoorZoom=false;resize();
    player.x=surfaceReturn.x;player.y=surfaceReturn.y;$("minimap").style.display="block";}
- closePanel();
- toast("🏠 <b>"+h.name+"</b>(으)로 이동한다",2600);
- startRide("home",{x:h.x,y:h.y+36,name:h.name,home:h});}
+ startAutoNav({x:h.x,y:h.y+36,label:h.name,home:h});} /* 길찾기처럼 걸어간다. 직접 움직이거나 화면을 누르면 멈춘다 */
 function openHomePanel(){
  if(ride)return;
  if(inInterior&&inInterior.roof&&!player.jailed){goRoof(false);return;} /* 옥상에서는 집 안으로 바로 내려간다 */
@@ -16207,7 +16210,11 @@ function finishAutoNav(arrived,why){
  const a=autoNav;autoNav=null;hideRideUI();
  if(a.car){a.car.speed=Math.min(a.car.speed,60);a.car._path=null;}
  player.vx=player.vy=0;player.moving=false;player.walkAmp=0;
- if(arrived){
+ if(arrived&&a.goal.home&&!a.car){ /* 집까지 걸어왔으면 안으로 들어간다 */
+   const h=a.goal.home;interiorReturn={x:h.x,y:h.y+36};player.x=h.x;player.y=h.y+36;enterInterior(homeDesc(h,9));
+   toast("🏠 <b>"+h.name+"</b>에 도착했다",4200);
+   followers.forEach((f,i)=>{f.x=player.x-44-i*38;f.y=player.y+30;});cam.x=player.x;cam.y=player.y;beep(880,.14,"triangle",.05);
+ }else if(arrived){
    toast("📍 <b>"+a.name+"</b>에 도착했다",4600);
    floater(player.x,player.y-104,"📍 도착! "+a.name,"#4ade80");
    beep(880,.14,"triangle",.05);setTimeout(()=>beep(1174,.16,"triangle",.05),140);
@@ -18780,13 +18787,13 @@ function updateCityEnemy(e,d,t,dt){
      if(dist(c,player)>1500&&!inView(c.x,c.y,200)){c.honkT-=dt;return;}
      const lane=c.lane,pos=lanePosOf(c),front=pos+lane.dir*(c.h/2);
      /* 비·눈·출퇴근 시간엔 차가 느려진다 */
-     let target=c.base*(weather==="rain"?0.82:weather==="snow"?0.66:1)*(hourPhase().rush?0.8:1),personAhead=false;
+     let target=c.base*TRAFFIC_K*(weather==="rain"?0.82:weather==="snow"?0.66:1)*(hourPhase().rush?0.8:1),personAhead=false,blk=false;
      /* 신호등: 빨간불·노란불이면 정지선 앞에서 멈추고 초록불에 출발 */
      const st=trafficState(lane.axis);
      if(st!=="green")for(const stop of lane.stops){
        const d=(stop-front)*lane.dir;
        if(d>-6&&d<215&&!(st==="yellow"&&d<64))
-         target=Math.min(target,d<18?0:c.base*clamp((d-4)/175,0,1));
+         target=Math.min(target,d<18?0:c.base*TRAFFIC_K*clamp((d-4)/175,0,1));
      }
      /* 앞차·주차된 차·사고 차량 뒤에서는 간격을 두고 따라간다 */
      for(const o of cars){
@@ -18795,8 +18802,9 @@ function updateCityEnemy(e,d,t,dt){
        const lat=lane.axis==="ns"?Math.abs(o.x-c.x):Math.abs(o.y-c.y);
        if(lat>38)continue;
        const gap=lon-(c.h+o.h)/2;
+       if(gap>-8&&gap<135&&o.parked&&!o.traffic&&c.speed<3)blk=true;
        if(gap>-8&&gap<135)
-         target=Math.min(target,gap<15?0:Math.max(0,o.speed)*clamp(gap/105,0,1)+(gap>72?14:0));
+         target=Math.min(target,gap<15?0:Math.max(0,Math.max(0,o.traffic?o.speed:(o.speed||0)*Math.cos((o.angle||0)-lane.angle))+(gap-26)*1.1)); /* 앞차 빠르기에 맞추고, 벌어지면 따라붙는다 */
      }
      /* 횡단보도를 건너는 사람·플레이어 앞에서는 멈춘다 */
      if(dist(c,player)<1050){
@@ -18810,8 +18818,10 @@ function updateCityEnemy(e,d,t,dt){
      }
      if(personAhead&&c.speed<26&&c.honkT<=0&&dist(c,player)<700){
        c.honkT=2.2;beepAt(c,392,.16,"square",.05);floater(c.x,c.y-66,"빵빵!","#fff");}
+     /* 세워 둔 차에 막혀 오래 서 있으면 안 보이는 데서 다른 길로 옮긴다 */
+     c._blk=blk?(c._blk||0)+dt:0;if(c._blk>5&&!inView(c.x,c.y,160)){c._blk=0;placeTrafficNear(c,player);return;}
      c.braking=target<c.speed-12;
-     if(target>c.speed)c.speed=Math.min(target,c.speed+(c.kind==="bus"?42:c.kind==="super"?82:55)*dt);
+     if(target>c.speed)c.speed=Math.min(target,c.speed+(c.kind==="bus"?42:c.kind==="super"?82:55)*TRAFFIC_K*dt);
      else c.speed=Math.max(target,c.speed-(c.kind==="super"?390:300)*dt);
      /* 차선 따라 이동. 충돌로 밀려도 차선 중심에서 12px 이상 벗어나지
         않으므로 바퀴가 인도에 올라가지 않는다 */
@@ -18850,7 +18860,7 @@ function updateCityEnemy(e,d,t,dt){
      c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;}
    c.honkT-=dt;
    /* 시민·적 치기 */
-   if(Math.abs(c.speed)>90){citizens.forEach(ci=>{if(!ci.dead&&dist(c,ci)<c.h/2+6){ci.panic=5;damageEntity(ci,34,c.angle,"citizen",false);
+   if(Math.abs(c.speed)>(c.traffic&&c.lane?90*TRAFFIC_K:90)){citizens.forEach(ci=>{if(!ci.dead&&dist(c,ci)<c.h/2+6){ci.panic=5;damageEntity(ci,34,c.angle,"citizen",false);
        onAccident(ci.x,ci.y,"hit");}});
      enemies.forEach(e=>{if(!e.dead&&dist(c,e)<c.h/2+6)damageEntity(e,30,c.angle,e.kind,false);});}
    c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);
@@ -20973,7 +20983,7 @@ function grantBestHome(announce){
   bestHomeGranted=true;
   if(announce)setTimeout(()=>toast("🏰 <b>골든캐슬</b> 9층 건물 전체가 내 소유다!<br>"+
    "1층 카페부터 8층 파티룸까지, 9층 펜트하우스가 내 집이다<br>"+
-   "집 버튼을 누르면 9층 펜트하우스로 바로 이동한다",6500),900);}
+   "집 버튼을 누르면 9층 펜트하우스까지 걸어간다",6500),900);}
  return h;}
 const ITEM_DEFS={
  "삼각김밥":{heal:25},"컵라면":{heal:30},"음료":{heal:18,mp:10},"도시락":{heal:45},
@@ -26994,8 +27004,14 @@ $("objectiveClose").addEventListener("click",e=>{e.stopPropagation();
  objClosed=true;updateHUD();saveGame(false);beep(520,.06,"triangle",.04);});
 $("objectiveMini").addEventListener("click",()=>{
  objClosed=false;updateHUD();saveGame(false);beep(660,.06,"triangle",.04);});
+cv.addEventListener("pointerdown",()=>{if(autoNav&&autoNav.goal.home)finishAutoNav(false,"화면을 눌렀다");}); /* 집에 가다가 다른 곳을 누르면 멈춘다 */
 $("btnMenu").onclick=()=>{
- const tb=$("topBtns");tb.classList.toggle("open");beep(660,.07,"triangle",.04);};
+ const tb=$("topBtns"),c=tb.classList;
+ if(menuVis()){c.remove("open");if(menuVis())c.add("shut");}else{c.remove("shut");if(!menuVis())c.add("open");}
+ try{localStorage.setItem("menuShut",c.contains("shut")?"1":"");}catch(e){}menuAria();$("btnMenu").blur();beep(660,.07,"triangle",.04);};
+const menuVis=()=>getComputedStyle($("topBtns")).display!=="none",menuAria=()=>{const v=menuVis(),b=$("btnMenu");b.setAttribute("aria-expanded",v);b.setAttribute("aria-label",v?"메뉴 접기":"메뉴 펼치기");b.title=v?"메뉴 접기":"메뉴 펼치기";};
+try{if(localStorage.getItem("menuShut"))$("topBtns").classList.add("shut");}catch(e){}
+new MutationObserver(menuAria).observe($("topBtns"),{attributes:true,attributeFilter:["class"]});new MutationObserver(menuAria).observe($("wrap"),{attributes:true,attributeFilter:["class"]});addEventListener("resize",menuAria);
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
@@ -27073,7 +27089,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p157";
+const BUILD="20261228-p158";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
