@@ -2149,7 +2149,7 @@ function updateCircles(){
 const JAIL={x:2140,y:1780,w:400,h:190};
 addProp(JAIL.x+150,JAIL.y+150,110,26,"jailwall","감옥 벽",700);
 /* ================= 상태 ================= */
-let mode="title",selChar=1,weatherMode="auto",weather="clear",weatherLabel="서울 실시간";
+let mode="title",selChar=8,weatherMode="auto",weather="clear",weatherLabel="서울 실시간";
 const player={x:1300,y:1400,vx:0,vy:0,angle:Math.PI/2,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:1000000000,level:1,exp:0,walk:0,moving:false,attackT:0,combo:0,comboT:0,hurtT:0,dashT:0,blink:rand(2,4),inCar:null,arrest:0,jailed:false,jailT:0,dead:false,clean:100,pose:null};
 let wanted=0,wantedT=0,spawnAt=0,crimeHeat=0,kills={demon:0,contractor:0,city:0,copSecret:0,robber:0},shake=0,timeNow=0;
 let goldBonusGranted=true; /* 골드 10억: 새 게임은 시작금, 기존 저장은 이어하기 때 딱 한 번만 추가 */
@@ -26686,7 +26686,7 @@ function refreshSaveBox(){
      "9층 펜트하우스 냉장고엔 캐비어부터 고급 요리, 옷방엔 모든 옷과 시계가 다 있다.<br>이름만 정해줘.";
    $("continueBtn").style.display="none";
    $("startBtn").textContent="새로 시작하기 ▶";
-   selChar=1;
+   selChar=8;
    document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===1));
    renderDirPreview();
    return null;}
@@ -27054,7 +27054,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p153";
+const BUILD="20261228-p154";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{

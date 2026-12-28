@@ -48,6 +48,9 @@ if not TWO:  # 이미 하고 있던 사람에게도 1,000만 원과 포르쉐를
     r('   (window._goldBonusJust?', '   (window._giftJust?"<br>🎁 <b>1,000만 원과 포르쉐 911</b>을 선물로 받았다! 🔑 내 차 버튼으로 찾을 수 있다":"")+(window._goldBonusJust?')
 if TWO:  # 처음부터 따라다니는 하급 용병 한 명
     r("\n lv1Test();\n", '\n {const h=hgOf();h.team=[{k:"merc",z:-1,r:0,u:1,f:1}];crewFix(h);tfMenT=0;}\n')
+if TWO:  # 처음부터 9번 서재환이 골라져 있다 (다른 캐릭터로 바꿀 수 있다)
+    r('let mode="title",selChar=1,', 'let mode="title",selChar=8,')
+    r("\n   selChar=1;\n", "\n   selChar=8;\n")
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="%s";' % ("castle-third-save-v1" if TWO else "castle-public-save-v1"))
 VER = 102 if TWO else 101
