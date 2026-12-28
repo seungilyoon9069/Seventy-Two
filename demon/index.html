@@ -1255,10 +1255,11 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   </div>
   <div class="charLabel">캐릭터 선택</div>
   <div id="charRow"></div>
+  <div id="charBio" style="display:none;max-width:520px;margin:6px auto 0;padding:0 12px;font-size:12px;line-height:1.5;color:#d9c9a3;text-align:center;word-break:keep-all"></div>
   <div id="nameRow">
     <label for="nameInput">✏️ 내 이름</label>
     <input id="nameInput" type="text" maxlength="12" placeholder="이름을 직접 정해줘" autocomplete="off">
-    <div id="nameNote">이름은 게임 안 표시와 대사에 쓰이고 저장된다. 안 정하면 "계약자"로 표시된다.</div>
+    <div id="nameNote">이름은 게임 안 표시와 대사에 쓰이고 저장된다. 안 정하면 "계약자"로 표시된다. (1번은 "레베카")</div>
   </div>
   <button class="bigBtn" id="startBtn">광화문으로 출발 ▶</button>
   <div id="confirmNew">
@@ -1464,10 +1465,10 @@ let greaterContract="lucifer";
 let greaterSeen=new Set(["lucifer"]);
 let greaterOmenT=300;
 /* 캐릭터 이름은 정해져 있지 않다 — 플레이어가 직접 정한다 (안 정하면 "계약자"로 표시) */
-/* 확정 캐릭터 6명 (1번 금발 단발 · 2번 핑크 롱헤어 · 3번 흑발 남자 ·
+/* 확정 캐릭터 6명 (1번 레베카 · 2번 핑크 롱헤어 · 3번 흑발 남자 ·
    4번 갈색 양갈래 · 5번 갈색 머리 남자 · 6번 붉은 눈 남자) */
 const CHARS=[
- {desc:"1번 금발 단발 · 검은 블레이저",theme:"#f2c14e",hair:"#f2c14e",hairD:"#d99a2b",style:"bob",jacket:"#1c1c22",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffe3c8"},
+ {desc:"1번 레베카 · 리사의 동생",bio:"리사의 동생. <b>본명은 아무도 모른다.</b> 블라인드 최고의 요원이었고, 그때 부르던 이름이 <b>레베카</b>다. 지금은 조직을 나와 여행 중이다.",theme:"#f2c14e",hair:"#f2c14e",hairD:"#d99a2b",style:"bob",jacket:"#1c1c22",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffe3c8"},
  {desc:"2번 핑크 롱헤어 · 크림 재킷",theme:"#f28bb4",hair:"#f28bb4",hairD:"#d95f8e",style:"long",jacket:"#efe3d0",shirt:"#1c1c22",pants:"#1c1c22",shoes:"#ffffff",skin:"#ffe3c8"},
  {desc:"3번 흑발 남자 · 검은 재킷 · 체인",theme:"#a78bfa",hair:"#26222a",hairD:"#17141c",style:"messy",jacket:"#1e1e26",shirt:"#ffffff",pants:"#17171c",shoes:"#222228",skin:"#ffd9b3"},
  {desc:"4번 갈색 양갈래 · 크림 니트",theme:"#fb923c",hair:"#b06a3b",hairD:"#8a4f27",style:"pony",jacket:"#f3e9d7",shirt:"#f3e9d7",pants:"#26304d",shoes:"#222228",skin:"#ffe3c8"},
@@ -1477,7 +1478,7 @@ const CHARS=[
  {desc:"8번 흑발 웨이브 · 무늬 재킷",theme:"#b57bd6",hair:"#2b1b1f",hairD:"#150d14",style:"long",jacket:"#80748a",shirt:"#f6ead9",pants:"#15111a",shoes:"#17121c",skin:"#ffd2a4"}
 ];
 let playerName=""; /* 사용자가 정한 이름 (저장에 함께 보관) */
-function displayName(){return playerName||"계약자";}
+function displayName(){return playerName||(selChar===0?"레베카":"계약자");}
 function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* ================= 월드 ================= */
 const W=24320,H=19375; /* 맵 10배 확장: 기존 7600x6200의 면적 정확히 10배 (가로 3.2배 x 세로 3.125배). 기존 도심 좌표는 그대로라 저장도 그대로 이어진다 */
@@ -10195,7 +10196,7 @@ function seraTouch(e){
  storyDlg({sprite:"hg-sera",name:"한강희",sub:"한강파 보스의 딸",lines:["하… 손목 아파 죽는 줄 알았네. <b>고마워.</b> 진짜로.","아빠가 사례금 보낸대. 💰 <b>1억 원</b> 들어왔을 거야.","나도 이제 가만히 안 있을래. 필요하면 불러. <b>같이 뛰어 줄게.</b><br><br>🎉 <b>새 캐릭터 「한강희」가 열렸다!</b><br><small>옷장이나 옷가게의 「캐릭터 바꾸기」, 시작 화면에서 고를 수 있다</small>"],btns:[{t:"👤 한강희로 바꾸기",fn:()=>setChar(7)},{t:"나중에",fn:closePanel}]});}
 function setChar(i){ /* 하던 게임 그대로 모습만 바꾼다 */
  if(i===7&&!seraOpen())return;closePanel();selChar=i;if(i===7){if(sera.s!==2)sera.s=3;interiorNPCs=interiorNPCs.filter(n=>n.npcId!=="hg-sera");}
- burst(player.x,player.y-40,CHARS[i].theme,30,220);beep(660,.1,"triangle",.05);updateHUD();saveGame(false);toast("👤 <b>"+CHARS[i].desc.replace(/^\d+번 /,"")+"</b> 모습으로 바꿨다",3000);}
+ burst(player.x,player.y-40,CHARS[i].theme,30,220);beep(660,.1,"triangle",.05);updateHUD();saveGame(false);toast("👤 <b>"+CHARS[i].desc.replace(/^\d+번 /,"")+"</b> 모습으로 바꿨다"+(CHARS[i].bio?"<br>"+CHARS[i].bio:""),CHARS[i].bio?5200:3000);}
 const charImg=i=>HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new26-hi-"+i+".png";
 function openCharPick(){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>👤 캐릭터 바꾸기</h2><div class="sk">레벨·돈·집은 그대로고 모습만 바뀐다</div><div class="chPick">'+CHARS.map((c,i)=>{const lock=i===7&&!seraOpen();return'<button class="dBtn'+(i===selChar?" gold":"")+'" data-ch8="'+i+'"'+(lock?" disabled":"")+'><img src="'+charImg(i)+'" alt=""'+(lock?' class="chLock"':"")+'><small>'+(lock?"🔒 납치된 보스의 딸을 구하면 열린다":c.desc.replace(/^\d+번 /,"").split(" · ")[0]+(i===selChar?"<br>지금 모습":""))+'</small></button>';}).join("")+'</div>');
@@ -10492,7 +10493,11 @@ const TM_SAY={staff:["장부는 다 맞춰 놨습니다.","오늘 손님이 많�
  heron:["우아하게 끝낼게요. 한 번이면 돼요.","서두르는 사람은 발이 젖어요.","칼은 조용할수록 좋아요."],crow:["…조용한 게 좋아.","이 칼은 빌린 거야. 돌려줄 사람을 찾고 있어.","신재윤. 은혜는 잊지 않아."],hit:["…이름은 묻지 마.","일이 생기면 불러. 금방 끝내지."],
  jiwoo:["명동 상인들이 다 웃으면서 세금 내요. 비결은 비밀!","가짜 파는 사람 또 오면 제가 바로 알아봐요."],dohyun:["장부 정리 끝났습니다. 야근 없는 회사, 최고예요.","옆 구역에서 이상한 움직임이 있어요. 미리 알려 드릴게요."],youngsoo:["다친 데는 없어요? 저한테는 숨기지 마요.","물소리처럼, 천천히 숨 쉬어 봐요."],
  harin:["부르면 바로 가요. 배달보다 빨라요!","엄마가 그쪽 얘기 자꾸 해요. 밥 먹으러 오래요."],minjun:["몸은 다 풀렸어요. 언제든지요!","아이들이 저보고 영웅이래요. 진짜 영웅은 따로 있는데."],yuna:["오늘 무대는 이 거리네요.","무서울 때는 무섭지 않은 사람을 연기해요. 그럼 진짜가 돼요."]};
-function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:tmName(e._mm),sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" 등급 · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{closePanel();const M=opOf(e._mm);if(M)opRecall(M);}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm])},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{closePanel();crewOrder(e._mm,!e._mm.f);}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)},{t:"🔄 다른 용병과 교체",fn:()=>openSwap(e._mm.z,e._mm)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
+/* 1번 레베카로 할 때: 언니 리사와 옛 블라인드 동료가 알아본다 */
+const BECKY_SAY={lisa:["레베카. …언니 앞에서까지 그 이름 쓸 거야?","나가겠다고 했을 때 안 말렸어. 네가 웃는 건 오랜만에 봤거든.","여행은 어때? 엽서 한 장쯤은 보내지 그랬어.","네 발차기, 내가 가르친 것보다 높아졌네. 조금 분하다.","네 진짜 이름은 나만 알아. 앞으로도 그럴 거고."],
+ b1:["레베카…? 떠난 줄 알았다.","네가 나간 뒤로 네 자리는 비워 뒀다."],b2:["레베카. 아직도 발만 쓰나.","최고는 너였어. 지금도 인정해."],b3:["이런, 레베카 님. 여행은 즐거우십니까?","기록에는 아직 요원으로 남아 계십니다. 제가 지우지 않았거든요."],b4:["레베카! 진짜 레베카야? 다들 전설이라던데.","나가는 법 좀 알려 줘. 농담이야. 반쯤은."],b5:["레베카 선배, 안녕하세요. 여전히 무섭게 웃으시네요.","선배 구두 소리는 바로 알아요."],b6:["레베카냐. 옆에 있어도 넌 안 다치겠지.","여행? 네가? 해가 서쪽에서 뜨겠군."]};
+const beckySay=k=>selChar===0&&BECKY_SAY[k]&&Math.random()<.6?BECKY_SAY[k]:null;
+function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:tmName(e._mm),sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" 등급 · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(beckySay(e._mm.k)||TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{closePanel();const M=opOf(e._mm);if(M)opRecall(M);}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm])},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{closePanel();crewOrder(e._mm,!e._mm.f);}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)},{t:"🔄 다른 용병과 교체",fn:()=>openSwap(e._mm.z,e._mm)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
  storyDlg({sprite:e.sprite,name:e.title,sub:(isCrew(e)?"나와 함께하는":TF[e._tf].n)+" 팀원 · 전투등급 2/7",lines:[pick({my:["오늘 구역은 조용합니다. 걱정 마세요.","월급 받은 만큼은 지킵니다!","수상한 사람이 보이면 바로 막겠습니다."],hg:["얼마 전에 팀에 들어왔습니다. 아직 배우는 중이에요.","이 구역은 저희가 맡고 있습니다. 불편한 일 있으면 말씀하세요."],mayor:["시장님이 일자리를 주셨어요. 이 거리만 지키면 됩니다.","세금은 제때 내셨죠? 그냥 여쭤 보는 겁니다."],ic:["형님이 밥은 꼭 챙겨 주셔. 그래서 들어왔어.","여기 우리 구역인 거 알지? 조용히 지나가."]}[e._tf])],btns:[{t:"대화 끝내기",fn:closePanel}]});}
 /* ===== 작전: 팀원에게 목표 제거를 맡긴다 =====
    결과를 바로 정하지 않는다. 팀원이 실제로 지도를 걸어가 살피고, 생각하고, 몰래 다가가 싸운다.
@@ -20731,6 +20736,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"1번 캐릭터 레베카",items:["1번 캐릭터의 이름은 레베카. 리사의 동생이고, 블라인드 최고의 요원이었다가 조직을 나와 여행 중이다. 본명은 아무도 모른다.","레베카로 리사나 블라인드 사람에게 말을 걸면 알아본다."]},
  {date:"2026-12-28",title:"1번 캐릭터 새 모습 + 발차기",items:["1번 캐릭터를 새 그림으로 바꿨다. 금발 단발에 붉은 눈, 검은 블레이저와 주름치마, 체인 가방.","8방향 모두 따로 그린 그림을 쓴다. 가방이 좌우로 옮겨 다니지 않는다.","발로만 싸운다. 공격 버튼은 낮은 앞차기 → 높은 앞차기 → 뛰어 차기, 발 버튼은 하이킥 연속기다. (PC: 공격은 왼쪽 클릭, 하이킥은 휠 클릭 또는 A)"]},
  {date:"2026-12-28",title:"상급 가드 5명",items:["가드 백무진, 은시우, 차도혁, 서지안, 샬럿이 새로 왔다. 모두 상급이고 용병 도감에서 볼 수 있다.","여덟 방향으로 걷고 싸운다. 몸을 당겼다가 앞으로 내지르는 주먹이다."]},
  {date:"2026-12-28",title:"용병 도감",items:["메뉴에 용병 도감이 생겼다. 가진 용병은 밝게, 없는 용병은 어둡게 보인다.","가진 용병을 누르면 지금 어디에 있는지 나오고, 그 자리에서 따라다니기, 순찰, 구역 옮기기, 쉬게 하기를 고를 수 있다.","없는 용병을 누르면 얻는 방법과 값이 나오고 바로 고용할 수 있다."]},
@@ -26877,14 +26883,16 @@ addEventListener("beforeunload",()=>saveGame(false));
 /* ================= 타이틀 ================= */
 let titleMoreOpen=false; /* 설명·사진은 펼칠 때만 불러온다 (시작 화면 단순화·메모리 절약) */
 const charRow=$("charRow");
+function charBio(){const b=CHARS[selChar].bio;$("charBio").innerHTML=b||"";$("charBio").style.display=b?"block":"none";}
 CHARS.forEach((ch,i)=>{
  const lock=()=>i===7&&!seraOpen();
  const b=document.createElement("button");b.className="charCard"+(i===selChar?" sel":"");
  /* 카드 그림은 확정 원본 그대로(배경만 제거, 비율·색감·디테일 원본 유지) */
  b.innerHTML='<img class="charImg'+(lock()?" chLock":"")+'" src="'+charImg(i)+'" alt="'+ch.desc+'"><div class="ds">'+(lock()?"🔒 구하면 열린다":ch.desc.split(" · ")[0])+'</div>';
- b.onclick=()=>{if(lock()){beep(220,.1,"triangle",.05);b.querySelector(".ds").innerHTML="🔒 게임에서 납치된<br>보스의 딸을 구하면<br>열린다";return;}selChar=i;document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===i));renderDirPreview();beep(660,.08,"triangle",.05);};
+ b.onclick=()=>{if(lock()){beep(220,.1,"triangle",.05);b.querySelector(".ds").innerHTML="🔒 게임에서 납치된<br>보스의 딸을 구하면<br>열린다";return;}selChar=i;document.querySelectorAll(".charCard").forEach((el,j)=>el.classList.toggle("sel",j===i));charBio();renderDirPreview();beep(660,.08,"triangle",.05);};
  charRow.appendChild(b);
 });
+charBio();
 function renderDirPreview(){
  if(!titleMoreOpen)return; /* 접혀 있으면 8방향 그림을 아예 불러오지 않는다 */
  const i=selChar;
@@ -27078,7 +27086,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-167";
+const BUILD="20261228-168";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
