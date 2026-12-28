@@ -1281,7 +1281,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="titleMoreBtn" type="button" aria-expanded="false" aria-controls="titleMore">설명·사진 펼치기 ▼</button>
   <div id="titleMore">
     <div class="sub">광화문에서 강남·잠실·하남·과천·성남까지, 면적 10배로 넓어진 서울 오픈월드.<br>산·들·밭·터널·고속도로까지 전부 갈 수 있다. 악마는 드물게 나타난다. 만나는 순간을 잡아 계약해라.</div>
-    <img id="titleLineup" data-src="assets/castle-lineup-20261226v27.png" alt="확정 캐릭터 7명 픽셀 라인업">
+    <img id="titleLineup" data-src="assets/castle-lineup-20261229v1.png" alt="캐릭터 8명 픽셀 라인업">
     <div class="sub" style="margin:14px 0 2px">고른 캐릭터 8방향 모습</div>
     <div id="dirPreview"></div>
   <div class="sub" style="margin-bottom:2px">날씨 — 기본은 서울 실시간 날씨 그대로</div>
@@ -4365,19 +4365,19 @@ function loadSheetSet(prefix,ver,diag){
    시트 원본 방향: front=아래, side=오른쪽(왼쪽 반전), frontR=서남(남동 반전),
    back=위, backR=동북(서북 반전). 3번만 기존 시트를 쓴다. */
 const HERO_FILE={0:"hero1-",1:"hero2-",3:"hero4-",4:"hero5-",5:"hero6-",6:"hero7-",7:"hero8-",8:"hero9-"};
-const HERO_VER={0:"20261228v31",1:"20261226v25",3:"20261226v26",4:"20261226v26",5:"20261226v26",6:"20261226v27",7:"20261227v30",8:"20261228v2"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
+const HERO_VER={0:"20261228v31",1:"20261229v1",3:"20261229v1",4:"20261229v1",5:"20261229v1",6:"20261229v1",7:"20261227v30",8:"20261229v1"}; /* v25 = 전원 2.5등신, v26 = 6번 살구색 테두리 제거 */
 /* 8방향 미리보기 44장을 캐릭터별 시트 6장으로 합쳤다 (원본 픽셀 그대로).
    펼칠 때 선택한 캐릭터 시트 1장만 불러오고 접으면 비운다 */
 const PREVIEW_SHEETS={
 0:{src:"assets/hero1-preview-sheet-v31.png",w:1120,h:768,cells:{nw:[0,0,129,384],n:[280,0,135,384],ne:[560,0,143,384],w:[840,0,129,384],e:[0,384,132,384],sw:[280,384,146,384],s:[560,384,145,384],se:[840,384,136,384]}},
-1:{src:"assets/hero2-preview-sheet-v25.png",w:1116,h:768,cells:{nw:[0,0,262,384],n:[279,0,278,384],ne:[558,0,262,384],w:[837,0,249,384],e:[0,384,247,384],sw:[279,384,274,384],s:[558,384,277,384],se:[837,384,279,384]}},
-2:{src:"assets/hero3-preview-sheet-v26.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
-3:{src:"assets/hero4-preview-sheet-v26.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
-4:{src:"assets/hero5-preview-sheet-v26.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
-5:{src:"assets/hero6-preview-sheet-v26.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}},
-6:{src:"assets/hero7-preview-sheet-v27.png",w:960,h:768,cells:{nw:[0,0,163,384],n:[240,0,168,384],ne:[480,0,163,384],w:[720,0,155,384],e:[0,384,155,384],sw:[240,384,167,384],s:[480,384,176,384],se:[720,384,167,384]}},
+1:{src:"assets/hero2-preview-sheet-v40.png",w:1116,h:768,cells:{nw:[0,0,262,384],n:[279,0,278,384],ne:[558,0,262,384],w:[837,0,249,384],e:[0,384,247,384],sw:[279,384,274,384],s:[558,384,277,384],se:[837,384,279,384]}},
+2:{src:"assets/hero3-preview-sheet-v40.png",w:342,h:768,cells:{backD9:[0,0,165,384],back:[171,0,164,384],side:[0,384,164,384],frontD10:[171,384,171,383]}},
+3:{src:"assets/hero4-preview-sheet-v40.png",w:1268,h:768,cells:{nw:[0,0,282,384],n:[317,0,317,384],ne:[634,0,279,384],w:[951,0,251,384],e:[0,384,249,384],sw:[317,384,291,384],s:[634,384,289,384],se:[951,384,294,384]}},
+4:{src:"assets/hero5-preview-sheet-v40.png",w:872,h:768,cells:{nw:[0,0,216,384],n:[218,0,209,384],ne:[436,0,214,384],w:[654,0,209,384],e:[0,384,209,384],sw:[218,384,212,384],s:[436,384,218,384],se:[654,384,211,384]}},
+5:{src:"assets/hero6-preview-sheet-v40.png",w:840,h:768,cells:{nw:[0,0,183,384],n:[210,0,182,384],ne:[420,0,184,384],w:[630,0,191,384],e:[0,384,190,384],sw:[210,384,201,384],s:[420,384,210,384],se:[630,384,199,384]}},
+6:{src:"assets/hero7-preview-sheet-v40.png",w:960,h:768,cells:{nw:[0,0,163,384],n:[240,0,168,384],ne:[480,0,163,384],w:[720,0,155,384],e:[0,384,155,384],sw:[240,384,167,384],s:[480,384,176,384],se:[720,384,167,384]}},
 7:{src:"assets/hero8-preview-sheet-v30.png",w:960,h:768,cells:{nw:[0,0,193,384],n:[240,0,183,384],ne:[480,0,201,384],w:[720,0,186,384],e:[0,384,177,384],sw:[240,384,193,384],s:[480,384,193,384],se:[720,384,197,384]}},
-8:{src:"assets/hero9-preview-sheet-v1.png",w:1120,h:768,cells:{nw:[0,0,145,384],n:[280,0,140,384],ne:[560,0,139,384],w:[840,0,139,384],e:[0,384,135,384],sw:[280,384,140,384],s:[560,384,140,384],se:[840,384,136,384]}}};
+8:{src:"assets/hero9-preview-sheet-v40.png",w:1120,h:768,cells:{nw:[70,0,153,384],n:[342,0,151,384],ne:[619,0,158,384],w:[899,0,161,384],e:[61,384,157,384],sw:[339,384,148,384],s:[619,384,148,384],se:[901,384,153,384]}}};
 function previewFig(i,cell,label,flip,diag){
  const sh=PREVIEW_SHEETS[i],c=sh.cells[cell];
  return '<figure'+(diag?' class="diag"':'')+'><svg viewBox="'+c[0]+' '+c[1]+' '+c[2]+' '+c[3]+
@@ -4389,7 +4389,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");}{const f=k=>loadSprite("assets/hero9-"+k+".png"+ART_R),q=CHAR_SHEETS[8],v="-sheet-"+HERO_VER[8];q.sideL=f("sideL"+v);q.altR=f("altR"+v);q.backL=f("backL"+v);q.punch=f("jab-sheet-v2");q.kick=f("hook-sheet-v2");q.tall=1.18;} /* 9번: 공격 단추 = 잽, 둘째 단추 = 훅·훅·어퍼 */ /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new27-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");}{const f=k=>loadSprite("assets/hero9-"+k+".png"+ART_R),q=CHAR_SHEETS[8],v="-sheet-"+HERO_VER[8];q.sideL=f("sideL"+v);q.altR=f("altR"+v);q.backL=f("backL"+v);q.punch=f("jab-sheet-v2");q.kick=f("hook-sheet-v2");q.tall=1.1;} /* 9번: 공격 단추 = 잽, 둘째 단추 = 훅·훅·어퍼 */ /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
 CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
@@ -4562,16 +4562,16 @@ function variantFrames(im,th,off){
  return set;} /* 공격 프레임: 팔을 당겼다 주먹을 방향으로 뻗는 시트 */
 const NPC_SHEETS={};
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1","demon","less0","less1","less2","less3","less4","less5","less6","less7","less8"]
- .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc26-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
+ .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc27-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","info","mu-demon","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc26-"+(n==="ic-boss"?"ic-boss2":n),ART_R,true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","info","mu-demon","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc27-"+(n==="ic-boss"?"ic-boss2":n),ART_R,true);NPC_SHEETS[n].ownWalk=true;});
 /* 한강희: 아직 앞모습 한 장뿐이라 한강물산 안에 서 있기만 한다 */
 NPC_SHEETS["hg-sera"]=heroSheetSet(7);NPC_SHEETS["hg-sera"].ownWalk=true;NPC_SHEETS["hg-sera"].tall=1.035; /* 굽 높은 신발: 다른 사람보다 키가 크다 */
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
-NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc26-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc26-swat-frontSE-sheet.png"+ART_R);
+NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc27-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc27-swat-frontSE-sheet.png"+ART_R);
 Object.keys(NPC_SHEETS).forEach(n=>{const s=NPC_SHEETS[n];["front","back","side","frontR","backR","altL","altR"].forEach(k=>{if(s[k]){if(s.ownWalk)s[k]._nine=true;else if(s.partWalk)s[k]._one=true;}});});
-const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v3":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc26-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
+const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v3":/^m-(crow|falcon|owl|heron|swallow|eagle)$/.test(n)?"-v2":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc27-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
 const CIT_HEIGHTS=[84,84,84,84,84,84,84,84]; /* 루시퍼·플레이어와 같은 비율 */
 /* 확정 악마 이미지: 원본 픽셀을 그대로 6마리씩 시트에 붙였다
    (demon-orig-sheet-0~11 / demon-hi-sheet-0~11). 파일은 144개에서 24개로
@@ -4614,24 +4614,24 @@ function demonHiHtml(no,style,extra,lazy){
    칸 순서는 동·남동·남·남서·서·북서·북·북동. 옆모습은 진짜 옆모습, 뒷방향은 뒷모습이다.
    모두 2.5~2.6등신이고 머리끝~발끝 길이와 점 크기가 같다. 그림은 처음 그릴 때 불러온다 */
 const LUC_HI=2; /* 화면 크기는 그대로, 점만 두 배 촘촘하게 그린다 */
-const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v10.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v8.png"},
- satan:{src:"assets/satan-dirs-v3.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:2,front:"assets/satan-front-v3.png"},
- mammon:{src:"assets/mammon-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:3,front:"assets/mammon-front-v2.png"},
+const GREAT_ART={lucifer:{src:"assets/lucifer-dirs-v11.png",cw:216,ch:198,blocks:66,hi:3,foot:8,flame:1,front:"assets/lucifer-front-v9.png"},
+ satan:{src:"assets/satan-dirs-v4.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:2,front:"assets/satan-front-v4.png"},
+ mammon:{src:"assets/mammon-dirs-v3.png",cw:240,ch:198,blocks:66,hi:3,foot:8,flame:3,front:"assets/mammon-front-v3.png"},
  leviathan:{src:"assets/leviathan-dirs-v3.png",cw:240,ch:198,blocks:66,hi:3,foot:11,flame:4,front:"assets/leviathan-front-v3.png"},
- belphegor:{src:"assets/belphegor-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:5,front:"assets/belphegor-front-v2.png"},
+ belphegor:{src:"assets/belphegor-dirs-v3.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:5,front:"assets/belphegor-front-v3.png"},
  mephisto:{src:"assets/mephisto-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:6,front:"assets/mephisto-front-v2.png",
   palm:[[162,95],[161,97],[80,97],[81,97],[78,95]]},
- michael:{src:"assets/michael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v1.png"}, /* 천사 */
- gabriel:{src:"assets/gabriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v1.png"},
- raphael:{src:"assets/raphael-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,cape:1,front:"assets/raphael-front-v1.png"},
- uriel:{src:"assets/uriel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,burn:1,front:"assets/uriel-front-v1.png"},
- raguel:{src:"assets/raguel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,glit:1,front:"assets/raguel-front-v1.png"},
- sariel:{src:"assets/sariel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/sariel-front-v1.png"},
- remiel:{src:"assets/remiel-dirs-v1.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/remiel-front-v1.png"},
- beelzebub:{src:"assets/beelzebub-dirs-v3.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v3.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
+ michael:{src:"assets/michael-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/michael-front-v2.png"}, /* 천사 */
+ gabriel:{src:"assets/gabriel-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/gabriel-front-v2.png"},
+ raphael:{src:"assets/raphael-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,cape:1,front:"assets/raphael-front-v2.png"},
+ uriel:{src:"assets/uriel-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,burn:1,front:"assets/uriel-front-v2.png"},
+ raguel:{src:"assets/raguel-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,glit:1,front:"assets/raguel-front-v2.png"},
+ sariel:{src:"assets/sariel-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/sariel-front-v2.png"},
+ remiel:{src:"assets/remiel-dirs-v2.png",cw:240,ch:198,blocks:66,hi:3,foot:13,front:"assets/remiel-front-v2.png"},
+ beelzebub:{src:"assets/beelzebub-dirs-v4.png",cw:240,ch:198,blocks:66,hi:3,foot:13,flame:7,front:"assets/beelzebub-front-v4.png"}}; /* palm: 동·남동·남·남서·서에서 손바닥 자리 */
 /* 72악마 가운데 새 8방향 그림이 있는 악마. 위대한 악마와 같은 틀(2.5등신, 같은 점 크기)로 그린다. 없는 여덟은 예전 그림 */
 const DM_OLD=[1,6,7,8,11,62,69,70];
-for(let i=1;i<=72;i++)if(!DM_OLD.includes(i))GREAT_ART[i]={src:"assets/dm-"+i+"-v1.png",cw:122,ch:122,blocks:61};
+for(let i=1;i<=72;i++)if(!DM_OLD.includes(i))GREAT_ART[i]={src:"assets/dm-"+i+"-v2.png",cw:122,ch:122,blocks:61};
 const artOf=d=>GREAT_ART[d.greater?d.key:d.no]||null,dirArt=d=>!!artOf(d);
 function greatFront(d){return artOf(d).front;}
 function greatDirs(d){const A=artOf(d);A.used=performance.now();
@@ -6229,9 +6229,10 @@ function attackOffset(pr,combo){
 const _walkCv=document.createElement("canvas"),_walkCx=_walkCv.getContext("2d");
 function walkParts(img){
  if(img._wp)return img._wp;
- const w=img.width,h=img.height,e0=[],e1=[];let x0=0,x1=w-1,mid=w>>1,bot=h-1,wide=false; /* wide: 두 발이 이미 떨어져 있는 그림 */
+ const w=img.width,h=img.height,e0=[],e1=[];let x0=0,x1=w-1,ax0=0,ax1=w-1,mid=w>>1,bot=h-1,wide=false; /* wide: 두 발이 이미 떨어져 있는 그림 */
  try{const d=img.getContext("2d").getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>60;
    const row=y=>{let n=0;for(let x=0;x<w;x++)if(on(x,y))n++;return n;};
+   {const col=x=>{for(let y=0;y<h;y++)if(on(x,y))return 1;return 0;};while(ax0<w-1&&!col(ax0))ax0++;while(ax1>ax0&&!col(ax1))ax1--;} /* 머리카락·가방까지 그림이 있는 너비 */
    while(bot>h*0.8&&row(bot)<5)bot--;
    /* 발이 있는 너비만 다리로 본다. 그 바깥의 긴 머리·가방은 몸에 붙어 있다 */
    const fy=bot-Math.round(h*0.05);let best=null,run=null;const runs=[];
@@ -6256,7 +6257,7 @@ function walkParts(img){
        if(e<x1){const q=clamp(m,x,e-1);if(Math.abs(q-m)<bd){bd=Math.abs(q-m);bx=(x+e)>>1;}}x=e;}
      if(bx>=0){gap[y]=bx;m=bx;}}
  }catch(e){}
- return img._wp={x0,x1,mid,bot,e0,e1,gap,wide};}
+ return img._wp={x0,x1,ax0,ax1,mid,bot,e0,e1,gap,wide};}
 /* 한강희 옆모습은 두 다리가 벌어진 채 그려져 있다. 구두 경계를 따라 두 다리로 나누고,
    앞쪽 구두의 가려진 굽은 같은 모양인 뒤쪽 구두로 채운다. (178×182 기준 좌표) */
 /* 1번(맨다리·구두): 그림마다 두 다리 사이 경계 [세로, 가로]를 재 둔 표. 구두 조각이 떨어지거나 발이 겹치지 않는다 */
@@ -6346,7 +6347,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
    put(0,y,a,1,sway,bob);put(b,y,w-b,1,sway,bob);}
  put(0,0,w,hip,sway,bob);if(img._held)g.drawImage(img._held,sway+pad,bob+pad-8);
  c.drawImage(_walkCv,0,0,w+pad*2,h+pad,offX-pad*unit,top-(pad-8)*unit,(w+pad*2)*unit,(h+pad)*unit);
- if(ckey){const cp=document.createElement("canvas");cp._ox=img._full?0:Math.max(0,P.x0+pad-26);cp.width=img._full?w+pad*2:Math.min(w+pad*2,P.x1+pad+27)-cp._ox;cp.height=h+pad;const cg=cp.getContext("2d");
+ if(ckey){const cp=document.createElement("canvas");cp._ox=img._full?0:Math.max(0,Math.min(P.x0-26,P.ax0-4)+pad);cp.width=img._full?w+pad*2:Math.min(w+pad*2,Math.max(P.x1+27,P.ax1+5)+pad)-cp._ox;cp.height=h+pad;const cg=cp.getContext("2d");
    if(cg){cg.drawImage(_walkCv,-cp._ox,0);_walkCache.set(ckey,cp);trimWalkCache(isTouch()?420:700);}}
  return{x:sway,y:bob};}
 /* ===== 맨주먹 공격 자세 =====
@@ -10222,7 +10223,7 @@ function seraTouch(e){
 function setChar(i){ /* 하던 게임 그대로 모습만 바꾼다 */
  if(i===7&&!seraOpen())return;closePanel();selChar=i;if(i===7){if(sera.s!==2)sera.s=3;interiorNPCs=interiorNPCs.filter(n=>n.npcId!=="hg-sera");}
  burst(player.x,player.y-40,CHARS[i].theme,30,220);beep(660,.1,"triangle",.05);updateHUD();saveGame(false);toast("👤 <b>"+CHARS[i].desc.replace(/^\d+번 /,"")+"</b> 모습으로 바꿨다"+(CHARS[i].bio?"<br>"+CHARS[i].bio:""),CHARS[i].bio?5200:3000);}
-const charImg=i=>HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new26-hi-"+i+".png";
+const charImg=i=>HERO_FILE[i]?"assets/"+HERO_FILE[i]+"base-"+HERO_VER[i]+".png":"assets/new27-hi-"+i+".png";
 function openCharPick(){
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>👤 캐릭터 바꾸기</h2><div class="sk">레벨·돈·집은 그대로고 모습만 바뀐다</div><div class="chPick">'+CHARS.map((c,i)=>{const lock=i===7&&!seraOpen();return'<button class="dBtn'+(i===selChar?" gold":"")+'" data-ch8="'+i+'"'+(lock?" disabled":"")+'><img src="'+charImg(i)+'" alt=""'+(lock?' class="chLock"':"")+'><small>'+(lock?"🔒 납치된 보스의 딸을 구하면 열린다":c.desc.replace(/^\d+번 /,"").split(" · ")[0]+(i===selChar?"<br>지금 모습":""))+'</small></button>';}).join("")+'</div>');
  $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-ch8]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ch8;if(i===selChar)closePanel();else setChar(i);});}
@@ -13848,7 +13849,7 @@ function knDress(c,k){Object.assign(c,{fix:k,title:k.t,age:k.a,look:k.l,acc:null
 /* 얼굴 그림도 거리에서 입은 옷 색 그대로 보여 준다 */
 const _knFace={};
 function knFace(c,el){const id=c.sprite+"|"+(c.look||0);if(_knFace[id]){el.style.cssText+=";background-image:url("+_knFace[id]+");background-size:100% 100%;background-position:0 0";return;}
- if(!/^cit/.test(c.sprite)||!c.look)return;const im=new Image();im.onload=()=>{try{const w=im.naturalWidth/13,h=im.naturalHeight,q=document.createElement("canvas");q.width=Math.round(w);q.height=h;q.getContext("2d").drawImage(im,Math.round(w*8),0,Math.round(w),h,0,0,q.width,h);hueVariant(q,LOOK_HUES[c.look],"assets/npc26-"+c.sprite);_knFace[id]=q.toDataURL();if(el.isConnected)knFace(c,el);}catch(_){}};im.src=npcArt(c.sprite);}
+ if(!/^cit/.test(c.sprite)||!c.look)return;const im=new Image();im.onload=()=>{try{const w=im.naturalWidth/13,h=im.naturalHeight,q=document.createElement("canvas");q.width=Math.round(w);q.height=h;q.getContext("2d").drawImage(im,Math.round(w*8),0,Math.round(w),h,0,0,q.width,h);hueVariant(q,LOOK_HUES[c.look],"assets/npc27-"+c.sprite);_knFace[id]=q.toDataURL();if(el.isConnected)knFace(c,el);}catch(_){}};im.src=npcArt(c.sprite);}
 function knDlg(c,o){const B=o.btns.filter(Boolean);c.act=null;c.chatWith=null;c.vx=c.vy=0;c.face=Math.atan2(player.y-c.y,player.x-c.x);
  openPanel('<div class="dlg"><div class="dlgPortrait" id="knF" style="background-image:url('+npcArt(c.sprite||"cit0")+');background-size:1300% 100%;background-position:66.666% 0"></div><div class="dlgBody"><span class="dlgName">'+escHtml(showName(c))+'</span>'+(o.sub?'<div class="dlgSub">'+o.sub+'</div>':"")+'<div class="dlgText">'+o.t+'</div>'+B.map((b,i)=>'<button class="dBtn'+(b.g?" gold":"")+'" data-kb="'+i+'"'+(b.off?" disabled":"")+'>'+b.t+'</button>').join("")+'</div></div>');
  knFace(c,$("knF"));$("uiCard").querySelectorAll("[data-kb]").forEach(b=>b.onclick=()=>B[+b.dataset.kb].fn());}
@@ -23335,10 +23336,11 @@ const JOL=t=>({im:null,w:440,h:250,tall:202,base:25,n:3,tip:t,rows:["front","fro
 /* 사람마다 다른 키: 거구는 크고, 키 큰 남자는 조금 크다. 적히지 않은 사람은 그대로 (키 88) */
 Object.entries({"m-ls":1,"m-d1":1.09,"m-gu2":1.09,"m-owl":1.09,"m-eagle":1.05,"m-sahin":1.06,"m-sniper":1.05,"m-c2":1.04,"m-c3":1.04,"m-c4":1.02,"m-e1":1.02,"m-n1":1.04,"m-c1":1.04,"m-b1":1.03,"m-b2":1.03,"m-b3":1.04,"m-b5":1.02,"m-b6":1.05,"m-hawk":1.03,"m-gu1":1.04,"m-gu4":1.03,"m-gu7":1.04,"m-gu8":1.05,"m-gu9":1.02,"m-swallow":.99,"m-kite":1.01,"m-peacock":1.01,"m-gu3":1,"m-gu5":1,"m-gu6":1}).forEach(([k,v])=>{FOLK8[k].tall/=v;});
 /* 총구: 총 쏘는 그림의 불빛 자리 [발 가운데에서 옆, 바닥에서 위] */
-const GUN_AT={"m-n1":[[-34,101],[-90,77],[-91,134],[-63,207],[34,225],[69,193],[90,134],[73,161]],"m-c4":[[-98,113],[-98,113],[-98,113],[-69,160],[65,178],[69,160],[97,111],[97,111]],"m-ls":[[-97,196],[0,192],[0,192],[0,192],[0,192],[0,192],[0,192],[0,192]],"m-c2":[[83,79],[-84,79],[-87,142],[-85,142],[86,142],[95,143],[93,143],[83,79]],"m-h1":[[-32,110],[-91,35],[-105,108],[-89,169],[88,169],[88,169],[106,103],[78,42]],"m-h4":[[68,100],[-90,52],[-109,123],[-85,187],[76,186],[96,183],[112,120],[89,52]],"m-h5":[[88,76],[-105,38],[-108,117],[-88,179],[77,179],[97,170],[106,109],[90,44]],"m-kite":[[52,98],[-89,55],[-94,112],[-88,160],[67,161],[72,162],[96,112],[83,37]],"m-eagle":[[64,73],[-86,44],[-99,120],[-86,157],[76,173],[76,173],[105,119],[86,43]],"m-sahin":[[38,81],[-56,49],[-83,90],[-57,176],[43,207],[62,170],[90,86],[67,50]],"m-turna":[[49,93],[-64,64],[-82,93],[-68,178],[67,178],[67,178],[81,93],[63,64]],"m-sniper":[[0,83],[-103,33],[-147,118],[-86,193],[85,192],[85,193],[148,120],[99,31]],"m-sparrow":[[111,109],[100,124],[72,80],[86,47],[98,110],[-112,113],[77,169],[-85,167]]};
+const GUN_AT={"m-n1":[[-34,101],[-90,77],[-91,134],[-63,207],[34,225],[69,193],[90,134],[73,161]],"m-c4":[[-98,113],[-98,113],[-98,113],[-69,160],[65,178],[69,160],[97,111],[97,111]],"m-ls":[[-97,196],[0,192],[0,192],[0,192],[0,192],[0,192],[0,192],[0,192]],"m-c2":[[83,79],[-84,79],[-87,142],[-85,142],[86,142],[95,143],[93,143],[83,79]],"m-h1":[[-32,110],[-91,35],[-105,108],[-89,169],[88,169],[88,169],[106,103],[78,42]],"m-h4":[[68,100],[-90,52],[-109,123],[-85,187],[76,186],[96,183],[112,120],[89,52]],"m-h5":[[88,76],[-105,38],[-108,117],[-88,179],[77,179],[97,170],[106,109],[90,44]],"m-kite":[[52,98],[-89,55],[-94,112],[-88,160],[67,161],[72,162],[96,112],[83,37]],"m-eagle":[[68,77],[-91,47],[-105,127],[-80,162],[71,177],[71,177],[111,126],[91,46]],"m-sahin":[[38,81],[-56,49],[-83,90],[-57,176],[43,207],[62,170],[90,86],[67,50]],"m-turna":[[49,93],[-64,64],[-82,93],[-68,178],[67,178],[67,178],[81,93],[63,64]],"m-sniper":[[0,83],[-103,33],[-147,118],[-86,193],[85,192],[85,193],[148,120],[99,31]],"m-sparrow":[[111,109],[100,124],[72,80],[86,47],[98,110],[-112,113],[77,169],[-85,167]]};
 function aimRow(face){const L=Math.cos(face)<0,up=-Math.asin(clamp(Math.sin(face),-1,1))*57.3,k=up>=34?L?7:6:up>=15?L?5:4:up>=5?1:up>=-12?0:up>=-38?2:3;return[k,L&&k<4];}
 /* 리사의 팔: 어깨에서 돌아가 총구가 상대를 똑바로 겨눈다. 줄마다 [어깨 x,y, 팔 그림, 불꽃 그림, 뒤집기, 총구까지 x,y] */
 const LSA=[[235,188,0,1,1,152,-17],[235,188,0,1,1,152,-17],[235,188,0,1,1,152,-17],[262,188,0,1,1,152,-17],[322,186,0,1,-1,152,-17],[313,190,0,1,-1,152,-17],[258,177,2,3,1,166,-22],[258,177,2,3,1,166,-22]];
+["m-crow","m-falcon","m-owl","m-heron","m-swallow","m-eagle","star","vet","glnet","gldart1","gldart2"].forEach(k=>FOLK8[k].v=2); /* 2.75등신으로 맞춘 그림 */
 const lsRow=a=>Math.max(0,FOLK8["m-ls"].rows.indexOf(dirFromFace(a)));
 function lsAim(e,ang,f){ /* 겨누는 각도 q와 총구 자리 */
  const k=(HUMAN_H+4)/312,i=lsRow(ang),A=LSA[i];
@@ -26862,7 +26864,7 @@ function renderDirPreview(){
   fig('backD9','↖ 서북',true,1)+fig('back','↑ 위')+fig('backD9','↗ 동북',false,1)+
   fig('side','← 왼쪽',true)+'<div class="dirCenter">8방향<small>대각선 포함</small></div>'+fig('side','→ 오른쪽')+
   fig('frontD10','↙ 서남',false,1)+
-  '<figure><img src="assets/new26-hi-'+i+'.png" alt="↓ 아래"><figcaption>↓ 아래</figcaption></figure>'+
+  '<figure><img src="assets/new27-hi-'+i+'.png" alt="↓ 아래"><figcaption>↓ 아래</figcaption></figure>'+
   fig('frontD10','↘ 남동',true,1); /* 원본 그림이 서남을 본다 — 남동만 반전 */
 }
 renderDirPreview();
@@ -27039,7 +27041,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p151";
+const BUILD="20261228-p152";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
