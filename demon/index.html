@@ -4395,7 +4395,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
 const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new27-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");}{const f=k=>loadSprite("assets/hero9-"+k+".png"+ART_R),q=CHAR_SHEETS[8],v="-sheet-"+HERO_VER[8];q.sideL=f("sideL"+v);q.altR=f("altR"+v);q.backL=f("backL"+v);q.punch=f("jab-sheet-v2");q.kick=f("hook-sheet-v2");q.tall=1.1;} /* 9번: 공격 단추 = 잽, 둘째 단추 = 훅·훅·어퍼 */ /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
-CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
+CHAR_SHEETS[8].tall=1.04;CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
 /* 기본 액세서리 분리: 사각형으로 덮지 않는다. 액세서리 픽셀만 골라 마스킹하고
@@ -21062,6 +21062,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-28",title:"서재환 키",items:["서재환의 키가 아주 조금 커졌다."]},
  {date:"2026-12-28",title:"집까지 걸어가기 · 메뉴 접기",items:["집 버튼을 누르면 길찾기처럼 집까지 걸어간다. 직접 움직이거나 화면을 누르면 멈춘다.","휴대폰과 PC 모두 메뉴 버튼으로 메뉴를 접었다 폈다 할 수 있다. PC에서는 접어 둔 것을 기억한다."]},
  {date:"2026-12-28",title:"도로가 빨라졌다",items:["도로를 달리는 차들이 35% 빨라졌다. 신호가 바뀌면 줄지어 바로 출발하고, 빨간불과 길 건너는 사람 앞에서는 그대로 멈춘다."]},
  {date:"2026-12-28",title:"더 부드럽게",items:["큰 악마가 방향을 바꿀 때 멈칫하던 것을 줄였다.","사람들이 몸을 돌릴 때와 화면 단추를 다시 그릴 때 드는 힘을 줄여 느린 폰에서도 덜 끊긴다. 겉모습은 그대로다.","모든 집값이 1,000만 원씩 올랐다. 잠실 한강뷰 아파트는 5억 1,000만 원이 됐다."]},
@@ -27522,7 +27523,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-189";
+const BUILD="20261228-190";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
