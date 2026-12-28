@@ -2815,11 +2815,11 @@ function contractorCounter(e){
    서울시장 한태석은 왕급 악마와 계약한 강력한 빌런으로, 자기 이윤을
    위해 경찰·강도·시민·다른 계약자까지 이용한다. */
 const RIVAL_DEFS=[
- {name:"강유나",age:29,district:"강남 청담",x:11800,y:6640,person:"탐욕",col:"#e8c84a",sprite:"cit0",demonNo:26,lv:14,money:42000000,
+ {name:"강유나",age:29,district:"강남 청담",x:11800,y:6640,person:"탐욕",col:"#e8c84a",sprite:"cit0",demonNo:26,lv:99,money:42000000,
   lines:["청담 돈줄은 내 거야","명품거리 수금 시간이다","더 강한 악마가 필요해","숨는 건 약한 놈들이나 하는 짓이지"]},
- {name:"박건우",age:34,district:"명동",x:4460,y:3620,person:"영역",col:"#ff8fab",sprite:"cit1",demonNo:24,lv:12,money:26000000,
+ {name:"박건우",age:34,district:"명동",x:4460,y:3620,person:"영역",col:"#ff8fab",sprite:"cit1",demonNo:24,lv:99,money:26000000,
   lines:["명동은 내 구역이다","여기서 장사하려면 나한테 허락받아","구역을 넓힐 때가 됐어","강한 악마 소문은 없나"]},
- {name:"최하린",age:27,district:"동대문",x:6350,y:2380,person:"전투",col:"#c084fc",sprite:"cit3",demonNo:12,lv:13,money:18000000,
+ {name:"최하린",age:27,district:"동대문",x:6350,y:2380,person:"전투",col:"#c084fc",sprite:"cit3",demonNo:12,lv:99,money:18000000,
   lines:["싸울 상대 없나","내 악마가 굶주렸어","강한 놈이랑 붙고 싶다","도망치는 건 질색이야"]}];
 const MAYOR_DEF={name:"한태석",age:52,district:"서울시청·서울광장",x:480,y:2952,person:"권력",col:"#ffd60a",sprite:"mg-mayor",demonNo:9,lv:32,money:850000000,
  lines:["서울은 내 도시다","경찰도 강도도, 쓸모 있으면 쓰는 거지","계약자여, 내 밑으로 들어와라","더 강한 악마는 내 차지다"]};
@@ -3137,7 +3137,7 @@ function restoreRivals(list){
    if(!d)return;
    const e=enemies.find(o=>o.rival&&(d.mayor?o.mayor:!o.mayor&&o.rivalIdx===(d.idx|0)));
    if(!e)return;
-   e.rivalLv=clamp(d.lv|0,1,999);e.rivalExp=clamp(+d.exp||0,0,100000);
+   e.rivalLv=clamp(d.lv|0,e.mayor?1:BOSS_LV,999);e.rivalExp=clamp(+d.exp||0,0,100000);
    e.money=clamp(+d.money||0,0,1e12);e.influence=clamp(+d.influence||0,0,100);
    if(d.demonNo>=1&&d.demonNo<=72&&!contracted.has(d.demonNo|0))e.demon=DEMONS[(d.demonNo|0)-1];
    e.abilityKnown=!!d.abilityKnown;e.demonKnown=!!d.demonKnown||e.abilityKnown;
@@ -10695,20 +10695,20 @@ function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),bh=e.maxhp*D.hp,b
 function crewPick(z){const out=tfMen("my").map(e=>e._mm),l=crewOk(z).filter(m=>!out.includes(m)&&!(TM[m.k].nm&&(c=>c&&dist(c,player)<1300)(storyNpc(m.k))));
  return l.sort((a,b)=>TM[b.k].w+(TM[b.k].b?1:0)-TM[a.k].w-(TM[a.k].b?1:0)+(Math.random()-.5)*.9)[0]||null;}
 const tfMen=f=>enemies.filter(e=>e._tf&&!e.dead&&!isThrall(e)&&(!f||e._tf===f));
-const tfLv=id=>clamp(hgOf().lv[id]|0,1,TF_MAX),tfN=f=>hgOf().o.filter(o=>o===f).length,tfList=f=>GANG_ZONES.filter((z,i)=>hgOf().o[i]===f).map(z=>z[0]).join(", ");
+const BOSS_LV=99,tfLv0=id=>clamp(hgOf().lv[id]|0,1,TF_MAX),tfLv=id=>TF_TOP.includes(id)?BOSS_LV:tfLv0(id),tfN=f=>hgOf().o.filter(o=>o===f).length,tfList=f=>GANG_ZONES.filter((z,i)=>hgOf().o[i]===f).map(z=>z[0]).join(", ");
 const tfTxt=f=>TF[f].ic+" "+TF[f].n,tfTaxOf=i=>Math.round(TF_TAX[i]*1e6*(hgOf().o[i]==="my"?TF_RATE[hgOf().rt][1]*(1+.03*crewOk(i).filter(m=>m.k==="staff").length+(tmOn("jiwoo",i)?.2:0)):1));
 function turfAt(x,y){let b=-1,bd=950;GANG_ZONES.forEach((z,i)=>{const q=Math.hypot(z[1]-x,z[2]-y);if(q<bd){bd=q;b=i;}});return b;}
 const tfTax=z=>{const i=turfAt(z.x,z.y);return i<0?1:hgOf().o[i]==="my"?1.1:.9;}; /* 내 구역의 내 가게는 더 벌고, 남의 구역이면 세금을 낸다 */
 function tfGrow(id,T){ /* 우두머리가 자라면 부하도 함께 강해진다 */
  if(/^ic-/.test(id)&&sera.s===2)return T;const k=TF_TOP.includes(id)?id:/^hg-/.test(id)&&GANG[id]?"hg-boss":/^ic-/.test(id)?"ic-boss":null;if(!k)return T;
- const n=tfLv(k)-1;return n?{...T,hp:Math.round(T.hp*(1+.05*n)),dm:Math.round(T.dm*(1+.025*n))}:T;}
+ const n=(TF_TOP.includes(id)?tfLv(k):tfLv0(k))-1;return n?{...T,hp:Math.round(T.hp*(1+.05*n)),dm:Math.round(T.dm*(1+.025*n))}:T;}
 function tfExp(f,v){
  if(f==="mayor"){const m=getMayor();if(m){m.influence=clamp((m.influence||0)+v*.08,0,100);if(!m.aggro)rivalGainExp(m,v,"");}return;}
- const h=hgOf();for(const id of f==="hg"?["hg-boss","hg-ace"]:f==="ic"?["ic-boss"]:[]){let l=tfLv(id);h.xp[id]=(h.xp[id]||0)+v;let up=false;
-  while(l<TF_MAX&&h.xp[id]>=60+l*25){h.xp[id]-=60+l*25;l++;up=true;}h.lv[id]=l;if(!up)continue;
+ const h=hgOf();for(const id of f==="hg"?["hg-boss","hg-ace"]:f==="ic"?["ic-boss"]:[]){let l=tfLv0(id);h.xp[id]=(h.xp[id]||0)+v;let up=false;
+  while(l<TF_MAX&&h.xp[id]>=60+l*25){h.xp[id]-=60+l*25;l++;up=true;}h.lv[id]=l;continue; /* 보스 본인은 늘 99 */
   const e=gangOut(id)||guardOut(id),d=GANG[id]||GUARDS[id];if(!e||e._foe||isThrall(e))continue;const T=tfGrow(id,GANG_TIER[d.tier]),q=e.hp/e.maxhp;e.maxhp=T.hp;e.hp=T.hp*q;e.mtype.hp=T.hp;e.mtype.dmg=T.dm;
   if(dist(e,player)<900){floater(e.x,e.y-116,"⬆ Lv."+l+" 성장!","#ffd60a");rings.push({x:e.x,y:e.y,r:12,max:110,t:0,col:TF[f].col});}}}
-function tfStr(f){const m=getMayor();return (f==="my"?0:(hgOf().n[f]-10)*.12)+(f==="mayor"?m?2+(m.influence||0)*.1:3:f==="ic"?tfLv("ic-boss")+2:f==="hg"?(tfLv("hg-boss")+tfLv("hg-ace"))/2+2:player.level*.5+2);}
+function tfStr(f){const m=getMayor();return (f==="my"?0:(hgOf().n[f]-10)*.12)+(f==="mayor"?m?2+(m.influence||0)*.1:3:f==="ic"?tfLv0("ic-boss")+2:f==="hg"?(tfLv0("hg-boss")+tfLv0("hg-ace"))/2+2:player.level*.5+2);}
 function turfSet(i,f){const h=hgOf();h.o[i]=f;crewFix(h);news("속보: "+GANG_ZONES[i][0]+" 상권의 주도권이 바뀌었습니다.");if(f!=="my")tfExp(f,12);updateHUD();}
 /* 빼앗을 구역 고르기: 싸운 곳이 먼저, 그다음 가까운 곳. 본거지는 마지막 */
 function turfPick(f,x,y,here,keepHq){const h=hgOf();if(here>=0&&h.o[here]===f&&!(keepHq!==false&&here===TF[f].hq))return here;
@@ -10731,7 +10731,7 @@ const warFoes=()=>enemies.filter(e=>e._tw&&!e.dead&&!isThrall(e));
 function warHud(){if(!war)return"";if(war.biz&&war.on)return"<br>🏪 <b>"+Math.max(0,Math.ceil(war.hp))+"%</b> · 적 "+warFoes().length+"명 · "+spotTxt(warSpot())+bizName(warShop())+" 지키기";return"<br>"+(war.biz?"🏪 ":"🏴 ")+spotTxt(warSpot())+(war.biz?"내 가게 <b>"+bizName(warShop())+"</b>":"내 <b>"+GANG_ZONES[war.z][0]+"</b>")+" 지키기 "+(war.on?"· 남은 적 "+warFoes().length+"명":"⏱"+Math.max(0,Math.ceil(war.t))+"초")+(inInterior||inStation||war.on?"":" <button type='button' class='dgQuit' data-nav='war'>길안내</button>");}
 function turfClear(){warFoes().forEach(e=>{if(e.npcId){e._tw=null;e._cl=0;gangStand(e);}else{e.dead=true;e.gone=true;}});war=null;updateHUD();}
 function turfMan(f,k,x,y){ /* 구역을 노리고 온 사람 */
- const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"],my:["우리 팀원","cit3"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):f==="my"?Math.min(16,player.level*.6|0):tfLv(TF[f].top)-1,hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
+ const N={hg:["한강파 신입","con0"],ic:["흑조파 신입","cit6"],mayor:["시장이 부른 용역","cit4"],my:["우리 팀원","cit3"]}[f],T=GANG_TIER[2],n=f==="mayor"?Math.min(12,(tfStr(f)-3)|0):f==="my"?Math.min(16,player.level*.6|0):tfLv0(TF[f].top)-1,hp=Math.round(T.hp*(1+.05*n)),e=makeEnemy("city",x,y,"guard");
  e.mtype={...CITY_TYPES.guard,name:N[0],hp,speed:T.sp,dmg:T.dm,exp:200,money:[1000000,2000000],col:TF[f].col};
  return Object.assign(e,{title:N[0],tier:2,sprite:k?N[1]:f==="my"?"cit0":"cit1",hp,maxhp:hp,speed:T.sp,wt:0},f==="my"?{_clp:1.9}:{});}
 const crewOut=z=>{const n=crewOk(z).length;return n>=6?3:n>=2?2:n;};
@@ -10743,7 +10743,7 @@ function crewFoe(e){ /* 팀원이 싸울 상대. 습격자는 나나 팀원 가�
 /* 영입한 팀원: 자기 구역에 두세 명씩 서 있다. 먼저 때리지 않으면 싸우지 않는다 */
 let tfFolT=0;
 function tickMen(dt){
- rvTick(dt);if((tfRecT-=dt)<=0){tfRecT=rand(45,75);const h=hgOf();for(const f of ["hg","mayor","ic"])if(rvList(f).length<rvMax()&&Math.random()<.2)rvSign(f);for(const f of ["hg","mayor","ic"]){const c=tfCap(f);if(h.n[f]>c)tfMenN(f,-1);else if(h.n[f]<c&&Math.random()<.45+.02*(f==="mayor"?8:tfLv(TF[f].top))){tfMenN(f,1);tfRecruitShow(f);}}}
+ rvTick(dt);if((tfRecT-=dt)<=0){tfRecT=rand(45,75);const h=hgOf();for(const f of ["hg","mayor","ic"])if(rvList(f).length<rvMax()&&Math.random()<.2)rvSign(f);for(const f of ["hg","mayor","ic"]){const c=tfCap(f);if(h.n[f]>c)tfMenN(f,-1);else if(h.n[f]<c&&Math.random()<.45+.02*(f==="mayor"?8:tfLv0(TF[f].top))){tfMenN(f,1);tfRecruitShow(f);}}}
  for(const m of crewAll())if(m.r>0&&(m.r-=dt)<=0){m.r=0;tfMenT=0;toast("💪 <b>"+tmName(m)+"</b>이(가) 다 나아서 돌아왔다!",2800);}
  crewWatch();crewForm(dt);crewDuty(dt);
  if((tfFolT-=dt)<=0){tfFolT=.6;crewFolTick();}
@@ -27134,7 +27134,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p164";
+const BUILD="20261228-p165";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
