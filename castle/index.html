@@ -4389,7 +4389,7 @@ function heroSheetSet(i){const f="assets/"+HERO_FILE[i],v="-"+HERO_VER[i]+".png"
  return{front:loadSprite(f+"front-sheet"+v),side:loadSprite(f+"side-sheet"+v),
   frontR:loadSprite(f+"frontR-sheet"+v),back:loadSprite(f+"back-sheet"+v),
   backR:loadSprite(f+"backR-sheet"+v)};}
-const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");}{const f=k=>loadSprite("assets/hero9-"+k+".png"+ART_R),q=CHAR_SHEETS[8],v="-sheet-"+HERO_VER[8];q.sideL=f("sideL"+v);q.altR=f("altR"+v);q.backL=f("backL"+v);q.punch=f("jab-sheet-v2");q.kick=f("hook-sheet-v2");q.tall=1.045;} /* 9번: 공격 단추 = 잽, 둘째 단추 = 훅·훅·어퍼 */ /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
+const CHAR_SHEETS=CHARS.map((ch,i)=>HERO_FILE[i]?heroSheetSet(i):loadSheetSet("new26-"+i,ART_R,true));{const f=k=>loadSprite("assets/hero1-"+k+"-sheet-"+HERO_VER[0]+".png"+ART_R),q=CHAR_SHEETS[0];q.sideL=f("sideL");q.altR=f("altR");q.backL=f("backL");q.kick=f("kick");q.high=f("high");}{const f=k=>loadSprite("assets/hero9-"+k+".png"+ART_R),q=CHAR_SHEETS[8],v="-sheet-"+HERO_VER[8];q.sideL=f("sideL"+v);q.altR=f("altR"+v);q.backL=f("backL"+v);q.punch=f("jab-sheet-v2");q.kick=f("hook-sheet-v2");q.tall=1.18;} /* 9번: 공격 단추 = 잽, 둘째 단추 = 훅·훅·어퍼 */ /* 1번: 가방이 한쪽에만 있어 왼쪽도 따로 그린 그림을 쓴다 */
 CHAR_SHEETS[7].tall=1.035;CHAR_SHEETS[7].kick=loadSprite("assets/hero8-kick-sheet-"+HERO_VER[7]+".png"+ART_R);CHAR_SHEETS[7].punch=loadSprite("assets/hero8-punch-sheet-v1.png"+ART_R);
 Object.keys(HERO_FILE).forEach(ci=>Object.values(CHAR_SHEETS[ci]).forEach(im=>{if(im._ensure)im._isChar6Base=true;})); /* 샘플 원본이라 패치로 건드리지 않는다 */
 CHAR_SHEETS.forEach(set=>Object.keys(set).forEach(k=>{if(k==="tall")return;set[k]._dirType=k==="sideL"?"side":k==="backL"?"backR":k;set[k]._prio=true;}));
@@ -6192,12 +6192,12 @@ const FIST1_PHASES=[{wind:.09,strike:.08,rec:.11,hf:10,hx:35,seq:[[8,.05],[9,.09
 const HIGH1_PHASES=[{wind:.10,strike:.09,rec:.13,hf:3,hx:45,seq:[[1,.05],[2,.10],[3,.23],[6,.32]]},
                    {wind:.07,strike:.09,rec:.13,hf:4,hx:45,seq:[[9,.03],[2,.07],[4,.19],[6,.29]]},
                    {wind:.14,strike:.10,rec:.20,hf:5,hx:45,seq:[[0,.05],[1,.10],[2,.14],[5,.30],[6,.37],[11,.44]]}];
-const JAB9_PHASES=[{wind:.06,strike:.08,rec:.12,hf:3,hx:42,seq:[[0,.03],[1,.06],[3,.15],[4,.20],[5,.26]]},
-                   {wind:.05,strike:.08,rec:.12,hf:3,hx:42,seq:[[1,.05],[3,.14],[4,.19],[0,.25]]},
-                   {wind:.10,strike:.10,rec:.18,hf:3,hx:42,seq:[[0,.05],[2,.10],[3,.24],[4,.30],[5,.38]]}];
-const HOOK9_PHASES=[{wind:.11,strike:.09,rec:.13,hf:3,hx:28,seq:[[1,.06],[2,.11],[3,.22],[4,.28],[0,.33]]},
-                   {wind:.10,strike:.09,rec:.13,hf:3,hx:28,seq:[[1,.05],[2,.10],[3,.21],[4,.27],[0,.32]]},
-                   {wind:.14,strike:.12,rec:.20,hf:7,hx:28,seq:[[5,.10],[6,.14],[7,.33],[3,.39],[0,.46]]}];
+const JAB9_PHASES=[{wind:.06,strike:.08,rec:.12,hf:3,hx:47,seq:[[0,.03],[1,.06],[3,.15],[4,.20],[5,.26]]},
+                   {wind:.05,strike:.08,rec:.12,hf:3,hx:47,seq:[[1,.05],[3,.14],[4,.19],[0,.25]]},
+                   {wind:.10,strike:.10,rec:.18,hf:3,hx:47,seq:[[0,.05],[2,.10],[3,.24],[4,.30],[5,.38]]}];
+const HOOK9_PHASES=[{wind:.11,strike:.09,rec:.13,hf:3,hx:32,seq:[[1,.06],[2,.11],[3,.22],[4,.28],[0,.33]]},
+                   {wind:.10,strike:.09,rec:.13,hf:3,hx:32,seq:[[1,.05],[2,.10],[3,.21],[4,.27],[0,.32]]},
+                   {wind:.14,strike:.12,rec:.20,hf:7,hx:32,seq:[[5,.10],[6,.14],[7,.33],[3,.39],[0,.46]]}];
 const canKick=()=>(selChar>=7||selChar===0)&&!demonForm,isKicker=()=>canKick()&&player.atkKind==="foot";
 const atkSet=()=>selChar===8&&canKick()?(isKicker()?HOOK9_PHASES:JAB9_PHASES):isKicker()?(selChar?KICK_PHASES:HIGH1_PHASES):canKick()?(selChar?FIST_PHASES:FIST1_PHASES):ATK_PHASES,atkP=()=>atkSet()[player.combo]||atkSet()[0];
 function kickNow(set,attackT,face){ /* 지금 보일 주먹·발차기 그림. 아직 못 읽었으면 null (주먹으로 대신한다) */
@@ -6713,7 +6713,7 @@ function drawSitting(ent,set,x,y,face,prog,hurt,kind){{const z=sit1(ent,set,x,y,
  else{if(side)legs(-1);body(S.cv);if(!side)legs(-1);legs(1);
    if(side&&ent===player&&e>.35&&!slim){ /* 손을 무릎에 얹는다 */
      const ch=CHARS[selChar],B=punchBase(P.fr,9,ch),a=clamp((e-.35)/.65,0,1),shY=top+h*.57*u+drop+breath,skin=hexRgb(ch.skin);
-     const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},B.pal,skin.map(v=>v*.93|0),-1);}}
+     const s0={x:mid-sx*1.5*k,y:shY};drawPunchArm(ctx,s0,{x:s0.x-sx*1*k,y:shY+9*k},{x:mid+sx*(3+4.5*a)*k,y:hipY-4*k},selChar===8?{o:[9,8,13],d:[40,27,37],m:[54,38,49],l:[74,56,68]}:B.pal,skin.map(v=>v*.93|0),-1);}}
  if(ITEM_APPEARANCE&&ent===player){const _o=equippedOutfit();
    ctx.save();ctx.scale(dirFlip(P.dir)?-1:1,1);drawOutfit(ctx,_o,P.dir,0,false,BLOCK*(HUMAN_H/72),e);ctx.restore();}
  if(hurt>0){const im2=sheetReady(set,P.dir);
@@ -27039,7 +27039,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p150";
+const BUILD="20261228-p151";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
