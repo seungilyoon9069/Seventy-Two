@@ -1216,6 +1216,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnSound"><i class="ui" style="--i:13"></i><span>소리</span></button>
   <button id="btnHelp"><i class="ui" style="--i:14"></i><span>조작</span></button>
   <button id="btnChangelog"><i class="ui" style="--i:15"></i><span>변경 내역</span></button>
+  <button id="btnView"><i class="ui" style="--i:16"></i><span>화면 크기</span></button>
   <button id="btnFull"><i class="ui" style="--i:16"></i><span>전체화면</span></button>
   <button id="btnRace"><i class="ui" style="--i:25"></i><span>레이싱</span></button>
   <button id="btnLotto"><i class="ui" style="--i:26"></i><span>로또</span></button>
@@ -1545,14 +1546,18 @@ function clampLabelX(x,halfW,keep){const hw=Math.max(0,halfW||0);
 let _lastResizeKey="";
 function pentNow(){try{return !!(inInterior&&roomMap());}catch(e){return false;}} /* 그림으로 만든 방: 바깥과 같은 거리로 넓게 본다 */
 function raceNow(){try{return !!race;}catch(e){return false;}}
+/* 화면 크기: 0 넓게 · 1 크게(기본) · 2 아주 크게. 차를 타거나 영화를 볼 때는 넓게 본다 */
+let viewSize=1,dprLow=false;try{const v=localStorage.getItem("castle-view");if(v!==null&&v>=0&&v<=2)viewSize=+v;}catch(e){}
+const VIEW_N=["넓게","크게","아주 크게"],VIEW_Z=[[.8,.9,1.08],[1.1,1.15,1.55],[1.42,1.42,2.2]]; /* [폰 세로, 폰 가로, 컴퓨터] */
+function viewLv(){try{return player.inCar||ride||filmOn()?0:viewSize;}catch(e){return viewSize;}}
 function resize(){VW=innerWidth;VH=innerHeight;const coarse=matchMedia("(pointer:coarse)").matches;
- const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+(indoorZoom?1:0)+(filmOn()?"m":"")+(pentNow()?"p":"")+(raceNow()?"r":"")+(window.courtZ?"c":"");
+ const _rk=VW+"x"+VH+"x"+(devicePixelRatio||1)+"x"+viewLv()+(dprLow?"L":"")+(indoorZoom?1:0)+(filmOn()?"m":"")+(pentNow()?"p":"")+(raceNow()?"r":"")+(window.courtZ?"c":"");
  if(_rk===_lastResizeKey&&cv.width>0)return; /* 같은 크기면 캔버스를 다시 만들지 않는다 (화면 튕김 방지) */
  _lastResizeKey=_rk;
- DPR=Math.min(devicePixelRatio||1,1.5); /* 발열·프레임: 촘촘한 픽셀아트라 1.5면 충분 */
- const wantZoom=pentNow()?(VW<640?0.8:VH<520?0.9:1.2):indoorZoom?(VW<640?0.72:VH<520?0.85:1.08):(VH<520?1.0:(VW<640?0.8:1.08)); /* 모바일 세로: 멀리 빼서 주변이 넓게 보이게 */
- PIX=Math.max(2,Math.min(5,Math.round(wantZoom*DPR*BLOCK))); /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
- if(/mp$/.test(_rk))PIX=Math.max(1,PIX>>1); /* 영화 볼 때: 스크린이 다 보이게 멀리 */
+ DPR=Math.min(devicePixelRatio||1,dprLow?1.5:2); /* 고화질 그림이 뭉개지지 않게 2배로 그린다. 느린 기기는 저절로 1.5로 내린다 */
+ const wantZoom=VIEW_Z[viewLv()][VW<640?0:VH<520?1:2];
+ PIX=Math.max(2,Math.min(8,Math.round(wantZoom*DPR*BLOCK))); /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
+ if(/mp$/.test(_rk))PIX=Math.max(1,DPR/1.5); /* 영화 볼 때: 스크린이 다 보이게 멀리 */
  if(raceNow())PIX=Math.max(1.5,Math.round((VW<640?.57:VH<520?.6:.86)*DPR*BLOCK*2)/2); /* 경주: 앞길이 보이게 멀리 */
  if(window.courtZ)PIX=Math.max(1.5,Math.floor(Math.min(VW<640?VW/500:VH<520?VW*.49/600:VW*.55/600,VH*.9/430,1.5)*DPR*BLOCK*2)/2); /* 법정이 한 화면에 들어오게 */
  SCALE=PIX/BLOCK;ZOOM=SCALE/DPR;
@@ -8030,7 +8035,7 @@ function drawHaetae(x,y){
 /* 건물 한 채는 네모 수백 개라 매번 새로 그리면 느리다. 한 번 그려 둔 그림을 다시 쓰고,
    깜박이는 불빛만 위에 따로 그린다. 자주 안 보는 건물부터 버려 메모리를 묶어 둔다. */
 const _bldCache=new Map();let _bldBytes=0,_bldFrame=0,_bldBaked=0;
-const _bldMax=()=>(isTouch()?28:72)*1048576;
+const _bldMax=()=>(isTouch()?64:150)*1048576;
 function dropBuildingCache(b){const e=_bldCache.get(b);if(!e)return;_bldBytes-=e.bytes;e.cv.width=0;e.cv.height=0;_bldCache.delete(b);}
 function clearBuildingCache(idle){[..._bldCache.entries()].forEach(([b,e])=>{if(!idle||_bldFrame-e.at>idle||inInterior)dropBuildingCache(b);});}
 /* 나무·장식·소품·동상·가로등도 네모 수십~수백 개라 한 번 그려 두고 다시 쓴다. q=[왼쪽,위,오른쪽,아래] */
@@ -8040,7 +8045,7 @@ function clearObjCache(){[..._objCache.keys()].forEach(dropObj);}
 function bakeObj(o,q,sig,fn){
  if(_objOff||_bake){fn();return;}
  sig=SCALE+"|"+sig;let e=_objCache.get(o);if(e&&e.sig!==sig){dropObj(o);e=null;}
- if(!e){const ox=snapB(q[0]),oy=snapB(q[1]),cw=Math.ceil((q[2]-ox)*SCALE),ch=Math.ceil((q[3]-oy)*SCALE),bytes=cw*ch*4,max=(isTouch()?14:36)*1048576;
+ if(!e){const ox=snapB(q[0]),oy=snapB(q[1]),cw=Math.ceil((q[2]-ox)*SCALE),ch=Math.ceil((q[3]-oy)*SCALE),bytes=cw*ch*4,max=(isTouch()?28:64)*1048576;
   if(_objN>=6||!(cw>0&&ch>0)){fn();return;} /* 한 화면에 여섯 개까지만 새로 만든다 */
   while(_objBytes+bytes>max){const f=_objCache.entries().next().value;if(!f||_bldFrame-f[1].at<3){fn();return;}dropObj(f[0]);}
   const cv2=document.createElement("canvas");cv2.width=cw;cv2.height=ch;const g=cv2.getContext("2d"),main=ctx;if(!g){fn();return;}_objN++;
@@ -20203,7 +20208,20 @@ function openNamePanel(){
 let rainDrops=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),s:rand(.7,1.3)}));
 let snowFlakes=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:rand(.5,1.2),p:rand(0,6)}));
 let labelQueue=[]; /* 이름표는 나무·사물에 가려지지 않게 맨 마지막에 그린다 */
+/* 밤 어둠은 작은 그림판에 깔고 사람 자리만 걷어 낸다. 캐릭터는 밤에도 제 색으로 보인다 */
+let _nsC=null,_nsH=null;
+function drawNightShade(a){
+ const Q=4,w=Math.ceil(VW/Q),h=Math.ceil(VH/Q);if(!_nsC)_nsC=document.createElement("canvas");if(_nsC.width!==w||_nsC.height!==h){_nsC.width=w;_nsC.height=h;}
+ if(!_nsH){_nsH=document.createElement("canvas");_nsH.width=_nsH.height=64;const g=_nsH.getContext("2d"),q=g.createRadialGradient(32,32,4,32,32,32);q.addColorStop(0,"#000");q.addColorStop(.55,"rgba(0,0,0,.85)");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(0,0,64,64);}
+ const g=_nsC.getContext("2d");g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,w,h);g.fillStyle="rgb(10,14,48)";g.fillRect(0,0,w,h);g.globalCompositeOperation="destination-out";
+ const hole=(x,y,k,al)=>{const X=((x-cam.x)*ZOOM+VW/2)/Q,Y=((y-44-cam.y)*ZOOM+VH/2)/Q,rx=62*k*ZOOM/Q,ry=78*k*ZOOM/Q;if(X<-rx||X>w+rx||Y<-ry||Y>h+ry)return;g.globalAlpha=al;g.drawImage(_nsH,X-rx,Y-ry,rx*2,ry*2);};
+ if(player.inCar)hole(player.x,player.y+30,1.5,.6);else hole(player.x,player.y,1.15,.95);
+ followers.forEach(f=>hole(f.x,f.y,1.2,.85));
+ enemies.forEach(e=>{if(!e.dead&&!e._sn)hole(e.x,e.y,isCrew(e)?1.1:1,isCrew(e)?.9:.6);});
+ if(!inInterior){for(const L of [police,citizens])L.forEach(e=>{if(!e.dead)hole(e.x,e.y,.9,.5);});}
+ ctx.globalAlpha=a;ctx.imageSmoothingEnabled=true;ctx.drawImage(_nsC,0,0,VW,VH);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;}
 function render(){
+ if((viewLv()+(dprLow?"L":""))!==render._vl){render._vl=viewLv()+(dprLow?"L":"");resize();}
  _bldFrame++;_bldBaked=0;_objN=0;
  render._snapIdx=0; /* 오류가 나도 다음 프레임에 스냅 풀이 계속 늘지 않게 */
  if(render._snapPool&&render._snapPool.length>24){
@@ -20563,7 +20581,7 @@ function render(){
  const zOut=!!zooOn(),nf=(inStation||inInterior&&!zOut||player.prison||courtZ)?0:nightFactor(); /* 동물원은 바깥이라 밤과 날씨가 그대로 보인다 */
  const _hr=gameHour();
  const dusk=(inStation||inInterior&&!zOut||player.prison||courtZ)?0:(_hr>=17&&_hr<19.5?0.5:(_hr>=5.5&&_hr<7.5?0.35:0));
- if(nf>0){ctx.fillStyle="rgba(10,14,48,"+(nf*0.88)+")";ctx.fillRect(0,0,VW,VH);
+ if(nf>0){drawNightShade(nf*0.88);
    /* 가로등 빛 */
    if(!render._pool){const pc=document.createElement("canvas");pc.width=pc.height=256;
      const pg2=pc.getContext("2d");
@@ -20588,7 +20606,7 @@ function render(){
    gr.addColorStop(1,"rgba(255,208,134,0)");pg2.fillStyle=gr;pg2.fillRect(0,0,256,256);
    render._pool=pc;}
   ctx.globalCompositeOperation="lighter";
-  ctx.globalAlpha=0.12+dusk*0.12+nf*0.24;
+  ctx.globalAlpha=0.05+dusk*0.1+nf*0.06; /* 너무 밝히면 캐릭터가 뿌옇게 보인다 */
   ctx.drawImage(render._pool,psx-pr,psy-pr,pr*2,pr*2);
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";}
  /* 비네트: 화면 가장자리를 어둡게 눌러 입체감 */
@@ -21350,6 +21368,7 @@ $("btnSound").onclick=()=>{soundOn=!soundOn;$("btnSound").lastElementChild.textC
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>주먹</b> 주먹 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
  :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>기절</b> V · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+$("btnView").onclick=()=>{viewSize=(viewSize+1)%3;try{localStorage.setItem("castle-view",viewSize);}catch(e){}resize();toast("🔍 화면 크기: <b>"+VIEW_N[viewSize]+"</b>"+(player.inCar?"<br>차에서 내리면 바뀐다":""),2000);};
 $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -27954,7 +27973,8 @@ function loop(now){
  requestAnimationFrame(loop);
  let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now; /* 백그라운드 복귀·터치 폭주로 dt가 커지지 않게 0.05초 상한 */
  loop.fpsN=(loop.fpsN||0)+1;loop.fpsT=(loop.fpsT||0)+dt;
- if(loop.fpsT>=0.5){window._fps=Math.round(loop.fpsN/loop.fpsT);loop.fpsN=0;loop.fpsT=0;}
+ if(loop.fpsT>=0.5){window._fps=Math.round(loop.fpsN/loop.fpsT);loop.fpsN=0;loop.fpsT=0;
+  if(mode==="play"&&!dprLow&&DPR>1.5){loop.slow=window._fps<27?(loop.slow||0)+1:0;if(loop.slow>12)dprLow=true;}} /* 6초 넘게 버벅이면 화질을 한 단계 내린다 */
  const paused=$("mapOverlay").style.display==="flex"||$("codex").style.display==="block"||$("destScr").style.display==="block"||
    $("demonPanel").style.display==="flex"||
    ($("uiPanel").style.display==="flex"&&!$("uiPanel").classList.contains("trialField")); /* 재판 선택 창은 필드를 멈추지 않는다 */
