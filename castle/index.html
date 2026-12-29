@@ -986,7 +986,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #hud{padding:calc(6px + env(safe-area-inset-top,0px)) calc(7px + env(safe-area-inset-right,0px)) 5px calc(7px + env(safe-area-inset-left,0px))!important}
 /* 상태창 */
 #statBox{width:184px!important;min-width:0!important;max-width:none!important;padding:1px 3px 0!important}
-#wanted{font-size:13px;letter-spacing:2px;color:#4b3f30;text-shadow:none;text-align:center;margin-bottom:2px}#wanted .on{color:#f0c96f}
+#wanted{font-size:13px;letter-spacing:2px;color:#4b3f30;text-shadow:none;text-align:center;margin-bottom:2px}#wanted .on{color:#f0c96f}#wanted .part{background:linear-gradient(90deg,#f0c96f var(--p),#4b3f30 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
 #statBox .bar{height:8px!important;margin:5px 66px 9px 19px!important;border:1px solid var(--g3)!important;background:#080605!important;box-shadow:none!important}
 #statBox .bar i{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(246,227,180,.8)}
 #statBox .bar::before{content:"";position:absolute;left:-20px;top:-5px;width:16px;height:16px;background:url(assets/ui-icons-v4.png) calc(var(--i)*-16px) 0/464px 16px no-repeat;image-rendering:pixelated}
@@ -997,7 +997,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #statBox #stBar{height:3px!important;margin:-5px 66px 9px 19px!important;border:0!important}#statBox #stBar::before,#statBox #stBar span{display:none!important}#stFill{background:#8fae6b;box-shadow:none!important}
 #karmaBar{display:grid;grid-template-columns:1fr 1fr;gap:0}#karmaBar .bar{margin:5px 25px 8px 19px!important}#karmaBar .bar span{width:25px}
 #kmBad i{background:linear-gradient(#b8485a,#7a1b2b 55%,#4a0d18)}#kmGood i{background:linear-gradient(#fff1cc,#d2ab68 55%,#8a6534)}
-#statBox #expBar{height:2px!important;margin:1px 0 4px!important;border:0!important;background:rgba(210,171,104,.32)!important}#statBox #expBar::before,#statBox #expBar span{display:none!important}#expFill{background:var(--g1);box-shadow:none!important}
+#statBox #expBar{display:block!important;height:8px!important;margin:3px 66px 5px 19px!important}#statBox #expBar::before{content:"EXP";background:none;left:-21px;top:-3px;width:20px;height:14px;font-size:9px;line-height:13px;color:var(--g1);text-align:left}#statBox #expBar span{font-size:9px!important;top:-3px!important;height:13px!important;line-height:13px!important;opacity:.85}#expFill{background:linear-gradient(#ffe9a8,#d2ab68 55%,#8a6534)}
 #money{display:flex;justify-content:space-between;gap:6px;margin:0!important;font-size:11.5px!important;line-height:15px;color:var(--g1)}#money em{font-style:normal;color:var(--sub);font-size:11px}
 /* 시계와 지도를 한 판에 */
 #infoBox{width:114px;max-width:none!important;padding:0!important;text-align:center;line-height:1.3;padding-bottom:75px!important}
@@ -1018,6 +1018,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #btnGm b{color:#e2bd78}#btnGm .cl{border-left:1px solid #4a3422;color:#ffe9a8;padding:0 6px}#btnGm .g1 b{color:#8fc0f0}#btnGm .g3 b{color:#ff7b84}#btnGm .g0{opacity:.65}
 #btnGm.open button{width:19px;height:21px;padding:0;font-size:11px;line-height:21px;text-align:center}#btnGm.open button+button{border-left:1px solid #4a3422}#btnGm.open button:last-child{font-size:9px}#btnGm.open button.on{background:#6b4a2f;color:#fff3cf}
 @media(min-width:761px) and (min-height:521px){#btnMate{right:164px}#btnGm{right:164px}}
+@media(max-width:425px){#btnGm:not(.open){flex-direction:column}#btnGm:not(.open) button{height:20px;line-height:20px;padding:0 2px;font-size:9px}#btnGm:not(.open) button::before{inset:0 -6px}#btnGm:not(.open) .cl{border-left:0;border-top:1px solid #4a3422}} /* 좁은 폰에서는 위아래로 쌓아 마나 숫자를 가리지 않는다 */
 @media(pointer:coarse) and (max-height:520px){#btnMate{right:calc(247px + env(safe-area-inset-right,0px))}}
 /* 목표 */
 #objective,#demonTag,#sentence,#keyHint,#doorBell,#rideUI,#speedo{border:5px solid transparent!important;border-image:var(--luxp) 4!important;background:var(--lac) padding-box!important;box-shadow:none!important;color:var(--cr);border-radius:0!important}
@@ -1329,7 +1330,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>광화문역 2·7번 출구</b>로 들어가면 역 내부에서 5호선 열차를 타고 다른 지역으로 이동할 수 있다.<br>
     <b>악마·몬스터 처치는 범죄가 아니다</b> — 시민과 경찰이 오히려 고마워한다. 단, <b>모든 악마 스킬은 범위 안 시민·경찰에게도 닿는다</b> (매혹은 다치지 않고 걸리기만 한다). 시민·경찰을 스킬로 때리면 폭행·살인으로 신고·수배가 오르니, 동그라미 안에 누가 들어왔는지 보고 써라.<br>
     <b>빙의 존재</b> — 악마는 시민·동물에 빙의해 섞여 있다. 평소엔 평범하지만 눈빛·그림자·오로라가 이상해지는 순간이 있다. 가까이 가면 드러나 주변 사람까지 공격하고, 시민은 도망·신고하며 경찰이 출동한다. 쓰러뜨리면 숙주는 무사히 빙의만 풀린다 (살인 범죄 아님). 하급 몬스터는 드물게만 나온다.<br>
-    <b>수배 최대 7성</b> — 4성부터 군대, 5성 군 특수부대, 6성 헬기, 7성 탱크가 온다. 별은 계속 범죄를 저지를 때만 단계적으로 오른다.<br>
+    <b>수배 최대 7성</b> — 4성부터 군대, 5성 군 특수부대, 6성 헬기, 7성 탱크가 온다. 신고가 접수되면 벌점이 쌓이고 <b>10점마다 별 하나</b>가 붙는다. 살인 10 · 경찰 살인 20 · 은행 강도 30 · 방화·폭발 8 · 차량 화재 6 · 경찰차 절도 6 · 슈퍼카 절도 5 · 경찰 폭행 5 · 건물 파손 5 · 차량 절도 3 · 폭행 2 · 기물 파손과 접촉 사고 1.<br>
     <b>역할별 총원</b> — 시민·경찰(60명)·의사(12명)·군인(40명)은 정해진 숫자만 있고, 죽으면 1시간 뒤 환생한다 (저장에 타이머 유지). 군부대는 하남 쪽, 병원은 광화문 남쪽에 있다.<br>
     <b>도시형 적 4종</b> — <b>하수구 쥐</b>와 <b>거리의 새</b>(참새·비둘기·까치·까마귀)는 평소 도망다니며 가까이 가면 흩어지고, 때리면 그때만 덤빈다. <b>강도</b>는 돈을 뺏으려 쫓아와 칼을 휘두르며 맞으면 돈을 들고 도망치고, <b>취객</b>은 비틀거리며 술병을 던진다. 강도·취객만 먼저 덤비는 적이라 <b>제압해도 범죄가 아니고</b> 시민이 고마워한다. 밤에는 쥐·강도·취객이 늘고 비둘기는 잠든다.<br>
     <b>도시 생활</b> — 시민이 적당히 다니며 대화·휴대폰·벤치·카페에서 일상 행동을 한다. 비 오면 우산을 쓰고 빨리 걷고, 출퇴근 시간엔 바삐 움직인다. 차 사고가 나면 시민이 모여 촬영하고 경찰이 조사하러 오며 구급차가 출동한다. 상점은 영업시간이 있다(편의점은 24시간, 카페 7~23시, 가게 9~22시). 사건은 뉴스와 SNS 반응으로 뜬다.<br>
@@ -2157,8 +2158,8 @@ let wanted=0,wantedT=0,spawnAt=0,crimeHeat=0,kills={demon:0,contractor:0,city:0,
 let goldBonusGranted=true; /* 골드 10억: 새 게임은 시작금, 기존 저장은 이어하기 때 딱 한 번만 추가 */
 let arresting=false; /* 체포 진행 중 — 프롬프트·말풍선 표시에서도 쓴다 */
 let crimePoints=0,unseenT=0,sentenceT=0,sentenceTotal=0,extraSentence=0,helicopter=null,destroyCount=0;
-let starPoints=0,starCooldownUntil=0,heliAt=0,lastCrimeToastT=-9,lastMinorCrimeT=-99,lastCrimeT=-99; /* 별은 계속 범죄를 저지르면 단계별로 오른다 */
-let crimeBatchDepth=0,crimeBatchPoints=0,crimeBatchWhy="",crimeBatchX=0,crimeBatchY=0; /* 폭발 등 한 사건의 신고를 하나로 묶는다 */
+let starPoints=0,heliAt=0,lastCrimeToastT=-9,lastMinorCrimeT=-99,lastCrimeT=-99; /* starPoints: 다음 별까지 쌓인 벌점 */
+let crimeBatchDepth=0,crimeBatchPoints=0,crimeBatchTop=0,crimeBatchWhy="",crimeBatchX=0,crimeBatchY=0; /* 폭발 등 한 사건의 신고를 하나로 묶는다 */
 let lastKnown=null,policeAlert=false,inZoneNow=false,_wasInZone=false,_reenterToastT=-99; /* GTA식 수색: 경찰이 마지막 목격 지점을 기억한다 */
 const items=new Set();let quests={},panelCircle=null;
 let followers=[],citizens=[],police=[],cars=[],enemies=[],projectiles=[],particles=[],orbs=[],floaters=[],spirits=[];
@@ -2228,11 +2229,14 @@ const CIT_ZONES=[ /* 시민이 돌아다니는 지역 */
  {x0:150,x1:820,y0:4780,y1:5600},{x0:2400,x1:4300,y0:4800,y1:5650},
  {x0:4550,x1:7500,y0:4800,y1:5600},{x0:1800,x1:5600,y0:5580,y1:5740}
 ];
+/* 시민 맷집: 내 레벨이 아무리 높아도 주먹 한 방은 20, 스킬 한 번은 80까지만 들어간다. 주먹 12대 넘게 버틴다 */
+const CIT_HP=240;let citFist=false;
+const citHurt=d=>d>=900?d:Math.min(d,citFist?20:80);
 function makeCitizen(){const p=pick(CIT_PAL);const z=pick(CIT_ZONES);const si=irand(0,7);
  let x=rand(z.x0,z.x1),y=rand(z.y0,z.y1);
  for(let i=0;i<16&&typeof onRoad==="function"&&onRoad(x,y,12);i++){
    x=rand(z.x0,z.x1);y=rand(z.y0,z.y1);}
- return{x,y,vx:0,vy:0,angle:pick([Math.PI/2,-Math.PI/2]),face:Math.PI/2,walk:rand(0,6),hp:40,
+ return{x,y,vx:0,vy:0,angle:pick([Math.PI/2,-Math.PI/2]),face:Math.PI/2,walk:rand(0,6),hp:CIT_HP,
  speed:(si===2||si===4)?rand(18,30):rand(26,44) /* 천천히 걷는다 */,panic:0,dead:false,hurtT:0,blink:rand(2,5),charmedT:0,
  sprite:"cit"+si,spriteH:CIT_HEIGHTS[si],zone:z,thanksT:0,
  look:irand(0,7),acc:rollAcc(si),accCol:pick(ACC_COLS),
@@ -2423,7 +2427,7 @@ const PARKED_SPOTS=[
 const TRAFFIC_K=1.35; /* 도로를 달리는 차들의 빠르기. 걷는 것보다 조금 빠르고 달리기보다 느리다 */
 function lanePosOf(c){return c.lane.axis==="ns"?c.y:c.x;}
 function assignLane(c,lane,pos){
- c.lane=lane;c.traffic=true;c.driver=true;c.parked=false;c.police=false;c.chaseCar=false;
+ c.lane=lane;c.traffic=true;c.driver=true;c.parked=false;c.police=false;c.chaseCar=false;c._crewKeep=c.crew;c.crew=null;
  c.angle=lane.angle;c.braking=false;c.honkT=0;c.dead=false;c.burning=false;c.burnT=0;
  c.maxhp=carMaxHp(c);c.hp=c.maxhp;
  if(lane.axis==="ns"){c.x=lane.fixed;c.y=pos;}else{c.x=pos;c.y=lane.fixed;}
@@ -2507,6 +2511,7 @@ function maintainTraffic(dt){
  maintainTraffic.t=(maintainTraffic.t||0)+dt;
  if(maintainTraffic.t<0.12)return;
  maintainTraffic.t=0;
+ cars=cars.filter(c=>!(c._cop&&!c.driver&&!c.chaseCar&&c!==player.inCar&&!c.dead&&dist(c,player)>1250&&!inView(c.x,c.y,160)));
  cars=cars.filter(c=>!(c.driver&&!c.traffic&&!c.chaseCar&&c!==player.inCar&&
   dist(c,player)>1250&&!inView(c.x,c.y,160))&&!(c.gang&&c.traffic&&c.lane&&c!==player.inCar&&(dist(c,player)>1500&&!inView(c.x,c.y,160)||(lanePosOf(c)-c.lane.to)*c.lane.dir>8))); /* 철수한 경찰차 정리 */
  let moved=0;
@@ -2724,7 +2729,7 @@ function processRespawns(){
    if(role==="citizen"){
      let c=citizens.find(q=>q.dead);
      if(!c&&citizens.length<(isTouch()?76:110)){c=makeCitizen();citizens.push(c);}
-     if(c){c.dead=false;c.hp=40;c.panic=0;c.act=null;c.chatWith=null;c._enemyOfPlayer=false;c.charmedT=0;c.counterTarget=null;c.counterT=0;c.respawnAt=0;
+     if(c){c.dead=false;c.hp=CIT_HP;c.panic=0;c.act=null;c.chatWith=null;c._enemyOfPlayer=false;c.charmedT=0;c.counterTarget=null;c.counterT=0;c.respawnAt=0;
        if(c.npcId){const n=NAMED_NPCS.find(q=>q.id===c.npcId);c.x=n.x;c.y=n.y;}
        else{const a=rand(0,6.28);c.x=clamp(player.x+Math.cos(a)*rand(620,900),90,W-90);
          c.y=clamp(player.y+Math.sin(a)*rand(460,700),130,H-90);
@@ -3539,7 +3544,7 @@ function resetWorld(){
  PROPS.forEach(p=>{p.dead=false;p.hp=p.maxhp;});
  Object.assign(player,{x:1300,y:1416,vx:0,vy:0,face:Math.PI/2,hp:160,maxhp:160,mp:50,maxmp:50,st:100,money:20000000,level:1,exp:0,inCar:null,jailed:false,arrest:0,dead:false});
  goldBonusGranted=true;
- wanted=0;crimePoints=0;starPoints=0;starCooldownUntil=0;heliAt=0;unseenT=0;sentenceT=0;extraSentence=0;helicopter=null;destroyCount=0;
+ wanted=0;crimePoints=0;starPoints=0;heliAt=0;unseenT=0;sentenceT=0;extraSentence=0;helicopter=null;destroyCount=0;
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
  homeEntrySeen=false;homeEntrySeenT=-99;lastPoliceSeenT=-99;homePoliceEnterAt=0;interiorEntrySeen=false;lastInteriorSeenT=-99;interiorCrimeT=-99;
  if(typeof resetHomeDoor==="function")resetHomeDoor();
@@ -7001,7 +7006,7 @@ function updatePose(dt,il){
        player.clean=clamp(player.clean-8,0,100);
        let extra="";
        if(wanted>0){wanted=Math.max(0,wanted-1);crimePoints=wanted<=0?0:Math.min(crimePoints,wanted*8);
-         starPoints=0;starCooldownUntil=timeNow+15;if(wanted<6)heliAt=0;
+         starPoints=0;if(wanted<6)heliAt=0;
          if(wanted<=0)standDownAll();else spawnPolice();
          extra="<br>자는 동안 경찰이 흔적을 놓쳤다 — 수배 "+wanted+"단계";}
        p.msg="🌙 <b>푹 잤다.</b> 지금 "+gameClockStr()+" ("+hourPhase().label+")<br>체력·마력·기력이 가득 찼다"+extra;}
@@ -7046,7 +7051,7 @@ function drawCitizenLife(c){
    const wob=Math.sin(timeNow*11)*6;
    px(ctx,c.x+fx*19,c.y-66+dy,5,17,"#f2c79b");
    px(ctx,c.x+fx*19+wob-3.4,c.y-78+dy,8,9,"#ffd9b3");}
- if(c.hp<40)hpBar(c.x,c.y-92,c.hp/40,30,"#4ade80");
+ if(c.hp<(c.maxhp||CIT_HP))hpBar(c.x,c.y-92,c.hp/(c.maxhp||CIT_HP),30,"#4ade80");
  /* 이름 있는 NPC: 이름표 */
  drawTip(c,c.y-108);if(c.press)drawRec(c,c.y-108);
  if(nameKnown(c))drawNameTag(c,c.y-(seated?92:104)-(weather==="rain"&&c.umbrella?14:0));
@@ -8321,7 +8326,7 @@ function drawCar(c){
    if(f2){ctx.globalAlpha=0.30;px(ctx,-34,-h/2+6,68,22,"#ff2244");ctx.globalAlpha=1;}};}
  else if(c.kind==="fire"){drawPngCar(c,EMERG_IMGS.fire_truck,72);
   if(c.fireState)sirenGlow(c);return;}
- else if(c.police){drawPngCar(c,EMERG_IMGS.police_car,52);
+ else if(c.police){drawPngCar(c,EMERG_IMGS.police_car,52);drawCopCrew(c);
   if(wanted>0)sirenGlow(c);return;}
  else if(c.taxi){sprite=sedanSprite("#e8a33c","taxi");
   extra=(w,h)=>{ctx.fillStyle="#7a4a00";ctx.font="bold 9px Galmuri11,sans-serif";ctx.textAlign="center";
@@ -8863,7 +8868,7 @@ function makeStationNPCs(){
   return{x:rand(160,1120),y:i<3?rand(210,350):rand(500,600),vx:0,vy:0,face:pick([0,Math.PI,Math.PI/2]),
    walk:rand(0,6),blink:rand(2,5),wait:rand(0,3),tx:rand(160,1120),
    sprite:"cit"+irand(0,7),spriteH:68,look:irand(0,7),acc:rollAcc(irand(0,7)),accCol:pick(ACC_COLS),
-   role:"승객",hostileKind:null,hp:40,maxhp:40,dead:false,hurtT:0,attackT:0,cool:0,charmedT:0,panic:0,
+   role:"승객",hostileKind:null,hp:CIT_HP,maxhp:CIT_HP,dead:false,hurtT:0,attackT:0,cool:0,charmedT:0,panic:0,
    pal:{hair:p[0],hairD:p[0],style:pick(["short","bob","long","pony"]),jacket:p[1],shirt:"#fff",pants:p[2],shoes:"#eee",skin:pick(["#ffe3c8","#ffd9b3"])}};});
 }
 function trainState(){
@@ -9150,15 +9155,22 @@ function collide(e,r){
    else if(d<=0.001){e.y=fy+54+r;}
  });
 }
-/* ===== 수배·신고·출동 (단계적·현실감 있게, 사소한 일엔 과반응 금지) =====
-   사소한 범죄는 신고 확률이 아주 낮고, 신고돼도 한 번으로는 별이 안 붙는다.
-   아무도 못 보면 그냥 넘어가고, 살인·탈옥 같은 큰 사건만 자동 출동한다.
-   출동 규모는 별마다 천천히 커진다 (1·2성=경찰 1명, 헬기·사격은 5성부터). */
+/* ===== 수배·신고·출동 =====
+   신고가 접수되면 사건마다 정해진 벌점이 쌓이고, 10점이 찰 때마다 별이 하나 붙는다. 살인은 10점이라 바로 별 하나다.
+   맞은 사람은 직접 신고한다. 다른 사건은 본 사람이 있어야 신고된다. 투명 상태에서는 아무도 모른다. */
+const STAR_PT=10,CRIME_PT=[ /* 위에서부터 맞는 첫 줄의 점수 */
+ [/^(시민|계약자) 살해/,10],[/살해/,20],[/^시민 폭행/,2],[/폭행$/,5],
+ [/은행 강도/,30],[/탱크 탈취/,20],[/헬기 격추/,15],[/^탈옥/,10],
+ [/방화/,8],[/폭발/,8],[/화재/,6],[/건물 파손/,5],
+ [/경찰차 절도/,6],[/슈퍼카 절도/,5],[/차량 절도/,3],[/소매치기/,2],
+ [/^대규모 기물/,5],[/^기물 파괴/,2],[/^(기물 파손|차량 충돌)/,1],
+ [/^계약자 공격/,2],[/조종/,3],[/우리 파손/,5],[/시설 파손/,3]];
+const crimePt=(why,n)=>{const q=CRIME_PT.find(q=>q[0].test(why||""));return q?q[1]:n;};
 /* 수배 최대 7성. 4성부터 군대, 5성부터 군 특수부대, 6성 헬기, 7성 탱크.
-   별은 계속 범죄를 저지를 때만 단계적으로 오른다 (쿨다운+점수 문턱). */
+   별은 벌점으로만 오른다. */
 const STAR_POINTS=[0,8,26,56,100,160,230,320];
 const DISPATCH_FOOT=[0,1,2,3,4,6,7,8];  /* 별별 추격 경찰 수 상한 (사소한 사건엔 적게) */
-const DISPATCH_CARS=[0,0,1,1,1,2,2,3];
+const DISPATCH_CARS=[0,1,1,2,2,3,3,3]; /* 추격 경찰은 이 차에 1~2명씩 타고 온다 */
 const DISPATCH_SOLDIERS=[0,0,0,0,3,5,7,9]; /* 군인은 4성부터만 */
 const DISPATCH_ARMY_SF=[0,0,0,0,0,2,3,4];  /* 군 특수부대는 5성부터 */
 function starsFor(points){let st=0;for(let i=1;i<=7;i++)if(points>=STAR_POINTS[i])st=i;return st;}
@@ -9168,57 +9180,40 @@ function dispatchText(){
   "경찰 4명 + 경찰차 2대 + 🪖 군인 3명(특수부대 1명)",
   "경찰 5명 + 경찰차 2대 + 🪖 군인 5명(특수부대 2명) · 🚁 헬기 출동",
   "경찰 6명 + 경찰차 3대 + 🪖 군인 7명(특수부대 3명) · 🚁 헬기 · 🛡 탱크 출동"][wanted]||"";}
-const STAR_UP_POINTS=[0,6,12,22,36,54,76,102];
-const STAR_UP_COOLDOWN=[0,6,9,12,16,20,24,0];
 const SEARCH_RADIUS=[0,430,520,610,710,830,960,1100]; /* 수색 구역 축소: 벗어나기 쉽게 */
 function searchRadius(){return SEARCH_RADIUS[wanted]||560;}
 function inSearchZone(){
  if(wanted<=0||!lastKnown||inStation||inInterior)return false;
  return Math.hypot(player.x-lastKnown.x,player.y-lastKnown.y)<searchRadius();}
-function raiseStar(why){
- wanted=Math.min(7,wanted+1);
- /* 문턱을 넘긴 초과 점수는 버리지 않고 다음 별로 이월한다.
-    짧은 시간에 많이 죽여도 쌓인 범죄만큼 별이 오른다. */
- starPoints=Math.max(0,starPoints-STAR_UP_POINTS[wanted]);
- starCooldownUntil=timeNow+(STAR_UP_COOLDOWN[wanted]||0);
+function raiseStar(why,n){
+ n=Math.min(n||1,7-wanted);if(n<1)return;wanted+=n;
+ starPoints=wanted>=7?0:Math.max(0,starPoints-STAR_PT*n); /* 남은 벌점은 다음 별로 넘어간다 */
  sSiren();spawnPolice();
  toast("⭐ <b>"+why+"</b> — 수배 "+wanted+"단계"+"★".repeat(wanted)+"<br>"+dispatchText()+
   "<br>미니맵 붉은 원(수색 구역) 밖으로 나가야 별이 식는다"+
   (wanted===6?"<br>🚁 헬기는 한참 뒤에 도착한다 — 그 전에 따돌려라":wanted===7?"<br>🛡 탱크가 온다 — 차도를 피해 골목으로 숨어라":""),3800);
  lastCrimeToastT=timeNow;updateHUD();
 }
-function addCrime(points,why,x,y){
+function addCrime(points,why,x,y,sum){ /* sum: 묶음으로 이미 더한 벌점 */
+ if(!sum)points=crimePt(why,points);
  if(crimeBatchDepth>0){ /* 묶음 중: 점수만 쌓고 마지막에 한 번만 신고·저장한다 */
-   crimeBatchPoints+=points;crimeBatchWhy=why;
+   if(points>=crimeBatchTop){crimeBatchTop=points;crimeBatchWhy=why;}crimeBatchPoints+=points;
    crimeBatchX=x!==undefined?x:player.x;crimeBatchY=y!==undefined?y:player.y;return;}
- /* GTA식: 신고된 범죄는 무조건 최소 1성. 계속 저지르면 점수가 쌓여
-    별이 단계별로 오르고, 쿨다운 중에 쌓인 점수도 버려지지 않는다. */
  crimePoints=Math.min(60,crimePoints+points);mkCrime(x!==undefined?x:player.x,y!==undefined?y:player.y,points);
- if(wanted===0)crimeLog={};
+ if(wanted===0&&starPoints<=0)crimeLog={};
  crimeLog[why]=(crimeLog[why]||0)+1; /* 재판에서 읽을 혐의 */
  lastCrimeT=timeNow;wantedT=0;unseenT=0;
- lastKnown={x:x!==undefined?x:player.x,y:y!==undefined?y:player.y};
- policeAlert=true;inZoneNow=true;_wasInZone=true;
- /* 아주 사소한 범죄(기물 파손·주차차 절도)만 2.5초에 한 번씩 쌓인다.
-    폭행·살인은 저지를 때마다 쌓인다 — 계속 죽이면 별이 오른다. */
+ /* 아주 사소한 사고는 2.5초에 한 번씩만 쌓인다 */
  let counted=true;
- if(points<=2){
-   if(timeNow-lastMinorCrimeT<2.5)counted=false;
-   else lastMinorCrimeT=timeNow;
- }
+ if(points<=1){if(timeNow-lastMinorCrimeT<2.5)counted=false;else lastMinorCrimeT=timeNow;}
  if(counted&&wanted<7)starPoints+=points;
- let increased=false;
- if(wanted===0){raiseStar(why);increased=true;} /* 신고 = 별 */
- else if(wanted<7&&starPoints>=STAR_UP_POINTS[wanted+1]&&timeNow>=starCooldownUntil){
-   raiseStar(why);increased=true;}
- if(!increased&&wanted>0&&timeNow-lastCrimeToastT>7){
-  const banked=wanted<7&&starPoints>=STAR_UP_POINTS[wanted+1];
-  const cdLeft=Math.max(0,Math.ceil(starCooldownUntil-timeNow));
-  toast("⭐ <b>"+why+"</b> — 수배 "+wanted+"단계"+"★".repeat(wanted)+"<br>"+
-   (banked?"범죄가 쌓였다 — 신고가 몰려 "+cdLeft+"초 뒤 다음 별이 붙는다"
-          :"계속 저지르면 별이 오른다. 수색 구역 밖으로 나가 숨어야 식는다"),3000);
-  lastCrimeToastT=timeNow;
- }
+ const up=wanted<7?Math.floor(starPoints/STAR_PT):0;
+ if(wanted>0||up>0){
+   lastKnown={x:x!==undefined?x:player.x,y:y!==undefined?y:player.y};
+   policeAlert=true;inZoneNow=true;_wasInZone=true;}
+ if(up>0)raiseStar(why,up);
+ else if(counted&&wanted<7&&timeNow-lastCrimeToastT>1.2){lastCrimeToastT=timeNow;
+   toast("🚨 <b>신고 접수 · "+why+"</b> 벌점 +"+points+"<br>별 하나까지 "+Math.floor(starPoints)+" / "+STAR_PT+"점",2200);}
  if(wanted>=3)spawnPolice();
  updateHUD();saveGame(false);
 }
@@ -9504,8 +9499,8 @@ function standDownAll(){ /* 수배 종료: 추격조·경찰차·헬기 전부 �
  police.forEach(q=>{q.chase=false;q.swat=false;q.soldierSF=false;q.searchPt=null;});
  cars.forEach(c=>{if(c.kind==="tank"&&c!==player.inCar&&!c.parked)c.dead=true;});
  /* 탱크 철수 — 단, 플레이어가 타고 있거나 주차해 둔 탱크는 사라지지 않는다 */
- cars.forEach(c=>{if(c.chaseCar){c.chaseCar=false;c.driver=true;c.base=112;c.parked=false;}});
- helicopter=null;heliAt=0;starPoints=0;starCooldownUntil=0;
+ cars.forEach(c=>{if(c.chaseCar)copLeave(c);});
+ helicopter=null;heliAt=0;starPoints=0;
  lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;
 }
 /* ================= 감옥(교도소) =================
@@ -9783,27 +9778,25 @@ function reportCrime(points,why,opts){
  if(opts.indoor){ /* 건물 안 범죄: 같은 층 사람들이 본다 */
    const l=(inInterior?interiorNPCs:stationNPCs).filter(n=>!n.dead&&n!==opts.victim&&!isThrall(n)&&!(n.charmedT>0)&&interiorLOS(n.x,n.y,player.x,player.y));
    const ox=interiorReturn&&inInterior?interiorReturn.x:player.x,oy=interiorReturn&&inInterior?interiorReturn.y:player.y;
-   if(wanted>0?l.length||opts.policeVictim:l.some(n=>n.hostileKind)||opts.policeVictim&&!opts.victim.dead){addCrime(points,why,ox,oy);return "indoor";}
-   if(l.length){addTips(l,points,why,ox,oy);return "seen";}
-   if(points>=10)foundBody(points,why);
+   if(/살해$/.test(why)||opts.victim&&!opts.victim.dead||opts.policeVictim||l.length){addCrime(points,why,ox,oy);return "indoor";} /* 살인은 바로, 폭행은 맞은 사람이 신고한다 */
    return "unseen";}
- const murder=/^(시민|경찰) 살해$/.test(why),devilish=/^악마/.test(why);
- if(opts.auto&&!(murder&&!wanted)){addCrime(points,why,x,y);return "auto";}
+ const devilish=/^악마/.test(why);
+ if(opts.auto){addCrime(points,why,x,y);return "auto";}
  const copR=points<=2?180:points<=6?320:420; /* 경찰이 보는 범위 안에서 저지르면 바로 걸린다 */
  const cop=police.filter(q=>!q.dead&&!isThrall(q)&&!(q.charmedT>0)&&Math.hypot(q.x-x,q.y-y)<copR&&lineOfSight(q.x,q.y,x,y))
    .sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
  if(cop&&devilish&&!wanted){floater(cop.x,cop.y-96,"🚔 방금 그 힘은 뭐지…?","#bfe0ff");suspect(10);return "seen";}
  if(cop){floater(cop.x,cop.y-96,"🚔 경찰이 봤다!","#bfe0ff");addCrime(points,why,x,y);return "police";}
+ if(/폭행$/.test(why)){floater(x,y-104,"📞 경찰이죠?! 맞았어요!","#ffd9d9");addCrime(points,why,x,y);return "citizen";} /* 맞은 사람이 직접 신고한다 */
  const witR=points<=2?150:points<=6?280:380; /* 사건 반경 안에서 직접 본 시민만 신고한다 */
  const wits=citizens.filter(c=>!c.dead&&!isThrall(c)&&!(c.charmedT>0)&&Math.hypot(c.x-x,c.y-y)<witR&&lineOfSight(c.x,c.y,x,y))
    .sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));
  const wit=wits[0];
  if(wit){
-   /* 목격자가 많을수록 누군가 신고할 확률이 오른다 */
-   const base=murder?1:opts.chance!==undefined?opts.chance:0.05;
-   const chance=1-Math.pow(1-base,Math.min(wits.length,4));
-   if(Math.random()<chance&&!wanted&&!dgCopGame()){addTips(murder?wits.slice(0,3):[wit],points,why,x,y);return "seen";} /* 바로 걸리지 않는다: 목격자가 신고해야 수사가 시작된다 */
-   if(Math.random()<chance){
+   /* 악마 짓은 믿기 어렵고 작은 사고는 못 본 척하기도 한다. 나머지는 본 사람이 반드시 신고한다 */
+   const base=opts.chance!==undefined?opts.chance:0.05,ok=devilish||crimePt(why,points)<=1?Math.random()<1-Math.pow(1-base,Math.min(wits.length,4)):true;
+   if(ok&&devilish&&!wanted&&!dgCopGame()){addTips([wit],points,why,x,y);return "seen";} /* 악마 짓은 바로 걸리지 않는다: 수사가 먼저 시작된다 */
+   if(ok){
      floater(wit.x,wit.y-88,"📞 신고했다! 경찰이죠?!","#ffd9d9");
      wit.panic=Math.max(wit.panic,3);
      addCrime(points,why,x,y);return "citizen";
@@ -9812,7 +9805,6 @@ function reportCrime(points,why,opts){
      floater(wit.x,wit.y-88,"못 본 척…","#e8e8e8");}
    return "seen";
  }
- if(murder&&!wanted)foundBody(points,why);
  if(!opts.quiet&&timeNow-_noReportT>3.5){_noReportT=timeNow;
    floater(player.x,player.y-92,"아무도 못 봤다","#a7f3c9");}
  return "unseen";
@@ -9834,7 +9826,6 @@ function suspect(n){
      :"📇 <b>형사가 네 이름을 알아냈다: "+escHtml(displayName())+"</b><br>서울시장도 이 이름을 안다. 더 들키면 체포영장이 나온다",5600);}
  if(b===3)story.named=true;
  updateHUD();}
-function foundBody(pts,why){logCrime(why);suspect(pts>=16?9:5);story.case=Math.max(story.case||0,45);} /* 본 사람이 없어도 시신은 발견된다 */
 function addTips(l,pts,why,x,y){
  let n=0;const dv=/^악마/.test(why);if(!dv)logCrime(why);
  l.forEach((c,i)=>{if(c._tip&&tips.includes(c._tip)){c._tip.pts=Math.max(c._tip.pts,pts);if(!dv)c._tip.why=why;return;}
@@ -10773,7 +10764,7 @@ const TM_SAY={staff:["장부는 다 맞춰 놨습니다.","오늘 손님이 많�
  heron:["우아하게 끝낼게요. 한 번이면 돼요.","서두르는 사람은 발이 젖어요.","칼은 조용할수록 좋아요."],crow:["…조용한 게 좋아.","이 칼은 빌린 거야. 돌려줄 사람을 찾고 있어.","신재윤. 은혜는 잊지 않아."],hit:["…이름은 묻지 마.","일이 생기면 불러. 금방 끝내지."],
  jiwoo:["명동 상인들이 다 웃으면서 세금 내요. 비결은 비밀!","가짜 파는 사람 또 오면 제가 바로 알아봐요."],dohyun:["장부 정리 끝났습니다. 야근 없는 회사, 최고예요.","옆 구역에서 이상한 움직임이 있어요. 미리 알려 드릴게요."],youngsoo:["다친 데는 없어요? 저한테는 숨기지 마요.","물소리처럼, 천천히 숨 쉬어 봐요."],
  harin:["부르면 바로 가요. 배달보다 빨라요!","엄마가 그쪽 얘기 자꾸 해요. 밥 먹으러 오래요."],minjun:["몸은 다 풀렸어요. 언제든지요!","아이들이 저보고 영웅이래요. 진짜 영웅은 따로 있는데."],yuna:["오늘 무대는 이 거리네요.","무서울 때는 무섭지 않은 사람을 연기해요. 그럼 진짜가 돼요."]};
-function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:tmName(e._mm),sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{closePanel();const M=opOf(e._mm);if(M)opRecall(M);}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm])},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{closePanel();crewOrder(e._mm,!e._mm.f);}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)},{t:"🔄 다른 용병과 교체",fn:()=>openSwap(e._mm.z,e._mm)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
+function manTalk(e){if(isCrew(e)&&e._mm){const D=TM[e._mm.k],go=()=>storyDlg({sprite:e.sprite,name:tmName(e._mm),sub:(D.b?"💛 인연 팀원 · ":D.q?"📜 퀘스트 팀원 · ":(D.gr?D.gr+" · ":"")+(e._mm.u?"다시 살아나는 팀원 · ":"죽으면 끝나는 팀원 · "))+D.d,lines:[pick(TM_SAY[e._mm.k])],btns:[{t:"💬 이야기하기",fn:()=>go()},...(e._mm.j?[{t:"↩ 작전 그만하고 돌아오기",fn:()=>{const M=opOf(e._mm);if(M)opRecall(M);go();}}]:[{t:"🎯 목표 제거 보내기",fn:()=>openOps([e._mm],()=>openMerc())},{t:e._mm.f?e._mm.z<0?"✋ 기다리게 하기":"🧭 순찰 보내기":"🚶 따라다니게 하기",fn:()=>{crewOrder(e._mm,!e._mm.f);go();}},{t:"👥 팀 관리",fn:()=>openTeam(e._mm.z)},{t:"🔄 다른 용병과 교체",fn:()=>openSwap(e._mm.z,e._mm)}]),{t:"🕊 내보내기",fn:()=>crewAsk(e._mm,closePanel)},{t:"대화 끝내기",fn:closePanel}]});go();return;}
  storyDlg({sprite:e.sprite,name:e.title,sub:(isCrew(e)?"나와 함께하는":TF[e._tf].n)+" 팀원 · 전투등급 2/7",lines:[pick({my:["오늘 구역은 조용합니다. 걱정 마세요.","월급 받은 만큼은 지킵니다!","수상한 사람이 보이면 바로 막겠습니다."],hg:["얼마 전에 팀에 들어왔습니다. 아직 배우는 중이에요.","이 구역은 저희가 맡고 있습니다. 불편한 일 있으면 말씀하세요."],mayor:["시장님이 일자리를 주셨어요. 이 거리만 지키면 됩니다.","세금은 제때 내셨죠? 그냥 여쭤 보는 겁니다."],ic:["형님이 밥은 꼭 챙겨 주셔. 그래서 들어왔어.","여기 우리 구역인 거 알지? 조용히 지나가."]}[e._tf])],btns:[{t:"대화 끝내기",fn:closePanel}]});}
 /* ===== 작전: 팀원에게 목표 제거를 맡긴다 =====
    결과를 바로 정하지 않는다. 팀원이 실제로 지도를 걸어가 살피고, 생각하고, 몰래 다가가 싸운다.
@@ -10979,16 +10970,16 @@ function opHud(){if(!ops.length)return"";return ops.map(M=>"<br>🎯 <b>"+tmName
 function drawOps(){for(const M of ops){const T=M.lt;if(T&&!T.dead&&M.st!=="ret"&&inView(T.x,T.y,80)){const x=snapB(T.x),y=snapB(T.y-(T.rival?168:136)+Math.sin(timeNow*4)*3);px(ctx,x-9,y,18,4,"#1a1424");px(ctx,x-7,y+2,14,4,"#ff3b4e");px(ctx,x-5,y+6,10,3,"#ff3b4e");px(ctx,x-2,y+9,5,3,"#ff3b4e");
   if(M.st==="close"&&M.al>.02){px(ctx,x-22,y-12,44,8,"#1a1424");px(ctx,x-20,y-10,Math.round(40*M.al),4,M.al>.5?"#ff6b7f":"#ffd60a");}}}}
 const opFaceHtml=(I,h)=>I.img?'<div style="flex:none;width:'+Math.round(h*75/84)+'px;height:'+h+'px;background:url('+npcArt(I.img)+') 66.666% 0/1300% 100% no-repeat;image-rendering:pixelated"></div>':'<div style="flex:none;box-sizing:border-box;width:'+Math.round(h*75/84)+'px;height:'+h+'px;display:flex;align-items:center;justify-content:center;background:#100a09;border:2px solid #6b4a2f;color:#e2bd78;font-weight:bold;font-size:'+Math.round(h*(I.ic?.42:.27))+'px">'+(I.ic||"???")+'</div>';
-function openOps(pre){ /* pre: 미리 고른 팀원 */
+function openOps(pre,bk){ /* pre: 미리 고른 팀원, bk: 보낸 뒤 돌아갈 창 */
  const T=$("uiCard"),X='<button class="panelX" id="uiClose" aria-label="닫기">✕</button>',free=crewFree(),row='style="text-align:left;padding:9px 11px;margin-bottom:6px"',sb='style="margin:0;padding:9px 2px;text-align:center;white-space:nowrap"';
  const live=ops.map((M,i)=>'<div class="dcell got" '+row+'><b>🎯 '+escHtml(M.n)+'</b> <span style="color:#7dd3fc">'+OP_ST[M.st]+'</span>'+(M.st==="close"?'<br><small>들킬 위험 <b style="color:'+(M.al>.5?"#ff6b7f":"#ffd60a")+'">'+Math.round(M.al*100)+'%</b></small>':"")+'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">'+M.m.map(m=>{const e=msCrew(M).find(e=>e._mm===m),p=e?Math.max(0,Math.round(e.hp/e.maxhp*100)):100;return'<span style="text-align:center;font-size:12px">'+tmFace(m.k,46)+'<b style="color:'+(p<35?"#ff6b7f":p<70?"#ffd60a":"#4ade80")+'">'+p+'%</b></span>';}).join("")+'</div><div class="sk" style="margin:0 0 6px">'+(M.log.length?M.log.slice(0,4).map((l,i)=>'<span style="opacity:'+(1-i*.2)+'">💭 '+escHtml(l)+'</span>').join("<br>"):"…")+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="dBtn" data-og="'+i+'" '+sb+'>🧭 따라가 보기</button><button class="dBtn" data-or="'+i+'"'+(M.st==="ret"?" disabled":"")+' '+sb+'>↩ 돌아오게 하기</button></div></div>').join("");
  openPanel(X+'<h2>🎯 목표 제거</h2>'+(live?'<div id="opLive">'+live+'</div>':'<div class="sk">목표를 고르면 팀원이 직접 찾아간다. 길을 찾고, 숨어서 살피고, 틈을 노려 기습한다. 위험하면 스스로 물러났다가 다시 노린다.</div>')+
   (ops.length>=OPS_MAX?'<div class="sk">한꺼번에 세 곳까지 보낼 수 있다</div>':!free.length?'<div class="sk"><b style="color:#ff8fa3">보낼 수 있는 팀원이 없다</b><br>메뉴 <b>세력</b>에서 팀원을 고용하자</div>':'<div class="gradeTitle" style="color:#e2bd78">누구를 처리할까?</div>'+opList().filter(g=>g[1].length).map((g,a)=>'<div class="sk" style="margin:10px 0 5px;color:#ffe9a8"><b>'+g[0]+'</b></div>'+g[1].map(q=>{const I=opInfo(q),no=opNo(q);return'<button class="dBtn" data-ot="'+opKey(q)+'"'+(no?" disabled":"")+' style="display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;margin:0 0 6px;width:100%">'+opFaceHtml(I,50)+'<span style="flex:1;line-height:1.35"><b>'+escHtml(I.n)+'</b><br><small>'+(no||"📍 "+I.at+(I.lv?" · Lv."+I.lv:I.tier?" · 전투등급 "+I.tier+"단계":""))+'</small></span></button>';}).join("")).join("")));
  $("uiClose").onclick=closePanel;const all=opList().flatMap(g=>g[1]);
- T.querySelectorAll("[data-ot]").forEach(b=>b.onclick=()=>{const q=all.find(q=>opKey(q)===b.dataset.ot);if(q)openOpPick(q,pre);});
- T.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>{const M=ops[+b.dataset.or];if(M)opRecall(M);openOps(pre);});
+ T.querySelectorAll("[data-ot]").forEach(b=>b.onclick=()=>{const q=all.find(q=>opKey(q)===b.dataset.ot);if(q)openOpPick(q,pre,bk);});
+ T.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>{const M=ops[+b.dataset.or];if(M)opRecall(M);openOps(pre,bk);});
  T.querySelectorAll("[data-og]").forEach(b=>b.onclick=()=>{const M=ops[+b.dataset.og],e=M&&msLead(M);if(!e)return;if(player.inCar){toast("🚗 타고 있는 차에서 먼저 내려라",3000);return;}closePanel();startAutoNav({x:e.x,y:e.y+44,label:"작전 중인 팀원"});});}
-function openOpPick(Q,pre){ /* 혼자 보낼지, 여럿을 묶어 보낼지 */
+function openOpPick(Q,pre,bk){ /* 혼자 보낼지, 여럿을 묶어 보낼지 */
  const free=crewFree();let sel=(pre||[]).filter(m=>free.includes(m)),force=false;if(!sel.length)sel=free.slice().sort((a,b)=>TM[b.k].w-TM[a.k].w).slice(0,1);const I=opInfo(Q),T=$("uiCard");
  const draw=()=>{const od=opOdds(sel,Q),o=oddsTxt(od),es=(OP_ESC[Q.id]||[]).filter(id=>gangOut(id)||guardOut(id)||gangFree(id)).length,t=T.scrollTop;
   openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎯 누구를 보낼까?</h2><div class="dcell got" style="display:flex;align-items:center;gap:10px;text-align:left;padding:9px 11px;margin-bottom:8px">'+opFaceHtml(I,58)+'<span style="line-height:1.4"><b>'+escHtml(I.n)+'</b><br><small>📍 '+I.at+(es?"<br>곁에 부하 "+es+"명이 있을 수 있다":"")+'</small></span></div>'+
@@ -10996,10 +10987,10 @@ function openOpPick(Q,pre){ /* 혼자 보낼지, 여럿을 묶어 보낼지 */
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 9px">'+[["🤫 몰래","들키지 않게. 위험하면 물러난다"],["⚔ 정면으로","바로 친다. 웬만해선 안 물러난다"]].map((q,i)=>'<button class="dBtn'+((force?1:0)===i?" gold":"")+'" data-fc="'+i+'" style="margin:0;padding:8px 6px;text-align:center;line-height:1.35">'+q[0]+'<br><small>'+q[1]+'</small></button>').join("")+'</div>'+
    '<button class="dBtn gold" id="opGo"'+(sel.length?"":" disabled")+' style="text-align:center">🎯 '+(sel.length>1?sel.length+"명을 묶어 보내기":"혼자 보내기")+'</button><div class="gradeTitle" style="color:#e2bd78">팀원 고르기</div>'+
    free.map((m,i)=>{const D=TM[m.k],on=sel.includes(m);return'<button class="dBtn'+(on?" gold":"")+'" data-pk="'+i+'" style="display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;margin:0 0 6px;width:100%">'+tmFace(m.k,48)+'<span style="flex:1;line-height:1.35"><b>'+tmName(m)+'</b>'+(D.gr?" · "+D.gr:"")+'<br><small>'+(m.z>=0?GANG_ZONES[m.z][0]:"구역 없음")+(m.f?" · 따라다니는 중":"")+' · '+(tmBack(m)?"다시 살아남":"죽으면 끝")+'</small></span><b style="font-size:20px">'+(on?"✔":"")+'</b></button>';}).join("")+'<button class="dBtn" id="opBk">← 목표 다시 고르기</button>');T.scrollTop=t;
-  $("uiClose").onclick=closePanel;$("opBk").onclick=()=>openOps(pre);
+  $("uiClose").onclick=closePanel;$("opBk").onclick=()=>openOps(pre,bk);
   T.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{force=b.dataset.fc==="1";draw();});
   T.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{const m=free[+b.dataset.pk],i=sel.indexOf(m);if(i>=0)sel.splice(i,1);else if(sel.length<MS_MAX)sel.push(m);else toast("한 번에 "+MS_MAX+"명까지 보낼 수 있다",2200);draw();});
-  $("opGo").onclick=()=>{const L=sel.filter(m=>crewFree().includes(m)),no=opNo(Q);if(no){toast(no,2600);openOps();return;}if(opSend(Q,L,force))closePanel();};};draw();T.scrollTop=0;}
+  $("opGo").onclick=()=>{const L=sel.filter(m=>crewFree().includes(m)),no=opNo(Q);if(no){toast(no,2600);openOps(pre,bk);return;}if(opSend(Q,L,force))(bk||openOps)();};};draw();T.scrollTop=0;}
 function opsSave(){return ops.filter(M=>M.T.t!=="near"&&M.st!=="ret").map(M=>({t:M.T.t,id:M.T.id,f:M.force?1:0,w:M.m.map(m=>hgOf().team.indexOf(m)),n:M.tries,g:M.m.some(m=>m.f0)?1:0}));}
 function opsLoad(L){ /* 다시 들어오면 맡은 구역에서 다시 떠난다 */
  ops=[];msQ=null;if(!Array.isArray(L))return;const tm=hgOf().team;for(const o of L.slice(0,OPS_MAX)){if(!o||!Array.isArray(o.w))continue;const T={t:o.t==="rival"?"rival":"gang",id:o.id};if(T.t==="rival"?!(T.id==="mayor"||RIVAL_DEFS[T.id]):!(OP_ESC[T.id]&&(GANG[T.id]||GUARDS[T.id])))continue;const m=[...new Set(o.w)].map(i=>tm[i]).filter(m=>m&&!(m.r>0)&&!m.j).slice(0,MS_MAX);if(!m.length)continue;
@@ -11213,8 +11204,8 @@ const mxPut=(m,i)=>{const a=mxAt(m),no=m.r>0,bs=";margin:0;padding:8px 2px;text-
   (m.j?'<button class="dBtn gold" data-od="ret,'+i+'" style="grid-column:span 2'+bs+'">↩ 돌아오기</button>':'<button class="dBtn'+(m.f?"":" gold")+'" data-od="fol,'+i+'"'+(no?" disabled":"")+' style="'+bs.slice(1)+'">'+(m.f?m.z>=0?"🧭 순찰":"✋ 기다리기":"🚶 따라오기")+'</button><button class="dBtn" data-od="hit,'+i+'"'+(no?" disabled":"")+' style="'+bs.slice(1)+'">🎯 목표 제거</button>')+
   '<button class="dBtn" data-od="one,'+i+'" style="'+bs.slice(1)+'">⋯ 더 보기</button></div></div></div>';};
 function mxDo(v){const[k,i]=v.split(","),m=hgOf().team[+i];if(!m)return;const t=$("uiCard").scrollTop;
- if(k==="hit"){openOps([m]);return;}if(k==="one"){openMercOne(m.k);return;}
- if(k==="ret"){const M=opOf(m);if(M)opRecall(M);closePanel();return;}
+ if(k==="hit"){mxTop=t;openOps([m],openMerc);return;}if(k==="one"){openMercOne(m.k);return;}
+ if(k==="ret"){const M=opOf(m);if(M)opRecall(M);mxTop=t;openMerc();return;}
  crewOrder(m,!m.f);mxTop=t;openMerc();}
 const mxOf=k=>crewAll().filter(m=>m.k===k),mxMet=k=>{const t=tqOf(k);return!TM[k].nm||t.s>0||!!t.r||!!tmOwn(k)||!!(side&&side.tq===k)||nameKnownIds.has(k);},
  mxSide=k=>{const D=TM[k];return D.nm?"이름 있는 팀원":/^블라/.test(D.n)?"청부 암살 집단 블라인드":/^바예/.test(D.n)?"바예지드 용병단":/^수인/.test(D.n)?"수인 용병":/^가드/.test(D.n)?"가드":/^청부/.test(D.n)?"청부업자":"용병";},
@@ -11250,7 +11241,7 @@ function openMercOne(k){
  T.scrollTop=0;$("uiClose").onclick=()=>{mxTop=0;closePanel();};$("mxBk").onclick=openMerc;if($("mxTf"))$("mxTf").onclick=openTurf;
  if($("mxGo"))$("mxGo").onclick=()=>{if(tqOf(k).s>=TQ[k].length){if(!crewJoin(k))toast("팀이 가득 차서 쉬는 용병으로 들어왔다",2800);saveGame(true);re();return;}mxGoNamed(k);};
  on("fo",i=>{const m=L[+i];crewOrder(m,!m.f);re();});
- on("op",i=>{const m=L[+i],M=m.j&&opOf(m);if(M){opRecall(M);closePanel();}else openOps([m]);});on("sw",i=>openSwap(L[+i].z,L[+i],()=>openMercOne(k)));on("bye",i=>crewAsk(L[+i],()=>openMercOne(k)));
+ on("op",i=>{const m=L[+i],M=m.j&&opOf(m);if(M){opRecall(M);re();}else openOps([m],()=>openMercOne(k));});on("sw",i=>openSwap(L[+i].z,L[+i],()=>openMercOne(k)));on("bye",i=>crewAsk(L[+i],()=>openMercOne(k)));
  on("out",i=>{const m=L[+i];if(crewSwap([m],[],-1))toast("🛏 <b>"+tmName(m)+"</b>이(가) 쉰다",2400);else toast("쉬는 자리가 가득 찼다",2400);re();});
  on("in",i=>{const m=L[+i];if(h.team.length>=CREW_CAP){openSwap(-1,m,()=>openMercOne(k));return;}if(crewSwap([],[m],-1))toast("⚔ <b>"+tmName(m)+"</b> 합류 · "+(m.z>=0?GANG_ZONES[m.z][0]+" 구역":"구역을 기다린다"),2600);re();});
  on("z",v=>{const[i,z]=v.split(",");crewMove(L[+i],+z);re();});
@@ -11265,7 +11256,7 @@ function openTeam(z){
  const T=$("uiCard"),re=()=>{const t=T.scrollTop;openTeam(z);T.scrollTop=t;},at=b=>L[+b];$("uiClose").onclick=closePanel;$("tmBack").onclick=openTurf;$("tmDx").onclick=()=>openMerc();if($("tmSw"))$("tmSw").onclick=()=>openSwap(z);
  T.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{crewHire(b.dataset.hk,+b.dataset.hu,z);re();});
  T.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{const m=at(b.dataset.fo);crewOrder(m,!m.f);re();});
- T.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>openOps([at(b.dataset.op)]));
+ T.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>openOps([at(b.dataset.op)],()=>openTeam(z)));
  T.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{crewMove(at(b.dataset.mv),crewNext(z));re();});
  T.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const t=T.scrollTop;crewAsk(at(b.dataset.fr),()=>{openTeam(z);T.scrollTop=t;});});}
 function openTurf(){
@@ -11968,7 +11959,7 @@ const GD_SAY={gd1:["손전등 건전지는 매일 갈아 끼웁니다","열쇠�
 function makeBankNPCs(mk){
  const at=(x,y,o)=>{const p=bkPt(x,y);return mk(p.x,p.y,{acc:null,...o});};
  [738,915,1270].forEach(x=>{const n=at(x,284,{clerk:true,stay:true,look:0,role:"은행원",sprite:"bteller"});n.bank="teller";n.front=[x-62,262,x+62,392];});
- {const n=at(1705,424,{clerk:true,stay:true,look:0,role:"은행 지점장",sprite:"bmanager",hp:70});n.bank="boss";n.front=[1590,408,1812,500];}
+ {const n=at(1705,424,{clerk:true,stay:true,look:0,role:"은행 지점장",sprite:"bmanager"});n.bank="boss";n.front=[1590,408,1812,500];}
  [[1462,268,"gd2"],[1400,560,"gd4"],[1130,800,"gd1"],[640,520,"gd3"]].forEach(([x,y,g])=>{const n=at(x,y,{stay:true,look:0,role:"은행 보안요원",sprite:g,hostileKind:"police",hp:280+player.level*14});n.bank="guard";});
  [[190,486],[520,640],[1735,838]].forEach(q=>{if(Math.random()<.35)return;const n=at(q[0],q[1],{role:"손님",stay:true});n.face=Math.PI/2;n.sit={face:Math.PI/2};});
  [[1093,430],[413,252],[700,790]].forEach((q,i)=>{const n=at(q[0],q[1],{role:"손님"});n.wait=i<2?rand(8,20):rand(1,5);n.face=-Math.PI/2;});}
@@ -12000,7 +11991,7 @@ function camEye(k){const c=camMan(k);return c&&stealthT<=0&&!inInterior&&!inStat
 function spawnCrew(only){
  for(let i=0;i<30;i++){const a=rand(0,6.28),x=clamp(player.x+Math.cos(a)*rand(560,760),90,W-90),y=clamp(player.y+Math.sin(a)*rand(420,560),130,H-90);
   if(inView(x,y,40)&&i<24||BUILDINGS.some(b=>x>b.x-20&&x<b.x+b.w+20&&y>b.y-14&&y<b.y+b.h+20))continue;
-  (only?[only]:["reporter","cameraman"]).forEach((k,n)=>citizens.push(Object.assign(makeCitizen(),{x:x+n*40,y,sprite:k,spriteH:HUMAN_H,press:k,look:0,acc:null,umbrella:false,hp:60,_pa:rand(0,6.28)})));
+  (only?[only]:["reporter","cameraman"]).forEach((k,n)=>citizens.push(Object.assign(makeCitizen(),{x:x+n*40,y,sprite:k,spriteH:HUMAN_H,press:k,look:0,acc:null,umbrella:false,_pa:rand(0,6.28)})));
   if(!only)toast("📺 <b>방송국 취재진이 떴다!</b><br>카메라에 얼굴이 찍히면 전광판 뉴스에 나오고 기자들이 의심한다. 시야에서 벗어나라",4600);return true;}
  return false;}
 function shoot4(kind,c){ /* 찍혔다: 곧 방송(카메라맨)되거나 기사(파파라치)로 나온다 */
@@ -12042,7 +12033,7 @@ function tickCrew(dt){
 function tickPress(c,dt){ /* 취재진 움직임. 홀렸거나 수하면 보통 사람처럼 움직인다 */
  if(c.charmedT>0||isThrall(c)||c.fightT>0)return false;
  const d=dist(c,player),pap=c.press==="paparazzi",cam=c.press==="cameraman";c.counterTarget=null;c.act=null;c.chatWith=null;c.panic=0;
- if(c.hp<30||(pap?story.press<8&&!(story.watch>0)&&!(c._stay>0):wanted<3)&&!(footage&&footage.c===c))c._leave=(c._leave||0)+dt;else c._leave=0;
+ if(c.hp<CIT_HP*.5||(pap?story.press<8&&!(story.watch>0)&&!(c._stay>0):wanted<3)&&!(footage&&footage.c===c))c._leave=(c._leave||0)+dt;else c._leave=0;
  if(c._leave>3||player.jailed){steer(c,c.x*2-player.x,c.y*2-player.y,150,dt);if(d>820||c._leave>25&&!inView(c.x,c.y,60)||player.jailed)c._gone=true;}
  else if(pap&&c._cel&&!c._cel.dead&&story.press<20&&!(story.watch>0)&&!wanted&&dist(c._cel,player)<1100){ /* 유명인사 옆을 맴돈다 */
    const q=c._cel,e=dist(c,q);if(e>190)steer(c,q.x,q.y,e>400?150:84,dt);
@@ -12071,22 +12062,42 @@ function spawnPolice(){
  callNamedCops();
  let chasers=police.filter(q=>!q.dead&&q.chase&&!q.soldier&&!q.boss)
    .sort((a,b)=>(a.npcId?1:0)-(b.npcId?1:0)||dist(b,player)-dist(a,player));
- while(chasers.length>want)chasers.shift().chase=false;
+ const cop1=c=>c.police&&c.chaseCar&&!c.dead&&!c.burning&&c!==player.inCar;
+ const riders=()=>cars.reduce((n,c)=>n+(c.crew?c.crew.length:0)*(cop1(c)?1:0),0);
+ while(chasers.length&&chasers.length+riders()>want)chasers.shift().chase=false;
  /* 가까운 순찰 경찰부터 투입하고, 모자랄 때만 새로 출동시킨다.
     경찰 총원(60명)이 정해져 있어 전멸하면 환생 전까지 인원이 부족하다. */
- if(chasers.length<want){
+ const seats=Math.max(0,DISPATCH_CARS[wanted]-cars.filter(cop1).length); /* 새로 올 경찰차마다 적어도 한 명은 탄다 */
+ if(chasers.length+riders()<want-seats){
    const patrol=police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!q.boss&&!(q.charmedT>0))
      .sort((a,b)=>dist(a,player)-dist(b,player));
-   while(chasers.length<want&&patrol.length&&dist(patrol[0],player)<380){
+   while(chasers.length+riders()<want-seats&&patrol.length&&dist(patrol[0],player)<380){
      const q=patrol.shift();q.chase=true;q.path=null;q.patrol=null;chasers.push(q);}
  }
- while(chasers.length<want&&
-       police.filter(q=>!q.dead&&!q.soldier).length+queuedRespawns("police")<POP_CAPS.police){
+ /* 경찰차: 경찰이 1~2명 타고 온다. 주차된 경찰차는 가만히 있다 */
+ {const pop=()=>police.filter(q=>!q.dead&&!q.soldier).length+cars.reduce((n,c)=>n+(c.crew?c.crew.length:0),0)+queuedRespawns("police"),wantCars=DISPATCH_CARS[wanted];
+  const on=cars.filter(cop1).sort((a,b)=>dist(b,player)-dist(a,player));
+  while(on.length>wantCars+1)copLeave(on.shift());
+  cars.forEach(c=>{ /* 아직 안 보이는 곳에서 오는 차에 빈자리가 있으면 같이 타고 온다 */
+   if(cop1(c)&&c.crew&&c.crew.length===1&&!c.out.length&&!c.halt&&chasers.length+riders()<want&&pop()<POP_CAPS.police&&dist(c,player)>560&&!inView(c.x,c.y,60)){const q=makePolice(c.x,c.y,false);q.chase=true;q._car=c;c.crew.push(q);}});
+  while(on.length<wantCars+1){
+   const left=want-chasers.length-riders(),n=Math.min(2,on.length<wantCars?Math.ceil(left/(wantCars-on.length)):left);
+   if(n<1||pop()>=POP_CAPS.police)break;
+   const c=makeCar(0);cars.push(c);
+   placeOnNearestLane(c,player,on.length); /* 가까운 차선 위에서 출동 */
+   c.police=true;c.color="#2a4a7a";c.chaseCar=true;c.traffic=false;c.lane=null;c._cop=true;
+   c.angle=Math.atan2(player.y-c.y,player.x-c.x);
+   c.driver=true;c.parked=false;c.base=100;c.speed=65;c.crew=[];c.out=[];c._bt=timeNow;
+   for(let i=0;i<n;i++){const q=makePolice(c.x,c.y,false);q.chase=true;q._car=c;c.crew.push(q);}
+   on.push(c);}}
+ while(chasers.length+riders()<want&&
+       police.filter(q=>!q.dead&&!q.soldier).length+cars.reduce((n,c)=>n+(c.crew?c.crew.length:0),0)+queuedRespawns("police")<POP_CAPS.police){
    const a=rand(0,6.28),d=rand(830,990); /* 멀리서 오므로 도망칠 시간이 있다 */
    const q=makePolice(clamp(player.x+Math.cos(a)*d,80,W-80),
      clamp(player.y+Math.sin(a)*d,120,H-80),false);
    q.chase=true;police.push(q);chasers.push(q);
  }
+ cars.forEach(c=>{if(cop1(c)&&c.crew)chasers.push(...c.crew);});
  chasers.forEach((q,i)=>{const sw=!q.boss&&wanted>=5&&i<wanted-3;if(sw&&q.maxhp<320)q.hp=q.maxhp=320;q.swat=sw;}); /* 경찰특공대: 5성부터 2~4명 */
  /* 군대: 4성부터만 출동. 5성부터 군 특수부대가 섞인다. 3성 이하에선 절대 안 뜬다 */
  const noArmy=story.e2==="army",wantSoldiers=noArmy?0:DISPATCH_SOLDIERS[wanted]||0,wantSF=noArmy?0:DISPATCH_ARMY_SF[wanted]||0;
@@ -12118,24 +12129,78 @@ function spawnPolice(){
    cars.push(tank);
    news("속보: 군 탱크가 도심에 출동했습니다. 시민 여러분은 대피하시기 바랍니다.");
    toast("🛡 <b>탱크 출동!</b> 차도를 피해 골목·건물 뒤로 숨어라",5200);sSiren();}
- /* 경찰차: 출동용으로 표시된 차만 쫓아온다. 주차된 경찰차는 가만히 있다 */
- const wantCars=DISPATCH_CARS[wanted];
- let dispatchCars=cars.filter(c=>c.police&&c.chaseCar&&!c.dead&&c!==player.inCar)
-   .sort((a,b)=>dist(b,player)-dist(a,player));
- while(dispatchCars.length>wantCars){
-   const c=dispatchCars.shift();c.chaseCar=false;c.driver=true;c.base=98;c.parked=false;}
- while(dispatchCars.length<wantCars){
-   const c=makeCar(0);
-   cars.push(c);
-   placeOnNearestLane(c,player,dispatchCars.length); /* 가까운 차선 위에서 출동 */
-   c.police=true;c.color="#2a4a7a";c.chaseCar=true;c.traffic=false;c.lane=null;
-   c.angle=Math.atan2(player.y-c.y,player.x-c.x);
-   c.driver=true;c.parked=false;c.base=100;c.speed=65;
-   dispatchCars.push(c);
- }
  if(wanted>=6&&!helicopter&&!heliAt)heliAt=timeNow+35; /* 헬기는 6성부터 */
  if(wanted<6){helicopter=null;heliAt=0;}
 }
+/* ===== 경찰차와 타고 있는 경찰 =====
+   c.crew 타고 있는 경찰(1~2명), c.out 내려서 쫓는 경찰, c.halt 세워 둔 상태.
+   가까워지면 내려서 뛰고, 내가 차를 타거나 멀리 달아나면 가까운 차로 돌아가 다시 탄다.
+   차가 너무 멀면 그냥 걸어서 쫓는다. 판단은 한 명씩 따로 한다 */
+const copP=()=>inInterior&&interiorReturn?interiorReturn:inStation&&surfaceReturn?surfaceReturn:player;
+function copsOut(c,say){ /* 모두 내린다 */
+ const L=c.crew||[];if(!L.length)return;
+ const sx=-Math.sin(c.angle),sy=Math.cos(c.angle);
+ L.forEach((q,i)=>{const k=i?1:-1;q.x=c.x+sx*k*46;q.y=c.y+sy*k*46+4;q.vx=q.vy=0;q._back=false;q._thinkT=timeNow+rand(1,1.8);q._car=c;q.path=null;q.patrol=null;q.searchPt=null;q.face=Math.atan2(player.y-q.y,player.x-q.x);
+  q.attackT=Math.max(q.attackT||0,.5);if(!police.includes(q))police.push(q);collide(q,14);});
+ c.out=(c.out||[]).concat(L);c.crew=[];c.driver=false;
+ if(say)floater(L[0].x,L[0].y-92,say,"#bfe0ff");}
+function copLeave(c){ /* 추격이 끝났다: 내린 경찰이 돌아오면 떠난다 */
+ c.chaseCar=false;c.base=98;c._haltT=timeNow;if((c.out||[]).length)c.halt=true;
+ if(!c.halt){c.driver=true;c.parked=false;}}
+function copGo(c){c._bd=1e9;c._bdT=timeNow;c.halt=false;c.parked=false;c.driver=true;c._path=null;c._pathI=0;c._bt=timeNow;c.braking=false;}
+/* 서 있거나 막 세우는 경찰차. true면 이번에는 달리지 않는다 */
+function copCarTick(c,dt){
+ if(!c.crew)return false;
+ c.out=c.out.filter(q=>!q.dead&&q._car===c&&!isThrall(q)&&!(q.charmedT>0));
+ if(!c.crew.length&&!c.out.length){ /* 탈 사람이 없다: 버려진 경찰차 */
+  c.chaseCar=false;c.halt=true;c.parked=true;c.driver=false;c.speed=0;c.braking=false;return true;}
+ const P=copP();
+ if(c.halt){
+  c.speed=Math.max(0,c.speed-420*dt);c.braking=c.speed>0;
+  if(c.speed>0&&roadFit(c.x+Math.cos(c.angle)*c.speed*dt,c.y+Math.sin(c.angle)*c.speed*dt,8)){c.x+=Math.cos(c.angle)*c.speed*dt;c.y+=Math.sin(c.angle)*c.speed*dt;}
+  if(c.speed<18&&c.crew.length&&c._exit){c._exit=false;c.speed=0;copsOut(c,pick(["거기 서!","경찰이다! 멈춰!","내려서 잡아!"]));}
+  if(c.speed<=0)c.parked=!c.crew.length;
+  if(!c.chaseCar)c.out.forEach(q=>{q._back=true;});
+  const wait=c.out.some(q=>q._back);
+  if(!c._exit&&c.crew.length&&(!wait||timeNow-(c._inT||0)>5)){c.out.filter(q=>q._back).forEach(q=>{q._car=null;q._back=false;});copGo(c);return false;}
+  if(!c.chaseCar&&timeNow-(c._haltT||0)>20)c.out.forEach(q=>{q._car=null;q._back=false;});
+  return true;}
+ if(!c.chaseCar||wanted<=0||player.jailed||timeNow-(c._bt||0)<1.6)return false;
+ /* 내릴 때: 눈앞까지 왔거나, 더 갈 찻길이 없거나, 마지막으로 본 곳에 닿았을 때 */
+ const see=policeAlert&&stealthT<=0,T=see?P:(lastKnown||P),d=Math.hypot(T.x-c.x,T.y-c.y),pc=player.inCar;
+ if(d<(c._bd||1e9)-20){c._bd=d;c._bdT=timeNow;} /* 길이 막혀 9초 넘게 못 다가오면 안 보이는 데서 다른 길로 온다 */
+ if(timeNow-(c._bdT||timeNow)>9&&!inView(c.x,c.y,160)&&d>600){c._bd=1e9;c._bdT=timeNow;placeOnNearestLane(c,T,irand(0,2));c.traffic=false;c.lane=null;c.police=true;c.crew=c._crewKeep;c._crewKeep=null;c.chaseCar=true;return false;}
+ c._slowT=pc&&Math.hypot(pc.vx||0,pc.vy||0)<45&&d<230?(c._slowT||0)+dt:0;
+ const road=nearestRoadPoint(T.x,T.y),end=Math.hypot(road.x-c.x,road.y-c.y)<90;
+ if(see?pc?c._slowT>1.4:d<240||end&&d<560:(!pc||unseenT>3)&&(end||d<150)){c.halt=true;c._exit=true;c._path=null;return true;}
+ return false;}
+/* 내린 경찰: 다시 탈지, 그냥 뛸지 스스로 정한다. true면 차로 돌아가는 중 */
+function copBack(q,dt){
+ const c=q._car;if(!c)return false;
+ if(c.dead||c.burning||c.chaseCar&&!q.chase||c===player.inCar||!cars.includes(c)||c.out.indexOf(q)<0){q._car=null;q._back=false;return false;}
+ const dc=Math.hypot(c.x-q.x,c.y-q.y);
+ if(dc>760){q._car=null;q._back=false;return false;}
+ if(c.chaseCar&&timeNow>(q._thinkT||0)){q._thinkT=timeNow+rand(.5,1.1);
+  const P=copP(),see=policeAlert&&stealthT<=0,T=see?P:(lastKnown||P),d=Math.hypot(T.x-q.x,T.y-q.y),pc=player.inCar,mv=pc&&Math.hypot(pc.vx||0,pc.vy||0)>70;
+  const was=q._back;
+  if(q._back)q._back=!!(mv||d>170);
+  else q._back=!!(mv&&d>130&&dc<560||d>(see?290:220)&&dc<d+160);
+  if(q._back&&!was)floater(q.x,q.y-92,pick(["차로 쫓는다!","타! 빨리!","놓치지 마!"]),"#bfe0ff");}
+ if(!q._back)return false;
+ if(dc<56&&c.halt){police=police.filter(o=>o!==q);c.out=c.out.filter(o=>o!==q);q._back=false;q.vx=q.vy=0;q.chase=true;c.crew.push(q);c._inT=timeNow;return true;}
+ q.path=null;steer(q,c.x,c.y,150*(timeSlowT>0?.45:1),dt);
+ const k=q.slowT>0?.45:1;q.x+=q.vx*dt*k;q.y+=q.vy*dt*k;q.walk+=dt*Math.hypot(q.vx,q.vy)*k*WALK_RATE;if(dc>78)collide(q,14);return true;}
+/* 앞유리 안에 보이는 경찰 */
+function drawCopCrew(c){
+ const n=c.crew?c.crew.length:0;if(!n||c.dead)return;
+ const pd=pngDir(c.angle),d=pd.dir,u=CAR_CELL*(c._fitScale||1),F={U:[0,-11.5],D:[0,5],L:[-10.5,0],R:[7.5,0]}[d];
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(pd.diff);
+ const b=(x,y,w,h,k)=>{ctx.fillStyle=k;ctx.fillRect((F[0]+x)*u,(F[1]+y)*u,w*u,h*u);};
+ for(let i=0;i<n;i++){const k=(i?1:-1)*4.5;
+  if(d==="D"){const x=-k-2.5;b(x,-3,5,3,"#2d56a3");b(x+2,-2,1,1,"#ffd76a");b(x,0,5,1,"#101a30");b(x+.5,1,4,2,"#ffd9b3");}
+  else if(d==="U"){const x=k-2.5;b(x,-2,5,3,"#2d56a3");b(x,-3,5,1,"#101a30");b(x+.5,1,4,2,"#20180f");}
+  else{const m=d==="R"?1:-1,y=k*m-2.5,X=(a,w)=>m>0?a:-a-w;b(X(-3,3),y,3,5,"#2d56a3");b(X(-2,1),y+2,1,1,"#ffd76a");b(X(0,1),y,1,5,"#101a30");b(X(1,2),y+.5,2,4,"#ffd9b3");}}
+ ctx.restore();}
 function lineOfSight(x1,y1,x2,y2){
  const bx0=Math.min(x1,x2)-4,bx1=Math.max(x1,x2)+4,by0=Math.min(y1,y2)-4,by1=Math.max(y1,y2)+4;
  const near=BUILDINGS.filter(b=>b.x<bx1&&b.x+b.w>bx0&&b.y<by1&&b.y+b.h>by0);
@@ -12401,14 +12466,9 @@ function playerHidden(){
 function updateWanted(dt){
  if(wanted<=0){ /* 별이 없으면 신고 기록이 서서히 사라진다 */
    if(crimePoints>0)crimePoints=Math.max(0,crimePoints-dt*0.25);
-   starPoints=Math.max(0,starPoints-dt*0.25);
+   if(starPoints>0&&timeNow-lastCrimeT>10){const q=Math.ceil(starPoints);starPoints=Math.max(0,starPoints-dt*0.12);if(Math.ceil(starPoints)!==q)updateHUD();}
    if(lastKnown||policeAlert){lastKnown=null;policeAlert=false;inZoneNow=false;_wasInZone=false;}
    return;}
- /* 쿨다운 중에 쌓인 범죄는 버려지지 않는다 — 간격이 지나면
-    추가 신고가 몰린 것으로 다음 별이 붙는다 (공원 난동이 1성에 안 묶인다) */
- if(wanted<7&&starPoints>=STAR_UP_POINTS[wanted+1]&&
-    timeNow>=starCooldownUntil&&timeNow-lastCrimeT<30)
-   raiseStar("추가 신고 접수");
  if(player.jailed)return;
  if(timeNow-(updateWanted._t||0)>0.15){updateWanted._t=timeNow;
    /* 순찰 경찰이 수배자를 보면 바로 추격조에 합류한다 (인원 상한은 그대로) */
@@ -12420,7 +12480,7 @@ function updateWanted(dt){
    const seen=stealthT<=0&&!inStation&&!inInterior&&(
      police.some(q=>!q.dead&&q.chase
        &&dist(q,player)<390*detectRangeMul()&&lineOfSight(q.x,q.y,player.x,player.y))||
-     cars.some(c=>c.police&&c.chaseCar&&!c.dead&&dist(c,player)<470*detectRangeMul()
+     cars.some(c=>c.police&&c.chaseCar&&!c.dead&&c.crew&&c.crew.length&&dist(c,player)<470*detectRangeMul()
        &&lineOfSight(c.x,c.y,player.x,player.y))||heliSeen);
    updateDetection(seen);
    if(seen){ /* 경찰이 지금 보고 있다 — 마지막 목격 지점이 따라 움직인다 */
@@ -12436,6 +12496,8 @@ function updateWanted(dt){
    }
    _wasInZone=zone;inZoneNow=zone;
    /* 큰 사건에서만 쓰러진 추격조를 천천히 보충한다 */
+   if(policeAlert&&timeNow-(updateWanted._far||0)>5){updateWanted._far=timeNow; /* 멀리 뒤처진 경찰 대신 다른 경찰차가 온다 */
+     const L=police.filter(q=>!q.dead&&q.chase&&!q.boss&&!q.soldier&&!q._car&&dist(q,player)>1400);if(L.length){L.forEach(q=>q.chase=false);spawnPolice();}}
    if(wanted>=3&&timeNow-(updateWanted._re||0)>12){updateWanted._re=timeNow;spawnPolice();}
    if(timeNow-(updateWanted._hud||0)>0.5){updateWanted._hud=timeNow;updateHUD();}
  }
@@ -12452,15 +12514,14 @@ function updateWanted(dt){
     집 방어를 넘은 별은 내려가기 전에 강제 진입이 먼저 온다. */
  unseenT+=dt*((inInterior&&inInterior.kind==="home"&&homeDoor.arrived&&homeDoor.phase!=="open")?(wanted<5&&homeBreach()?0.15:0.45)
    :(inInterior&&inInterior.kind==="home"&&!homeEntrySeen)?1.35:(inInterior||inStation)?0.75:1);
- starPoints=Math.max(0,starPoints-dt*0.3); /* 구역 밖에서 숨어 있을 때만 쌓인 범죄도 식는다 */
+ starPoints=Math.max(0,starPoints-dt*0.12); /* 구역 밖에서 숨어 있을 때만 쌓인 범죄도 식는다 */
  const hidden=playerHidden();
  const need=[0,12,16,21,27,36,46,58][wanted]/(hidden?1.7:1); /* 별 하나 식는 시간(초) — 6·7성도 풀린다 */
  if(unseenT>=need){
    unseenT=0;
    wanted=Math.max(0,wanted-1);
    crimePoints=wanted<=0?0:Math.min(crimePoints,wanted*8);
-   starPoints=wanted>0?STAR_UP_POINTS[wanted+1]*0.35:0;
-   starCooldownUntil=timeNow+6; /* 내려간 별도 다시 저지르면 금방 붙는다 */
+   starPoints=0;
    if(wanted<=0){crimePoints=0;standDownAll();
      toast("✅ <b>수배가 풀렸다!</b> 경찰이 추격을 멈추고 돌아간다",4200);
      news("속보: 경찰이 용의자를 놓쳐 추격을 중단했습니다.");
@@ -12760,7 +12821,7 @@ function onAccident(x,y,kind){
  accidentT=timeNow;
  let watchers=0,injured=null;
  citizens.forEach(c=>{if(c.dead)return;const d=Math.hypot(c.x-x,c.y-y);
-   if(c.hp<26&&d<220)injured=c;
+   if(c.hp<(c.maxhp||CIT_HP)*.65&&d<220)injured=c;
    if(d<330&&!c.npcId&&watchers<7){watchers++;
      if(kind==="boom"&&d<190){c.panic=Math.max(c.panic,3.5);}
      else{c.act={type:"watch",phase:"do",t:rand(5,9)};c.watchX=x;c.watchY=y;c.chatWith=null;
@@ -12808,6 +12869,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
  if(byPlayer&&isThrall(e))return; /* 내 공격·스킬은 수하를 다치게 하지 않는다 */
  if(isThrall(src))dmg*=2;
  if(byPlayer&&wrathT>0)dmg*=1.6;
+ if(kind==="citizen"&&byPlayer&&dmg>0)dmg=citHurt(dmg);
  if(e._asleep){e._asleep=false;e.stunT=0;} /* 재운 대상은 맞으면 깬다 */
  if(e.shieldHp>0&&dmg>0){const absorbed=Math.min(e.shieldHp,dmg);e.shieldHp-=absorbed;dmg-=absorbed;
    burst(e.x,e.y-34,"#7dd3fc",10,170);
@@ -12923,7 +12985,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
    floater(e.x,e.y-104,"✨ 빙의가 풀렸다! 악마가 빠져나간다","#f0abfc");
    if(e.host==="human"){
      const c=makeCitizen();c.x=e.x;c.y=e.y;c.sprite=e.sprite;c.look=e.look;
-     c.acc=e.acc;c.accCol=e.accCol;c.hp=40;c.panic=2.5;c.needPath=true;
+     c.acc=e.acc;c.accCol=e.accCol;c.panic=2.5;c.needPath=true;
      c.zone={x0:Math.max(70,e.x-320),x1:Math.min(W-70,e.x+320),
              y0:Math.max(120,e.y-260),y1:Math.min(H-70,e.y+260)};
      citizens.push(c);
@@ -12998,6 +13060,7 @@ function damageInteriorNPC(n,dmg,ang,byPlayer){
  if((GANG[n.npcId]||n.npcId==="hg-sera")&&inInterior){gangIndoorHit(n,ang);return;}
  if(byPlayer===undefined)byPlayer=true;
  if(byPlayer&&wrathT>0)dmg*=1.6;
+ if(byPlayer&&!n.hostileKind&&dmg>0)dmg=citHurt(dmg);
  if(n._asleep){n._asleep=false;n.stunT=0;}
  if(byPlayer&&(flameK||wrathT>0&&!angelAtk))setFlame(n,flameK||"satan",0);
  n.hp-=dmg;n.hurtT=0.3;n.vx=(n.vx||0)+Math.cos(ang)*120;n.vy=(n.vy||0)+Math.sin(ang)*120;
@@ -13548,7 +13611,7 @@ const EP_PL={"gh":["광화문",[[1560,1400],[1440,1120],[1320,1600],[1160,1320],
 const EP_RAW=`50|gh|부러진 약속|퇴역 군인|노병태|71|cit4|낡은 훈장|전우와 광장에서 만나기로 했는데 사흘째 안 와.|그 친구는 약속을 어긴 적이 없어. 비가 와도, 다리를 다쳐도 왔지.|마지막으로 시청 사람과 이름 이야기를 했다더군. 찾아봐 주게.|벤치 밑에 떨어진 훈장. 뒤에 <b>“약속은 목숨”</b>이라고 새겨져 있다|돌바닥에 말발굽 자국. 광장에 말은 없는데|찢어진 종이. <b>“기사는 이름으로 맹세한다”</b>|친구는 이름을 걸고 맹세했다가 명부에 묶였다.|그 친구, 나 대신 맹세한 거였어. 내 이름을 지키려고…|바보 같은 놈. 이번엔 내가 지킬 차례야.|“노병의 친구는 무엇을 걸고 맹세했느냐?”|이름|돈|훈장|“맹세를 깨려거든 나를 먼저 넘어라.”|친구가 광장으로 걸어왔다. 두 사람은 아무 말 없이 경례했다.|종이가 손안에서 타올랐다. 멀리서 노병이 빈 벤치를 바라본다.
 5|jr|기침하는 골목|약국 직원|문하늘|27|cit0|파란 약병|종로 골목 사람들이 모두 같은 기침을 해요. 약이 하나도 안 들어요.|이상한 건요, 기침하는 사람은 자기 이름을 자꾸 틀리게 말해요.|병이 아니라 다른 무언가 같아요.|약국 봉투에 이름 칸만 검게 지워져 있다|골목 물웅덩이가 <b>거꾸로</b> 흐른다|벽에 적힌 글. <b>“병을 주는 자가 약도 판다”</b>|약을 파는 자와 병을 퍼뜨린 자가 같다.|파란 약병을 산 사람만 기침이 멎었어요. 그런데 그 사람들, 이름을 팔았대요.|저도… 한 병 살 뻔했어요.|“이 골목의 병은 어디서 왔느냐?”|약을 파는 자에게서|물웅덩이에서|종로의 바람에서|“병도 약도 내 것이다. 너는 무엇을 사겠느냐?”|골목에서 기침 소리가 멎었다. 하늘이 약국 불을 환하게 켰다.|병은 네 안에서 힘이 되었다. 골목의 기침은 조금 더 이어진다.
 10|ns|남산의 약초꾼|약초꾼|구만석|66|cit4|마른 약초 꾸러미|평생 남산 풀만 보고 살았는데, 요즘 풀이 하나도 안 자라.|밤이면 바퀴처럼 구르는 그림자가 풀을 밟고 지나가.|내 손녀가 그걸 따라갔다가 말을 잃었어.|둥글게 눌린 풀. 다리 다섯 개가 빙 돌아간 자국|돌 위에 말린 약초. 손녀의 머리끈으로 묶여 있다|나무에 새긴 글. <b>“말을 준 만큼 낫게 하리라”</b>|손녀는 할아버지의 병을 고치려고 목소리를 내주었다.|내 무릎이 갑자기 나았거든. 그게 그 아이 목소리 값이었다니.|무릎 따위 다시 아파도 돼. 목소리를 돌려받아야겠어.|“아이는 왜 목소리를 내놓았느냐?”|할아버지를 낫게 하려고|노래가 싫어서|길을 잃어서|“치료에는 늘 값이 있다. 이번엔 네가 치러라.”|“할아버지!” 산 아래에서 맑은 목소리가 들렸다.|풀은 다시 자랐지만 산은 조용하다. 네 손끝에 푸른 힘이 돈다.
-25|dd|발자국 없는 살인|야간 경비원|배규호|45|cit1|부서진 손전등|동대문 상가에서 밤마다 누가 죽는 꿈을 꿔. 그런데 아침이면 진짜야.|바닥엔 발자국이 없어. 개 발자국 하나뿐이지.|나만 꿈에서 범인을 봤어. 얼굴이… 내 얼굴이었어.|상가 유리에 개 발톱 자국|경비 일지. 규호의 글씨로 <b>내일 날짜</b>의 사건이 적혀 있다|손전등에 핏자국 대신 검은 잉크|규호는 범인이 아니다. 누군가 규호의 이름으로 일지를 쓴다.|내가 한 게 아니라는 거지? 정말이지?|이 일지, 매일 밤 저절로 채워져. 오늘 칸에는 네 얼굴이 그려져 있어.|“살인자는 누구의 얼굴을 빌렸느냐?”|경비원의 얼굴|개의 얼굴|시장의 얼굴|“보이지 않는 칼은 피할 수 없지.”|규호는 처음으로 꿈 없이 잠들었다. 일지는 하얀 종이가 되었다.|일지는 네 것이 되었다. 규호는 사직서를 내고 도시를 떠났다.
+25|dd|발자국 없는 살인|야간 경비원|배규호|45|bguard|부서진 손전등|동대문 상가에서 밤마다 누가 죽는 꿈을 꿔. 그런데 아침이면 진짜야.|바닥엔 발자국이 없어. 개 발자국 하나뿐이지.|나만 꿈에서 범인을 봤어. 얼굴이… 내 얼굴이었어.|상가 유리에 개 발톱 자국|경비 일지. 규호의 글씨로 <b>내일 날짜</b>의 사건이 적혀 있다|손전등에 핏자국 대신 검은 잉크|규호는 범인이 아니다. 누군가 규호의 이름으로 일지를 쓴다.|내가 한 게 아니라는 거지? 정말이지?|이 일지, 매일 밤 저절로 채워져. 오늘 칸에는 네 얼굴이 그려져 있어.|“살인자는 누구의 얼굴을 빌렸느냐?”|경비원의 얼굴|개의 얼굴|시장의 얼굴|“보이지 않는 칼은 피할 수 없지.”|규호는 처음으로 꿈 없이 잠들었다. 일지는 하얀 종이가 되었다.|일지는 네 것이 되었다. 규호는 사직서를 내고 도시를 떠났다.
 31|ws|백 살 청년|동네 이장|홍판수|68|cit4|돋보기|왕십리에 백 살 먹은 청년이 살아. 농담이 아니라네.|작년까지 허리가 굽었는데 지금은 스무 살 얼굴이야.|대신 그 집 식구들이 하루에 한 살씩 늙어 가.|사진 속 식구들. 어제 찍은 사진인데 모두 백발이다|보석 가루가 묻은 돋보기|달력에 매일 <b>이름 하나</b>가 지워져 있다|젊음은 식구들의 시간에서 빼앗은 것이다.|그 청년이 울더군. 자기는 하루만 더 걷고 싶었을 뿐이래.|식구들이 늙는 줄은 몰랐다고. 되돌려 달라고 빌었어.|“청년의 젊음은 어디서 왔느냐?”|식구들의 시간|보석 가루|왕십리 우물|“오래 사는 법을 알려 주랴? 남의 시간을 먹으면 된다.”|청년은 다시 노인이 되었다. 식구들 손을 잡고 마당을 천천히 걸었다.|남은 시간이 네 몸으로 흘러들었다. 돋보기에 금이 갔다.
 36|gc|별을 세는 아이|천문대 해설사|추예린|31|cit5|별자리 지도|과천에서 별을 세던 아이가 숫자를 멈추질 못해요. 벌써 이틀째예요.|잠도 안 자고 숫자만 세요. 지금 사십만이 넘었어요.|아이 말로는 <b>큰 부엉이</b>가 끝까지 세면 소원을 들어준대요.|별자리 지도에 없는 별이 하나 그려져 있다|커다란 깃털. 만지면 차갑고 별 냄새가 난다|아이 공책. 소원 칸에 <b>“엄마가 내 이름을 기억하게”</b>|엄마가 명부 때문에 아이 이름을 잊었다. 아이는 소원으로 되찾으려 한다.|엄마가 아이를 보고 ‘누구니’라고 했대요. 그날부터 별을 셌고요.|끝이 없는 숫자예요. 부엉이는 소원을 들어줄 생각이 없어요.|“아이의 소원은 무엇이냐?”|엄마가 이름을 기억하는 것|별을 갖는 것|부엉이를 만나는 것|“별은 끝이 없다. 그래서 약속도 영원하지.”|엄마가 달려와 아이 이름을 불렀다. 아이는 숫자를 멈추고 잠들었다.|별 하나가 떨어져 네 손에 박혔다. 아이는 아직 하늘을 본다.
 39|sd|하룻밤에 선 탑|건설 반장|염종식|52|cit1|안전모|사당에 하룻밤 새 탑이 섰어. 우리가 지은 게 아니야.|일꾼 열두 명이 사라졌고, 탑 벽돌마다 손자국이 있어.|귀를 대면 벽에서 이름 부르는 소리가 나.|벽돌 뒷면에 <b>일꾼 이름</b>이 하나씩 찍혀 있다|까마귀 깃털로 만든 붓|설계도. 마지막 칸에 <b>“벽돌 하나가 모자람”</b>|탑은 이름으로 지어졌고, 마지막 벽돌은 반장의 이름이다.|나도 어젯밤 계약서를 받았어. 일당 백만 원에 이름만 적으면 된다고.|애들은 돈이 급했거든. 내가 말렸어야 했는데.|“탑은 무엇으로 지었느냐?”|일꾼들의 이름|까마귀 깃털|훔친 벽돌|“네 생각도 벽돌로 쓰기 좋겠구나.”|탑이 모래처럼 무너지고 열두 사람이 걸어 나왔다. 반장은 국밥을 열세 그릇 시켰다.|탑은 작아져 네 손바닥 위의 돌이 되었다. 벽 속 목소리가 멎었다.
@@ -13565,14 +13628,14 @@ const EP_RAW=`50|gh|부러진 약속|퇴역 군인|노병태|71|cit4|낡은 훈�
 72|ap|도둑맞은 도둑|전직 소매치기|천기범|41|cit6|빈 지갑|나 손 씻었어. 진짜야. 그런데 아침마다 주머니에 남의 지갑이 들어 있어.|돌려주러 가면 주인이 자기 지갑이 아니래. 얼굴은 울상인데.|뱀 든 남자가 웃으면서 그랬어. 도둑은 영원히 도둑이라고.|빈 지갑 안의 가족사진. 사진 속 얼굴이 지워져 있다|벽에 그려진 <b>손과 뱀</b>|경찰서 게시판. 기범의 사진 아래 <b>죄목이 매일 늘어난다</b>|누군가 기범에게 짓지 않은 죄를 붙이고 있다.|열심히 살았어. 새벽 시장에서 짐을 날랐다고.|내가 바뀌었다는 걸 아무도 안 믿어 주니까, 나도 나를 못 믿겠더라.|“이 남자의 진짜 죄는 언제 끝났느냐?”|손을 씻은 날|잡힌 날|아직 안 끝났다|“벌은 내가 정한다. 뉘우침 따위는 재미없지.”|지갑이 모두 주인에게 돌아갔다. 기범은 새벽 시장으로 출근했다.|뱀이 네 팔을 감았다가 스며들었다. 게시판의 죄목은 조금 남았다.
 4|dj|수업 중인 유령|학원 강사|표은재|36|cit5|닳은 분필|노량진 빈 교실에서 매일 밤 수업이 열려요. 학생은 다 세상을 떠난 아이들이에요.|칠판에 출석부가 저절로 써져요.|어제는 살아 있는 우리 반 아이 이름이 올라왔어요.|책상 서랍 속 <b>풀지 못한 시험지</b>|칠판에 당나귀 발굽 자국|출석부. 맨 끝에 <b>“선생님 구함”</b>|유령들은 끝내지 못한 공부 때문에 떠나지 못한다.|이 필체, 알아요. 제가 가르치다가 사고로 떠난 아이예요.|그 아이는 마지막 시험을 못 봤어요. 제가 답안지를 받아 줄게요.|“유령들이 떠나지 못하는 까닭은?”|끝내지 못한 공부|복수심|길을 잃어서|“수업은 끝나지 않는다. 너도 자리에 앉아라.”|은재가 시험지를 걷고 말했다. 수고했어, 모두 합격이야. 교실이 비었다.|분필 가루가 네 손에 스몄다. 밤마다 종소리가 한 번 들린다.
 7|cn|어제에서 온 편지|우체부|황보람|33|cit7|소인 없는 편지|제 가방에 매일 저에게 온 편지가 있어요. 보낸 날짜가 내일이에요.|편지 내용은 전부 맞았어요. 어제 넘어진 것까지요.|오늘 편지에는 한 줄뿐이에요. <b>“불을 조심해.”</b>|늑대 털이 붙은 편지 봉투|우체통 안쪽에 그을린 자국|내일 편지의 글씨가 <b>보람의 글씨</b>다|편지는 미래의 보람이 보냈지만, 누군가 마지막 줄을 고쳤다.|제 글씨인데 마지막 줄만 달라요. 저는 마침표를 안 찍거든요.|원래는 뭐라고 썼을까요? 아마… 믿지 말라는 말이었겠죠.|“편지에서 고쳐진 곳은 어디냐?”|마지막 줄|날짜|보낸 사람|“미래를 읽은 자는 이미 늦었다.”|진짜 마지막 줄이 떠올랐다. <b>“도와준 사람에게 고맙다고 해.”</b> 보람이 꾸벅 인사했다.|편지들이 네 손에서 불탔다. 재 속에 내일의 네 얼굴이 보였다.
-14|gp|과녁이 된 사람들|양궁 코치|석지안|38|cit3|부러진 화살|제자들 등에 작은 과녁이 생겼어요. 지워도 다시 나타나요.|과녁이 생긴 아이는 활을 놓으면 꼭 누군가를 다치게 해요.|초록 옷 입은 사람이 연습장 숲에서 지켜보고 있어요.|나무에 박힌 화살. 촉에 <b>이름</b>이 새겨져 있다|썩지 않는 상처가 난 나무|점수판. 사람을 맞히면 <b>백 점</b>|초록 사냥꾼은 아이들 손을 빌려 사냥을 한다.|저도 선수 때 그 사람을 봤어요. 이기게 해 주겠다고 했죠.|거절했어요. 그래서 이번엔 제 아이들을 고른 거예요.|“사냥꾼은 누구의 손을 빌렸느냐?”|제자들의 손|코치의 손|나무의 가지|“움직이지 마라. 아니, 움직여라. 그게 더 재미있다.”|과녁이 사라졌다. 아이들은 활을 내려놓고 코치에게 달려갔다.|초록 화살 하나가 네 그림자에 꽂혔다. 이제 멀리 있는 것도 가깝게 보인다.
+14|gp|과녁이 된 사람들|양궁 코치|석지안|38|cit6|부러진 화살|제자들 등에 작은 과녁이 생겼어요. 지워도 다시 나타나요.|과녁이 생긴 아이는 활을 놓으면 꼭 누군가를 다치게 해요.|초록 옷 입은 사람이 연습장 숲에서 지켜보고 있어요.|나무에 박힌 화살. 촉에 <b>이름</b>이 새겨져 있다|썩지 않는 상처가 난 나무|점수판. 사람을 맞히면 <b>백 점</b>|초록 사냥꾼은 아이들 손을 빌려 사냥을 한다.|저도 선수 때 그 사람을 봤어요. 이기게 해 주겠다고 했죠.|거절했어요. 그래서 이번엔 제 아이들을 고른 거예요.|“사냥꾼은 누구의 손을 빌렸느냐?”|제자들의 손|코치의 손|나무의 가지|“움직이지 마라. 아니, 움직여라. 그게 더 재미있다.”|과녁이 사라졌다. 아이들은 활을 내려놓고 코치에게 달려갔다.|초록 화살 하나가 네 그림자에 꽂혔다. 이제 멀리 있는 것도 가깝게 보인다.
 24|dh|명예를 파는 가게|연극 연출가|사공민|44|cit1|찢어진 포스터|대학로에 명예를 파는 가게가 있어요. 저도 샀죠. 상을 받게 해 달라고.|정말 상을 받았어요. 그런데 제 작품을 쓴 사람이 사라졌어요.|제가 아니라 그 후배가 쓴 대본이었거든요.|포스터에 <b>지워진 작가 이름</b>|머리 셋 달린 개의 목줄|영수증. <b>“남의 명예, 한 번 사용”</b>|사들인 명예는 다른 사람에게서 떼어 온 것이다.|부끄럽습니다. 상패를 볼 때마다 후배 얼굴이 떠올라요.|이제라도 진짜 이름을 돌려놓고 싶어요.|“연출가의 상은 누구의 것이냐?”|대본을 쓴 후배|연출가|가게 주인|“이름값이란 비싸지. 네 것은 얼마나 할까?”|새 포스터에 후배의 이름이 크게 찍혔다. 민은 객석 맨 뒤에서 박수를 쳤다.|상패가 녹아 네 손에 스몄다. 포스터의 빈칸은 그대로다.
 27|as|말을 잃은 시장통|수어 통역사|금나래|30|cit0|손글씨 간판|암사 시장 사람들이 갑자기 말을 못 해요. 대신 어떤 사람 말만 따라 해요.|“사세요, 믿으세요, 적으세요.” 똑같은 말만요.|저는 손으로 말하니까 안 걸렸나 봐요.|간판 글씨가 전부 <b>같은 필체</b>로 바뀌었다|괴물 모양 지팡이 자국|마이크. 켜면 <b>하인이 되어라</b>는 속삭임이 난다|누군가 사람들의 말을 모아 하인을 만들고 있다.|시장통 할머니가 손짓으로 물었어요. ‘내 목소리 어디 갔어?’|제가 손말을 가르쳐 드렸어요. 놈은 손말까지는 못 훔쳐요.|“놈이 훔치지 못한 말은?”|손으로 하는 말|노래|외국어|“네 말도 내 것이 되리라. 따라 해 보아라.”|시장이 다시 시끄러워졌다. 할머니들은 손말로 ‘고마워’를 했다.|수십 개의 목소리가 네 목에 고였다. 시장은 아직 조용하다.
-30|sl|이름난 사기꾼|기차역 직원|편승우|42|cit6|가짜 승차권|서울역에 바다 괴물 얼굴을 한 유명인이 나타났어. 다들 그 사람을 좋아해.|문제는 아무도 왜 유명한지 몰라. 좋아하는데 이유가 없어.|사람들이 전 재산을 그 사람 표에 써.|승차권 뒷면. 도착역이 <b>“깊은 곳”</b>|기둥에 소금물 자국|신문 기사. 어제까지 <b>백지</b>였던 면이다|명성은 가짜 기사로 만든 것이고, 표를 산 사람은 돌아오지 않는다.|우리 막내도 표를 샀어. 그 사람 팬이라면서.|좋아한다는 마음까지 가짜로 만들 수 있다니, 무섭더라고.|“표의 도착역은 어디였느냐?”|깊은 곳|부산|시청|“나를 미워할 수 있겠느냐? 너도 곧 좋아하게 된다.”|막차에서 사람들이 우르르 내렸다. 승우의 막내가 제일 먼저 형에게 안겼다.|박수 소리가 네 귀에 울린다. 아무 이유 없이 사람들이 너를 돌아본다.
+30|sl|이름난 사기꾼|기차역 직원|편승우|42|cit1|가짜 승차권|서울역에 바다 괴물 얼굴을 한 유명인이 나타났어. 다들 그 사람을 좋아해.|문제는 아무도 왜 유명한지 몰라. 좋아하는데 이유가 없어.|사람들이 전 재산을 그 사람 표에 써.|승차권 뒷면. 도착역이 <b>“깊은 곳”</b>|기둥에 소금물 자국|신문 기사. 어제까지 <b>백지</b>였던 면이다|명성은 가짜 기사로 만든 것이고, 표를 산 사람은 돌아오지 않는다.|우리 막내도 표를 샀어. 그 사람 팬이라면서.|좋아한다는 마음까지 가짜로 만들 수 있다니, 무섭더라고.|“표의 도착역은 어디였느냐?”|깊은 곳|부산|시청|“나를 미워할 수 있겠느냐? 너도 곧 좋아하게 된다.”|막차에서 사람들이 우르르 내렸다. 승우의 막내가 제일 먼저 형에게 안겼다.|박수 소리가 네 귀에 울린다. 아무 이유 없이 사람들이 너를 돌아본다.
 48|nd|금이 된 시장|건어물 상인|피정순|59|cit2|금빛 오징어|남대문 건어물이 전부 금으로 변했어. 처음엔 좋았지.|그런데 만지는 사람 손가락도 금이 돼. 우리 남편은 팔까지 굳었어.|부자가 되면 뭐 해. 남편이 밥도 못 떠먹는데.|금빛 오징어. 안쪽은 텅 비었다|저울에 새긴 글. <b>“금 한 근에 온기 한 근”</b>|손님 장부에 <b>시장 비서</b> 이름이 있다. 금을 전부 사 갔다|시장은 금을 얻으려고 상인들의 온기를 팔았다.|황소처럼 생긴 놈이 남편한테 그랬대. 부자로 만들어 주겠다고.|남편은 그냥 가게 월세가 걱정이었던 거야.|“금의 값은 무엇이었느냐?”|사람의 온기|오징어|가게 월세|“물도 포도주로, 사람도 금으로. 참 쉬운 일이다.”|남편의 손이 따뜻해졌다. 정순은 비린내 나는 오징어를 안고 웃었다.|금가루가 네 피에 섞였다. 시장 골목은 조금 추워졌다.
 35|db|늑대의 맹세|소방관|강이든|32|cit6|불에 탄 장갑|도봉산에 불을 뿜는 늑대가 있습니다. 그런데 사람은 해치지 않아요.|누군가를 기다리는 것 같습니다. 천 년째라고 중얼거리더군요.|수거꾼들이 늑대를 사슬로 묶으려 합니다.|불탄 장갑 옆에 놓인 <b>들꽃</b>|바위에 새긴 글. <b>“주인을 잃은 충성”</b>|시청 문서. <b>“늑대를 시장 경호에 쓸 것”</b>|시장은 늑대의 충성을 훔쳐 자기 개로 만들려 한다.|저 늑대, 불길에서 저를 끌어냈습니다. 제가 구한 게 아니라요.|명부에서 이름만 풀어 주면 될 겁니다. 하지만 먼저 이겨야 말을 듣겠죠.|“늑대가 천 년 동안 기다린 것은?”|충성을 바칠 주인|먹이|복수|“이긴 자의 말만 듣겠다. 덤벼라!”|늑대가 고개를 숙이고 산으로 돌아갔다. 이든은 산 입구에 들꽃을 놓았다.|늑대의 불이 네 심장에 붙었다. 이제 산에는 울음소리가 없다.
-69|ms|다섯 갈래 별|보석 세공사|마리안|50|cit3|별 모양 원석|다섯 갈래 별 모양 보석이 유행이에요. 저도 백 개 넘게 깎았죠.|그걸 단 사람들이 새처럼 창밖만 봐요. 날 수 있다고 믿어요.|어제 옥상에서 한 사람을 겨우 붙잡았어요.|원석 속에 갇힌 <b>아주 작은 새</b>|약초 냄새가 밴 포장지|주문서. 주문한 사람은 <b>시청 문화과</b>|보석은 사람의 겁을 빨아들여 새로 바꾼다.|저도 하나 달고 있었어요. 떼니까 무릎이 떨리더군요.|겁이 나는 게 이렇게 고마운 줄 몰랐어요.|“보석은 사람에게서 무엇을 빼앗느냐?”|겁|꿈|날개|“날아 보아라. 떨어지는 것도 잠깐은 비행이다.”|작은 새들이 하늘로 풀려났다. 옥상의 사람들이 난간에서 내려왔다.|별 하나가 네 가슴에 박혔다. 이제 높은 곳이 무섭지 않다.
-37|hn|불새의 마지막 노래|성악가|이레네 조|47|cit3|타다 만 악보|한남동 공연장에서 아름다운 노래가 들려요. 들은 사람은 노래만 듣다가 쓰러져요.|저도 하마터면 못 나올 뻔했어요.|그 노래, 제가 젊을 때 부르다 포기한 곡이에요.|타다 만 악보. 마지막 장만 <b>비어 있다</b>|따뜻한 재 속의 붉은 깃털|방명록. 천이백 년 전 날짜와 <b>“돌아가고 싶다”</b>|불새는 노래를 끝내고 싶지만 마지막 구절을 잊었다.|그 구절이 어려워서 포기했어요. 목소리가 갈라지거든요.|갈라진 목소리도 노래라는 걸 이제는 알아요.|“불새는 왜 노래를 멈추지 못하느냐?”|마지막 구절을 잊어서|관객이 좋아서|벌을 받아서|“귀를 막아도 소용없다. 노래는 마음으로 듣는 것이니.”|조 선생이 갈라진 목소리로 마지막 구절을 불렀다. 불새는 웃으며 재가 되었다.|노래가 네 안에서 타오른다. 공연장은 다시 어두워졌다.
+69|ms|다섯 갈래 별|보석 세공사|마리안|50|cit2|별 모양 원석|다섯 갈래 별 모양 보석이 유행이에요. 저도 백 개 넘게 깎았죠.|그걸 단 사람들이 새처럼 창밖만 봐요. 날 수 있다고 믿어요.|어제 옥상에서 한 사람을 겨우 붙잡았어요.|원석 속에 갇힌 <b>아주 작은 새</b>|약초 냄새가 밴 포장지|주문서. 주문한 사람은 <b>시청 문화과</b>|보석은 사람의 겁을 빨아들여 새로 바꾼다.|저도 하나 달고 있었어요. 떼니까 무릎이 떨리더군요.|겁이 나는 게 이렇게 고마운 줄 몰랐어요.|“보석은 사람에게서 무엇을 빼앗느냐?”|겁|꿈|날개|“날아 보아라. 떨어지는 것도 잠깐은 비행이다.”|작은 새들이 하늘로 풀려났다. 옥상의 사람들이 난간에서 내려왔다.|별 하나가 네 가슴에 박혔다. 이제 높은 곳이 무섭지 않다.
+37|hn|불새의 마지막 노래|성악가|이레네 조|47|cit0|타다 만 악보|한남동 공연장에서 아름다운 노래가 들려요. 들은 사람은 노래만 듣다가 쓰러져요.|저도 하마터면 못 나올 뻔했어요.|그 노래, 제가 젊을 때 부르다 포기한 곡이에요.|타다 만 악보. 마지막 장만 <b>비어 있다</b>|따뜻한 재 속의 붉은 깃털|방명록. 천이백 년 전 날짜와 <b>“돌아가고 싶다”</b>|불새는 노래를 끝내고 싶지만 마지막 구절을 잊었다.|그 구절이 어려워서 포기했어요. 목소리가 갈라지거든요.|갈라진 목소리도 노래라는 걸 이제는 알아요.|“불새는 왜 노래를 멈추지 못하느냐?”|마지막 구절을 잊어서|관객이 좋아서|벌을 받아서|“귀를 막아도 소용없다. 노래는 마음으로 듣는 것이니.”|조 선생이 갈라진 목소리로 마지막 구절을 불렀다. 불새는 웃으며 재가 되었다.|노래가 네 안에서 타오른다. 공연장은 다시 어두워졌다.
 43|wr|벌레 먹은 성|요양보호사|차미향|55|cit2|삭은 붕대|위례에 돌벽이 자라고 있어. 우리 요양원을 빙 둘러서.|어르신들은 안전하다고 좋아하셔. 그런데 상처가 안 나아.|벽이 높아질수록 다들 바깥을 잊어 가.|벽 틈에 들끓는 벌레. 벌레가 <b>글자</b> 모양으로 기어간다|붕대에 <b>“아물지 말 것”</b>|사자 머리 장식의 문. 안쪽에만 손잡이가 없다|벽은 지키려는 게 아니라 가두려고 세운 것이다.|박 할아버지가 그러셨어. 바깥은 아프니까 여기 있겠다고.|그 말이 더 아팠어. 딸이 밖에서 매일 기다리는데.|“벽은 무엇을 위해 세워졌느냐?”|가두기 위해|지키기 위해|비를 막으려고|“상처는 내버려 두면 성이 된다.”|벽이 무너지고 햇빛이 들었다. 박 할아버지는 딸의 손을 잡았다.|돌벽 한 조각이 네 살갗이 되었다. 쉽게 아프지 않고, 쉽게 느끼지도 못한다.
 44|bi|들리지 않는 종|종지기|함초롬|24|cit0|소리 없는 종|제가 종을 치는데 아무도 못 들어요. 사람들 귀가 하나씩 닫혀요.|다음은 눈이에요. 벌써 셋이 앞을 못 봐요.|학 가면 쓴 사람이 듣기 싫은 걸 없애 준다고 했대요.|종 안에 가득한 <b>귀마개</b>|하얀 깃털과 비둘기 울음 같은 숨소리|쪽지. <b>“나쁜 말만 안 듣게 해 주세요”</b>|나쁜 말을 막아 달라던 소원이 모든 소리를 막았다.|첫 번째로 빈 사람이 제 동생이에요. 학교에서 애들이 놀렸거든요.|누나가 부르는 소리도 못 듣게 될 줄은 몰랐겠죠.|“처음 소원은 무엇이었느냐?”|나쁜 말을 안 듣는 것|아무것도 안 듣는 것|종을 부수는 것|“고요가 얼마나 편한지 알려 주마.”|종소리가 멀리 퍼졌다. 동생이 귀를 막았다가, 천천히 손을 내렸다.|고요가 네 안에 자리 잡았다. 시끄러운 도시가 조금 멀어졌다.
 59|nw|가짜 별점|점술가|미호 할멈|70|cit2|별점 카드|내 점이 다 틀렸어. 사십 년 만에 처음이야.|누가 하늘을 바꿔 놨어. 노원 사람들 운명이 하룻밤에 뒤바뀌었지.|착한 놈이 감옥에 가고 사기꾼이 상을 받아.|별점 카드. 뒷면에 <b>뱀 두 마리</b>|망원경에 덧붙인 가짜 하늘 그림|명예 증서. 받는 사람 이름이 <b>고쳐져 있다</b>|바뀐 것은 하늘이 아니라 하늘을 보는 눈이었다.|점이란 게 별을 읽는 게 아니야. 사람 얼굴을 읽는 거지.|나도 늙어서 하늘만 봤구먼. 부끄럽네.|“하늘은 어떻게 바뀌었느냐?”|그림을 덧붙여서|별을 떨어뜨려서|구름으로 가려서|“네 별은 내가 다시 그려 주지. 아주 어둡게.”|가짜 하늘이 벗겨졌다. 할멈은 네 얼굴을 보더니 말했다. 고집 센 별이구먼.|별 하나가 네 손바닥에 찍혔다. 할멈은 아무 말 없이 카드를 덮었다.
@@ -13580,21 +13643,21 @@ const EP_RAW=`50|gh|부러진 약속|퇴역 군인|노병태|71|cit4|낡은 훈�
 65|jm|네모난 새|종이접기 작가|연두리|26|cit5|종이학|제 종이학이 사람을 접어요. 진짜로요. 종이처럼 납작하게.|처음엔 비둘기였어요. 다음은 우리 조카고요.|접힌 조카가 제 책상 위에 있어요. 숨은 쉬어요.|종이학 배에 적힌 <b>이름과 접는 순서</b>|공작 깃털 무늬가 찍힌 색종이|자로 잰 듯 반듯한 <b>네모 그림자</b>|이름이 적힌 순서를 거꾸로 하면 사람이 펴진다.|조카가 종이처럼 가벼워지고 싶다고 했어요. 학교가 너무 무겁다고.|펴면 구김이 남겠죠. 그래도 구겨진 종이가 더 잘 날아요.|“접힌 사람을 되돌리는 법은?”|접은 순서를 거꾸로|물에 적신다|종이를 태운다|“세상은 접어야 보기 좋다. 너도 반듯해져라.”|조카가 후 하고 숨을 내쉬며 펴졌다. 이마에 작은 구김이 하나 남았다.|종이 한 장이 네 갈비뼈 사이에 접혀 들어갔다. 몸이 가벼워졌다.
 66|yj|문장 사냥꾼|출판 편집자|독고진|40|cit1|빨간 펜|우리 책에서 문장이 사라져요. 마침표부터, 그다음은 이름이요.|주인공 이름이 없어지니 독자들이 자기 이름을 잊어요.|검은 말 탄 기사가 창고로 들어가는 걸 봤어요.|빈 책장. 먼지에 말발굽 자국|빨간 펜으로 쓴 글. <b>“논리에 맞지 않는 삶은 삭제”</b>|교정지. 사람 이름 옆에 <b>빼기 표시</b>|기사는 이야기가 말이 안 된다며 사람을 지우고 있다.|제가 신입 때 그랬어요. 말이 안 되면 다 지웠죠.|그런데 좋은 이야기는 늘 조금 말이 안 되더라고요.|“기사는 무엇을 이유로 이름을 지웠느냐?”|말이 안 된다고|재미가 없다고|너무 길다고|“너라는 문장은 여기서 마침표다.”|문장들이 제자리로 돌아왔다. 진은 빨간 펜 대신 연필을 들었다.|마침표 하나가 네 혀끝에 놓였다. 네 말에는 이제 힘이 실린다.
 3|sc|잃어버린 물건 보관소|분실물 직원|유채린|28|cit0|이름표 없는 상자|보관소에 아직 잃어버리지 않은 물건이 들어와요.|내일 잃어버릴 우산, 다음 주에 잃어버릴 반지. 전부 맞아요.|오늘은 사람이 들어왔어요. 상자에 제 이름이 적혀 있고요.|상자의 접수 날짜가 <b>내일</b>이다|모래시계. 모래가 위로 흐른다|메모. <b>“미리 알면 잃지 않는다”</b>|누군가 앞날을 보여 주고, 그 앞날을 스스로 만들게 한다.|상자를 본 다음부터 겁이 나서 집에 못 갔어요. 그러니 정말 사라진 사람이 됐죠.|미리 안 게 아니라, 안다고 믿어서 그렇게 된 거예요.|“앞날은 왜 들어맞았느냐?”|그렇게 믿어서|별이 정해서|상자가 마법이라서|“네가 지는 것도 보인다. 그러니 져라.”|채린은 자기 이름이 적힌 상자를 열었다. 안에는 집 열쇠가 들어 있었다.|모래시계가 네 눈 속에 들어왔다. 가끔 한 걸음 앞이 보인다.
-12|ap|모두가 사랑한 얼굴|메이크업 아티스트|서보라|37|cit3|금 간 거울|압구정에서 똑같은 얼굴이 늘어나요. 모두 아름답고, 모두 똑같아요.|그 얼굴을 보면 누구나 사랑에 빠져요. 거울 속 자기한테도요.|거울 앞에서 굶는 사람이 벌써 아홉이에요.|거울 뒤의 표범 가면|금 간 조각에 비친 <b>원래 얼굴</b>|계약서. <b>“너만의 것을 주면 모두의 것을 준다”</b>|사람들은 자기만의 얼굴을 내주고 모두의 얼굴을 받았다.|제가 처음 고친 손님은 흉터를 지워 달랬어요. 엄마를 구하다 생긴 흉터였죠.|지워 주면 안 됐는데. 그게 그 애 얼굴이었어요.|“사람들이 내준 것은 무엇이냐?”|자기만의 얼굴|돈|거울|“나를 보아라. 그리고 너를 잊어라.”|거울이 전부 깨졌다. 흉터 있는 손님이 제 얼굴을 만지며 울다가 웃었다.|아름다움이 네 살갗 밑에 흐른다. 거리에는 아직 같은 얼굴이 몇 있다.
+12|ap|모두가 사랑한 얼굴|메이크업 아티스트|서보라|37|cit0|금 간 거울|압구정에서 똑같은 얼굴이 늘어나요. 모두 아름답고, 모두 똑같아요.|그 얼굴을 보면 누구나 사랑에 빠져요. 거울 속 자기한테도요.|거울 앞에서 굶는 사람이 벌써 아홉이에요.|거울 뒤의 표범 가면|금 간 조각에 비친 <b>원래 얼굴</b>|계약서. <b>“너만의 것을 주면 모두의 것을 준다”</b>|사람들은 자기만의 얼굴을 내주고 모두의 얼굴을 받았다.|제가 처음 고친 손님은 흉터를 지워 달랬어요. 엄마를 구하다 생긴 흉터였죠.|지워 주면 안 됐는데. 그게 그 애 얼굴이었어요.|“사람들이 내준 것은 무엇이냐?”|자기만의 얼굴|돈|거울|“나를 보아라. 그리고 너를 잊어라.”|거울이 전부 깨졌다. 흉터 있는 손님이 제 얼굴을 만지며 울다가 웃었다.|아름다움이 네 살갗 밑에 흐른다. 거리에는 아직 같은 얼굴이 몇 있다.
 22|gc|천사와 토끼|수의사|천유리|33|cit5|하얀 토끼 인형|토끼를 안은 청년이 동물 병원 앞에 서 있어요. 겁쟁이들을 용감하게 만들어 준대요.|용감해진 사람들이 차도로 뛰어들어요. 웃으면서요.|토끼는 계속 떨고 있어요. 그 토끼, 뭔가 아는 것 같아요.|토끼 인형 속 <b>작은 심장 소리</b>|병원 기록. 사람들의 <b>떨림이 사라진 날</b>|발자국. 거위와 사자와 토끼가 섞여 있다|사람들의 두려움은 모두 토끼 한 마리에게 옮겨졌다.|그 작은 애가 백 명의 무서움을 혼자 안고 있어요.|안아 주니까 조금 덜 떨더라고요. 나눠 지면 가벼워지나 봐요.|“사람들의 두려움은 어디로 갔느냐?”|토끼에게|하늘로|청년에게|“용기를 주마. 대신 멈추는 법은 잊어라.”|두려움이 주인에게 돌아갔다. 토끼는 처음으로 편히 잠들었다.|청년은 토끼를 두고 사라졌다. 네 손에 남은 용기가 조금 무겁다.
 33|gw|밤을 옮기는 사람|버스 기사|도무석|54|cit4|멈춘 시계|내 심야 버스가 자꾸 다른 도시에 도착해. 손님이 탄 곳과 내린 곳이 달라.|손님들은 하룻밤 사이 몇 년이 지났다고 울어.|운전석 거울에 나 말고 다른 운전사가 보여.|멈춘 시계. 바늘이 <b>그림자</b>로 되어 있다|노선도에 없는 정류장. <b>“아무 데도 아닌 곳”</b>|손님 가방 속 <b>삼 년 뒤 신문</b>|버스는 시간 대신 그림자를 태워 달린다.|거울 속 그 운전사, 내 아들 얼굴이었어. 십 년 전에 집을 나간.|혹시 그 애도 아직 이 버스에 타고 있는 걸까.|“버스는 무엇을 태우고 달리느냐?”|그림자|기름|시간표|“종점은 없다. 어둠에는 끝이 없으니.”|버스가 첫차 시간에 섰다. 마지막 손님이 내리며 말했다. 다녀왔어요, 아버지.|그림자가 네 발밑에서 두 겹이 되었다. 심야 버스는 운행을 멈췄다.
 55|mn|진실만 말하는 말|마구간지기|함대길|61|cit4|말편자|우리 말이 진실만 말해. 물으면 대답해 준다고 소문이 났지.|처음엔 줄을 섰어. 지금은 다들 울면서 돌아가.|진실이 사람을 이렇게 부술 줄은 몰랐네.|말편자 안쪽에 <b>“묻지 않은 것은 말하지 않는다”</b>|눈물로 젖은 질문지들|명예 훈장. 주인이 <b>스스로 버렸다</b>|말은 진실을 말하지만, 진실의 절반만 말한다.|어떤 여자가 물었어. 남편이 날 속였냐고. 말은 그렇다고 했지.|남편이 병을 숨겼다는 건 말해 주지 않았어. 안 물어봤으니까.|“말이 숨긴 것은 무엇이냐?”|묻지 않은 나머지 절반|거짓말|자기 이름|“진실을 듣겠느냐? 너는 오늘 이길 수 없다.”|여자는 남편의 병실로 달려갔다. 대길은 말의 목을 두드려 주었다.|진실이 네 혀 밑에 고였다. 가끔 듣고 싶지 않은 것도 들린다.
-70|ys|눈 깜짝할 사이|배송 회사 사장|기은설|43|cit3|빈 배송 상자|역삼에서 물건을 보내면 눈 깜짝할 사이에 도착해요. 회사가 대박이 났죠.|그런데 배달원들이 자기 하루를 기억 못 해요. 눈을 감았다 뜨면 밤이래요.|제 하루도 요즘 십 분밖에 안 돼요.|빈 상자 속 <b>잃어버린 저녁 시간</b>이 노을빛으로 남아 있다|날개 달린 말의 갈기|운송장. 요금 칸에 <b>“보낸 사람의 하루”</b>|빠르기의 값은 사람들의 하루였다.|딸이 물었어요. 엄마는 언제 와? 저는 방금 나왔다고 했는데, 딸이 열 살이더군요.|느려도 돼요. 저녁밥 먹을 시간만 돌려주세요.|“빠른 배송의 값은 무엇이냐?”|사람들의 하루|비싼 요금|말의 갈기|“네가 눈을 깜빡이는 동안 끝내 주지.”|배송은 이틀씩 걸리게 됐다. 은설은 여섯 시에 퇴근해 딸과 밥을 먹었다.|하루가 네 몸속에서 접혔다. 발걸음이 바람처럼 가볍다.
+70|ys|눈 깜짝할 사이|배송 회사 사장|기은설|43|cit0|빈 배송 상자|역삼에서 물건을 보내면 눈 깜짝할 사이에 도착해요. 회사가 대박이 났죠.|그런데 배달원들이 자기 하루를 기억 못 해요. 눈을 감았다 뜨면 밤이래요.|제 하루도 요즘 십 분밖에 안 돼요.|빈 상자 속 <b>잃어버린 저녁 시간</b>이 노을빛으로 남아 있다|날개 달린 말의 갈기|운송장. 요금 칸에 <b>“보낸 사람의 하루”</b>|빠르기의 값은 사람들의 하루였다.|딸이 물었어요. 엄마는 언제 와? 저는 방금 나왔다고 했는데, 딸이 열 살이더군요.|느려도 돼요. 저녁밥 먹을 시간만 돌려주세요.|“빠른 배송의 값은 무엇이냐?”|사람들의 하루|비싼 요금|말의 갈기|“네가 눈을 깜빡이는 동안 끝내 주지.”|배송은 이틀씩 걸리게 됐다. 은설은 여섯 시에 퇴근해 딸과 밥을 먹었다.|하루가 네 몸속에서 접혔다. 발걸음이 바람처럼 가볍다.
 2|nh|흔들리는 산성|문화재 해설사|옥진우|46|cit1|금 간 기왓장|남한산성이 매일 같은 시간에 흔들려. 지진계에는 안 잡혀.|도망치던 사람들이 돌아와. 자기도 모르게 거꾸로 걸어서.|성벽이 뭐라고 말하는데, 세상에 없는 말이야.|거꾸로 찍힌 발자국 수백 개|악어 이빨 자국이 난 기왓장|비석 글. <b>“떠나는 자를 돌려세우라”</b>|시장은 서울을 떠나려는 사람을 산성에서 돌려보내고 있다.|나도 떠나려 했어. 명부가 무서워서. 그런데 다리가 말을 안 들어.|도망도 못 가는 도시라니. 그럼 싸우는 수밖에 없겠네.|“산성은 누구를 돌려세우느냐?”|서울을 떠나는 사람|싸우는 사람|잠든 사람|“땅이 내 말을 듣는다. 너도 돌아서라.”|길이 열렸다. 그런데 진우는 떠나지 않고 산성에 남았다. 이번엔 자기 뜻으로.|땅울림이 네 발바닥에 스몄다. 산성은 조용해졌지만 길은 아직 좁다.
-6|hn|친구를 훔친 친구|재즈 바 사장|제갈훈|39|cit6|바꿔치기한 라이터|내 친구가 바뀌었어. 얼굴도 말투도 같은데, 그놈이 아니야.|진짜 친구는 물건을 훔쳐도 꼭 돌려주는 놈이었거든.|가짜는 친절해. 너무 친절해서 소름이 돋아.|라이터에 새긴 글씨가 <b>거울처럼 뒤집혀 있다</b>|사자 갈기와 당나귀 귀가 그려진 낙서|외상 장부. 친구가 갚은 돈이 <b>매달 한 번도</b> 안 빠졌다|가짜는 믿음을 훔치려고 친구 흉내를 낸다.|진짜 그놈은 늘 늦고, 늘 미안해하고, 그래도 왔어.|완벽한 친구는 필요 없어. 늦는 놈을 돌려줘.|“가짜가 훔치려던 것은?”|믿음|라이터|술집|“나도 네 친구가 되어 주마. 등을 보여 다오.”|새벽 두 시, 진짜가 문을 열었다. 늦어서 미안. 훈은 잔을 두 개 꺼냈다.|가짜의 미소가 네 얼굴에 남았다. 바의 빈 의자는 그대로다.
+6|hn|친구를 훔친 친구|재즈 바 사장|제갈훈|39|cit1|바꿔치기한 라이터|내 친구가 바뀌었어. 얼굴도 말투도 같은데, 그놈이 아니야.|진짜 친구는 물건을 훔쳐도 꼭 돌려주는 놈이었거든.|가짜는 친절해. 너무 친절해서 소름이 돋아.|라이터에 새긴 글씨가 <b>거울처럼 뒤집혀 있다</b>|사자 갈기와 당나귀 귀가 그려진 낙서|외상 장부. 친구가 갚은 돈이 <b>매달 한 번도</b> 안 빠졌다|가짜는 믿음을 훔치려고 친구 흉내를 낸다.|진짜 그놈은 늘 늦고, 늘 미안해하고, 그래도 왔어.|완벽한 친구는 필요 없어. 늦는 놈을 돌려줘.|“가짜가 훔치려던 것은?”|믿음|라이터|술집|“나도 네 친구가 되어 주마. 등을 보여 다오.”|새벽 두 시, 진짜가 문을 열었다. 늦어서 미안. 훈은 잔을 두 개 꺼냈다.|가짜의 미소가 네 얼굴에 남았다. 바의 빈 의자는 그대로다.
 8|ui|숲이 하는 말|산림 감시원|남궁솔|35|cit5|사냥 나팔|의정부 숲에서 동물들이 줄을 서서 걸어요. 사냥꾼 넷이 나팔을 불면요.|동물들이 도시 쪽으로 와요. 숲에 있으면 안 된다면서요.|땅속에서 누가 보물을 파내고 있대요. 사슴이 그랬어요.|나팔 속에 끼인 <b>시청 배지</b>|파헤친 땅에 이름 적힌 항아리|나무껍질에 쓴 글. <b>“묻힌 이름을 팔아 도시를 산다”</b>|시장은 옛사람들이 묻은 이름까지 파내고 있다.|항아리에 아기 이름이 많았어요. 일찍 떠난 아이들 이름을 숲에 묻어 준 거예요.|그걸 돈으로 바꾸다니. 숲이 우는 게 당연해요.|“땅속 항아리에는 무엇이 있었느냐?”|묻어 둔 이름|금화|씨앗|“숲의 말을 듣고도 막겠다면, 너도 사냥감이다.”|항아리를 다시 묻었다. 사슴이 한 번 돌아보고 숲으로 들어갔다.|나팔 소리가 네 숨에 섞였다. 이제 짐승들이 네 길을 비켜 준다.
-11|pg|상 받는 사람들|스타트업 대표|비류안|31|cit6|유리 상패|판교에 매일 시상식이 열려요. 누구나 상을 받아요. 저도 올해의 인물이래요.|상을 받으면 사람들이 존경해요. 대신 친구가 하나씩 떠나요.|이제 상패가 마흔 개고, 전화할 사람이 없어요.|상패 바닥의 글. <b>“위엄은 혼자일 때 빛난다”</b>|텅 빈 시상식장. 박수는 녹음된 것|초대장. 보낸 이가 <b>시장 비서실</b>|외로운 사람은 시장에게 기대게 된다. 그걸 노린 상이다.|처음 회사 차렸을 때 라면 먹던 친구들이 진짜 상이었는데.|혹시 아직 제 번호를 안 지웠을까요?|“상패가 늘 때마다 줄어든 것은?”|친구|돈|상패 자리|“고개를 숙여라. 너에게도 상을 주마.”|안은 상패를 다 버리고 전화를 걸었다. 라면 먹을래? 저쪽에서 웃음이 터졌다.|존경이 네 어깨에 걸렸다. 사람들이 길을 비키지만, 말은 걸지 않는다.
-15|nh|유령 기사단|검도 사범|최무결|49|cit1|녹슨 창|산성에 유령 기사단이 훈련을 해. 상대는 우리 도장 아이들이야.|아이들은 이기고 싶어서 매일 밤 창을 들어. 상처투성이로.|단장이라는 자가 전쟁이 온다고 했대.|녹슨 창에 매단 <b>아이들 이름표</b>|뱀 문양 깃발|전투 계획. 적은 <b>“시장에게 반대하는 모든 시민”</b>|시장은 아이들로 기사단을 만들어 시민과 싸우게 하려 한다.|내가 늘 이기라고만 가르쳤어. 왜 싸우는지는 안 가르쳤고.|검은 지키는 거라고, 그 한마디를 못 했네.|“기사단의 적은 누구였느냐?”|시장에게 반대하는 시민|유령|이웃 나라|“전쟁의 문이 열렸다. 창을 들어라, 겁쟁이!”|아이들이 창을 내려놓았다. 무결은 처음부터 다시 가르쳤다. 인사하는 법부터.|창 한 자루가 네 그림자에 섰다. 전쟁 냄새가 조금 가까워졌다.
-16|bp|붉은 드레스의 저주|산부인과 간호사|명은하|41|cit3|마른 장미|반포의 연인들이 붉은 장미를 받고 불같이 사랑해요. 딱 이레 동안만.|이레가 지나면 서로를 까맣게 잊어요. 아이가 있는 부부도요.|어제는 산모가 남편을 못 알아봤어요. 아기는 울고.|장미 가시에 묶인 <b>두 이름</b>. 한쪽이 지워져 있다|붉은 갑옷 조각|꽃집 장부. <b>“사랑은 이레치. 다음은 이름으로 결제”</b>|장미는 평생의 사랑을 이레로 압축해 태운다.|사랑이 식는 건 자연스러운 거라고 생각했어요. 그런데 이건 도둑질이에요.|저 산모, 남편 노래는 기억해요. 뱃속에서 같이 들은 노래래요.|“장미는 사랑을 어떻게 했느냐?”|이레 만에 다 태웠다|두 배로 늘렸다|얼려 두었다|“뜨겁게 타고 재가 되어라. 그게 사랑이다.”|남편이 낮은 목소리로 노래를 불렀다. 산모가 고개를 들었다. 당신이구나.|장미 향이 네 피에 섞였다. 병실에서는 아직 아기가 운다.
+11|pg|상 받는 사람들|스타트업 대표|비류안|31|cit1|유리 상패|판교에 매일 시상식이 열려요. 누구나 상을 받아요. 저도 올해의 인물이래요.|상을 받으면 사람들이 존경해요. 대신 친구가 하나씩 떠나요.|이제 상패가 마흔 개고, 전화할 사람이 없어요.|상패 바닥의 글. <b>“위엄은 혼자일 때 빛난다”</b>|텅 빈 시상식장. 박수는 녹음된 것|초대장. 보낸 이가 <b>시장 비서실</b>|외로운 사람은 시장에게 기대게 된다. 그걸 노린 상이다.|처음 회사 차렸을 때 라면 먹던 친구들이 진짜 상이었는데.|혹시 아직 제 번호를 안 지웠을까요?|“상패가 늘 때마다 줄어든 것은?”|친구|돈|상패 자리|“고개를 숙여라. 너에게도 상을 주마.”|안은 상패를 다 버리고 전화를 걸었다. 라면 먹을래? 저쪽에서 웃음이 터졌다.|존경이 네 어깨에 걸렸다. 사람들이 길을 비키지만, 말은 걸지 않는다.
+15|nh|유령 기사단|검도 사범|최무결|49|cit6|녹슨 창|산성에 유령 기사단이 훈련을 해. 상대는 우리 도장 아이들이야.|아이들은 이기고 싶어서 매일 밤 창을 들어. 상처투성이로.|단장이라는 자가 전쟁이 온다고 했대.|녹슨 창에 매단 <b>아이들 이름표</b>|뱀 문양 깃발|전투 계획. 적은 <b>“시장에게 반대하는 모든 시민”</b>|시장은 아이들로 기사단을 만들어 시민과 싸우게 하려 한다.|내가 늘 이기라고만 가르쳤어. 왜 싸우는지는 안 가르쳤고.|검은 지키는 거라고, 그 한마디를 못 했네.|“기사단의 적은 누구였느냐?”|시장에게 반대하는 시민|유령|이웃 나라|“전쟁의 문이 열렸다. 창을 들어라, 겁쟁이!”|아이들이 창을 내려놓았다. 무결은 처음부터 다시 가르쳤다. 인사하는 법부터.|창 한 자루가 네 그림자에 섰다. 전쟁 냄새가 조금 가까워졌다.
+16|bp|붉은 드레스의 저주|산부인과 간호사|명은하|41|cit5|마른 장미|반포의 연인들이 붉은 장미를 받고 불같이 사랑해요. 딱 이레 동안만.|이레가 지나면 서로를 까맣게 잊어요. 아이가 있는 부부도요.|어제는 산모가 남편을 못 알아봤어요. 아기는 울고.|장미 가시에 묶인 <b>두 이름</b>. 한쪽이 지워져 있다|붉은 갑옷 조각|꽃집 장부. <b>“사랑은 이레치. 다음은 이름으로 결제”</b>|장미는 평생의 사랑을 이레로 압축해 태운다.|사랑이 식는 건 자연스러운 거라고 생각했어요. 그런데 이건 도둑질이에요.|저 산모, 남편 노래는 기억해요. 뱃속에서 같이 들은 노래래요.|“장미는 사랑을 어떻게 했느냐?”|이레 만에 다 태웠다|두 배로 늘렸다|얼려 두었다|“뜨겁게 타고 재가 되어라. 그게 사랑이다.”|남편이 낮은 목소리로 노래를 불렀다. 산모가 고개를 들었다. 당신이구나.|장미 향이 네 피에 섞였다. 병실에서는 아직 아기가 운다.
 18|sd|사라지는 지하철|역무원|옹기준|38|cit1|주인 없는 교통카드|사당역에서 타서 사당역에 내린 사람이 있어요. 십 년 전 옷을 입고요.|그 사람들은 하나같이 좋은 냄새가 나요. 약초 같은.|창백한 말이 승강장에 서 있는 걸 봤어요. 진짜예요.|교통카드 기록. 마지막 승차가 <b>십 년 전</b>|승강장 틈에 자란 약초|벽의 낙서. <b>“어디든 데려다주마, 언제든 말고”</b>|말은 사람을 원하는 곳에 데려가지만 때는 말해 주지 않는다.|돌아온 사람 하나가 물었어요. 엄마한테 가 달라고 했는데 왜 이제 왔냐고.|어머니는 작년까지 매일 이 역에서 기다리셨어요. 제가 봤어요.|“말이 약속하지 않은 것은?”|도착하는 때|장소|요금|“고르거라. 어디로 던져 줄까?”|기준이 어머니가 남긴 도시락 통을 건넸다. 안에는 쪽지가 있었다. 늦어도 괜찮다.|창백한 말이 네 뒤에 선다. 가까운 길이 더 가까워졌다.
 19|sc|악어를 탄 중매쟁이|결혼 상담사|예지숙|56|cit2|금빛 청첩장|석촌에서 원수끼리 결혼해. 하루아침에 서로 없으면 못 산대.|좋은 일 아니냐고? 싸우던 이유까지 까먹었어.|한 사람은 빚쟁이고, 한 사람은 그 빚에 아버지를 잃었는데.|청첩장 속지에 <b>“잊으면 평화”</b>|호숫가의 악어 발자국|합의서. 땅 싸움을 하던 주민들이 <b>땅을 전부 넘겼다</b>|시장은 다툼을 지워 준다며 권리까지 지웠다.|내 일도 사람을 잇는 거지만, 잊게 해서 잇지는 않아.|따질 건 따지고 사과받을 건 받아야 진짜 화해지.|“이 평화는 무엇으로 만들었느냐?”|잊어버림|용서|사랑|“싸우지 마라. 생각도 하지 마라. 평화로우리라.”|두 집안이 다시 싸웠다. 그리고 처음으로 한쪽이 고개를 숙였다. 미안합니다.|평화로운 안개가 네 머리에 든다. 호숫가는 여전히 이상하게 조용하다.
 23|dj|타오르는 수산 시장|얼음 장수|곽두칠|60|cit4|녹지 않는 얼음|노량진에 불이 났는데 얼음이 안 녹아. 거꾸로 된 불이야.|타는 건 물건이 아니라 사람 마음이래. 다들 화만 내.|횃불 든 놈이 세 얼굴로 웃고 있었어.|얼음 속에 갇힌 <b>불꽃</b>|검게 탄 계산대. 돈은 멀쩡하다|철거 통지서 뭉치. <b>“모두 분노하게 하라. 싸우면 내보낼 핑계가 된다”</b>|시장은 상인들이 싸우게 해서 가게를 빼앗으려 한다.|오십 년 옆자리 김 씨 멱살을 잡았어. 내가 왜 그랬을까.|김 씨도 그러더군. 얼음 값 십 원 가지고 우리가 왜 이러냐고.|“불은 무엇을 태웠느냐?”|사람들의 마음|생선|얼음|“성을 태우고, 집을 태우고, 너를 태우겠다!”|불이 꺼지자 두칠은 김 씨에게 얼음 한 짝을 그냥 주었다.|거꾸로 된 불이 네 손에 켜졌다. 시장에는 탄내가 남았다.
-26|mr|죽은 사람의 유언|장례 지도사|한솔비|34|cit5|봉인된 편지|돌아가신 분들이 장례식에서 유언을 다시 말씀하세요. 재산을 전부 시장에게 준다고.|말솜씨가 얼마나 좋은지 유족들이 박수를 쳐요.|하지만 제가 모신 분은 말을 못 하시던 분이에요.|봉인된 편지. 뜯지 않았는데 <b>내용이 바뀌었다</b>|무덤에서 무덤으로 이어진 용 발자국|유언장 묶음. <b>서명이 모두 같은 필체</b>|죽은 이를 부린 것이 아니라 그 목소리를 꾸며 냈다.|그분은 손으로만 말씀하셨어요. 마지막에 제 손바닥에 세 글자를 쓰셨죠.|‘고맙다’였어요. 재산 이야기는 없었고요.|“가짜 유언을 알아챈 까닭은?”|말을 못 하던 분이라서|글씨가 예뻐서|재산이 없어서|“죽은 자는 불평하지 않는다. 산 자도 곧 그렇게 되지.”|유족들이 박수를 멈추고, 처음으로 제대로 울었다.|세 개의 목소리가 네 목을 빌린다. 유언장 몇 장은 끝내 고쳐지지 않았다.
+26|mr|죽은 사람의 유언|장례 지도사|한솔비|34|cit0|봉인된 편지|돌아가신 분들이 장례식에서 유언을 다시 말씀하세요. 재산을 전부 시장에게 준다고.|말솜씨가 얼마나 좋은지 유족들이 박수를 쳐요.|하지만 제가 모신 분은 말을 못 하시던 분이에요.|봉인된 편지. 뜯지 않았는데 <b>내용이 바뀌었다</b>|무덤에서 무덤으로 이어진 용 발자국|유언장 묶음. <b>서명이 모두 같은 필체</b>|죽은 이를 부린 것이 아니라 그 목소리를 꾸며 냈다.|그분은 손으로만 말씀하셨어요. 마지막에 제 손바닥에 세 글자를 쓰셨죠.|‘고맙다’였어요. 재산 이야기는 없었고요.|“가짜 유언을 알아챈 까닭은?”|말을 못 하던 분이라서|글씨가 예뻐서|재산이 없어서|“죽은 자는 불평하지 않는다. 산 자도 곧 그렇게 되지.”|유족들이 박수를 멈추고, 처음으로 제대로 울었다.|세 개의 목소리가 네 목을 빌린다. 유언장 몇 장은 끝내 고쳐지지 않았다.
 28|nd|거짓말 감별사|금은방 주인|주홍빈|53|cit1|붉은 반지|빨간 옷 입은 손님이 가짜 금을 진짜로 바꿔 줘. 진짜는 가짜로 바꾸고.|그 손님이 다녀간 뒤로 남대문에서 뭐가 진짜인지 아무도 몰라.|내 결혼반지도 가짜래. 삼십 년을 꼈는데.|반지 안쪽의 글. <b>“믿으면 진짜”</b>|왕관 쓴 병사의 붉은 망토|감정서. 도장은 진짜인데 <b>내용이 거짓</b>이다|금은 바뀌지 않았다. 믿음만 바뀌었다.|아내한테 가짜 반지라고 했더니 웃더군. 알고 있었대. 돈이 없을 때였으니까.|그래도 삼십 년을 꼈으니 이제 진짜라고 하더라.|“바뀐 것은 무엇이냐?”|사람들의 믿음|금|도장|“내 말은 다 거짓이다. 이 말도 거짓이고.”|홍빈은 다시 반지를 꼈다. 감정서에는 이렇게 썼다. <b>진품, 삼십 년.</b>|붉은 반지가 네 손가락 그림자에 끼워졌다. 거짓말이 색으로 보인다.
 29|mj|비밀 상담소|법원 속기사|소영채|29|cit0|녹음 파일|문정동에 비밀을 들어 주는 곳이 있어요. 말하고 나면 속이 시원하대요.|그런데 다음 날 비밀이 온 동네 벽에 붙어요.|저도 말했어요. 제가 재판 기록을 고친 적이 있다고.|벽보 수백 장. 글씨에서 <b>독한 냄새</b>가 난다|용을 탄 천사 그림|상담 명단. <b>판사, 검사, 기자</b> 이름에 동그라미|시장은 비밀을 모아 법원과 신문을 쥐고 있다.|기록을 고치라고 시킨 사람이 시장이었어요. 무서워서 말 못 했죠.|이제 숨길 비밀이 없으니 오히려 말할 수 있겠어요.|“비밀을 모은 까닭은?”|사람을 쥐고 흔들려고|고민을 덜어 주려고|책을 쓰려고|“네 비밀부터 말해 보아라. 아니, 이미 알고 있다.”|영채는 자기 손으로 원래 기록을 되돌려 놓았다. 손은 떨렸지만 글씨는 반듯했다.|비밀 하나하나가 네 귀에 흘러든다. 영채는 아직 고개를 들지 못한다.
 41|ms|강에 잠긴 마을|잠수부|하백준|44|cit6|젖은 문패|미사 강 밑에 마을이 있어. 불이 켜지고 사람이 걸어 다녀.|한강 다리에서 사라진 배들이 전부 거기 있더군.|날개 달린 남자가 바람을 불면 배가 뒤집혀.|젖은 문패. <b>이름은 말라 있다</b>|바람에 꺾이지 않은 갈대. 한 방향으로 누워 있다|시청 보험 서류. 가라앉은 배마다 <b>보험금 받는 사람이 시장</b>|시장은 배를 가라앉혀 돈과 이름을 함께 챙겼다.|아버지 문패도 있었어. 이십 년 전에 돌아오지 않은.|창문 너머로 손을 흔드시더라. 올라오라는 게 아니라, 올라가라고.|“배가 가라앉을 때 돈을 받은 이는?”|시장|선장|잠수부|“원래 나는 사람을 해치기 싫었다. 명령이 아니었다면.”|물 위로 불빛이 하나씩 떠올랐다. 백준은 문패를 품에 안고 배를 돌렸다.|물결이 네 허파에 스몄다. 강 밑 마을에는 아직 불이 켜져 있다.
@@ -13602,19 +13665,19 @@ const EP_RAW=`50|gh|부러진 약속|퇴역 군인|노병태|71|cit4|낡은 훈�
 47|gp|낙타 상인의 거울|과외 교사|옹달샘|26|cit5|접이식 거울|대치동에 우정을 파는 상인이 왔어요. 사면 누구나 친구가 돼요.|제 학생은 친구가 백 명인데 매일 울어요.|그 친구들, 부르는 말이 다 똑같대요. ‘우리 친하잖아.’|거울을 펴면 <b>친구들 얼굴이 모두 자기 얼굴</b>이다|이집트 글자가 적힌 영수증|단체 사진. 백 명 가운데 <b>눈이 있는 사람이 하나뿐</b>|산 친구들은 모두 자기 그림자였다.|학생한테 물었어요. 진짜 친구가 생기면 뭘 하고 싶냐고.|“싸우고 싶어요. 싸우고 화해하고 싶어요.” 그러더라고요.|“백 명의 친구는 누구였느냐?”|자기 그림자|반 친구들|상인의 하인|“나하고도 친구 하자. 우린 친하잖아.”|학생이 옆자리 아이와 지우개 때문에 싸웠다. 다음 날 둘은 같이 하교했다.|그림자가 네 옆에서 고개를 끄덕인다. 교실은 여전히 너무 사이가 좋다.
 49|jm|끓는 목욕탕|목욕탕 주인|탕영감|67|cit4|김 서린 거울|우리 탕 물에서 소리가 나. 멀리 폭포 떨어지는 소리.|그 물에 들어간 손님은 몸이 도형처럼 굳어. 네모, 세모로.|그런데 다들 행복하대. 생각을 안 해도 되니까.|김 서린 거울에 저절로 그려지는 <b>도형</b>|바닥 타일. 하나하나가 <b>사람 얼굴 무늬</b>|수도관이 시청 지하로 이어져 있다|시장은 생각하지 않는 시민을 만들고 있다.|생각하는 게 힘들긴 하지. 나도 탕에 들어가면 다 잊고 싶었어.|그래도 나와서 바나나우유는 마셔야 할 것 아닌가.|“손님들이 행복하다고 한 까닭은?”|생각을 안 해도 돼서|물이 따뜻해서|바나나우유 때문에|“물에 몸을 맡겨라. 모서리는 내가 깎아 주지.”|손님들이 등을 쭉 폈다. 영감은 바나나우유를 한 병씩 돌렸다.|폭포 소리가 네 머릿속에 흐른다. 타일 몇 장은 아직 웃고 있다.
 52|jr|사자 얼굴의 선생|헌책방 주인|서문탁|58|cit4|불붙은 눈동자 그림|종로 헌책방에 붉은 사자 얼굴이 앉아서 책을 읽어 줘. 목소리가 참 좋아.|듣는 사람은 눈이 멀어. 그런데 자기가 눈먼 줄을 몰라.|나도 요즘 책 제목이 안 보여.|책 사이에 눌린 <b>안경 수십 개</b>|말발굽에 밟힌 책갈피|읽어 준 책의 목록. 모두 <b>시장의 자서전</b>이다|사자는 시장이 원하는 것만 보이게 눈을 바꾸고 있다.|자서전이 재미있더라고. 가난한 소년이 시장이 되는 이야기야.|그런데 거기 <b>딸 이야기</b>가 딱 한 줄 나왔다가 지워져 있었어.|“자서전에서 지워진 것은?”|딸 이야기|가난한 시절|책값|“내 눈을 보아라. 네 죽음이 보일 것이다.”|안경들이 주인을 찾아갔다. 탁은 지워진 한 줄을 햇빛에 비춰 보았다. <b>소율.</b>|불타는 눈이 네 눈에 겹쳤다. 지워진 한 줄은 읽지 못했다.
-54|dh|나팔 부는 장례 행렬|거리 악사|피리솔|32|cit3|찌그러진 나팔|한밤중 대학로에 나팔 소리와 함께 행렬이 지나가요. 전부 사라진 사람들이에요.|독수리 탄 공작이 앞장서요. 저는 뒤에서 따라 불었고요.|그랬더니 행렬 속 한 아이가 돌아봤어요.|나팔 안쪽에 새긴 <b>“질문에 답하는 자만 돌아간다”</b>|길바닥의 왕관 모양 촛농|행렬 명부. 맨 앞 아이의 이름이 <b>한소율</b>|명부의 첫 번째 아이는 시장의 딸이었다.|그 아이가 물었어요. ‘아빠는 아직도 내 이름을 찾고 있어요?’|저는 대답을 못 했어요. 시장이 누군가의 아빠라고 생각해 본 적이 없어서.|“행렬 맨 앞에 선 아이는 누구냐?”|시장의 딸|나팔수의 딸|유령 공주|“죽은 자의 질문에 산 자가 답할 수 있겠느냐?”|행렬이 멈추고 사람들이 하나씩 집 쪽으로 걸어갔다. 아이만 뒤를 돌아보다 사라졌다.|나팔 소리가 네 뼈에 울린다. 행렬은 아직 어딘가를 걷고 있다.
-56|ap|낙타를 탄 공주|보석상|왕지경|51|cit5|잃어버린 왕관|사막 옷을 입은 여인이 보석을 거저 줘. 단, 첫사랑 이야기를 해야 해.|이야기를 하고 나면 그 사람 얼굴이 기억나지 않아.|나는 끝까지 버텼어. 내 첫사랑은 내 남편이거든.|왕관 밑에 깔린 <b>사진들. 얼굴이 하얗다</b>|아스팔트 위의 고운 모래|여인의 일기. <b>“내 사랑은 나를 버렸다. 그러니 모두의 사랑을 모은다”</b>|여인은 자기 빈 마음을 남의 추억으로 채우고 있다.|그 여인이 밤에 혼자 우는 걸 봤어. 남의 추억을 아무리 봐도 자기 게 아니니까.|차라리 내가 친구가 되어 줄까 싶더라고.|“여인은 왜 추억을 모았느냐?”|빈 마음을 채우려고|팔아서 돈을 벌려고|왕관을 되찾으려고|“네 첫사랑도 내게 다오. 아주 곱게 간직하마.”|사진에 얼굴이 돌아왔다. 지경은 여인에게 차 한 잔을 내주었다. 여인은 다 마시고 떠났다.|낯선 첫사랑들이 네 가슴에 산다. 가끔 이유 없이 그립다.
+54|dh|나팔 부는 장례 행렬|거리 악사|피리솔|32|cit5|찌그러진 나팔|한밤중 대학로에 나팔 소리와 함께 행렬이 지나가요. 전부 사라진 사람들이에요.|독수리 탄 공작이 앞장서요. 저는 뒤에서 따라 불었고요.|그랬더니 행렬 속 한 아이가 돌아봤어요.|나팔 안쪽에 새긴 <b>“질문에 답하는 자만 돌아간다”</b>|길바닥의 왕관 모양 촛농|행렬 명부. 맨 앞 아이의 이름이 <b>한소율</b>|명부의 첫 번째 아이는 시장의 딸이었다.|그 아이가 물었어요. ‘아빠는 아직도 내 이름을 찾고 있어요?’|저는 대답을 못 했어요. 시장이 누군가의 아빠라고 생각해 본 적이 없어서.|“행렬 맨 앞에 선 아이는 누구냐?”|시장의 딸|나팔수의 딸|유령 공주|“죽은 자의 질문에 산 자가 답할 수 있겠느냐?”|행렬이 멈추고 사람들이 하나씩 집 쪽으로 걸어갔다. 아이만 뒤를 돌아보다 사라졌다.|나팔 소리가 네 뼈에 울린다. 행렬은 아직 어딘가를 걷고 있다.
+56|ap|낙타를 탄 공주|보석상|왕지경|51|cit0|잃어버린 왕관|사막 옷을 입은 여인이 보석을 거저 줘. 단, 첫사랑 이야기를 해야 해.|이야기를 하고 나면 그 사람 얼굴이 기억나지 않아.|나는 끝까지 버텼어. 내 첫사랑은 내 남편이거든.|왕관 밑에 깔린 <b>사진들. 얼굴이 하얗다</b>|아스팔트 위의 고운 모래|여인의 일기. <b>“내 사랑은 나를 버렸다. 그러니 모두의 사랑을 모은다”</b>|여인은 자기 빈 마음을 남의 추억으로 채우고 있다.|그 여인이 밤에 혼자 우는 걸 봤어. 남의 추억을 아무리 봐도 자기 게 아니니까.|차라리 내가 친구가 되어 줄까 싶더라고.|“여인은 왜 추억을 모았느냐?”|빈 마음을 채우려고|팔아서 돈을 벌려고|왕관을 되찾으려고|“네 첫사랑도 내게 다오. 아주 곱게 간직하마.”|사진에 얼굴이 돌아왔다. 지경은 여인에게 차 한 잔을 내주었다. 여인은 다 마시고 떠났다.|낯선 첫사랑들이 네 가슴에 산다. 가끔 이유 없이 그립다.
 60|gw|사자 날개 연구실|대학원생|노예준|29|cit1|두꺼운 논문|교수님이 날개가 생겼어요. 그리고 제 논문을 통째로 외워요.|연구실 사람들이 점점 바보가 돼요. 구구단도 잊었어요.|교수님만 세상의 모든 걸 알아요. 표정은 텅 비었고.|논문 저자 칸에서 <b>이름이 하나씩</b> 사라지고 있다|발톱에 긁힌 철학책|연구비 서류. <b>“모든 지식을 한 사람에게. 관리하기 쉽도록.” 시청 승인</b>|시장은 지식을 한 사람에게 몰아 놓고 그 사람만 쥐려 한다.|교수님이 어제 저한테 물으셨어요. ‘내가 왜 공부를 시작했더라?’|다 아는데 그것만 모르신대요. 저는 알아요. 재밌어서라고 하셨거든요.|“교수가 잊어버린 단 하나는?”|공부를 시작한 까닭|구구단|논문 제목|“모르는 것이 있느냐? 그렇다면 너는 필요 없다.”|날개가 떨어지고 교수는 웃었다. 이제 모르는 게 많아서 신나는군.|두꺼운 책 한 권이 네 머리에 꽂혔다. 연구실은 며칠 더 조용하다.
-64|ss|불타는 증언|보험 조사원|도화연|36|cit3|그을린 녹취록|삼성동에서 불이 저절로 나요. 불탄 곳은 다 시장을 고소한 사람 집이에요.|표범 눈을 한 증인이 나타나 거짓 증언을 하죠. 아무도 안 믿을 수가 없어요.|그런데 그 증인, 원 안에 서 있으면 진실만 말해요.|바닥에 분필로 그린 <b>삼각형</b>|그을린 녹취록. 거짓말 부분만 <b>타지 않았다</b>|고소장 목록. 맨 위 고소인은 <b>시장의 아내</b>|시장의 아내가 딸을 찾아 달라고 남편을 고소했었다.|아내분은 지금 요양원에 계세요. 딸 이름만 부르신대요.|저는 이 사건을 사고라고 적었어요. 이제 다시 적으려고요.|“맨 처음 시장을 고소한 사람은?”|시장의 아내|보험 조사원|표범|“삼각형 밖에서는 모두 태워 주마!”|화연은 새 보고서를 냈다. 원인 칸에 적었다. <b>방화, 시장의 지시.</b>|불길이 네 눈동자에 옮았다. 보고서는 아직 책상 서랍에 있다.
-67|bi|나무가 춤추는 공원|지휘자|선율희|45|cit5|부러진 지휘봉|방이동 공원 나무들이 음악에 맞춰 허리를 굽혀요. 처음엔 장관이었죠.|나무가 굽은 만큼 사람들 등도 굽어요. 펴지질 않아요.|유니콘 머리 연주자가 제 지휘봉을 가져갔어요.|나무뿌리에 감긴 <b>악보. 쉼표가 하나도 없다</b>|외뿔에 찔린 북|초대장. <b>“시장 취임 기념, 모두가 고개 숙이는 음악회”</b>|쉼표 없는 음악은 사람을 쉬지 못하게 하고 굽힌다.|저도 단원들에게 그랬어요. 쉬는 부분을 자꾸 줄였죠.|쉼표도 음악이라고 우리 선생님이 그러셨는데.|“악보에서 빠진 것은?”|쉼표|음표|제목|“박자를 놓치면 목이 꺾인다. 자, 시작!”|율희가 빈 손으로 긴 쉼표를 그렸다. 나무도 사람도 천천히 허리를 폈다.|북소리가 네 심장과 박자를 맞춘다. 나무 몇 그루는 아직 굽어 있다.
+64|ss|불타는 증언|보험 조사원|도화연|36|cit0|그을린 녹취록|삼성동에서 불이 저절로 나요. 불탄 곳은 다 시장을 고소한 사람 집이에요.|표범 눈을 한 증인이 나타나 거짓 증언을 하죠. 아무도 안 믿을 수가 없어요.|그런데 그 증인, 원 안에 서 있으면 진실만 말해요.|바닥에 분필로 그린 <b>삼각형</b>|그을린 녹취록. 거짓말 부분만 <b>타지 않았다</b>|고소장 목록. 맨 위 고소인은 <b>시장의 아내</b>|시장의 아내가 딸을 찾아 달라고 남편을 고소했었다.|아내분은 지금 요양원에 계세요. 딸 이름만 부르신대요.|저는 이 사건을 사고라고 적었어요. 이제 다시 적으려고요.|“맨 처음 시장을 고소한 사람은?”|시장의 아내|보험 조사원|표범|“삼각형 밖에서는 모두 태워 주마!”|화연은 새 보고서를 냈다. 원인 칸에 적었다. <b>방화, 시장의 지시.</b>|불길이 네 눈동자에 옮았다. 보고서는 아직 책상 서랍에 있다.
+67|bi|나무가 춤추는 공원|지휘자|선율희|45|cit0|부러진 지휘봉|방이동 공원 나무들이 음악에 맞춰 허리를 굽혀요. 처음엔 장관이었죠.|나무가 굽은 만큼 사람들 등도 굽어요. 펴지질 않아요.|유니콘 머리 연주자가 제 지휘봉을 가져갔어요.|나무뿌리에 감긴 <b>악보. 쉼표가 하나도 없다</b>|외뿔에 찔린 북|초대장. <b>“시장 취임 기념, 모두가 고개 숙이는 음악회”</b>|쉼표 없는 음악은 사람을 쉬지 못하게 하고 굽힌다.|저도 단원들에게 그랬어요. 쉬는 부분을 자꾸 줄였죠.|쉼표도 음악이라고 우리 선생님이 그러셨는데.|“악보에서 빠진 것은?”|쉼표|음표|제목|“박자를 놓치면 목이 꺾인다. 자, 시작!”|율희가 빈 손으로 긴 쉼표를 그렸다. 나무도 사람도 천천히 허리를 폈다.|북소리가 네 심장과 박자를 맞춘다. 나무 몇 그루는 아직 굽어 있다.
 71|yj|천 개의 얼굴|배우|채도경|33|cit6|대본 묶음|제 머릿속에 천 명이 살아요. 배역이 안 빠져나가요.|거울을 보면 매번 다른 얼굴이에요. 제 얼굴이 뭐였는지 모르겠어요.|책을 든 공작이 말했어요. 네 얼굴은 필요 없으니 가져가겠다고.|대본 여백에 도경의 글씨. <b>“나는 누구”</b>가 수백 번|책장마다 바뀌는 사람 얼굴 그림|공작의 책. 접힌 쪽에 <b>시장의 생각</b>: “소율이를 되찾으려면 이름이 천만 개 필요하다”|시장은 딸을 되찾으려고 천만 명의 이름을 모으고 있다.|그 생각을 읽었을 때 저도 모르게 울었어요. 그 배역이 제일 아팠어요.|하지만 남의 딸들 이름으로 자기 딸을 살 수는 없잖아요.|“시장은 왜 천만 개의 이름을 모으느냐?”|딸을 되찾으려고|왕이 되려고|도시를 팔려고|“네 생각을 다 읽었다. 왼쪽부터 치려 했지?”|얼굴이 하나씩 빠져나가고 마지막에 도경이 남았다. 아, 이 얼굴이었지.|천 개의 얼굴 중 하나가 네 것이 되었다. 거울 앞에서 도경은 아직 망설인다.
-51|dp|세 개의 머리가 본 것|교도관|석두만|50|cit1|금 간 유리벽|덕풍 창고에 갇힌 왕이 있네. 머리가 셋인데 셋 다 다른 말을 해.|하나는 어제를, 하나는 오늘을, 하나는 내일을 본다더군.|요즘은 셋이 한목소리로 말해. <b>“그 아비를 막아라.”</b>|유리벽 안쪽에 쓴 <b>어제의 글</b>: “아이가 아팠다”|<b>오늘의 글</b>: “아이가 사라졌다”|<b>내일의 글</b>: “도시가 사라진다”|시장은 아픈 딸을 살리려다 딸을 잃었고, 이제 도시를 잃게 한다.|나도 딸이 있어. 그 애가 아팠다면 나도 뭐든 했을 거야.|그래서 더 막아야 한다고 생각하네. 누가 멈춰 줘야 하니까.|“아이는 처음에 어떠했느냐?”|아팠다|도망쳤다|왕이 되었다|“세 번 이겨라. 어제의 나, 오늘의 나, 내일의 나를!”|왕이 웃으며 사라졌다. 네가 이기는 건 이미 보았다. 그래도 싸워 보고 싶었지.|세 번째 눈이 네 이마 안에서 떴다. 두만은 말없이 문을 잠갔다.
-61|ys|돈으로 산 하루|은행 감사원|금보람|47|cit3|젖은 지폐|시장 금고에 돈이 없어요. 전부 물로 변했거든요.|물을 만지면 누군가의 하루가 보여요. 아이와 놀던 하루, 첫 출근 하루.|시장은 그 물을 매일 한 컵씩 마신대요.|젖은 지폐에 비친 <b>낯선 가족의 저녁</b>|황소와 날개가 새겨진 금고 문|컵 바닥에 남은 글. <b>“소율이와 있던 날은 어디에도 없다”</b>|시장은 딸과 보낸 하루를 찾아 남의 하루를 마신다.|돈은 세면 되는데, 하루는 셀 수가 없네요. 장부에 뭐라고 적어야 할까요.|제 하루도 저 속에 있었어요. 엄마랑 김장하던 날이요.|“시장이 물에서 찾던 것은?”|딸과 보낸 하루|금화|젊음|“물은 포도주로, 피는 기름으로. 너는 무엇으로 바꿔 줄까?”|금고의 물이 비가 되어 내렸다. 거리의 사람들이 갑자기 옛날 생각에 웃었다.|한 컵의 물이 네 목을 넘어갔다. 모르는 아이가 너를 아빠라고 불렀다.
+51|dp|세 개의 머리가 본 것|교도관|석두만|50|bguard|금 간 유리벽|덕풍 창고에 갇힌 왕이 있네. 머리가 셋인데 셋 다 다른 말을 해.|하나는 어제를, 하나는 오늘을, 하나는 내일을 본다더군.|요즘은 셋이 한목소리로 말해. <b>“그 아비를 막아라.”</b>|유리벽 안쪽에 쓴 <b>어제의 글</b>: “아이가 아팠다”|<b>오늘의 글</b>: “아이가 사라졌다”|<b>내일의 글</b>: “도시가 사라진다”|시장은 아픈 딸을 살리려다 딸을 잃었고, 이제 도시를 잃게 한다.|나도 딸이 있어. 그 애가 아팠다면 나도 뭐든 했을 거야.|그래서 더 막아야 한다고 생각하네. 누가 멈춰 줘야 하니까.|“아이는 처음에 어떠했느냐?”|아팠다|도망쳤다|왕이 되었다|“세 번 이겨라. 어제의 나, 오늘의 나, 내일의 나를!”|왕이 웃으며 사라졌다. 네가 이기는 건 이미 보았다. 그래도 싸워 보고 싶었지.|세 번째 눈이 네 이마 안에서 떴다. 두만은 말없이 문을 잠갔다.
+61|ys|돈으로 산 하루|은행 감사원|금보람|47|cit0|젖은 지폐|시장 금고에 돈이 없어요. 전부 물로 변했거든요.|물을 만지면 누군가의 하루가 보여요. 아이와 놀던 하루, 첫 출근 하루.|시장은 그 물을 매일 한 컵씩 마신대요.|젖은 지폐에 비친 <b>낯선 가족의 저녁</b>|황소와 날개가 새겨진 금고 문|컵 바닥에 남은 글. <b>“소율이와 있던 날은 어디에도 없다”</b>|시장은 딸과 보낸 하루를 찾아 남의 하루를 마신다.|돈은 세면 되는데, 하루는 셀 수가 없네요. 장부에 뭐라고 적어야 할까요.|제 하루도 저 속에 있었어요. 엄마랑 김장하던 날이요.|“시장이 물에서 찾던 것은?”|딸과 보낸 하루|금화|젊음|“물은 포도주로, 피는 기름으로. 너는 무엇으로 바꿔 줄까?”|금고의 물이 비가 되어 내렸다. 거리의 사람들이 갑자기 옛날 생각에 웃었다.|한 컵의 물이 네 목을 넘어갔다. 모르는 아이가 너를 아빠라고 불렀다.
 45|dp|무너지지 않는 벽|성벽 기술자|철무림|62|cit4|주춧돌 조각|시장이 도시를 두르는 벽을 쌓고 있어. 밖에서는 안 보이는 벽이야.|벽이 닫히면 명부가 완성돼. 아무도 나갈 수 없지.|내가 설계했네. 딸을 찾을 때까지만 쓴다고 해서.|주춧돌에 <b>설계자의 이름</b>. 무림의 글씨다|폭풍에 부서진 마녀의 등불|설계도 구석에 작은 글씨. <b>“아이 방 창문 하나는 남길 것”</b>|벽에는 단 하나의 빈틈, 소율의 창문이 있다.|그 창문, 시장이 직접 그려 넣었어. 딸이 바깥을 좋아했다고.|그날 그 사람 손이 떨렸지. 나는 그 손을 믿었던 거야.|“벽의 빈틈은 어디냐?”|아이 방 창문|정문|주춧돌|“성벽을 부수는 것은 나다. 네 뼈도 함께.”|창문에서부터 벽이 무너졌다. 무림은 망치를 내려놓고 바깥바람을 마셨다.|폭풍이 네 등에 실렸다. 벽의 주춧돌 몇 개는 아직 땅속에 있다.
 32|cy|세 머리의 계약서|파산 관재인|구본재|55|cit1|불탄 계약서|시장의 첫 계약서를 찾았소. 이십 년 전 것이오.|상대는 불을 뿜는 왕. 머리가 셋이고 하나는 사람 얼굴이라 하오.|조건은 딱 하나였소. <b>“아이의 병을 태워 없앤다.”</b>|불탄 계약서. 작은 글씨가 <b>남아 있다</b>|무너진 병원 터. 아이 침대 하나만 멀쩡하다|작은 글씨: <b>“병과 함께 아이의 이름도 탄다”</b>|악마는 약속을 지켰다. 병과 함께 딸의 이름까지 태웠다.|이름이 타면 아무도 그 아이를 기억 못 하오. 아비만 빼고.|세상이 다 없다는 딸을 혼자 기억하는 거요. 미치지 않고 배기겠소.|“계약서의 작은 글씨는 무엇을 말했느냐?”|이름도 함께 탄다|돈을 갚아라|시장이 된다|“나는 약속을 지켰다! 글씨를 안 읽은 건 그 아비다!”|재 속에서 종이인형 하나가 나왔다. 뒤에 삐뚤빼뚤한 글씨. <b>한소율.</b>|불의 왕이 네 손금에 앉았다. 재가 바람에 날려 무엇도 남지 않았다.
 13|mn|창백한 말을 탄 왕|요양원 원장|안수정|57|cit2|색 바랜 가족사진|시장 부인이 우리 요양원에 계세요. 하루 종일 가족사진을 보시죠.|사진에는 두 사람뿐인데, 가운데가 비어 있어요.|밤이면 나팔 소리와 함께 왕이 와서 부인께 딸 꿈을 팔아요.|가족사진. 빈자리에 <b>작은 손자국</b>|나팔과 북이 울린 자리에 핀 꽃|꿈값 영수증. <b>“꿈 한 번에 기억 하나”</b>|부인은 딸 꿈을 꾸려고 남은 기억을 하나씩 팔고 있다.|어제는 남편 얼굴을 파셨어요. 오늘은 자기 이름을 파시겠대요.|말려도 웃으세요. 꿈에서는 소율이가 뛰어다닌다고.|“부인이 꿈의 값으로 낸 것은?”|기억|보석|머리카락|“사랑이란 스스로 목을 내미는 것. 어서 내밀어라.”|부인이 사진의 빈자리를 쓰다듬다 말했다. 그 사람을… 멈춰 주세요. 소율이도 그걸 바랄 거예요.|달콤한 꿈이 네 눈꺼풀에 앉았다. 부인은 오늘도 웃으며 잠든다.
 20|nh|동굴 속의 재판|동굴 탐험가|곰바위|42|cit6|뿔나팔|산성 밑 동굴에 재판장이 있어. 사자 얼굴 왕이 곰을 타고 판결을 내려.|피고석에 매일 같은 사람이 끌려와. 시장이야. 꿈속의 시장.|판결은 늘 같아. <b>“아비로서 유죄, 사람으로서 유죄.”</b>|뿔나팔에 새긴 <b>이십 년 치 날짜</b>|피고석의 눈물 자국. 소금으로 굳었다|기록. 시장의 마지막 말은 늘 <b>“한 번만 더”</b>|시장은 매일 밤 벌을 받으면서도 멈추지 못한다.|나쁜 놈이라고만 생각했는데, 보고 있으니 숨이 막히더라.|그래도 죄는 죄지. 슬프다고 남의 이름을 뺏을 수는 없어.|“재판에서 시장은 무어라 했느냐?”|한 번만 더|무죄다|모른다|“숨은 것은 모두 찾아낸다. 네 죄는 무엇이냐?”|왕이 나팔을 한 번 불었다. 판결을 미룬다. 산 자의 일은 산 자가 끝내라.|곰의 발소리가 네 뒤를 따른다. 동굴의 재판은 오늘 밤도 열린다.
-68|ny|거짓 천사 둘|시장 비서실장|한지율|40|cit3|비서실 출입증|제가 명부를 나른 사람이에요. 도망치는 중이고요.|시장 옆에는 늘 천사 둘이 서 있어요. 아름답고, 듣기 좋은 말만 해요.|“거의 다 왔습니다. 조금만 더.” 이십 년째 같은 말이에요.|출입증 뒤에 적힌 <b>이름 개수: 9,999,000</b>|불타는 수레바퀴 자국|천사의 쪽지. <b>“천만 개가 차면 아이가 온다고 해 두었다. 물론 거짓”</b>|천만 개를 모아도 딸은 돌아오지 않는다. 처음부터 거짓말이었다.|저는 오래전에 알았어요. 말하지 못했어요. 그 말을 듣는 순간 그분이 무너질까 봐.|제 침묵이 구백만 명의 이름값이 됐네요.|“천만 개가 차면 어떻게 되느냐?”|아무 일도 없다|딸이 온다|시장이 신이 된다|“누가 거짓이라 하더냐? 듣고 싶은 말을 해 주었을 뿐.”|지율은 떨리는 손으로 진술서에 첫 줄을 썼다. <b>저는 알고도 말하지 않았습니다.</b>|달콤한 목소리가 네 귀에 남았다. 거의 다 왔습니다. 조금만 더.
+68|ny|거짓 천사 둘|시장 비서실장|한지율|40|cit0|비서실 출입증|제가 명부를 나른 사람이에요. 도망치는 중이고요.|시장 옆에는 늘 천사 둘이 서 있어요. 아름답고, 듣기 좋은 말만 해요.|“거의 다 왔습니다. 조금만 더.” 이십 년째 같은 말이에요.|출입증 뒤에 적힌 <b>이름 개수: 9,999,000</b>|불타는 수레바퀴 자국|천사의 쪽지. <b>“천만 개가 차면 아이가 온다고 해 두었다. 물론 거짓”</b>|천만 개를 모아도 딸은 돌아오지 않는다. 처음부터 거짓말이었다.|저는 오래전에 알았어요. 말하지 못했어요. 그 말을 듣는 순간 그분이 무너질까 봐.|제 침묵이 구백만 명의 이름값이 됐네요.|“천만 개가 차면 어떻게 되느냐?”|아무 일도 없다|딸이 온다|시장이 신이 된다|“누가 거짓이라 하더냐? 듣고 싶은 말을 해 주었을 뿐.”|지율은 떨리는 손으로 진술서에 첫 줄을 썼다. <b>저는 알고도 말하지 않았습니다.</b>|달콤한 목소리가 네 귀에 남았다. 거의 다 왔습니다. 조금만 더.
 9|ui|왕의 비서들|지하철 가수|나팔순|65|cit2|낙타 방울|낙타 탄 왕이 도시 위를 지나가. 앞에서는 나팔 불고, 뒤에서는 수백 명이 받아 적어.|그게 명부야. 이름을 직접 쓰는 건 그 왕의 비서들이라네.|한 비서가 나한테 물었어. ‘할머니, 저 집에 가고 싶어요.’|낙타 방울 안의 쪽지. <b>“오늘도 삼만 명을 썼습니다. 손이 아픕니다”</b>|잉크로 까맣게 물든 붕대|출근부. 비서는 모두 <b>처음 사라진 사람들</b>이다|명부를 쓰는 비서들도 모두 붙잡힌 시민이었다.|그 애 손을 잡아 줬어. 까만 물이 내 손에도 묻더라.|노래 하나 불러 줄 테니 좀 쉬라고 했지. 다들 펜을 놓고 듣더군.|“명부를 쓰던 비서들은 누구냐?”|처음 사라진 시민들|악마들|시청 직원|“왕 앞에서는 엎드려 말하라. 이름은 무엇이냐!”|팔순의 노래에 수백 개의 펜이 멈췄다. 왕도 잠깐 눈을 감고 들었다.|왕의 목소리가 네 것이 되었다. 비서들은 새 주인을 올려다본다.
 1|ny|첫 번째 왕|이름 없는 소녀|소율|9|cit0|종이인형|…안녕하세요. 저를 볼 수 있어요?|다들 저를 못 봐요. 이름이 없거든요. 아빠만 저를 기억해요.|아빠한테 전해 주세요. 저는 안 아파요. 그리고 이제 그만해도 된다고요.|종이인형 가족. 셋이 <b>손을 잡고 있다</b>|거미줄, 고양이 털, 두꺼비 발자국. <b>왕이 지켜보고 있다</b>|벽에 크레파스로 쓴 글. <b>“아빠 미워하지 마세요. 그래도 막아 주세요”</b>|소율은 사라진 게 아니라 명부의 첫 장에 갇혀 있었다.|왕이 그랬어요. 제가 첫 장이라서, 제가 나가면 책이 닫힌대요.|그러니까 아빠가 책을 덮어야 해요. 아빠가 스스로요.|“아이가 있는 곳은 어디냐?”|명부의 첫 장|하늘나라|시청 지하|“첫 장을 넘긴 자는 너뿐이다. 자, 마지막 장까지 가 보자!”|소율이 종이인형을 네 손에 쥐여 주었다. 아빠 보면 이거 주세요. 꼭이요.|첫 번째 왕의 힘이 네게 무릎을 꿇었다. 종이인형은 바닥에 떨어져 있다.`;
 const EPS=EP_RAW.split("\n").map(l=>{const p=l.split("|");return{no:+p[0],pl:p[1],n:p[2],job:p[3],name:p[4],age:+p[5],sp:p[6],it:p[7],hi:p.slice(8,11),cl:p.slice(11,14),find:p[14],af:p.slice(15,17),q:p[17],an:p.slice(18,21),dm:p[21],a:p[22],b:p[23]};});
@@ -14327,8 +14390,9 @@ function igniteCar(c,opts){
  shakeAt(c,5);beepAt(c,160,.3,"sawtooth",.06);
  floater(c.x,c.y-92,"🔥 "+carLabel(c)+"에 불이 붙었다!","#ffb347");
  /* 운전자 도망: 타고 있던 시민은 차에서 뛰쳐나와 도망친다 */
- if(c.driver&&c!==player.inCar){
-   const d=makeCitizen();d.x=c.x+52;d.y=c.y+16;d.panic=6;d.hp=40;d.needPath=true;
+ if(c.crew&&c.crew.length&&c!==player.inCar)copsOut(c,"불이야! 내려!");
+ else if(c.driver&&c!==player.inCar){
+   const d=makeCitizen();d.x=c.x+52;d.y=c.y+16;d.panic=6;d.needPath=true;
    citizens.push(d);c.driver=false;
    floater(d.x,d.y-88,"불이야! 도망쳐!","#ffd9d9");}
  if(c===player.inCar)
@@ -14379,9 +14443,9 @@ function explodeCar(c){
       if(pr.hp<=0){pr.dead=true;destroyCount++;if(byPlayer)addKarma("bad","prop");
         burst(pr.x+pr.w/2,pr.y+pr.h/2,"#e8dcc0",24,240);}}});
  }finally{crimeBatchDepth--;}
- if(crimeBatchPoints>0){const pts=Math.min(26,crimeBatchPoints),why=crimeBatchWhy;
+ if(crimeBatchPoints>0){const pts=Math.min(70,crimeBatchPoints),why=crimeBatchWhy;crimeBatchTop=0;
    const bx=crimeBatchX,by=crimeBatchY;crimeBatchPoints=0;
-   if(byPlayer)addCrime(pts,why||"차량 폭발",bx,by);}
+   if(byPlayer)addCrime(pts,why||"차량 폭발",bx,by,true);}
  else if(byPlayer)reportCrime(c.police?8:5,carLabel(c)+" 폭발",
    {x:c.x,y:c.y,chance:c.police?0.9:0.5});
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-c.x,ci.y-c.y)<300&&Math.random()<0.8)
@@ -14548,9 +14612,9 @@ function explodeShell(p){
   citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-p.x,ci.y-p.y)<290&&Math.random()<0.8)
     ci.panic=Math.max(ci.panic,4.5);});
  }finally{crimeBatchDepth--;}
- if(crimeBatchPoints>0){const pts=Math.min(30,crimeBatchPoints),why=crimeBatchWhy;
+ if(crimeBatchPoints>0){const pts=Math.min(70,crimeBatchPoints),why=crimeBatchWhy;crimeBatchTop=0;
    const bx=crimeBatchX,by=crimeBatchY;crimeBatchPoints=0;
-   if(byPlayer)addCrime(pts,why||"탱크 포격",bx,by);}
+   if(byPlayer)addCrime(pts,why||"탱크 포격",bx,by,true);}
  checkQuests();updateHUD();}
 
 /* 공격 */
@@ -14636,7 +14700,7 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
    const hits=list.filter(n=>!n.dead&&inArc(n));
    if(hits.length)petSetTarget(hits[0]);
    onHit(hits);
-   hits.forEach(n=>damageInteriorNPC(n,dmg*rand(.9,1.15),player.face));
+   citFist=true;try{hits.forEach(n=>damageInteriorNPC(n,dmg*rand(.9,1.15),player.face));}finally{citFist=false;}
    if(!hits.length&&inInterior&&inInterior.kind==="zoo"&&!angelAtk){const p=zooFence(player.x,player.y,104,player.face);if(p&&!(p.hitT>timeNow)){p.hitT=timeNow+.3;zooFenceHit(p,hv?170:110);}}
    if(!hits.length&&vaultNear(player.x,player.y,reach+18)){if(isTouch())player.face=-Math.PI/2;if(Math.sin(player.face)<-.35)if(!(heist.fiT>timeNow)){heist.fiT=timeNow+.38;vaultHit(hv?170:110);}}
    return;}
@@ -14653,7 +14717,7 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
  if(!hitMonster){
    const citHits=citizens.filter(c=>!c.dead&&inArc(c));
    const polHits=police.filter(p=>!p.dead&&inArc(p));
-   citHits.forEach(c=>damageEntity(c,dmg*rand(.9,1.15),player.face,"citizen"));
+   citFist=true;try{citHits.forEach(c=>damageEntity(c,dmg*rand(.9,1.15),player.face,"citizen"));}finally{citFist=false;}
    polHits.forEach(p=>damageEntity(p,dmg*rand(.9,1.15),player.face,"police"));
    onHit(citHits.concat(polHits));
  }else onHit(enemyHits);
@@ -15529,7 +15593,7 @@ function enterCar(c){
  if(hadDriver&&!c.owned){dgameHit("steal",c);storyHit("steal");if(!c._kmTook){c._kmTook=true;addKarma("bad","steal");}}
  if(c.kind==="tank"&&hadDriver&&!wasParked){
    /* 군 탱크 탈취: 승무원이 도망치고 즉시 큰 사건이 된다 */
-   const d=makeCitizen();d.x=c.x+58;d.y=c.y+18;d.panic=6;d.hp=60;d.needPath=true;
+   const d=makeCitizen();d.x=c.x+58;d.y=c.y+18;d.panic=6;d.needPath=true;
    citizens.push(d);c.speed*=0.3;
    floater(c.x,c.y-96,"탱크를 빼앗겼다!","#ffd9d9");
    c.driver=false;c.parked=false;c.chaseCar=false;c.traffic=false;c.lane=null;c.braking=false;
@@ -15545,8 +15609,9 @@ function enterCar(c){
  if(c.gang||c.gangP){ /* 간부 차를 건드리면 한강파가 나선다 */
    if(c.gang)gangEject(c,true);else{const g=enemies.filter(e=>e.sub==="gang"&&!e.dead&&dist(e,c)<900)[0];if(g)gangRage(g,player);}
    c.gangP=null;c.speed*=.35;}
+ else if(c.crew){copsOut(c,"내려! 경찰차다!");c.out.forEach(q=>{q._car=null;q.chase=wanted>0;});c.crew=null;c.out=[];c.halt=false;c._cop=false;c.speed*=.35;}
  else if(hadDriver){ /* 운전자를 끌어내면 도망친다 */
-   const d=makeCitizen();d.x=c.x+44;d.y=c.y+10;d.panic=5;d.hp=40;
+   const d=makeCitizen();d.x=c.x+44;d.y=c.y+10;d.panic=5;
    d.needPath=true;citizens.push(d);
    floater(c.x,c.y-84,"내 차! 도둑이야!","#ffd9d9");
    c.speed*=0.35;
@@ -15563,7 +15628,7 @@ function enterCar(c){
  else if(c.police){const r=reportCrime(7,"경찰차 절도",{x:c.x,y:c.y,chance:0.65,quiet:true});
    msg=(r==="seen"||r==="unseen")
      ?"🚔 <b>경찰차를 훔쳤다!</b> 아직 신고는 안 됐다 — 조용히 벗어나자"
-     :"🚔 <b>경찰차를 훔쳤다!</b> 신고당했다 — 경찰이 온다";}
+     :"🚔 <b>경찰차를 훔쳤다!</b> 신고가 접수됐다";}
  else if(crook){msg="🚗 <b>차 도둑을 끌어내리고 도난 차를 되찾았다!</b> 죄가 되지 않는다";}
  else if(isRudolph(c)){msg="🦌 <b>루돌프카</b>에 탔다! 세상에서 가장 빠른 차다<br>절대 부서지지 않으니 마음껏 달려라";}
  else if(c.bought){msg="🚗 <b>내 "+garageName(c.gm)+"</b>에 탔다! 매장에서 산 내 차다";}
@@ -15574,17 +15639,17 @@ function enterCar(c){
  else if(c.kind==="super"){
    const r=reportCrime(hadDriver?6:4,"슈퍼카 절도",{x:c.x,y:c.y,chance:hadDriver?0.45:0.2,quiet:true});
    msg="🏎 <b>슈퍼카 "+superModel(c).name+"</b>에 탔다! 엔진 소리가 다르다 — 일반차보다 빠르다"+
-     ((r==="seen"||r==="unseen")?"<br>아직 신고는 안 됐다":"<br><b>신고당했다!</b> 경찰이 온다");}
+     ((r==="seen"||r==="unseen")?"<br>아직 신고는 안 됐다":"<br><b>신고가 접수됐다!</b>");}
  else if(hadDriver){
    const r=reportCrime(5,"차량 절도",{x:c.x,y:c.y,chance:0.45,quiet:true});
    msg=(r==="seen"||r==="unseen")
      ?"🚗 <b>차를 훔쳤다!</b> 운전자가 도망쳤지만 아직 신고는 안 됐다"
-     :"🚗 <b>차를 훔쳤다!</b> 신고당했다 — 경찰이 온다";}
+     :"🚗 <b>차를 훔쳤다!</b> 신고가 접수됐다";}
  else{
    const r=reportCrime(2,"차량 절도",{x:c.x,y:c.y,chance:0.08,quiet:true});
    msg=(r==="seen"||r==="unseen")
      ?"🚗 주차된 차에 탔다. 아무도 신고하지 않았다 — 조용히 출발하자"
-     :"🚗 주차된 차를 훔쳤는데 <b>신고당했다!</b> 경찰이 온다";}
+     :"🚗 주차된 차를 훔쳤는데 <b>신고가 접수됐다!</b>";}
  if(c.kind!=="tank")msg+=isTouch()?"<br>왼쪽 스틱 하나로 운전 — 민 방향으로 가고 놓으면 멈춘다":"<br>WASD 누른 방향으로 운전 · 놓으면 멈춤 · E 내리기";
  toast(msg,4600);
  if(c.kind==="super"){ /* 시동·공회전: 낮은 으르렁 */
@@ -17287,7 +17352,7 @@ function roadPath(c,tx,ty){
  /* 차도 위 목표 T까지 차선 그래프 최단 경로 (웨이포인트 배열) */
  const T=onRoad(tx,ty,-14)?{x:tx,y:ty}:nearestRoadPoint(tx,ty);
  if(segOnRoad(c.x,c.y,T.x,T.y)&&Math.hypot(T.x-c.x,T.y-c.y)<900)return[T];
- if(c===player.inCar)return carPath(c,T);
+ if(c===player.inCar||c.chaseCar&&c.crew)return carPath(c,T); /* 사이렌을 켠 경찰차는 차선 방향에 묶이지 않고 짧은 길로 온다 */
  const g=laneGraph(),N=g.nodes.length;
  const distA=new Float64Array(N).fill(1e18),prev=new Int32Array(N).fill(-1);
  const heap=[]; /* [거리,노드] 이진 힙 */
@@ -18049,7 +18114,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  citizens.forEach(c=>{
    if(thrallWalkOff(c,dt))return;
    if(c.dead){ /* 병원 치료 후 거리에 다시 나타난다 (도시가 비지 않게) */
-     if(c.respawnAt&&Date.now()>=c.respawnAt){c.respawnAt=0;c.dead=false;c.hp=40;c.panic=0;c.act=null;c.chatWith=null;c._enemyOfPlayer=false;c.charmedT=0;c.counterTarget=null;c.counterT=0;
+     if(c.respawnAt&&Date.now()>=c.respawnAt){c.respawnAt=0;c.dead=false;c.hp=CIT_HP;c.panic=0;c.act=null;c.chatWith=null;c._enemyOfPlayer=false;c.charmedT=0;c.counterTarget=null;c.counterT=0;
        if(c.npcId){const n=NAMED_NPCS.find(q=>q.id===c.npcId);c.x=n.x;c.y=n.y;}
        else{const a=rand(0,6.28);c.x=clamp(player.x+Math.cos(a)*rand(620,900),90,W-90);
          c.y=clamp(player.y+Math.sin(a)*rand(460,700),130,H-90);
@@ -18278,6 +18343,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
          floater(p.x,p.y-(isThrall(p)?132:92),thrallTalk(p,pick(["💗 명령만 내려주세요","💗 지켜드리겠습니다","💗 멋지십니다"])),"#ff8fab");
        p.x+=p.vx*dt;p.y+=p.vy*dt;p.walk+=dt*Math.hypot(p.vx,p.vy)*WALK_RATE;
        collide(p,14);return;}}
+   if(p._car&&copBack(p,dt))return; /* 타고 온 차로 돌아가는 중 */
    const mayorNow=getMayor();
    if(p.mayorOrderT>0&&mayorNow&&stealthT<=0&&!player.dead&&!player.jailed&&!inInterior&&!inStation){
      /* 서울시장 명령: 수배가 없어도 플레이어를 쫓아 제압한다 */
@@ -18788,8 +18854,8 @@ function updateCityEnemy(e,d,t,dt){
        if(Math.random()<dt*2.2){beepAt(c,880,.12,"triangle",.035);setTimeout(()=>beepAt(c,660,.12,"triangle",.035),130);}
        if(dd<64||(c.ambT>26&&dd<190)){c.ambState="treat";c.ambT=0;c.speed=0;c.braking=true;
          floater(c.x,c.y-72,"🚑 구급대 도착!","#ffd9d9");
-         citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-c.x,ci.y-c.y)<260&&ci.hp<40){
-           ci.hp=40;ci.panic=0;floater(ci.x,ci.y-88,"치료받았다. 고마워요","#a7f3c9");}});
+         citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-c.x,ci.y-c.y)<260&&ci.hp<(ci.maxhp||CIT_HP)){
+           ci.hp=ci.maxhp||CIT_HP;ci.panic=0;floater(ci.x,ci.y-88,"치료받았다. 고마워요","#a7f3c9");}});
          news("속보: 구급대가 현장에서 부상자를 치료하고 있습니다.");}
      }else if(c.ambState==="treat"){
        c.speed=0;c.braking=true;
@@ -18800,8 +18866,8 @@ function updateCityEnemy(e,d,t,dt){
      c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);
      return;
    }
-   if(c.police&&c.chaseCar&&(wanted===0||player.jailed)){ /* 추격 종료: 철수한다 */
-     c.chaseCar=false;c.base=98;c.parked=false;}
+   if(c.police&&c.chaseCar&&(wanted===0||player.jailed))copLeave(c); /* 추격 종료: 철수한다 */
+   if(c.crew&&copCarTick(c,dt)){c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);return;}
    if(c.police&&c.chaseCar&&wanted>0&&!player.jailed){ /* 출동한 경찰차만 추격 */
      /* 차도로만 쫓는다. 플레이어가 인도·골목에 있으면 가장 가까운
         차도 지점까지만 와서 멈추고, 도보 경찰이 쫓아간다 (인도 주행 금지).
@@ -18886,7 +18952,7 @@ function updateCityEnemy(e,d,t,dt){
        const pos=bl.axis==="ns"?c.y:c.x;
        const keepCol=c.color,keepPol=c.police,keepHp=c.hp;
        assignLane(c,bl,clamp(pos,Math.min(bl.from,bl.to)+60,Math.max(bl.from,bl.to)-60));
-       c.color=keepCol;c.police=keepPol;c.hp=keepHp;c.base=Math.max(88,c.base);
+       c.color=keepCol;c.police=keepPol;c.hp=keepHp;if(keepPol)c.crew=c._crewKeep;c._crewKeep=null;c.base=Math.max(88,c.base);
        c._path=null;c._pathI=0;
      }else if(bl){
        driveOnRoad(c,dt,bpx,bpy,Math.max(88,c.base),95);
@@ -20479,13 +20545,13 @@ function updateHUD(){
      :"마기 "+Math.floor(magi)+"/"+MAGI_MAX+" — 죽이거나 악마를 잡아 채워라";
    fSlot.classList.toggle("ready",ready);fSlot.classList.toggle("on",demonForm);}}
  $("stFill").style.width=player.st+"%";$("stTxt").textContent="기력";
- const wEl=$("wanted"),wKey=wanted+"|"+(unseenT>0.8);
- wEl.style.display=wanted>0?"block":"none"; /* 수배 없을 땐 별 줄 자체를 숨긴다 */
+ const wEl=$("wanted"),wPt=wanted<7?clamp(Math.ceil(starPoints),0,STAR_PT-1):0,wKey=wanted+"|"+(unseenT>0.8)+"|"+wPt;
+ wEl.style.display=wanted>0||wPt>0?"block":"none"; /* 수배도 벌점도 없을 땐 별 줄 자체를 숨긴다 */
  if(wEl._k!==wKey){wEl._k=wKey;
-  wEl.innerHTML=[1,2,3,4,5,6,7].map(i=>'<span class="'+(i<=wanted?"on":"")+'">★</span>').join("");
+  wEl.innerHTML=[1,2,3,4,5,6,7].map(i=>'<span class="'+(i<=wanted?"on":i===wanted+1&&wPt?"part":"")+'"'+(i===wanted+1&&wPt?' style="--p:'+(15+wPt*7)+'%"':"")+'>★</span>').join("");wEl.setAttribute("aria-label","수배 "+wanted+"단계, 다음 별까지 벌점 "+wPt+" / "+STAR_PT);
   wEl.className=(wanted>0&&unseenT>0.8)?"hide":"";}
  $("expFill").style.width=(player.level>=LV_MAX?100:clamp(player.exp/(player.level*60)*100,0,100))+"%";
- $("expTxt").textContent="Lv."+player.level+(player.level>=LV_MAX?" 최고 레벨":" 경험치 "+Math.floor(player.exp)+"/"+(player.level*60));
+ $("expTxt").textContent=player.level>=LV_MAX?"최고":Math.floor(clamp(player.exp/(player.level*60)*100,0,100))+"%";$("expBar").setAttribute("aria-label","경험치 "+Math.floor(player.exp)+" / "+player.level*60);
  const sEl=$("sentence");
  if(player.jailed&&sentenceT>0){sEl.style.display="block";
    const sN=Math.ceil(sentenceT)+"초",kit=player.prison?(prisonKit.spoon?" 🥄":"")+(prisonKit.key?" 🗝":"")+(prisonKit.dig>0?" 🕳"+Math.floor(prisonKit.dig)+"%":""):"";
@@ -21810,6 +21876,11 @@ function floorLabel(desc,f){
  if(desc.kind==="lobby")return f===1?"로비":f===top-1?"임원실":"사무실";
  if(desc.kind==="shop")return f===1?"매장":f===top-1?"사무실":"매장·창고";
  return f===1?"홀":"룸·사무실";}
+/* 일하는 사람은 직업에 맞는 차림만 고른다. 교복 입은 학생은 직원이 될 수 없다 */
+const JOB_LOOK=[[/은행원/,["bteller"]],[/지점장|임원|대표|사장$/,["bmanager"]],[/카페|바리스타|주방/,["barista"]],[/안내|호텔|영화관|극장/,["bteller"]],
+ [/의사/,["cit1"]],[/간호/,["cit0","cit5"]],[/약사/,["cit0","cit1"]],[/상인/,["cit2","cit4"]],[/서점|꽃집/,["cit5","cit1"]],[/사육사|소방/,["cit6"]],[/배달|택배/,["cit7"]],
+ [/회사원|팀장|비서|거래처|매니저|연주자|가수/,["cit0","cit1"]],[/피의자/,["cit1","cit4","cit6"]],[/직원|점원|알바|카페 주인/,["cit0","cit1","cit5"]]];
+const jobLook=role=>{const q=role&&JOB_LOOK.find(q=>q[0].test(role));return q?pick(q[1]):"cit"+irand(0,7);};
 function makeInteriorNPCs(kind,desc){
  interiorNPCs=[];interiorAlertT=0;
  if(desc&&(desc.floor||1)===1)interiorCrimeT=-99;
@@ -21820,9 +21891,9 @@ function makeInteriorNPCs(kind,desc){
   const n={x,y,vx:0,vy:0,face:Math.PI/2,walk:rand(0,6),blink:rand(2,5),
    wait:o.stay?999:rand(0,3),tx:x,ty:y,clerk:!!o.clerk,role:o.role||null,
    aiState:"calm",suspect:0,sawChase:false,lastSeen:null,searchPt:null,searchT:0,lookT:0,loseT:0,
-   hostileKind:o.hostileKind||null,hp:o.hp||40,maxhp:o.hp||40,dead:false,
+   hostileKind:o.hostileKind||null,hp:o.hp||(o.hostileKind?40:CIT_HP),maxhp:o.hp||(o.hostileKind?40:CIT_HP),dead:false,
    hurtT:0,attackT:0,cool:rand(.4,1.2),charmedT:0,panic:0,
-   sprite:o.sprite||"cit"+irand(0,7),spriteH:68,
+   sprite:o.sprite||jobLook(o.role),spriteH:68,
    look:o.look!==undefined?o.look:irand(0,7),
    acc:o.acc!==undefined?o.acc:rollAcc(irand(0,7)),accCol:o.accCol||pick(ACC_COLS),
    pal:{hair:p[0],hairD:p[0],style:"short",jacket:p[1],shirt:"#fff",pants:p[2],shoes:"#eee",
@@ -21839,7 +21910,7 @@ function makeInteriorNPCs(kind,desc){
    if(floor>=9)return;
    const th=GOLDEN_FLOORS[floor];
    if(ROOM_FLOORS[floor]==="cafe"){
-     const st=(x,y,front,boss)=>{const n=mk(pX(x),pX(y),{clerk:true,stay:true,look:0,acc:null,role:boss?"카페 주인":"카페 알바생",sprite:boss?"barista":undefined});n.front=front;return n;};
+     const st=(x,y,front,boss)=>{const n=mk(pX(x),pX(y),{clerk:true,stay:true,look:0,acc:null,role:boss?"카페 주인":"카페 알바생",sprite:boss?"barista":"cit5"});n.front=front;return n;};
      st(775,276,[640,262,938,366],true);st(1130,262,[940,176,1202,366]);
      [[995,583,Math.PI,[878,510,966,560]],[1337,834,0,[1362,752,1460,808]],[1490,834,Math.PI,[1362,752,1460,808]],[166,874,0,[192,790,290,848]],
       [1274,626,-Math.PI/2,[1236,582,1312,658]],[503,572,0,[540,500,658,636]],[292,702,Math.PI,[166,618,262,680]],[1814,868,Math.PI,[1686,776,1784,836]]]
@@ -21892,7 +21963,7 @@ function makeInteriorNPCs(kind,desc){
    else{srow(340,3,360,880,true);srow(500,3,360,880,true);}
    return;}
  if(kind==="hospital"){
-   const doc=(x,y)=>mk(x,y,{role:"의사",hp:60,sprite:"cit1",look:0,acc:null,stay:true});
+   const doc=(x,y)=>mk(x,y,{role:"의사",sprite:"cit1",look:0,acc:null,stay:true});
    const nurse=(x,y)=>mk(x,y,{role:"간호사",hp:50,sprite:pick(["cit0","cit5"]),stay:true});
    if(floor===1){const c=doc(620,266);c.clerk=true;
      doc(380,360);doc(860,360);nurse(300,500);nurse(940,500);
@@ -21907,12 +21978,12 @@ function makeInteriorNPCs(kind,desc){
    if(kind==="lobby")cop(620,340,"경비",110).sprite=gdPick(desc);
    return;}
  if(kind==="lobby"&&floor===top-1){
-   mk(620,260,{role:"임원",hp:70,sprite:"cit1",look:0,acc:null,stay:true});
+   mk(620,260,{role:"임원",hp:70,sprite:"bmanager",look:0,acc:null,stay:true});
    cop(450,350,"경호원",150).sprite="gd2";cop(790,350,"경호원",150).sprite="gd4";
    guest(620,540,"비서");return;}
  if(kind==="lobby"&&floor>1){
    guest(380,420,"직원");guest(620,460,"직원");guest(860,420,"직원");
-   mk(620,270,{role:"팀장",hp:55,sprite:"cit"+irand(0,7),stay:true});return;}
+   mk(620,270,{role:"팀장",hp:55,stay:true});return;}
  if(foodHall(desc)){fhSetup(mk,desc);return;}
  const clerk=mk(620,266,{clerk:true,stay:true,look:0,acc:null,
    role:kind==="fire"?"소방관":kind==="hospital"?"간호사":kind==="lobby"?"안내원":kind==="food"?"직원":"점원"});
@@ -22796,7 +22867,7 @@ function zooPeople(mk){
  const Z=zooOn(),I=ZOO_INFO[Z.id],n=isNight()?I.night:isTouch()?Math.round(I.people*.75):I.people;
  for(let i=0;i<n;i++){const a=irand(0,Z.nodes.length-1),q=Z.nodes[a],p=mk(q.x+rand(-10,10),q.y+rand(-8,8),{role:"손님"});p.quiet=true;p.zv={at:a,from:-1,look:Math.random()<.35&&q.pen?rand(2,7):0,pen:q.pen,spd:rand(40,58),ox:rand(-9,9),oy:rand(-7,7)};}
  if(Z.id==="race")return;
- for(let i=0;i<3;i++){const q=pick(Z.pens),b=Z.nodes.reduce((m,v,k)=>{const d=Math.hypot(v.x-q.x,v.y-q.y);return d<m[0]?[d,k]:m;},[1e9,0])[1],p=mk(Z.nodes[b].x,Z.nodes[b].y,{role:"사육사",hp:60,acc:"cap",accCol:"#4a7a3a"});p.zv={at:b,from:-1,look:4,pen:q,spd:46,ox:0,oy:0};}
+ for(let i=0;i<3;i++){const q=pick(Z.pens),b=Z.nodes.reduce((m,v,k)=>{const d=Math.hypot(v.x-q.x,v.y-q.y);return d<m[0]?[d,k]:m;},[1e9,0])[1],p=mk(Z.nodes[b].x,Z.nodes[b].y,{role:"사육사",acc:"cap",accCol:"#4a7a3a"});p.zv={at:b,from:-1,look:4,pen:q,spd:46,ox:0,oy:0};}
  Z.shop.forEach(s=>{if(!s.kx)return;s.who=mk(s.x,s.ky-16,{clerk:true,stay:true,look:0,acc:"cap",accCol:"#c8443a",role:"직원"});const i=interiorNPCs.indexOf(s.who);if(i>=0)interiorNPCs.splice(i,1);s.who.x=s.x;s.who.y=s.ky-16;s.who.face=Math.PI/2;}); /* 매점 직원은 계산대 뒤에 서 있다 */
  const d=Z.D.desk;mk(d[0]*ZOO_K,d[1]*ZOO_K,{clerk:true,stay:true,look:0,acc:null,role:"동물원 안내원"});[["gd3",-92],["gd5",92]].forEach(([g,x])=>{const n=mk(d[0]*ZOO_K+x,d[1]*ZOO_K+34,{stay:true,look:0,acc:null,role:"동물원 경비",sprite:g});n.face=Math.PI/2;});zooFolk(mk);}
 const ZOO_SAY=["우와, @이다!","@ 정말 귀엽다","사진 찍어야지","저기 봐, @!","또 오고 싶다","@ 처음 봐"];
@@ -26578,7 +26649,7 @@ function applySave(d){
  player.jailed=!!pl.jailed;player.prison=player.jailed&&!!pl.prison;player.prisonSleep=false;$("wrap").classList.toggle("prison",player.prison);
  crimePoints=clamp(num(d.crimePoints,0,60,0),0,60);
  wanted=clamp((d.wanted!==undefined?d.wanted:starsFor(crimePoints))|0,0,7);
- starPoints=clamp(num(d.starPoints,0,80,0),0,80);starCooldownUntil=timeNow+6;heliAt=0;
+ starPoints=clamp(num(d.starPoints,0,80,0),0,STAR_PT-1);heliAt=0;
  lastKnown=d.lastKnown&&isFinite(d.lastKnown.x)?{x:clamp(d.lastKnown.x,40,W-40),y:clamp(d.lastKnown.y,60,H-30)}:null;
  policeAlert=false;inZoneNow=false;_wasInZone=false; /* 불러오면 경찰은 수색부터 다시 한다 */
  sentenceT=Math.max(0,num(d.sentenceT,0,100000,0));
@@ -27176,7 +27247,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p171";
+const BUILD="20261228-p172";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
