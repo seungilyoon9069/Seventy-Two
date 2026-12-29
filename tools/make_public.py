@@ -88,6 +88,9 @@ if TWO:
     for q in m["icons"]: q["src"] = ART + q["src"]
     (OUT / "manifest.webmanifest").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
 else: shutil.copytree(SRC / "assets", OUT / "assets")
+# 진은 내 게임에만 있다. 공개용에는 그림과 소리도 넣지 않는다 (도감 얼굴만 남긴다)
+if not TWO:
+    for q in [*(OUT / "assets").glob("jin-*"), *(OUT / "assets").glob("folk8-m-jin*")]: q.unlink()
 (OUT / "index.html").write_text(t, encoding="utf-8")
 (OUT / "version.json").write_text('{"build": "%s"}\n' % BUILD)
 PRE = "castlethird-cache-" if TWO else "castlepublic-cache-"
