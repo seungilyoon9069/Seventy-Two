@@ -65,6 +65,11 @@ if TWO:  # 처음부터 따라다니는 하급 용병 한 명
 if TWO:  # 처음부터 9번 서재환이 골라져 있다 (다른 캐릭터로 바꿀 수 있다)
     r('let mode="title",selChar=1,', 'let mode="title",selChar=8,')
     r("\n   selChar=1;\n", "\n   selChar=8;\n")
+# 드롭테일은 내 게임에만 있다. 공개용에는 차도 그림도 넣지 않는다 (차 목록과 성능표에서 같은 줄을 뺀다)
+t, n = re.subn(r' \{name:"롤스로이스 라 로즈 누아르 드롭테일".*\n', "", t); assert n == 1, n
+r(",[601,.88,37,2500,2.0]];", "];")
+r("D부터 SSSS까지 149종", "D부터 SSS까지 148종")
+r(" dropGift=false;giveDroptail();\n", ""); r("dropGift=!!d.drop1;giveDroptail();", "")
 # 저장: 칸 이름과 형식 번호가 달라 내 게임 저장을 읽지도, 넘겨주지도 않는다
 r('const SAVE_KEY="72demon-save-v1";', 'const SAVE_KEY="%s";' % ("castle-third-save-v1" if TWO else "castle-public-save-v1"))
 VER = 102 if TWO else 101
@@ -90,7 +95,7 @@ if TWO:
 else: shutil.copytree(SRC / "assets", OUT / "assets")
 # 진은 내 게임에만 있다. 공개용에는 그림과 소리도 넣지 않는다 (도감 얼굴만 남긴다)
 if not TWO:
-    for q in [*(OUT / "assets").glob("jin-*"), *(OUT / "assets").glob("folk8-m-jin*")]: q.unlink()
+    for q in [*(OUT / "assets").glob("jin-*"), *(OUT / "assets").glob("folk8-m-jin*"), OUT / "assets/car-droptail-v1.webp"]: q.unlink()
 (OUT / "index.html").write_text(t, encoding="utf-8")
 (OUT / "version.json").write_text('{"build": "%s"}\n' % BUILD)
 PRE = "castlethird-cache-" if TWO else "castlepublic-cache-"
@@ -98,6 +103,7 @@ s = (SRC / "sw.js").read_text(encoding="utf-8")
 s, n = re.subn(r'const CACHE = "[^"]+"', f'const CACHE = "{PRE}{BUILD}"', s); assert n == 1
 assert s.count('"castle-cache-"') == 1
 if TWO: s = s.replace('"assets/manifest.webmanifest"', '"manifest.webmanifest"').replace('"assets/', '"' + ART)
+s = re.sub(r'  "[^"]*car-droptail-v1\.webp",\n', "", s)
 (OUT / "sw.js").write_text(s.replace('"castle-cache-"', f'"{PRE}"'), encoding="utf-8")
 for m in re.finditer(r".{0,50}(500억|Lv\.20|50000000000|72demon-save).{0,50}", t): print("확인:", m.group(0))
 if not TWO: subprocess.run([sys.executable, __file__, BUILD, "castle2"], check=True)
