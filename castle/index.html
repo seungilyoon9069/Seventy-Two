@@ -1141,7 +1141,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .hrTabs,.hrAmt{display:flex;gap:6px;margin:8px 0}.hrTabs>.dBtn,.hrAmt>.dBtn{flex:1;margin:0;padding-left:2px;padding-right:2px;text-align:center;justify-content:center;white-space:nowrap}.hrRow{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--g1);background:rgba(20,14,10,.55);color:#ece2cf;text-align:left;font:inherit;box-sizing:border-box}button.hrRow{cursor:pointer}.hrRow.on{background:rgba(226,189,120,.24);border-color:#ffd60a}.hrF{flex:none;display:inline-block;image-rendering:auto}.hrT{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:15px}.hrT small,.hrO small{font-size:12px;color:#c9b894}.hrO{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#ffd60a;font-size:15px}.hrC{display:inline-block;min-width:20px;height:20px;line-height:20px;margin-right:6px;text-align:center;font-style:normal;font-size:13px;border:1px solid #16100c}.hrMy{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding:8px;border:1px solid var(--g1);font-size:14px;line-height:1.55}.hrMy .dBtn{width:auto;margin:0;flex:none}.hrPad .dcell{text-align:center}.hrPad .hrF{display:block;margin:0 auto 4px}.hrPad .dcell>b{display:block;font-size:14px;white-space:nowrap}.hrPad .dcell .sk{text-align:center}.ltHold{margin-top:8px;padding:8px;border:1px solid var(--g1);background:rgba(226,189,120,.1)}.ltHold>.dBtn{width:100%;margin-top:6px}.ltIn,.ltBtns{display:flex;gap:6px;margin-top:6px}.ltIn input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid var(--g2);border-radius:0;background:#0f0d0b;color:#fff;font:16px Galmuri11,sans-serif}.ltIn .dBtn{width:auto;flex:none}.ltBtns .dBtn{flex:1;min-width:0;padding:8px 2px;text-align:center;font-size:12px}.ltIn .dBtn,.ltBtns .dBtn{margin:0}
 .ltRow{display:flex;align-items:center;gap:8px;padding:3px 6px;border-bottom:1px solid rgba(210,171,104,.18)}.ltRow b{width:22px;color:var(--sub);font-weight:normal;font-size:12px}.ltRow span{flex:1}.ltRow small{color:var(--sub)}.ltRow.win{background:rgba(226,189,120,.18)}.ltRow.win small{color:var(--g1)}
 .ltHelp div{display:flex;gap:8px;padding:4px 6px;font-size:12.5px;border-bottom:1px solid rgba(210,171,104,.18)}.ltHelp b{width:30px;color:var(--g1);font-weight:normal}.ltHelp span{flex:1}.ltHelp i{font-style:normal}.ltHelp small{width:66px;text-align:right;color:var(--sub)}
-.rcStat{display:grid;grid-template-columns:26px 1fr;gap:3px 5px;align-items:center;font-size:11px;margin:4px 2px 6px;text-align:left}.rcStat i{height:6px;border:1px solid var(--g3);background:#080605}.rcStat u{display:block;height:100%;background:linear-gradient(#fff1cc,#d2ab68 55%,#8a6534)}
+.rcStat{display:grid;grid-template-columns:26px 1fr;gap:3px 5px;align-items:center;font-size:11px;margin:4px 2px 6px;text-align:left}.rcStat i{height:6px;border:1px solid var(--g3);background:#080605}.csStat{grid-template-columns:24px 1fr 50px}.csStat b{font-weight:normal;text-align:right;color:#e2d3b0;white-space:nowrap}.rcStat u{display:block;height:100%;background:linear-gradient(#fff1cc,#d2ab68 55%,#8a6534)}
 /* ===== 상태창: 반듯한 네모, 가죽 바탕에 가는 금테와 바늘땀. 게이지는 얇고 길게 ===== */
 #statBox{width:182px!important;box-sizing:border-box;border:1px solid #c79a5b!important;border-image:none!important;border-radius:0!important;padding:6px 9px 5px!important;background:linear-gradient(160deg,rgba(255,226,180,.13),rgba(255,226,180,0) 38%),linear-gradient(#3a241a,#24150f 55%,#1a0f0b) border-box!important;box-shadow:inset 0 1px 0 rgba(255,232,196,.38),inset 0 -1px 0 rgba(0,0,0,.6),0 1px 0 #6d4a26,0 4px 9px rgba(0,0,0,.45)!important;filter:none!important}
 #statBox::before{left:3px!important;right:3px;top:3px!important;bottom:3px;width:auto!important;height:auto!important;margin:0!important;transform:none!important;background:none!important;border:1px dashed rgba(238,196,142,.34);pointer-events:none}
@@ -1364,12 +1364,12 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     병원에 실려가면 치료비가 차감된다. 시간은 한국 현실 시간, 날씨는 서울 현실 날씨 그대로다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
-    <b>🏎 차</b> — 기아 모닝부터 부가티까지 D부터 SSS까지 126종이 실제 크기와 실제 최고 속도로 나온다. S부터는 슈퍼카다. 매장과 <b>도감</b>의 자동차 칸에서 브랜드를 고르면 등급별로 볼 수 있다. 슈퍼카는 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 승용차와 포르쉐 911을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
+    <b>🏎 차</b> — 기아 모닝부터 부가티까지 D부터 SSS까지 146종이 실제 크기와 실제 최고 속도로 나온다. S부터는 슈퍼카다. 매장과 <b>도감</b>의 자동차 칸에서 브랜드를 고르면 등급별로 볼 수 있다. 차마다 속도, 가속, 코너링, 브레이크, 튼튼함, 크기가 다르다. 무거운 차가 튼튼하고, SUV와 트럭은 잔디밭에서 덜 느려진다. 동네마다 다니는 차가 달라서 <b>강남과 한남동</b>에는 A 이상이 많고, 희귀한 차는 아주 드물게 보인다. 시작할 때 승용차와 포르쉐 911을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
     <b>🔑 내 차 찾기·차키</b> — 메뉴의 <b>🔑 내 차</b>(PC는 <b>K</b>)를 누르면 화살표로 찾거나, 자동으로 걸어가거나, 3만 원에 곁으로 부를 수 있다. 내 차는 내리면 저절로 잠겨 도둑맞지 않는다.<br>
     <b>🦹 범죄자들</b> — 강도·취객·악마 계약자는 스스로 소매치기, 차 절도, 강도, 폭행, 살인을 저지른다. 들키면 경찰이 쫓는다. 범인을 잡으면 사례금을 받고, 그들이 한 일은 내 죄가 되지 않는다.<br>
     <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.<br>
     <b>🛡 탱크 타기·포격</b> — 7성 탱크에 가까이 가서 타면 직접 운전할 수 있다. 포탑은 조준 대상을 따라 돌고, 모바일은 <b>💥 포격 버튼</b>, PC는 <b>클릭·Space·F</b>로 발사한다 (재장전 약 2.4초, 반동 있음). 포탄이 터지면 사람·차·시설이 범위 피해를 입고, 차가 폭발하면 옆 차까지 연쇄로 터질 수 있다. 포격으로 사람을 해치거나 차를 부수면 신고·수배가 크게 오른다.<br>
-    <b>🔥 스킬로 차 공격</b> — 악마 공격 스킬(폭발·난사·저격·지진·번개·냉기·독안개 등)은 차에도 닿는다. 차는 튼튼해서 여러 번 맞아야 하고(일반차 1250·경찰차 1800·슈퍼카 1550·트럭 2400·버스 3200·탱크 8000), 체력이 다하면 바로 터지지 않고 연기→불길 단계 뒤 잠시 후 폭발한다. 왕급 악마 스킬은 중심 직격 3회 안팎, 낮은 등급은 훨씬 여러 번 맞아야 불이 붙는다. 폭발하면 주변 사람·차에 연쇄 피해를 주고 신고·수배 반응이 따른다. 타고 있는 차는 내 스킬에 맞지 않는다.<br>
+    <b>🔥 스킬로 차 공격</b> — 악마 공격 스킬(폭발·난사·저격·지진·번개·냉기·독안개 등)은 차에도 닿는다. 차는 튼튼해서 여러 번 맞아야 하고(승용차 1200 안팎·경찰차 1800·슈퍼카 1500 이상·트럭 2400·버스 3200·탱크 8000), 체력이 다하면 바로 터지지 않고 연기→불길 단계 뒤 잠시 후 폭발한다. 왕급 악마 스킬은 중심 직격 3회 안팎, 낮은 등급은 훨씬 여러 번 맞아야 불이 붙는다. 폭발하면 주변 사람·차에 연쇄 피해를 주고 신고·수배 반응이 따른다. 타고 있는 차는 내 스킬에 맞지 않는다.<br>
     <b>🎯 스킬 범위</b> — 보이는 동그라미가 곧 실제 맞는 범위다 (차도 중심이 원 안에 있을 때만 맞는다). 피해는 중심이 가장 세고 가장자리는 45%로 줄어들어, 왕급이라도 범위 전체가 한 번에 죽지는 않는다.<br>
     <b>💼 알바·직업</b> — 메뉴의 <b>알바·직업</b> 버튼에서 카페·편의점·약국·음식점·배달·사무직·병원 보조·경찰·소방관 일을 볼 수 있다. 각 근무지(카페/편의점/약국/음식점 카운터, 오피스 로비, 병원 안내데스크, 경찰서 민원실, 광화문 소방서)에 들어가 근무를 시작하면 주문·제조 순서·계산·재고·분류·상황 판단·배송 경로·타이밍 같은 장소별 업무 8개를 하고, 시급+팁+보너스를 받는다. 직업마다 숙련도·직급·시급이 따로 오르고, 근무하면 피로도가 쌓인다 (자거나 샤워하면 풀린다).<br>
     <b>👕 옷가게·옷장</b> — 광화문 편의점 아래 <b>옷가게</b>(명동·대학로·동대문 패션 가게도 가능)에서 상의·하의·모자·신발·액세서리를 <b>종류마다 50종</b>씩 보고, 사서 장착하면 능력치만 적용되고 캐릭터 모습은 원래 그대로다. 아이템 카드와 미리보기에도 원래 캐릭터 모습만 보인다. 옷가게 화면 위쪽 <b>✨ 명품샵 구역</b>과 골든캐슬 북쪽 <b>청담 명품거리</b> 매장에서는 <b>에르메스·샤넬·디올·프라다·구찌·루이비통·나이키·발렌시아가</b> 브랜드 상품을 종류마다 3종씩 살 수 있고, 브랜드마다 색감·무늬·가격대가 다르다. 옷마다 체력·마력·속도·매력·방어 능력치가 붙고 착용하면 실제로 적용되며, 같은 브랜드를 모으면 세트 보너스가 붙는다. 시계 탭에는 유명 브랜드 20곳 × 10종이 있고 장착하면 능력치만 오른다. 골든캐슬 9층 옷방에는 모든 옷과 시계가 다 들어 있다. 산 옷은 메뉴의 <b>👕 옷장</b>에서 언제든 장착·해제하고, 장착 상태는 저장된다. 외형이 바뀌지 않으므로 장착으로 감지가 줄지는 않는다.<br>
@@ -2288,7 +2288,7 @@ const SUPER_MODELS=[
  {name:"애스턴마틴 DB12",g:"SS",won:33000e4,km:325,z:3.6,t:"p",r:[535,1013,82,181,60],color:"#0f553c"},
  {name:"벤틀리 컨티넨탈 GT",g:"SS",won:39000e4,km:335,z:3.6,t:"g",r:[173,386,82,186,60],color:"#125335"},
  {name:"부가티 시론",g:"SSS",won:500000e4,km:420,z:2.4,t:"x",r:[524,386,91,174,38],color:"#0c2963"},
- {name:"테슬라 사이버트럭",g:"S",won:14500e4,km:209,z:2.7,t:"t",r:[262,1808,113,203,155],color:"#959caa"},
+ {name:"테슬라 사이버트럭",g:"S",won:14500e4,km:180,z:4.3,t:"t",r:[262,1808,113,203,155],color:"#959caa"},
  {name:"페라리 296 GTB",g:"S",won:42000e4,km:330,z:2.9,t:"p",r:[601,190,90,175,68],color:"#d00d10"},
  {name:"메르세데스 G바겐",g:"S",won:26000e4,km:220,z:4.3,t:"v",r:[377,1808,103,182,29],color:"#191d27"},
  {name:"람보르기니 우라칸",g:"SS",won:45000e4,km:325,z:2.9,t:"p",r:[257,386,86,173,146],color:"#62c30d"},
@@ -2411,14 +2411,57 @@ const SUPER_MODELS=[
  {name:"람보르기니 시안",g:"SSS",won:450000e4,km:350,z:2.8,t:"x",r:[97,2245,97,191,76],color:"#47562c"},
  {name:"람보르기니 센테나리오",g:"SSS",won:300000e4,km:350,z:2.8,t:"x",r:[196,2245,97,189,59],color:"#3b3a3c"},
  {name:"람보르기니 베네노",g:"SSS",won:600000e4,km:355,z:2.9,t:"x",r:[295,2245,98,192,102],color:"#66656a"},
- {name:"람보르기니 쿤타치 LPI",g:"SSS",won:350000e4,km:355,z:2.8,t:"x",r:[395,2245,98,187,230],color:"#e6e5ea"}];
+ {name:"람보르기니 쿤타치 LPI",g:"SSS",won:350000e4,km:355,z:2.8,t:"x",r:[395,2245,98,187,230],color:"#e6e5ea"},
+ {name:"벤틀리 벤테이가",g:"S",won:32000e4,km:290,z:4.5,t:"v",r:[495,2245,91,196,35],color:"#4a1318"},
+ {name:"벤틀리 플라잉스퍼",g:"S",won:33000e4,km:333,z:3.8,t:"g",r:[588,2245,94,204,168],color:"#c6a474"},
+ {name:"벤틀리 컨티넨탈 GTC",g:"SS",won:43000e4,km:318,z:4.1,t:"g",r:[684,2245,90,186,102],color:"#2677bf"},
+ {name:"벤틀리 컨티넨탈 GT 스피드",g:"SS",won:45000e4,km:335,z:3.2,t:"g",r:[776,2245,85,186,50],color:"#890f18"},
+ {name:"벤틀리 벤테이가 EWB",g:"SS",won:38000e4,km:290,z:4.6,t:"v",r:[863,2245,86,203,219],color:"#dedadb"},
+ {name:"벤틀리 뮬산",g:"SS",won:55000e4,km:296,z:5.3,t:"g",r:[0,2451,94,214,39],color:"#4c171d"},
+ {name:"벤틀리 바투르",g:"SSS",won:260000e4,km:336,z:3.4,t:"g",r:[96,2451,89,188,142],color:"#ee760f"},
+ {name:"벤틀리 바칼라",g:"SSS",won:250000e4,km:322,z:3.5,t:"g",r:[187,2451,90,188,198],color:"#c6c6c6"},
+ {name:"벤틀리 컨티넨탈 GT3",g:"SSS",won:90000e4,km:285,z:3,t:"p",r:[279,2451,93,186,45],color:"#2c2e2f"},
+ {name:"벤틀리 EXP 100 GT",g:"SSS",won:350000e4,km:300,z:2.5,t:"g",r:[374,2451,117,222,202],color:"#e0c7a4"},
+ {name:"테슬라 모델3",g:"B",won:5200e4,km:201,z:6.1,t:"s",r:[493,2451,89,181,209],color:"#d1d1d5"},
+ {name:"테슬라 모델Y",g:"B",won:5300e4,km:217,z:5.9,t:"v",r:[584,2451,90,182,38],color:"#12275f"},
+ {name:"테슬라 모델S",g:"A",won:11700e4,km:250,z:3.2,t:"g",r:[676,2451,93,190,26],color:"#191a1d"},
+ {name:"테슬라 모델X",g:"A",won:12900e4,km:250,z:3.9,t:"v",r:[771,2451,96,193,143],color:"#8c8f96"},
+ {name:"테슬라 모델S 플래드",g:"S",won:14000e4,km:322,z:2.1,t:"p",r:[869,2451,89,190,67],color:"#c10d1f"},
+ {name:"테슬라 모델X 플래드",g:"S",won:15000e4,km:262,z:2.6,t:"v",r:[0,2675,103,193,63],color:"#205230"},
+ {name:"테슬라 로드스터",g:"S",won:15500e4,km:201,z:3.9,t:"p",r:[105,2675,78,151,197],color:"#f7cc1b"},
+ {name:"테슬라 사이버트럭 사이버비스트",g:"SS",won:18000e4,km:209,z:2.7,t:"t",r:[185,2675,123,218,155],color:"#949caa"},
+ {name:"테슬라 로드스터 2020",g:"SSS",won:30000e4,km:400,z:2.1,t:"x",r:[310,2675,95,178,94],color:"#7145a8"},
+ {name:"테슬라 세미",g:"SSS",won:40000e4,km:120,z:5,t:"t",r:[407,2675,107,322,144],color:"#fd720a"}];
 const RUDOLPH=10,CAR_K=3; /* CAR_K: 새 차 그림은 예전 차보다 세 배 촘촘하다 */
 SUPER_MODELS.forEach(m=>{if(m.r){m.cw=m.r[2]/CAR_K;m.ch=m.r[3]/CAR_K;m.speed=m.gift?1.35:/S/.test(m.g)?clamp(.82+(m.km-240)/600,.82,1.12):1;}});
+/* 차마다의 실제 성능(어림값). SUPER_MODELS 순서대로 [마력, 코너링 G, 100km/h에서 서는 거리 m, 무게 kg, 폭 m] */
+const CAR_SPEC=[[680,1.02,34,1685,1.98],[650,.95,35,2244,1.97],[1500,1.08,31,1996,2.04],[600,.76,42,3000,2.03],[830,1.1,31,1470,1.96],[585,.72,41,2560,1.98],[640,1.08,31,1422,1.93],[720,1.12,30,1419,1.93],[450,1.06,33,1515,1.85],[571,.8,39,2560,2.02],0,[76,.78,42,940,1.6],[76,.75,42,985,1.6],[76,.71,44,1030,1.6],[75,.78,42,900,1.6],[59,.72,47,850,1.5],[67,.77,42,930,1.68],[52,.71,48,800,1.5],[17,.6,52,474,1.24],[133,.62,50,1900,1.74],[133,.62,50,1950,1.74],[123,.84,39,1245,1.83],[123,.79,40,1215,1.77],[149,.8,40,1345,1.8],[180,.86,38,1520,1.86],[149,.81,39,1330,1.83],[141,.8,40,1425,1.83],[139,.79,40,1340,1.83],[150,.8,39,1435,1.82],[123,.83,39,1230,1.8],[160,.86,38,1440,1.86],[281,.81,39,1780,1.9],[160,.86,38,1440,1.86],[198,.84,38,1590,1.88],[180,.81,39,1530,1.87],[295,.79,40,1965,1.98],[294,.74,42,2085,2.0],[281,.81,39,1820,1.9],[198,.84,38,1600,1.88],[170,.77,41,1520,1.89],[304,.88,37,1785,1.93],[304,.92,36,1625,1.85],[304,.81,39,2055,1.98],[258,.9,36,1720,1.9],[255,.88,36,1825,1.88],[304,.85,38,1865,1.91],[380,.84,38,2130,1.93],[381,.84,38,2170,2.0],[375,.82,38,2215,2.02],[252,.88,37,1745,1.89],[530,.8,38,2505,2.05],[570,1.06,33,1785,1.9],[610,1.06,33,1640,1.94],[353,.86,37,2055,1.98],[510,1.01,34,1770,1.89],[585,1.04,34,1775,1.98],[450,.96,35,1720,1.92],[430,.89,37,1850,1.95],[1000,1.12,30,1670,1.97],[916,1.18,30,1490,1.95],[650,.92,34,2200,2.02],[620,1.02,33,1570,1.97],[680,1.08,31,1498,1.96],[761,1.0,35,2295,1.97],[887,1.16,30,1675,1.94],[1600,1.24,29,1420,2.03],[730,1.16,31,1350,2.04],[1600,1.45,27,1450,2.0],[1140,1.15,31,1395,2.0],[1914,1.12,32,2300,1.99],[1160,1.45,27,1270,1.92],[963,1.15,30,1585,1.99],[900,1.6,25,875,1.9],[1500,1.08,32,1590,2.05],[602,1.14,31,1250,2.06],[1050,1.08,32,1430,2.0],[1600,1.1,31,1976,2.0],[525,1.28,29,1450,1.9],[765,1.18,29,1339,1.93],[1015,1.12,30,1772,2.03],[840,1.14,30,1485,1.97],[1500,1.15,30,1961,2.02],[650,1.1,31,1640,1.9],[510,1.2,30,1435,1.85],[640,.95,34,2220,2.0],[640,1.18,29,1339,1.95],[800,1.06,32,1630,1.97],[265,.89,36,1845,1.92],[353,.92,35,1870,1.94],[300,1.02,34,1410,1.8],[300,1.03,34,1410,1.8],[408,.93,36,2130,1.97],[180,.81,39,1525,1.87],[240,.72,43,2200,2.0],[229,.84,38,1945,1.88],[229,.84,38,1920,1.89],[156,.86,38,1395,1.85],[280,.95,35,1470,1.83],[147,.85,38,1330,1.85],[139,.83,39,1310,1.78],[180,.87,37,1420,1.8],[150,.88,37,1330,1.79],[140,.81,40,1080,1.71],[108,.8,41,1080,1.72],[115,.8,41,1090,1.74],[90,.83,39,1120,1.73],[102,.8,40,980,1.63],[420,1.1,32,1420,1.8],[360,.88,36,2295,1.94],[394,1.04,33,1580,1.85],[450,1.07,33,1555,1.85],[450,1.05,33,1665,1.85],[580,1.08,31,1640,1.9],[510,1.18,30,1418,1.85],[480,.94,35,1605,1.86],[700,1.25,29,1470,1.88],[680,1.6,25,1030,2.0],[520,1.0,34,1430,1.9],[640,1.02,33,1665,2.06],[700,1.08,31,1575,2.03],[640,1.1,31,1422,1.93],[640,1.13,30,1379,1.93],[666,.98,33,2150,2.03],[819,1.12,30,1595,2.1],[770,1.15,30,1520,2.06],[750,1.2,29,1450,2.08],[814,1.1,30,1595,2.1],[550,.86,37,2415,2.0],[635,.9,37,2437,1.98],[550,.93,36,2335,1.96],[782,.97,34,2459,1.97],[550,.84,38,2514,2.0],[512,.82,40,2685,1.93],[740,.97,34,2200,1.97],[659,.97,34,2150,1.97],[600,1.5,27,1300,2.05],[1340,.95,35,1900,2.4],[283,.88,37,1765,1.85],[299,.85,38,1920,1.92],[670,.92,36,2069,1.96],[670,.88,37,2352,2.0],[1020,.98,34,2162,1.99],[1020,.9,36,2455,2.0],[292,.98,35,1305,1.85],[845,.8,40,3104,2.03],[1020,1.12,31,1900,2.0],[1000,.6,55,12000,2.5]];
+SUPER_MODELS.forEach((m,i)=>{const q=CAR_SPEC[i];if(!q)return;[m.hp,m.gf,m.br,m.kg,m.wd]=q;
+ m.tough=Math.round((clamp(1250*Math.pow(m.kg/1500,.6),800,4000)+(/S/.test(m.g)?300:0))/10)*10; /* 무거운 차가 튼튼하다 */
+ m.off=m.t==="v"?.78:m.t==="t"?.75:/다카르/.test(m.name)?.85:.62;}); /* 잔디밭에서 낼 수 있는 속도 */
+/* 길에서 만날 무게: 실제 도로에서 흔한 차일수록 크다. 슈퍼카는 등급과 값으로 정한다 (비쌀수록 드물다) */
+const CAR_ROAD={"기아 모닝":50,"현대 캐스퍼":40,"기아 레이":60,"쉐보레 스파크":35,"현대 아토스":2,"현대 i10":1,"대우 마티즈":4,"르노 트위지":2,"현대 포터":80,"기아 봉고":40,"현대 아반떼":100,"현대 베뉴":12,"기아 셀토스":60,"기아 K5 왜건":2,"현대 코나":30,"기아 니로":22,"쉐보레 트랙스":22,"르노 아르카나":8,"기아 K3":32,"현대 쏘나타":80,"기아 쏘렌토":90,"기아 K5":60,"현대 그랜저":100,"현대 투싼":60,"현대 팰리세이드":45,"기아 카니발":80,"현대 싼타페":75,"기아 K8":28,"KG 토레스":16,"제네시스 G80":40,"제네시스 G70":8,"제네시스 GV80":22,"BMW 5시리즈":14,"메르세데스 E클래스":15,"제네시스 GV70":22,"제네시스 G90":6,"BMW X5":5,"메르세데스 GLE":5,"아우디 A6":5,"포르쉐 마칸":1.5,"포르쉐 파나메라":1.5,"포르쉐 718 박스터":0.6,"포르쉐 718 카이맨":0.6,"포르쉐 타이칸":0.8,"기아 스포티지":65,"현대 스타리아":18,"기아 EV6":14,"현대 아이오닉5":20,"쉐보레 말리부":12,"현대 아반떼N":5,"기아 K4":1,"토요타 코롤라":2,"혼다 시빅":3,"폭스바겐 골프":5,"현대 엑센트":8,"기아 프라이드":8,"쉐보레 아베오":4,"르노 클리오":2,"피아트 500":2,"포르쉐 718 스파이더":0.2,"포르쉐 마칸 EV":0.5,"테슬라 모델3":8,"테슬라 모델Y":18,"테슬라 모델S":1,"테슬라 모델X":0.7};
+SUPER_MODELS.forEach(m=>{m.road=m.gift?0:CAR_ROAD[m.name]||({S:100,SS:20,SSS:3}[m.g]*Math.min(1.6,({S:20000,SS:35000,SSS:300000}[m.g]*1e4)/m.won));});
 const CAR_GR=["D","C","B","A","S","SS","SSS"],isSup=m=>!SUPER_MODELS[m].g||/S/.test(SUPER_MODELS[m].g); /* S급부터 슈퍼카로 친다 */
 const CARS_LOW=SUPER_MODELS.map((_,i)=>i).filter(i=>!isSup(i)),CARS_SUP=SUPER_MODELS.map((_,i)=>i).filter(i=>i!==RUDOLPH&&isSup(i));
 /* 길에서 만나는 차: 흔한 차일수록 자주. 색도 실제 도로처럼 흰색·검은색·회색이 많다 */
-function pickLow(){const g=pick("DDDCCCCBBBBA".split("")),l=CARS_LOW.filter(i=>SUPER_MODELS[i].g===g);return pick(l);}
-function pickSup(){const g=pick(["S","S","S","S","S","S","SS","SS","SS","SSS"]),l=CARS_SUP.filter(i=>(SUPER_MODELS[i].g||"S")===g);return pick(l);}
+/* 동네마다 다니는 차가 다르다. g: 등급별로 곱하는 수, sup: 일반차 대신 슈퍼카가 올 확률, max: 한꺼번에 다니는 슈퍼카 수 */
+const CAR_AREA={rich:{g:{D:.25,C:.5,B:1,A:5},sup:.05,max:2}, /* 강남·한남·반포 */
+ mid:{g:{D:.8,C:1,B:1,A:1.3},sup:.008,max:1}, /* 도심·송파·분당 */
+ plain:{g:{D:1.4,C:1.2,B:1,A:.35},sup:.0015,max:1}}; /* 그 밖의 동네 */
+function carArea(x,y){
+ if(y<5780)return x<7400?(x>5200&&y>4300?"rich":"mid"):"plain";
+ if(x>=7400&&x<12200&&y<10500||x>=5000&&x<7400&&y<8100)return"rich";
+ if(x>=5000&&x<17000&&y<11700||y>16500&&x>=6200&&x<12200)return"mid";
+ return"plain";}
+const roadPick=(l,k)=>{const w=i=>SUPER_MODELS[i].road*(k?k[SUPER_MODELS[i].g]||1:1);let t=0;for(const i of l)t+=w(i);t*=Math.random();for(const i of l)if((t-=w(i))<0)return i;return l[0];};
+const pickLow=a=>roadPick(CARS_LOW,CAR_AREA[a||carArea(player.x,player.y)].g),pickSup=()=>roadPick(CARS_SUP);
+/* 화면 밖에서 돌아오는 차는 지금 있는 동네에 맞는 차로 바뀐다 */
+function reCar(c,a){const A=CAR_AREA[a];
+ if(Math.random()<A.sup&&cars.filter(o=>o!==c&&o.traffic&&!o.dead&&o.kind==="super").length<A.max){const m=pickSup(),M=SUPER_MODELS[m];
+  wearCar(c,m,"");c.kind="super";c.model=m;c.mi=null;c.base=rand(138,158)*M.speed;}
+ else{c.kind="sedan";c.model=0;wearCar(c,pickLow(a),pick(ROAD_PAINT));c.base=rand(94,116);}
+ c.taxi=false;c.route=0;}
 const ROAD_PAINT=["","","","#f1f2f4","#f1f2f4","#b4b9c1","#6c727c","#2b2d33","#2b2d33","#223362","#7a1f33"];
 /* 일하는 차: 버스 세 가지, 택시, 경찰차, 소방차, 구급차, 레카차, 청소차, 덤프, 믹서, 굴착기, 지게차, 지하철 */
 const WORK={taxi:{name:"택시",r:[0,0,97,188]},
@@ -2562,8 +2605,9 @@ const CAR_HP={sedan:1250,taxi:1250,police:1800,super:1550,bus:3200,truck:2400,am
 /* 질량(일반차=1): 큰 차가 작은 차를 박으면 작은 차가 멀리 밀리고 더 크게
    망가지며, 큰 차는 속도도 피해도 거의 잃지 않는다. 탱크는 차를 밀어버린다. */
 const CAR_MASS={super:0.85,sedan:1,taxi:1,police:1.25,amb:1.6,fire:2.6,truck:3.7,bus:4.6,tank:10};
-function carMass(c){return CAR_MASS[c.kind==="tank"?"tank":c.police?"police":c.kind]||1;}
-function carMaxHp(c){return CAR_HP[c.kind==="tank"?"tank":c.police?"police":c.kind]||1250;}
+function carMass(c){const m=carM(c);if(m!=null&&SUPER_MODELS[m].kg)return clamp(SUPER_MODELS[m].kg/1650,.4,5);return CAR_MASS[c.kind==="tank"?"tank":c.police?"police":c.kind]||1;}
+const carTough=c=>{const m=carM(c);if(m!=null&&SUPER_MODELS[m].tough)c.hp=c.maxhp=SUPER_MODELS[m].tough;return c;};
+function carMaxHp(c){const m=carM(c);if(m!=null&&SUPER_MODELS[m].tough)return SUPER_MODELS[m].tough;return CAR_HP[c.kind==="tank"?"tank":c.police?"police":c.kind]||1250;}
 function makeTrafficCar(kind){
  const bus=kind==="bus",taxi=kind==="taxi",sup=kind==="super",truck=kind==="truck";
  const model=sup?pickSup():0;
@@ -2573,7 +2617,7 @@ function makeTrafficCar(kind){
   driver:true,parked:false,police:false,chaseCar:false,traffic:true,lane:null,braking:false,
   honkT:0,w:bus?54:truck?56:sup?Math.round(SUPER_MODELS[model].cw*CAR_CELL):46,h:bus?134:truck?126:sup?Math.round(SUPER_MODELS[model].ch*CAR_CELL):88,kind:kind,taxi:taxi,model:model,
   route:bus?pick([402,406,501,701,702,721,9401]):0};
- if(taxi)taxiBody(c);else if(bus)workCar(c,c.route===9401?"busx":Math.random()<.35?"busv":"bus");else if(truck)workCar(c,pick(WORK_TRUCKS));else if(kind==="sedan")wearCar(c,pickLow(),pick(ROAD_PAINT));return c;}
+ if(taxi)taxiBody(c);else if(bus)workCar(c,c.route===9401?"busx":Math.random()<.35?"busv":"bus");else if(truck)workCar(c,pick(WORK_TRUCKS));else if(kind==="sedan")wearCar(c,pickLow(),pick(ROAD_PAINT));return carTough(c);}
 function makeCar(){ /* 경찰차 출동용 기본 차체 */
  const c=makeTrafficCar("sedan");c.traffic=false;c.base=98;c.speed=65;workCar(c,"police");
  c.hp=c.maxhp=CAR_HP.police;return c;}
@@ -2590,7 +2634,7 @@ function makeParkedCar(x,y,angle,policeCar,superModelIdx){
   w:sup?Math.round(SUPER_MODELS[model].cw*CAR_CELL):policeCar?49:46,
   h:sup?Math.round(SUPER_MODELS[model].ch*CAR_CELL):policeCar?107:88,
   kind:sup&&!low?"super":taxi?"taxi":"sedan",taxi:taxi,model:model,route:0};
- if(taxi)taxiBody(c);else if(low){wearCar(c,model,"");c.model=0;}else if(!sup&&!policeCar)wearCar(c,pickLow(),pick(ROAD_PAINT));return c;}
+ if(taxi)taxiBody(c);else if(low){wearCar(c,model,"");c.model=0;}else if(!sup&&!policeCar)wearCar(c,pickLow(carArea(x,y)),pick(ROAD_PAINT));return carTough(c);}
 /* 굴착기와 지게차는 도로를 달리지 않고 서 있다. 타 볼 수 있다 */
 const WORK_PARKED=[[714,2160,"fork"],[1886,3320,"excav"],[10838,8760,"excav"],[15638,7560,"fork"],[3638,12360,"excav"],[12038,14760,"fork"]];
 /* 군부대 옆 주차장에 서 있는 군용차. 타 볼 수 있다 */
@@ -2671,12 +2715,13 @@ function placeOnNearestLane(c,anchor,slot){
    c._path=null;c._pathI=0;}
  return !!bl;
 }
-/* 길에 다니는 슈퍼카는 희소하다: 기본 교통에는 없고, 보충될 때만
-   드물게(3%) 한 대만 나타난다. 주차된 슈퍼카도 몇 곳만 남겼다 */
+/* 길에 다니는 슈퍼카는 희소하다: 동네마다 정한 확률(CAR_AREA)로만
+   나타난다. 주차된 슈퍼카도 몇 곳만 남겼다 */
 const TRAFFIC_KINDS=["sedan","taxi","sedan","truck","bus","sedan","taxi","sedan","sedan","truck","bus","sedan"];
 function pickTrafficKind(){
  const supers=cars.filter(c=>c.traffic&&!c.dead&&c.kind==="super").length;
- if(supers<1&&Math.random()<0.03)return "super"; /* 어쩌다 한 대 */
+ const A=CAR_AREA[carArea(player.x,player.y)];
+ if(supers<A.max&&Math.random()<A.sup)return "super"; /* 어쩌다 한 대 */
  return TRAFFIC_KINDS[irand(0,TRAFFIC_KINDS.length-1)];}
 function trafficTargetCount(){return isTouch()?23:29;} /* 차를 조금 줄여 운전하기 쉽게 */
 function spawnTraffic(){
@@ -2710,11 +2755,8 @@ function maintainTraffic(dt){
   if(!c.traffic||c.dead||!c.lane||c.gang)continue;
   const beyond=(lanePosOf(c)-c.lane.to)*c.lane.dir;
   if(dist(c,player)>1550||beyond>8||(beyond>-90&&!inView(c.x,c.y,220))){
-   /* 멀어진 슈퍼카는 대부분 일반차로 바뀌어 돌아온다 — 같은 슈퍼카가
-      계속 근처에 다시 나타나 희소성이 깨지지 않게 */
-   if(c.kind==="super"&&Math.random()<0.75){
-    c.kind="sedan";c.taxi=false;c.model=0;wearCar(c,pickLow(),pick(ROAD_PAINT));
-    c.base=rand(94,116);c.route=0;}
+   /* 돌아올 때 새로 뽑는다 — 같은 슈퍼카가 계속 근처에 다시 나타나지 않게 */
+   if((c.kind==="super"||c.kind==="sedan"&&c.mi!=null&&!c.wk)&&!c.owned&&!c.bought)reCar(c,carArea(player.x,player.y));
    if(placeTrafficNear(c,player,false))moved++;}
  }
  const alive=cars.filter(c=>c.traffic&&!c.dead).length;
@@ -2728,7 +2770,7 @@ function maintainTraffic(dt){
 }
 function recycleTraffic(){ /* 저장 불러오기·순간이동 직후: 먼 차를 한 번에 근처로 */
  if(inStation||inInterior)return;
- cars.forEach(c=>{if(c.traffic&&!c.dead&&!c.gang&&dist(c,player)>900)placeTrafficNear(c,player,true);});
+ cars.forEach(c=>{if(c.traffic&&!c.dead&&!c.gang&&dist(c,player)>900){if((c.kind==="super"||c.kind==="sedan"&&c.mi!=null&&!c.wk)&&!c.owned&&!c.bought)reCar(c,carArea(player.x,player.y));placeTrafficNear(c,player,true);}});
 }
 /* 하급 악마 9종: 모습(임프·박쥐·망령 × 색)·크기·속도·공격 방식이 다 다르다.
    atk: melee=붙어서 때림, lunge=돌진, spit/bolt=거리 두고 원거리 공격 */
@@ -3701,7 +3743,7 @@ function resetWorld(){
    q.homeX=q.x;q.homeY=q.y;police.push(q);} /* 군부대 상주 군인 10명 (총원 40명 중) */
  respawnQueue=[];
  cars=[];spawnTraffic(); /* 일반차·택시·버스가 차선 따라 다닌다 */
- const PARKED_SUPER={9:5,20:6}; /* 주차된 슈퍼카도 드물게 두 곳만 */
+ const PARKED_SUPER={9:pickSup(),20:pickSup()}; /* 주차된 슈퍼카도 드물게 두 곳만 */
  PARKED_SPOTS.forEach((sp,i)=>cars.push(makeParkedCar(sp[0],sp[1],sp[2],false,PARKED_SUPER[i])));
  for(const [x,y,k] of WORK_PARKED){const c=cars.find(c=>c.x===x&&c.y===y);if(c&&c.kind!=="super"){c.kind="truck";c.taxi=false;c.model=0;c.hp=c.maxhp=CAR_HP.truck;workCar(c,k);}}
  for(const [k,x,y] of ARMY_PARKED){const c=makeParkedCar(x,y,Math.PI/2,false);c.kind="truck";c.taxi=false;c.hp=c.maxhp=k==="apc"?5000:CAR_HP.truck;cars.push(workCar(c,k));}
@@ -3709,13 +3751,13 @@ function resetWorld(){
  cars.push(makeFireTruck(1886,2420)); /* 광화문 소방서 앞 소방차 */
  if(typeof resetJobsStocks==="function")resetJobsStocks();
  cars.push(makeParkedCar(714,2520,Math.PI/2,true)); /* 시청 앞 경찰차 (횡단보도 남쪽 주차칸) */
- /* 주차된 슈퍼카: 광화문 페라리·명동 람보르기니·동대문 포르쉐·한강 G바겐·강남 롤스로이스·잠실 부가티 */
- cars.push(makeParkedCar(1886,980,-Math.PI/2,false,4));
- cars.push(makeParkedCar(4572,3650,Math.PI/2,false,6));
- cars.push(makeParkedCar(5780,2150,Math.PI/2,false,8));
- cars.push(makeParkedCar(2280,5650,0,false,5));
- cars.push(makeParkedCar(10838,9360,Math.PI/2,false,9)); /* 강남 롤스로이스 */
- cars.push(makeParkedCar(15638,8160,Math.PI/2,false,2)); /* 잠실 부가티 */
+ /* 주차된 슈퍼카 여섯 대: 차종은 확률로 뽑는다. SSS는 아주 드물다 */
+ cars.push(makeParkedCar(1886,980,-Math.PI/2,false,pickSup()));
+ cars.push(makeParkedCar(4572,3650,Math.PI/2,false,pickSup()));
+ cars.push(makeParkedCar(5780,2150,Math.PI/2,false,pickSup()));
+ cars.push(makeParkedCar(2280,5650,0,false,pickSup()));
+ cars.push(makeParkedCar(10838,9360,Math.PI/2,false,pickSup()));
+ cars.push(makeParkedCar(15638,8160,Math.PI/2,false,pickSup()));
  /* 필드는 빙의 존재 위주, 하급 몬스터는 드물게만 */
  enemies=[makePossessed(1080,980),makePossessed(1640,1180),makePossessed(2900,1400),
    makePossessed(3200,2380),makePossessed(4400,3600),makePossessed(1450,2700),
@@ -8649,14 +8691,14 @@ function garageSpot(){ /* 매장에서 가까운 빈 주차칸 */
  for(const p of near.slice(0,9)){const l=on(p); /* 가까운 칸이 비었거나 남의 주차 차뿐이면 그 차를 빼고 쓴다 */
   if(l.every(c=>c.dead||c.parked&&!c.owned&&!c.police&&!c.burning&&c!==player.inCar)){cars=cars.filter(c=>!l.includes(c));return p;}}
  return near.find(p=>!on(p).length)||near[0];}
-function garageSave(){return garage.map(g=>({m:g.m,g:g.gift?1:0,x:Math.round(g.car.x),y:Math.round(g.car.y),a:+g.car.angle.toFixed(3),hp:Math.round(g.car.hp),dead:g.car.dead||g.car.burning?1:0,...(g.car.paint?{p:g.car.paint}:{})}));}
+function garageSave(){return garage.map(g=>({m:g.m,g:g.gift?1:0,x:Math.round(g.car.x),y:Math.round(g.car.y),a:+g.car.angle.toFixed(3),hp:Math.round(g.car.hp),mh:g.car.maxhp,dead:g.car.dead||g.car.burning?1:0,...(g.car.paint?{p:g.car.paint}:{})}));}
 function garageLoad(list){
  if(!Array.isArray(list))return;
  cars=cars.filter(c=>!c.bought);garage=[];
  list.slice(0,24).forEach(s=>{if(!s||!(s.m>=-2&&s.m<SUPER_MODELS.length))return;
    const n=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d;
    const c=garageCar(s.m|0,n(s.x,60,W-60,714),n(s.y,60,H-60,1075),n(s.a,-7,7,Math.PI/2),paintOk(s.p));
-   c.hp=n(s.hp,1,c.maxhp,c.maxhp);c.dead=!!s.dead;garage.push({m:s.m|0,car:c,gift:!!s.g});cars.push(c);});}
+   {const o=n(s.mh,1,99999,s.m>=0&&s.m!==RUDOLPH?1550:c.maxhp);c.hp=clamp(n(s.hp,1,o,o)/o,.001,1)*c.maxhp;}c.dead=!!s.dead;garage.push({m:s.m|0,car:c,gift:!!s.g});cars.push(c);});}
 /* 수리비: 자동차 보험 자기부담금처럼 — 터졌으면 50만 원, 찌그러졌으면 20만 원 */
 function garageFee(c){return toughCar(c)?0:c.dead||c.burning?500000:c.hp<c.maxhp*.7?200000:0;}
 function garageFix(c){ /* 터진 내 차를 그 자리에서 새것처럼 고친다 */
@@ -8674,7 +8716,7 @@ function carShopPic(m,w,h,p,wh){return '<canvas data-carm="'+m+'"'+(p?' data-cp=
 function drawCarPic(cv){const m=+cv.dataset.carm,g=cv.getContext("2d");g.setTransform(cv.width/70,0,0,cv.width/70,0,0);g.clearRect(0,0,70,36);g.imageSmoothingEnabled=false;
   if(m<0){const im=sedanSprite(cv.dataset.cp||(m===-2?"#8d8f86":"#4f7fb8"),"sedan");g.save();g.translate(35,18);g.rotate(Math.PI/2);g.drawImage(im,-13.5,-26,27,52);g.restore();return;} /* 길에서 보는 차와 똑같은 그림 */
   const M=SUPER_MODELS[m],p=cv.dataset.cp||(cv.dataset.cw?"#f1f2f4":""),im=(p?paintImgs(m,M.imgs,p):M.imgs).R;
-  if(M.r){if(!im.complete){setTimeout(()=>{if(cv.isConnected)drawCarPic(cv);},250);return;}const k=68/222,w=im.width*k,h=im.height*k;g.imageSmoothingEnabled=true;g.drawImage(im,(70-w)/2,(36-h)/2,w,h);return;} /* 매장 그림도 실제 크기 비율대로 */
+  if(M.r){if(!im.complete){setTimeout(()=>{if(cv.isConnected)drawCarPic(cv);},250);return;}const k=68/Math.max(222,im.width),w=im.width*k,h=im.height*k;g.imageSmoothingEnabled=true;g.drawImage(im,(70-w)/2,(36-h)/2,w,h);return;} /* 매장 그림도 실제 크기 비율대로 */
   if(im&&im.width>70){const k=68/im.width;g.drawImage(im,1,(36-im.height*k)/2,68,im.height*k);return;}
   if(im)g.drawImage(im,Math.round((70-(im.naturalWidth||im.width))/2),Math.round((36-(im.naturalHeight||im.height))/2));}
 /* 도색 비용: 차값의 3%, 적어도 50만 원 */
@@ -8713,6 +8755,10 @@ const CAR_EM=(()=>{
  return o;})();
 const carEm=(g,h)=>'<img src="'+CAR_EM[g][0]+'" alt="'+g+'" style="height:'+Math.round(h*CAR_EM[g][2])+'px;width:'+Math.round(h*CAR_EM[g][2]*CAR_EM[g][1])+'px;vertical-align:middle;image-rendering:auto">';
 const grTag=m=>carGr(m)?carEm(carGr(m),17)+"<br>":"";
+/* 차 성능표: 막대가 길수록 좋다 */
+function carStats(m){const M=SUPER_MODELS[m];if(!M||!M.hp)return'<div class="sk" style="text-align:center">'+(m===-2?"속도 보통 · 약하다":"속도 보통")+'</div>';
+ return'<div class="rcStat csStat">'+[["속도",(M.km-60)/420,M.km+"km/h"],["가속",1.1-M.z/17,M.z+"초"],["코너",(M.gf-.5)/.95,M.gf.toFixed(2)+"G"],["제동",(58-M.br)/32,M.br+"m"],["튼튼",M.tough/3200,M.tough]].map(([n,v,t])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.05,1)*100)+'%"></u></i><b>'+t+'</b>').join("")+
+  '</div><div class="sk" style="text-align:center">'+M.hp+'마력 · '+M.kg.toLocaleString()+'kg<br>'+(M.r[3]/38.31).toFixed(1)+' × '+M.wd.toFixed(1)+'m</div>';}
 /* 매장과 도감이 함께 쓰는 화면: 브랜드 목록 → 고르면 그 안에서 등급별로 나눈다 */
 function brandGrid(at){return CAR_HEAD.map(([t,l])=>'<div class="gradeTitle" style="font-size:15px;color:#e2bd78;margin-top:10px">'+t+'</div><div class="dgrid">'+l.map(b=>{const L=CAR_BRANDS[b],g=CAR_GR.filter(g=>L.some(m=>carGr(m)===g));
   return '<button class="dBtn" '+at+'="'+b+'" style="text-align:center;margin:0;padding:8px 4px">'+carShopPic(L[L.length-1],70,36)+'<br><b>'+b+'</b><br><small style="color:#c9b994">'+L.length+'대</small><div style="height:24px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px">'+(g.length?carEm(g[0],16)+(g.length>1?'<small style="color:#a9824a">~</small>'+carEm(g[g.length-1],16):''):'')+'</div></button>';}).join("")+'</div>').join("");}
@@ -8720,7 +8766,7 @@ const CAR_HEAD=(()=>{const f=Object.keys(CAR_BRANDS).filter(b=>!CAR_HOME.include
 /* 맨 위 단추 줄: 전체를 누르면 브랜드가 쭉, 브랜드를 누르면 그 차들이 등급별로 쭉 나온다 */
 const brandBar=(at,on)=>'<div class="carBar">'+["",...CAR_HEAD[0][1].filter(b=>b!=="기타"),...CAR_HEAD[1][1],"기타"].map(b=>'<button class="dBtn'+(b===on?" gold":"")+'" '+at+'="'+b+'" aria-pressed="'+(b===on)+'">'+(b||"전체")+'</button>').join("")+'</div>';
 const brandBarShow=el=>{const g=el&&el.querySelector(".gold");if(g)el.scrollLeft=g.offsetLeft-el.offsetLeft-72;};
-function brandCars(b,foot,own){return [...CAR_GR,""].map(g=>{const l=CAR_BRANDS[b].filter(m=>carGr(m)===g);return l.length?(g?'<div class="gradeTitle" style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:7px;border-bottom:1px solid #6e5433">'+carEm(g,32)+'<small style="color:#a89878;font-size:13px">'+l.length+'대</small></div>':"")+'<div class="dgrid">'+l.map(m=>'<div class="dcell'+(own&&own(m)?" got":"")+'" style="text-align:center">'+carShopPic(m,70,36)+'<br><b>'+garageName(m)+'</b><div class="sk" style="text-align:center">'+(m>=0?"최고 "+SUPER_MODELS[m].km+"km/h<br>0→100 "+SUPER_MODELS[m].z+"초":m===-2?"속도 보통 · 약하다":"속도 보통")+'</div>'+foot(m)+'</div>').join("")+'</div>':"";}).join("");}
+function brandCars(b,foot,own){return [...CAR_GR,""].map(g=>{const l=CAR_BRANDS[b].filter(m=>carGr(m)===g);return l.length?(g?'<div class="gradeTitle" style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:7px;border-bottom:1px solid #6e5433">'+carEm(g,32)+'<small style="color:#a89878;font-size:13px">'+l.length+'대</small></div>':"")+'<div class="dgrid">'+l.map(m=>'<div class="dcell'+(own&&own(m)?" got":"")+'" style="text-align:center">'+carShopPic(m,70,36)+'<br><b>'+garageName(m)+'</b>'+carStats(m)+foot(m)+'</div>').join("")+'</div>':"";}).join("");}
 /* 자동차 도감 */
 let dexCar="";
 function codexCars(){const C=$("codex"),B=$("codexBody"),own=m=>garage.some(g=>g.m===m);
@@ -8743,6 +8789,7 @@ function openCarShop(){
   (carTab?brandCars(carTab,m=>'<button class="dBtn gold" data-buycar="'+m+'" style="text-align:center;padding:10px 2px;white-space:nowrap;font-size:14px" '+(player.money<garagePrice(m)||garage.length>=21?"disabled":"")+'>'+won(garagePrice(m))+'</button>'):brandGrid("data-ctab")));
  $("uiClose").onclick=closePanel;
  document.querySelectorAll("[data-carm]").forEach(drawCarPic);
+ brandBarShow($("uiCard").querySelector(".carBar"));
  document.querySelectorAll("[data-ctab]").forEach(b=>b.onclick=()=>{carTab=b.dataset.ctab;openCarShop();const U=$("uiCard");brandBarShow(U.querySelector(".carBar"));U.scrollTop+=$("carSale").getBoundingClientRect().top-U.getBoundingClientRect().top-10;});
  document.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>openPaint(garage[+b.dataset.pt].car,openCarShop));
  document.querySelectorAll("[data-buycar]").forEach(b=>b.onclick=()=>{
@@ -11675,7 +11722,12 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1229h",title:"저장 옮기기",items:[
+const NOTICE={id:"1230c",title:"차 전체 리뉴얼",items:[
+ ["🏎 차 146종","차 그림을 모두 새로 바꿨다. 기아 모닝부터 부가티까지 <b>146종</b>을 매장에서 살 수 있다. 등급은 D, C, B, A, S, SS, SSS다. 가지고 있던 차는 그대로 남고 모습만 새로워진다."],
+ ["📕 자동차 도감","도감에서 <b>자동차</b>를 누르고 브랜드를 고르면 등급별로 나온다. 매장도 같은 방식이다."],
+ ["⚙️ 차마다 다른 성능","최고 속도, 가속, 코너링, 브레이크, 튼튼함, 무게, 크기가 차마다 다르다. 도감과 매장에서 볼 수 있다."],
+ ["🛣 동네마다 다른 차","강남과 한남동에는 비싼 차가 많이 다닌다. 희귀한 차는 아주 드물게만 보인다."],
+ ["#","지난 소식"],
  ["💾 저장 옮기기","카톡에서 하던 게임을 <b>크롬</b>이나 <b>다른 휴대폰</b>에서 이어 할 수 있다.<br>1. 하던 곳에서 메뉴의 <b>저장 옮기기</b>를 열고 <b>저장 복사하기</b>를 누른다.<br>2. 옮길 곳에서 같은 링크를 열고, 첫 화면의 <b>저장 옮기기</b>에 붙여넣는다.<br>3. <b>이 저장으로 바꾸기</b>를 누르면 그대로 이어진다."],
  ["🏅 용병 새 등급","낮은 쪽부터 <b>D, C, B, A, S, SS, SSS</b>다. 하급은 D, 중급은 C, 상급은 B, 최상급은 A, 특급은 S가 됐다. <b>리사</b>는 SS급으로 올랐고, 블라인드의 <b>진</b>이 SSS급으로 용병 도감에 등록됐다."],
  ["🥊 새 캐릭터 서재환","과거 <b>블라인드</b>의 수장이 왔다. 옷장이나 옷가게의 <b>캐릭터 바꾸기</b>에서 바로 고를 수 있다. 공격은 <b>잽</b>, 둘째 공격은 <b>훅과 어퍼</b>다."],
@@ -19240,12 +19292,12 @@ function updateCityEnemy(e,d,t,dt){
      fb.style.filter=cd>0?"grayscale(.55) brightness(.75)":"";}}
 }
 /* 내가 모는 차의 최고속도. 사람은 옷과 레벨이 좋아도 260쯤이라 가장 느린 차도 그보다 빨라야 한다 */
-/* 차마다 다른 손맛: [최고속도, 가속, 코너링]. 코너링이 클수록 빨리 달리면서도 작게 돈다. 슈퍼카는 SUPER_MODELS 순서 */
+/* 차마다 다른 손맛: [최고속도, 가속, 코너링, 브레이크, 잔디밭]. 코너링이 클수록 빨리 달리면서도 작게 돈다. 슈퍼카는 SUPER_MODELS 순서 */
 const CAR_FEEL=[[460,700,1250],[440,640,1100],[495,780,1300],[440,860,1020],[475,790,1350],[430,620,980],[480,800,1280],[485,840,1400],[460,800,1450],[425,560,930],[540,900,1500]];
 const CAR_FEEL_K={bus:[330,400,620],truck:[350,430,680],tank:[270,420,980]};
 /* 새 차: 실제 최고 속도와 0→100km/h 시간에서 셈한다. 가장 느린 차도 사람보다 빠르다 */
-const CAR_TURN={c:1120,s:1100,v:990,t:820,g:980,p:1370,x:1330};
-SUPER_MODELS.forEach((m,i)=>{if(m.r&&!m.gift)CAR_FEEL[i]=[Math.round(m.km<180?340+(m.km-80)*.6:400+(Math.min(440,m.km)-180)*.38),Math.round(clamp(860-m.z*24,440,820)),CAR_TURN[m.t]+(m.t==="p"||m.t==="x"?Math.round((3.5-m.z)*30):0)];});
+SUPER_MODELS.forEach((m,i)=>{if(m.r&&!m.gift)CAR_FEEL[i]=[Math.round(m.km<180?340+(m.km-80)*.6:400+(Math.min(440,m.km)-180)*.38),Math.round(clamp(860-m.z*24,440,820)),
+ Math.round(clamp(990+(m.gf-.78)*1400,740,1700)),Math.round(clamp(1300*37/m.br,850,1800)),m.off];}); /* 넷째 브레이크, 다섯째 잔디밭 */
 function carFeel(c){const cm=carM(c);return cm!=null?CAR_FEEL[cm]||CAR_FEEL[0]:c.wk&&WORK[c.wk].f?WORK[c.wk].f:CAR_FEEL_K[c.kind]||(c.police?[440,720,1200]:c.gm===-2?[370,480,900]:[400,600,1080]);}
 function carCap(c){return carFeel(c)[0];}
 const CAR_HURT=.55; /* 차가 빨라진 만큼 부딪혔을 때 피해는 예전 크기로 맞춘다 */
@@ -19256,7 +19308,7 @@ const carNose=(a,to,max,dt)=>a+clamp(headGap(a,to)*Math.min(1,dt*8),-max*dt,max*
 function updateDriving(dt,ix,iy){
  const c=player.inCar,sup=c.kind==="super",tank=c.kind==="tank";
  if(tank)updatePlayerTank(dt);
- const grass=!tank&&onField(c.x,c.y),terrCap=carCap(c)*(grass?0.62:1);
+ const feel=carFeel(c),grass=!tank&&onField(c.x,c.y),terrCap=feel[0]*(grass?feel[4]||.62:1);
  /* 캐릭터 이동과 똑같이 조이스틱 하나로만 운전한다 — 악셀·브레이크 버튼 없음.
     스틱(WASD)을 민 방향이 곧 차가 갈 방향이고, 멀리 밀수록 빠르며,
     놓으면 그 자리에서 멈춘다. 속도 벡터를 목표 속도로 직접 끌어당겨
@@ -19270,11 +19322,11 @@ function updateDriving(dt,ix,iy){
  /* 출발·가속은 부드럽게, 멈춤과 반대 방향은 강하게 — 놓으면 바로 서고,
     반대로 밀면 금방 그쪽으로 간다 */
  const reversing=gasIn&&(c.vx*ix+c.vy*iy)<0;
- const sp0=Math.hypot(c.vx,c.vy),feel=carFeel(c);
- const accel=(gasIn&&!reversing)?(tank?420:feel[1]*(grass?0.65:1)*(1.15-.65*Math.min(1,sp0/terrCap))):(tank?700:1300); /* 처음엔 시원하게, 최고속도에 가까울수록 부드럽게 붙는다 */
+ const sp0=Math.hypot(c.vx,c.vy);
+ const accel=(gasIn&&!reversing)?(tank?420:feel[1]*(grass?0.65:1)*(1.15-.65*Math.min(1,sp0/terrCap))):(tank?700:feel[3]||1300); /* 처음엔 시원하게, 최고속도에 가까울수록 부드럽게 붙는다 */
  if(gasIn&&!reversing&&!tank&&sp0>60){ /* 달리는 중에는 핸들을 감아 돈다 */
    const h=Math.atan2(c.vy,c.vx),to=Math.atan2(iy,ix),a=h+carYaw(c,h,to,Math.min(3.4,feel[2]/sp0),dt,Math.max(3,feel[2]/280))*dt; /* 코너링이 좋은 차는 핸들도 빨리 듣는다 */
-   const want=targetSp*Math.max(.45,Math.cos(headGap(h,to))),v=sp0+clamp(want-sp0,-900*dt,accel*dt);
+   const want=targetSp*Math.max(.45,Math.cos(headGap(h,to))),v=sp0+clamp(want-sp0,-(feel[3]||1300)*.7*dt,accel*dt);
    c.vx=Math.cos(a)*v;c.vy=Math.sin(a)*v;}
  else if(c.yw=0,dv>0.01){const step=Math.min(dv,accel*dt);c.vx+=dvx/dv*step;c.vy+=dvy/dv*step;}
  if(!gasIn&&Math.hypot(c.vx,c.vy)<6){c.vx=0;c.vy=0;}
@@ -27520,7 +27572,7 @@ function trkFind(x,y,i0){ /* 지금 자리에서 가까운 도로 위치: 지난
  return b;}
 /* 경주용 성능: 최고 속도, 가속, 코너링. 빠른 차는 코너가 약하고, 느린 차는 다른 장점이 있다 */
 const RACE_STAT={"-2":[568,.88,.95],"-1":[582,.94,.98],0:[606,1,1.03],1:[602,.98,1],2:[632,1.08,.94],3:[600,1.16,.95],4:[616,1.04,1.01],5:[594,1.04,.96],6:[620,1.03,.99],7:[612,1.02,1.05],8:[604,1.06,1.06],9:[602,.95,1]};
-SUPER_MODELS.forEach((m,i)=>{if(m.r)RACE_STAT[i]=[Math.round(572+(clamp(m.km,130,420)-130)/290*58),clamp(1.14-m.z*.02,.86,1.1),{c:.97,s:.99,v:.96,t:.92,g:.98,p:1.045,x:1}[m.t]];});
+SUPER_MODELS.forEach((m,i)=>{if(m.r&&!m.gift)RACE_STAT[i]=[Math.round(572+(clamp(m.km,130,420)-130)/290*58),clamp(1.14-m.z*.02,.86,1.1),clamp(.985+(m.gf-.85)*.25,.92,1.08)];});
 const raceStat=c=>RACE_STAT[carM(c)!=null?carM(c):c.gm===-2?-2:-1]||RACE_STAT[-1];
 const raceBars=c=>{const t=raceStat(c);return'<div class="rcStat">'+[["속도",(t[0]-545)/95],["가속",(t[1]-.78)/.4],["코너",(t[2]-.88)/.2]].map(([n,v])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.08,1)*100)+'%"></u></i>').join("")+'</div>';};
 const raceName=c=>c.bugatti||c.leopard?myCarName(c):garageName(c.gm);
