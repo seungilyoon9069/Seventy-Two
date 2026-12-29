@@ -1364,7 +1364,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     병원에 실려가면 치료비가 차감된다. 시간은 한국 현실 시간, 날씨는 서울 현실 날씨 그대로다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
-    <b>🏎 차</b> — 기아 모닝부터 부가티까지 D급에서 SSS급 126종이 실제 크기와 실제 최고 속도로 나온다. S급부터는 슈퍼카다. 매장과 <b>도감</b>의 자동차 칸에서 브랜드를 고르면 등급별로 볼 수 있다. 슈퍼카는 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 승용차와 포르쉐 911을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
+    <b>🏎 차</b> — 기아 모닝부터 부가티까지 D부터 SSS까지 126종이 실제 크기와 실제 최고 속도로 나온다. S부터는 슈퍼카다. 매장과 <b>도감</b>의 자동차 칸에서 브랜드를 고르면 등급별로 볼 수 있다. 슈퍼카는 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 승용차와 포르쉐 911을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
     <b>🔑 내 차 찾기·차키</b> — 메뉴의 <b>🔑 내 차</b>(PC는 <b>K</b>)를 누르면 화살표로 찾거나, 자동으로 걸어가거나, 3만 원에 곁으로 부를 수 있다. 내 차는 내리면 저절로 잠겨 도둑맞지 않는다.<br>
     <b>🦹 범죄자들</b> — 강도·취객·악마 계약자는 스스로 소매치기, 차 절도, 강도, 폭행, 살인을 저지른다. 들키면 경찰이 쫓는다. 범인을 잡으면 사례금을 받고, 그들이 한 일은 내 죄가 되지 않는다.<br>
     <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.<br>
@@ -8697,15 +8697,30 @@ const CAR_HOME=["현대","기아","제네시스","KG","쉐보레","르노","대�
 const carBrand=m=>{const b=m<0?"기타":SUPER_MODELS[m].name.split(" ")[0];return b==="레인지로버"?"랜드로버":b;};
 const CAR_BRANDS=(()=>{const o={"기타":[-2,-1]};SUPER_MODELS.forEach((m,i)=>{if(!m.gift)(o[carBrand(i)]=o[carBrand(i)]||[]).push(i);});for(const b in o)o[b].sort((x,y)=>garagePrice(x)-garagePrice(y));return o;})();
 const carGr=m=>m>=0&&SUPER_MODELS[m].g||"";
-const grTag=m=>carGr(m)?'<span style="display:inline-block;padding:0 5px;margin-right:4px;border:1px solid #a9824a;color:#ffe9a8;font-size:11px">'+carGr(m)+'</span>':"";
+/* 차 등급 마크: 기울어진 금속 글자. 글자 모양은 [바깥, 구멍…], 색은 [위, 가운데 위, 가운데 아래, 아래, 테두리] */
+const CAR_EM=(()=>{
+ const sl=a=>a.map(([u,y])=>[u+(100-y)*.25,y]),
+  SH={S:[[[184,0],[60,0],[40,14],[30,54],[37,63],[99,63],[96,74],[31,74],[0,100],[114,99],[140,84],[151,41],[144,34],[71,34],[74,26],[150,26]]],
+   A:[[[0,100],[0,22],[20,0],[84,0],[104,22],[104,100],[70,100],[70,75],[34,75],[34,100]],[[34,27],[70,27],[70,50],[34,50]]].map(sl),
+   B:[[[-16,100],[0,86],[0,0],[84,0],[102,14],[102,38],[93,49],[102,60],[102,86],[84,100]],[[34,25],[68,25],[70,28],[70,36],[67,39],[34,39]],[[34,60],[67,60],[70,63],[70,72],[67,75],[34,75]]].map(sl),
+   C:[[[122,0],[20,0],[2,16],[2,84],[18,100],[86,100],[112,73],[37,73],[35,70],[35,30],[37,27],[94,27]]].map(sl),
+   D:[[[-16,100],[0,86],[0,0],[86,0],[106,18],[106,82],[86,100]],[[34,27],[69,27],[73,31],[73,69],[69,73],[34,73]]].map(sl)},
+  CO={D:["#a7a29a","#7d7870","#5d5851","#8a857c","#14110f"],C:["#e6bf98","#b98457","#8a5630","#c08c5c","#1c0f06"],B:["#ffffff","#cfd2d6","#8f949b","#c9ccd1","#121315"],A:["#fffaf0","#f3dcc4","#c98a5e","#eec09a","#200f06"],S:["#ffffff","#ffffff","#d9dade","#ffffff","#17130d"],SS:["#ffffff","#ffeccb","#e8960f","#ffd873","#1c0d02"],SSS:["#ffffff","#ffeccb","#e8960f","#ffe08a","#1c0d02"]},o={};
+ for(const g in CO){const c=CO[g],n=g.length,k=g[0],pt=SH[k].map(q=>"M"+q.map(v=>v.map(x=>Math.round(x)).join(" ")).join("L")+"Z").join(""),W=(k==="S"?184:158)+(n-1)*104,H=n>2?136:100;
+  const sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -8 '+(W+34)+' '+(H+18)+'" width="'+(W+34)*2+'" height="'+(H+18)*2+'"><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="10" y2="100"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".5" stop-color="'+c[1]+'"/><stop offset=".56" stop-color="'+c[2]+'"/><stop offset="1" stop-color="'+c[3]+'"/></linearGradient></defs><g fill="url(#a)" fill-rule="evenodd" stroke="'+c[4]+'" stroke-width="11" stroke-linejoin="round" paint-order="stroke">'+
+   Array.from({length:n},(_,i)=>'<path transform="translate('+i*104+' 0)" d="'+pt+'"/>').join("")+(n>2?'<path d="M-12 132C70 108 210 104 300 112L286 124C200 112 90 114 -12 132Z"/>':"")+'</g></svg>';
+  o[g]=["data:image/svg+xml,"+encodeURIComponent(sv).replace(/'/g,"%27"),(W+34)/(H+18),(H+18)/118];}
+ return o;})();
+const carEm=(g,h)=>'<img src="'+CAR_EM[g][0]+'" alt="'+g+'" style="height:'+Math.round(h*CAR_EM[g][2])+'px;width:'+Math.round(h*CAR_EM[g][2]*CAR_EM[g][1])+'px;vertical-align:middle;image-rendering:auto">';
+const grTag=m=>carGr(m)?carEm(carGr(m),17)+"<br>":"";
 /* 매장과 도감이 함께 쓰는 화면: 브랜드 목록 → 고르면 그 안에서 등급별로 나눈다 */
 function brandGrid(at){return CAR_HEAD.map(([t,l])=>'<div class="gradeTitle" style="font-size:15px;color:#e2bd78;margin-top:10px">'+t+'</div><div class="dgrid">'+l.map(b=>{const L=CAR_BRANDS[b],g=CAR_GR.filter(g=>L.some(m=>carGr(m)===g));
-  return '<button class="dBtn" '+at+'="'+b+'" style="text-align:center;margin:0;padding:8px 4px">'+carShopPic(L[L.length-1],70,36)+'<br><b>'+b+'</b><br><small style="color:#c9b994">'+L.length+'대'+(g.length?' · '+g[0]+(g.length>1?'~'+g[g.length-1]:'')+'급':'')+'</small></button>';}).join("")+'</div>').join("");}
+  return '<button class="dBtn" '+at+'="'+b+'" style="text-align:center;margin:0;padding:8px 4px">'+carShopPic(L[L.length-1],70,36)+'<br><b>'+b+'</b><br><small style="color:#c9b994">'+L.length+'대</small><div style="height:24px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px">'+(g.length?carEm(g[0],16)+(g.length>1?'<small style="color:#a9824a">~</small>'+carEm(g[g.length-1],16):''):'')+'</div></button>';}).join("")+'</div>').join("");}
 const CAR_HEAD=(()=>{const f=Object.keys(CAR_BRANDS).filter(b=>!CAR_HOME.includes(b)).sort((a,b)=>CAR_BRANDS[b].length-CAR_BRANDS[a].length||a.localeCompare(b,"ko"));return[["국산차",CAR_HOME],["수입차",f]];})();
 /* 맨 위 단추 줄: 전체를 누르면 브랜드가 쭉, 브랜드를 누르면 그 차들이 등급별로 쭉 나온다 */
 const brandBar=(at,on)=>'<div class="carBar">'+["",...CAR_HEAD[0][1].filter(b=>b!=="기타"),...CAR_HEAD[1][1],"기타"].map(b=>'<button class="dBtn'+(b===on?" gold":"")+'" '+at+'="'+b+'" aria-pressed="'+(b===on)+'">'+(b||"전체")+'</button>').join("")+'</div>';
 const brandBarShow=el=>{const g=el&&el.querySelector(".gold");if(g)el.scrollLeft=g.offsetLeft-el.offsetLeft-72;};
-function brandCars(b,foot,own){return [...CAR_GR,""].map(g=>{const l=CAR_BRANDS[b].filter(m=>carGr(m)===g);return l.length?(g?'<div class="gradeTitle" style="color:#ffe9a8;font-size:16px;margin-top:12px">'+g+'급 <small style="color:#a89878">'+l.length+'대</small></div>':"")+'<div class="dgrid">'+l.map(m=>'<div class="dcell'+(own&&own(m)?" got":"")+'" style="text-align:center">'+carShopPic(m,70,36)+'<br><b>'+garageName(m)+'</b><div class="sk" style="text-align:center">'+(m>=0?"최고 "+SUPER_MODELS[m].km+"km/h<br>0→100 "+SUPER_MODELS[m].z+"초":m===-2?"속도 보통 · 약하다":"속도 보통")+'</div>'+foot(m)+'</div>').join("")+'</div>':"";}).join("");}
+function brandCars(b,foot,own){return [...CAR_GR,""].map(g=>{const l=CAR_BRANDS[b].filter(m=>carGr(m)===g);return l.length?(g?'<div class="gradeTitle" style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:7px;border-bottom:1px solid #6e5433">'+carEm(g,32)+'<small style="color:#a89878;font-size:13px">'+l.length+'대</small></div>':"")+'<div class="dgrid">'+l.map(m=>'<div class="dcell'+(own&&own(m)?" got":"")+'" style="text-align:center">'+carShopPic(m,70,36)+'<br><b>'+garageName(m)+'</b><div class="sk" style="text-align:center">'+(m>=0?"최고 "+SUPER_MODELS[m].km+"km/h<br>0→100 "+SUPER_MODELS[m].z+"초":m===-2?"속도 보통 · 약하다":"속도 보통")+'</div>'+foot(m)+'</div>').join("")+'</div>':"";}).join("");}
 /* 자동차 도감 */
 let dexCar="";
 function codexCars(){const C=$("codex"),B=$("codexBody"),own=m=>garage.some(g=>g.m===m);
