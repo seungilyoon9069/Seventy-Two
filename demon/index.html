@@ -11849,7 +11849,8 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=true; /* 공개용(castle/)에서는 false */
-const NOTICE={id:"1230f",title:"브랜드 자동차 매장 25곳",items:[
+const NOTICE={id:"1230g",title:"새 가로등과 전봇대",items:[
+ ["💡 거리가 달라졌다","가로등 세 종류와 <b>전봇대</b> 두 종류를 새로 세웠다. 전봇대는 큰길을 따라 <b>전선</b>으로 이어지고, 밤이면 가로등 아래 길바닥이 환해진다."],
  ["🏎 브랜드 매장 25곳이 문을 열었다","페라리 청담, 람보르기니 삼성, 부가티 잠실, 벤틀리 방이, BMW 건대, 현대 건대, 기아 자양까지 <b>25곳</b>이 생겼다. 매장마다 <b>전시관 세 곳</b>이 이어지고, 그 브랜드 차만 판다. 산 차는 매장 옆 주차칸에 나온다. 지도에서 <b>자동차</b>를 찾으면 모두 볼 수 있다."],
  ["🏎 포르쉐 매장이 문을 열었다","골든캐슬 왼쪽 큰길에 <b>포르쉐 청담</b>이 생겼다. 로비, 레드카펫 홀, 블랙 라운지, 그랜드 홀, 스페셜 룸까지 <b>전시관 다섯 곳</b>이 이어진다. 전시차 앞에서 바로 살 수 있고, 산 차는 매장 옆 주차칸에 나온다."],
  ["💥 차가 부서지는 모습","부딪히거나 공격받으면 <b>다섯 단계</b>로 부서진다. 앞이 찌그러지고, 뒤와 옆, 지붕까지 부서지다가 불타서 폭발한다. 단계마다 <b>속도가 20%씩</b> 떨어지고 3단계부터는 핸들도 말을 안 듣는다. 차마다 <b>튼튼함</b>이 달라서 경차는 15번, 보통 차는 20번대, 크고 튼튼한 차는 40번쯤 박아야 한 단계 부서진다. 멈춰 서서 <b>직접 수리</b> 단추를 누르면 <b>2단계까지</b>는 그 자리에서 고친다. 3단계부터는 매장이나 메뉴의 <b>내 차</b>에서 고친다."],
@@ -20335,7 +20336,8 @@ function render(){
  BUILDINGS.forEach(b=>{if(inView(b.x+b.w/2,b.y+b.h/2,620))drawables.push({y:b.y+b.h,f:()=>{drawBuilding(b);drawBuildingDamage(b);}});});
  KN.forEach(k=>{if(inView(k.x+30,k.y,110))drawables.push({y:k.y+2,f:()=>knProp(k)});});if(kn.st)drawables.push({y:kn.st.y,f:knBagDraw});
  TREES.forEach(t=>{if(inView(t.x,t.y,140))drawables.push({y:t.y+10,f:()=>treeS(t)});});
- LAMPS.forEach(l=>{if(inView(l.x,l.y,120))drawables.push({y:l.y,f:()=>lampS(l)});});
+ LAMPS.forEach(l=>{if(inView(l.x,l.y-90,190))drawables.push({y:l.y,f:()=>drawStreetLamp(l)});});
+ POLES.forEach(l=>{if(inView(l.x,l.y-120,240))drawables.push({y:l.y,f:()=>drawPole(l)});if(l.nx&&l.x<cam.x+VW/ZOOM/2+150&&l.nx.x>cam.x-VW/ZOOM/2-150&&inView(cam.x,l.y-120,240))drawables.push({y:l.y+.5,f:()=>drawWires(l)});});
  DECOR.forEach(d=>{if(inView(d.x,d.y,150))drawables.push({y:d.y+6,f:()=>decorS(d)});});
  PROPS.forEach(p=>{if(!p.dead&&inView(p.x+p.w/2,p.y+p.h/2,140))drawables.push({y:p.y+p.h,f:()=>propS(p)});});
  FACILITIES.forEach(f=>{if(inView(f.x+f.w/2,f.y+f.h/2,300))drawables.push({y:f.y+f.h,f:()=>facS(f)});});
@@ -20607,7 +20609,11 @@ function render(){
      gr.addColorStop(1,"rgba(255,208,134,0)");pg2.fillStyle=gr;pg2.fillRect(0,0,256,256);
      render._pool=pc;}
    ctx.globalAlpha=0.36;
-   (zOut?zoo.lamps:LAMPS).forEach(l=>{const sx=(l.x-cam.x)*ZOOM+VW/2,sy=(l.y-48-cam.y)*ZOOM+VH/2;
+   if(!zOut)for(const L of [LAMPS,POLES])for(const l of L){const q=ST_ART[l.k].lt;if(!q||!inView(l.x,l.y-60,260))continue; /* 등불 둘레와 바닥에 떨어지는 빛 */
+     const sx=(l.x+q[0]*l.f-cam.x)*ZOOM+VW/2,gy=(l.y+6-cam.y)*ZOOM+VH/2,hy=(l.y+q[1]-cam.y)*ZOOM+VH/2,z=ZOOM;
+     ctx.globalAlpha=.42;ctx.drawImage(render._pool,sx-125*z,gy-62*z,250*z,124*z);ctx.globalAlpha=.6;ctx.drawImage(render._pool,sx-34*z,hy-26*z,68*z,52*z);}
+   ctx.globalAlpha=0.36;
+   if(zOut)zoo.lamps.forEach(l=>{const sx=(l.x-cam.x)*ZOOM+VW/2,sy=(l.y-48-cam.y)*ZOOM+VH/2;
      if(sx<-140||sx>VW+140||sy<-140||sy>VH+140)return;
      ctx.drawImage(render._pool,sx-110,sy-110,220,220);});
    ctx.globalAlpha=1;}
@@ -21511,6 +21517,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
  ...(MY_GAME?[{date:"2026-12-30",title:"롤스로이스 라 로즈 누아르 드롭테일",items:["SSSS급 드롭테일이 내 차고에 들어왔다"]}]:[]),
+ {date:"2026-12-30",title:"새 가로등과 전봇대",items:["가로등 세 종류와 전봇대 두 종류를 세웠다. 전봇대는 큰길을 따라 전선으로 이어지고 밤에는 가로등 아래가 환하다"]},
  {date:"2026-12-30",title:"브랜드 자동차 매장 25곳",items:["페라리, 람보르기니, 부가티, BMW, 현대, 기아 등 25곳이 생겼다. 매장마다 전시관 세 곳이 이어지고 그 브랜드 차만 판다","매장 자리에 있던 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다"]},
  {date:"2026-12-30",title:"포르쉐 청담 · 차 파손 모습",items:["골든캐슬 왼쪽에 전시관 다섯 곳이 이어진 포르쉐 매장이 생겼다","차가 부딪히거나 공격받으면 다섯 단계로 부서지고, 단계마다 속도가 20%씩 떨어진다"]},
  {date:"2026-12-30",title:"새 차 2종",items:["롤스로이스 보트 테일과 부가티 라 부아튀르 누아르를 매장에서 살 수 있다"]},
@@ -23843,6 +23850,37 @@ function drawZooGate(b){
 for(const b of BUILDINGS)if(b.zoo){const hit=(x,y,m)=>x>b.x-m&&x<b.x+b.w+m&&y>b.y-m&&y<b.y+b.h+130;
  for(const[L,m]of[[TREES,36],[PROPS,24],[DECOR,30],[LAMPS,10]])for(let i=L.length-1;i>=0;i--)if(hit(L[i].x,L[i].y,m))L.splice(i,1);} /* 정문 앞은 비워 둔다 */
 /* ===== 동물원 끝 ===== */
+/* ===== 전봇대·가로등 (사진 그림) =====
+   가로등은 찻길 쪽으로 고개를 돌리고, 전봇대는 동서 큰길 남쪽 보도에 줄지어 서서 전선으로 이어진다. L·R=전선 끝, lt=등불 자리(밑동 기준) */
+const ST_ART={"pole1":{"w":119.4,"h":270,"ox":58.9,"oy":268.0,"L":[[-58.5,-251.2],[-50.2,-245.4],[-9.0,-120.7]],"R":[[60.3,-244.1],[49.4,-238.9],[8.2,-120.7]]},"pole2":{"w":191.1,"h":270,"ox":95.8,"oy":267.8,"L":[[-95.4,-225.8],[-89.9,-217.2],[-80.4,-212.6]],"R":[[95.0,-218.2],[88.0,-212.9],[76.9,-210.4]],"lt":[67.9,-246.9]},"lamp1":{"w":91.7,"h":205,"ox":21.0,"oy":197.9,"lt":[49.5,-183.9]},"lamp2":{"w":102.8,"h":205,"ox":17.6,"oy":199.1,"lt":[62.0,-185.1]},"lamp3":{"w":102.5,"h":205,"ox":16.4,"oy":199.2,"lt":[65.7,-185.4]}},ST_IM={},ST_CV=new Map(),POLES=[];
+for(const k in ST_ART)for(const o of k[0]==="l"?["","-off"]:[""]){const m=ST_IM[k+o]=new Image();m.src="assets/street-"+k+o+"-v1.webp";}
+function streetDraw(l,name){ /* 같은 그림은 화면 크기에 맞춰 한 번만 줄여 두고 함께 쓴다 */
+ const A=ST_ART[l.k],id=name+(l.f<0?"<":">");let c=ST_CV.get(id);
+ if(!c||c.s!==SCALE){const im=ST_IM[name];if(!im.complete||!im.naturalWidth)return false;
+  const cv2=c?c.cv:document.createElement("canvas");cv2.width=Math.ceil(A.w*SCALE);cv2.height=Math.ceil(A.h*SCALE);const g=cv2.getContext("2d");if(!g)return false;
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";if(l.f<0){g.translate(cv2.width,0);g.scale(-1,1);}g.drawImage(im,0,0,cv2.width,cv2.height);c={cv:cv2,s:SCALE};ST_CV.set(id,c);}
+ ctx.drawImage(c.cv,snapB(l.x-(l.f<0?A.w-A.ox:A.ox)),snapB(l.y-A.oy),c.cv.width/SCALE,c.cv.height/SCALE);return true;}
+function drawStreetLamp(l){pxShadow(ctx,l.x,l.y+2,13);if(!streetDraw(l,l.k+(nightFactor()>.3?"":"-off")))lampS(l);}
+function drawPole(l){const hide=!player.inCar&&player.y<l.y&&player.y>l.y-250&&Math.abs(player.x-l.x)<46; /* 뒤에 서면 비쳐 보인다 */
+ pxShadow(ctx,l.x,l.y+2,15);if(hide)ctx.globalAlpha=.45;streetDraw(l,l.k);ctx.globalAlpha=1;}
+function drawWires(l){const n=l.nx,a=ST_ART[l.k].R,b=ST_ART[n.k].L;ctx.strokeStyle="rgba(24,26,32,.72)";ctx.lineWidth=1.5;ctx.beginPath();
+ for(let i=0;i<3;i++){const x0=l.x+a[i][0],y0=l.y+a[i][1],x1=n.x+b[i][0],y1=n.y+b[i][1];ctx.moveTo(x0,y0);ctx.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+18+(x1-x0)*.07,x1,y1);}ctx.stroke();}
+(function placeStreet(){
+ const near=(L,x,y,m)=>L.some(q=>Math.abs(q.x+(q.w||0)/2-x)<m+(q.w||0)/2&&Math.abs(q.y+(q.h||0)/2-y)<m+(q.h||0)/2);
+ const door=(x,y)=>BUILDINGS.some(b=>Math.abs(b.x+b.w/2-x)<80&&y>b.y+b.h-10&&y<b.y+b.h+120);
+ const free=(x,y)=>!onRoad(x,y,10)&&!inParkingBay(x,y,24)&&!rectInBuilding(x-14,y-10,28,16)&&!door(x,y);
+ for(const r of ROADS){if(r.w<=r.h||r.w<1500)continue;const y=r.y+r.h+17;let last=null;
+  for(let x0=Math.max(r.x,0)+260;x0<Math.min(r.x+r.w,W)-120;x0+=520){
+   if(y>H-60||y<2400&&x0<2300)continue; /* 광화문 광장과 궁 앞은 전선을 땅에 묻었다 */
+   for(const d of [0,40,-40,80,-80,120,-120]){const x=x0+d,z=expZoneAt(x,y);if(z!=="core"&&z!=="city"&&z!=="field")continue;
+    if(!free(x,y)||near(TREES,x,y,34)||near(DECOR,x,y,26)||near(PROPS,x,y,20)||near(FACILITIES,x,y,26)||near(CIRCLES,x,y,60))continue;
+    const p={x,y,k:POLES.length%2?"pole1":"pole2",f:1};if(last&&x-last.x<1100)last.nx=p;POLES.push(p);last=p;break;}}}
+ const keep=[],ok=l=>!door(l.x,l.y)&&!rectInBuilding(l.x-6,l.y-4,12,6)&&!keep.some(q=>Math.abs(q.x-l.x)<230&&Math.abs(q.y-l.y)<230&&Math.hypot(q.x-l.x,q.y-l.y)<230)&&!POLES.some(q=>Math.abs(q.x-l.x)<150&&Math.abs(q.y-l.y)<60);
+ for(const l of LAMPS){if(!ok(l))continue;let bd=1e9,rd=null,f=1; /* 가장 가까운 찻길 쪽으로 */
+  for(const r of ROADS){const dx=l.x<r.x?r.x-l.x:l.x>r.x+r.w?l.x-r.x-r.w:0,dy=l.y<r.y?r.y-l.y:l.y>r.y+r.h?l.y-r.y-r.h:0,d=dx+dy;if(d<bd){bd=d;rd=r;f=dx&&l.x>r.x?-1:1;}}
+  l.f=f;l.k="lamp"+(1+Math.max(0,ROADS.indexOf(rd))%3);keep.push(l);}
+ LAMPS.length=0;LAMPS.push(...keep);
+})();
 /* ===== 경마장 =====
    실제 경마처럼 한다: 예시장에서 말을 보고, 마감 전에 마권을 사고, 산 사람들의 돈을 모아 나누는 배당률이 계속 바뀐다.
    단승(1등), 연승(3등 안), 복승(1·2등 두 마리, 순서 상관없음). 경주는 경마장 안에 있을 때만 열린다 */
@@ -28167,7 +28205,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261229-209";
+const BUILD="20261229-210";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
