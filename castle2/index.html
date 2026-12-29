@@ -11531,7 +11531,8 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1229g",title:"용병 새 등급",items:[
+const NOTICE={id:"1229h",title:"저장 옮기기",items:[
+ ["💾 저장 옮기기","카톡에서 하던 게임을 <b>크롬</b>이나 <b>다른 휴대폰</b>에서 이어 할 수 있다.<br>1. 하던 곳에서 메뉴의 <b>저장 옮기기</b>를 열고 <b>저장 복사하기</b>를 누른다.<br>2. 옮길 곳에서 같은 링크를 열고, 첫 화면의 <b>저장 옮기기</b>에 붙여넣는다.<br>3. <b>이 저장으로 바꾸기</b>를 누르면 그대로 이어진다."],
  ["🏅 용병 새 등급","낮은 쪽부터 <b>D, C, B, A, S, SS, SSS</b>다. 하급은 D, 중급은 C, 상급은 B, 최상급은 A, 특급은 S가 됐다. <b>리사</b>는 SS급으로 올랐고, 블라인드의 <b>진</b>이 SSS급으로 용병 도감에 등록됐다."],
  ["🥊 새 캐릭터 서재환","과거 <b>블라인드</b>의 수장이 왔다. 옷장이나 옷가게의 <b>캐릭터 바꾸기</b>에서 바로 고를 수 있다. 공격은 <b>잽</b>, 둘째 공격은 <b>훅과 어퍼</b>다."],
  ["🎁 용병단 오픈 기념 선물",()=>boxNote()],
@@ -27174,7 +27175,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p170";
+const BUILD="20261228-p171";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
