@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlethird-cache-20261228-p176"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlethird-cache-20261228-p177"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -15,8 +15,10 @@ const CORE = [
   "../castle/assets/hero1-base-20261226v25.png",
   "../castle/assets/hero1-walk-v1.webp",
   "../castle/assets/hero1-front-sheet-20261226v25.png?r2",
-  "../castle/assets/vehicles-sheet-v2.png",
-  "../castle/assets/lucifer-dirs-v11.png","../castle/assets/courtroom.webp","../castle/assets/prison-v3.webp","../castle/assets/prison-gate.png","../castle/assets/penthouse-v4.webp","../castle/assets/pent-plant-v1.png","../castle/assets/rudolph-v2.png","../castle/assets/cinema-lobby-v1.webp","../castle/assets/cinema-hall-v2.webp","../castle/assets/roof-night-v1.webp","../castle/assets/roof-day-v1.webp","../castle/assets/elevator-gold-v2.webp","../castle/assets/elevator-v2.webp","../castle/assets/cafe.webp","../castle/assets/bank.webp","../castle/assets/home-semi.webp","../castle/assets/home-one.webp","../castle/assets/home-two.webp","../castle/assets/home-three.webp","../castle/assets/home-jamsil-v1.webp","../castle/assets/home-jamsil-night-v1.webp","../castle/assets/courtroom-scale.png",
+  "../castle/assets/cars-v1.webp",
+  "../castle/assets/cars-body-v1.webp",
+  "../castle/assets/cars-work-v1.webp",
+  "../castle/assets/lucifer-dirs-v11.png","../castle/assets/courtroom.webp","../castle/assets/prison-v3.webp","../castle/assets/prison-gate.png","../castle/assets/penthouse-v4.webp","../castle/assets/pent-plant-v1.png","../castle/assets/cinema-lobby-v1.webp","../castle/assets/cinema-hall-v2.webp","../castle/assets/roof-night-v1.webp","../castle/assets/roof-day-v1.webp","../castle/assets/elevator-gold-v2.webp","../castle/assets/elevator-v2.webp","../castle/assets/cafe.webp","../castle/assets/bank.webp","../castle/assets/home-semi.webp","../castle/assets/home-one.webp","../castle/assets/home-two.webp","../castle/assets/home-three.webp","../castle/assets/home-jamsil-v1.webp","../castle/assets/home-jamsil-night-v1.webp","../castle/assets/courtroom-scale.png",
   "../castle/assets/lucifer-front-v9.png",
   "../castle/assets/fonts/fonts.css"
 ];

@@ -1361,7 +1361,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     병원에 실려가면 치료비가 차감된다. 시간은 한국 현실 시간, 날씨는 서울 현실 날씨 그대로다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
-    <b>🏎 슈퍼카</b> — 애스턴마틴·벤틀리·부가티·사이버트럭·페라리·G바겐·람보르기니·맥라렌·포르쉐 911·롤스로이스 10종이 위에서 본 네모 픽셀 모습으로 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 G바겐을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
+    <b>🏎 차</b> — 기아 모닝부터 부가티까지 D급에서 SSS급 116종이 실제 크기와 실제 최고 속도로 나온다. S급부터는 슈퍼카다. 슈퍼카는 도로를 달리고 광화문·명동·동대문·한강·강남·잠실에 주차돼 있다. 훔쳐 타면 일반차보다 빠르고 엔진 소리도 다르다. 길에 다니는 슈퍼카는 드물게만 보인다. 시작할 때 G바겐을 받는다. 다른 차는 광화문 <b>자동차 매장</b>에서 산다.<br>
     <b>🔑 내 차 찾기·차키</b> — 메뉴의 <b>🔑 내 차</b>(PC는 <b>K</b>)를 누르면 화살표로 찾거나, 자동으로 걸어가거나, 3만 원에 곁으로 부를 수 있다. 내 차는 내리면 저절로 잠겨 도둑맞지 않는다.<br>
     <b>🦹 범죄자들</b> — 강도·취객·악마 계약자는 스스로 소매치기, 차 절도, 강도, 폭행, 살인을 저지른다. 들키면 경찰이 쫓는다. 범인을 잡으면 사례금을 받고, 그들이 한 일은 내 죄가 되지 않는다.<br>
     <b>🚗 차 훔치기</b> — 주차된 차는 시민이 봐도 거의 신고되지 않고, 운전자가 있는 차도 신고 확률이 낮다. 경찰차도 목격자가 있을 때만 신고된다. 차로 사람을 치면 범죄, 심하게 부수면 연기 나다 폭발한다.<br>
@@ -2277,66 +2277,197 @@ const CAR_COLORS=["#b85c5c","#5d7ea6","#e3e3e0","#3a3f47","#6d9470","#8a8f9a","#
    대각선에서는 가장 가까운 방향 파일에서 남은 각도만 돌린다.
    내 차는 사파이어 블루 부가티(골든캐슬 앞 주차, 부서지지 않는다) */
 const CAR_CELL=82/48; /* 차 네모 픽셀 1셀의 월드 크기 — 루시퍼·캐릭터와 같은 굵기 */
+/* g 등급 · won 값 · km 최고 속도 · z 정지에서 100km/h까지 초 · t 갈래(c 소형 s 세단 v SUV t 짐차 g 고급 p 스포츠 x 하이퍼)
+   r 묶음 그림에서의 자리(x,y,너비,높이)와 몸통 밝기. 그림 크기는 실제 차 길이에 맞췄다 (1m = 38칸)
+   번호는 저장에 쓰이므로 순서를 바꾸지 않고 뒤에만 더한다 */
 const SUPER_MODELS=[
- {name:"애스턴마틴",img:"astonmartin",cw:32,ch:60,color:"#1f5c46",glow:"#3fae82",speed:1.0},
- {name:"벤틀리",img:"bentley",cw:33,ch:62,color:"#e8e2d2",glow:"#d8cfae",speed:0.9},
- {name:"부가티",img:"bugatti",cw:31,ch:58,color:"#2456d6",glow:"#4da3ff",speed:1.12},
- {name:"사이버트럭",img:"cybertruck",cw:31,ch:64,color:"#b9bec8",glow:"#d8dde6",speed:0.92},
- {name:"페라리",img:"ferrari",cw:33,ch:58,color:"#d9212d",glow:"#e85d75",speed:1.05},
- {name:"G바겐",img:"gwagon",cw:31,ch:60,color:"#23262b",glow:"#8a8f98",speed:0.88},
- {name:"람보르기니",img:"lamborghini",cw:32,ch:58,color:"#f2b705",glow:"#ffd60a",speed:1.08},
- {name:"맥라렌",img:"mclaren",cw:31,ch:58,color:"#f2760a",glow:"#ff9a3c",speed:1.1},
- {name:"포르쉐 911",img:"porsche",cw:28,ch:56,color:"#c9ccd4",glow:"#d8dde6",speed:1.0},
- {name:"롤스로이스",img:"rollsroyce",cw:30,ch:68,color:"#17181d",glow:"#9aa3b2",speed:0.82},
- {name:"루돌프카",img:"rudolph",cw:36,ch:70,color:"#c8102e",glow:"#ff3b4e",speed:1.35,gift:true}]; /* 크리스마스 선물. 팔지도 사지도 않고, 부서지지 않는 가장 빠른 차 */
-const RUDOLPH=SUPER_MODELS.length-1;
-/* 슈퍼카 10종·화이트 부가티·긴급/군용 5종의 4방향 그림 64장을
-   원본 픽셀 그대로 vehicles-sheet.png 한 장에 붙였다. 시작할 때 한 번만
-   풀어 작은 캔버스 64장으로 잘라 쓰고 시트는 버린다. */
-const VEHICLE_SIZES=[[32,60],[32,60],[60,30],[60,30],[34,62],[33,62],[62,32],[62,32],[31,58],[31,58],[58,30],[58,30],[31,64],[31,64],[64,31],[64,31],[33,58],[33,58],[58,32],[58,32],[31,60],[31,60],[60,30],[60,30],[32,58],[32,58],[58,31],[58,31],[32,58],[31,58],[58,30],[58,30],[28,56],[28,56],[56,28],[56,28],[30,68],[30,68],[68,28],[68,28],[31,58],[31,58],[58,30],[58,30],[38,76],[38,76],[76,37],[76,37],[52,82],[52,82],[82,50],[82,50],[30,58],[30,58],[58,31],[58,31],[48,78],[48,78],[78,47],[78,48],[38,74],[39,74],[74,39],[74,39]];
-const _vehicleCanvases=VEHICLE_SIZES.map(s=>{const cv=document.createElement("canvas");
- cv.width=0;cv.height=0;cv.naturalWidth=s[0];cv.naturalHeight=s[1];cv.complete=false;return cv;});
-{const sheet=new Image();
- sheet.onload=()=>{_vehicleCanvases.forEach((cv,i)=>{const s=VEHICLE_SIZES[i];
-   cv.width=s[0];cv.height=s[1];
-   cv.getContext("2d").drawImage(sheet,(i%8)*82,Math.floor(i/8)*82,s[0],s[1],0,0,s[0],s[1]);
-   cv.complete=true;});
-  sheet.removeAttribute("src");};
- sheet.src="../castle/assets/vehicles-sheet-v2.png";}
-function _vehicleImgs(modelIdx){const o={};
- ["U","D","L","R"].forEach((d,j)=>o[d]=_vehicleCanvases[modelIdx*4+j]);return o;}
-SUPER_MODELS.forEach((m,i)=>{if(!m.gift)m.imgs=_vehicleImgs(i);});
-{const o=SUPER_MODELS[RUDOLPH].imgs={},w=36,h=70; /* 한 장(북쪽)을 90도씩 돌려 네 방향을 만든다 */
- [["U",0],["R",1],["D",2],["L",3]].forEach(([d,q])=>{const cv=o[d]=document.createElement("canvas");cv.width=q%2?h:w;cv.height=q%2?w:h;cv.naturalWidth=cv.width;cv.naturalHeight=cv.height;cv.complete=false;cv._q=q;});
- const im=new Image();im.onload=()=>{for(const d in o){const cv=o[d],g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.translate(cv.width/2,cv.height/2);g.rotate(cv._q*Math.PI/2);g.drawImage(im,-w/2,-h/2);cv.complete=true;}};im.src="../castle/assets/rudolph-v2.png";}
+ {name:"애스턴마틴 DB12",g:"SS",won:33000e4,km:325,z:3.6,t:"p",r:[535,1013,82,181,60],color:"#0f553c"},
+ {name:"벤틀리 컨티넨탈 GT",g:"SS",won:39000e4,km:335,z:3.6,t:"g",r:[173,386,82,186,60],color:"#125335"},
+ {name:"부가티 시론",g:"SSS",won:500000e4,km:420,z:2.4,t:"x",r:[524,386,91,174,38],color:"#0c2963"},
+ {name:"테슬라 사이버트럭",g:"S",won:14500e4,km:209,z:2.7,t:"t",r:[262,1808,113,203,155],color:"#959caa"},
+ {name:"페라리 296 GTB",g:"S",won:42000e4,km:330,z:2.9,t:"p",r:[601,190,90,175,68],color:"#d00d10"},
+ {name:"메르세데스 G바겐",g:"S",won:26000e4,km:220,z:4.3,t:"v",r:[377,1808,103,182,29],color:"#191d27"},
+ {name:"람보르기니 우라칸",g:"SS",won:45000e4,km:325,z:2.9,t:"p",r:[257,386,86,173,146],color:"#62c30d"},
+ {name:"맥라렌 720S",g:"SS",won:43000e4,km:341,z:2.9,t:"p",r:[85,386,86,174,156],color:"#ff8610"},
+ {name:"포르쉐 911",g:"S",won:20000e4,km:308,z:3.7,t:"p",r:[788,190,88,173,206],color:"#ffd914"},
+ {name:"롤스로이스 팬텀",g:"SSS",won:75000e4,km:250,z:5.3,t:"g",r:[617,386,90,221,34],color:"#22212a"},
+ {name:"루돌프카",g:"SSS",km:500,z:1.9,t:"x",gift:true,r:[482,1808,104,238,120],color:"#c8102e"}, /* 크리스마스 선물. 팔지도 사지도 않고, 부서지지 않는 가장 빠른 차 */
+ {name:"기아 모닝",g:"D",won:1400e4,km:165,z:13,t:"c",r:[0,0,75,138,220],color:"#dcdbdf"},
+ {name:"현대 캐스퍼",g:"D",won:1500e4,km:160,z:15,t:"c",r:[77,0,77,138,218],color:"#d8dade"},
+ {name:"기아 레이",g:"D",won:1500e4,km:150,z:15.5,t:"c",r:[156,0,77,138,217],color:"#d6d9df"},
+ {name:"쉐보레 스파크",g:"D",won:1100e4,km:160,z:14,t:"c",r:[235,0,77,138,221],color:"#dcdde3"},
+ {name:"현대 아토스",g:"D",won:250e4,km:145,z:16,t:"c",r:[314,0,69,134,212],color:"#d1d4dc"},
+ {name:"현대 i10",g:"D",won:1300e4,km:160,z:14.5,t:"c",r:[0,609,77,141,221],color:"#dcdce0"},
+ {name:"대우 마티즈",g:"D",won:200e4,km:140,z:17,t:"c",r:[79,609,72,134,224],color:"#e0dfe3"},
+ {name:"르노 트위지",g:"D",won:700e4,km:80,z:18,t:"c",r:[153,609,51,90,228],color:"#e4e3e7"},
+ {name:"현대 포터",g:"D",won:2100e4,km:150,z:15,t:"t",r:[206,609,92,198,228],color:"#e4e4e6"},
+ {name:"기아 봉고",g:"D",won:2100e4,km:150,z:15,t:"t",r:[300,609,94,196,226],color:"#e2e1e5"},
+ {name:"현대 아반떼",g:"C",won:2100e4,km:200,z:9.8,t:"s",r:[385,0,85,180,207],color:"#cecfd3"},
+ {name:"현대 베뉴",g:"C",won:2200e4,km:180,z:11,t:"v",r:[472,0,80,155,214],color:"#d6d5dd"},
+ {name:"기아 셀토스",g:"C",won:2400e4,km:195,z:9,t:"v",r:[554,0,86,168,203],color:"#c7cbd5"},
+ {name:"기아 K5 왜건",g:"C",won:3000e4,km:205,z:8.8,t:"s",r:[642,0,89,188,203],color:"#cbc9d2"},
+ {name:"현대 코나",g:"C",won:2600e4,km:200,z:8.6,t:"v",r:[396,609,83,167,107],color:"#13947d"},
+ {name:"기아 니로",g:"C",won:2800e4,km:170,z:10.4,t:"v",r:[481,609,84,169,211],color:"#d1d3d7"},
+ {name:"쉐보레 트랙스",g:"C",won:2200e4,km:180,z:10.8,t:"v",r:[567,609,86,174,71],color:"#d70c06"},
+ {name:"르노 아르카나",g:"C",won:2400e4,km:200,z:9.8,t:"v",r:[655,609,83,175,43],color:"#192a60"},
+ {name:"기아 K3",g:"C",won:1900e4,km:195,z:10.5,t:"s",r:[740,609,84,178,204],color:"#c9ccd1"},
+ {name:"현대 쏘나타",g:"B",won:2900e4,km:210,z:8.6,t:"s",r:[733,0,88,188,215],color:"#d6d6da"},
+ {name:"기아 쏘렌토",g:"B",won:3700e4,km:205,z:8.8,t:"v",r:[823,0,87,184,68],color:"#42434d"},
+ {name:"기아 K5",g:"B",won:2900e4,km:215,z:8.4,t:"s",r:[912,0,86,188,67],color:"#c7080d"},
+ {name:"현대 그랜저",g:"B",won:3900e4,km:225,z:7.6,t:"s",r:[0,190,84,193,36],color:"#242429"},
+ {name:"현대 투싼",g:"B",won:2900e4,km:200,z:9,t:"v",r:[86,190,89,178,217],color:"#d9d8db"},
+ {name:"현대 팰리세이드",g:"B",won:4500e4,km:210,z:7.9,t:"v",r:[826,609,98,194,220],color:"#dcdbde"},
+ {name:"기아 카니발",g:"B",won:3800e4,km:195,z:8.9,t:"v",r:[926,609,98,197,221],color:"#dedcdf"},
+ {name:"현대 싼타페",g:"B",won:3800e4,km:205,z:8.8,t:"v",r:[0,809,94,185,219],color:"#dbdadd"},
+ {name:"기아 K8",g:"B",won:3800e4,km:225,z:7.5,t:"s",r:[96,809,95,193,220],color:"#dddbdd"},
+ {name:"KG 토레스",g:"B",won:3000e4,km:190,z:10.4,t:"v",r:[193,809,91,180,225],color:"#e2e0e2"},
+ {name:"제네시스 G80",g:"A",won:6000e4,km:250,z:5.6,t:"s",r:[177,190,82,192,146],color:"#909196"},
+ {name:"제네시스 G70",g:"A",won:4500e4,km:270,z:4.7,t:"s",r:[261,190,78,179,70],color:"#3a4760"},
+ {name:"제네시스 GV80",g:"A",won:7000e4,km:240,z:6.1,t:"v",r:[341,190,84,189,55],color:"#2e3a3a"},
+ {name:"BMW 5시리즈",g:"A",won:7000e4,km:250,z:6,t:"s",r:[427,190,83,194,35],color:"#222327"},
+ {name:"메르세데스 E클래스",g:"A",won:7500e4,km:250,z:6.2,t:"s",r:[512,190,87,190,152],color:"#95989e"},
+ {name:"제네시스 GV70",g:"A",won:5400e4,km:240,z:5.8,t:"v",r:[286,809,84,181,51],color:"#2b3737"},
+ {name:"제네시스 G90",g:"A",won:9700e4,km:250,z:5.4,t:"g",r:[372,809,86,202,146],color:"#909297"},
+ {name:"BMW X5",g:"A",won:12000e4,km:245,z:5.5,t:"v",r:[460,809,82,189,35],color:"#202327"},
+ {name:"메르세데스 GLE",g:"A",won:12000e4,km:240,z:5.7,t:"v",r:[544,809,81,189,156],color:"#999ca4"},
+ {name:"아우디 A6",g:"A",won:7000e4,km:250,z:6.1,t:"s",r:[627,809,81,189,36],color:"#222327"},
+ {name:"레인지로버",g:"S",won:22000e4,km:250,z:4.6,t:"v",r:[693,190,93,193,63],color:"#0f5740"},
+ {name:"닛산 GT-R",g:"S",won:18000e4,km:315,z:2.9,t:"p",r:[878,190,84,180,79],color:"#1856c3"},
+ {name:"아우디 R8",g:"S",won:26000e4,km:331,z:3.1,t:"p",r:[0,386,83,170,197],color:"#c2c4ce"},
+ {name:"포르쉐 카이엔",g:"S",won:14000e4,km:248,z:5.7,t:"v",r:[710,809,95,189,33],color:"#0d2350"},
+ {name:"BMW M4",g:"S",won:14000e4,km:290,z:3.5,t:"p",r:[807,809,93,184,67],color:"#1047bf"},
+ {name:"메르세데스 AMG GT",g:"S",won:21000e4,km:315,z:3.2,t:"p",r:[902,809,90,181,55],color:"#aa0508"},
+ {name:"재규어 F타입",g:"S",won:15000e4,km:300,z:3.7,t:"p",r:[0,1013,84,171,57],color:"#174d28"},
+ {name:"마세라티 기블리",g:"S",won:13000e4,km:267,z:5.5,t:"s",r:[86,1013,89,190,24],color:"#101834"},
+ {name:"페라리 SF90",g:"SS",won:67000e4,km:340,z:2.5,t:"p",r:[345,386,92,180,70],color:"#cf0f13"},
+ {name:"맥라렌 P1",g:"SS",won:250000e4,km:350,z:2.8,t:"x",r:[439,386,83,176,157],color:"#ff8a04"},
+ {name:"람보르기니 우루스",g:"SS",won:29000e4,km:306,z:3.5,t:"v",r:[177,1013,95,196,196],color:"#fec80e"},
+ {name:"페라리 로마",g:"SS",won:33000e4,km:320,z:3.4,t:"p",r:[274,1013,84,178,52],color:"#8c0f14"},
+ {name:"맥라렌 아투라",g:"SS",won:33000e4,km:330,z:3,t:"p",r:[360,1013,83,174,157],color:"#fe8806"},
+ {name:"포르쉐 타이칸 터보S",g:"SS",won:25000e4,km:260,z:2.8,t:"p",r:[445,1013,88,190,170],color:"#98aec4"},
+ {name:"포르쉐 918",g:"SSS",won:250000e4,km:345,z:2.6,t:"x",r:[709,386,85,178,190],color:"#bcbdc7"},
+ {name:"코닉세그 제스코",g:"SSS",won:450000e4,km:480,z:2.5,t:"x",r:[796,386,102,177,211],color:"#d3d2da"},
+ {name:"파가니 와이라",g:"SSS",won:350000e4,km:383,z:2.8,t:"x",r:[900,386,90,177,52],color:"#323436"},
+ {name:"부가티 볼리드",g:"SSS",won:600000e4,km:500,z:2.2,t:"x",r:[619,1013,88,182,45],color:"#252e42"},
+ {name:"코닉세그 아제라",g:"SSS",won:300000e4,km:440,z:2.8,t:"x",r:[709,1013,83,164,141],color:"#ff6e05"},
+ {name:"리막 네베라",g:"SSS",won:330000e4,km:412,z:1.9,t:"x",r:[794,1013,87,182,39],color:"#102765"},
+ {name:"애스턴마틴 발키리",g:"SSS",won:450000e4,km:355,z:2.6,t:"x",r:[883,1013,83,173,75],color:"#11674f"},
+ {name:"페라리 라페라리",g:"SSS",won:450000e4,km:350,z:2.6,t:"x",r:[0,1211,81,180,78],color:"#da1311"},
+ {name:"포르쉐 919",g:"SSS",won:800000e4,km:369,z:2.2,t:"x",r:[83,1211,91,195,225],color:"#e0e1e5"},
+ {name:"코닉세그 레제라",g:"SSS",won:350000e4,km:410,z:2.8,t:"x",r:[176,1211,92,175,184],color:"#b5b8c2"},
+ {name:"파가니 존다",g:"SSS",won:400000e4,km:350,z:3.2,t:"x",r:[270,1211,86,176,174],color:"#aaaeb5"},
+ {name:"맥라렌 스피드테일",g:"SSS",won:300000e4,km:403,z:3,t:"x",r:[358,1211,72,197,59],color:"#2f3c51"},
+ {name:"부가티 센토디에치",g:"SSS",won:1100000e4,km:380,z:2.4,t:"x",r:[432,1211,82,174,189],color:"#babdc8"},
+ {name:"포르쉐 911 GT3 RS",g:"SS",won:33000e4,km:296,z:3.2,t:"p",r:[516,1211,84,175,226],color:"#e1e2e6"},
+ {name:"맥라렌 765LT",g:"SS",won:53000e4,km:330,z:2.8,t:"p",r:[602,1211,88,176,131],color:"#21bf4f"},
+ {name:"람보르기니 레부엘토",g:"SS",won:77000e4,km:350,z:2.5,t:"p",r:[692,1211,93,190,151],color:"#fe7e0d"},
+ {name:"페라리 데이토나 SP3",g:"SS",won:300000e4,km:340,z:2.9,t:"x",r:[787,1211,91,180,57],color:"#a30d17"},
+ {name:"부가티 디보",g:"SS",won:650000e4,km:380,z:2.4,t:"x",r:[880,1211,88,178,42],color:"#1f2c3e"},
+ {name:"포르쉐 911 터보S",g:"S",won:34000e4,km:330,z:2.7,t:"p",r:[0,1410,89,174,162],color:"#9da2ab"},
+ {name:"포르쉐 911 GT3",g:"S",won:27000e4,km:318,z:3.4,t:"p",r:[91,1410,89,175,100],color:"#0f79d8"},
+ {name:"포르쉐 카이엔 터보GT",g:"S",won:27000e4,km:305,z:3.3,t:"v",r:[182,1410,94,189,144],color:"#8d9099"},
+ {name:"람보르기니 우라칸 STO",g:"S",won:46000e4,km:310,z:3,t:"p",r:[278,1410,90,174,138],color:"#fa6a09"},
+ {name:"페라리 812",g:"S",won:48000e4,km:340,z:2.9,t:"p",r:[370,1410,89,178,65],color:"#c00a0f"},
+ {name:"포르쉐 마칸",g:"A",won:10000e4,km:232,z:6.2,t:"v",r:[461,1410,92,181,122],color:"#2595d0"},
+ {name:"포르쉐 파나메라",g:"A",won:17000e4,km:270,z:5.1,t:"s",r:[555,1410,88,193,225],color:"#e1e1e3"},
+ {name:"포르쉐 718 박스터",g:"A",won:10000e4,km:275,z:4.9,t:"p",r:[645,1410,84,168,77],color:"#d51213"},
+ {name:"포르쉐 718 카이맨",g:"A",won:9800e4,km:275,z:4.9,t:"p",r:[731,1410,85,168,108],color:"#17a233"},
+ {name:"포르쉐 타이칸",g:"A",won:14000e4,km:230,z:5.4,t:"s",r:[818,1410,86,190,223],color:"#dedee2"},
+ {name:"기아 스포티지",g:"B",won:2900e4,km:200,z:9,t:"v",r:[906,1410,90,179,66],color:"#414340"},
+ {name:"현대 스타리아",g:"B",won:3400e4,km:185,z:11,t:"v",r:[0,1605,100,201,203],color:"#cbcacf"},
+ {name:"기아 EV6",g:"B",won:5000e4,km:188,z:5.2,t:"v",r:[102,1605,91,180,131],color:"#81838a"},
+ {name:"현대 아이오닉5",g:"B",won:4900e4,km:185,z:5.1,t:"v",r:[195,1605,89,178,182],color:"#b6b5b9"},
+ {name:"쉐보레 말리부",g:"B",won:2700e4,km:210,z:8.6,t:"s",r:[286,1605,91,189,21],color:"#091636"},
+ {name:"현대 아반떼N",g:"C",won:3500e4,km:250,z:5.3,t:"s",r:[379,1605,85,180,92],color:"#1d64d4"},
+ {name:"기아 K4",g:"C",won:2600e4,km:200,z:9.5,t:"s",r:[466,1605,85,180,205],color:"#cacdd2"},
+ {name:"토요타 코롤라",g:"C",won:2700e4,km:180,z:10.5,t:"s",r:[553,1605,86,177,182],color:"#afb7c2"},
+ {name:"혼다 시빅",g:"C",won:3200e4,km:200,z:8.5,t:"s",r:[641,1605,85,179,66],color:"#b41213"},
+ {name:"폭스바겐 골프",g:"C",won:3800e4,km:223,z:8.8,t:"c",r:[728,1605,82,164,233],color:"#e9e8ea"},
+ {name:"현대 엑센트",g:"D",won:1500e4,km:185,z:10.8,t:"c",r:[812,1605,89,167,225],color:"#e0e1e6"},
+ {name:"기아 프라이드",g:"D",won:1400e4,km:180,z:11,t:"c",r:[903,1605,93,167,223],color:"#dedfe4"},
+ {name:"쉐보레 아베오",g:"D",won:1400e4,km:180,z:11.4,t:"c",r:[0,1808,91,169,223],color:"#dddee4"},
+ {name:"르노 클리오",g:"D",won:2000e4,km:188,z:10,t:"c",r:[93,1808,86,156,222],color:"#dcdee4"},
+ {name:"피아트 500",g:"D",won:2200e4,km:182,z:10.5,t:"c",r:[181,1808,79,137,223],color:"#dddee4"},
+ {name:"포르쉐 718 스파이더",g:"A",won:13500e4,km:300,z:4.4,t:"p",r:[588,1808,85,170,193],color:"#f9c709"},
+ {name:"포르쉐 마칸 EV",g:"A",won:9900e4,km:220,z:5.2,t:"v",r:[675,1808,93,183,161],color:"#aa94c8"},
+ {name:"포르쉐 911 카레라",g:"S",won:17800e4,km:294,z:4.1,t:"p",r:[770,1808,87,174,217],color:"#d6dae1"},
+ {name:"포르쉐 911 카레라S",g:"S",won:21000e4,km:308,z:3.5,t:"p",r:[859,1808,88,174,124],color:"#f1550d"},
+ {name:"포르쉐 911 타르가",g:"S",won:22000e4,km:304,z:3.7,t:"p",r:[0,2048,88,174,49],color:"#1c3f1e"},
+ {name:"포르쉐 911 터보",g:"SS",won:30000e4,km:320,z:2.8,t:"p",r:[90,2048,84,174,74],color:"#cc1414"},
+ {name:"포르쉐 911 GT3 투어링",g:"SS",won:28500e4,km:313,z:3.7,t:"p",r:[176,2048,84,175,43],color:"#1d3420"},
+ {name:"포르쉐 911 다카르",g:"SS",won:31000e4,km:240,z:3.4,t:"p",r:[262,2048,85,174,226],color:"#e0e2e5"},
+ {name:"포르쉐 911 GT2 RS",g:"SSS",won:55000e4,km:340,z:2.7,t:"p",r:[349,2048,83,174,181],color:"#b2b5be"},
+ {name:"포르쉐 963",g:"SSS",won:400000e4,km:336,z:2.5,t:"x",r:[434,2048,89,195,225],color:"#e0e1e5"}];
+const RUDOLPH=10,CAR_K=3; /* CAR_K: 새 차 그림은 예전 차보다 세 배 촘촘하다 */
+SUPER_MODELS.forEach(m=>{if(m.r){m.cw=m.r[2]/CAR_K;m.ch=m.r[3]/CAR_K;m.speed=m.gift?1.35:/S/.test(m.g)?clamp(.82+(m.km-240)/600,.82,1.12):1;}});
+const CAR_GR=["D","C","B","A","S","SS","SSS"],isSup=m=>!SUPER_MODELS[m].g||/S/.test(SUPER_MODELS[m].g); /* S급부터 슈퍼카로 친다 */
+const CARS_LOW=SUPER_MODELS.map((_,i)=>i).filter(i=>!isSup(i)),CARS_SUP=SUPER_MODELS.map((_,i)=>i).filter(i=>i!==RUDOLPH&&isSup(i));
+/* 길에서 만나는 차: 흔한 차일수록 자주. 색도 실제 도로처럼 흰색·검은색·회색이 많다 */
+function pickLow(){const g=pick("DDDCCCCBBBBA".split("")),l=CARS_LOW.filter(i=>SUPER_MODELS[i].g===g);return pick(l);}
+function pickSup(){const g=pick(["S","S","S","S","S","S","SS","SS","SS","SSS"]),l=CARS_SUP.filter(i=>(SUPER_MODELS[i].g||"S")===g);return pick(l);}
+const ROAD_PAINT=["","","","#f1f2f4","#f1f2f4","#b4b9c1","#6c727c","#2b2d33","#2b2d33","#223362","#7a1f33"];
+/* 일하는 차: 버스 세 가지, 택시, 경찰차, 소방차, 구급차, 레카차, 청소차, 덤프, 믹서, 굴착기, 지게차, 지하철 */
+const WORK={taxi:{name:"택시",r:[0,0,97,188]},
+ bus:{name:"시내버스",r:[99,0,134,291]},
+ busx:{name:"광역버스",r:[235,0,153,299]},
+ busv:{name:"마을버스",r:[390,0,136,253]},
+ train:{name:"지하철",r:[528,0,74,290]},
+ police:{name:"경찰차",r:[604,0,86,188]},
+ fire:{name:"소방차",r:[692,0,127,283]},
+ amb:{name:"구급차",r:[821,0,107,226]},
+ wreck:{name:"레카차",r:[0,301,107,238]},
+ garbage:{name:"청소차",r:[109,301,127,261],f:[330,400,660]},
+ dump:{name:"덤프트럭",r:[238,301,123,268]},
+ mixer:{name:"믹서트럭",r:[363,301,109,291],f:[330,390,640]},
+ excav:{name:"굴착기",r:[474,301,112,268],km:6,f:[250,320,760]},
+ fork:{name:"지게차",r:[588,301,60,149],km:25,f:[290,420,1250]},
+ mbus:{name:"군용 버스",r:[650,301,127,291],km:95},
+ mamb:{name:"군용 구급차",r:[779,301,103,207],km:130},
+ mbike:{name:"군용 오토바이",r:[884,301,56,115],km:140,f:[440,760,1500]},
+ apc:{name:"장갑차",r:[0,594,131,268],km:100,f:[350,440,760]},
+ mtruck:{name:"군용 트럭",r:[133,594,111,257],km:90},
+ jeep:{name:"군용 지프",r:[246,594,95,180],km:125,f:[390,600,1080]},
+ thull:{name:"탱크",r:[343,594,147,287]},
+ ttur:{name:"탱크 포탑",r:[492,594,98,274]},
+ phelib:{name:"경찰 헬기",r:[592,594,102,345]},
+ phelir:{name:"경찰 헬기 날개",r:[0,941,415,415]},
+ mhelib:{name:"군용 헬기",r:[417,941,168,345]},
+ mhelir:{name:"군용 헬기 날개",r:[587,941,394,394]}};
+function workCar(c,k){const M=WORK[k];c.wk=k;c.mi=null;c.paint="";c.w=Math.round(M.r[2]/CAR_K*CAR_CELL*(k==="excav"||k==="fork"||k==="police"||k==="mbike"?1:.88));c.h=Math.round(M.r[3]/CAR_K*CAR_CELL);return c;}
+const workKey=c=>c.kind==="taxi"?"taxi":c.police?"police":c.kind==="fire"?"fire":c.kind==="amb"?"amb":c.kind==="bus"?c.wk||"bus":c.kind==="truck"?c.wk||"dump":c.wk||null;
+const WORK_TRUCKS=["dump","dump","mixer","garbage","garbage","wreck"];
+/* 일반차(kind sedan)에 차종 그림을 입힌다 */
+function wearCar(c,m,paint){const M=SUPER_MODELS[m];c.mi=m;c.wk=null;c.paint=paint||"";c.color=paint||M.color;c.w=Math.round(M.cw*CAR_CELL);c.h=Math.round(M.ch*CAR_CELL);return c;}
+function taxiBody(c){workCar(c,"taxi");c.color="#f07d1a";return c;}
+const carM=c=>c.police?null:c.kind==="super"?c.model||0:c.kind==="sedan"&&!c.wk&&c.mi!=null?c.mi:null;
+/* 새 차: 위에서 본 그림 한 장(북쪽)만 두고, 나머지 방향은 그릴 때 돌린다. 필요할 때만 돌린 판을 만든다 */
+function carTurn(cv,q){const o=document.createElement("canvas"),w=cv.width,h=cv.height;o.width=q%2?h:w;o.height=q%2?w:h;o.naturalWidth=o.width;o.naturalHeight=o.height;o.complete=true;
+ const g=o.getContext("2d");g.imageSmoothingEnabled=false;g.translate(o.width/2,o.height/2);g.rotate(q*Math.PI/2);g.drawImage(cv,-w/2,-h/2);return o;}
+function carSet(U){const o={U,k:CAR_K};[["R",1],["D",2],["L",3]].forEach(([d,q])=>{let c=null;Object.defineProperty(o,d,{get(){return U.complete?c||(c=carTurn(U,q)):U;}});});return o;}
+{const im=new Image();for(const k in WORK){const M=WORK[k],cv=document.createElement("canvas");cv.width=cv.height=0;cv.naturalWidth=M.r[2];cv.naturalHeight=M.r[3];cv.complete=false;M.imgs=carSet(cv);}
+ im.onload=()=>{for(const k in WORK){const [x,y,w,h]=WORK[k].r,cv=WORK[k].imgs.U;cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,x,y,w,h,0,0,w,h);cv.complete=true;}};im.src="../castle/assets/cars-work-v1.webp";}
+{const l=SUPER_MODELS.filter(m=>m.r);l.forEach(m=>{const cv=document.createElement("canvas");cv.width=cv.height=0;cv.naturalWidth=m.r[2];cv.naturalHeight=m.r[3];cv.complete=false;m.imgs=carSet(cv);});
+ const im=new Image(),bd=new Image();let n=0;const go=()=>{if(++n<2)return;
+  l.forEach(m=>{const [x,y,w,h]=m.r,f=src=>{const cv=src===im?m.imgs.U:document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d",{willReadFrequently:true}).drawImage(src,x,y,w,h,0,0,w,h);return cv;};m.body=f(bd);f(im).complete=true;});};
+ im.onload=bd.onload=go;im.src="../castle/assets/cars-v1.webp";bd.src="../castle/assets/cars-body-v1.webp";}
 const isRudolph=c=>c.gm===RUDOLPH,toughCar=c=>c.bugatti||c.leopard||c.gm===RUDOLPH; /* 절대 부서지지 않는 내 차 */
 /* 화이트 부가티 (저장 호환 위해 내부 플래그는 leopard 유지) */
-const WHITE_IMGS=_vehicleImgs(10);
-const superModel=c=>SUPER_MODELS[c.model||0];
+const superModel=c=>SUPER_MODELS[c.mi!=null?c.mi:c.model||0];
 /* ===== 도색: 몸통 칸만 골라 새 색으로 바꾼다. 유리·바퀴·등·장식은 그대로 ===== */
 const PAINTS=[["화이트","#f1f2f4"],["실버","#b4b9c1"],["그레이","#6c727c"],["블랙","#2b2d33"],["레드","#d3202c"],["와인","#7a1f33"],["오렌지","#ee7421"],["옐로","#f4bf2c"],["골드","#c39a4e"],["브라운","#74492e"],["그린","#3c9150"],["딥그린","#1f5a45"],["민트","#7cc9b4"],["스카이","#6fb1e0"],["블루","#2659d2"],["네이비","#223362"],["퍼플","#6d45b0"],["핑크","#ea8fb0"]];
 const paintOk=v=>PAINTS.some(q=>q[1]===v)?v:"",_paintC={};
 const _hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-/* 차마다 몸통을 알아보는 법. h: 색이 뚜렷한 차 [색상각, 넓이, 최소 채도], l: 밝은 차 [가장 어두운 몸통], d: 검은 차 [어두움, 밝음] · 끝은 몸통의 기준 밝기 */
-const PAINT_BODY=[["h",158,16,.42,72],["l",124,222],["h",226,16,.62,88],["l",92,190],["h",356,18,.5,82],["d",36,84,60],["h",42,18,.45,190],["h",22,18,.5,140],["l",104,172],["d",30,62,44],["l",128,225]];
 function paintImgs(k,imgs,col){
- const key=k+col;if(_paintC[key])return _paintC[key];if(!["U","D","L","R"].every(d=>imgs[d].complete&&imgs[d].width))return imgs;
- const B=PAINT_BODY[k],T=_hex(col),tl=T[0]*.3+T[1]*.59+T[2]*.11,o={};
- for(const d in imgs){const im=imgs[d],cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,cv.width,cv.height),D=I.data,ref=B[B.length-1];
-  for(let i=0;i<D.length;i+=4){if(D[i+3]<40)continue;const r=D[i],q=D[i+1],b=D[i+2],mx=Math.max(r,q,b),mn=Math.min(r,q,b),L=r*.3+q*.59+b*.11,sat=mx?(mx-mn)/mx:0;let ok=false;
-   if(B[0]==="h"){let h=mx===mn?0:mx===r?((q-b)/(mx-mn)+6)%6:mx===q?(b-r)/(mx-mn)+2:(r-q)/(mx-mn)+4;h=Math.abs(h*60-B[1]);if(h>180)h=360-h;ok=h<=B[2]&&sat>=B[3];}
-   else if(B[0]==="l")ok=L>=B[1]&&sat<.24&&b-r<(k===1?4:16);
-   else ok=L>=B[1]&&L<=B[2]&&b-r<=6&&r-b<=6;
-   if(!ok)continue;let m=L/ref;if(B[0]==="d")m=L<ref?.58+.42*(L-B[1])/(ref-B[1]):1+(m-1)*.6;
-   /* 밝은 곳은 흰빛을, 어두운 곳은 그늘을 섞는다. 검은색으로 칠해도 굴곡이 보이게 */
-   for(let c=0;c<3;c++){const t=T[c];D[i+c]=m<=1?t*(tl<60?.55+.45*m:m):t+(255-t)*Math.min(.6,(m-1)*(tl<60?.35:.75));}}
-  g.putImageData(I,0,0);cv.naturalWidth=cv.width;cv.naturalHeight=cv.height;cv.complete=true;o[d]=cv;}
- return _paintC[key]=o;}
-const carImgs=c=>{const im=c.leopard?WHITE_IMGS:superModel(c).imgs;return c.paint&&!isRudolph(c)?paintImgs(c.leopard?10:c.model||0,im,c.paint):im;};
+ const key=k+col,M=SUPER_MODELS[k];if(_paintC[key])return _paintC[key];
+ if(!M.body)return imgs; /* 몸통 자리를 미리 표시해 둔 그림으로 칠한다 */
+  const T=_hex(col),tl=T[0]*.3+T[1]*.59+T[2]*.11,u=imgs.U,w=u.width,h=u.height,cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.naturalWidth=w;cv.naturalHeight=h;cv.complete=true;
+  const g=cv.getContext("2d");g.drawImage(u,0,0);const I=g.getImageData(0,0,w,h),D=I.data,B=M.body.getContext("2d").getImageData(0,0,w,h).data,ref=M.r[4],k0=Math.max(0,(120-ref)*.8);
+  for(let i=0;i<D.length;i+=4){if(B[i+3]<128)continue;const m=(D[i]*.3+D[i+1]*.59+D[i+2]*.11+k0)/(ref+k0);
+   for(let c=0;c<3;c++){const t=T[c];D[i+c]=m<=1?t*(tl<60?.55+.45*m:m):t+(255-t)*Math.min(.7,(m-1)*(tl<60?.4:.75));}}
+  g.putImageData(I,0,0);return _paintC[key]=carSet(cv);}
+const carImgs=c=>{const im=superModel(c).imgs,p=c.paint||(c.leopard?"#f1f2f4":"");return p&&!isRudolph(c)?paintImgs(c.mi!=null?c.mi:c.model||0,im,p):im;};
 const sedanCol=c=>c.paint||(c.gm===-2?"#8d8f86":"#4f7fb8");
-function carPaint(c,v){c.paint=paintOk(v);if(c.kind==="sedan"&&c.bought)c.color=sedanCol(c);const g=garage.find(g=>g.car===c);if(g)g.p=c.paint;return c;}
-const EMERG_IMGS={fire_truck:_vehicleImgs(11),military_heli:_vehicleImgs(12),
- police_car:_vehicleImgs(13),police_heli:_vehicleImgs(14),tank:_vehicleImgs(15)};
+function carPaint(c,v){c.paint=paintOk(v);if(c.mi!=null)c.color=c.paint||superModel(c).color;else if(c.kind==="sedan"&&c.bought)c.color=sedanCol(c);const g=garage.find(g=>g.car===c);if(g)g.p=c.paint;return c;}
 /* 주행 방향에 맞는 U/D/L/R 파일을 고르고 남은 각도만 돌린다 */
 function pngDir(angle){
  const quad=[["R",0],["D",Math.PI/2],["L",Math.PI],["U",-Math.PI/2]];
@@ -2421,29 +2552,35 @@ function carMass(c){return CAR_MASS[c.kind==="tank"?"tank":c.police?"police":c.k
 function carMaxHp(c){return CAR_HP[c.kind==="tank"?"tank":c.police?"police":c.kind]||1250;}
 function makeTrafficCar(kind){
  const bus=kind==="bus",taxi=kind==="taxi",sup=kind==="super",truck=kind==="truck";
- const model=sup?irand(0,9):0;
+ const model=sup?pickSup():0;
  const hp=bus?CAR_HP.bus:truck?CAR_HP.truck:sup?CAR_HP.super:CAR_HP.sedan;
- return{x:770,y:-300,angle:Math.PI/2,speed:0,base:bus?rand(78,94):truck?rand(76,92):sup?rand(138,158)*SUPER_MODELS[model].speed:taxi?rand(102,122):rand(94,116),
+ const c={x:770,y:-300,angle:Math.PI/2,speed:0,base:bus?rand(78,94):truck?rand(76,92):sup?rand(138,158)*SUPER_MODELS[model].speed:taxi?rand(102,122):rand(94,116),
   color:bus?pick(BUS_COLORS):truck?pick(["#d8dde3","#7a9cc4","#c46a4a","#5f7a5a","#e8e2d2"]):sup?SUPER_MODELS[model].color:taxi?"#e8a33c":pick(CAR_COLORS),hp:hp,maxhp:hp,dead:false,
   driver:true,parked:false,police:false,chaseCar:false,traffic:true,lane:null,braking:false,
   honkT:0,w:bus?54:truck?56:sup?Math.round(SUPER_MODELS[model].cw*CAR_CELL):46,h:bus?134:truck?126:sup?Math.round(SUPER_MODELS[model].ch*CAR_CELL):88,kind:kind,taxi:taxi,model:model,
-  route:bus?pick([402,406,501,701,702,721,9401]):0};}
+  route:bus?pick([402,406,501,701,702,721,9401]):0};
+ if(taxi)taxiBody(c);else if(bus)workCar(c,c.route===9401?"busx":Math.random()<.35?"busv":"bus");else if(truck)workCar(c,pick(WORK_TRUCKS));else if(kind==="sedan")wearCar(c,pickLow(),pick(ROAD_PAINT));return c;}
 function makeCar(){ /* 경찰차 출동용 기본 차체 */
- const c=makeTrafficCar("sedan");c.traffic=false;c.base=98;c.speed=65;c.w=51;c.h=99;
+ const c=makeTrafficCar("sedan");c.traffic=false;c.base=98;c.speed=65;workCar(c,"police");
  c.hp=c.maxhp=CAR_HP.police;return c;}
 function makeParkedCar(x,y,angle,policeCar,superModelIdx){
  const sup=superModelIdx!==undefined&&superModelIdx!==null;
  const taxi=!policeCar&&!sup&&Math.random()<0.18;
- const model=sup?superModelIdx:0;
- return{x:x,y:y,angle:angle,speed:0,base:0,
+ const model=sup?superModelIdx:0,low=sup&&!isSup(model);
+ const c={x:x,y:y,angle:angle,speed:0,base:0,
   color:policeCar?"#2a4a7a":sup?SUPER_MODELS[model].color:taxi?"#e8a33c":pick(CAR_COLORS),
   hp:policeCar?CAR_HP.police:sup?CAR_HP.super:CAR_HP.sedan,
   maxhp:policeCar?CAR_HP.police:sup?CAR_HP.super:CAR_HP.sedan,
   dead:false,driver:false,parked:true,police:!!policeCar,chaseCar:false,
   traffic:false,lane:null,braking:false,honkT:0,
-  w:sup?Math.round(SUPER_MODELS[model].cw*CAR_CELL):policeCar?51:46,
-  h:sup?Math.round(SUPER_MODELS[model].ch*CAR_CELL):policeCar?99:88,
-  kind:sup?"super":taxi?"taxi":"sedan",taxi:taxi,model:model,route:0};}
+  w:sup?Math.round(SUPER_MODELS[model].cw*CAR_CELL):policeCar?49:46,
+  h:sup?Math.round(SUPER_MODELS[model].ch*CAR_CELL):policeCar?107:88,
+  kind:sup&&!low?"super":taxi?"taxi":"sedan",taxi:taxi,model:model,route:0};
+ if(taxi)taxiBody(c);else if(low){wearCar(c,model,"");c.model=0;}else if(!sup&&!policeCar)wearCar(c,pickLow(),pick(ROAD_PAINT));return c;}
+/* 굴착기와 지게차는 도로를 달리지 않고 서 있다. 타 볼 수 있다 */
+const WORK_PARKED=[[714,2160,"fork"],[1886,3320,"excav"],[10838,8760,"excav"],[15638,7560,"fork"],[3638,12360,"excav"],[12038,14760,"fork"]];
+/* 군부대 옆 주차장에 서 있는 군용차. 타 볼 수 있다 */
+const ARMY_PARKED=[["mbus",20836],["mtruck",20932],["mamb",21028],["jeep",21124],["mbike",21202],["apc",21280]].map(([k,x])=>[k,x,3540]);
 const PARKED_SPOTS=[
  [714,900,Math.PI/2],[714,1250,Math.PI/2],[1886,760,-Math.PI/2],[1886,1150,-Math.PI/2],
  [714,2160,Math.PI/2],[1886,2270,-Math.PI/2],[714,2920,Math.PI/2],[1886,3320,-Math.PI/2],
@@ -2462,6 +2599,7 @@ const PARKED_SPOTS=[
  [1886,2150],[714,2520],[1886,980] /* 광화문경찰서·시청 경찰차, 광화문 슈퍼카 */
 ].forEach(([x,y])=>{
  if(!inParkingBay(x,y,0))PARKING_BAYS.push([x-38,y-62,76,124]);});
+for(const [k,x,y] of ARMY_PARKED){const w=k==="mbike"?60:88,h=k==="mbike"?90:190;PARKING_BAYS.push([x-w/2,y-h/2,w,h]);}
 const TRAFFIC_K=1.35; /* 도로를 달리는 차들의 빠르기. 걷는 것보다 조금 빠르고 달리기보다 느리다 */
 function lanePosOf(c){return c.lane.axis==="ns"?c.y:c.x;}
 function assignLane(c,lane,pos){
@@ -2561,8 +2699,8 @@ function maintainTraffic(dt){
    /* 멀어진 슈퍼카는 대부분 일반차로 바뀌어 돌아온다 — 같은 슈퍼카가
       계속 근처에 다시 나타나 희소성이 깨지지 않게 */
    if(c.kind==="super"&&Math.random()<0.75){
-    c.kind="sedan";c.taxi=false;c.model=0;c.color=pick(CAR_COLORS);
-    c.w=46;c.h=88;c.base=rand(94,116);c.route=0;}
+    c.kind="sedan";c.taxi=false;c.model=0;wearCar(c,pickLow(),pick(ROAD_PAINT));
+    c.base=rand(94,116);c.route=0;}
    if(placeTrafficNear(c,player,false))moved++;}
  }
  const alive=cars.filter(c=>c.traffic&&!c.dead).length;
@@ -3551,6 +3689,8 @@ function resetWorld(){
  cars=[];spawnTraffic(); /* 일반차·택시·버스가 차선 따라 다닌다 */
  const PARKED_SUPER={9:5,20:6}; /* 주차된 슈퍼카도 드물게 두 곳만 */
  PARKED_SPOTS.forEach((sp,i)=>cars.push(makeParkedCar(sp[0],sp[1],sp[2],false,PARKED_SUPER[i])));
+ for(const [x,y,k] of WORK_PARKED){const c=cars.find(c=>c.x===x&&c.y===y);if(c&&c.kind!=="super"){c.kind="truck";c.taxi=false;c.model=0;c.hp=c.maxhp=CAR_HP.truck;workCar(c,k);}}
+ for(const [k,x,y] of ARMY_PARKED){const c=makeParkedCar(x,y,Math.PI/2,false);c.kind="truck";c.taxi=false;c.hp=c.maxhp=k==="apc"?5000:CAR_HP.truck;cars.push(workCar(c,k));}
  cars.push(makeParkedCar(1886,2150,-Math.PI/2,true)); /* 광화문경찰서 앞 경찰차 (세종대로 가장자리) */
  cars.push(makeFireTruck(1886,2420)); /* 광화문 소방서 앞 소방차 */
  if(typeof resetJobsStocks==="function")resetJobsStocks();
@@ -8147,42 +8287,6 @@ function sedanSprite(col,kind){return chunkySprite(kind+"_"+col,27,52,(R,W,H)=>{
    R(2,y,2,2,y%4?"#14161c":"#ffffff");R(W-4,y,2,2,y%4?"#ffffff":"#14161c");}
   R(8,24,11,6,"#7a4a00");R(9,24,9,5,"#fff7d6");R(9,24,9,1,"#f59e0b");R(9,28,9,1,"#f59e0b");}
 });}
-function busSprite(col){return chunkySprite("bus_"+col,32,78,(R,W,H)=>{
- carWheels(R,W,H,10,H-18);
- carBody(R,W,H,col,true);
- R(5,3,W-10,9,"#26313f");R(7,4,8,7,"#5d7d99");R(W-13,4,5,7,"#41617e"); /* 앞유리 */
- R(10,0,12,3,"#14161c"); /* 행선지판 */
- R(5,14,W-10,52,"#eef0f4");R(5,14,W-10,2,shade(col,30)); /* 흰 지붕 */
- R(10,22,12,10,"#c9ccd4");R(10,22,12,2,"#aab0ba");
- R(10,46,12,10,"#c9ccd4");R(10,46,12,2,"#aab0ba"); /* 에어컨 포드 */
- for(let y=16;y<64;y+=8){R(2,y,3,6,"#2a3c4e");R(W-5,y,3,6,"#2a3c4e");
-  R(2,y,3,2,"#7fb3d5");R(W-5,y,3,2,"#7fb3d5");} /* 옆 창문 */
- R(W-5,12,3,10,"#1f2c3a"); /* 앞문 */
- R(6,68,W-12,7,"#26313f");R(8,69,7,5,"#5d7d99"); /* 뒷유리 */
- carLights(R,W,H);
-});}
-function truckSprite(col){return chunkySprite("truck_"+col,33,74,(R,W,H)=>{
- carWheels(R,W,H,8,H-16);carWheels(R,W,H,H-28,H-28);
- carBody(R,W,21,col,true); /* 캡 */
- R(5,5,W-10,8,"#26313f");R(7,6,8,6,"#5d7d99");
- R(4,15,W-8,3,shade(col,-34));
- carLights(R,W,21);
- R(2,22,W-4,H-24,"#eef0f4"); /* 짐칸 */
- R(2,22,2,H-24,"#c9ccd4");R(W-4,22,2,H-24,"#aab0ba");
- for(let y=28;y<H-6;y+=7)R(4,y,W-8,1,"#d5d9e0");
- R(Math.floor(W/2),22,1,H-24,"#b9bec8");
- R(6,H-6,W-12,2,col);
- R(5,H-3,5,2,"#c22f3d");R(W-10,H-3,5,2,"#c22f3d");
-});}
-function ambSprite(){return chunkySprite("amb",28,61,(R,W,H)=>{
- carWheels(R,W,H,8,H-15);
- carBody(R,W,H,"#f2f2f2",true);
- R(5,6,W-10,8,"#26313f");R(7,7,7,6,"#5d7d99"); /* 앞유리 */
- R(2,18,W-4,4,"#c22f3d"); /* 빨간 줄 */
- R(12,30,4,16,"#e02b3c");R(7,36,14,4,"#e02b3c"); /* 적십자 */
- R(2,24,3,30,"#d8dde6");R(W-5,24,3,30,"#c9ccd4");
- carLights(R,W,H);
-});}
 /* 차 스프라이트 공통 그리기: 그림자·회전·브레이크등·탑승 표시·밤 헤드라이트 */
 function drawCarSprite(c,sprite,beamD,extra){
  const w=c.w,h=c.h;
@@ -8206,14 +8310,6 @@ function drawCarSprite(c,sprite,beamD,extra){
    ctx.globalAlpha=0.16-i*0.015;
    px(ctx,c.x+fx*d-spread/2,c.y+fy*d-4,spread,8,"#fff0b4");}
   ctx.globalAlpha=1;}}
-function drawBus(c){
- drawCarSprite(c,busSprite(c.dead?"#3a3a3a":c.color),76,(w,h)=>{
-  ctx.fillStyle="#ffd60a";ctx.font="bold 7px Galmuri11,sans-serif";ctx.textAlign="center";
-  ctx.fillText(String(c.route||402),0,-h/2+7);
-  ctx.save();ctx.rotate(-Math.PI/2);
-  ctx.fillStyle=shade(c.color,-44);ctx.font="bold 12.5px Galmuri11,sans-serif";
-  ctx.fillText("버스 "+(c.route||402),0,4.6);ctx.restore();});
-}
 function parkedFitScale(c){ /* 주차칸 안에 차가 꽉 차거나 넘치지 않게 비율 보정 (차가 향한 축 기준) */
  if(!c.parked)return 1;
  const horiz=Math.abs(Math.cos(c.angle))>Math.abs(Math.sin(c.angle));
@@ -8228,14 +8324,14 @@ function drawPngCar(c,imgs,beamD){
  const fit=c._fitScale||(c._fitScale=parkedFitScale(c));
  /* 방향에 맞는 PNG 파일 선택 (R=동 D=남 L=서 U=북), 남은 각도만 돌린다 */
  const pd=pngDir(c.angle),bestDiff=pd.diff;
- const im=imgs[pd.dir];
+ const im=imgs.k?imgs.U:imgs[pd.dir],ck=CAR_CELL/(imgs.k||1);
  ctx.save();ctx.translate(c.x,c.y);
  pxEllipse(ctx,5,Math.max(w,h)*0.42,Math.max(w,h)*0.52,13,"rgba(14,18,14,.30)",3); /* 그림자 */
- ctx.rotate(bestDiff);
+ ctx.rotate(imgs.k?c.angle+Math.PI/2:bestDiff);
  ctx.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
  if(im&&im.complete&&im.naturalWidth){
   if(c.dead)ctx.filter="grayscale(1) brightness(.55)";
-  const dw=im.naturalWidth*CAR_CELL*fit,dh=im.naturalHeight*CAR_CELL*fit;
+  const dw=im.naturalWidth*ck*fit,dh=im.naturalHeight*ck*fit;
   ctx.drawImage(im,-dw/2,-dh/2,dw,dh);
   ctx.filter="none";
  } /* PNG 로딩 전에는 그림자만 (박스형 대체 스프라이트 없음) */
@@ -8256,64 +8352,32 @@ function drawPngCar(c,imgs,beamD){
    px(ctx,c.x+fx*d-spread/2,c.y+fy*d-4,spread,8,"#fff0b4");}
   ctx.globalAlpha=1;}
 }
+/* 지붕 없는 차에 앉은 내 모습. at: 차 가운데에서 앞(+)·뒤(-)로 옮긴 자리 */
+function drawRider(c,at,dy){const d=pngDir(c.angle).dir,face={U:-Math.PI/2,D:Math.PI/2,L:Math.PI,R:0}[d];
+ drawSitting(player,CHAR_SHEETS[selChar],c.x+Math.cos(c.angle)*at,c.y+Math.sin(c.angle)*at+dy+(d==="U"?-2:d==="D"?6:2),face,1,0,"bath");}
 function drawSuperCar(c){drawPngCar(c,carImgs(c),58);
  if(!isRudolph(c))return;
  const k=c._fitScale||1,fx=Math.cos(c.angle),fy=Math.sin(c.angle);
- if(c===player.inCar||race&&c===race.me){const d=pngDir(c.angle).dir,face={U:-Math.PI/2,D:Math.PI/2,L:Math.PI,R:0}[d]; /* 지붕 없는 썰매: 운전하는 내가 보인다 */
-   drawSitting(player,CHAR_SHEETS[selChar],c.x-fx*32*k,c.y-fy*32*k+(d==="U"?12:d==="D"?20:16),face,1,0,"bath");}
- const p=.10+.05*Math.sin(timeNow*5),nx=c.x+fx*46*k,ny=c.y+fy*46*k; /* 빨간 코 불빛 */
+ if(c===player.inCar||race&&c===race.me)drawRider(c,-32*k,14); /* 지붕 없는 썰매: 운전하는 내가 보인다 */
+ const p=.10+.05*Math.sin(timeNow*5),nx=c.x+fx*62*k,ny=c.y+fy*62*k; /* 빨간 코 불빛 */
  ctx.save();for(let i=1;i<4;i++){ctx.globalAlpha=p*(1+nightFactor()*1.4);pxEllipse(ctx,nx,ny,5+i*6,5+i*6,"#ff2a3c",BLOCK);}ctx.restore();}
 function sirenGlow(c){ /* 경광등 번쩍임은 PNG 위에 빛만 얹는다 */
  const f=Math.floor(timeNow*6)%2,fx=Math.cos(c.angle),fy=Math.sin(c.angle);
  ctx.globalAlpha=0.28;
  pxEllipse(ctx,c.x+fx*8,c.y+fy*8-4,36,20,f?"#ff2244":"#3388ff",3);
  ctx.globalAlpha=1;}
-/* 탱크 차체: PNG 원본에서 포신만 지운 판을 방향별로 캐시한다.
-   포신은 아래에서 조준 방향(c.turret)으로 따로 그려 포탑이 실제로 돈다. */
-const TANK_HULL={};
-function tankHull(dir){
- if(TANK_HULL[dir])return TANK_HULL[dir];
- const im=EMERG_IMGS.tank[dir];
- if(!im||!im.complete||!im.naturalWidth)return null;
- const cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;
- const x=cv.getContext("2d");x.drawImage(im,0,0);
- try{
-  const id=x.getImageData(0,0,cv.width,cv.height),a=id.data,W=cv.width;
-  const clear=(x0,y0,x1,y1)=>{for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)a[(j*W+i)*4+3]=0;};
-  const deckV=(x0,x1,y0,y1,sx)=>{for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
-    const p=(j*W+i)*4,s=(j*W+sx)*4;a[p]=a[s];a[p+1]=a[s+1];a[p+2]=a[s+2];a[p+3]=a[s+3];}};
-  const deckH=(y0,y1,x0,x1,sy)=>{for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
-    const p=(j*W+i)*4,s=(sy*W+i)*4;a[p]=a[s];a[p+1]=a[s+1];a[p+2]=a[s+2];a[p+3]=a[s+3];}};
-  if(dir==="U"){clear(15,0,22,13);deckV(17,20,14,30,12);}
-  else if(dir==="D"){clear(16,61,23,73);deckV(18,21,44,60,13);}
-  else if(dir==="L"){clear(0,14,13,21);deckH(16,19,14,30,11);}
-  else{clear(60,14,73,21);deckH(16,19,44,59,11);}
-  x.putImageData(id,0,0);
- }catch(e){}
- TANK_HULL[dir]=cv;return cv;}
+/* 그림 한 장을 차체 크기로 그린다. ax·ay: 돌아가는 축의 자리(그림 칸) */
+function drawPart(k,ax,ay,sx){const im=WORK[k].imgs.U,q=CAR_CELL/CAR_K*(sx||1);if(im.complete&&im.width)ctx.drawImage(im,-ax*q,-ay*q,im.width*q,im.height*q);}
 function drawTank(c){
- ctx.save();ctx.translate(c.x,c.y);
- pxEllipse(ctx,7,34,52,15,"rgba(12,14,10,.40)",3); /* 그림자 */
- /* 차체는 주행 방향(U/D/L/R) PNG에서 포신만 지운 판으로 그린다 */
- const pd=pngDir(c.angle),hull=tankHull(pd.dir);
- ctx.rotate(pd.diff);
- ctx.imageSmoothingEnabled=false;
- if(hull){
-  if(c.dead)ctx.filter="grayscale(1) brightness(.55)";
-  ctx.drawImage(hull,-hull.width*CAR_CELL/2,-hull.height*CAR_CELL/2,
-   hull.width*CAR_CELL,hull.height*CAR_CELL);
-  ctx.filter="none";}
- ctx.restore();
- /* 포탑·포신: 조준 방향(c.turret)을 따라 실제로 회전한다 (포탄 방향과 일치) */
- ctx.save();ctx.translate(c.x,c.y-4);ctx.rotate(c.turret);
- const rec=(c.recoil||0)*5,bc=c.dead?"#3a3a3a":"#4c5c36",bd=c.dead?"#262626":"#354228";
- px(ctx,-13,-11,26,22,bd);            /* 포탑 상부 */
- px(ctx,-10,-8,20,16,bc);
- px(ctx,8-rec,-4.5,52,9,bd);          /* 포신 */
- px(ctx,8-rec,-3,52,6,bc);
- px(ctx,52-rec,-6,10,12,bd);          /* 포구 제퇴기 */
- px(ctx,54-rec,-4,6,8,bc);
- ctx.restore();
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
+ px(ctx,-c.h/2-4,-c.w/2+4,c.h+4,c.w+8,"rgba(12,14,10,.34)"); /* 그림자 */
+ ctx.rotate(Math.PI/2);ctx.imageSmoothingEnabled=false;
+ if(c.dead)ctx.filter="grayscale(1) brightness(.55)";
+ drawPart("thull",73.3,145.5);ctx.restore();
+ /* 포탑과 포신은 조준 방향(c.turret)을 따라 돈다. 쏘면 살짝 뒤로 밀린다 */
+ ctx.save();ctx.translate(c.x-Math.cos(c.turret)*(c.recoil||0)*6,c.y-Math.sin(c.turret)*(c.recoil||0)*6);ctx.rotate(c.turret+Math.PI/2);
+ ctx.imageSmoothingEnabled=false;if(c.dead)ctx.filter="grayscale(1) brightness(.55)";
+ drawPart("ttur",48.7,208.3);ctx.restore();
  if(c===player.inCar){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
   ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;ctx.setLineDash([8,6]);
   ctx.strokeRect(-c.h/2-6,-c.w/2-6,c.h+12,c.w+12);ctx.setLineDash([]);ctx.restore();}
@@ -8324,8 +8388,8 @@ function drawTank(c){
    const ready=(c.cool||0)<=0,aligned=(c.aimDiff||0)<0.09;
    const col=!ready?"#9aa0aa":aligned?"#ff4d2e":"#ffb347";
    for(let i=2;i<=10;i++){const t=i/11;
-     px(ctx,c.x+Math.cos(c.turret)*72+(ax-(c.x+Math.cos(c.turret)*72))*t-2.5,
-        c.y-8+Math.sin(c.turret)*72+(ay-(c.y-8+Math.sin(c.turret)*72))*t-2.5,
+     px(ctx,c.x+Math.cos(c.turret)*124+(ax-(c.x+Math.cos(c.turret)*124))*t-2.5,
+        c.y+Math.sin(c.turret)*124+(ay-(c.y+Math.sin(c.turret)*124))*t-2.5,
         5,5,i%2?col:"#ffffff");}
    ctx.strokeStyle=col;ctx.lineWidth=3.4;
    ctx.beginPath();ctx.arc(ax,ay,20+Math.sin(timeNow*7)*2.4,0,7);ctx.stroke();
@@ -8339,38 +8403,20 @@ function drawTank(c){
    const atw=ctx.measureText(aimTxt).width,alx=clampLabelX(ax,atw/2+8,1);
    px(ctx,alx-atw/2-8,ay+30,atw+16,21,"rgba(20,14,8,.88)");
    ctx.fillStyle=col;ctx.fillText(aimTxt,alx,ay+45);}
- labelQueue.push(()=>{hpBar(c.x,c.y-84,Math.max(0,c.hp)/c.maxhp,64,c.burning?"#ff4d2e":"#a3b86b");
+ labelQueue.push(()=>{hpBar(c.x,c.y-104,Math.max(0,c.hp)/c.maxhp,64,c.burning?"#ff4d2e":"#a3b86b");
    ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
    const label=c.burning?"🔥 불붙은 탱크 — 곧 폭발!":mine?"🛡 내 탱크 · 포격 가능"
      :c.parked?"🛡 주차된 탱크":"🛡 군 탱크";
    const tw=ctx.measureText(label).width;
-   px(ctx,c.x-tw/2-7,c.y-104,tw+14,17,"rgba(24,30,16,.9)");
-   ctx.fillStyle=c.burning?"#ffb347":"#d9f99d";ctx.fillText(label,c.x,c.y-91);});}
-function drawTruck(c){
- drawCarSprite(c,truckSprite(c.dead?"#3a3a3a":c.color),72,(w,h)=>{
-  ctx.save();ctx.rotate(-Math.PI/2);
-  ctx.fillStyle="#8a8f98";ctx.font="bold 12px Galmuri11,sans-serif";ctx.textAlign="center";
-  ctx.fillText("트럭",0,14);ctx.restore();});
-}
+   px(ctx,c.x-tw/2-7,c.y-124,tw+14,17,"rgba(24,30,16,.9)");
+   ctx.fillStyle=c.burning?"#ffb347":"#d9f99d";ctx.fillText(label,c.x,c.y-111);});}
 function drawCar(c){
  if(c.kind==="tank"){drawTank(c);return;}
- if(c.kind==="bus"){drawBus(c);return;}
- if(c.kind==="truck"){drawTruck(c);return;}
- if(c.kind==="super"){drawSuperCar(c);return;}
- let sprite,extra=null;
- if(c.kind==="amb"){sprite=ambSprite();
-  extra=(w,h)=>{const f2=Math.floor(timeNow*7)%2;
-   px(ctx,-14,-h/2+16,13,9,f2?"#ff2244":"#7d1020");px(ctx,1,-h/2+16,13,9,f2?"#7d1020":"#ff5566");
-   if(f2){ctx.globalAlpha=0.30;px(ctx,-34,-h/2+6,68,22,"#ff2244");ctx.globalAlpha=1;}};}
- else if(c.kind==="fire"){drawPngCar(c,EMERG_IMGS.fire_truck,72);
-  if(c.fireState)sirenGlow(c);return;}
- else if(c.police){drawPngCar(c,EMERG_IMGS.police_car,52);drawCopCrew(c);
-  if(wanted>0)sirenGlow(c);return;}
- else if(c.taxi){sprite=sedanSprite("#e8a33c","taxi");
-  extra=(w,h)=>{ctx.fillStyle="#7a4a00";ctx.font="bold 9px Galmuri11,sans-serif";ctx.textAlign="center";
-   ctx.fillText("택시",0,-2);};}
- else sprite=sedanSprite(c.dead?"#3a3a3a":c.color,"sedan");
- drawCarSprite(c,sprite,52,extra);
+ const wk=workKey(c);
+ if(wk){drawPngCar(c,WORK[wk].imgs,c.h*.6);if(wk==="mbike"&&c===player.inCar)drawRider(c,-10,4);if(c.police)drawCopCrew(c);
+  if(!c.dead&&(c.police&&wanted>0||c.fireState||c.kind==="amb"))sirenGlow(c);return;}
+ if(carM(c)!=null){drawSuperCar(c);return;}
+ drawCarSprite(c,sedanSprite(c.dead?"#3a3a3a":c.color,"sedan"),52);
 }
 /* ---------- 나무·가로등·소품 ---------- */
 function drawShrub(x,y,r,seed){
@@ -8575,10 +8621,10 @@ const CAR_PRICES=[340000000,390000000,5000000000,145000000,440000000,260000000,5
 const SEDAN_PRICE=29000000,USED_PRICE=6000000; /* 새 승용차 · 중고 승용차 */
 let garage=[]; /* {m:차종(-1=승용차, -2=중고 승용차), car} */
 function garageName(m){return m===-2?"중고 승용차":m<0?"승용차":SUPER_MODELS[m].name;}
-function garagePrice(m){return m===-2?USED_PRICE:m<0?SEDAN_PRICE:CAR_PRICES[m];}
+function garagePrice(m){return m===-2?USED_PRICE:m<0?SEDAN_PRICE:SUPER_MODELS[m].won||CAR_PRICES[m];}
 function garageCar(m,x,y,angle,paint){
  const c=makeParkedCar(x,y,angle,false,m<0?null:m);
- if(m<0){c.taxi=false;c.kind="sedan";c.color=m===-2?"#8d8f86":"#4f7fb8";if(m===-2)c.hp=c.maxhp=Math.round(c.maxhp*.6);}
+ if(m<0){c.taxi=false;c.kind="sedan";c.mi=null;c.paint="";c.w=46;c.h=88;c.color=m===-2?"#8d8f86":"#4f7fb8";if(m===-2)c.hp=c.maxhp=Math.round(c.maxhp*.6);}
  c.gm=m;if(m===RUDOLPH)c.hp=c.maxhp=99999;
  c.owned=c.bought=true;if(paint)carPaint(c,paint);return c;}
 function garageSpot(){ /* 매장에서 가까운 빈 주차칸 */
@@ -8610,10 +8656,11 @@ function garageBring(g,fee){ /* 매장 앞으로 가져온다. 부서졌으면 �
  cars=cars.filter(c=>c!==old);g.car=garageCar(g.m,p.x,p.y,Math.PI/2,old.paint);cars.push(g.car);return true;}
 /* 중고로 팔기: 산 값의 70%, 찌그러졌으면 55%, 터졌으면 10%. 선물로 받은 차는 10% */
 function garageSell(g){const c=g.car,p=garagePrice(g.m);return Math.round(p*(g.gift||c.dead||c.burning?.1:c.hp<c.maxhp*.7?.55:.7)/10000)*10000;}
-function carShopPic(m,w,h,p,wh){return '<canvas data-carm="'+m+'"'+(p?' data-cp="'+p+'"':"")+(wh?' data-cw="1"':"")+' width="'+w+'" height="'+h+'" style="image-rendering:pixelated;width:100%;max-width:'+w*2+'px"></canvas>';}
-function drawCarPic(cv){const m=+cv.dataset.carm,g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+function carShopPic(m,w,h,p,wh){return '<canvas data-carm="'+m+'"'+(p?' data-cp="'+p+'"':"")+(wh?' data-cw="1"':"")+' width="'+w*3+'" height="'+h*3+'" style="image-rendering:pixelated;width:100%;max-width:'+w*2+'px"></canvas>';}
+function drawCarPic(cv){const m=+cv.dataset.carm,g=cv.getContext("2d");g.setTransform(cv.width/70,0,0,cv.width/70,0,0);g.clearRect(0,0,70,36);g.imageSmoothingEnabled=false;
   if(m<0){const im=sedanSprite(cv.dataset.cp||(m===-2?"#8d8f86":"#4f7fb8"),"sedan");g.save();g.translate(35,18);g.rotate(Math.PI/2);g.drawImage(im,-13.5,-26,27,52);g.restore();return;} /* 길에서 보는 차와 똑같은 그림 */
-  const wh=!!cv.dataset.cw,I0=wh?WHITE_IMGS:SUPER_MODELS[m].imgs,im=(cv.dataset.cp?paintImgs(wh?10:m,I0,cv.dataset.cp):I0)[pngDir(0).dir];
+  const M=SUPER_MODELS[m],p=cv.dataset.cp||(cv.dataset.cw?"#f1f2f4":""),im=(p?paintImgs(m,M.imgs,p):M.imgs).R;
+  if(M.r){if(!im.complete){setTimeout(()=>{if(cv.isConnected)drawCarPic(cv);},250);return;}const k=68/222,w=im.width*k,h=im.height*k;g.imageSmoothingEnabled=true;g.drawImage(im,(70-w)/2,(36-h)/2,w,h);return;} /* 매장 그림도 실제 크기 비율대로 */
   if(im&&im.width>70){const k=68/im.width;g.drawImage(im,1,(36-im.height*k)/2,68,im.height*k);return;}
   if(im)g.drawImage(im,Math.round((70-(im.naturalWidth||im.width))/2),Math.round((36-(im.naturalHeight||im.height))/2));}
 /* 도색 비용: 차값의 3%, 적어도 50만 원 */
@@ -8631,6 +8678,9 @@ function openPaint(c,back){
   $("ptGo").onclick=()=>{if(v===was||player.money<fee||!cars.includes(c)||c.dead)return;player.money-=fee;carPaint(c,v);sCoin();closePanel();if(!inInterior&&!inStation&&inView(c.x,c.y,40))burst(c.x,c.y-20,v||"#ffffff",26,200);
    toast("🎨 <b>내 "+myCarName(c)+"</b>을(를) "+(v?"<b>"+PAINTS.find(q=>q[1]===v)[0]+"</b>(으)로 칠했다":"원래 색으로 되돌렸다")+" (-"+wonKo(fee)+")",4200);updateHUD();saveGame(true);};};
  draw();}
+let carTab="D";
+const carGr=m=>m>=0&&SUPER_MODELS[m].g||"";
+const grTag=m=>carGr(m)?'<span style="display:inline-block;padding:0 5px;margin-right:4px;border:1px solid #a9824a;color:#ffe9a8;font-size:11px">'+carGr(m)+'</span>':"";
 function openCarShop(){
  const won=wonKo;
  const where=c=>Math.round(Math.hypot(c.x-player.x,c.y-player.y)/10);
@@ -8638,16 +8688,17 @@ function openCarShop(){
   '<div class="sk">산 차는 <b>내 차</b>가 되어 매장 앞에 나온다. 훔친 차와 달리 신고당하지 않는다.<br>보유 <b style="color:#e2bd78">'+wonKo(player.money)+'</b><br>🔧 부서진 내 차는 보험으로 고친다: 터지면 50만 원, 찌그러지면 20만 원. 터진 차 옆에서도 바로 고칠 수 있다.<br>💸 내 차는 산 값의 <b>70%</b>에 팔 수 있다 (찌그러지면 55%, 터지면 10%).</div>'+
   (garage.length?'<div class="gradeTitle" style="color:#4ade80">내 차 ('+garage.length+')</div><div class="dgrid">'+garage.map((g,i)=>{
     const broke=g.car.dead||g.car.burning,fee=garageFee(g.car);
-    return '<div class="dcell got" style="text-align:center">'+carShopPic(g.m,70,36,g.car.paint)+'<br><b>'+garageName(g.m)+'</b><div class="sk">'+(broke?"💥 터졌다":(fee?"🔨 찌그러졌다 · ":"")+"📍 "+where(g.car)+"m 거리")+'</div>'+
+    return '<div class="dcell got" style="text-align:center">'+carShopPic(g.m,70,36,g.car.paint)+'<br><b>'+grTag(g.m)+garageName(g.m)+'</b><div class="sk">'+(broke?"💥 터졌다":(fee?"🔨 찌그러졌다 · ":"")+"📍 "+where(g.car)+"m 거리")+'</div>'+
      '<button class="dBtn" style="font-size:12px;padding:8px 3px;text-align:center" data-bring="'+i+'" '+(player.money<fee?"disabled":"")+'>'+(fee?"🔧 고치기 "+won(fee):"🚗 매장 앞으로")+'</button>'+
      (g.m===RUDOLPH?"":'<button class="dBtn" data-pt="'+i+'" style="font-size:12px;padding:8px 3px;text-align:center"'+(broke?" disabled":"")+'>🎨 도색</button>')+
      (g.m===RUDOLPH?'<div class="sk">🎄 크리스마스 선물 · 이브와 크리스마스에만 탈 수 있다</div>':'<button class="dBtn" data-sellcar="'+i+'" style="border-color:#ff9f8a;font-size:12px;padding:8px 3px;text-align:center" '+(g.car===player.inCar?"disabled":"")+'>💸 팔기 '+won(garageSell(g))+'</button>'+(g.gift?'<div class="sk">🎁 선물 받은 차라 싸게 팔린다</div>':""))+'</div>';}).join("")+'</div>':"")+
-  '<div class="gradeTitle" style="color:#e2bd78">판매 중</div><div class="dgrid">'+
-  [-2,-1,...SUPER_MODELS.map((_,i)=>i).filter(i=>!SUPER_MODELS[i].gift)].sort((a,b)=>garagePrice(a)-garagePrice(b)).map(m=>'<div class="dcell" style="text-align:center">'+carShopPic(m,70,36)+
-   '<br><b>'+garageName(m)+'</b><div class="sk">속도 '+(m===-2?"보통 · 약하다":m<0?"보통":SUPER_MODELS[m].speed>=1.08?"아주 빠름":SUPER_MODELS[m].speed>=1?"빠름":"조금 빠름")+'</div>'+
+  '<div class="gradeTitle" style="color:#e2bd78">판매 중</div><div style="display:flex;gap:4px;margin:6px 0">'+[...CAR_GR,""].map(g=>'<button class="dBtn'+(g===carTab?" gold":"")+'" data-ctab="'+g+'" aria-pressed="'+(g===carTab)+'" style="flex:1;min-width:0;padding:9px 0;margin:0;text-align:center;font-size:13px;white-space:nowrap">'+(g||"기타")+'</button>').join("")+'</div><div class="dgrid">'+
+  [-2,-1,...SUPER_MODELS.map((_,i)=>i).filter(i=>!SUPER_MODELS[i].gift)].filter(m=>carGr(m)===carTab).sort((a,b)=>garagePrice(a)-garagePrice(b)).map(m=>'<div class="dcell" style="text-align:center">'+carShopPic(m,70,36)+
+   '<br><b>'+grTag(m)+garageName(m)+'</b><div class="sk">'+(m>=0&&SUPER_MODELS[m].km?"최고 "+SUPER_MODELS[m].km+"km/h<br>0→100 "+SUPER_MODELS[m].z+"초":"속도 "+(m===-2?"보통 · 약하다":m<0?"보통":"조금 빠름"))+'</div>'+
    '<button class="dBtn gold" data-buycar="'+m+'" '+(player.money<garagePrice(m)||garage.length>=21?"disabled":"")+'>💰 '+won(garagePrice(m))+'</button></div>').join("")+'</div>');
  $("uiClose").onclick=closePanel;
  document.querySelectorAll("[data-carm]").forEach(drawCarPic);
+ document.querySelectorAll("[data-ctab]").forEach(b=>b.onclick=()=>{const y=$("uiCard").scrollTop;carTab=b.dataset.ctab;openCarShop();$("uiCard").scrollTop=y;});
  document.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>openPaint(garage[+b.dataset.pt].car,openCarShop));
  document.querySelectorAll("[data-buycar]").forEach(b=>b.onclick=()=>{
   const m=+b.dataset.buycar,price=garagePrice(m);if(player.money<price||garage.length>=21)return;
@@ -9088,22 +9139,13 @@ function drawStation(){
  /* 열차 */
  if(tr.phase!=="none"){
    const tx=70+tr.off,ty=642;
-   px(ctx,tx,ty,1100,104,"#d8dde6");
-   px(ctx,tx,ty,1100,16,"#7c3aed"); /* 5호선 띠 */
-   px(ctx,tx,ty+78,1100,10,"#7c3aed");
-   px(ctx,tx,ty+96,1100,8,"#565d6a");
-   for(let i=0;i<7;i++){const dx=tx+36+i*150;
-     /* 창문 */
-     px(ctx,dx+62,ty+26,66,34,"#22303e");px(ctx,dx+66,ty+29,26,28,"#7fb3d5");
-     /* 문 */
-     if(tr.doors){px(ctx,dx,ty+22,10,74,"#aab0ba");px(ctx,dx+42,ty+22,10,74,"#aab0ba");
-       px(ctx,dx+10,ty+22,32,74,"#ffe9b8"); /* 열린 문 안쪽 빛 */
-       px(ctx,dx+16,ty+34,20,30,"#f5d98a");}
-     else{px(ctx,dx,ty+22,52,74,"#c9cfda");px(ctx,dx+24,ty+22,4,74,"#8d939e");
-       px(ctx,dx+5,ty+28,17,30,"#22303e");px(ctx,dx+30,ty+28,17,30,"#22303e");}}
-   ctx.fillStyle="#fff";ctx.font="bold 15px Galmuri11,sans-serif";ctx.textAlign="left";
-   ctx.fillText("5호선 · 광화문역",tx+24,ty+12.4);
-   if(tr.phase==="arrive"){px(ctx,tx+1086,ty+40,14,20,"#ffeeb0");}
+   /* 위에서 본 열차 세 칸: 앞칸, 가운데 칸, 거꾸로 붙은 끝칸 */
+   const T=WORK.train.imgs.U,k=92/T.width,L=T.height*k,cut=T.height*.13|0,M=(T.height-cut)*k;
+   if(T.complete){ctx.save();ctx.imageSmoothingEnabled=false;
+     px(ctx,tx+L-6,ty+34,M+24,36,"#2a2c34"); /* 칸 사이 이음 */
+     const car=(x,dir,sy)=>{const h=T.height-sy,l=h*k;ctx.save();ctx.translate(x+l/2,ty+52);ctx.rotate(dir*Math.PI/2);ctx.drawImage(T,0,sy,T.width,h,-46,-l/2,92,l);ctx.restore();};
+     car(tx,-1,0);car(tx+L+6,-1,cut);car(tx+L+M+12,1,0);ctx.restore();}
+   if(tr.doors)for(let i=0;i<7;i++){px(ctx,tx+36+i*150,ty-6,52,9,"#ffe9b8");px(ctx,tx+42+i*150,ty+3,40,4,"#f5d98a");} /* 열린 문에서 새는 빛 */
  }
  /* 전광판 */
  const expB=exposedBillboard&&timeNow<exposedBillboard.until?exposedBillboard:null;
@@ -12189,7 +12231,7 @@ function spawnPolice(){
  if(wanted>=7&&!cars.some(c=>c.kind==="tank"&&!c.dead&&c!==player.inCar)){
    const a=rand(0,6.28);
    const tank={kind:"tank",x:clamp(player.x+Math.cos(a)*820,140,W-140),
-     y:clamp(player.y+Math.sin(a)*640,180,H-180),w:67,h:126,angle:a+Math.PI,
+     y:clamp(player.y+Math.sin(a)*640,180,H-180),w:80,h:163,angle:a+Math.PI,
      turret:a+Math.PI,speed:0,hp:CAR_HP.tank,maxhp:CAR_HP.tank,dead:false,driver:true,
      color:"#5a6644",track:0,cool:2.2,recoil:0,traffic:false,parked:false,base:0};
    cars.push(tank);
@@ -12742,39 +12784,23 @@ function drawHelicopter(){
  const grd=ctx.createRadialGradient(spot.x,spot.y,8,spot.x,spot.y,120);
  grd.addColorStop(0,"rgba(255,244,190,.34)");grd.addColorStop(1,"rgba(255,244,190,0)");
  ctx.fillStyle=grd;ctx.beginPath();ctx.arc(spot.x,spot.y,120,0,7);ctx.fill();
- pxShadow(ctx,h.x+26,h.y+96,44);
- /* 6성은 경찰 헬기, 7성(탱크까지 오는 단계)은 군용 헬기 PNG 원본.
-    비행 방향에 맞는 U/D/L/R 파일을 고르고 남은 각도만 돌린다 */
- const pd=pngDir(h.angle);
- const im=EMERG_IMGS[wanted>=7?"military_heli":"police_heli"][pd.dir];
- const fall=h.burning?1+Math.min(0.55,h.fallT*0.22):1; /* 떨어질수록 커져 보인다 */
- ctx.translate(h.x,h.y+Math.sin(timeNow*3.2)*3);ctx.rotate(pd.diff);ctx.scale(fall,fall);
+ pxShadow(ctx,h.x+30,h.y+120,62);
+ /* 6성은 경찰 헬기, 7성(탱크까지 오는 단계)은 군용 헬기. 날개는 따로 그려 실제로 돈다 */
+ const mil=wanted>=7,fall=h.burning?1+Math.min(0.55,h.fallT*0.22):1; /* 떨어질수록 커져 보인다 */
+ ctx.translate(h.x,h.y+Math.sin(timeNow*3.2)*3);ctx.rotate(h.angle+Math.PI/2);ctx.scale(fall,fall);
  ctx.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
- if(im&&im.complete&&im.naturalWidth)
-  ctx.drawImage(im,-im.naturalWidth*CAR_CELL/2,-im.naturalHeight*CAR_CELL/2,
-   im.naturalWidth*CAR_CELL,im.naturalHeight*CAR_CELL);
- if(h.hurtT>0){ctx.globalAlpha=Math.min(0.55,h.hurtT*2.4);
-   ctx.fillStyle="#ff4d2e";ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fill();ctx.globalAlpha=1;}
- /* 메인 로터: 실제로 빙글빙글 돈다 (반투명 원반 + 날개 2장 + 꼬리 로터) */
- const rot=timeNow*(h.burning?9:30);
- ctx.save();ctx.translate(0,-8);
- ctx.globalAlpha=0.13;ctx.fillStyle="#dfe6f2";
- ctx.beginPath();ctx.ellipse(0,0,92,92,0,0,7);ctx.fill();
- ctx.globalAlpha=0.75;ctx.strokeStyle="#20242e";ctx.lineWidth=7;ctx.lineCap="round";
- for(let i=0;i<2;i++){const a=rot+i*Math.PI/2;
-   ctx.beginPath();ctx.moveTo(Math.cos(a)*-90,Math.sin(a)*-90);
-   ctx.lineTo(Math.cos(a)*90,Math.sin(a)*90);ctx.stroke();}
- ctx.globalAlpha=0.35;ctx.strokeStyle="#8a93a8";ctx.lineWidth=3;
- for(let i=0;i<2;i++){const a=rot+0.35+i*Math.PI/2;
-   ctx.beginPath();ctx.moveTo(Math.cos(a)*-88,Math.sin(a)*-88);
-   ctx.lineTo(Math.cos(a)*88,Math.sin(a)*88);ctx.stroke();}
- ctx.globalAlpha=1;px(ctx,-6,-6,12,12,"#2b303c");px(ctx,-3,-3,6,6,"#59637a");
+ if(mil)drawPart("mhelib",83.4,143.8);else drawPart("phelib",51.4,142.1);
+ if(h.hurtT>0){ctx.globalAlpha=Math.min(0.5,h.hurtT*2.2);
+   ctx.fillStyle="#ff4d2e";ctx.beginPath();ctx.ellipse(0,18,34,96,0,0,7);ctx.fill();ctx.globalAlpha=1;}
+ if(!mil&&!h.burning){const f=Math.floor(timeNow*7)%2; /* 경찰 헬기 경광등 */
+   ctx.globalAlpha=.4;px(ctx,-22,-34,12,9,f?"#ff2244":"#7d1020");px(ctx,10,-34,12,9,f?"#123a8a":"#3388ff");ctx.globalAlpha=1;}
+ /* 메인 로터: 날개 그림을 돌리고, 잔상을 옅게 겹친다 */
+ const rk=mil?"mhelir":"phelir",rr=WORK[rk].r[2]/2,rot=timeNow*(h.burning?9:27);
+ ctx.globalAlpha=.10;ctx.fillStyle="#dfe6f2";ctx.beginPath();ctx.arc(0,0,rr*CAR_CELL/CAR_K-3,0,7);ctx.fill();
+ for(const [o,a] of [[-.42,.16],[-.21,.3],[0,.82]]){ctx.save();ctx.globalAlpha=a;ctx.rotate(rot+o);drawPart(rk,rr,rr);ctx.restore();}
+ ctx.globalAlpha=1;
  ctx.restore();
- const f=Math.floor(timeNow*7)%2; /* 경광등 빛만 얹는다 */
- ctx.globalAlpha=0.30;px(ctx,-30,-8,16,12,f?"#ff2244":"#7d1020");
- px(ctx,14,-8,16,12,f?"#123a8a":"#3388ff");ctx.globalAlpha=1;
- ctx.restore();
- if(!h.burning&&h.hp<h.maxhp)hpBar(h.x,h.y-92,Math.max(0,h.hp)/h.maxhp,76,"#ff4d2e");
+ if(!h.burning&&h.hp<h.maxhp)hpBar(h.x,h.y-124,Math.max(0,h.hp)/h.maxhp,76,"#ff4d2e");
 }
 function gainExp(n,own){ /* 따라다니는 용병이 있으면 경험치를 나눈다: 나 70%, 나머지 30%는 용병끼리 고르게 */
  let v=n*(1+petB("exp")/100);const F=own?[]:crewFol().filter(m=>!m.j);if(F.length){F.forEach(m=>crewExp(m,v*.3/F.length));v*=.7;}
@@ -12904,7 +12930,7 @@ function onAccident(x,y,kind){
    placeOnNearestLane(amb,{x:x,y:y},0); /* 가까운 차선 위에서 출발 */
    amb.kind="amb";amb.traffic=false;amb.lane=null;amb.driver=true;amb.color="#f2f2f2";
    amb.angle=Math.atan2(y-amb.y,x-amb.x);amb.speed=0;amb.base=150;
-   amb.ambTarget={x:x,y:y};amb.ambState="go";amb.ambT=0;amb.w=48;amb.h=104;amb.hp=amb.maxhp=CAR_HP.amb;
+   amb.ambTarget={x:x,y:y};amb.ambState="go";amb.ambT=0;workCar(amb,"amb");amb.hp=amb.maxhp=CAR_HP.amb;
    news("속보: "+placeName()+"에서 교통사고… 구급차가 현장으로 출동했습니다.");
    setTimeout(()=>sns("📱 SNS: 방금 "+placeName()+" 사고 목격담이 실시간으로 올라오는 중 #서울 #사고"),6000);
  }else if(kind!=="minor"){
@@ -14433,7 +14459,7 @@ function skillCarDmg(dmg,power,falloff){
  const mult=1.6+(power||1.5)*1.5; /* 기사 3.85배 · 왕 9.1배 */
  return Math.min(650,dmg*mult*(falloff===undefined?1:falloff));}
 function carLabel(c){return c.kind==="tank"?"탱크":c.police?"경찰차":c.kind==="super"?"슈퍼카":
- c.kind==="bus"?"버스":c.kind==="truck"?"트럭":c.kind==="amb"?"구급차":c.kind==="fire"?"소방차":"차";}
+ c.kind==="bus"||c.kind==="truck"||c.wk?WORK[workKey(c)].name:c.kind==="amb"?"구급차":c.kind==="fire"?"소방차":"차";}
 function damageCar(c,dmg,opts){
  if(angelAtk)return false;
  opts=opts||{};
@@ -14619,12 +14645,12 @@ function fireTank(){
    beep(220,.1,"square",.035);return false;}
  c.cool=TANK_RELOAD;c.recoil=1;
  const sp=560,aimD=Math.hypot((c.aimX||c.x)-c.x,(c.aimY||c.y)-c.y);
- const range=clamp(aimD,190,720);
- projectiles.push({x:c.x+Math.cos(c.turret)*72,y:c.y+Math.sin(c.turret)*72-8,
+ const range=clamp(aimD-122,70,600);
+ projectiles.push({x:c.x+Math.cos(c.turret)*122,y:c.y+Math.sin(c.turret)*122,
    vx:Math.cos(c.turret)*sp,vy:Math.sin(c.turret)*sp,t:0,maxT:range/sp,
    dmg:90,col:"#ffb347",friendly:true,shell:true,playerShell:true,size:16});
- burst(c.x+Math.cos(c.turret)*80,c.y+Math.sin(c.turret)*80-8,"#ffd9a0",22,300);
- burst(c.x+Math.cos(c.turret)*66,c.y+Math.sin(c.turret)*66-8,"rgba(200,195,180,.85)",12,150);
+ burst(c.x+Math.cos(c.turret)*128,c.y+Math.sin(c.turret)*128,"#ffd9a0",22,300);
+ burst(c.x+Math.cos(c.turret)*116,c.y+Math.sin(c.turret)*116,"rgba(200,195,180,.85)",12,150);
  /* 반동: 차체가 포탑 반대쪽으로 밀리고 화면이 흔들린다 */
  c.speed-=Math.cos(c.turret-c.angle)*46;
  c.x-=Math.cos(c.turret)*5;c.y-=Math.sin(c.turret)*5;
@@ -16093,7 +16119,7 @@ function startBusRide(fromStop,toStop){
  const rp=nearestRoadPoint(fromStop.x+fromStop.w/2,fromStop.y+fromStop.h/2);
  const dp=nearestRoadPoint(toStop.x+toStop.w/2,toStop.y+toStop.h/2);
  bus.x=rp.x;bus.y=rp.y;bus.speed=0;bus.driver=true;bus.traffic=false;bus.lane=null;
- bus.route=route;bus.angle=Math.atan2(dp.y-rp.y,dp.x-rp.x);
+ bus.route=route;if(route===9401)workCar(bus,"busx");bus.angle=Math.atan2(dp.y-rp.y,dp.x-rp.x);
  cars.push(bus);
  closePanel();
  toast("🚌 <b>"+route+"번 버스</b>에 탔다 → "+toStop.name+" (요금 1,500원)",3800);
@@ -16503,12 +16529,12 @@ function nearestInteract(){
  for(const g of garage){const c=g.car;if(c.dead&&Math.hypot(c.x-player.x,c.y-player.y)<96)
    return{label:"E 🔧 내 "+garageName(g.m)+" 고치기 ("+wonKo(garageFee(c))+")",x:c.x,y:c.y,fn:()=>garageFix(c)};}
  for(const c of cars){if(c.dead||c.burning||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?250:c.kind==="tank"?120:190))continue;
-   if(Math.hypot(c.x-player.x,c.y-player.y)<(c.kind==="tank"?104:88))
+   if(Math.hypot(c.x-player.x,c.y-player.y)<(c.kind==="tank"?126:88))
    return{label:c.kind==="tank"?(c.parked?"E 🛡 탱크 타기 (포격 가능)":"E 🛡 탱크 탈취하기! (포격 가능)")
      :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":isRudolph(c)?"E 🦌 루돌프카"+(xmasDay()?" 타기":" · 크리스마스에만"):c.bought?"E 🚗 내 "+garageName(c.gm)+" 타기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 "+(c.gang?"한강파 간부 차 뺏기 · ":c.gangP?"한강파 차 · ":"")+(c.crook?"차 도둑 끌어내리기 · ":"슈퍼카 훔치기 · ")+superModel(c).name+(c.driver&&!c.crook?" (운전자 있음!)":"")
-     :c.kind==="bus"&&c.driver?"E 🚌 버스 훔치기 (운전자 있음!)":c.kind==="truck"?"E 🚚 트럭 훔치기"+(c.driver?" (운전자 있음!)":"")
+     :c.kind==="bus"&&c.driver?"E 🚌 "+carLabel(c)+" 훔치기 (운전자 있음!)":c.kind==="truck"?(c.driver?"E 🚚 ":"E 🚜 ")+carLabel(c)+(c.driver?" 훔치기":" 타기")+(c.driver?" (운전자 있음!)":"")
      :c.kind==="taxi"&&c.driver?"E 🚖 택시 타기 · 지도에서 목적지 찍기"
-     :c.crook?"E 🚗 차 도둑 끌어내리기":c.driver?"E 🚗 차 훔치기 (운전자 있음!)":"E 🚗 주차된 차 타기",
+     :c.crook?"E 🚗 차 도둑 끌어내리기":c.driver?"E 🚗 "+(carM(c)!=null?superModel(c).name:c.wk?WORK[c.wk].name:"차")+" 훔치기 (운전자 있음!)":"E 🚗 주차된 "+(carM(c)!=null?superModel(c).name:c.wk?WORK[c.wk].name:"차")+" 타기",
      x:c.x,y:c.y,fn:()=>(c.kind==="taxi"&&c.driver)?openTaxiPanel(c):enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
@@ -18900,10 +18926,10 @@ function updateCityEnemy(e,d,t,dt){
      if(c.cool<=0&&pd<620&&pd>130&&stealthT<=0&&!inInterior&&!inStation){
        c.cool=3.4;c.recoil=1;
        const sp=430;
-       projectiles.push({x:c.x+Math.cos(c.turret)*64,y:c.y+Math.sin(c.turret)*64-10,
-         vx:Math.cos(c.turret)*sp,vy:Math.sin(c.turret)*sp,t:0,maxT:pd/sp,
+       projectiles.push({x:c.x+Math.cos(c.turret)*122,y:c.y+Math.sin(c.turret)*122,
+         vx:Math.cos(c.turret)*sp,vy:Math.sin(c.turret)*sp,t:0,maxT:Math.max(.05,(pd-122)/sp),
          dmg:26,col:"#ffb347",friendly:false,shell:true,size:15});
-       burst(c.x+Math.cos(c.turret)*70,c.y+Math.sin(c.turret)*70-10,"#ffd9a0",18,260);
+       burst(c.x+Math.cos(c.turret)*128,c.y+Math.sin(c.turret)*128,"#ffd9a0",18,260);
        shakeAt(c,5);beepAt(c,90,.3,"sawtooth",.07);}
      if(Math.abs(c.speed)>24&&Math.random()<dt*9) /* 궤도 먼지 */
        particles.push({x:c.x+rand(-30,30),y:c.y+rand(18,40),vx:rand(-16,16),
@@ -18928,7 +18954,7 @@ function updateCityEnemy(e,d,t,dt){
        c.speed=0;c.braking=true;
        if(c.ambT>6){c.ambState="leave";floater(c.x,c.y-72,"🚑 병원으로 이송합니다","#ffd9d9");}
      }else{ /* leave: 차선으로 돌아가 일반 교통에 합류한다 */
-       c.kind="sedan";c.driver=true;c.traffic=false;c.lane=null;c.base=108;
+       c.kind="sedan";c.wk="amb";c.driver=true;c.traffic=false;c.lane=null;c.base=108;
      }
      c.x=clamp(c.x,-320,W+320);c.y=clamp(c.y,-320,H+320);
      return;
@@ -19159,9 +19185,9 @@ function updateCityEnemy(e,d,t,dt){
    $("driveUI").classList.toggle("on",driving);
    $("btnExitCar").textContent=inTank?"탱크에서 내리기":"차에서 내리기";
    if(driving)showKeyHint(5000);}
- if(driving){const _c=player.inCar,kmh=Math.round(Math.abs(_c.speed)*(_c.kind==="super"?0.6:_c.kind==="tank"?0.22:0.3));
+ if(driving){const _c=player.inCar,kmh=Math.round(Math.abs(_c.speed)*(_c.wk&&WORK[_c.wk].km?WORK[_c.wk].km/carCap(_c):carM(_c)!=null&&superModel(_c).km?superModel(_c).km/carCap(_c):_c.kind==="super"?0.6:_c.kind==="tank"?0.22:0.3));
    const _st=(_c.kind==="tank"?"🛡 탱크 · 체력 "+Math.max(0,Math.ceil(_c.hp))+" · "
-     :_c.kind==="super"?(isRudolph(_c)?"🦌 ":"🏎 ")+superModel(_c).name+" · ":"🚗 ")+kmh+" km/h";
+     :_c.kind==="super"?(isRudolph(_c)?"🦌 ":"🏎 ")+superModel(_c).name+" · ":carM(_c)!=null?"🚗 "+superModel(_c).name+" · ":_c.wk?"🚗 "+WORK[workKey(_c)].name+" · ":"🚗 ")+kmh+" km/h";
    if(update._kmh!==_st){update._kmh=_st;$("speedo").textContent=_st;}
    if(inTank){const fb=$("btnFire"),cd=clamp((_c.cool||0)/TANK_RELOAD,0,1);
      const fill=fb.querySelector(".cdFill");
@@ -19172,7 +19198,10 @@ function updateCityEnemy(e,d,t,dt){
 /* 차마다 다른 손맛: [최고속도, 가속, 코너링]. 코너링이 클수록 빨리 달리면서도 작게 돈다. 슈퍼카는 SUPER_MODELS 순서 */
 const CAR_FEEL=[[460,700,1250],[440,640,1100],[495,780,1300],[440,860,1020],[475,790,1350],[430,620,980],[480,800,1280],[485,840,1400],[460,800,1450],[425,560,930],[540,900,1500]];
 const CAR_FEEL_K={bus:[330,400,620],truck:[350,430,680],tank:[270,420,980]};
-function carFeel(c){return c.kind==="super"?CAR_FEEL[SUPER_MODELS.indexOf(superModel(c))]||CAR_FEEL[0]:CAR_FEEL_K[c.kind]||(c.police?[440,720,1200]:c.gm===-2?[370,480,900]:[400,600,1080]);}
+/* 새 차: 실제 최고 속도와 0→100km/h 시간에서 셈한다. 가장 느린 차도 사람보다 빠르다 */
+const CAR_TURN={c:1120,s:1100,v:990,t:820,g:980,p:1370,x:1330};
+SUPER_MODELS.forEach((m,i)=>{if(m.r&&!m.gift)CAR_FEEL[i]=[Math.round(m.km<180?340+(m.km-80)*.6:400+(Math.min(440,m.km)-180)*.38),Math.round(clamp(860-m.z*24,440,820)),CAR_TURN[m.t]+(m.t==="p"||m.t==="x"?Math.round((3.5-m.z)*30):0)];});
+function carFeel(c){const cm=carM(c);return cm!=null?CAR_FEEL[cm]||CAR_FEEL[0]:c.wk&&WORK[c.wk].f?WORK[c.wk].f:CAR_FEEL_K[c.kind]||(c.police?[440,720,1200]:c.gm===-2?[370,480,900]:[400,600,1080]);}
 function carCap(c){return carFeel(c)[0];}
 const CAR_HURT=.55; /* 차가 빨라진 만큼 부딪혔을 때 피해는 예전 크기로 맞춘다 */
 /* 핸들 보정: 조금 틀면 조금만 돌고, 핸들은 서서히 감긴다. 빠를수록 완만하게 돈다. 도는 빠르기(라디안/초)를 돌려준다 */
@@ -26376,7 +26405,7 @@ function startBuildingFire(b,byPlayer){
 function makeFireTruck(x,y){
  return{x:x,y:y,angle:-Math.PI/2,speed:0,base:0,color:"#c22f3d",hp:CAR_HP.fire,maxhp:CAR_HP.fire,
   dead:false,driver:false,parked:true,police:false,chaseCar:false,traffic:false,lane:null,
-  braking:false,honkT:0,w:65,h:130,kind:"fire",taxi:false,model:0,route:0,fireState:null,fireTarget:null};}
+  braking:false,honkT:0,w:64,h:161,kind:"fire",taxi:false,model:0,route:0,fireState:null,fireTarget:null};}
 function dispatchFireTruck(b){
  let truck=cars.find(c=>c.kind==="fire"&&!c.dead&&c!==player.inCar);
  if(!truck){truck=makeFireTruck(FIRE_STATION.x,FIRE_STATION.y+165);cars.push(truck);}
@@ -27355,7 +27384,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261228-p176";
+const BUILD="20261228-p177";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -27441,13 +27470,14 @@ function trkFind(x,y,i0){ /* 지금 자리에서 가까운 도로 위치: 지난
  return b;}
 /* 경주용 성능: 최고 속도, 가속, 코너링. 빠른 차는 코너가 약하고, 느린 차는 다른 장점이 있다 */
 const RACE_STAT={"-2":[568,.88,.95],"-1":[582,.94,.98],0:[606,1,1.03],1:[602,.98,1],2:[632,1.08,.94],3:[600,1.16,.95],4:[616,1.04,1.01],5:[594,1.04,.96],6:[620,1.03,.99],7:[612,1.02,1.05],8:[604,1.06,1.06],9:[602,.95,1]};
-const raceStat=c=>RACE_STAT[c.kind==="super"?c.model||0:c.gm===-2?-2:-1]||RACE_STAT[-1];
+SUPER_MODELS.forEach((m,i)=>{if(m.r)RACE_STAT[i]=[Math.round(572+(clamp(m.km,130,420)-130)/290*58),clamp(1.14-m.z*.02,.86,1.1),{c:.97,s:.99,v:.96,t:.92,g:.98,p:1.045,x:1}[m.t]];});
+const raceStat=c=>RACE_STAT[carM(c)!=null?carM(c):c.gm===-2?-2:-1]||RACE_STAT[-1];
 const raceBars=c=>{const t=raceStat(c);return'<div class="rcStat">'+[["속도",(t[0]-545)/95],["가속",(t[1]-.78)/.4],["코너",(t[2]-.88)/.2]].map(([n,v])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.08,1)*100)+'%"></u></i>').join("")+'</div>';};
 const raceName=c=>c.bugatti||c.leopard?myCarName(c):garageName(c.gm);
 function raceBlock(){return raceLeft()<1?"🏁 오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다":wanted>0?"🚔 수배 중에는 참가할 수 없다":inInterior||inStation?"🏁 건물 밖에서 참가할 수 있다":player.dead||player.jailed||player.prison||ride||devil?"🏁 지금은 참가할 수 없다":"";}
 function openRace(){
  if(race)return;const M=RACE_MAPS[raceMap],rec=raceRec.m[raceMap],l=myCars(),no=raceBlock(),bad=c=>c.dead||c.burning;
- const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+(m===null?carShopPic(2,70,36):carShopPic(m,70,36))+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
+ const cell=(m,c,btn,sub)=>'<div class="dcell got" style="text-align:center;padding:6px">'+carShopPic(m===null?2:m,70,36,c&&c.paint,c&&c.leopard)+'<br><b>'+(c?myCarName(c):garageName(m))+'</b><div class="sk">'+sub+'</div>'+btn+'</div>';
  const sp=raceBars;
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏁 레이싱</h2>'+
   '<div class="rcMaps">'+RACE_MAPS.map((m,i)=>'<button data-rmap="'+i+'" class="'+(i===raceMap?"on":"")+'" aria-pressed="'+(i===raceMap)+'"><canvas width="132" height="76"></canvas><b>'+m.name+'</b><span><em style="color:'+m.col+'">'+m.diff+'</em> · '+m.laps+'바퀴</span><span>1등 '+wonKo(m.prize[0])+'</span></button>').join("")+'</div>'+
@@ -27458,9 +27488,8 @@ function openRace(){
   (no?'<div class="sk" style="color:#ff8fab"><b>'+no+'</b></div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">내 차로 참가 (무료)</div>'+
   (l.length?'<div class="dgrid">'+l.map((c,i)=>cell(c.bought?c.gm:c.leopard?null:2,c,'<button class="dBtn gold" data-rm="'+i+'" '+(no||bad(c)||isRudolph(c)?"disabled":"")+'>🏁 참가</button>',isRudolph(c)?"너무 빨라서 출전할 수 없다":bad(c)?"💥 고쳐야 탈 수 있다":sp(c))).join("")+'</div>':'<div class="sk">내 차가 없다. 아래에서 빌려 탈 수 있다.</div>')+
-  '<div class="gradeTitle" style="color:#e2bd78">차 빌리기</div><div class="dgrid">'+RACE_RENT.map(([m,f],i)=>cell(m,null,'<button class="dBtn gold" data-rr="'+i+'" '+(no||player.money<f?"disabled":"")+'>'+wonKo(f)+'</button>',sp({kind:m<0?"sedan":"super",model:m,gm:m}))).join("")+'</div>');
+  '<div class="gradeTitle" style="color:#e2bd78">차 빌리기</div><div class="dgrid">'+RACE_RENT.map(([m,f],i)=>cell(m,null,'<button class="dBtn gold" data-rr="'+i+'" '+(no||player.money<f?"disabled":"")+'>'+wonKo(f)+'</button>',sp({kind:m<0||!isSup(m)?"sedan":"super",model:m,mi:m>=0&&!isSup(m)?m:null,gm:m}))).join("")+'</div>');
  $("uiClose").onclick=closePanel;const card=$("uiCard");card.querySelectorAll("[data-carm]").forEach(drawCarPic);
- l.forEach((c,i)=>{if(!c.bought&&c.leopard){const cv=card.querySelector('[data-rm="'+i+'"]').parentNode.querySelector("canvas"),g=cv.getContext("2d");g.clearRect(0,0,70,36);const im=WHITE_IMGS.R;if(im)g.drawImage(im,Math.round((70-im.width)/2),Math.round((36-im.height)/2));}});
  card.querySelectorAll("[data-rmap]").forEach(b=>{const i=+b.dataset.rmap;b.querySelector("canvas").getContext("2d").drawImage(raceMini(i,132,76).c,0,0);b.onclick=()=>{if(i===raceMap)return;const y=card.scrollTop;raceSetMap(i);openRace();card.scrollTop=y;};});
  card.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>raceEnter(l[+b.dataset.rm],0));
  card.querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{const[m,f]=RACE_RENT[+b.dataset.rr];raceEnter(garageCar(m,0,0,0),f);});}
