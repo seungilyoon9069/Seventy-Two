@@ -4323,7 +4323,7 @@ function drawCityEnemy(c,e){
  if((e.sub==="killer"||e.vil==="fire")&&!e.outed)return; /* 정체를 들키기 전에는 이름표도 없다 */
  if(birdCalm(e)&&!isThrall(e)&&!(e.hp<e.maxhp))return;
  if(e._sn&&(e._foe||e._ck<.6))return; /* 숨은 저격수는 이름표도 없다 */
- if(isCrew(e)&&e._mm){if(e.hp<e.maxhp*.98)labelQueue.push(()=>hpBar(e.x,Math.min(topY-7,e.y-HUMAN_H-14),e.hp/e.maxhp,30,t.col));return;} /* 우리 팀은 이름표가 없다. 다쳤을 때 체력만 보인다 */
+ if(isCrew(e)&&e._mm){if(e.hp<e.maxhp*.98)labelQueue.push(()=>hpBar(e.x,Math.min(topY-7,e.y-HUMAN_H*(e.sprite==="m-jin"?JIN_H:1)-14),e.hp/e.maxhp,30,t.col));return;} /* 우리 팀은 이름표가 없다. 다쳤을 때 체력만 보인다 */
  if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
    if(!calmId(e.npcId))hpBar(e.x,topY-9,e.hp/e.maxhp,e.sub==="rat"||e.sub==="pigeon"?30:38,t.col);if(e.dm)return;
    c.font="bold 11px Galmuri11,sans-serif";c.textAlign="center";
@@ -23813,16 +23813,17 @@ function lsAim(e,ang,f){ /* 겨누는 각도 q와 총구 자리 */
  for(let n=0;n<5;n++){const c=Math.cos(q),s=Math.sin(q),u=A[5]*k,v=-A[6]*k*L;x=sx+c*u-s*v;y=sy+s*u+c*v;q=Math.atan2(Y-y,X-x);if(Math.cos(q-ang)<.5){q=ang;break;}}
  return{i,q,x,y};}
 /* ===== 블라인드 진 (내 게임에만) =====
-   그림: assets/jin-atk-0~7 여덟 방향 × 64장, folk8-m-jin 서 있는 그림 1장과 걷기 4장. 자리표: jin-at-v2.json (v2: 다른 용병과 얼굴 크기를 맞추려고 머리만 1.28배)
+   그림: assets/jin-atk-0~7 여덟 방향 × 64장, folk8-m-jin 서 있는 그림 1장과 걷기 4장. 자리표: jin-at-v1.json
    소리: SilverReload에 Revolver_cylnder_01.wav by snapssound (Freesound, CC BY 4.0)를 잘라 섞어 썼다. 나머지는 CC0 */
+const JIN_H=1.22; /* 진은 원래 다른 캐릭터보다 키가 크다. 비율은 원본 그대로. 앞으로 만드는 캐릭터는 이 비율에 맞춘다 */
 const JN_C=[.285,.58,.915,1.23,1.56,1.855,2.2,2.615],JN_S=[0,.403,.748,1.072,1.395,1.708,2.028,2.408,2.975],JN_E=4.975,JN={at:null,im:[],use:[],base:null,snd:{},ld:0},JN_DIR=["front","frontL","left","backL","back","backR","right","frontR"],
  JN_T=[0,71,142,214,285,344,403,462,521,580,636,692,748,803,859,915,968,1020,1072,1125,1178,1230,1285,1340,1395,1450,1505,1560,1609,1658,1708,1757,1806,1855,1912,1970,2028,2085,2142,2200,2269,2338,2408,2477,2546,2615,2735,2855,2975,3008,3040,3157,3220,3284,3347,3410,3532,3655,4055,4715,4780,4845,4910,4975];
 const jinIm=u=>{const im=new Image();im.onload=()=>{const ok=()=>{im._ok=1;};if(im.decode)im.decode().then(ok,ok);else ok();};im.onerror=()=>{im._bad=timeNow;};im.src=u;return im;};
-function jinReady(){if(!MY_GAME||JN.ld)return;JN.ld=1;fetch("../castle/assets/jin-at-v2.json").then(r=>r.ok?r.json():Promise.reject()).then(j=>{JN.at=j;}).catch(()=>{setTimeout(()=>{JN.ld=0;},8000);});
- if(!JN.base||JN.base._bad!==undefined)JN.base=jinIm("../castle/assets/folk8-m-jin-v2.webp");
+function jinReady(){if(!MY_GAME||JN.ld)return;JN.ld=1;fetch("../castle/assets/jin-at-v1.json").then(r=>r.ok?r.json():Promise.reject()).then(j=>{JN.at=j;}).catch(()=>{setTimeout(()=>{JN.ld=0;},8000);});
+ if(!JN.base||JN.base._bad!==undefined)JN.base=jinIm("../castle/assets/folk8-m-jin-v1.webp");
  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();for(const k of ["shot","reload","brass"])if(!JN.snd[k])fetch("../castle/assets/jin-"+k+"-v1.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n))).then(b=>{JN.snd[k]=b;}).catch(()=>{});}catch(e){}}
 /* 큰 그림이라 최근에 쓴 네 방향만 들고 있는다 */
-function jinSheet(r){let im=JN.im[r];if(im&&im._bad!==undefined&&timeNow-im._bad>5)im=null;if(!im){im=JN.im[r]=jinIm("../castle/assets/jin-atk-"+r+"-v2.webp");}
+function jinSheet(r){let im=JN.im[r];if(im&&im._bad!==undefined&&timeNow-im._bad>5)im=null;if(!im){im=JN.im[r]=jinIm("../castle/assets/jin-atk-"+r+"-v1.webp");}
  JN.use=JN.use.filter(q=>q!==r);JN.use.push(r);while(JN.use.length>4){const q=JN.use.shift();JN.im[q]=null;}return im._ok?im:null;}
 function jinSnd(e,k,v,off){if(!soundOn||msMute||!JN.snd[k]||!AC||!inView(e.x,e.y,60))return;
  try{if(AC.state==="suspended")AC.resume();const q=AC.createBufferSource(),g=AC.createGain();q.buffer=JN.snd[k];g.gain.value=v;q.connect(g);g.connect(AC.destination);q.start(0,off||0);}catch(_){}}
@@ -23839,7 +23840,7 @@ function jinOne(e){const n=e._jN>=8?0:e._jN||0;e._jT=timeNow-JN_C[n];e._jN=n;e._
 const jinAt=(e,mv)=>{if(e._jT===undefined||mv)return-1;const q=timeNow-e._jT;return e._jN>=8?q<JN_E?q:-1:timeNow-e._jL<.3?q:-1;};
 function drawJin(e,x,y,face,walk,moving,hurt){
  if(!JN.at||!JN.base||!JN.base._ok){jinReady();return;}
- const r=Math.max(0,JN_DIR.indexOf(dirFromFace(face))),s=(HUMAN_H+4)/264,mv=e._mm&&e._wa!==undefined?!!e._wm&&e._wa>.04:moving,q=jinAt(e,mv);
+ const r=Math.max(0,JN_DIR.indexOf(dirFromFace(face))),s=(HUMAN_H+4)/264*JIN_H,mv=e._mm&&e._wa!==undefined?!!e._wm&&e._wa>.04:moving,q=jinAt(e,mv);
  let im=JN.base,c=JN.at.b[r][mv?1+Math.floor((((walk/(Math.PI*2))%1)+1)%1*4)%4:0];
  if(q>=0){const g=jinSheet(r);let k=63;while(k&&JN_T[k]>q*1000+.5)k--;if(g){im=g;c=JN.at.a[r][k];}
   if(e._jN>=8){if(q>=2.975&&!e._jR){e._jR=1;jinSnd(e,"reload",.5);}if(q>=3.41&&e._jR===1){e._jR=2;jinSnd(e,"brass",.22);}}}
@@ -23851,7 +23852,7 @@ function drawJin(e,x,y,face,walk,moving,hurt){
 function jinGrant(){if(!MY_GAME)return;const h=hgOf();if(h.jn)return;if(!tmOwn("jin")){const m={k:"jin",z:-1,r:0,u:1};
   if(h.team.length<CREW_CAP){if(crewFol().length<TM_FOL)m.f=1;h.team.push(m);}else if(h.bn.length<CREW_REST)h.bn.push(m);else return;}
  h.jn=1;crewFix(h);tfMenT=0;setTimeout(()=>toast("♦ <b>블라인드 진</b>이 팀에 들어왔다",3600),5400);}
-function gunTip(e,ang,f){if(e._jin&&JN.at){const k=(HUMAN_H+4)/264,m=JN.at.m[Math.max(0,JN_DIR.indexOf(dirFromFace(ang)))][Math.min(7,(e._jN||0)%8)];return{x:e.x+m[0]*k,y:e.y+2-m[1]*k};}if(e.sprite==="m-ls"){const a=lsAim(e,ang,f);return{x:a.x,y:a.y};}const F=FOLK8[e.sprite],G=GUN_AT[e.sprite];
+function gunTip(e,ang,f){if(e._jin&&JN.at){const k=(HUMAN_H+4)/264*JIN_H,m=JN.at.m[Math.max(0,JN_DIR.indexOf(dirFromFace(ang)))][Math.min(7,(e._jN||0)%8)];return{x:e.x+m[0]*k,y:e.y+2-m[1]*k};}if(e.sprite==="m-ls"){const a=lsAim(e,ang,f);return{x:a.x,y:a.y};}const F=FOLK8[e.sprite],G=GUN_AT[e.sprite];
  if(F&&G){let i=0,m=1;if(F.gun){const a=aimRow(ang);i=a[0];m=a[1]?-1:1;}else i=Math.max(0,F.rows.indexOf(dirFromFace(ang)));const k=(HUMAN_H+4)/F.tall;return{x:e.x+G[i][0]*k*m,y:e.y+2-G[i][1]*k};}
  const x=Math.cos(ang),y=Math.sin(ang),h=Math.abs(x)>.35;if(e.sub==="robber")return{x:e.x+(x<0?-1:1)*47,y:e.y-44};return{x:e.x+x*29+(h?Math.sign(x)*11:0),y:e.y-40+y*15+(h?-2:y*11)};}
 /* 총알 한 발: 총구에서 나가 상대에게 닿는다. 내 팀원의 총알은 상대에게서 멈춘다 */
