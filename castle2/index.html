@@ -264,6 +264,8 @@ svg.demonHi{display:inline-block;vertical-align:middle}
 /* ===== 모바일 운전 버튼 ===== */
 #driveUI{position:absolute;inset:auto 0 0 0;z-index:9;display:none;justify-content:flex-end;align-items:flex-end;padding:0 calc(14px + env(safe-area-inset-right,0px)) calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));pointer-events:none}
 #driveUI.on{display:none}
+#btnFix{position:absolute;left:50%;transform:translateX(-50%);bottom:39%;z-index:10;min-height:48px;padding:10px 18px;font-size:15px;white-space:nowrap;border:4px solid transparent;border-image:var(--luxp) 4;background:var(--lac) padding-box;color:var(--g1);pointer-events:auto}
+#wrap.racing #btnFix{display:none!important}
 @media(pointer:coarse){#driveUI.on{display:flex}#wrap.driving #prompt{display:none!important}#wrap.driving #demonTag{display:none!important}}
 .dbtn{border:3px solid #000;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.55);touch-action:none;font-family:inherit}
 .dbtn:active,.dbtn.held{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.55);filter:brightness(1.25)}
@@ -1253,6 +1255,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 
 <button id="btnDown">🪜 내려가기</button>
 <div id="ytBox"><div id="ytView"></div><div id="ytBar"><button id="ytPick">🎟 다른 영상</button><button id="ytOff">✕ 끄기</button></div></div>
+<button id="btnFix" type="button" style="display:none"></button>
 <div id="driveUI">
   <div id="driveMid">
     <div id="speedo">🚗 0 km/h</div>
@@ -8365,7 +8368,34 @@ function sedanSprite(col,kind){return chunkySprite(kind+"_"+col,27,52,(R,W,H)=>{
 function hurtStage(c){
  if(toughCar(c)||c.kind==="tank")return 0;if(c.dead||c.burning)return 5;
  const r=c.hp/(c.maxhp||1),d=c.owned?0:c.dent||0; /* 내 차는 체력만 본다: 고치면 바로 깨끗해지고 제 속도를 낸다 */
- return Math.max(r<.22?4:r<.44?3:r<.65?2:r<.86?1:0,d>1.2?2:d>.35?1:0);}
+ return Math.max(r<=.201?4:r<=.401?3:r<=.601?2:r<=.801?1:0,d>1.2?2:d>.35?1:0);}
+/* 튼튼함: 제 속도로 몇 번 박으면 한 단계 부서지는지. 경차 15번, 보통 차 20번대, 크고 무거운 차 40번 넘게 */
+const crashLife=hp=>clamp(Math.round(14+(hp-900)*.021),14,45);
+/* 한 번 박을 때 깎이는 체력. 살살 박으면 절반, 버스처럼 무거운 차와 박으면 더 많이. 0.5초 안에 겹친 충돌은 한 번으로 친다 */
+function crashLoss(c,v,ratio){if(c.kind==="tank"||v<140||timeNow-(c._crT||-9)<.5)return 0;c._crT=timeNow;
+ return c.maxhp*.2/crashLife(c.maxhp)*clamp(v/360,.5,1)*clamp(1/ratio,.5,1.6);}
+/* 직접 수리: 내가 탄 차나 바로 옆의 내 차를 그 자리에서 고친다. 멈춰 있어야 하고, 움직이거나 맞으면 멈춘다 */
+let carFixing=null;const CAR_FIX_MAX=2; /* 직접 수리는 2단계까지 */
+function carFixTarget(){
+ if(mode!=="play"||player.dead||player.jailed||inInterior||inStation||race||ride)return null;
+ const ok=c=>c&&!toughCar(c)&&!c.dead&&!c.burning&&hurtStage(c)>0,c=player.inCar;
+ if(c)return ok(c)&&c.speed<24?c:null;
+ let b=null,bd=96;for(const g of garage){const d=Math.hypot(g.car.x-player.x,g.car.y-player.y);if(d<bd&&ok(g.car)){bd=d;b=g.car;}}return b;}
+const carFixCost=c=>hurtStage(c)*50000;
+function carFixStart(){
+ if(carFixing)return;const c=carFixTarget();if(!c)return;
+ if(hurtStage(c)>CAR_FIX_MAX){toast("🔨 <b>너무 많이 부서져서 직접 못 고친다.</b> 직접 수리는 "+CAR_FIX_MAX+"단계까지다"+(garage.some(g=>g.car===c)?"<br>메뉴의 <b>내 차</b>에서 부르거나 자동차 매장에서 고칠 수 있다":""),4200);return;}
+ const cost=carFixCost(c);
+ if(player.money<cost){toast("🔧 부품값이 모자란다 ("+wonKo(cost)+")",2600);return;}
+ carFixing={c,cost,t:0,T:hurtStage(c)*2,hp:c.hp,x:player.x,y:player.y};}
+function carFixTick(dt){
+ const B=$("btnFix"),c=carFixTarget(),q=carFixing;
+ if(q){q.t+=dt;
+  if(c!==q.c||q.c.hp<q.hp||Math.hypot(player.x-q.x,player.y-q.y)>(player.inCar?70:40)){carFixing=null;toast("🔧 수리를 멈췄다. 가만히 있어야 고칠 수 있다",2400);}
+  else{if(Math.floor(q.t*2.5)!==Math.floor((q.t-dt)*2.5)){burst(c.x+rand(-20,20),c.y-14,"#ffd60a",5,130);beep(rand(500,760),.05,"square",.03);}
+   if(q.t>=q.T){carFixing=null;player.money-=q.cost;c.hp=c.maxhp;c.dent=0;burst(c.x,c.y-20,"#7dd3fc",30,220);sCoin();toast("🔧 <b>직접 고쳤다!</b> 새 차처럼 달린다 (부품값 "+wonKo(q.cost)+")",3400);updateHUD();saveGame(false);}}}
+ const s=!c||$("uiPanel").style.display==="flex"?"":carFixing?"🔧 고치는 중 "+Math.floor(carFixing.t/carFixing.T*100)+"%":hurtStage(c)>CAR_FIX_MAX?"🔨 파손 "+hurtStage(c)+"단계 · 직접 수리 불가":"🔧 직접 수리 "+wonKo(carFixCost(c))+(isTouch()?"":" (H)");
+ if(B._s!==s){B._s=s;B.style.display=s?"block":"none";B.textContent=s;}}
 const HURT_SP=[1,.8,.6,.4,.2,0],HURT_GRIP=[1,1,1,.62,.32,0]; /* 단계마다 남는 최고 속도와 핸들 */
 const HURT_C=new Map();let _hurtId=0;
 function hurtImg(c,src,s){
@@ -8778,7 +8808,7 @@ function garageLoad(list){
    const c=garageCar(s.m|0,n(s.x,60,W-60,714),n(s.y,60,H-60,1075),n(s.a,-7,7,Math.PI/2),paintOk(s.p));
    {const o=n(s.mh,1,99999,s.m>=0&&s.m!==RUDOLPH?1550:c.maxhp);c.hp=clamp(n(s.hp,1,o,o)/o,.001,1)*c.maxhp;}c.dead=!!s.dead;garage.push({m:s.m|0,car:c,gift:!!s.g});cars.push(c);});}
 /* 수리비: 자동차 보험 자기부담금처럼 — 터졌으면 50만 원, 찌그러졌으면 20만 원 */
-function garageFee(c){return toughCar(c)?0:c.dead||c.burning?500000:c.hp<c.maxhp*.86?200000:0;}
+function garageFee(c){return toughCar(c)?0:c.dead||c.burning?500000:c.hp<=c.maxhp*.801?200000:0;}
 function garageFix(c){ /* 터진 내 차를 그 자리에서 새것처럼 고친다 */
  const g=garage.find(g=>g.car===c),fee=garageFee(c);if(!g||!c.dead)return;
  if(player.money<fee){toast("🔧 수리비가 부족하다 ("+wonKo(fee)+")");return;}
@@ -8835,7 +8865,7 @@ const carEm=(g,h)=>'<img src="'+CAR_EM[g][0]+'" alt="'+g+'" style="height:'+Math
 const grTag=m=>carGr(m)?carEm(carGr(m),17)+"<br>":"";
 /* 차 성능표: 막대가 길수록 좋다 */
 function carStats(m){const M=SUPER_MODELS[m];if(!M||!M.hp)return'<div class="sk" style="text-align:center">'+(m===-2?"속도 보통 · 약하다":"속도 보통")+'</div>';
- return'<div class="rcStat csStat">'+[["속도",(M.km-60)/420,M.km+"km/h"],["가속",1.1-M.z/17,M.z+"초"],["코너",(M.gf-.5)/.95,M.gf.toFixed(2)+"G"],["제동",(58-M.br)/32,M.br+"m"],["튼튼",M.tough/3200,M.tough]].map(([n,v,t])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.05,1)*100)+'%"></u></i><b>'+t+'</b>').join("")+
+ return'<div class="rcStat csStat">'+[["속도",(M.km-60)/420,M.km+"km/h"],["가속",1.1-M.z/17,M.z+"초"],["코너",(M.gf-.5)/.95,M.gf.toFixed(2)+"G"],["제동",(58-M.br)/32,M.br+"m"],["튼튼",crashLife(M.tough)/45,crashLife(M.tough)+"번"]].map(([n,v,t])=>'<span>'+n+'</span><i><u style="width:'+Math.round(clamp(v,.05,1)*100)+'%"></u></i><b>'+t+'</b>').join("")+
   '</div><div class="sk" style="text-align:center">'+M.hp+'마력 · '+M.kg.toLocaleString()+'kg<br>'+(M.r[3]/38.31).toFixed(1)+' × '+M.wd.toFixed(1)+'m</div>';}
 /* 매장과 도감이 함께 쓰는 화면: 브랜드 목록 → 고르면 그 안에서 등급별로 나눈다 */
 function brandGrid(at){return CAR_HEAD.map(([t,l])=>'<div class="gradeTitle" style="font-size:15px;color:#e2bd78;margin-top:10px">'+t+'</div><div class="dgrid">'+l.map(b=>{const L=CAR_BRANDS[b],g=CAR_GR.filter(g=>L.some(m=>carGr(m)===g));
@@ -11803,7 +11833,7 @@ function cineTick(dt){
 const MY_GAME=false;
 const NOTICE={id:"1230e",title:"포르쉐 청담",items:[
  ["🏎 포르쉐 매장이 문을 열었다","골든캐슬 왼쪽 큰길에 <b>포르쉐 청담</b>이 생겼다. 로비, 레드카펫 홀, 블랙 라운지, 그랜드 홀, 스페셜 룸까지 <b>전시관 다섯 곳</b>이 이어진다. 전시차 앞에서 바로 살 수 있고, 산 차는 매장 옆 주차칸에 나온다."],
- ["💥 차가 부서지는 모습","부딪히거나 공격받으면 <b>다섯 단계</b>로 부서진다. 앞이 찌그러지고, 뒤와 옆, 지붕까지 부서지다가 불타서 폭발한다. 단계마다 <b>속도가 20%씩</b> 떨어지고 3단계부터는 핸들도 말을 안 듣는다. 고치면 다시 멀쩡해진다."],
+ ["💥 차가 부서지는 모습","부딪히거나 공격받으면 <b>다섯 단계</b>로 부서진다. 앞이 찌그러지고, 뒤와 옆, 지붕까지 부서지다가 불타서 폭발한다. 단계마다 <b>속도가 20%씩</b> 떨어지고 3단계부터는 핸들도 말을 안 듣는다. 차마다 <b>튼튼함</b>이 달라서 경차는 15번, 보통 차는 20번대, 크고 튼튼한 차는 40번쯤 박아야 한 단계 부서진다. 멈춰 서서 <b>직접 수리</b> 단추를 누르면 <b>2단계까지</b>는 그 자리에서 고친다. 3단계부터는 매장이나 메뉴의 <b>내 차</b>에서 고친다."],
  ...(MY_GAME?[["🌹 롤스로이스 라 로즈 누아르 드롭테일","하나뿐인 <b>SSSS</b>급 차가 내 차고에 들어왔다. <b>골든캐슬 앞</b>, 부가티 옆 칸에 있다. 메뉴의 <b>내 차</b>로도 찾을 수 있다."]]:[]),
  ["🏎 새 차 2종","<b>롤스로이스 보트 테일</b>(400억 원)과 <b>부가티 라 부아튀르 누아르</b>(267억 원)를 매장에서 살 수 있다. 둘 다 SSS급이다."],
  ["🏎 차 146종","차 그림을 모두 새로 바꿨다. 기아 모닝부터 부가티까지 <b>146종</b>을 매장에서 살 수 있다. 등급은 D, C, B, A, S, SS, SSS다. 가지고 있던 차는 그대로 남고 모습만 새로워진다."],
@@ -19359,6 +19389,7 @@ function updateCityEnemy(e,d,t,dt){
  checkObjective();
  /* 운전 UI 동기화 */
  {const up=!!(inInterior&&inInterior.roof&&!player.jailed);const fm0=filmOn(),fm=fm0&&!ytOn;if(ytOn&&!fm0)ytStop();const lf=!up&&!fm0&&!!(inInterior&&inInterior.golden&&!player.jailed&&!elevatorRide);const k=up||fm||lf?(fm?"m":lf?"l":"")+VW+"x"+VH+(performance.now()/500|0):"";if(update._up!==k){update._up=k;const b=$("btnDown");b.style.display=up||fm||lf?"block":"none";b.textContent=fm?"🎟 다른 영화 · 📺 넷플릭스":lf?"🛗 층 이동":"🪜 내려가기";$("wrap").classList.toggle("onRoof",up||lf);if(up||lf)placeDown(b);else if(fm){const y=VH/2+(415*CTK-cam.y)*ZOOM;Object.assign(b.style,{width:"190px",height:"38px",left:(VW/2+(800*CTK-cam.x)*ZOOM-95)+"px",top:clamp(y-19,60,VH-60)+"px"});}}} /* 옥상 어디서든 바로 내려가는 버튼 */
+ carFixTick(dt);
  const driving=!!player.inCar;
  const inTank=driving&&player.inCar.kind==="tank";
  if(update._driving!==driving||update._inTank!==inTank){
@@ -19386,7 +19417,6 @@ SUPER_MODELS.forEach((m,i)=>{if(m.r&&!m.gift)CAR_FEEL[i]=[Math.round(m.km<180?34
  Math.round(clamp(990+(m.gf-.78)*1400,740,1700)),Math.round(clamp(1300*37/m.br,850,1800)),m.off];}); /* 넷째 브레이크, 다섯째 잔디밭 */
 function carFeel(c){const cm=carM(c);return cm!=null?CAR_FEEL[cm]||CAR_FEEL[0]:c.wk&&WORK[c.wk].f?WORK[c.wk].f:CAR_FEEL_K[c.kind]||(c.police?[440,720,1200]:c.gm===-2?[370,480,900]:[400,600,1080]);}
 function carCap(c){return carFeel(c)[0];}
-const crashMin=(c,v,ratio)=>c.kind==="tank"||v<140?0:c.maxhp*.055*Math.sqrt(1550/Math.max(400,c.maxhp))*clamp(v/420,.3,1.3)*clamp(1/ratio,.15,1.6); /* 한 번 박을 때 적어도 이만큼은 망가진다. 튼튼한 차와 무거운 차는 덜하다 */
 const CAR_HURT=.55; /* 차가 빨라진 만큼 부딪혔을 때 피해는 예전 크기로 맞춘다 */
 /* 핸들 보정: 조금 틀면 조금만 돌고, 핸들은 서서히 감긴다. 빠를수록 완만하게 돈다. 도는 빠르기(라디안/초)를 돌려준다 */
 const headGap=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
@@ -19440,10 +19470,9 @@ function updateDriving(dt,ix,iy){
  /* 건물 충돌 */
  const before={x:c.x,y:c.y};collide(c,tank?46:34);
  if(Math.hypot(c.x-before.x,c.y-before.y)>2&&Math.abs(c.speed)>120){
-   /* 충돌 피해는 속도에 비례하되 한 번에 터지지는 않는다 */
-   const crashDmg=Math.min(110,Math.max(0,Math.abs(c.speed)*CAR_HURT-110)*(tank?0.16:0.4));
+   /* 충돌 피해는 차마다 정해진 튼튼함(crashLife)을 따른다 */
    shake=Math.max(shake,6);burst(c.x,c.y,"#ffd60a",16,220);sHit();c.speed*=-0.22;
-   if(crashDmg>4)damageCar(c,Math.max(crashDmg,crashMin(c,Math.abs(_preCollideSpeed),1)),{byPlayer:false,col:"#ffd60a"});}
+   damageCar(c,crashLoss(c,Math.abs(_preCollideSpeed),1),{byPlayer:false,col:"#ffd60a"});}
  /* 다른 차와 충돌 */
  cars.forEach(o=>{if(o===c||o.dead)return;
    const dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy);
@@ -19477,7 +19506,7 @@ function updateDriving(dt,ix,iy){
        burst((c.x+o.x)/2,(c.y+o.y)/2,"#ffd60a",16,220);shake=Math.max(shake,6);sHit();
        damageCar(o,Math.min(320,Math.max(0,rel-70)*0.5*Math.sqrt(ratio)),
          {byPlayer:true,noReport:true,col:"#ffd60a"});
-       damageCar(c,Math.max(Math.min(90,Math.max(0,rel-80)*0.34/Math.sqrt(ratio)),crashMin(c,rel/CAR_HURT,ratio)),
+       damageCar(c,crashLoss(c,rel/CAR_HURT,ratio),
          {byPlayer:false,col:"#ffd60a"});
        if(timeNow-(c._crashT||-9)>5){c._crashT=timeNow;
          reportCrime(1,"차량 충돌 사고",{x:o.x,y:o.y,chance:0.03});onAccident(o.x,o.y,"crash");}
@@ -20994,6 +21023,7 @@ addEventListener("keydown",e=>{
  if(skSlot){ /* 누른 동안 마우스 자리에 실제 동그라미, 놓으면 그 자리에 사용 */
    if(skillCanAim(skSlot)&&!skillAim)makeSkillAim(skSlot,mouseWorld(),true),aimXTick();
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
+ if(k==="h")carFixStart(); /* 차 직접 수리 */
  if(k==="v")koAttack(); /* 조용히 기절 */
  if(k==="c")crewCall(); /* 용병 부르기 */
  if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
@@ -27530,7 +27560,7 @@ $("btnAngel").onclick=()=>{$("topBtns").classList.remove("open");summonAngel();}
 $("btnGm").onclick=e=>{const q=e.target.closest("button");if(!q)return;e.stopPropagation();q.blur();if(q.dataset.cl)crewCall();else if(q.dataset.gm===undefined){gmOn=true;gmBtn();}else gmSet(+q.dataset.gm);};addEventListener("pointerdown",e=>{if(gmOn&&!$("btnGm").contains(e.target)){gmOn=false;gmBtn();}},true);
 $("btnMate").onclick=e=>{setMate(!mateHide);e.currentTarget.blur();};
 $("btnSummon").onclick=()=>{summonDemon(true,true);$("topBtns").classList.remove("open");};
-$("btnExitCar").onclick=()=>exitCar();
+$("btnExitCar").onclick=()=>exitCar();$("btnFix").onclick=()=>carFixStart();
 function placeDown(b){ /* 화면을 가리지 않게 집 버튼 바로 아래, 자리가 없으면 왼쪽에 작게 */
  const w=$("wrap").getBoundingClientRect(),h=$("btnHome").getBoundingClientRect(),m=$("btnMenu").getBoundingClientRect(),tb=$("topBtns").getBoundingClientRect(),R=Math.max(h.right,m.width?m.right:0);
  const wd=Math.max(80,m.width?R-h.left:0);let x=R-wd,y=Math.max(h.bottom,m.width?m.bottom:0)+8;
