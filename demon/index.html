@@ -25011,7 +25011,7 @@ function lsAim(e,ang,f){ /* 겨누는 각도 q와 총구 자리 */
 /* ===== 블라인드 진 (내 게임에만) =====
    그림: assets/jin-atk-0~7 여덟 방향 × 64장, folk8-m-jin 서 있는 그림 1장과 걷기 4장. 자리표: jin-at-v1.json
    소리: SilverReload에 Revolver_cylnder_01.wav by snapssound (Freesound, CC BY 4.0)를 잘라 섞어 썼다. 나머지는 CC0 */
-const JIN_H=1.22; /* 진은 원래 다른 캐릭터보다 키가 크다. 비율은 원본 그대로. 앞으로 만드는 캐릭터는 이 비율에 맞춘다 */
+const JIN_H=1.14; /* 진은 원래 다른 캐릭터보다 키가 크다. 비율은 원본 그대로. 앞으로 만드는 캐릭터는 이 비율에 맞춘다 */
 const JN_C=[.285,.58,.915,1.23,1.56,1.855,2.2,2.615],JN_S=[0,.403,.748,1.072,1.395,1.708,2.028,2.408,2.975],JN_E=4.975,JN={at:null,im:[],use:[],base:null,snd:{},ld:0},JN_DIR=["front","frontL","left","backL","back","backR","right","frontR"],
  JN_T=[0,71,142,214,285,344,403,462,521,580,636,692,748,803,859,915,968,1020,1072,1125,1178,1230,1285,1340,1395,1450,1505,1560,1609,1658,1708,1757,1806,1855,1912,1970,2028,2085,2142,2200,2269,2338,2408,2477,2546,2615,2735,2855,2975,3008,3040,3157,3220,3284,3347,3410,3532,3655,4055,4715,4780,4845,4910,4975];
 const jinIm=u=>{const im=new Image();im.onload=()=>{const ok=()=>{im._ok=1;};if(im.decode)im.decode().then(ok,ok);else ok();};im.onerror=()=>{im._bad=timeNow;};im.src=u;return im;};
@@ -29690,7 +29690,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-238";
+const BUILD="20261230-239";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
