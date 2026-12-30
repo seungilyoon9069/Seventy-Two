@@ -1973,7 +1973,7 @@ const LOTS=[{x:120,y:1130,w:170,h:260}],SHOP_GONE=/^(위례 상가|광주 상가
 for(let i=BUILDINGS.length;i--;){const b=BUILDINGS[i];if(b.art||b.zoo||!SHOP_GONE.test(b.name))continue;BUILDINGS.splice(i,1);DEALER_GONE.add("b|"+Math.round(b.x)+"|"+Math.round(b.y));
  if(!BUILDINGS.some(o=>o.x<b.x+b.w&&o.x+o.w>b.x&&o.y<b.y+b.h&&o.y+o.h>b.y))LOTS.push({x:b.x,y:b.y,w:b.w,h:b.h});}
 /* 집 정면 그림 크기와 문이 있는 가로 자리. 문이 h.x에 오게 놓는다 */
-const HOME_PIC={semi:[290,299,.37],one:[342,389,.5],two:[353,428,.56],three:[419,459,.42],jamsil:[386,483,.5]};
+const HOME_PIC={semi:[290,299,.37],one:[342,389,.5],two:[353,428,.56],three:[419,459,.42],jamsil:[386,483,.5],cityhall:[700,911,.5],river:[700,852,.5],myeong:[700,842,.554]};
 /* 가게 정면 그림: 이름으로 고른다 (안쪽 그림을 고르는 shopRoomKey와 같은 갈래). 명품샵·백화점·관청·유명한 건물은 원래 모습 그대로 */
 const BLD_PIC={ak:[453,301],bank:[441,240],book:[451,381],burger:[466,365],cafe:[423,376],chick:[433,302],cloth:[445,396],conv:[470,321],flower:[442,422],galleria:[454,199],gogi:[467,362],hosp:[484,287],hotel:[374,446],hyundai:[408,374],lotte:[409,337],market:[499,274],nc:[435,319],office:[442,418],pharm:[488,334],shinsegae:[428,370],snack:[475,353],soup:[432,267],theater:[480,298]};
 function bldPic(b){const n=b.name||"";if(b.dept)return b.dept;if(b.art||b.zoo||b.lux||b.police||/백화점|케이블카|비닐|정미소|농기구|회관$|직판장|경찰|소방|군부대/.test(n)&&!/세종문화회관/.test(n))return null;
@@ -11924,7 +11924,8 @@ function cineTick(dt){
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
 const NOTICE={id:"1230j",title:"새 가게와 집 모습",items:[
- ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐고, <b>골든캐슬</b>은 금빛 유리 탑으로 새로 섰다. 가지고 있던 가게와 집은 그대로다."],
+ ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐고, <b>골든캐슬</b>은 금빛 유리 탑으로 새로 섰다."],
+ ["🏙 고급 주택에 이름이 생겼다","한강뷰 펜트하우스는 <b>리버 그랑 한남</b>, 시청 펜트하우스는 <b>팰리스 정동</b>, 잠실 한강뷰 아파트는 <b>리버스카이 잠실</b>, 명동 아파트는 <b>아틀리에 명동</b>이 됐다. 다른 집도 새 이름을 받았다. 건물이 커져서 자리를 근처로 옮긴 집이 있으니 지도에서 확인하자. 가지고 있던 가게와 집은 그대로다."],
  ["🏎 광화문 자동차 매장이 없어졌다","차는 브랜드 매장에서 산다. 롤스로이스는 <b>BMW</b>, 랜드로버는 <b>재규어</b>, 닛산은 <b>르노</b>, 대우는 <b>쉐보레</b>, KG와 승용차·중고 승용차는 <b>현대</b> 매장에서 함께 판다. 이 매장을 가지고 있었다면 산 값을 돌려받는다."],
  ["🌿 빈 상가를 정리했다","들어가도 할 일이 없던 상가와 작은 가게를 없애고 나무와 벤치가 있는 쉼터로 바꿨다. 그 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다. 향수와 선크림, 립밤은 <b>백화점</b>에서 판다."],
  ["🌳 나무를 새로 심었다","은행나무, 벚나무, 소나무, 느티나무, 플라타너스 <b>열 종류</b>와 덤불을 심었다. 길마다 가로수가 다르고, 한강공원에는 벚나무가 많다. 공원과 산, 들판에는 <b>새 잔디</b>를 깔고 구불구불한 흙길과 꽃밭, 돌, 연못을 놓았다."],
@@ -21490,20 +21491,20 @@ $("destClose").onclick=()=>{$("destScr").style.display="none";toast("열차에�
 function wonKo(n){const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=Math.round(n%1e4);
  return [e?e.toLocaleString()+"억":"",m?m.toLocaleString()+"만":"",w||!e&&!m?w.toLocaleString():""].filter(Boolean).join(" ")+(w||!e&&!m?"원":" 원");}
 const PROPERTIES=[
- {id:"home14",name:"광화문 반지하",x:540,y:1940,pw:190,price:18000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
- {id:"home1",name:"광화문 오피스텔 원룸",x:400,y:1385,pw:196,price:28000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
- {id:"home2",name:"광화문 투룸",x:2042,y:1080,pw:150,price:52000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
- {id:"home3",name:"덕수궁 돌담길 주택",x:585,y:3890,pw:150,price:130000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
- {id:"home4",name:"명동 아파트",x:5482,y:3240,pw:200,price:90000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
- {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:660000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
- {id:"home6",name:"동대문 오피스텔",x:5650,y:3090,pw:230,price:25000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
- {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:1810000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
+ {id:"home14",name:"햇살빌라 반지하",x:540,y:1940,pw:190,price:18000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
+ {id:"home1",name:"광화문 온유 원룸",x:400,y:1385,pw:196,price:28000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
+ {id:"home2",name:"광화문 늘푸른빌라",x:2042,y:1080,pw:150,price:52000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
+ {id:"home3",name:"덕수궁 돌담채",x:585,y:3890,pw:150,price:130000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
+ {id:"home4",name:"아틀리에 명동",x:5382,y:2740,pw:300,pic:"myeong",price:90000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
+ {id:"home5",name:"팰리스 정동",x:2482,y:2900,pw:270,pic:"cityhall",price:660000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
+ {id:"home6",name:"동대문 스테이온",x:5650,y:3090,pw:230,price:25000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
+ {id:"home7",name:"리버 그랑 한남",x:4240,y:5630,pw:330,pic:"river",price:1810000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
  {id:"home8",name:"골든캐슬",x:11380,y:8280,price:9010000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체를 통째로 판다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스까지 있다. 엘리베이터로 층을 오간다."},
- {id:"home9",name:"잠실 한강뷰 아파트",x:16270,y:8600,pw:290,price:510000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
- {id:"home10",name:"방배 주택",x:4180,y:9700,pw:250,price:150000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
- {id:"home11",name:"과천 전원주택",x:4600,y:13300,pw:250,price:100000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
- {id:"home12",name:"하남 전원주택",x:21040,y:4860,pw:190,price:65000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
- {id:"home13",name:"성남 들판 주택",x:10520,y:15720,pw:230,price:70000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
+ {id:"home9",name:"리버스카이 잠실",x:16270,y:8600,pw:290,price:510000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
+ {id:"home10",name:"방배 서리풀채",x:4180,y:9700,pw:250,price:150000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
+ {id:"home11",name:"과천 청계뜰",x:4600,y:13300,pw:250,price:100000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
+ {id:"home12",name:"하남 늘푸른빌라",x:21040,y:4860,pw:190,price:65000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
+ {id:"home13",name:"성남 늘푸른빌라",x:10520,y:15720,pw:230,price:70000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
 ];
 /* 골든캐슬: 9층 건물 전체가 플레이어 소유. 집 버튼은 9층 펜트하우스로 간다. */
 const BEST_HOME_ID="home8";
@@ -23567,6 +23568,7 @@ for(let i=LAMPS.length;i--;)if(nearPond(LAMPS[i].x,LAMPS[i].y,-6))LAMPS.splice(i
 for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x:Math.round(l.x+l.w*(a+hash2(l.x,l.y+a)*.08-.04)),y:Math.round(l.y+l.h*(b+hash2(l.y,l.x+b)*.08-.04)),r:22}); /* 쉼터 나무 */
 (function placeTrees(){
  const HB=PROPERTIES.map(homeBox).filter(Boolean);HB.push({x:11165,y:8190,w:430,h:150}); /* 끝은 골든캐슬 정원 */
+ for(let i=LAMPS.length;i--;){const l=LAMPS[i];if(HB.some(B=>Math.abs(l.x-B.x-B.w/2)<90&&l.y>B.y+B.h*.6&&l.y<B.y+B.h+100))LAMPS.splice(i,1);} /* 집 문 앞을 가리는 가로등 */
  /* 칸마다 가까운 것만 적어 두고 찾는다 (전부 훑으면 게임이 늦게 열린다) */
  const cells=(L,m)=>{const g={};for(const q of L)for(let i=Math.floor((q.x-m)/300);i<=Math.floor((q.x+(q.w||0)+m)/300);i++)for(let j=Math.floor((q.y-m)/300);j<=Math.floor((q.y+(q.h||0)+m)/300);j++)(g[i+","+j]=g[i+","+j]||[]).push(q);return(x,y)=>g[Math.floor(x/300)+","+Math.floor(y/300)]||[];};
  const cB=cells(BUILDINGS,215),cL=cells(LAMPS,60),cP=cells(POLES,80),cR=cells(PROPS,60),cF=cells(FACILITIES,70);
@@ -24627,16 +24629,17 @@ function drawCheongdamTower(h,owned){
  px(ctx,cx-tw/2-9,gy-126,tw+18,3.4,owned?"#4ade80":"#e8c84a");
  ctx.fillStyle="#fff";ctx.fillText(label,cx,gy-107);
 }
-function homeBox(h){const q=h.pw&&HOME_PIC[h.room];return q?{x:h.x-h.pw*q[2],y:h.y+6-h.pw*q[1]/q[0],w:h.pw,h:h.pw*q[1]/q[0]}:null;}
+function homeBox(h){const q=h.pw&&HOME_PIC[h.pic||h.room];return q?{x:h.x-h.pw*q[2],y:h.y+6-h.pw*q[1]/q[0],w:h.pw,h:h.pw*q[1]/q[0]}:null;}
 function drawHomePic(h,B,im){const owned=ownedHomes.has(h.id);
  pxShadow(ctx,B.x+B.w/2,h.y+2,B.w*.5);px(ctx,B.x+B.w,B.y+B.h*.3,16,B.h*.7-6,"rgba(22,26,20,.16)");
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.imageSmoothingEnabled=false;
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";if(player.y<h.y-20&&player.y>B.y&&player.x>B.x+B.w*.1&&player.x<B.x+B.w*.9)ctx.globalAlpha=.4; /* 높은 집 뒤로 지나가면 비친다 */
+ ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
  const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h)),cx=B.x+B.w/2;ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
  const tw=ctx.measureText(label).width;px(ctx,cx-tw/2-9,B.y-30,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,B.y-30,tw+18,3.4,owned?"#4ade80":"#e8c84a");
  ctx.fillStyle="#fff";ctx.fillText(label,cx,B.y-11);ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.fillStyle="#cfd3ff";ctx.fillText(h.name,h.x,h.y+24);}
 function drawHouseDoors(drawables){
  PROPERTIES.forEach(h=>{
-   const B=homeBox(h);if(B){if(!inView(B.x+B.w/2,B.y+B.h/2,B.h*.6+60))return;const im=bldArt({art:"../castle/assets/bld-"+h.room+"-v1.webp"});if(im){drawables.push({y:h.y-18,f:()=>drawHomePic(h,B,im)});return;}}
+   const B=homeBox(h);if(B){if(!inView(B.x+B.w/2,B.y+B.h/2,B.h*.6+60))return;const im=bldArt({art:"../castle/assets/bld-"+(h.pic||h.room)+"-v1.webp"});if(im){drawables.push({y:h.y-18,f:()=>drawHomePic(h,B,im)});return;}}
    if(!inView(h.x,h.y,h.id==="home8"?700:220))return;
    drawables.push({y:h.y+34,f:()=>{
      const owned=ownedHomes.has(h.id);
@@ -27936,7 +27939,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p186";
+const BUILD="20261230-p187";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
