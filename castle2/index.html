@@ -1121,7 +1121,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #wrap.playing #btnMenu{display:block}#wrap.playing #topBtns.shut:not(.open){display:none!important}
 @media(min-width:761px) and (min-height:521px){#btnHome{width:73px!important;right:86px!important}#btnMenu{width:73px!important;right:7px!important}
  #btnMenu::after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top:0;border-bottom:5px solid var(--g1)}#btnMenu[aria-expanded=false]::after{border-top:5px solid var(--g1);border-bottom:0}}
-#wrap.racing :is(#btnMate,#btnGm,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
+#wrap.racing :is(#btnOut,#btnMate,#btnGm,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
 .rcBox{position:absolute;z-index:6;border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;color:var(--cr);pointer-events:none;top:calc(6px + env(safe-area-inset-top,0px))}
 #rcL{left:calc(7px + env(safe-area-inset-left,0px));padding:2px 8px 4px;line-height:1.25;font-size:14px;min-width:92px}
 #rcPos{color:var(--g1)}#rcPos b{font-size:34px;font-weight:normal;line-height:36px}#rcLap b{font-size:20px;font-weight:normal;color:var(--g1)}#rcTime,#rcSpd{color:var(--sub);font-size:13px}
@@ -1178,6 +1178,10 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 @media(min-width:761px) and (min-height:521px){#infoBox{width:122px;padding-bottom:91px!important}#minimap{width:108px!important;height:86px!important;top:calc(var(--ib,130px) - 94px)!important;right:14px!important}#btnHome{width:122px!important}#clock{font-size:14px!important;line-height:16px}#place{display:block!important}#btnMate,#btnGm{right:134px}}
 @media(pointer:coarse) and (max-height:520px){#btnHome{right:calc(154px + env(safe-area-inset-right,0px))!important}#btnMenu{right:calc(93px + env(safe-area-inset-right,0px))!important}#btnMate{right:calc(213px + env(safe-area-inset-right,0px))}#wrap.playing #topBtns{right:calc(93px + env(safe-area-inset-right,0px))}#saveTag{left:146px}}
 #objective .dgQuit:first-child{margin:0 3px 0 0;padding:0 5px}
+/* 지도 옆 나가기 */
+#btnOut{position:absolute;z-index:8;display:none;top:calc(6px + env(safe-area-inset-top,0px));right:calc(129px + env(safe-area-inset-right,0px));width:58px;height:32px;padding:0;border:1px solid #6ee7a0;background:#134a2b;color:#fff;font-size:13px;font-weight:bold;line-height:30px;box-shadow:0 0 0 2px #0d1a12;white-space:nowrap}
+#btnOut.on{background:#5a2020;border-color:#ff9a9a}#btnOut:active{filter:brightness(1.4)}
+@media(min-width:761px) and (min-height:521px){#btnOut{right:172px}}@media(pointer:coarse) and (max-height:520px){#btnOut{right:calc(251px + env(safe-area-inset-right,0px))}}
 /* 큰 지도 */
 #mapCard{border:8px solid transparent!important;border-image:var(--lux) 8!important;background:var(--lac) padding-box!important;box-shadow:none!important;padding:8px 6px!important;box-sizing:border-box;width:min(600px,100%)}
 #mapTitle{font-size:15px;margin-bottom:6px;color:var(--g1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mapTitle span{font-size:11px;color:var(--sub)}
@@ -1227,6 +1231,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <button id="newBuild" type="button">🔄 새 버전이 나왔다 — 눌러서 바로 바꾸기</button>
 <button id="btnHome" aria-label="내 집으로 이동"><i class="ui" style="--i:18"></i>집</button>
 <div id="btnGm"></div>
+<button id="btnOut" type="button" aria-label="건물 밖으로 나가기">나가기</button>
 <button id="btnMate" type="button" aria-label="악마 숨기기"><i class="ui" style="--i:7"></i></button>
 <button id="btnMenu" aria-label="메뉴 열기"><i class="ui" style="--i:19"></i>메뉴</button>
 <div id="rideUI"><div id="rideTxt"></div><div id="rideBar"><div id="rideFill"></div></div><button id="btnRideExit" type="button">중간에 내리기</button></div>
@@ -2034,6 +2039,13 @@ BUILDINGS.forEach(b=>{const k=bldPic(b);if(!k)return;const[iw,ih]=BLD_PIC[k],a=i
  Object.assign(b,{x:Math.round(ox+(ow-w)/2),w,h,y:Math.round(ey-h),art:"../castle/assets/bld-"+k+"-v1.webp",ab:Math.round(ih*.955),oh:LS?Math.max(60,Math.ceil(w*a-h+8)):oh,pic:k});
  KEY_OLD.set("b|"+b.x+"|"+b.y,b.k0||"b|"+Math.round(ox)+"|"+Math.round(oy));
  if(b.y-oy>=150)LOTS.push({x:ox,y:oy,w:ow,h:b.y-oy-46,back:1});});
+/* 시골에서 서로 겹쳐 문이 막힌 건물을 옆 빈터로 옮긴다. 산 기록은 KEY_OLD로 이어진다 */
+{const FM=/^(농가|비닐하우스|정미소|농산물 직판장|농기구 수리점|마을회관)$/,hit=(a,b,m)=>a.x<b.x+b.w+m&&a.x+a.w+m>b.x&&a.y<b.y+b.h+m&&a.y+a.h+m>b.y;
+ BUILDINGS.forEach(b=>{if(!FM.test(b.name)||!BUILDINGS.some(o=>o!==b&&hit(b,o,0)))return;
+  find:for(let r=60;r<=900;r+=40)for(let i=0;i<24;i++){const q={x:Math.round(b.x+Math.cos(i*Math.PI/12)*r),y:Math.round(b.y+Math.sin(i*Math.PI/12)*r),w:b.w,h:b.h};
+   if(q.x<120||q.y<260||q.x+q.w>W-120||q.y+q.h>H-200||BUILDINGS.some(o=>o!==b&&hit(q,o,64)))continue;
+   let bad=false;for(let x=q.x-40;x<=q.x+q.w+40&&!bad;x+=30)for(let y=q.y-90;y<=q.y+q.h+80;y+=30)if(expOnRoad(x,y)){bad=true;break;}if(bad)continue;
+   KEY_OLD.set("b|"+q.x+"|"+q.y,"b|"+Math.round(b.x)+"|"+Math.round(b.y));b.x=q.x;b.y=q.y;break find;}});}
 const LOT_G=new Map();for(const l of LOTS)for(let i=Math.floor(l.x/400);i<=(l.x+l.w)/400;i++)for(let j=Math.floor(l.y/400);j<=(l.y+l.h)/400;j++){const k=i*1000+j;LOT_G.has(k)?LOT_G.get(k).push(l):LOT_G.set(k,[l]);}
 const inLot=(x,y)=>{const L=LOT_G.get(Math.floor(x/400)*1000+Math.floor(y/400));return !!L&&L.some(l=>x>l.x&&x<l.x+l.w&&y>l.y&&y<l.y+l.h);};
 /* 한강 충돌: 다리 구간만 비워둔다 (기존 다리 + 확장 대로·고속도로 다리) */
@@ -8591,8 +8603,6 @@ function drawCarSprite(c,sprite,beamD,extra){
  if(extra)extra(w,h);
  if(c.braking&&!c.dead){ctx.globalAlpha=0.45;px(ctx,-w/2+2,h/2-7,w-4,9,"#ff2233");ctx.globalAlpha=1;
   px(ctx,-w/2+5,h/2-4,w-10,4,"#ff2233");}
- if(c===player.inCar){ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;
-  ctx.setLineDash([8,6]);ctx.strokeRect(-w/2-6,-h/2-6,w+12,h+12);ctx.setLineDash([]);}
  ctx.restore();
  if(nightFactor()>0.3&&!c.dead){
   const fx=Math.cos(c.angle),fy=Math.sin(c.angle);
@@ -8628,8 +8638,6 @@ function drawPngCar(c,imgs,beamD){
  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
  if(c.braking&&!c.dead){ctx.globalAlpha=0.45;px(ctx,-h/2-4,-w/2+2,9,w-4,"#ff2233");ctx.globalAlpha=1;
   px(ctx,-h/2-2,-w/2+5,4,w-10,"#ff2233");}
- if(c===player.inCar){ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;
-  ctx.setLineDash([8,6]);ctx.strokeRect(-h/2-6,-w/2-6,h+12,w+12);ctx.setLineDash([]);}
  ctx.restore();
  if(nightFactor()>0.3&&!c.dead){
   const fx=Math.cos(c.angle),fy=Math.sin(c.angle);
@@ -8664,9 +8672,6 @@ function drawTank(c){
  ctx.save();ctx.translate(c.x-Math.cos(c.turret)*(c.recoil||0)*6,c.y-Math.sin(c.turret)*(c.recoil||0)*6);ctx.rotate(c.turret+Math.PI/2);
  ctx.imageSmoothingEnabled=false;if(c.dead)ctx.filter="grayscale(1) brightness(.55)";
  drawPart("ttur",48.7,208.3);ctx.restore();
- if(c===player.inCar){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
-  ctx.strokeStyle="#ffd60a";ctx.lineWidth=3;ctx.setLineDash([8,6]);
-  ctx.strokeRect(-c.h/2-6,-c.w/2-6,c.h+12,c.w+12);ctx.setLineDash([]);ctx.restore();}
  const mine=c===player.inCar;
  if(mine){ /* 조준점 + 포탑 방향 점선 (실제 포탄이 날아갈 방향) */
    const ax=c.aimX!==undefined?c.aimX:c.x+Math.cos(c.turret)*320;
@@ -9582,6 +9587,9 @@ function collide(e,r){
    else if(d<=0.001){e.y=fy+54+r;}
  });
 }
+/* 사람과 차: 차 모양 그대로 비켜 간다. 차와 가게 사이 좁은 틈도 지나간다 */
+function carPush(c,e,m){const ca=Math.cos(c.angle),sa=Math.sin(c.angle),dx=e.x-c.x,dy=e.y-c.y,lo=dx*ca+dy*sa,la=-dx*sa+dy*ca,A=(c.h||90)/2*.92+m,B=(c.w||44)/2*.92+m;
+ if(Math.abs(lo)>=A||Math.abs(la)>=B)return null;const a=A-Math.abs(lo),b=B-Math.abs(la);return a<b?{x:ca*a*(lo<0?-1:1),y:sa*a*(lo<0?-1:1)}:{x:-sa*b*(la<0?-1:1),y:ca*b*(la<0?-1:1)};}
 /* ===== 수배·신고·출동 =====
    신고가 접수되면 사건마다 정해진 벌점이 쌓이고, 10점이 찰 때마다 별이 하나 붙는다. 살인은 10점이라 바로 별 하나다.
    맞은 사람은 직접 신고한다. 다른 사건은 본 사람이 있어야 신고된다. 투명 상태에서는 아무도 모른다. */
@@ -11960,7 +11968,10 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1230j",title:"새 가게와 집 모습",items:[
+const NOTICE={id:"1230k",title:"나가기 버튼",items:[
+ ["🚪 나가기 버튼이 생겼다","건물 안에서 지도 옆 <b>나가기</b>를 누르면 나가는 문까지 저절로 걸어가 밖으로 나간다. 나가는 곳에는 초록색 <b>나가기</b> 표시가 떠 있다. 차 매장에서 누르면 입구로 돌아가던 문제와 영화관 상영관에 들어갈 수 없던 문제도 고쳤다."],
+ ["🚗 좁은 길에서 끼이지 않는다","차와 사람이 덜 걸리고, 끼이면 저절로 빠져나온다. 차 둘레의 노란 점선도 없앴다."],
+ ["💬 직원에게 말을 걸 수 있다","건물 안 <b>직원과 손님</b> 옆에서 말을 걸 수 있다. 직원에게는 물건 사기 같은 일도 바로 부탁한다. 여러 건물을 돌아다녀도 느려지지 않게 했다."],
  ["🏛 서울 명소가 새로 지어졌다","경찰서, 소방서, 군부대, 박물관, 미술관, 명동성당, 덕수궁, 동대문디자인플라자, 서울역, 남산서울타워, 남산 케이블카의 바깥과 안이 모두 새 모습이다. 서울역에서 <b>기차</b>를, 케이블카에서 <b>남산 꼭대기</b>까지 타고 갈 수 있다. 덕수궁에서는 <b>임금님 자리</b>에 앉아 보자."],
  ["🗺 화면과 지도가 편해졌다","주변이 더 넓게 보이고, 모든 건물 안 그림이 또렷해졌다. 체력 칸과 작은 지도는 작아졌다. 지도를 누르면 나오는 <b>큰 지도</b>는 새로 그렸고 확대해서 볼 수 있다. 빙의된 사람을 찾는 임무도 <b>길안내</b>를 누르면 데려다준다."],
  ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐고, <b>골든캐슬</b>은 금빛 유리 탑으로 새로 섰다."],
@@ -12176,7 +12187,10 @@ function sellHome(h){
  player.money+=v;sCoin();toast("💸 <b>"+h.name+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(ownedHomes.size?"":"<br>이제 돌아갈 집이 없다"),4600);updateHUD();saveGame(true);openProperty(h);}
 /* 지금 들어와 있는 가게 */
 function bizInside(){const d=inInterior;if(!d)return null;if(d.homeId==="home8"&&!d.roof&&!d.hall)return bizList().find(z=>z.gold===(d.floor||1))||null;const a=String(d.shopKey||"").split("|");return a.length>2&&bizGet(bizKey(+a[a.length-2],+a[a.length-1]))||null;}
-function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);{const R=shopRoom();if(R)return{x:R.q.b[0]*SHOP_K,y:R.q.b[1]*SHOP_K};}if(d.golden){const D=interiorDoor(),R=roomMap(),q=R&&R.search&&(R.search.find(p=>Math.hypot(p[0]-D.x,p[1]-D.y)>120&&!(R.lift&&Math.hypot(p[0]-R.lift.x,p[1]-R.lift.y)<100))||R.search[0]);return q?{x:q[0],y:q[1]}:{x:D.x+120,y:D.y-40};}return{x:1085,y:foodHall()?434:470};}
+function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);{const R=shopRoom();if(R){const q=R.q;if(!q.b){ /* 자리를 따로 정하지 않은 전시관: 안내대 옆 빈 바닥 */
+  let bs=-1;q.b=q.o;for(let i=0;i<16;i++)for(const m of[70,95]){const x=q.o[0]+Math.cos(i*Math.PI/8)*m,y=q.o[1]+Math.sin(i*Math.PI/8)*m,e={x:x*SHOP_K,y:y*SHOP_K};collideInterior(e,15);if(Math.hypot(e.x-x*SHOP_K,e.y-y*SHOP_K)>1)continue;
+   const s=Math.min(...[q.door,...(q.go||[]),...(q.show||[])].map(g=>Math.hypot(g[0]-x,g[1]-y)));if(s>bs){bs=s;q.b=[x,y];}}}
+  return{x:q.b[0]*SHOP_K,y:q.b[1]*SHOP_K};}}if(d.golden){const D=interiorDoor(),R=roomMap(),q=R&&R.search&&(R.search.find(p=>Math.hypot(p[0]-D.x,p[1]-D.y)>120&&!(R.lift&&Math.hypot(p[0]-R.lift.x,p[1]-R.lift.y)<100))||R.search[0]);return q?{x:q[0],y:q[1]}:{x:D.x+120,y:D.y-40};}return{x:1085,y:foodHall()?434:470};}
 const bizNear=()=>{let q=bizInside();if(q)return q;if(inInterior||inStation)return null;let bd=170;for(const z of bizList()){if(z.gold)continue;const r=z.b||z.f,d=Math.hypot(Math.max(r.x-player.x,0,player.x-r.x-r.w),Math.max(r.y-player.y,0,player.y-r.y-r.h));if(d<bd){bd=d;q=z;}}return q;};
 const bizDist=z=>{const p=inInterior&&interiorReturn||player;return Math.round(Math.hypot(z.x-p.x,z.y-p.y)/10);};
 const bizRow=(a,b,c)=>'<div style="display:flex;justify-content:space-between;gap:10px"><span>'+a+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+b+'</b></div>';
@@ -14744,7 +14758,7 @@ function doRevive(g){
 
 /* ===== 화면 표시 ===== */
 function storyTick(dt){
- checkObjective();mateBtn();tickNamedCops(dt);stTick(dt);if(epZ.length)epZones(dt);if(story.hello&&mode==="play"&&$("uiPanel").style.display!=="flex"){story.hello=0;toast("👹 <b>72악마 연대기</b>가 열렸다<br>시장에게 가려면 먼저 72악마의 이야기를 풀어야 한다. 지금까지 한 이야기는 그대로 남아 있다",7000);}const s=storyNow();
+ checkObjective();mateBtn();outTick(dt);tickNamedCops(dt);stTick(dt);if(epZ.length)epZones(dt);if(story.hello&&mode==="play"&&$("uiPanel").style.display!=="flex"){story.hello=0;toast("👹 <b>72악마 연대기</b>가 열렸다<br>시장에게 가려면 먼저 72악마의 이야기를 풀어야 한다. 지금까지 한 이야기는 그대로 남아 있다",7000);}const s=storyNow();
  if(s&&story.on&&s.k==="chase"&&!player.jailed&&!player.dead){if(wanted>0)story.cur+=dt;if(story.cur>=s.n||wanted<=0)storyDone();}
  else if(!late()&&(s&&s.k==="rival"||s&&s.k==="mayor")){const e=enemies.find(e=>e.rival&&e.dead&&(s.k==="mayor"?e.mayor:!e.mayor&&e.rivalIdx===s.idx));if(e&&e.defeatedUntil>Date.now()&&!story.hold){story.hold=true;setTimeout(()=>{story.hold=false;if(storyNow()===s)e.defeatedUntil=0;},4000);}
   if(s.k==="mayor"&&!story.met){const m=getMayor();if(m&&dist(m,player)<430&&!player.inCar&&!player.dead&&!player.jailed&&$("uiPanel").style.display!=="flex"){story.met=true;
@@ -16913,7 +16927,8 @@ function nearestInteract(){
  let nearB=null,nearBD=64;
  for(const b of BUILDINGS){
    const dx=Math.max(b.x-player.x,0,player.x-(b.x+b.w)),dy=Math.max(b.y-player.y,0,player.y-(b.y+b.h));
-   const bd=Math.hypot(dx,dy);
+   let bd=Math.hypot(dx,dy);
+   if(player.y<b.y)bd+=34; /* 건물 뒤쪽보다 문 앞에 선 건물이 먼저다 */
    if(bd<nearBD){nearBD=bd;nearB=b;}}
  if(nearB){const kind=buildingKind(nearB),hh=shopHours(kind,nearB.name),open=shopOpen(kind,nearB.name);
    return{label:"E 🚪 "+nearB.name+(kind==="home"?"":nearB.zoo?" 들어가기 ("+(nearB.zoo==="race"?"입장권 1만원":bizOwn(bizGet(bizKey(nearB.x,nearB.y)))?"주인은 무료":zqEnd()?"명예 사육사 무료":"입장권 "+ZOO_INFO[nearB.zoo].fee/1e4+"만원")+")":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
@@ -18231,7 +18246,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
  if(il>0.08&&player.attackT>0&&player.attackT<atkP().rec){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
- const run=(keys.shift||keys[" "]||btnHeld.dash)&&player.st>1&&il>0.1;
+ const run=(keys.shift||keys[" "]||btnHeld.dash||outNav)&&player.st>1&&il>0.1;
  player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
  if(autoNav&&il>0.35)autoNav.jt=(autoNav.jt||0)+dt;else if(autoNav)autoNav.jt=0; /* 스치듯 닿은 것으로는 취소하지 않는다 */
  if(autoNav&&(autoNav.jt>.22||clickGo))finishAutoNav(false,"직접 조작했다");
@@ -18280,9 +18295,10 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
    else if(inInterior)collideInterior(player,15);
    else{collide(player,15);
      cars.forEach(c=>{if(c.dead||Math.abs(c.speed)>70)return;
-       const rr=c.kind==="bus"?58:c.kind==="super"?52:46;
-       const dx=player.x-c.x,dy=player.y-c.y,d=Math.hypot(dx,dy);
-       if(d<rr&&d>0.1){player.x=c.x+dx/d*rr;player.y=c.y+dy/d*rr;}});}
+       if(Math.abs(c.x-player.x)>130||Math.abs(c.y-player.y)>130||player.wedge>0)return;
+       const q=carPush(c,player,9);if(q){player.x+=q.x;player.y+=q.y;}});}
+   /* 끼임: 움직이려는데 제자리면 잠깐 차 사이를 빠져나간다 */
+   player.wedge=Math.max(0,(player.wedge||0)-dt);if(!inInterior&&!inStation&&il>.35&&Math.hypot(player.x-(player._wx||0),player.y-(player._wy||0))<sp*dt*.25){player._wt=(player._wt||0)+dt;if(player._wt>.45){player._wt=0;player.wedge=.9;}}else player._wt=0;player._wx=player.x;player._wy=player.y;
    const pushX=player.x-preX,pushY=player.y-preY,pushD=Math.hypot(pushX,pushY);
    if(pushD>0.4){const nx=pushX/pushD,ny=pushY/pushD;
      const vn=player.vx*nx+player.vy*ny;
@@ -19608,21 +19624,23 @@ function updateDriving(dt,ix,iy){
   c.angle=tank?angLerp(c.angle,to,Math.min(1,dt*5)):carNose(c.angle,to,5.5,dt);}
  c.x+=c.vx*dt;c.y+=c.vy*dt;
  player.x=c.x;player.y=c.y;player.face=c.angle;player.moving=c.speed>10;
- const _preCollideSpeed=c.speed;
+ let _preCollideSpeed=c.speed;
  /* 건물 충돌 */
- const before={x:c.x,y:c.y};collide(c,tank?46:34);
- if(Math.hypot(c.x-before.x,c.y-before.y)>2&&Math.abs(c.speed)>120){
-   /* 충돌 피해는 차마다 정해진 튼튼함(crashLife)을 따른다 */
-   shake=Math.max(shake,6);burst(c.x,c.y,"#ffd60a",16,220);sHit();c.speed*=-0.22;
-   damageCar(c,crashLoss(c,Math.abs(_preCollideSpeed),1),{byPlayer:false,col:"#ffd60a"});}
+ const before={x:c.x,y:c.y},go0=Math.hypot(c.x-(c._wx===undefined?-1e4:c._wx),c.y-(c._wy===undefined?-1e4:c._wy)); /* 끼임: 달리려는데 제자리면 잠깐 다른 차를 통과하고 몸집을 줄여 빠져나온다 */
+ c.free=Math.max(0,(c.free||0)-dt);if(gasIn&&hs<5&&go0<dt*22){c._wt=(c._wt||0)+dt;if(c._wt>.5){c._wt=0;c.free=1.4;}}else c._wt=0;
+ collide(c,tank?46:c.free?16:27);c._wx=c.x;c._wy=c.y;
+ {const nx0=c.x-before.x,ny0=c.y-before.y,nd=Math.hypot(nx0,ny0);
+  if(nd>.05){const nx=nx0/nd,ny=ny0/nd,vn=c.vx*nx+c.vy*ny; /* 벽에 비스듬히 닿으면 벽을 따라 미끄러지고, 정면으로 박은 만큼만 튕긴다 */
+   if(vn<0){const hit=-vn,ks=hit>c.speed*.85?.75:.97,bk=hit>120?1.18:1;c.vx=(c.vx-vn*nx*bk)*ks;c.vy=(c.vy-vn*ny*bk)*ks;c.speed=_preCollideSpeed=Math.hypot(c.vx,c.vy);
+    if(hit>120&&timeNow-(c._wallT||-9)>.35){c._wallT=timeNow;shake=Math.max(shake,6);burst(c.x,c.y,"#ffd60a",16,220);sHit();damageCar(c,crashLoss(c,hit,1),{byPlayer:false,col:"#ffd60a"});}}}} /* 충돌 피해는 차마다 정해진 튼튼함(crashLife)을 따른다 */
  /* 다른 차와 충돌 */
- cars.forEach(o=>{if(o===c||o.dead)return;
+ cars.forEach(o=>{if(o===c||o.dead||c.free>0&&!tank)return;
    const dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy);
    /* 차 방향 기준 상자 판정: 옆 차선(중심 간격 60~64)을 지날 때
       차폭끼리 닿지 않으면 부딪히지 않는다 (예전 원 판정은 옆 차까지 긁었다) */
    const ca=Math.cos(c.angle),sa=Math.sin(c.angle);
    const lon=dx*ca+dy*sa,lat=-dx*sa+dy*ca;
-   const lonR=(c.h+o.h)/2*0.82,latR=(c.w+o.w)/2*0.92;
+   const lonR=(c.h+o.h)/2*0.8,latR=(c.w+o.w)/2*0.8;
    if(Math.abs(lon)<lonR&&Math.abs(lat)<latR&&d>0.1){
      /* 질량 물리: 밀림은 질량 역비례로 나눈다. 탱크(10)가 일반차(1)를
         박으면 차가 91% 밀려나고 탱크는 9%만 밀리며 속도를 거의 잃지 않는다.
@@ -20522,6 +20540,7 @@ function render(){
      else if(e.hp<e.maxhp)hpBar(e.x,e.y-58,e.hp/e.maxhp,30,"#4ade80");}}}));
  }
  if(demonOut()&&!demonForm&&!zooRide())followers.forEach(f=>drawables.push({y:f.y+6,f:()=>drawDemon(ctx,f.x,f.y,f.d,f.face,f.walk,0,f)}));
+ if(inInterior)drawables.push({y:9e8,f:outSign});
  if(clickGo&&!clickHeld)drawables.push({y:-1e9,f:()=>{ /* 오른쪽 클릭한 자리 표시 */
    const g=clickGo;if(!g)return;const k=(timeNow-g.mark)%0.9/0.9,rr=9+k*13;
    ctx.save();ctx.globalAlpha=1-k*0.8;
@@ -20702,17 +20721,17 @@ function render(){
    const ringR=24+Math.sin(timeNow*5)*3;
    if(!player.pose&&!player.inCar&&!cars.some(c=>c.x===tx&&c.y===ty))for(let i=0;i<16;i++){const a=i/16*Math.PI*2+timeNow*2.2; /* 차 위에는 고리를 그리지 않는다 */
      px(ctx,tx+Math.cos(a)*ringR-2,ty+4+Math.sin(a)*ringR*0.36-2,4,4,i%2?"#ffd60a":"#ffffff");}
-   if(isTouch()&&!(courtZ&&player.pose)){ /* 말풍선은 하나만, 작게 — 행동 이름까지 */
+   if(isTouch()&&!player.inCar&&!(courtZ&&player.pose)){ /* 말풍선은 하나만, 작게 — 행동 이름까지 */
    const label="👆 "+shortAct(interNow.label);
    ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";
    const bw=ctx.measureText(label).width+18,bh=25;
    const bx=clampLabelX(tx,bw/2,1),by=(interNow.by!==undefined?interNow.by:ty-144)+Math.round(Math.sin(timeNow*4.2)*1.6)*1.6; /* 이름표(y-124) 위로 */
-   ctx.fillStyle="#ffd60a";ctx.beginPath();
+   ctx.fillStyle="#1b1613";ctx.beginPath();
    ctx.moveTo(bx-7,by-2);ctx.lineTo(bx+7,by-2);ctx.lineTo(bx,by+10);ctx.closePath();ctx.fill();
-   ctx.strokeStyle="#000";ctx.lineWidth=2.4;ctx.stroke();
-   px(ctx,bx-bw/2,by-bh,bw,bh,"#ffd60a");
-   ctx.strokeStyle="#000";ctx.lineWidth=2.4;ctx.strokeRect(bx-bw/2,by-bh,bw,bh);
-   ctx.fillStyle="#111";ctx.fillText(label,bx,by-8);
+   ctx.strokeStyle="#d2ab68";ctx.lineWidth=1.4;ctx.stroke();
+   px(ctx,bx-bw/2,by-bh,bw,bh,"#1b1613");
+   ctx.strokeStyle="#d2ab68";ctx.lineWidth=1.4;ctx.strokeRect(bx-bw/2,by-bh,bw,bh);
+   ctx.fillStyle="#f6e3b4";ctx.fillText(label,bx,by-8);
    window._bubble={x:bx-bw/2,y:by-bh,w:bw,h:bh+12,tx:tx,ty:ty};
    }else window._bubble=null;
  }else window._bubble=null;
@@ -20774,8 +20793,8 @@ function render(){
  drawBoltFx();
  if(player.hurtT>0.12){ctx.fillStyle="rgba(255,30,60,"+(player.hurtT*0.4)+")";ctx.fillRect(0,0,VW,VH);}
  if(elevatorRide)drawElevatorCabin();
- if(inInterior&&!inStation&&render.mr!==inInterior){render.mr=inInterior; /* 실내에서는 들어온 건물 자리로 지도를 한 번만 그린다 (빈 상자 방지) */
-   const px=player.x,py=player.y;player.x=interiorReturn.x;player.y=interiorReturn.y;drawMinimap();player.x=px;player.y=py;}else if(!inInterior)render.mr=null;
+ if(inInterior&&!inStation&&render.mr!==inInterior){render.mr=inInterior;pixTrim(); /* 실내에서는 들어온 건물 자리로 지도를 한 번만 그린다 (빈 상자 방지) */
+   const px=player.x,py=player.y;player.x=interiorReturn.x;player.y=interiorReturn.y;drawMinimap();player.x=px;player.y=py;}else if(!inInterior&&render.mr){render.mr=null;pixTrim();}
  if(!inStation&&!inInterior&&(render.n=(render.n||0)+1)%6===0){drawMinimap();
    if($("mapOverlay").style.display==="flex")drawMinimap($("bigmap"));}
 }
@@ -21199,7 +21218,7 @@ function clickBlocked(x,y){
  if(inStation)collideStation(e,15);else if(inInterior)collideInterior(e,15);
  else{collide(e,15);
    for(const c of cars){if(c.dead||c===player.inCar||Math.abs(c.speed)>70)continue;
-     if(Math.hypot(x-c.x,y-c.y)<(c.kind==="bus"?58:c.kind==="super"?52:46))return true;}}
+     if(player.inCar?Math.hypot(x-c.x,y-c.y)<(c.kind==="bus"?58:c.kind==="super"?52:46):carPush(c,{x,y},9))return true;}}
  return Math.hypot(e.x-x,e.y-y)>1.5;}
 function clickClear(ax,ay,bx,by){ /* 두 점 사이를 곧장 걸어갈 수 있나 */
  const n=Math.ceil(Math.hypot(bx-ax,by-ay)/(roomMap()&&!zooOn()?6:12));
@@ -21244,6 +21263,46 @@ function setClickGo(first){
  const end=clickGo.path[clickGo.path.length-1];if(end){clickGo.x=end.x;clickGo.y=end.y;}
  if(!clickGo.path.length)clickGo=null;}
 /* 이번 프레임에 갈 방향. 갈 곳이 없으면 null */
+/* ===== 나가기 버튼: 나가는 문까지 저절로 걸어가 밖으로 나간다 =====
+   위층이면 엘리베이터로 1층까지, 안쪽 전시관이면 입구가 있는 방까지 차례로 간다 */
+let outNav=null,outMark=null,outMarkT=-9;
+function outPlan(){ /* 지금 자리에서 다음에 갈 곳: {x,y,r,fn,n} */
+ if(inStation)return{x:150,y:300,r:60,n:"지상으로",fn:exitStation};
+ const d=inInterior;if(!d||player.jailed||player.prison)return null;
+ if(d.roof)return{x:ROOMS.roof.door.x,y:ROOMS.roof.door.y,r:70,n:"아래로",fn:()=>goRoof(false)};
+ const R=roomMap(),D=interiorDoor(),f=d.floor||1;
+ if(d.golden&&d.hall)return{x:D.x,y:D.y+18,r:62,n:"대기실",fn:()=>goHall(false)};
+ if(f>1&&d.kind!=="zoo"&&(d.golden||d.kind!=="home")){const L=R&&R.lift?R.lift:d.golden?{x:238,y:495}:{x:896,y:392};return{x:L.x,y:L.y+(R?4:0),r:46,n:"1층으로",fn:()=>startElevator(1,"elev")};}
+ if(R&&R.q&&R.q.go&&!R.q.out&&(d.ph||1)!==1){ /* 입구가 있는 전시관까지 가장 짧은 길 */
+  const base=R.shop.replace(/\d$/,""),q=[[d.ph,0]],seen=new Set([d.ph]);
+  for(let i=0;i<q.length;i++){const[h,first]=q[i],S=SHOP_R[base+h];if(!S)continue;if(h===1||S.out){const g=R.q.go.find(g=>g[2]===first);return{x:g[0]*R.k,y:g[1]*R.k,r:46,n:"입구 쪽",fn:()=>goShowHall(first)};}
+   for(const g of S.go||[])if(!seen.has(g[2])){seen.add(g[2]);q.push([g[2],first||g[2]]);}}}
+ return{x:D.x,y:D.y,r:R?48:90,n:"나가기",fn:()=>{if(d.kind==="home"&&/ringing|waiting|forcing/.test(homeDoor.phase)){toast("🚔 <b>문 앞에 경찰이 있다.</b> 그래도 나가려면 <b>열고 나가기</b>를 눌러라",4200);return;}exitInterior();}};}
+function outStop(msg){if(!outNav)return;outNav=null;clickGo=null;if(msg)toast(msg,2200);outBtn();}
+function outStart(){
+ if(outNav){outStop("🚪 나가기를 멈췄다");return;}
+ if(!inInterior&&!inStation||player.dead||ride||elevatorRide)return;
+ closePanel();if(zooRide())safOff();
+ outNav={key:"",t:0,all:0};toast("🚶 <b>나가는 문</b>으로 간다. 움직이면 멈춘다",2600);outBtn();}
+function outTick(dt){
+ outBtn();if(!outNav)return;
+ if(player.dead||ride||player.jailed||!inInterior&&!inStation){outStop();return;}
+ if(elevatorRide)return;
+ if(Math.hypot(joy.active?joy.x:0,joy.active?joy.y:0)>.35||["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].some(k=>keys[k])||clickHeld){outNav=null;outBtn();return;}
+ const o=outPlan();if(!o){outStop();return;}
+ const key=(inStation?"st":mapCode()+"/"+(inInterior.floor||1)+"/"+(inInterior.ph||1)+"/"+!!inInterior.hall),d=Math.hypot(o.x-player.x,o.y-player.y);
+ const go=()=>{clickGo=null;o.fn();if(inInterior||inStation){if(o.n==="나가기")outStop();else if(outNav)outNav.key="";}else{outNav=null;outBtn();}};
+ if(outNav.key!==key){outNav.key=key;outNav.t=0;if(d>=o.r){const path=clickPath(o.x,o.y);
+   clickGo=path.length?{x:o.x,y:o.y,path,t:0,stuck:0,tries:0,px:player.x,py:player.y,room:inInterior,st:inStation,car:null,mark:timeNow}:null;outNav.lim=d/50+8;}}
+ outNav.t+=dt;
+ if(d<o.r||outNav.t>.3&&(!clickGo&&!player.pose||outNav.t>outNav.lim))go();} /* 길이 막혀도 갇히지 않는다 */
+function outBtn(){const b=$("btnOut"),k=(mode==="play"&&(inInterior||inStation)&&!player.jailed&&!player.prison&&!elevatorRide?1:0)+(outNav?2:0);if(b._k===k)return;b._k=k;b.style.display=k&1?"block":"none";b.classList.toggle("on",!!outNav);b.textContent=outNav?"멈추기":"나가기";}
+function outSign(){ /* 나가는 곳 표시: 그림으로 된 방에서만 */
+ if(!inInterior||elevatorRide||!roomMap())return;if(timeNow-outMarkT>.3||timeNow<outMarkT){outMarkT=timeNow;outMark=outPlan();}
+ const o=outMark;if(!o)return;const b=Math.round(Math.sin(timeNow*4)*3),y=o.y-34+b;
+ ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const tw=ctx.measureText("🚪 "+o.n).width;
+ px(ctx,o.x-tw/2-8,y-20,tw+16,23,"rgba(15,60,34,.92)");px(ctx,o.x-tw/2-8,y-20,tw+16,2.5,"#6ee7a0");ctx.fillStyle="#fff";ctx.fillText("🚪 "+o.n,o.x,y-4);
+ for(let i=0;i<5;i++)px(ctx,o.x-(5-i)*1.6,y+5+i*2.2,(5-i)*3.2,2.4,"#6ee7a0");}
 function clickGoDir(dt){
  if(clickHeld&&!clickGo&&mode==="play")setClickGo(true);
  const g=clickGo;if(!g)return null;
@@ -22594,7 +22653,7 @@ function cancelElevator(){
 function finishElevator(){
  const r=elevatorRide,desc=r.desc,f=r.dest;
  elevatorRide=null;$("elevRide").style.display="none";document.body.classList.remove("riding");$("skillBar").style.visibility="";
- desc.floor=f;desc.hall=false;makeInteriorNPCs(desc.kind,desc);
+ desc.floor=f;desc.hall=false;pixTrim();makeInteriorNPCs(desc.kind,desc);
  if(roomMap(desc)){player.x=roomMap(desc).lift.x;player.y=roomMap(desc).lift.y+4;}
  else if(desc.golden){player.x=238;player.y=495;}
  else{player.x=r.mode==="stairs"?1406:896;player.y=r.mode==="stairs"?500:392;}
@@ -22854,6 +22913,22 @@ function interiorPoints(){
   {x:952,y:566,r:96,label:"E 음료 진열대 — 물건 고르기",fn:openShop}
  ];
 }
+/* 건물 안 사람과 이야기: 직원은 하는 일까지 바로 이어 준다 */
+const IN_SAY=[[/딜러/,["어서 오세요. 마음에 드는 차가 있으면 편하게 말씀하세요.","시승은 어렵지만 문은 열어 보셔도 됩니다.","이 차는 엔진 소리부터 다릅니다."]],[/경찰|수사관|서장|청장/,["무슨 일로 오셨습니까? 신고는 민원 창구에서 받습니다.","요즘 이상한 힘을 쓰는 사람이 있다는 제보가 많습니다.","밤길 조심하십시오."]],
+ [/군인|부대|특수/,["충성! 용무를 말씀해 주십시오.","이곳은 훈련 중입니다. 천천히 둘러보십시오.","식당 밥이 오늘은 괜찮습니다."]],[/소방/,["불은 작을 때 잡아야 합니다. 119 잊지 마세요.","언제든 1분 안에 출동합니다."]],[/경비/,["안녕하십니까. 수상한 사람을 보면 알려 주세요.","뛰어다니지만 않으시면 됩니다."]],
+ [/신부|수녀/,["평안하세요. 언제든 쉬었다 가세요.","마음이 무거울 땐 촛불을 하나 켜 보세요."]],[/의사|간호|약사/,["어디가 불편하세요?","무리하지 말고 물을 많이 드세요."]],[/가수|피아노|드럼/,["오늘 무대 잘 봐 주세요!","다음 곡이 진짜예요."]],[/해설|궁궐/,["이 자리는 임금님이 신하를 만나던 곳이에요.","천천히 보시면 숨은 용무늬가 보여요."]],
+ [/역무/,["기차는 안쪽 승강장에서 탑니다.","놓고 내린 물건은 없으신지 확인하세요."]],[/주방|요리|빵집|카페|직원|점원|상인|매니저|안내|승무원|사장/,["어서 오세요. 필요한 게 있으면 말씀하세요.","오늘 손님이 많네요. 천천히 보세요.","찾으시는 게 있으면 도와드릴게요."]],[/./,["안녕하세요. 여기 자주 오세요?","오늘 날씨가 참 좋네요.","여긴 처음인데 구경할 게 많네요.","요즘 밤에는 악마가 나온다던데, 조심하세요."]]];
+const inSay=n=>pick(IN_SAY.find(q=>q[0].test(n.role||"손님"))[1]);
+function inTalkTo(){ /* 옆에 있는 사람. 직원은 계산대 너머에서도 된다 */
+ if(wanted>0||interiorAlertT>0||!inInterior||inInterior.kind==="home"||inInterior.kind==="zoo"||inInterior.kind==="bank"&&heist)return null;let b=null,bd=1e9;
+ for(const n of interiorNPCs){if(n.dead||n.beast||n.entryDelay>0||n.panic>0||n.stunT>0||n.charmedT>0||isThrall(n)||n.rival||n.pursuit||n.aiState&&n.aiState!=="calm")continue;const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<(n.clerk||/가수|연주자|딜러/.test(n.role||"")?215:n.role?95:66)&&d<bd){bd=d;b=n;}}return b;}
+function inTalk(n){
+ const nm=n.role||"손님",sv=interiorPoints().filter(p=>Math.hypot(p.x-n.x,p.y-n.y)<230&&(n.clerk||/안내|경찰|직원|소방|신부|딜러/.test(nm))&&!/나가기|엘리베이터|앉기|숨기|계단|가기$|자판기|눕기|자기/.test(p.label)).sort((a,b)=>Math.hypot(a.x-n.x,a.y-n.y)-Math.hypot(b.x-n.x,b.y-n.y)).slice(0,2);
+ if(!n.sit){n.face=Math.atan2(player.y-n.y,player.x-n.x);n.wait=Math.max(n.wait||0,4);n.vx=n.vy=0;}player.face=Math.atan2(n.y-player.y,n.x-player.x);player._dir=dirFromFace(player.face);
+ const show=line=>{openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>💬 '+nm+'</h2><div class="sk">“'+line+'”</div>'+sv.map((p,i)=>'<button class="dBtn gold" data-is="'+i+'">'+p.label.replace(/^E /,"")+'</button>').join("")+'<button class="dBtn" id="inMore">💬 더 이야기하기</button><button class="dBtn" id="inOut">🚪 나가는 길 묻기</button>');
+  $("uiClose").onclick=closePanel;$("inMore").onclick=()=>{let l=line;for(let i=0;i<8&&l===line;i++)l=inSay(n);show(l);};$("inOut").onclick=()=>{closePanel();if(!outNav)outStart();};
+  $("uiCard").querySelectorAll("[data-is]").forEach(b=>b.onclick=()=>{closePanel();sv[+b.dataset.is].fn();});};
+ show(inSay(n));beep(587,.1,"triangle",.04);}
 function interiorInteract(){
  {const n=wanted<=0&&interiorNPCs.find(n=>(GANG[n.npcId]||n.npcId==="hg-sera")&&!isThrall(n)&&!n.dead&&Math.hypot(n.x-player.x,n.y+20-player.y)<86);
   if(n)return{label:"E 💬 "+showName(n)+"에게 말 걸기",x:n.x,y:n.y,fn:()=>openGangPanel(n)};}
@@ -22917,6 +22992,7 @@ function interiorInteract(){
  let best=null,bd=1e9;
  pts.forEach(pt=>{const d=Math.hypot(pt.x-player.x,pt.y-player.y);
    const w=pt.pr?d*.3:d;if(d<pt.r&&w<bd){bd=w;best=pt;}}); /* 사람·동물·물건이 자리보다 먼저 */
+ {const n=best?null:inTalkTo();if(n){return{label:"E 💬 "+(n.role||"손님")+"에게 말 걸기",x:n.x,y:n.y,fn:()=>inTalk(n)};}}
  if(best)return{label:best.label,x:best.x,y:best.y,fn:best.fn};
  if(inInterior.roof)return{label:"E 🪜 집 안으로 내려가기",quiet:true,x:player.x,y:player.y,fn:()=>goRoof(false)}; /* 옥상 어디서든 */
  if(player.y>644&&!roomMap()){
@@ -24423,9 +24499,9 @@ function shopRoomKey(d){ /* 1층만 새 그림. 이름과 종류로 고른다 */
   else if(k==="lobby")r=/호텔/.test(n)?"hotel":/극장|세종문화회관/.test(n)?"theater":/청사|시청|프레스|테크노|법조|오피스|무역|빌딩|우체국|학원가/.test(n)?"office":null;}
  return d._sr=r&&"shop-"+r;}
 /* 브랜드 매장: 그림 여러 장을 문으로 이은 전시관 (ph 1~) */
-function goHall(n){
+function goShowHall(n){
  if(!inInterior)return;const from=inInterior.ph||1;player.pose=null;player.vx=player.vy=0;inInterior.ph=n;makeInteriorNPCs(inInterior.kind,inInterior);
- for(const k in PIX_CACHE)if(/shop-(dl-|porsche)/.test(k)&&!k.includes(shopRoomKey(inInterior)+"-"))delete PIX_CACHE[k]; /* 지나온 방 그림은 비워 메모리를 아낀다 */
+ pixTrim();
  const R=roomMap(),g=R.q.go.find(g=>g[2]===from)||R.q.door;player.x=g[0]*R.k;player.y=g[1]*R.k;collideInterior(player,15);
  followers.forEach((fo,i)=>{fo.x=player.x+(i%2?-1:1)*44;fo.y=player.y+14;});cam.x=player.x;cam.y=player.y;
  beep(587,.1,"triangle",.04);{const q=dealerOf(inInterior);toast("🏎 <b>"+q.brand+" "+q.halls[n]+"</b>",2200);};saveGame(false);updateHUD();}
@@ -24489,7 +24565,7 @@ function shopPoints(R){
  const q=R.q,K=SHOP_K,id=R.shop,d=inInterior,A=[],P=(x,y,r,label,fn)=>A.push({x:x*K,y:y*K,r,label:"E "+label,fn}),br=d.brand||null;
  const cl=()=>openClothingShop("shop",null,br),sit=(s,fn)=>()=>{sitPose(s[0]*K,s[1]*K,s[2],s[3]*K,s[4]*K,"의자에 앉았다");if(player.pose){player.pose.front=s[6]||null;player.mp=Math.min(player.maxmp,player.mp+6);}if(fn)fn();updateHUD();};
  if(q.act)q.act.forEach(a=>P(a[0],a[1],a[2],a[3],()=>landAct(a[4],d)));
- else if(q.show){const D=dealerOf(d);P(...q.o,64,"🏎 "+D.brand+" 사기 · 내 차 부르기",()=>openCarShop());q.show.forEach(s=>{if(!s[2]){P(s[0],s[1],62,"🏎 전시차 구경 · "+D.brand+" 차 보기",()=>openCarShop());return;}const m=SUPER_MODELS.findIndex(c=>c.name===s[2]);P(s[0],s[1],62,"🏎 "+s[2]+" 보기 · "+wonKo(garagePrice(m)),()=>openCarShop(m));});q.go.forEach(g=>P(g[0],g[1],50,"🚪 "+D.halls[g[2]]+(/[룸관]$/.test(D.halls[g[2]])?"으":"")+"로 가기",()=>goHall(g[2])));}
+ else if(q.show){const D=dealerOf(d);P(...q.o,64,"🏎 "+D.brand+" 사기 · 내 차 부르기",()=>openCarShop());q.show.forEach(s=>{if(!s[2]){P(s[0],s[1],62,"🏎 전시차 구경 · "+D.brand+" 차 보기",()=>openCarShop());return;}const m=SUPER_MODELS.findIndex(c=>c.name===s[2]);P(s[0],s[1],62,"🏎 "+s[2]+" 보기 · "+wonKo(garagePrice(m)),()=>openCarShop(m));});q.go.forEach(g=>P(g[0],g[1],50,"🚪 "+D.halls[g[2]]+(/[룸관]$/.test(D.halls[g[2]])?"으":"")+"로 가기",()=>goShowHall(g[2])));}
  else if(q.fs)P(...q.o,64,"🍽 주문하기 — 메뉴 고르기",openShop);
  else if(q.cl)P(...q.o,66,"👕 옷 고르기",cl);
  else if(id==="hosp")P(...q.o,72,"🏥 병원 안내데스크 — 치료·병원 보조 알바",()=>openJobDetail("hospital"));
@@ -25391,10 +25467,16 @@ const PIX_CACHE={};
 function pixelRoom(src){ /* 1픽셀 = BLOCK 인 방 그림 */
  let o=PIX_CACHE[src];
  if(!o){o=PIX_CACHE[src]={im:new Image(),cv:null};
-   o.im.onload=()=>{const c=document.createElement("canvas");const s=o.im.naturalWidth>700?1:SPRITE_RES;c.width=o.im.naturalWidth*s;c.height=o.im.naturalHeight*s; /* 큰 그림은 키우지 않고 그대로 (메모리 절약) */
+   o.im.onload=async()=>{if(!o.im)return;const big=o.im.naturalWidth>700;
+     if(big&&typeof createImageBitmap==="function"){let b=null;try{b=await createImageBitmap(o.im);}catch(e){}if(PIX_CACHE[src]!==o){if(b)b.close();return;}if(b){o.cv=b;o.im=null;return;}} /* 큰 그림은 화면 밖에서 풀어 멈칫하지 않는다 */
+     const c=document.createElement("canvas");const s=o.im.naturalWidth>700?1:SPRITE_RES;c.width=o.im.naturalWidth*s;c.height=o.im.naturalHeight*s; /* 큰 그림은 키우지 않고 그대로 (메모리 절약) */
      const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(o.im,0,0,c.width,c.height);o.cv=c;};
    o.im.src=src;}
  return o.cv;}
+function pixTrim(){ /* 지나온 방 그림은 비워 메모리를 아낀다 */
+ const d=inInterior,R=d&&roomMap(),keep=d?[R&&R.img,R&&R.night,liftImg(d),"../castle/assets/pent-plant-v1.png"]:[];
+ if(R&&(R===ROOMS.pent||R===ROOMS.roof))keep.push(ROOMS.pent.img,ROOMS.roof.img);
+ for(const k in PIX_CACHE)if(!keep.includes(k)&&!(typeof COURT!=="undefined"&&COURT.src===k)&&/shop-|home-|cinema|cafe|bank|penthouse|roof-/.test(k)){const c=PIX_CACHE[k].cv;delete PIX_CACHE[k];if(c&&c.close)c.close();}}
 function drawPixelRoom(src,x,y,w,h){ /* 보이는 부분만 그린다 */
  const c=pixelRoom(src);if(!c)return;
  const s=c.width/w,m=4,x0=clamp(cam.x-VW/ZOOM/2-m-x,0,w),y0=clamp(cam.y-VH/ZOOM/2-m-y,0,h),
@@ -27956,6 +28038,7 @@ $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");
 $("btnPet").onclick=()=>{openPetPanel("mine");$("topBtns").classList.remove("open");};
 $("btnAngel").onclick=()=>{$("topBtns").classList.remove("open");summonAngel();};
 $("btnGm").onclick=e=>{const q=e.target.closest("button");if(!q)return;e.stopPropagation();q.blur();if(q.dataset.cl)crewCall();else if(q.dataset.gm===undefined){gmOn=true;gmBtn();}else gmSet(+q.dataset.gm);};addEventListener("pointerdown",e=>{if(gmOn&&!$("btnGm").contains(e.target)){gmOn=false;gmBtn();}},true);
+$("btnOut").onclick=e=>{e.stopPropagation();e.currentTarget.blur();outStart();};
 $("btnMate").onclick=e=>{setMate(!mateHide);e.currentTarget.blur();};
 $("btnSummon").onclick=()=>{summonDemon(true,true);$("topBtns").classList.remove("open");};
 $("btnExitCar").onclick=()=>exitCar();$("btnFix").onclick=()=>carFixStart();
@@ -28013,7 +28096,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p188";
+const BUILD="20261230-p189";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
