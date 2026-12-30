@@ -12048,20 +12048,22 @@ function twinTalk(e){const L=[e,e._tn].find(o=>o&&!o.dead&&o.loot>0),m=[e,e._tn]
  storyDlg({...D,lines:[pick(e._ti?["왜, 할 말 있어?","우리 쌍둥이 처음 봐?"]:["…뭘 봐.","불 있어? 없으면 가."])],btns:[
   L?{t:"💰 “시민에게 뺏은 돈, 돌려줘”",fn:()=>{closePanel();if(q){[e,e._tn].forEach(o=>{if(o)o.loot=0;});addKarma("good","loot");player.money+=Math.round(m*.3);sCoin();updateHUD();toast("🙏 순순히 돈을 내놓았다. 시민들에게 돌려주고 사례금 <b>+"+wonKo(Math.round(m*.3))+"</b>을 받았다",4200);}else{e._playerHitT=timeNow;twinRage(e);}}}:null,
   {t:"그냥 지나간다",fn:closePanel}].filter(Boolean)});}
-/* 공격 모션: 민국은 어깨로 들이받고, 민정은 허리의 체인을 휘두른다. 번갈아 좌우로 */
-function twinDraw(e,x,y,fn){if(e.attackT>(e._aL||0)+.02){e._aS=timeNow;e._aN=(e._aN||0)+1;}e._aL=e.attackT;const q=timeNow-(e._aS===undefined?-9:e._aS),T=e._ti?.46:.36;if(!(q>=0&&q<T)){fn();return;}
- const c=Math.cos(e.face),s=Math.sin(e.face),f=c<-.05?-1:c>.05?1:e._aN%2?1:-1,w=e._ti?.1:.07,h=w+(e._ti?.2:.13),k=q<w?-q/w*.45:q<h?1-Math.pow(1-(q-w)/(h-w),3):1-(q-h)/(T-h); /* 당기고, 지르고, 거둔다 */
- const M=e._ti?1:2,lx=c*13*M*k,ly=s*8*M*k,lean=f*(Math.abs(c)>.3?e._ti?.17:.27:.07)*k,back=s<-.5;
- const fx=()=>{const X=x+lx,Y=y+ly,on=q>=w;if(!on)return;
-  if(!e._ti){ /* 들이받는 순간의 충격 */ const hx=X+c*27,hy=Y-42+s*20,p=clamp((q-w)/(T-w),0,1);if(p>.85)return;ctx.globalAlpha=1-p*.9;
-   for(let i=0;i<9;i++){const a=e.face-1.4+i*.35,R=8+p*30,z=i%2?4:7;px(ctx,snapB(hx+Math.cos(a)*R)-2,snapB(hy+Math.sin(a)*R*.85)-2,z,z,i%2?"#ffe9a8":"#ffffff");px(ctx,snapB(hx+Math.cos(a)*R*.6)-1,snapB(hy+Math.sin(a)*R*.5)-1,3,3,"#c9a2ff");}
-   for(let i=0;i<4;i++)px(ctx,snapB(X-c*(20+i*5+p*14))-3,snapB(Y-4-i*3+p*4),6,4,"#b9b2a6");ctx.globalAlpha=1;}
-  else{ /* 체인 */ const p=clamp((q-w)/(h-w+.05),0,1),dir=e._aN%2?1:-1,A=e.face+dir*(1.35-2.7*p),R=54,sx=X+f*9,sy=Y-38,al=q>h+.05?Math.max(0,1-(q-h-.05)/(T-h-.05)):1;
-   for(let j=1;j<6;j++){const b=A+dir*j*.17;if(p*2.7<j*.17)break;ctx.globalAlpha=al*(.42-j*.07);for(let r=24;r<=R;r+=6)px(ctx,snapB(sx+Math.cos(b)*r)-2,snapB(sy+Math.sin(b)*r*.8)-2,5,5,j%2?"#e9dcff":"#b48cff");}
-   ctx.globalAlpha=al;for(let r=6,i=0;r<=R;r+=5,i++){const b=A+dir*Math.pow(1-r/R,1.4)*-.35,ax=snapB(sx+Math.cos(b)*r),ay=snapB(sy+Math.sin(b)*r*.8);px(ctx,ax-3,ay-3,6,6,"#16131a");px(ctx,ax-2,ay-2,4,4,i%2?"#aeb4c2":"#eef1f7");}
-   const tx=snapB(sx+Math.cos(A)*(R+7)),ty=snapB(sy+Math.sin(A)*(R+7)*.8);px(ctx,tx-3,ty-8,6,16,"#16131a");px(ctx,tx-7,ty-5,14,6,"#16131a");px(ctx,tx-1,ty-6,3,12,"#f4f6fb");px(ctx,tx-5,ty-3,11,3,"#f4f6fb");ctx.globalAlpha=1;}};
- if(!e._ti&&q>=w&&q<h+.08)for(let i=2;i>0;i--){ctx.save();ctx.globalAlpha=.16*(3-i);ctx.translate(x+lx-c*i*11,y+ly-s*i*8);ctx.rotate(lean*.8);ctx.translate(-x,-y);fn();ctx.restore();}
- if(back)fx();ctx.save();ctx.translate(x+lx,y+ly);ctx.rotate(lean);ctx.translate(-x,-y);fn();ctx.restore();if(!back)fx();}
+/* 공격 모션: 민국은 어깨로 들이받고, 민정은 허리의 체인을 휘두른다. 웅크렸다가 튀어 나가고, 천천히 돌아온다 */
+const twS=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+function twinDraw(e,x,y,fn){if(e.attackT>(e._aL||0)+.02){e._aS=timeNow;e._aN=(e._aN||0)+1;e._aF=e.face;}e._aL=e.attackT;const q=timeNow-(e._aS===undefined?-9:e._aS),T=e._ti?.62:.56;if(!(q>=0&&q<T)){fn();return;}
+ const F=e._aF===undefined?e.face:e._aF,c=Math.cos(F),s=Math.sin(F),f=c<-.05?-1:c>.05?1:e._aN%2?1:-1,w=.1,h=e._ti?.32:.21,side=Math.abs(c)>.3; /* 도중에 고개가 돌아가지 않게 방향을 붙잡아 둔다 */
+ const k=q<w?-.38*twS(q/w):q<h?-.38+1.38*twS((q-w)/(h-w)):1-twS((q-h)/(T-h)),M=e._ti?11:25,lx=c*M*k,ly=s*M*.6*k,lean=f*(side?e._ti?.15:.22:.05)*k,sq=1-(k<0?-k*.13:-k*.025),back=s<-.5;
+ const body=(X,Y,L,Q)=>{ctx.save();ctx.translate(X,Y);ctx.rotate(L);ctx.scale(2-Q,Q);ctx.translate(-x,-y);fn();ctx.restore();};
+ const fx=()=>{const X=x+lx,Y=y+ly;if(!e._ti){ /* 부딪히는 순간 */ const p=(q-h+.05)/.2;if(p<=0||p>=1)return;const hx=X+c*24,hy=Y-42+s*18,o=1-Math.pow(1-p,2);ctx.globalAlpha=(1-p)*.85;
+   for(let i=0;i<7;i++){const a=F-1.05+i*.35,R=7+o*20,z=i%2?3:5;px(ctx,snapB(hx+Math.cos(a)*R)-2,snapB(hy+Math.sin(a)*R*.85)-2,z,z,i%2?"#ffe9a8":"#ffffff");}
+   for(let i=0;i<4;i++)px(ctx,snapB(X-c*(16+i*6+o*10))-3,snapB(Y-3-i*2-o*4),5,4,"#b9b2a6");ctx.globalAlpha=1;return;}
+  const p=twS((q-w*.6)/(h-w*.6+.04)),dir=e._aN%2?1:-1,A=F+dir*(1.5-2.9*p),ext=q<w?twS(q/w):q>h+.04?1-twS((q-h-.04)/(T-h-.12)):1,R=12+42*ext,sx=X+f*9,sy=Y-37;if(ext<=.02)return; /* 체인: 풀려 나왔다가 감겨 들어간다 */
+  const sp=Math.sin(Math.PI*clamp((q-w*.6)/(h-w*.6+.1),0,1));for(let j=1;j<9;j++){const b=A+dir*j*.11;ctx.globalAlpha=sp*(.3-j*.034);if(ctx.globalAlpha<.02||j*.11>2.9*p)break;for(let r=R*.5;r<=R;r+=5)px(ctx,snapB(sx+Math.cos(b)*r)-2,snapB(sy+Math.sin(b)*r*.8)-2,5,5,"#cdb4ff");}
+  ctx.globalAlpha=Math.min(1,ext*2.2);const at=r=>{const b=A+dir*(1-r/R)*-.1+dir*sp*.5*Math.pow(r/R,2)-dir*(1-sp)*.25*Math.sin(r/R*3);return[sx+Math.cos(b)*r,sy+Math.sin(b)*r*.8+(1-sp)*7*Math.sin(r/R*Math.PI)];}; /* 끝이 뒤따라오며 휜다 */
+  for(let r=4,i=0;r<=R;r+=4,i++){const[a,b]=at(r);px(ctx,snapB(a)-2,snapB(b)-2,5,5,"#16131a");}for(let r=4,i=0;r<=R;r+=4,i++){const[a,b]=at(r);px(ctx,snapB(a)-1,snapB(b)-1,3,3,i%2?"#9aa1b0":"#eef1f7");}
+  const[a,b]=at(R+5),tx=snapB(a),ty=snapB(b);px(ctx,tx-2,ty-6,5,13,"#16131a");px(ctx,tx-5,ty-4,11,5,"#16131a");px(ctx,tx-1,ty-5,3,11,"#f4f6fb");px(ctx,tx-4,ty-3,9,3,"#f4f6fb");ctx.globalAlpha=1;};
+ if(!e._ti&&q>w&&q<h+.06)for(let i=2;i>0;i--){const z=twS((q-w)/(h-w))*(1-twS((q-h)/.06));ctx.save();ctx.globalAlpha=.13*(3-i)*z;body(x+lx-c*i*9,y+ly-s*i*6,lean*.85,sq);ctx.restore();}
+ if(back)fx();body(x+lx,y+ly,lean,sq);if(!back)fx();}
 let guardT=1;
 const guardOut=id=>enemies.find(e=>e.sub==="guard"&&!e.dead&&e.npcId===id);
 const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._tw&&!e._tf&&!isIc(e)&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
