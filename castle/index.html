@@ -1968,7 +1968,12 @@ const dealerOf=d=>d&&DEALER_OF[d.name]||null;
 DEALER_GONE.add("b|120|1140");
 const DEALER_MORE={BMW:["롤스로이스"],재규어:["랜드로버"],르노:["닛산"],쉐보레:["대우"],현대:["KG","기타"]},dealerBrands=q=>[q.brand,...(DEALER_MORE[q.brand]||[])];
 /* 매장이 있던 자리는 작은 쉼터 */
-const REST={x:130,y:1130,w:360,h:260};
+/* 하는 일이 없던 상가와 작은 가게도 없앤다. 빈자리(LOTS)는 나무와 잔디로 채우고, 산 사람은 bizLoad에서 돈을 돌려받는다 */
+const LOTS=[{x:130,y:1130,w:360,h:260}],SHOP_GONE=/^(위례 상가|광주 상가|과천 상가|반포 한강상가|서울역 상가|조명 상가|공구 상가|타일 상가|전자 상가|원단 상가|남대문 수입상가|남대문 그릇상가|전통 공예품|부채 가게|귀금속 상가|종로 악기점|명동 기념품|명동 환전소|K-POP 스토어|명동 화장품|의류 도매|동대문 악세서리|을지로 인쇄|연극 포스터|하남 쇼핑몰|천호 로데오)$/;
+for(let i=BUILDINGS.length;i--;){const b=BUILDINGS[i];if(b.art||b.zoo||!SHOP_GONE.test(b.name))continue;BUILDINGS.splice(i,1);DEALER_GONE.add("b|"+Math.round(b.x)+"|"+Math.round(b.y));
+ if(!BUILDINGS.some(o=>o.x<b.x+b.w&&o.x+o.w>b.x&&o.y<b.y+b.h&&o.y+o.h>b.y))LOTS.push({x:b.x,y:b.y,w:b.w,h:b.h});}
+const LOT_G=new Map();for(const l of LOTS)for(let i=Math.floor(l.x/400);i<=(l.x+l.w)/400;i++)for(let j=Math.floor(l.y/400);j<=(l.y+l.h)/400;j++){const k=i*1000+j;LOT_G.has(k)?LOT_G.get(k).push(l):LOT_G.set(k,[l]);}
+const inLot=(x,y)=>{const L=LOT_G.get(Math.floor(x/400)*1000+Math.floor(y/400));return !!L&&L.some(l=>x>l.x&&x<l.x+l.w&&y>l.y&&y<l.y+l.h);};
 /* 한강 충돌: 다리 구간만 비워둔다 (기존 다리 + 확장 대로·고속도로 다리) */
 function hanRiverSolids(){
  const spans=[[1180,1420],[4406,4566],[6730,6880],[7856,8144],
@@ -4006,7 +4011,7 @@ function isGrassAt(x,y){
  if(z==="mountain"||z==="field")return true;
  return (x>960&&x<1640&&y>540&&y<1520)||(x>960&&x<1640&&y>2420&&y<3040)
   ||(x>3620&&x<4100&&y>1240&&y<1700)||(x>2300&&x<4400&&y>4750&&y<5720)
-  ||x>REST.x&&x<REST.x+REST.w&&y>REST.y&&y<REST.y+REST.h
+  ||inLot(x,y)
   ||EXP_PARKS.some(p=>x>p.x0&&x<p.x1&&y>p.y0&&y<p.y1)
   ||(y>5560&&y<5780)||(y>6190&&y<6300)||(x>5560&&x<5840&&y<1720)||(x>2400&&x<300&&x<CORE_W);}
 function isRoadAt(x,y){return onRoad(x,y,0); /* ROADS에 도심+확장 대로·고속도로가 다 들어 있다 */}
@@ -7386,7 +7391,6 @@ function drawMap(){
  /* 점자블록 띠 (인도 가장자리) */
  [[652,380],[1948,380]].forEach(p=>{for(let y=380;y<1800;y+=26){px(ctx,p[0],y,20,20,"#d8b13c");
    for(let i=0;i<3;i++)for(let j=0;j<3;j++)px(ctx,p[0]+3+i*6.4,y+3+j*6.4,3.4,3.4,"#b8912a");}});
- lawnRect(REST.x,REST.y,REST.w,REST.h,TEX.grass,8,16,60); /* 옛 자동차 매장 자리 쉼터 */
  /* 광화문광장 잔디 */
  texFill(960,540,680,980,"pave");lawnRect(960,540,680,980,TEX.grass,10,16,60);
  if(!TEX.lawn)for(let gx=976;gx<1630;gx+=46)for(let gy=556;gy<1510;gy+=46){
@@ -7414,6 +7418,7 @@ function drawMap(){
  drawFountain(1300,884);
  drawDistricts(vx,vy,vw,vh);
  drawExpansion(vx,vy,vw,vh);
+ for(const l of LOTS)lawnRect(l.x,l.y,l.w,l.h,TEX.grass,8,16,60); /* 없앤 가게 자리의 쉼터 */
  drawLawnBits();
  /* 세종대로 차도 */
  const roadBot=5780, y0v=Math.max(0,vy), y1v=Math.min(roadBot,vy+vh);
@@ -9073,7 +9078,6 @@ EXP_VX_E.forEach((vx,i)=>{EXP_HY_E.forEach((hy,j)=>{if((i+j)%2===0)
 EXP_VX_S.forEach((vx,i)=>EXP_HY_S.forEach((hy,j)=>{if((i+j)%2===0)
   FACILITIES.push({type:"traffic",x:vx-154,y:hy-150,w:16,h:16,arm:1,axis:"ns"},
                   {type:"traffic",x:vx+138,y:hy+134,w:16,h:16,arm:-1,axis:"ew"});}));
-FACILITIES.push({type:"bench",x:300,y:1290,w:76,h:30});
 /* 공원 벤치·쓰레기통 */
 EXP_PARKS.forEach(pk=>{const cx=(pk.x0+pk.x1)/2,cy=(pk.y0+pk.y1)/2;
  FACILITIES.push({type:"bench",x:cx-164,y:cy-78,w:76,h:30},
@@ -11897,6 +11901,7 @@ function cineTick(dt){
 const MY_GAME=false;
 const NOTICE={id:"1230i",title:"새 나무와 잔디밭",items:[
  ["🏎 광화문 자동차 매장이 없어졌다","차는 브랜드 매장에서 산다. 롤스로이스는 <b>BMW</b>, 랜드로버는 <b>재규어</b>, 닛산은 <b>르노</b>, 대우는 <b>쉐보레</b>, KG와 승용차·중고 승용차는 <b>현대</b> 매장에서 함께 판다. 이 매장을 가지고 있었다면 산 값을 돌려받는다."],
+ ["🌿 빈 상가를 정리했다","들어가도 할 일이 없던 상가와 작은 가게를 없애고 나무와 벤치가 있는 쉼터로 바꿨다. 그 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다. 향수와 선크림, 립밤은 <b>명동 백화점</b>에서 판다."],
  ["🌳 나무를 새로 심었다","은행나무, 벚나무, 소나무, 느티나무, 플라타너스 <b>열 종류</b>와 덤불을 심었다. 길마다 가로수가 다르고, 한강공원에는 벚나무가 많다. 공원과 산, 들판에는 <b>새 잔디</b>를 깔고 구불구불한 흙길과 꽃밭, 돌, 연못을 놓았다."],
  ["🍜 새 자판기와 쓰레기통","거리 곳곳에 <b>라면, 아이스크림, 간식</b> 자판기가 생겼다. <b>컵라면 10가지와 아이스크림 10가지</b> 중에서 골라 산다. 라면은 체력, 아이스크림은 기력이 많이 찬다. 공원과 지하철역에는 분리수거함도 생겼다."],
  ["💡 거리가 달라졌다","가로등 세 종류와 <b>전봇대</b> 두 종류를 새로 세웠다. 전봇대는 큰길을 따라 <b>전선</b>으로 이어지고, 밤이면 가로등 아래 길바닥이 환해진다."],
@@ -21622,7 +21627,7 @@ function catalogFor(desc){
    const base=desc.price||6000;
    const dish=/국밥/.test(name)?"국밥":/버거/.test(name)?"버거세트":/떡볶이|분식/.test(name)?"떡볶이":/카페|커피/.test(name)?"커피":/디저트|케이크/.test(name)?"케이크":"한상차림";
    return[[dish,base],...(dish==="커피"?[["오렌지주스",3500],["우유",2500]]:[["생수",1000]]),["음료",2000],["디저트",3500],["도시락",5500]];}
- if(/화장품/.test(name))return[["선크림",9000],["립밤",6000],["향수",24000]];
+ if(/화장품|백화점/.test(name))return[["향수",24000],["선크림",9000],["립밤",6000],["기념품",8000],["우산",7000],["초콜릿",1500]];
  if(/서점/.test(name))return[["소설책",14000],["만화책",9000]];
  if(/약국/.test(name))return[["상비약",5000],["한약",9000],["구급상자",25000],["비타민",8000]];
  if(/옷|패션|운동화|한복|아동복/.test(name))return[["티셔츠",19000],["운동화",59000]];
@@ -23488,6 +23493,8 @@ function drawTreeArt(t){const A=TREE_ART[t.k];if(!A){treeS(t);return;}
  const hide=player.y<t.y+8&&player.y>t.y-A[3]+10&&Math.abs(player.x-t.x)<A[0]*.46; /* 뒤에 서면 비쳐 보인다 */
  t.a=t.a===undefined?1:t.a+((hide?.38:1)-t.a)*.18;if(t.a<.985)ctx.globalAlpha=t.a;
  const ok=treeArt(t.k,t.x,t.y+6,t.f);ctx.globalAlpha=1;if(!ok)treeS(t);}
+/* 쉼터 벤치: 한 곳 걸러 하나. 차도나 건물에 걸치면 놓지 않는다 */
+LOTS.forEach((l,i)=>{const x=Math.round(l.x+l.w*.47),y=Math.round(l.y+l.h*.62);if(i%2===0&&!rectOnRoad(x,y,76,34)&&!rectInBuilding(x,y,76,34)&&!inParkingBay(x+38,y+15,40)){FACILITIES.push({type:"bench",x,y,w:76,h:30});FAC_SOLIDS.push({x,y:y+8,w:76,h:22});}});
 /* 연못: 물에는 못 들어가고, 연못과 흙길 위에 놓여 있던 것은 치운다 */
 for(const p of PONDS)FAC_SOLIDS.push({x:p.x-150,y:p.y-112,w:300,h:170},{x:p.x-20,y:p.y+58,w:150,h:46});
 for(let i=DECOR.length;i--;){const d=DECOR[i];if(nearPond(d.x,d.y,20)||d.type==="shrub"&&nearTrail(d.x,d.y,14))DECOR.splice(i,1);}
@@ -23532,7 +23539,7 @@ for(let i=LAMPS.length;i--;)if(nearPond(LAMPS[i].x,LAMPS[i].y,-6))LAMPS.splice(i
  LAMPS.length=0;LAMPS.push(...keep);
 })();
 /* 나무 심기: 길가에는 길마다 정해진 가로수, 공원·산·궁에는 어울리는 나무. 가게 문과 간판, 매장 앞은 가리지 않는다 */
-TREES.push({x:210,y:1215,r:22},{x:410,y:1250,r:22},{x:250,y:1360,r:22}); /* 쉼터 나무 */
+for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x:Math.round(l.x+l.w*(a+hash2(l.x,l.y+a)*.08-.04)),y:Math.round(l.y+l.h*(b+hash2(l.y,l.x+b)*.08-.04)),r:22}); /* 쉼터 나무 */
 (function placeTrees(){
  /* 칸마다 가까운 것만 적어 두고 찾는다 (전부 훑으면 게임이 늦게 열린다) */
  const cells=(L,m)=>{const g={};for(const q of L)for(let i=Math.floor((q.x-m)/300);i<=Math.floor((q.x+(q.w||0)+m)/300);i++)for(let j=Math.floor((q.y-m)/300);j<=Math.floor((q.y+(q.h||0)+m)/300);j++)(g[i+","+j]=g[i+","+j]||[]).push(q);return(x,y)=>g[Math.floor(x/300)+","+Math.floor(y/300)]||[];};
@@ -23556,7 +23563,7 @@ TREES.push({x:210,y:1215,r:22},{x:410,y:1250,r:22},{x:250,y:1360,r:22}); /* 쉼�
    const x=hz?r.x+d+e:s?r.x+r.w+27:r.x-27,y=hz?(s?r.y+r.h+31:r.y-24):r.y+d+e,z=expZoneAt(x,y);if(z!=="city"&&z!=="core"||isGrassAt(x,y))continue;
    if(plant(x,y,street(i,x,y),190))break;}});
  for(const t of old){const g=isGrassAt(t.x,t.y)||EXP_PARKS.some(p=>t.x>p.x0&&t.x<p.x1&&t.y>p.y0&&t.y<p.y1)||t.x>940&&t.x<1660&&t.y<3050||t.x<760&&t.y>3300&&t.y<4400;
-  if(g)plant(t.x,t.y,wild(t.x,t.y),expZoneAt(t.x,t.y)==="mountain"?120:150);}
+  if(g)plant(t.x,t.y,wild(t.x,t.y),inLot(t.x,t.y)?105:expZoneAt(t.x,t.y)==="mountain"?120:150);}
  for(let i=DECOR.length;i--;){const d=DECOR[i];if(crowd(d.x,d.y,d.type==="shrub"?58:44))DECOR.splice(i,1);}
  _staticSolids=null;
 })();
@@ -27883,7 +27890,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p183";
+const BUILD="20261230-p184";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
