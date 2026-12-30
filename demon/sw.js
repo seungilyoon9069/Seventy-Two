@@ -27,7 +27,7 @@ const CORE = [
   "assets/shop-porsche4-v2.webp",
   "assets/shop-porsche5-v2.webp",
   "assets/cars-work-v1.webp",
-  "assets/lucifer-dirs-v11.png","assets/courtroom.webp","assets/prison-v3.webp","assets/prison-gate.png","assets/penthouse-v5.webp","assets/pent-plant-v1.png","assets/cinema-lobby-v2.webp","assets/cinema-hall-v3.webp","assets/roof-night-v2.webp","assets/roof-day-v2.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe-v2.webp","assets/bank-v2.webp","assets/home-semi-v2.webp","assets/home-one-v2.webp","assets/home-two-v2.webp","assets/home-three-v2.webp","assets/home-jamsil-v2.webp","assets/home-jamsil-night-v2.webp","assets/courtroom-scale.png",
+  "assets/lucifer-dirs-v11.png","assets/courtroom.webp","assets/prison-v4.webp","assets/shop-cell-v2.webp","assets/penthouse-v5.webp","assets/pent-plant-v1.png","assets/cinema-lobby-v2.webp","assets/cinema-hall-v3.webp","assets/roof-night-v2.webp","assets/roof-day-v2.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe-v2.webp","assets/bank-v2.webp","assets/home-semi-v2.webp","assets/home-one-v2.webp","assets/home-two-v2.webp","assets/home-three-v2.webp","assets/home-jamsil-v2.webp","assets/home-jamsil-night-v2.webp","assets/courtroom-scale.png",
   "assets/lucifer-front-v9.png",
   "assets/fonts/fonts.css"
 ];
