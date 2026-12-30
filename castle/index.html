@@ -1624,7 +1624,6 @@ function angLerp(a,b,t){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-
 const BUILDINGS=[
  {x:120,y:420,w:380,h:300,name:"정부서울청사",c:"#8fa3b8",roof:"#6d8299",sign:"#223"},
  {x:120,y:800,w:380,h:260,name:"세종문화회관",c:"#c9b18c",roof:"#a68d63",sign:"#432"},
- {x:120,y:1140,w:380,h:240,name:"🏎 광화문 자동차 매장",c:"#5f7fae",roof:"#3d5478",sign:"#fff",carshop:true},
  {x:120,y:1460,w:380,h:300,name:"광화문 우체국",c:"#b8a48f",roof:"#937d63",sign:"#432"},
  {x:2100,y:420,w:380,h:300,name:"대한민국역사박물관",c:"#a8b39a",roof:"#7e8c6f",sign:"#232"},
  {x:2100,y:800,w:380,h:260,name:"교보문고 광화문점",c:"#9db3c7",roof:"#71869c",sign:"#123"},
@@ -1965,6 +1964,11 @@ for(const [k,brand,town,x,y,w,ab] of DEALERS){
  PARKING_BAYS.push([x+794,Math.round(b.y+b.h-150),76,124]); /* 산 차가 나오는 칸 */
  DEALER_OF[n]={k:"dl-"+k,brand,halls:["","1전시관","2전시관","3전시관"]};}
 const dealerOf=d=>d&&DEALER_OF[d.name]||null;
+/* 광화문 자동차 매장은 없앴다. 매장이 따로 없는 브랜드는 관계있는 매장에서 함께 판다. 매장을 가지고 있었다면 산 값을 돌려받는다 */
+DEALER_GONE.add("b|120|1140");
+const DEALER_MORE={BMW:["롤스로이스"],재규어:["랜드로버"],르노:["닛산"],쉐보레:["대우"],현대:["KG","기타"]},dealerBrands=q=>[q.brand,...(DEALER_MORE[q.brand]||[])];
+/* 매장이 있던 자리는 작은 쉼터 */
+const REST={x:130,y:1130,w:360,h:260};
 /* 한강 충돌: 다리 구간만 비워둔다 (기존 다리 + 확장 대로·고속도로 다리) */
 function hanRiverSolids(){
  const spans=[[1180,1420],[4406,4566],[6730,6880],[7856,8144],
@@ -2682,7 +2686,7 @@ const PARKED_SPOTS=[
    세운 차도 주차칸 안에 있어야 "인도 주차"로 보이지 않는다.
    (경찰차·슈퍼카 고정 자리 포함, 이미 칸이 있는 곳은 중복 생성 안 함) */
 [...PARKED_SPOTS.map(s=>[s[0],s[1]]),
- [714,1075],[714,1430], /* 자동차 매장 앞: 산 차가 나오는 자리 */
+ [714,1075],[714,1430], /* 세종대로 주차칸 */
  [1886,2150],[714,2520],[1886,980] /* 광화문경찰서·시청 경찰차, 광화문 슈퍼카 */
 ].forEach(([x,y])=>{
  if(!inParkingBay(x,y,0))PARKING_BAYS.push([x-38,y-62,76,124]);});
@@ -4002,6 +4006,7 @@ function isGrassAt(x,y){
  if(z==="mountain"||z==="field")return true;
  return (x>960&&x<1640&&y>540&&y<1520)||(x>960&&x<1640&&y>2420&&y<3040)
   ||(x>3620&&x<4100&&y>1240&&y<1700)||(x>2300&&x<4400&&y>4750&&y<5720)
+  ||x>REST.x&&x<REST.x+REST.w&&y>REST.y&&y<REST.y+REST.h
   ||EXP_PARKS.some(p=>x>p.x0&&x<p.x1&&y>p.y0&&y<p.y1)
   ||(y>5560&&y<5780)||(y>6190&&y<6300)||(x>5560&&x<5840&&y<1720)||(x>2400&&x<300&&x<CORE_W);}
 function isRoadAt(x,y){return onRoad(x,y,0); /* ROADS에 도심+확장 대로·고속도로가 다 들어 있다 */}
@@ -7381,6 +7386,7 @@ function drawMap(){
  /* 점자블록 띠 (인도 가장자리) */
  [[652,380],[1948,380]].forEach(p=>{for(let y=380;y<1800;y+=26){px(ctx,p[0],y,20,20,"#d8b13c");
    for(let i=0;i<3;i++)for(let j=0;j<3;j++)px(ctx,p[0]+3+i*6.4,y+3+j*6.4,3.4,3.4,"#b8912a");}});
+ lawnRect(REST.x,REST.y,REST.w,REST.h,TEX.grass,8,16,60); /* 옛 자동차 매장 자리 쉼터 */
  /* 광화문광장 잔디 */
  texFill(960,540,680,980,"pave");lawnRect(960,540,680,980,TEX.grass,10,16,60);
  if(!TEX.lawn)for(let gx=976;gx<1630;gx+=46)for(let gy=556;gy<1510;gy+=46){
@@ -8845,7 +8851,7 @@ function garageCar(m,x,y,angle,paint){
  c.gm=m;if(m===RUDOLPH)c.hp=c.maxhp=99999;
  c.owned=c.bought=true;if(paint)carPaint(c,paint);return c;}
 function garageSpot(){ /* 매장에서 가까운 빈 주차칸 */
- const po=dealerOf(inInterior),b=BUILDINGS.find(b=>po?b.name===inInterior.name:b.carshop),fx=po?b.x+b.w:714,fy=b.y+b.h/2;
+ const po=dealerOf(inInterior),b=po&&BUILDINGS.find(b=>b.name===inInterior.name),fx=b?b.x+b.w:714,fy=b?b.y+b.h/2:1260;
  const near=PARKING_BAYS.map(p=>({x:p[0]+p[2]/2,y:p[1]+p[3]/2,v:p[3]>p[2]})).filter(p=>p.v)
   .sort((a,b)=>Math.hypot(a.x-fx,a.y-fy)-Math.hypot(b.x-fx,b.y-fy));
  const on=p=>cars.filter(c=>Math.hypot(c.x-p.x,c.y-p.y)<105);
@@ -8901,7 +8907,6 @@ function openPaint(c,back){
   $("ptGo").onclick=()=>{if(v===was||player.money<fee||!cars.includes(c)||c.dead)return;player.money-=fee;carPaint(c,v);sCoin();closePanel();if(!inInterior&&!inStation&&inView(c.x,c.y,40))burst(c.x,c.y-20,v||"#ffffff",26,200);
    toast("🎨 <b>내 "+myCarName(c)+"</b>을(를) "+(v?"<b>"+PAINTS.find(q=>q[1]===v)[0]+"</b>(으)로 칠했다":"원래 색으로 되돌렸다")+" (-"+wonKo(fee)+")",4200);updateHUD();saveGame(true);};};
  draw();}
-let carTab=""; /* 고른 브랜드. 비어 있으면 브랜드 목록 */
 const CAR_HOME=["현대","기아","제네시스","KG","쉐보레","르노","대우","기타"]; /* 국산차 칸에 놓는 브랜드 */
 const carBrand=m=>{const b=m<0?"기타":SUPER_MODELS[m].name.split(" ")[0];return b==="레인지로버"?"랜드로버":b;};
 const CAR_BRANDS=(()=>{const o={"기타":[-2,-1]};SUPER_MODELS.forEach((m,i)=>{if(!m.gift)(o[carBrand(i)]=o[carBrand(i)]||[]).push(i);});for(const b in o)o[b].sort((x,y)=>garagePrice(x)-garagePrice(y));return o;})();
@@ -8942,9 +8947,9 @@ function codexCars(){const C=$("codex"),B=$("codexBody"),own=m=>garage.some(g=>g
  B.querySelectorAll("[data-carm]").forEach(drawCarPic);
  B.querySelectorAll("[data-dcar]").forEach(b=>b.onclick=()=>{dexCar=b.dataset.dcar;codexCars();C.scrollTop=0;});}
 function openCarShop(show){ /* 브랜드 매장 안에서는 그 브랜드만 판다. show: 먼저 보여 줄 차 */
- const won=wonKo,po=dealerOf(inInterior),tab=po?po.brand:carTab,at=inInterior&&interiorReturn||player;
- const where=c=>Math.round(Math.hypot(c.x-at.x,c.y-at.y)/10),way=c=>po?"매장에서":devilWay(c.x,c.y);
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+(po?inInterior.name:'🏎 자동차 매장')+'</h2>'+
+ const won=wonKo,po=dealerOf(inInterior),at=interiorReturn||player;if(!po)return;
+ const where=c=>Math.round(Math.hypot(c.x-at.x,c.y-at.y)/10),way=()=>"매장에서";
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>'+inInterior.name+'</h2>'+
   '<div class="sk">산 차는 <b>내 차</b>가 되어 매장 앞에 나온다. 훔친 차와 달리 신고당하지 않는다.<br>보유 <b style="color:#e2bd78">'+wonKo(player.money)+'</b><br>🔧 부서진 내 차는 보험으로 고친다: 터지면 50만 원, 찌그러지면 20만 원. 터진 차 옆에서도 바로 고칠 수 있다.<br>💸 내 차는 산 값의 <b>70%</b>에 팔 수 있다 (찌그러지면 55%, 터지면 10%).</div>'+
   (garage.length?'<div class="gradeTitle" style="color:#4ade80">내 차 ('+garage.length+')</div><div class="dgrid">'+garage.map((g,i)=>{
     const broke=g.car.dead||g.car.burning,fee=garageFee(g.car);
@@ -8952,13 +8957,11 @@ function openCarShop(show){ /* 브랜드 매장 안에서는 그 브랜드만 �
      '<button class="dBtn" style="font-size:12px;padding:8px 3px;text-align:center" data-bring="'+i+'" '+(player.money<fee?"disabled":"")+'>'+(fee?"🔧 고치기 "+won(fee):"🚗 매장 앞으로")+'</button>'+
      (g.m===RUDOLPH?"":'<button class="dBtn" data-pt="'+i+'" style="font-size:12px;padding:8px 3px;text-align:center"'+(broke?" disabled":"")+'>🎨 도색</button>')+
      (g.m===RUDOLPH?'<div class="sk">🎄 크리스마스 선물 · 이브와 크리스마스에만 탈 수 있다</div>':'<button class="dBtn" data-sellcar="'+i+'" style="border-color:#ff9f8a;font-size:12px;padding:8px 3px;text-align:center" '+(g.car===player.inCar?"disabled":"")+'>💸 팔기 '+won(garageSell(g))+'</button>'+(g.gift?'<div class="sk">🎁 선물 받은 차라 싸게 팔린다</div>':""))+'</div>';}).join("")+'</div>':"")+
-  '<div class="gradeTitle" id="carSale" style="color:#e2bd78;padding-right:48px">'+(tab?tab+" · "+CAR_BRANDS[tab].length+"대":"전체 브랜드")+'</div>'+(po?"":brandBar("data-ctab",carTab))+
-  (tab?brandCars(tab,m=>'<button class="dBtn gold" data-buycar="'+m+'" style="text-align:center;padding:10px 2px;white-space:nowrap;font-size:14px" '+(player.money<garagePrice(m)||garage.length>=21?"disabled":"")+'>'+won(garagePrice(m))+'</button>'):brandGrid("data-ctab")));
+  dealerBrands(po).map(tab=>'<div class="gradeTitle" style="color:#e2bd78;padding-right:48px">'+(tab==="기타"?"승용차":tab)+' · '+CAR_BRANDS[tab].length+'대</div>'+
+  brandCars(tab,m=>'<button class="dBtn gold" data-buycar="'+m+'" style="text-align:center;padding:10px 2px;white-space:nowrap;font-size:14px" '+(player.money<garagePrice(m)||garage.length>=21?"disabled":"")+'>'+won(garagePrice(m))+'</button>')).join(""));
  $("uiClose").onclick=closePanel;
  document.querySelectorAll("[data-carm]").forEach(drawCarPic);
- if(!po)brandBarShow($("uiCard").querySelector(".carBar"));
  if(show>=0){const b=document.querySelector('[data-buycar="'+show+'"]');if(b){const c=b.parentElement;c.style.outline="2px solid #ffd60a";c.scrollIntoView({block:"center"});}}
- document.querySelectorAll("[data-ctab]").forEach(b=>b.onclick=()=>{carTab=b.dataset.ctab;openCarShop();const U=$("uiCard");brandBarShow(U.querySelector(".carBar"));U.scrollTop+=$("carSale").getBoundingClientRect().top-U.getBoundingClientRect().top-10;});
  document.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>openPaint(garage[+b.dataset.pt].car,()=>openCarShop()));
  document.querySelectorAll("[data-buycar]").forEach(b=>b.onclick=()=>{
   const m=+b.dataset.buycar,price=garagePrice(m);if(player.money<price||garage.length>=21)return;
@@ -9070,6 +9073,7 @@ EXP_VX_E.forEach((vx,i)=>{EXP_HY_E.forEach((hy,j)=>{if((i+j)%2===0)
 EXP_VX_S.forEach((vx,i)=>EXP_HY_S.forEach((hy,j)=>{if((i+j)%2===0)
   FACILITIES.push({type:"traffic",x:vx-154,y:hy-150,w:16,h:16,arm:1,axis:"ns"},
                   {type:"traffic",x:vx+138,y:hy+134,w:16,h:16,arm:-1,axis:"ew"});}));
+FACILITIES.push({type:"bench",x:300,y:1290,w:76,h:30});
 /* 공원 벤치·쓰레기통 */
 EXP_PARKS.forEach(pk=>{const cx=(pk.x0+pk.x1)/2,cy=(pk.y0+pk.y1)/2;
  FACILITIES.push({type:"bench",x:cx-164,y:cy-78,w:76,h:30},
@@ -11891,7 +11895,8 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1230h",title:"새 나무와 잔디밭",items:[
+const NOTICE={id:"1230i",title:"새 나무와 잔디밭",items:[
+ ["🏎 광화문 자동차 매장이 없어졌다","차는 브랜드 매장에서 산다. 롤스로이스는 <b>BMW</b>, 랜드로버는 <b>재규어</b>, 닛산은 <b>르노</b>, 대우는 <b>쉐보레</b>, KG와 승용차·중고 승용차는 <b>현대</b> 매장에서 함께 판다. 이 매장을 가지고 있었다면 산 값을 돌려받는다."],
  ["🌳 나무를 새로 심었다","은행나무, 벚나무, 소나무, 느티나무, 플라타너스 <b>열 종류</b>와 덤불을 심었다. 길마다 가로수가 다르고, 한강공원에는 벚나무가 많다. 공원과 산, 들판에는 <b>새 잔디</b>를 깔고 구불구불한 흙길과 꽃밭, 돌, 연못을 놓았다."],
  ["🍜 새 자판기와 쓰레기통","거리 곳곳에 <b>라면, 아이스크림, 간식</b> 자판기가 생겼다. <b>컵라면 10가지와 아이스크림 10가지</b> 중에서 골라 산다. 라면은 체력, 아이스크림은 기력이 많이 찬다. 공원과 지하철역에는 분리수거함도 생겼다."],
  ["💡 거리가 달라졌다","가로등 세 종류와 <b>전봇대</b> 두 종류를 새로 세웠다. 전봇대는 큰길을 따라 <b>전선</b>으로 이어지고, 밤이면 가로등 아래 길바닥이 환해진다."],
@@ -11969,7 +11974,7 @@ function openMyCars(){
   (l.length?'<div class="dgrid myCars">'+l.map((c,i)=>{const g=garage.find(g=>g.car===c),fix=g?garageFee(c):0,bad=c.dead||c.burning,me=c===player.inCar;
    return '<div class="dcell got" style="text-align:center;padding:6px">'+carShopPic(c.bought?c.gm:2,70,36,c.paint,c.leopard)+"<br>"+'<b>'+myCarName(c)+'</b><div class="sk">'+(me?"🚗 지금 타고 있다":(bad?"💥 터졌다 · ":"🔒 잠김 · ")+escHtml(expPlaceOf(c))+" · "+carFar(c).toLocaleString()+"m")+'</div>'+
     (me?"":'<button class="dBtn gold" data-cf="'+i+'">🔑 '+(carFind===c?"그만 찾기":"찾기")+'</button><button class="dBtn" data-cn="'+i+'">🧭 자동 이동</button><button class="dBtn" data-cc="'+i+'" style="white-space:nowrap">🚗 부르기 '+wonKo(CAR_CALL_FEE+fix)+'</button>')+(isRudolph(c)?"":'<button class="dBtn" data-pt="'+i+'"'+(bad?" disabled":"")+'>🎨 도색</button>')+'</div>';}).join("")+'</div>'
-   :'<div class="sk">아직 내 차가 없다. 광화문 <b>자동차 매장</b>에서 살 수 있다.</div>'));
+   :'<div class="sk">아직 내 차가 없다. <b>자동차 매장</b>에서 살 수 있다. 중고 승용차는 <b>현대 건대</b> 매장에 있다.</div>'));
  $("uiClose").onclick=closePanel;
  $("uiCard").querySelectorAll("[data-carm]").forEach(cv=>drawCarPic(cv));
  const on=(k,f)=>$("uiCard").querySelectorAll("[data-"+k+"]").forEach(b=>b.onclick=()=>f(l[+b.dataset[k]]));
@@ -11996,7 +12001,6 @@ function bizList(){
   
   if(b.zoo==="race")continue;
   if(b.zoo)add(id,b.name,"zoo",x,y,b.zoo==="grand"?3.8e10:1.3e10,{b});
-  else if(b.carshop)add(id,b.name,"car",x,y,8e9,{b});
   else if(k==="bank")add(id,b.name,"bank",x,y,(2.5+q)*1e10,{b});
   else if(k==="hospital")add(id,b.name,"hospital",x,y,1.5e10,{b});
   else if(k==="conv")add(id,b.name,"conv",x,y,(5+q*4)*1e7*z,{b});
@@ -16468,8 +16472,7 @@ function mapPlaces(){
  bizMine().forEach(z=>L.push({k:"biz",n:"내 "+bizName(z),x:z.x,y:z.y,d:"내 사업"}));
  PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+(h.room?ROOM_KIND[h.room][0]+" ":"")+wonKo(homePrice(h))}));
  BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home")return;
-   if(dealerOf(b)){L.push({k:"carshop",n:b.name,x:b.x+b.w/2,y:b.y+b.h+34,d:dealerOf(b).brand+" 사기 · 24시간"});return;}
-   if(b.carshop){L.push({k:"carshop",n:b.name,x:b.x+b.w+30,y:b.y+60,d:"차 사기 · 24시간"});return;}
+   if(dealerOf(b)){L.push({k:"carshop",n:b.name,x:b.x+b.w/2,y:b.y+b.h+34,d:dealerBrands(dealerOf(b)).map(q=>q==="기타"?"승용차 · 중고차":q).join(" · ")+" 사기 · 24시간"});return;}
    L.push({k,n:b.name,lux:!!b.lux,x:b.x+b.w/2,y:b.y+b.h+26,d:k==="lobby"?"":shopOpen(k,b.name)?"영업 중":"영업 종료 ("+shopHours(k,b.name).label+")"});});
  FACILITIES.forEach(f=>{if(f.type==="bus"||f.type==="subway"||f.type==="stall")
    L.push({k:f.type,n:f.name,x:f.x+f.w/2,y:f.y+f.h+22,d:f.type==="stall"?f.price.toLocaleString()+"원 · 8~23시":""});});
@@ -16836,8 +16839,6 @@ function nearestInteract(){
    const dx=Math.max(b.x-player.x,0,player.x-(b.x+b.w)),dy=Math.max(b.y-player.y,0,player.y-(b.y+b.h));
    const bd=Math.hypot(dx,dy);
    if(bd<nearBD){nearBD=bd;nearB=b;}}
- if(nearB&&nearB.carshop)return{label:"E 🏎 자동차 매장 — 차 사기 · 내 차 부르기",
-   x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),fn:openCarShop};
  if(nearB){const kind=buildingKind(nearB),hh=shopHours(kind,nearB.name),open=shopOpen(kind,nearB.name);
    return{label:"E 🚪 "+nearB.name+(kind==="home"?"":nearB.zoo?" 들어가기 ("+(nearB.zoo==="race"?"입장권 1만원":bizOwn(bizGet(bizKey(nearB.x,nearB.y)))?"주인은 무료":zqEnd()?"명예 사육사 무료":"입장권 "+ZOO_INFO[nearB.zoo].fee/1e4+"만원")+")":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),
@@ -23531,6 +23532,7 @@ for(let i=LAMPS.length;i--;)if(nearPond(LAMPS[i].x,LAMPS[i].y,-6))LAMPS.splice(i
  LAMPS.length=0;LAMPS.push(...keep);
 })();
 /* 나무 심기: 길가에는 길마다 정해진 가로수, 공원·산·궁에는 어울리는 나무. 가게 문과 간판, 매장 앞은 가리지 않는다 */
+TREES.push({x:210,y:1215,r:22},{x:410,y:1250,r:22},{x:250,y:1360,r:22}); /* 쉼터 나무 */
 (function placeTrees(){
  /* 칸마다 가까운 것만 적어 두고 찾는다 (전부 훑으면 게임이 늦게 열린다) */
  const cells=(L,m)=>{const g={};for(const q of L)for(let i=Math.floor((q.x-m)/300);i<=Math.floor((q.x+(q.w||0)+m)/300);i++)for(let j=Math.floor((q.y-m)/300);j<=Math.floor((q.y+(q.h||0)+m)/300);j++)(g[i+","+j]=g[i+","+j]||[]).push(q);return(x,y)=>g[Math.floor(x/300)+","+Math.floor(y/300)]||[];};
@@ -27881,7 +27883,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261229-p182";
+const BUILD="20261230-p183";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
