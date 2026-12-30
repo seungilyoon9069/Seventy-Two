@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlepublic-cache-20261230-p187"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlepublic-cache-20261230-p188"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -20,13 +20,13 @@ const CORE = [
   "assets/car-boattail-v1.webp",
   "assets/car-noire-v1.webp",
   "assets/porsche-front-v1.webp",
-  "assets/shop-porsche1-v1.webp",
-  "assets/shop-porsche2-v1.webp",
-  "assets/shop-porsche3-v1.webp",
-  "assets/shop-porsche4-v1.webp",
-  "assets/shop-porsche5-v1.webp",
+  "assets/shop-porsche1-v2.webp",
+  "assets/shop-porsche2-v2.webp",
+  "assets/shop-porsche3-v2.webp",
+  "assets/shop-porsche4-v2.webp",
+  "assets/shop-porsche5-v2.webp",
   "assets/cars-work-v1.webp",
-  "assets/lucifer-dirs-v11.png","assets/courtroom.webp","assets/prison-v3.webp","assets/prison-gate.png","assets/penthouse-v4.webp","assets/pent-plant-v1.png","assets/cinema-lobby-v1.webp","assets/cinema-hall-v2.webp","assets/roof-night-v1.webp","assets/roof-day-v1.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe.webp","assets/bank.webp","assets/home-semi.webp","assets/home-one.webp","assets/home-two.webp","assets/home-three.webp","assets/home-jamsil-v1.webp","assets/home-jamsil-night-v1.webp","assets/courtroom-scale.png",
+  "assets/lucifer-dirs-v11.png","assets/courtroom.webp","assets/prison-v3.webp","assets/prison-gate.png","assets/penthouse-v5.webp","assets/pent-plant-v1.png","assets/cinema-lobby-v2.webp","assets/cinema-hall-v3.webp","assets/roof-night-v2.webp","assets/roof-day-v2.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe-v2.webp","assets/bank-v2.webp","assets/home-semi-v2.webp","assets/home-one-v2.webp","assets/home-two-v2.webp","assets/home-three-v2.webp","assets/home-jamsil-v2.webp","assets/home-jamsil-night-v2.webp","assets/courtroom-scale.png",
   "assets/lucifer-front-v9.png",
   "assets/fonts/fonts.css"
 ];
