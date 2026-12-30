@@ -226,6 +226,17 @@ h1{margin:6px 0 2px;font-size:clamp(30px,7vw,54px);text-align:center;line-height
 .dlgPortrait img,.dlgPortrait svg{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block}
 svg.demonHi{display:inline-block;vertical-align:middle}
 .dlgBody{flex:1;min-width:0}
+.hkRoom{position:relative;height:min(42vh,400px);margin:6px 0 0;overflow:hidden;border:1px solid #6d5a34;background:linear-gradient(180deg,#0d0a12 0,#1d1626 62%,#2a1f2b 78%,#120d14 78.4%,#1c1519 100%)}
+.hkBeam{position:absolute;inset:0;background:radial-gradient(ellipse 34% 11% at 50% 91%,rgba(255,226,160,.5),transparent),conic-gradient(from 180deg at 50% -8%,transparent -17deg,rgba(255,226,160,.26) 0,transparent 17deg);background:radial-gradient(ellipse 34% 11% at 50% 91%,rgba(255,226,160,.45),transparent 100%),radial-gradient(ellipse 30% 78% at 50% 30%,rgba(255,226,160,.24),transparent 100%)}
+.hkPole{position:absolute;left:calc(50% - 3px);width:6px;top:30%;bottom:9%;background:linear-gradient(90deg,#3b3540,#8d8494,#3b3540)}
+.hkRoom img{position:absolute;left:50%;transform:translateX(-50%);bottom:9.5%;height:87%;width:auto;image-rendering:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.hkBase{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:190px;height:9.5%;min-height:26px;background:linear-gradient(180deg,#5a5160,#2b2530);border-top:3px solid #8d8494;display:flex;align-items:center;justify-content:center}
+.hkBase span{font-size:12px;color:#1b1509;background:#d2ab68;padding:1px 9px;white-space:nowrap}
+.hkRow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 10px}
+.hkF{text-align:center;font-size:12px;color:#8a8090;min-width:0}.hkF i{display:block;aspect-ratio:15/26;height:min(11vh,104px);margin:0 auto 3px;border:2px solid #3d3527;background:#0e0b12}
+.hkF.on i{border-color:#a98a4e;background:#231b2b url("assets/doll6-t-v1.webp") 0 0/600% 100% no-repeat}.hkF.on{color:#e9d9b5}.hkF.now i{border-color:#ff5a64;box-shadow:0 0 8px rgba(255,90,100,.6)}.hkF b{font-weight:normal;white-space:nowrap}
+@media(max-width:560px){.hkF{font-size:10px}.hkRow{gap:4px}.hkRoom{height:min(31vh,280px)}}
+@media(min-width:760px){.hkD .dlgBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:18px}.hkD .dlgName{justify-self:start;grid-column:1/-1;margin-top:0}.hkD .hkRoom{grid-row:2/5;height:min(66vh,560px)}.hkD .hkRow,.hkD .dlgText,.hkD .dBtn{grid-column:2}.hkD .dBtn{align-self:end;margin-bottom:0}}
 .dvBtns{position:sticky;bottom:-14px;display:flex;gap:8px;padding:6px 0 10px;background:rgba(18,15,13,.97)}.dvBtns .dBtn{flex:1;margin:0;padding-left:8px;padding-right:8px}
 .dlgName{display:inline-block;background:#1c1815;border:2px solid #d2ab68;box-shadow:0 0 0 2px #0a0908;padding:5px 20px;font-size:18px;font-weight:bold;margin:-36px 0 10px 2px;position:relative}
 .dlgSub{font-size:12.5px;color:#b3a48c;margin:-4px 0 8px 4px}
@@ -14496,7 +14507,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
 function resetStory(){hkZ=null;outIn=null;outFar=0;knReset();stReset();bank=newBank();bizReset();zooDex=new Set();hkR={};rlT={};hrLoad(null);zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30,3:150};killerRich=0;killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
-function storySave(){return{...story,...hkZ,v:4,known:[...nameKnownIds]};}
+function storySave(){return{...story,...hkZ,v:4,h6:1,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
  resetStory();if(!d||typeof d!=="object")return;
@@ -14507,7 +14518,7 @@ function storyLoad(d){
   if(pk[1])pk[1].i=s1Move(pk[1].i);if(sn===1){const n=s1Move(clamp(d.i|0,0,15));d={...d,i:n,on:!!d.on&&(d.i|0)!==13,met:false};}}
  const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
  story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
- story.kx=kSave(d.kx,1);story.hc=clamp(d.hc|0,0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
+ story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
  story.ep=clamp(d.ep|0,0,EPS.length);story.es=clamp(d.es|0,0,EP_N-1);story.fr=clamp(d.fr|0,0,72);story.fl=d.fl===2?2:1;story.xe=d.xe?1:0;story.mx=clamp(d.mx|0,0,STORY.length);if(Array.isArray(d.dn))story.dn=[...new Set(d.dn.map(k=>k|0).filter(k=>k>=0&&k<EPS.length))];
  if(!(d.v>=3)&&epNow()){story.on=false;story.cur=0;story.hello=1;} /* 연대기가 생기기 전 저장 */
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
@@ -25077,11 +25088,11 @@ function rlMarks(){if(!rlHas("eye")||inInterior||inStation)return;enemies.forEac
  const x=snapB(e.x),y=snapB(e.y-118+Math.sin(timeNow*3)*2);["..kkkkk..",".kwwrwwk.","kwwrkrwwk",".kwwrwwk.","..kkkkk.."].forEach((r,j)=>{for(let i=0;i<9;i++)if(r[i]!==".")px(ctx,x+(i-4.5)*3.5,y+(j-2.5)*3.5,3.65,3.65,r[i]==="k"?"#2a0f16":r[i]==="r"?"#ff3b4a":"#fff1ea");});});}
 /* ===== 숨은 이야기: 주인 없는 물건 =====
    앉거나 자판기·가게를 쓰다가 우연히 단서를 찾으면 열린다. 공지하지 않는다.
-   story.hc 나온 사건 수(열 번째면 실패) · story.hk {s 단계, c 세부, k 첫 단서, p 살필 곳} · hkR 저장하지 않는 것 */
+   story.hc 나온 사건 수(여섯 번째면 실패) · story.hk {s 단계, c 세부, k 첫 단서, p 살필 곳} · hkR 저장하지 않는 것 */
 const HK_OPEN=false;let hkR={},hkZ=null;
-const HK_PART=["발","손","팔","다리","머리카락","허리","엉덩이","가슴","머리","눈"],HK_N=10,HK_AT=["종로","한남동","서울역","왕십리","압구정","동대문","남산","잠실","신림","광화문"];
+const HK_PART=["머리","가슴","허리","다리","발","팔"],HK_N=6,HK_AT=["종로","한남동","서울역","왕십리","압구정","동대문"];
 const hkGa=w=>w+((w.charCodeAt(w.length-1)-44032)%28?"이":"가"),hkNews=n=>HK_AT[n-1]+"에서 "+(n===1?"20대 여성이 숨진 채 발견됐습니다. ":"또 20대 여성이 숨진 채 발견됐습니다. 벌써 "+n+"명째입니다. ")+"이번 피해자는 "+hkGa(HK_PART[n-1])+" 없었습니다. "+["시민들이 두려움에 떨고 있습니다.","밤거리를 걷는 사람이 크게 줄었습니다.","경찰은 아직 범인을 찾지 못했습니다."][(n-1)%3];
-const HK_WAIT=4; /* 단서를 찾기 전에는 네 번째 사건에서 멈춰 기다린다 */
+const HK_WAIT=2; /* 단서를 찾기 전에는 두 번째 사건에서 멈춰 기다린다 */
 const HK_CLUE={blood:["🩸","핏자국",{sit:"앉은 자리 모서리에 <b>핏자국</b>이 있다. 닦아 낸 흔적인데 아직 다 마르지 않았다.",vend:"자판기 버튼에 <b>핏자국</b>이 묻어 있다. 누군가 급하게 누르고 간 것 같다.",shop:"계산대 아래에 <b>핏자국</b>이 점점이 떨어져 있다. 직원은 모르는 눈치다."}],
  ear:["💧","귀걸이 한 짝",{sit:"앉은 자리 틈에서 <b>귀걸이 한 짝</b>이 나왔다. 고리에 피가 묻어 있다.",vend:"거스름돈 나오는 곳에 동전 대신 <b>귀걸이 한 짝</b>이 들어 있다. 고리에 피가 묻어 있다.",shop:"진열대 밑에서 <b>귀걸이 한 짝</b>을 밟았다. 고리에 피가 묻어 있다."}],
  btn:["🔘","뜯긴 단추",{sit:"앉은 자리 밑에 <b>뜯긴 단추</b>가 떨어져 있다. 실에 긴 머리카락이 엉켜 있다.",vend:"자판기 옆에 <b>뜯긴 단추</b>가 떨어져 있다. 실에 긴 머리카락이 엉켜 있다.",shop:"바닥에 <b>뜯긴 단추</b>가 떨어져 있다. 실에 긴 머리카락이 엉켜 있다."}],
@@ -25115,7 +25126,7 @@ const HK_CALL={1:()=>["이 "+HK_CLUE[story.hk.k][1]+", 어디서 찾았어요? <
 /* 증거가 모일수록 유영칠이 눈치챈다 */
 const HK_TXT={2:"“길에 떨어진 물건은 함부로 줍는 게 아닙니다.”",4:"“노점상이 뭐라고 하던가요? 그 사람, 거짓말을 잘해요.”",41:"“오늘 밤길에 누가 따라오더군요. <b>당신이었나요?</b>”<br>🚗 검은 차 한 대가 천천히 지나간다",5:"“제 창고까지 다녀가셨네요. <b>직접 뵙죠.</b>”"};
 function hkCase(q){ /* 새 사건: 열 번째면 놓친다 */
- const n=story.hc=(story.hc|0)+1;hkR.nt=q?240:rand(200,300);hkR.nu=timeNow+70;beep(740,.12,"square",.03);
+ const n=story.hc=(story.hc|0)+1;hkR.nt=q?540:rand(200,300);hkR.nu=timeNow+70;beep(740,.12,"square",.03);
  if(n>=HK_N){hkLost();return;}toast("📺 <b>뉴스 속보</b><br>"+hkNews(n)+(q&&n===HK_N-1?(q.v&8?"<br><b>이제 한 조각만 남았다!</b>":"<br><b>시간이 얼마 남지 않았다!</b>"):""),6000);updateHUD();saveGame(true);}
 function hkFail(){hkR.vq=5;hkR.w=Math.max(hkR.w||0,20);updateHUD();} /* 놓치거나 못 지키면 피해자가 한 명 늘어난다 */
 const hkTail=()=>enemies.find(e=>e._hk==="tail"&&!e.dead);
@@ -25135,7 +25146,7 @@ function hkTick(dt){
  if(hkAsk()&&q.on&&!panel&&!player.dead&&!(q.o&256)){const a=Math.ceil(q.iv);q.iv-=dt;const b=Math.ceil(q.iv);if(a!==b){updateHUD();if(b===300||b===60){toast("⏱ <b>유영칠이 풀려나기까지 "+b/60+"분</b>",3600);beep(520,.2,"square",.04);}}
   if(q.iv<=0){q.iv=0;{const z=q.z;const g=q.g;do Object.assign(q,vlRoll());while(q.z===z);q.g=g;while(q.j===g)q.j=pick(VL_JAR);}q.w=0;q.v=q.v&215|128;const v=q.v;if(inInterior&&vlIs(inInterior.name)){VLS=VLN=null;exitInterior();}hkGo(5);q.v=v;hkR.w=9;hkFail();
    toast("🚗 <b>시간이 다 됐다. 유영칠이 풀려났다</b><br>집으로 돌아오는 차 소리에 서둘러 빠져나왔다",6000);updateHUD();saveGame(true);return;}}
- if(!hkAsk()&&!(hkR.vq>0)&&!(q&&q.s===5&&q.f)&&(q?q.s<6:(story.hc|0)<HK_WAIT)&&!panel&&hkCalm()&&q?.s!==3&&!hkTail()&&!enemies.some(e=>e._hk==="wait"||e._hk==="boss")&&(hkR.nt=(hkR.nt===undefined?story.hc?160:80:hkR.nt)-dt)<=0){hkCase(q);if(q&&!story.hk)return;}
+ if(!hkAsk()&&!(hkR.vq>0)&&!(q&&q.s===5&&q.f)&&(q?q.s<6:(story.hc|0)<HK_WAIT)&&!panel&&hkCalm()&&q?.s!==3&&!hkTail()&&!enemies.some(e=>e._hk==="wait"||e._hk==="boss")&&(hkR.nt=(hkR.nt===undefined?story.hk?420:story.hc?160:80:hkR.nt)-dt)<=0){hkCase(q);if(q&&!story.hk)return;}
  if(hkR.f&&!panel&&hkCalm()&&(hkR.f.t-=dt)<=0){const f=hkR.f;hkR.f=null;hkShow(f);return;}
  if(!q)return;if(hkR.w>0)hkR.w-=dt;
  if(hkR.tk>0&&!panel&&(hkR.tk-=dt)<=0)hkTake();
@@ -25163,11 +25174,13 @@ function hkTick(dt){
   if(e&&e._hk==="wait"&&!panel){e._hk="boss";outKiller(e);e._tgt=player;}
   if(e&&!e._cuf&&D([e.x,e.y])>1500){enemies=enemies.filter(o=>o!==e);hkR.w=3;}}}
 /* 숨은 작업실: 채워진 곳은 색이 있고, 비어 있는 곳은 점선이다 */
-function hkDoll(fin){const n=clamp(story.hc|0,0,HK_N),on=k=>HK_PART.indexOf(k)<n,A=k=>on(k)?'fill="#e8dcc8" stroke="#6b5f4e" stroke-width="2"':'fill="none" stroke="#8a7f9a" stroke-width="2" stroke-dasharray="4 4"';
- const eye=on("눈")?'#2a2230':'#8a7f9a',svg='<svg viewBox="0 0 120 220" style="width:100%;height:100%;background:#17121f"><path d="M42 34Q40 8 60 8Q80 8 78 34L82 62L72 56V30H48V56L38 62Z" '+A("머리카락")+'/><ellipse cx="60" cy="34" rx="14" ry="18" '+A("머리")+'/><circle cx="54" cy="33" r="2.6" fill="none" stroke="'+eye+'"/><circle cx="66" cy="33" r="2.6" fill="none" stroke="'+eye+'"/><path d="M42 58H78L75 88H45Z" '+A("가슴")+'/><path d="M46 90H74L72 108H48Z" '+A("허리")+'/><path d="M46 110H74L80 130H40Z" '+A("엉덩이")+'/><path d="M38 60L30 106H38L43 80Z M82 60L90 106H82L77 80Z" '+A("팔")+'/><ellipse cx="33" cy="115" rx="5" ry="7" '+A("손")+'/><ellipse cx="87" cy="115" rx="5" ry="7" '+A("손")+'/><path d="M41 133H58L55 192H46Z M62 133H79L74 192H65Z" '+A("다리")+'/><path d="M45 195H55V204H38Z M65 195H75L82 204H65Z" '+A("발")+'/><path d="M60 204V216M40 216H80" stroke="#6b5f4e" stroke-width="3"/></svg>';
- beep(98,.7,"sine",.06);openPanel('<div class="dlg"><div class="dlgPortrait" style="background:#17121f">'+svg+'</div><div class="dlgBody"><span class="dlgName">숨은 작업실</span><div class="dlgText">'+(fin?'집을 수색하던 경찰이 연못 옆 철문을 열었다. 계단 아래 불이 켜진 방 한가운데':'철문 아래 계단을 내려가자 불이 켜진 방이 나온다. 한가운데')+' <b>만들다 만 마네킹</b>이 서 있다. 몸 곳곳이 <b>굵은 실로 꿰매져</b> 있다.<br><br>채워진 조각 <b>'+n+'/'+HK_N+'</b> · 빈 자리: '+(HK_PART.slice(n).join(", ")||"없음")+'<br><br>벽에는 이렇게 적혀 있다. “<b>마지막은 눈.</b>”'+(fin?'<br><br>사라진 것들은 <b>전부 여기 있었다.</b>':'<br><br>작업대 구석에 <b>젖은 메모</b>가 붙어 있다.<br>“<b>'+VL_Z[0][story.hk.z>>2&1]+'</b>”')+'</div><button class="dBtn gold" id="hkD">'+(fin?'🕯 불을 끄고 나온다':'📝 메모를 기억한다')+'</button></div></div>');$("hkD").onclick=closePanel;}
-function hkLost(){ /* 열 조각이 모두 채워졌다: 처음부터 다시 찾을 수 있다 */
- enemies.forEach(e=>{if(/^hk-/.test(e.stId||""))e._st="gone";});enemies=enemies.filter(e=>!e._hk||isThrall(e));const seen=story.hk&&story.hk.v&8;story.hk=null;story.hc=0;hkR={nt:420};
+function hkShowcase(n){ /* 받침대 위의 마네킹과 조각 액자 여섯 개 */
+ const f=HK_PART.map((k,i)=>'<div class="hkF'+(i<n?" on":"")+(i===n-1?" now":"")+'"><i'+(i<n?' style="background-position:'+i*20+'% 0"':'')+'></i><b>'+(i<n?k:"비어 있음")+'</b></div>').join("");
+ return'<div class="hkRoom"><div class="hkBeam"></div><div class="hkPole"></div><img src="assets/doll6-'+clamp(n,1,HK_N)+'-v1.webp" alt="꿰맨 마네킹"><div class="hkBase"><span>제목 없음 · '+n+'/'+HK_N+'</span></div></div><div class="hkRow">'+f+'</div>';}
+function hkDoll(fin){const n=clamp(story.hc|0,1,HK_N),full=fin===2;beep(98,.7,"sine",.06);
+ openPanel('<div class="dlg hkD"><div class="dlgBody"><span class="dlgName">숨은 전시실</span>'+hkShowcase(n)+'<div class="dlgText">'+(full?'전시실의 마지막 액자가 채워졌다. <b>완성된 마네킹</b>만 남기고 범인은 사라졌다.':(fin?'집을 수색하던 경찰이 연못 옆 철문을 열었다. 계단 아래, <b>미술관처럼 꾸민 방</b>이 있다.':'철문 아래 계단을 내려가자 조명이 하나씩 켜진다. <b>미술관처럼 꾸민 방</b>이다.')+' 받침대 위에 <b>사람을 이어 꿰맨 마네킹</b>이 서 있다.<br>빈 액자: <b>'+(HK_PART.slice(n).join(", ")||"없음")+'</b><br>벽에는 이렇게 적혀 있다. “<b>한쪽 눈은 유리 눈으로.</b>”'+(fin?'<br><br>사라진 것들은 <b>전부 여기 있었다.</b>':'<br><br>받침대 밑에 <b>젖은 메모</b>가 붙어 있다.<br>“<b>'+VL_Z[0][story.hk.z>>2&1]+'</b>”'))+'</div><button class="dBtn gold" id="hkD">'+(fin?'🕯 불을 끄고 나온다':'📝 메모를 기억한다')+'</button></div></div>');$("hkD").onclick=closePanel;}
+function hkLost(){ /* 여섯 조각이 모두 채워졌다: 처음부터 다시 찾을 수 있다 */
+ enemies.forEach(e=>{if(/^hk-/.test(e.stId||""))e._st="gone";});enemies=enemies.filter(e=>!e._hk||isThrall(e));const seen=story.hk&&story.hk.v&8;if(seen&&!hkPanel()&&!player.dead){story.hc=HK_N;hkDoll(2);}story.hk=null;story.hc=0;hkR={nt:420};
  beep(80,.9,"sawtooth",.05);toast(seen?"🕯 <b>마지막 조각이 채워졌다</b><br>범인은 완성된 마네킹과 함께 사라졌다. 언젠가 또 단서가 나올지도 모른다":"🕯 <b>범인을 놓쳤다</b><br>흔적도 없이 사라졌다. 언젠가 또 단서가 나올지도 모른다",7000);updateHUD();saveGame(true);}
 /* 이야기 속 범인의 움직임. true면 여기서 끝 */
 function hkMove(e,d,dt,finish){
@@ -25206,7 +25219,7 @@ function hkEnd(){ /* 범인 확정. 조사실에서 그대로 교도소로 */
  news("속보: 연쇄 살인 사건의 범인이 밝혀졌습니다. 범인은 수천억 자산가 유영칠입니다. 연못에서 나온 칼에서 지문과 피해자들의 혈흔이 나왔습니다.");exposedBillboard={crook:true,sprite:"killer3",name:"유영칠",n:q.n,until:timeNow+80};
  toast("🚔 <b>범인은 유영칠!</b><br>조사실에서 그대로 교도소에 갇혔다",5200);updateHUD();saveGame(true);}
 function hkLast(){storyDlg({...HK_COP,lines:["변호사만 스무 명을 불렀는데, 판사가 보석을 거절했어요. <b>평생 못 나옵니다.</b>","피해자 가족들이 물건을 돌려받았어요. 이제 <b>주인 없는 물건</b>이 아니에요.","그리고 이거… 마네킹 앞 상자에 들어 있던 <b>유리 눈</b>이에요. 증거 목록에도 없더라고요. <b>당신이 가지세요.</b>"],
- end:()=>{sCoin();toast("🕯 <b>히든 스토리 「주인 없는 물건」 끝</b><br>칭호 <b>마지막 조각을 막은 자</b>",5000);rlGet("eye",story.hk.n);}});}
+ end:()=>{sCoin();toast("🕯 <b>히든 스토리 「주인 없는 물건」 끝</b><br>칭호 <b>마지막 조각을 막은 자</b>",5000);rlGet("eye",story.hk.n+4);}});}
 function hkSaid(first){const w=stOut("hk-w");storyDlg({sprite:"cit4",name:"안기태",sub:"종로 노점상",lines:[first,"<b>검은 정장</b>을 입은 젊은 남자였어. 여자를 부축하는 줄 알았는데… 발이 끌리고 있더라고.","눈이 마주치니까 웃으면서 돈다발을 주더라. 밤마다 <b>청계천</b> 쪽에서 걸어와."],end:()=>{if(!story.hk||story.hk.s<2||story.hk.s>3)return;if(w)w._st="gone";hkGo(4);toast("📁 <b>노점상의 진술</b> · 증거 2/5 확보",4600);}});}
 function hkWit(){const q=story.hk;if(!q||q.s!==2||!q.on){storyDlg({sprite:"cit4",name:"노점상",lines:[SFOLK["hk-w"].line]});return;}
  storyDlg({sprite:"cit4",name:"노점상",sub:"종로 골목",lines:["그날 밤? …난 아무것도 못 봤어. 가 봐, 장사해야 돼.","…그 사람이 준 돈이 얼만지 알아? 입 열면 나도 <b>사라진다고.</b>"],btns:[
@@ -29469,7 +29482,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-234";
+const BUILD="20261230-235";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
