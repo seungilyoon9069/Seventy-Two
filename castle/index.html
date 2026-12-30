@@ -13481,6 +13481,7 @@ function hurtPlayer(dmg,fromAngle,src){
    player.hp=Math.round(player.maxhp*0.5);player.dashT=1.5;
    burst(player.x,player.y-34,"#e85d9e",50,300);
    toast("📜 <b>영혼 담보 발동!</b> "+fee.toLocaleString()+"원을 내고 되살아났다",4200);}
+ if(player.hp<=0&&!player.dead)rlSave();
  if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;turfDeath();
    if(demonForm){demonForm=false;magi*=0.5;}
    news("속보: 광화문에서 쓰러진 계약자가 병원으로 이송됐습니다.");}
@@ -14471,7 +14472,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){knReset();stReset();bank=newBank();bizReset();zooDex=new Set();hkR={};hrLoad(null);zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30,3:150};killerRich=0;killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){knReset();stReset();bank=newBank();bizReset();zooDex=new Set();hkR={};rlT={};hrLoad(null);zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30,3:150};killerRich=0;killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,v:4,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -14483,7 +14484,7 @@ function storyLoad(d){
   if(pk[1])pk[1].i=s1Move(pk[1].i);if(sn===1){const n=s1Move(clamp(d.i|0,0,15));d={...d,i:n,on:!!d.on&&(d.i|0)!==13,met:false};}}
  const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
  story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
- story.kx=kSave(d.kx,1);story.hc=clamp(d.hc|0,0,HK_N-1);story.hk=hkLoad(d.hk);
+ story.kx=kSave(d.kx,1);story.hc=clamp(d.hc|0,0,HK_N-1);story.hk=hkLoad(d.hk);story.rl=rlLoad(d.rl,story.hk);
  story.ep=clamp(d.ep|0,0,EPS.length);story.es=clamp(d.es|0,0,EP_N-1);story.fr=clamp(d.fr|0,0,72);story.fl=d.fl===2?2:1;story.xe=d.xe?1:0;story.mx=clamp(d.mx|0,0,STORY.length);if(Array.isArray(d.dn))story.dn=[...new Set(d.dn.map(k=>k|0).filter(k=>k>=0&&k<EPS.length))];
  if(!(d.v>=3)&&epNow()){story.on=false;story.cur=0;story.hello=1;} /* 연대기가 생기기 전 저장 */
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
@@ -15008,6 +15009,7 @@ function storyNav(w){
  if(w==="story"&&(storyNow()||{}).k==="demon"){demonHunt();return;}
  const p=w==="side"?sideSpot():storySpot();if(p)startAutoNav({x:p.x,y:p.y+(p.flag?0:44),who:p.flag?null:p,label:w==="side"?side.n:p.rival?trueName(p):p.npcName||"목적지"});}
 function drawStoryMarks(){
+ rlMarks();
  [[storySpot(),"#ffd60a"],[sideSpot(),"#7dd3fc"],[seraSpot(),"#ff5c8a"],[knMark(),"#a7f3c9"],[hkSpot(),"#ff5a64"]].forEach(([s,col])=>{if(!s||!inView(s.x,s.y,160))return;
   if(s.flag)for(let i=0;i<24;i++){const a=i/24*Math.PI*2+timeNow;px(ctx,s.x+Math.cos(a)*62-3,s.y+Math.sin(a)*30-3,6,6,col);}
   const x=snapB(s.x),y=snapB(s.y-(s.x===SERA_AT.x&&s.flag?150:s.flag?60:s.rival?152:126)+Math.sin(timeNow*5)*4);
@@ -21965,7 +21967,7 @@ function openInventory(slot){
   document.querySelectorAll("[data-put]").forEach(b=>b.onclick=()=>{setSlot(slot,b.dataset.put);closePanel();});return;}
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🎒 가방</h2><div class="sk">❤️ 체력 '+Math.ceil(player.hp)+'/'+player.maxhp+' · 💰 '+wonKo(player.money)+' · 🚿 청결 '+Math.round(player.clean||0)+'</div>'+
   (invReady().length?'<div class="gradeTitle" style="color:#d8b4fe">악마의 초대장</div>'+invReady().map((v,i)=>'<div class="shopRow"><span class="bagIc">'+invIc(40)+'</span><div class="grow"><div class="nm">'+devilName(v.d)+'</div><div class="ds">퀘스트를 해내면 직접 만나 계약할 수 있다</div></div><button data-iv="'+i+'">펼치기</button></div>').join(""):"")+
-  '<div class="gradeTitle" style="color:#4ade80">💚 회복</div><div class="sk" style="text-align:left">'+(isTouch()?"숫자 <b>1·2·3</b>을 누르면 화면의 회복 칸에 등록된다. 그다음부터는 칸만 누르면 바로 먹는다.":"숫자 <b>1~5</b>를 누르면 아래 물약 칸에 등록된다. 그다음부터는 키보드 <b>1~5</b>로 바로 먹는다.")+'</div>'+
+  rlHtml()+'<div class="gradeTitle" style="color:#4ade80">💚 회복</div><div class="sk" style="text-align:left">'+(isTouch()?"숫자 <b>1·2·3</b>을 누르면 화면의 회복 칸에 등록된다. 그다음부터는 칸만 누르면 바로 먹는다.":"숫자 <b>1~5</b>를 누르면 아래 물약 칸에 등록된다. 그다음부터는 키보드 <b>1~5</b>로 바로 먹는다.")+'</div>'+
   (hl.map(n=>row(n,1)).join("")||'<div class="sk">없다. 약국·편의점·음식점에서 사 두자.</div>')+
   (et.length?'<div class="gradeTitle" style="color:#7dd3fc">🎁 그 밖의 물건</div>'+et.map(n=>row(n,0)).join(""):"")+
   '<button class="dBtn gold" id="uiItems">🕶 장착품 — 선글라스·가방 착용/해제</button>'+
@@ -24574,6 +24576,23 @@ function killerSlash(e,x,y){ /* 덮칠 때만 칼이 번뜩인다 */
  px(ctx,f<0?X-22:X-3,Y-2,25,7,"#14161c");px(ctx,f<0?X-19:X+2,Y,17,3,"#dfe6ee");px(ctx,f<0?X-3:X-6,Y-1,9,5,"#2a2c33");
  for(let i=0;i<7;i++){const a=-.95+i*.3;if(i/7>q*1.5)break;ctx.globalAlpha=.85-i*.1;px(ctx,snapB(x+f*Math.cos(a)*44),snapB(y-44+Math.sin(a)*32),5,5,"#ff5a64");}ctx.globalAlpha=1;}
 function fkDraw(e,fn){const k=fkOf(e);if(!k)return false;const s=e.sprite;e.sprite=k;try{fn();}finally{e.sprite=s;}return true;}
+/* ===== 유물 =====
+   새 유물은 RELICS에 한 줄 더하고 얻는 곳에서 rlGet("이름",값)을 부르면 가방의 유물 칸에 나온다.
+   story.rl {이름: 1 이상의 값}. 값은 유물마다 뜻이 다르다. 가지고만 있어도 효과가 난다 */
+let rlT={};
+const RELICS={
+ eye:{n:"유리 눈",g:"히든 유물",svg:'<svg viewBox="0 0 40 40" style="width:100%;height:100%"><circle cx="20" cy="20" r="16" fill="#f4efe6" stroke="#5b4b6e" stroke-width="2"/><path d="M8 13Q12 16 11 20M31 26Q28 25 27 29M29 9Q28 12 30 14" fill="none" stroke="#c96a72" stroke-width="1"/><circle cx="20" cy="20" r="8" fill="#8f2436" stroke="#3c0f1a" stroke-width="1.5"/><circle cx="20" cy="20" r="3.6" fill="#120a14"/><circle cx="17" cy="16" r="2.4" fill="#fff"/></svg>',
+  d:v=>["<b>꿰뚫어 보기</b> · 정체를 숨긴 범죄자 머리 위에 붉은 눈이 보인다","<b>마지막 조각</b> · 쓰러질 때 체력 40%로 버틴다. "+rlMin(v)+"에 한 번"]}};
+const rlHas=k=>!!(story.rl&&story.rl[k]),rlCool=v=>180+clamp(v-4,0,5)*24; /* 유리 눈: 조각이 적을 때 잡을수록 자주 버틴다. 3분에서 5분 */
+const rlMin=v=>{const t=rlCool(v),m=t/60|0,q=t%60;return m+"분"+(q?" "+q+"초":"");};
+function rlLoad(d,hk){const o={};if(d&&typeof d==="object")for(const k in RELICS)if(+d[k]>0)o[k]=clamp(d[k]|0,1,99);if(hk&&hk.s>5&&!o.eye)o.eye=hk.n;return o;}
+function rlGet(k,v){const D=RELICS[k];if(!D||rlHas(k))return;(story.rl||(story.rl={}))[k]=Math.max(1,v|0);sContract();burst(player.x,player.y-34,"#ff5a64",60,300);updateHUD();saveGame(true);
+ openPanel('<div class="dlg"><div class="dlgPortrait" style="display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:#17121f">'+D.svg+'</div><div class="dlgBody"><span class="dlgName">'+D.n+'</span><div class="dlgSub">'+D.g+'을 얻었다</div><div class="dlgText">'+D.d(story.rl[k]).join("<br><br>")+'</div><button class="dBtn gold" id="rlOk">가방에 넣는다</button></div></div>');$("rlOk").onclick=closePanel;}
+function rlHtml(){const L=Object.keys(RELICS).filter(rlHas);return L.length?'<div class="gradeTitle" style="color:#ff8a94">유물</div>'+L.map(k=>{const D=RELICS[k];return'<div class="shopRow"><span class="bagIc">'+D.svg+'</span><div class="grow"><div class="nm">'+D.n+'</div><div class="ds">'+D.d(story.rl[k]).join("<br>")+(k==="eye"&&rlT.eye>timeNow?"<br>다시 버티기까지 "+Math.ceil(rlT.eye-timeNow)+"초":"")+'</div></div></div>';}).join(""):"";}
+function rlSave(){ /* 쓰러지는 순간 한 번 버틴다 */
+ if(!rlHas("eye")||rlT.eye>timeNow)return;rlT.eye=timeNow+rlCool(story.rl.eye);player.hp=Math.round(player.maxhp*.4);player.dashT=1.5;burst(player.x,player.y-34,"#ff5a64",60,320);shake=7;beep(140,.5,"sine",.06);toast("<b>유리 눈이 깜빡였다!</b><br>쓰러지지 않고 버텼다",3600);}
+function rlMarks(){if(!rlHas("eye")||inInterior||inStation)return;enemies.forEach(e=>{if(e.dead||isThrall(e)||isCrew(e)||e._cuf||!(e.sub==="killer"&&!e.outed||e.vil==="fire"&&!e.outed||e.sub==="robber"&&!e.out&&!crookOpen(e))||!inView(e.x,e.y,60))return;
+ const x=snapB(e.x),y=snapB(e.y-118+Math.sin(timeNow*3)*2);["..kkkkk..",".kwwrwwk.","kwwrkrwwk",".kwwrwwk.","..kkkkk.."].forEach((r,j)=>{for(let i=0;i<9;i++)if(r[i]!==".")px(ctx,x+(i-4.5)*3.5,y+(j-2.5)*3.5,3.65,3.65,r[i]==="k"?"#2a0f16":r[i]==="r"?"#ff3b4a":"#fff1ea");});});}
 /* ===== 숨은 이야기: 주인 없는 물건 =====
    앉거나 자판기·가게를 쓰다가 우연히 단서를 찾으면 열린다. 공지하지 않는다.
    story.hc 나온 사건 수(열 번째면 실패) · story.hk {s 단계, c 세부, k 첫 단서, p 살필 곳} · hkR 저장하지 않는 것 */
@@ -24662,11 +24681,10 @@ function hkCaught(e){ /* 수갑을 채워 영영 가둔다 */
  e.hp=e.maxhp*.3;e._hk="end";e._run=0;e._tgt=null;const q=story.hk,n=q.s<6;q.s=6;q.on=1;shake=6;burst(e.x,e.y-30,"#ff5a64",40,260);
  const ok=p=>!p.dead&&!p.chase&&!p.soldier&&!p.swat&&!p.boss&&!p.npcId&&!p._esc&&!p.prisonGuard&&!p.tempGuard&&!isThrall(p),p=police.filter(ok).sort((a,b)=>dist(a,e)-dist(b,e))[0];
  if(p){if(dist(p,e)>120){p.x=e.x+54;p.y=e.y+10;p.path=null;p.patrol=null;collide(p,14);}if(!lawBust(e,p))lawIn(e);}else lawIn(e);
- if(n){q.n=clamp(story.hc|0,1,HK_N-1);player.maxhp+=hkPay(q.n);player.hp=player.maxhp;gainExp(900);addKarma("good","killer");hkR.end=3.2;}
+ if(n){q.n=clamp(story.hc|0,1,HK_N-1);player.hp=player.maxhp;gainExp(900);addKarma("good","killer");hkR.end=3.2;}
  news("속보: 연쇄 살인 사건의 범인이 체포됐습니다. 범인은 수천억 자산가로 밝혀졌습니다.");exposedBillboard=null;toast("🚔 <b>사이코패스 살인마를 잡았다!</b>",4200);updateHUD();saveGame(true);}
-const hkPay=n=>50+(HK_N-1-n)*10; /* 조각이 적을 때 잡을수록 크다 */
-function hkLast(){storyDlg({...HK_COP,lines:["변호사만 스무 명을 불렀는데, 판사가 보석을 거절했어요. <b>평생 못 나옵니다.</b>","피해자 가족들이 물건을 돌려받았어요. 이제 <b>주인 없는 물건</b>이 아니에요.","당신이 그 단서를 지나쳤다면 아무도 몰랐을 거예요. 고마워요."],
- end:()=>{sCoin();toast("🕯 <b>히든 스토리 「주인 없는 물건」 끝</b><br>칭호 <b>마지막 조각을 막은 자</b> · 최대 체력 +"+hkPay(story.hk.n),7000);}});}
+function hkLast(){storyDlg({...HK_COP,lines:["변호사만 스무 명을 불렀는데, 판사가 보석을 거절했어요. <b>평생 못 나옵니다.</b>","피해자 가족들이 물건을 돌려받았어요. 이제 <b>주인 없는 물건</b>이 아니에요.","그리고 이거… 마네킹 앞 상자에 들어 있던 <b>유리 눈</b>이에요. 증거 목록에도 없더라고요. <b>당신이 가지세요.</b>"],
+ end:()=>{sCoin();toast("🕯 <b>히든 스토리 「주인 없는 물건」 끝</b><br>칭호 <b>마지막 조각을 막은 자</b>",5000);rlGet("eye",story.hk.n);}});}
 function hkSaid(first){const w=stOut("hk-w");storyDlg({sprite:"cit4",name:"안기태",sub:"종로 노점상",lines:[first,"<b>검은 정장</b>을 입은 젊은 남자였어. 여자를 부축하는 줄 알았는데… 발이 끌리고 있더라고.","눈이 마주치니까 웃으면서 돈다발을 주더라. 밤마다 <b>청계천</b> 쪽에서 걸어와."],end:()=>{if(!story.hk||story.hk.s<2||story.hk.s>3)return;if(w)w._st="gone";hkGo(4);toast("📁 <b>노점상의 진술</b> · 증거 2/3 확보",4600);}});}
 function hkWit(){const q=story.hk;if(!q||q.s!==2||!q.on){storyDlg({sprite:"cit4",name:"노점상",lines:[SFOLK["hk-w"].line]});return;}
  storyDlg({sprite:"cit4",name:"노점상",sub:"종로 골목",lines:["그날 밤? …난 아무것도 못 봤어. 가 봐, 장사해야 돼.","…그 사람이 준 돈이 얼만지 알아? 입 열면 나도 <b>사라진다고.</b>"],btns:[
@@ -28691,7 +28709,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p199";
+const BUILD="20261230-p200";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
