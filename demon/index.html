@@ -10738,7 +10738,7 @@ function hgSave(o){const h=TF_NEW();if(o&&typeof o==="object"){if(o.mt&&typeof o
   if(Array.isArray(o.o)&&o.o.length===GANG_ZONES.length&&o.o.every(f=>TF[f])){h.o=o.o.slice();h.rt=clamp(o.rt|0,0,2);h.wt=clamp(+o.wt||150,20,300);
    if(o.n&&typeof o.n==="object")for(const f in h.n)h.n[f]=f==="my"?0:clamp(o.n[f]|0||h.n[f],TF_MIN,TF_CAP);
    {const own=q=>h.team.concat(h.bn).filter(m=>m.k===q),rd=(m,on)=>{if(!m||!TM[m.k]||m.k==="jin"&&!MY_GAME||(TM[m.k].nm||TM[m.k].one)&&own(m.k).length)return;const L=on&&h.team.length<CREW_CAP?h.team:h.bn;if(L===h.bn&&h.bn.length>=CREW_REST)return;
-     L.push({k:m.k,z:L===h.team&&Number.isInteger(m.z)?clamp(m.z,-1,7):-1,r:clamp(+m.r||0,0,600),...(m.u?{u:1}:{}),...(m.f&&L===h.team?{f:1}:{}),...(m.l?{l:clamp((m.l|0)+(m.k==="lisa"&&!(o.gv>=2)?20:0),1,200),x:clamp(+m.x||0,0,1e5)}:{}),...(TM[m.k].ns?{i:Number.isInteger(m.i)?clamp(m.i,0,TM[m.k].ns.length-1):own(m.k).length%TM[m.k].ns.length}:{})});};
+     L.push({k:m.k,z:L===h.team&&Number.isInteger(m.z)?clamp(m.z,-1,7):-1,r:clamp(+m.r||0,0,600),...(m.u?{u:1}:{}),...(m.f&&L===h.team?{f:1}:{}),...(typeof m.g==="string"&&/^(home\d+|villa)$/.test(m.g)&&L===h.team?{g:m.g}:{}),...(m.l?{l:clamp((m.l|0)+(m.k==="lisa"&&!(o.gv>=2)?20:0),1,200),x:clamp(+m.x||0,0,1e5)}:{}),...(TM[m.k].ns?{i:Number.isInteger(m.i)?clamp(m.i,0,TM[m.k].ns.length-1):own(m.k).length%TM[m.k].ns.length}:{})});};
     if(Array.isArray(o.team))o.team.forEach(m=>rd(m,1));if(Array.isArray(o.bn))o.bn.forEach(m=>rd(m,0));}
    if(Array.isArray(o.rv)){h.rv=[];for(const c of o.rv.slice(0,9)){const D=c&&TM[c.k];if(!D||!D.on||!(D.one||D.ns)||!["hg","mayor","ic"].includes(c.f)||/^S/.test(D.gr))continue;const i=D.ns?clamp(c.i|0,0,D.ns.length-1):0;if(h.team.concat(h.bn,h.rv).some(m=>m.k===c.k&&(D.one||(m.i||0)===i)))continue;h.rv.push({k:c.k,i,f:c.f,t:clamp(+c.t||0,0,3000),r:clamp(+c.r||0,0,600)});}}
    if(o.rc&&typeof o.rc==="object"){h.rc={};for(const k in o.rc)if(TM[k])h.rc[k]=clamp(+o.rc[k]||0,0,600);}
@@ -11139,9 +11139,9 @@ function rvMake(c,x,y){ /* 힘은 등급을 따르되 너무 세지 않게 눌�
  const D=TM[c.k],e=turfMan(c.f,0,x,y),hp=Math.round(e.maxhp*Math.min(2.4,D.hp)),P=FOLK8[D.s];if(P&&!P.im)folkLoad(P,D.s);
  e.mtype={...e.mtype,name:tmName(c),hp,dmg:e.mtype.dmg*Math.min(1.9,D.dm),speed:e.mtype.speed*D.sp};return Object.assign(e,{_rv:c,title:tmName(c),sprite:D.s,hp,maxhp:hp,speed:e.mtype.speed,gun:!!D.gun,_gx:Math.min(1,D.gx||1),tier:Math.min(4,2+Math.max(0,RV_GR.indexOf(D.gr)))});}
 const rvTxt=c=>TF[c.f].ic+" <b>"+TF[c.f].n+"</b>와(과) 계약 중";
-const crewIn=z=>hgOf().team.filter(m=>m.z===z),crewOk=z=>hgOf().team.filter(m=>(z<0?m.z>=0:m.z===z)&&!(m.r>0)&&!m.f&&!m.j),crewW=z=>Math.min(24,crewOk(z).reduce((a,m)=>a+TM[m.k].w,0));
+const crewIn=z=>hgOf().team.filter(m=>m.z===z),crewOk=z=>hgOf().team.filter(m=>(z<0?m.z>=0:m.z===z)&&!(m.r>0)&&!m.f&&!m.j&&!hgdOn(m)),crewW=z=>Math.min(24,crewOk(z).reduce((a,m)=>a+TM[m.k].w,0));
 const crewAll=()=>{const h=hgOf();return h.team.concat(h.bn||(h.bn=[]));},tmOwn=k=>crewAll().find(m=>m.k===k);
-const tmHas=k=>hgOf().team.find(m=>m.k===k),tmOn=(k,z)=>{const m=tmHas(k);return!!(m&&m.z>=0&&!m.f&&!(m.r>0)&&(z===undefined||m.z===z));};
+const tmHas=k=>hgOf().team.find(m=>m.k===k),tmOn=(k,z)=>{const m=tmHas(k);return!!(m&&m.z>=0&&!m.f&&!hgdOn(m)&&!(m.r>0)&&(z===undefined||m.z===z));};
 function crewFix(h){ /* 구역을 잃었거나 기다리던 팀원을 사람이 가장 적은 내 구역으로 보낸다 */
  const L=h.o.map((o,i)=>o==="my"?i:-1).filter(i=>i>=0),c=i=>h.team.filter(m=>m.z===i).length;
  for(const m of h.team)if(!L.includes(m.z)){m.z=-1;if(L.length)m.z=L.slice().sort((a,b)=>c(a)-c(b))[0];}h.n.my=h.team.length;}
@@ -11154,12 +11154,12 @@ function crewHire(k,u,z){const h=hgOf(),D=TM[k],v=tmFee(k,u);if(h.o[z]!=="my"||c
  player.money-=v;const M={k,z,r:0,...(u?{u:1}:{}),...(D.ns?{i:gdNext(k)}:{})};if(h.team.length>=CREW_CAP){M.z=-1;h.bn.push(M);sCoin();toast("🛏 <b>"+tmName(M)+"</b>을(를) 고용했다<br>팀이 가득 차서 <b>쉬는 용병</b>으로 들어갔다. <b>용병 교체</b>에서 넣을 수 있다",3600);updateHUD();saveGame(true);return;}
  h.team.push(M);h.n.my=h.team.length;tfMenT=0;sCoin();toast("🤝 <b>"+GANG_ZONES[z][0]+"에 "+tmName(M)+"을(를) 배치했다!</b><br>"+(u?"쓰러져도 쉬었다가 돌아온다":"쓰러지면 끝이다")+" · 모두 "+h.team.length+" / "+CREW_CAP+"명",3000);updateHUD();saveGame(true);}
 const crewNext=z=>{const o=hgOf().o;for(let k=1;k<o.length;k++){const i=(z+k)%o.length;if(o[i]==="my")return i;}return-1;};
-function crewMove(m,to){if(!m||hgOf().o[to]!=="my")return;const a=m.z;m.z=to;m.f=0;tfMenT=0;toast("🚶 <b>"+tmName(m)+"</b> · "+GANG_ZONES[a][0]+" ➡ "+GANG_ZONES[to][0],2200);saveGame(true);}
+function crewMove(m,to){if(!m||hgOf().o[to]!=="my")return;const a=m.z;m.z=to;m.f=m.g=0;tfMenT=0;toast("🚶 <b>"+tmName(m)+"</b> · "+GANG_ZONES[a][0]+" ➡ "+GANG_ZONES[to][0],2200);saveGame(true);}
 function crewFire(m){const h=hgOf(),b=(h.bn||[]).indexOf(m),i=h.team.indexOf(m);if(b>=0){h.bn.splice(b,1);saveGame(true);return;}if(i<0)return;h.team.splice(i,1);h.n.my=h.team.length;const e=tfMen("my").find(e=>e._mm===m);if(e){e._ms=null;e._foe=null;e._bye=1;floater(e.x,e.y-112,"그동안 고마웠습니다","#fff");}saveGame(true);}
 /* 따라다니기 · 순찰 */
 const crewFol=()=>hgOf().team.filter(m=>m.f&&!(m.r>0));
 function crewOrder(m,f){const h=hgOf();if(!h.team.includes(m)||m.j||m.r>0)return;if(f&&crewFol().length>=TM_FOL){toast("👥 한 번에 <b>"+TM_FOL+"명</b>까지 따라다닌다<br>한 명을 순찰로 보내고 다시 부르자",3000);return;}
- m.f=f?1:0;tfMenT=0;const e=tfMen("my").find(e=>e._mm===m);if(e){e._foe=null;floater(e.x,e.y-112,f?"뒤에 붙겠습니다!":m.z<0?"근처에서 기다리겠습니다":"구역을 돌아보겠습니다!","#a7f3c9");if(!f){e._tz=m.z;e.homeX=e.x;e.homeY=e.y;e.wt=0;}}
+ m.f=f?1:0;m.g=0;tfMenT=0;const e=tfMen("my").find(e=>e._mm===m);if(e){e._foe=null;floater(e.x,e.y-112,f?"뒤에 붙겠습니다!":m.z<0?"근처에서 기다리겠습니다":"구역을 돌아보겠습니다!","#a7f3c9");if(!f){e._tz=m.z;e.homeX=e.x;e.homeY=e.y;e.wt=0;}}
  toast(f?"🚶 <b>"+tmName(m)+"</b>이(가) 나를 따라다니며 지킨다":"🧭 <b>"+tmName(m)+(m.z<0?"</b>이(가) 따로 기다린다":"</b>이(가) "+GANG_ZONES[m.z][0]+" 구역을 순찰한다"),2600);saveGame(true);}
 function crewAsk(m,back){ /* 내보내기는 되돌릴 수 없으니 한 번 더 묻는다 */
  const D=TM[m.k];openPanel('<h2>🕊 '+tmName(m)+' 내보내기</h2><div style="display:flex;justify-content:center;margin:8px 0">'+tmFace(m.k,84)+'</div><div class="sk" style="text-align:center"><b style="color:#ffe9a8;font-size:17px">정말 내보내겠습니까?</b><br>'+(D.nm?"팀에서 나가지만, 세력 창에서 언제든 다시 부를 수 있다":"팀에서 완전히 나간다. 쓴 돈은 돌려받지 못한다")+'</div><button class="dBtn gold" id="cfNo">아니요, 계속 함께한다</button><button class="dBtn" id="cfYes" style="color:#ff8fa3">네, 내보낸다</button>');
@@ -11191,7 +11191,7 @@ function crewCall(){
  if(player.jailed||player.prison||trial||sera.s===2){toast("📣 지금은 용병을 부를 수 없다",1800);return;}
  if(player.inCar||ride||zooRide()||elevatorRide){toast("📣 내린 뒤에 부르자",1800);return;}
  cinC=timeNow;let L=crewFol(),nw=false;
- if(!L.length){L=hgOf().team.filter(m=>!m.j&&!(m.r>0)).sort((a,b)=>TM[b.k].w*crewK(b)-TM[a.k].w*crewK(a)).slice(0,TM_FOL);L.forEach(m=>m.f=1);nw=L.length>0;tfMenT=0;}
+ if(!L.length){L=hgOf().team.filter(m=>!m.j&&!(m.r>0)&&!hgdOn(m)).sort((a,b)=>TM[b.k].w*crewK(b)-TM[a.k].w*crewK(a)).slice(0,TM_FOL);L.forEach(m=>m.f=1);nw=L.length>0;tfMenT=0;}
  if(!L.length){toast("📣 부를 수 있는 용병이 없다<br>모두 쉬거나 작전에 나가 있다",2400);return;}
  if(inInterior||inStation){cinSync();cinPlace();}else crewBeside();
  (inInterior||inStation?cinB:tfMen("my").filter(e=>e._mm&&e._mm.f&&!e._ms)).forEach(e=>burst(e.x,e.y-4,"#e2bd78",7,80));
@@ -11342,7 +11342,7 @@ function crewKill(e,o,w){
  crewExp(m,v);if(!m.f||e._ms)return;crewFol().forEach(q=>{if(q!==m&&!q.j)crewExp(q,v*.4);});gainExp(v*.3,true);}
 let crewDuT=60;
 function crewDuty(dt){ /* 순찰과 호위도 조금씩 쌓인다. 게임을 하는 동안만 */
- if((crewDuT-=dt)>0)return;crewDuT=60;hgOf().team.forEach(m=>{if(!m.j&&!(m.r>0)&&(m.f||m.z>=0))crewExp(m,m.f?5:4);});}
+ if((crewDuT-=dt)>0)return;crewDuT=60;hgOf().team.forEach(m=>{if(!m.j&&!(m.r>0)&&(m.f||m.z>=0||hgdOn(m)))crewExp(m,m.f?5:4);});}
 const lvBar=m=>{const l=crewLv(m),mx=l>=LV_MAX;return'<span style="display:block;height:4px;margin-top:3px;background:#100a09"><i style="display:block;height:100%;width:'+(mx?100:Math.floor((m.x||0)/crewNeed(l)*100))+'%;background:#7dd3fc"></i></span>';};
 function crewMake(m,x,y){const D=TM[m.k],e=turfMan("my",0,x,y),bh=e.maxhp*D.hp,bd=e.mtype.dmg*D.dm,K=crewK(m),hp=Math.round(bh*K),P=FOLK8[D.s];if(P&&!P.im&&!P.jn){folkLoad(P,D.s);}if(D.jn)jinReady(); /* 그림을 미리 불러온다 */
  e.mtype={...e.mtype,name:tmName(m),hp,dmg:bd*K,speed:e.mtype.speed*D.sp};
@@ -11400,13 +11400,13 @@ let tfFolT=0;
 function tickMen(dt){
  rvTick(dt);if((tfRecT-=dt)<=0){tfRecT=rand(45,75);const h=hgOf();for(const f of ["hg","mayor","ic"])if(rvList(f).length<rvMax()&&Math.random()<.2)rvSign(f);for(const f of ["hg","mayor","ic"]){const c=tfCap(f);if(h.n[f]>c)tfMenN(f,-1);else if(h.n[f]<c&&Math.random()<.45+.02*(f==="mayor"?8:tfLv(TF[f].top))){tfMenN(f,1);tfRecruitShow(f);}}}
  for(const m of crewAll())if(m.r>0&&(m.r-=dt)<=0){m.r=0;tfMenT=0;toast("💪 <b>"+tmName(m)+"</b>이(가) 다 나아서 돌아왔다!",2800);}
- crewWatch();crewForm(dt);crewDuty(dt);
+ crewWatch();crewForm(dt);crewDuty(dt);hgdTick(dt);
  if((tfFolT-=dt)<=0){tfFolT=.6;crewFolTick();}
  if((tfMenT-=dt)>0)return;tfMenT=5;
  for(let i=citizens.length-1;i>=0;i--){const c=citizens[i];if(c.npcId&&TM[c.npcId]&&tmHas(c.npcId)&&tmHas(c.npcId).z>=0&&!isThrall(c)&&!inView(c.x,c.y,80)&&!(side&&side.npc===c.npcId))citizens.splice(i,1);} /* 팀에 들어온 사람은 맡은 구역에 있다 */
- for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e._tf&&!e._ms&&!e._foe&&!isThrall(e)&&(dist(e,player)>1500||hgOf().o[e._tz]!==e._tf&&!(e._mm&&e._mm.f)||isCrew(e)&&(!hgOf().team.includes(e._mm)||e._mm.z!==e._tz||e._mm.r>0))&&!inView(e.x,e.y,80))enemies.splice(i,1);}
+ for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e._tf&&!e._ms&&!e._foe&&!isThrall(e)&&(dist(e,player)>1500||hgOf().o[e._tz]!==e._tf&&!(e._mm&&(e._mm.f||hgdOn(e._mm)))||isCrew(e)&&(!hgOf().team.includes(e._mm)||e._mm.z!==e._tz||e._mm.r>0))&&!inView(e.x,e.y,80))enemies.splice(i,1);}
  if(inInterior||inStation||player.dead||sera.s===2)return;const z=turfAt(player.x,player.y);if(z<0)return;const f=hgOf().o[z];
- const n=tfMen().filter(e=>dist(e,player)<1500&&!e._ms&&!(e._mm&&e._mm.f)).length,N=hgOf().n[f],m=f==="my"?crewOut(z):N>=28?3:N>=14?2:1;if(n>=m)return;const p=gangSpot(player.x,player.y,560,860);if(!p)return;
+ const n=tfMen().filter(e=>dist(e,player)<1500&&!e._ms&&!(e._mm&&(e._mm.f||hgdOn(e._mm)))).length,N=hgOf().n[f],m=f==="my"?crewOut(z):N>=28?3:N>=14?2:1;if(n>=m)return;const p=gangSpot(player.x,player.y,560,860);if(!p)return;
  const mm=f==="my"?crewPick(z):null;if(f==="my"&&!mm)return;const e=mm?crewMake(mm,p.x,p.y):(c=>c?rvMake(c,p.x,p.y):turfMan(f,n%2,p.x,p.y))(f!=="my"&&rvList(f).find(c=>!(c.r>0)&&!enemies.some(e=>e._rv===c&&!e.dead)));e._tf=f;e._tz=z;e.homeX=e.wx=p.x;e.homeY=e.wy=p.y;collide(e,14);enemies.push(e);}
 function tfRecruitShow(f){ /* 곁에 있으면 영입하는 모습이 보인다 */
  const b=(f==="mayor"?[getMayor()]:[guardOut(TF[f].top),gangOut(TF[f].top)]).concat(tfMen(f)).find(e=>e&&!e.dead&&!e._foe&&!e.aggro&&dist(e,player)<700);if(!b||inInterior||inStation)return;
@@ -11739,7 +11739,7 @@ function updateMan0(e,d,t,dt,finish){if(e._ms&&!e._kT){msMan(e,d,t,dt,finish);re
   else{e._fg=0;e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,mv?cfA:player.face,dt*4);}
   finish(14);return;}
  if(d<70&&!player.inCar){e.vx*=.8;e.vy*=.8;e.face=angLerp(e.face,Math.atan2(player.y-e.y,player.x-e.x),dt*5);finish(14);return;}
- if((e.wt-=dt)<=0){if(isCrew(e)){e.wt=rand(7,13);for(let i=0;i<10;i++){const x=clamp(e.homeX+rand(-420,420),110,W-110),y=clamp(e.homeY+rand(-300,300),150,H-150);if(!onRoad(x,y,10)&&lineOfSight(e.x,e.y,x,y)){e.wx=x;e.wy=y;break;}}}else{e.wt=rand(6,12);for(let i=0;i<6;i++){const x=clamp(e.homeX+rand(-130,130),110,W-110),y=clamp(e.homeY+rand(-80,80),150,H-150);if(!onRoad(x,y,10)){e.wx=x;e.wy=y;break;}}}}
+ if((e.wt-=dt)<=0){if(isCrew(e)&&e._mm&&hgdOn(e._mm))e.wt=.5;else if(isCrew(e)){e.wt=rand(7,13);for(let i=0;i<10;i++){const x=clamp(e.homeX+rand(-420,420),110,W-110),y=clamp(e.homeY+rand(-300,300),150,H-150);if(!onRoad(x,y,10)&&lineOfSight(e.x,e.y,x,y)){e.wx=x;e.wy=y;break;}}}else{e.wt=rand(6,12);for(let i=0;i<6;i++){const x=clamp(e.homeX+rand(-130,130),110,W-110),y=clamp(e.homeY+rand(-80,80),150,H-150);if(!onRoad(x,y,10)){e.wx=x;e.wy=y;break;}}}}
  if(Math.hypot(e.wx-e.x,e.wy-e.y)>24)steer(e,e.wx,e.wy,isCrew(e)?66:48,dt);else{e.vx*=.85;e.vy*=.85;}finish(14);}
 function warWay(){let b=null;for(let i=0;i<20;i++){const p=gangSpot(player.x,player.y,i<12?420:260,760);if(!p)continue;b=p;if(lineOfSight(p.x,p.y,player.x,player.y))break;}return b;} /* 나까지 길이 트인 자리 */
 function warSpawn(){
@@ -11845,7 +11845,7 @@ function teamFaces(){const N=TM_NAMED.filter(k=>TM[k].on||tmHas(k)||tqOf(k).s||t
 const GR_ORD=["SSS급","SS급","S급","A급","B급","C급","D급"],grOf=m=>{const i=GR_ORD.indexOf(TM[m.k].gr);return i<0?9:i;};
 function crewSwap(out,inn,z){const h=hgOf();out=out.filter(m=>h.team.includes(m)&&!m.j);inn=inn.filter(m=>h.bn.includes(m)&&!(m.r>0));if(!out.length&&!inn.length||h.team.length-out.length+inn.length>CREW_CAP||h.bn.length-inn.length+out.length>CREW_REST)return false;
  const zs=out.map(m=>m.z);
- out.forEach(m=>{const e=tfMen("my").find(e=>e._mm===m);if(e){e._ms=null;e._foe=null;e._bye=1;floater(e.x,e.y-112,"쉬다 오겠습니다","#fff");}h.team.splice(h.team.indexOf(m),1);m.f=0;m.z=-1;h.bn.push(m);});
+ out.forEach(m=>{const e=tfMen("my").find(e=>e._mm===m);if(e){e._ms=null;e._foe=null;e._bye=1;floater(e.x,e.y-112,"쉬다 오겠습니다","#fff");}h.team.splice(h.team.indexOf(m),1);m.f=m.g=0;m.z=-1;h.bn.push(m);});
  inn.forEach((m,i)=>{h.bn.splice(h.bn.indexOf(m),1);m.f=0;m.z=zs[i]!==undefined?zs[i]:z>=0&&h.o[z]==="my"?z:-1;h.team.push(m);});
  crewFix(h);tfMenT=0;sCoin();updateHUD();saveGame(true);return true;}
 function openSwap(z,first,bk){const h=hgOf(),A=new Set(first&&h.team.includes(first)&&!first.j?[first]:[]),B=new Set(first&&h.bn.includes(first)&&!(first.r>0)?[first]:[]);if(z===undefined)z=-1;
@@ -11862,17 +11862,18 @@ function openSwap(z,first,bk){const h=hgOf(),A=new Set(first&&h.team.includes(fi
 let mxTab=-1,mxTop=0;const D0=k=>TM[k];
 /* 지시: 팀에 있는 용병 한 명마다 한 줄. 여기서 바로 시킨다 */
 const mxPut=(m,i)=>{const a=mxAt(m),no=m.r>0,bs=";margin:0;padding:8px 2px;text-align:center;font-size:12px";
- return'<div class="dcell got" style="display:flex;gap:9px;align-items:center;padding:7px 9px;margin-bottom:6px">'+tmFace(m.k,52)+'<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px"><b>'+tmName(m).split(" ").pop()+' <small style="color:#ffe27a">Lv.'+crewLv(m)+'</small></b><small style="color:'+a[1]+'">'+a[0]+'</small></div>'+lvBar(m)+'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px">'+
+ return'<div class="dcell got" style="display:flex;gap:9px;align-items:center;padding:7px 9px;margin-bottom:6px">'+tmFace(m.k,52)+'<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px"><b>'+tmName(m).split(" ").pop()+' <small style="color:#ffe27a">Lv.'+crewLv(m)+'</small></b><small style="color:'+a[1]+'">'+a[0]+'</small></div>'+lvBar(m)+'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:5px">'+
   (m.j?'<button class="dBtn gold" data-od="ret,'+i+'" style="grid-column:span 2'+bs+'">↩ 돌아오기</button>':'<button class="dBtn'+(m.f?"":" gold")+'" data-od="fol,'+i+'"'+(no?" disabled":"")+' style="'+bs.slice(1)+'">'+(m.f?m.z>=0?"🧭 순찰":"✋ 기다리기":"🚶 따라오기")+'</button><button class="dBtn" data-od="hit,'+i+'"'+(no?" disabled":"")+' style="'+bs.slice(1)+'">🎯 목표 제거</button>')+
-  '<button class="dBtn" data-od="one,'+i+'" style="'+bs.slice(1)+'">⋯ 더 보기</button></div></div></div>';};
+  '<button class="dBtn" data-od="one,'+i+'" style="'+bs.slice(1)+'">⋯ 더 보기</button><button class="dBtn'+(hgdOn(m)?" gold":"")+'" data-od="home,'+i+'"'+(no||m.j||!hgdHomes().length?" disabled":"")+' style="'+bs.slice(1)+'">'+(hgdOn(m)?"↩ 집 그만 지키기":"🏠 집 지키기")+'</button></div></div></div>';};
 function mxDo(v){const[k,i]=v.split(","),m=hgOf().team[+i];if(!m)return;const t=$("uiCard").scrollTop;
  if(k==="hit"){mxTop=t;openOps([m],openMerc);return;}if(k==="one"){openMercOne(m.k);return;}
+ if(k==="home"){const H=hgdHomes();mxTop=t;if(hgdOn(m))crewGuard(m,0);else if(H.length===1)crewGuard(m,H[0].id);else{openHomePick(m);return;}openMerc();return;}
  if(k==="ret"){const M=opOf(m);if(M)opRecall(M);mxTop=t;openMerc();return;}
  crewOrder(m,!m.f);mxTop=t;openMerc();}
 const mxOf=k=>crewAll().filter(m=>m.k===k),mxMet=k=>{const t=tqOf(k);return!TM[k].nm||t.s>0||!!t.r||!!tmOwn(k)||!!(side&&side.tq===k)||nameKnownIds.has(k);},
  mxSide=k=>{const D=TM[k];return D.nm?"이름 있는 팀원":/^블라/.test(D.n)?"청부 암살 집단 블라인드":/^바예/.test(D.n)?"바예지드 용병단":/^수인/.test(D.n)?"수인 용병":/^가드/.test(D.n)?"가드":/^청부/.test(D.n)?"청부업자":"용병";},
  mxNm=k=>{const D=TM[k];return D.nm?mxMet(k)?D.nm:"???":D.ns?{merc:"용병 소총수",gu1:"가드 선글라스",gu2:"가드 거구",gu3:"가드 구두",gu4:"가드 이어폰"}[k]||D.n:D.n;},
- mxAt=m=>m.r>0?["치료 중 · 약 "+Math.ceil(m.r/60)+"분","#ff8fa3"]:hgOf().bn.includes(m)?["쉬는 용병","#c9b899"]:m.j?["작전 중","#ffd27a"]:m.f?["나를 따라다님","#7dd3fc"]:m.z>=0?[GANG_ZONES[m.z][0]+" 순찰","#4ade80"]:["구역을 기다림","#c9b899"];
+ mxAt=m=>m.r>0?["치료 중 · 약 "+Math.ceil(m.r/60)+"분","#ff8fa3"]:hgOf().bn.includes(m)?["쉬는 용병","#c9b899"]:m.j?["작전 중","#ffd27a"]:m.f?["나를 따라다님","#7dd3fc"]:hgdOn(m)?[hgdName(m.g)+" 지키는 중","#ffb86b"]:m.z>=0?[GANG_ZONES[m.z][0]+" 순찰","#4ade80"]:["구역을 기다림","#c9b899"];
 function openMerc(){
  const all=TM_HIRE.concat(Object.keys(TM).filter(k=>TM[k].wait),TM_NAMED.filter(k=>TM[k].on||tmOwn(k)||tqOf(k).s||tqOf(k).r)),got=all.filter(k=>mxOf(k).length),aN=all.filter(k=>!TM[k].wait||mxOf(k).length).length,h=hgOf(),
   cell=k=>{const L=mxOf(k),on=L.length>0,a=on&&mxAt(L[0]);return'<button class="dBtn mx" data-mx="'+k+'" style="position:relative;margin:0;padding:8px 3px 7px;text-align:center;line-height:1.35;border-color:'+(on?"#e2bd78":"#3a302a")+';background:'+(on?"#2a211b":"#14100e")+'">'+(L.length>1?'<b style="position:absolute;top:3px;right:6px;color:#ffe9a8;font-size:13px">×'+L.length+'</b>':"")+'<span style="display:flex;justify-content:center'+(on||!mxMet(k)?"":";filter:grayscale(1) brightness(.5)")+'">'+tmFace(k,66,!mxMet(k))+'</span><b style="font-size:13px;color:'+(on?"#fff":"#8d8374")+'">'+mxNm(k)+'</b><br><small style="color:'+(on?a[1]:"#8d8374")+'">'+(!on?D0(k).wait?"준비 중":rvOf(k)?"⛓ "+TF[rvOf(k).f].n:"🔒 없음":L.length>1?L.length+"명 보유":a[0])+'</small></button>';};
@@ -11885,6 +11886,8 @@ function openMerc(){
  T.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{mxTab=+b.dataset.mt;mxTop=0;openMerc();});
  T.querySelectorAll("[data-mx]").forEach(b=>b.onclick=()=>{mxTop=T.scrollTop;openMercOne(b.dataset.mx);});}
 function mxGoNamed(k){const c=storyNpc(k),n=NAMED_NPCS.find(n=>n.id===k);if(player.inCar){toast("🚗 타고 있는 차에서 먼저 내려라",3000);return;}closePanel();startAutoNav({x:c?c.x:n.x,y:(c?c.y:n.y)+44,who:c||null,label:TM[k].n});}
+function openHomePick(m){openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏠 어느 집을 맡길까?</h2><div style="display:flex;justify-content:center;margin:8px 0">'+tmFace(m.k,84)+'</div><div class="sk" style="text-align:center"><b>'+tmName(m)+'</b><br>불이 나면 전화로 알리고 직접 끈다. 방화범과 신창완도 막는다</div>'+hgdHomes().map(h=>{const n=homeGuards(h.id).length;return'<button class="dBtn" data-hm="'+h.id+'">🏠 '+h.name+(n?" · 지키는 용병 "+n+"명":"")+'</button>';}).join("")+'<button class="dBtn" id="hmBk" style="text-align:center">⬅ 뒤로</button>');
+ $("uiClose").onclick=closePanel;$("hmBk").onclick=openMerc;$("uiCard").querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{crewGuard(m,b.dataset.hm);openMerc();});}
 function openMercOne(k){
  const D=TM[k],h=hgOf(),L=mxOf(k),met=mxMet(k),Z=h.o.map((o,i)=>o==="my"?i:-1).filter(i=>i>=0),bs='margin:0;padding:9px 2px;text-align:center',mx=f=>Math.max(...TM_HIRE.concat("jin").map(q=>f(TM[q]))),
   /* 막대: 밝은 칸은 지금 힘, 어두운 칸은 이 용병이 200레벨까지 채울 수 있는 자리 */
@@ -11892,7 +11895,7 @@ function openMercOne(k){
   bar=(t,v,w,n)=>'<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:44px">'+t+'</span><span style="flex:1;position:relative;height:10px;background:#100a09;border:1px solid #6b4a2f">'+(w?'<i style="position:absolute;left:0;top:0;height:100%;width:'+Math.round(clamp(w,.06,1)*100)+'%;background:#5a4526"></i>':"")+'<i style="position:absolute;left:0;top:0;height:100%;width:'+(n?v*100:Math.round(clamp(v,w?.02:.06,1)*100))+'%;background:'+(n?"#7dd3fc":"#e2bd78")+'"></i></span>'+(n?'<small style="color:#7dd3fc">'+n+'</small>':"")+'</div>';
  const own=L.map((m,i)=>{const a=mxAt(m),b=h.bn.includes(m),no=m.r>0||m.j;return'<div class="dcell got" style="padding:9px 11px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+tmName(m)+' <span style="color:#ffe27a">Lv.'+crewLv(m)+'</span></b><b style="color:'+a[1]+'">📍 '+a[0]+'</b></div>'+lvBar(m)+'<small style="color:#7dd3fc">'+(crewLv(m)>=LV_MAX?"최고 레벨":"경험치 "+Math.floor(m.x||0)+" / "+crewNeed(crewLv(m)))+(crewK(m)>1?" · 체력과 공격 +"+Math.round((crewK(m)-1)*100)+"%":"")+'</small><br><small style="color:#a89878">'+(tmBack(m)?"쓰러져도 다시 살아난다":"쓰러지면 끝이다")+(!b&&m.z>=0&&(m.f||m.j||m.r>0)?" · 맡은 구역 "+GANG_ZONES[m.z][0]:"")+'</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px">'+
    (b?'<button class="dBtn gold" data-in="'+i+'"'+(m.r>0?" disabled":"")+' style="'+bs+'">⚔ 팀에 넣기</button>':'<button class="dBtn gold" data-fo="'+i+'"'+(no?" disabled":"")+' style="'+bs+'">'+(m.f?m.z>=0?"🧭 순찰 보내기":"✋ 기다리기":"🚶 따라다니기")+'</button><button class="dBtn" data-out="'+i+'"'+(m.j?" disabled":"")+' style="'+bs+'">🛏 쉬게 하기</button>')+(b?"":'<button class="dBtn" data-op="'+i+'"'+(m.r>0?" disabled":"")+' style="'+bs+'">'+(m.j?"↩ 돌아오기":"🎯 목표 제거")+'</button><button class="dBtn" data-sw="'+i+'"'+(m.j?" disabled":"")+' style="'+bs+'">🔄 교체</button>')+'<button class="dBtn" data-bye="'+i+'"'+(m.j?" disabled":"")+' style="grid-column:span 2;'+bs+'">🕊 내보내기</button></div>'+
-   (!b&&!m.j&&Z.length>1?'<div style="margin:8px 0 4px"><small style="color:#a89878">맡길 구역</small></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px">'+Z.map(z=>'<button class="dBtn'+(m.z===z?" gold":"")+'" data-z="'+i+","+z+'"'+(m.z===z?" disabled":"")+' style="margin:0;padding:7px 2px;text-align:center">'+GANG_ZONES[z][0]+'</button>').join("")+'</div>':"")+'</div>';}).join("");
+   (!b&&!m.j&&Z.length>1?'<div style="margin:8px 0 4px"><small style="color:#a89878">맡길 구역</small></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px">'+Z.map(z=>'<button class="dBtn'+(m.z===z?" gold":"")+'" data-z="'+i+","+z+'"'+(m.z===z?" disabled":"")+' style="margin:0;padding:7px 2px;text-align:center">'+GANG_ZONES[z][0]+'</button>').join("")+'</div>':"")+(!b&&!m.j&&hgdHomes().length?'<div style="margin:8px 0 4px"><small style="color:#a89878">맡길 집</small></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:5px">'+hgdHomes().map(H=>'<button class="dBtn'+(m.g===H.id&&hgdOn(m)?" gold":"")+'" data-hg="'+i+","+H.id+'"'+(no?" disabled":"")+' style="margin:0;padding:7px 2px;text-align:center">🏠 '+H.name+'</button>').join("")+'</div>':"")+'</div>';}).join("");
  let how="";
  if(D.wait)how=L.length?'':'<div class="sk">아직 고용할 수 없다.</div>';
  else if(D.nm){const t=tqOf(k),done=t.s>=TQ[k].length;if(!L.length)how='<div class="sk"><b style="color:#ffe9a8">'+D.n+'</b>을(를) 찾아가 이야기하고 부탁을 들어주면 팀에 들어온다.<br>'+(D.b?"💛 인연 ":"📜 부탁 ")+t.s+" / "+TQ[k].length+'</div><button class="dBtn gold" id="mxGo" style="text-align:center">'+(done?"🤝 팀에 부르기":"🧭 찾아가기")+'</button>';}
@@ -11908,6 +11911,7 @@ function openMercOne(k){
  on("op",i=>{const m=L[+i],M=m.j&&opOf(m);if(M){opRecall(M);re();}else openOps([m],()=>openMercOne(k));});on("sw",i=>openSwap(L[+i].z,L[+i],()=>openMercOne(k)));on("bye",i=>crewAsk(L[+i],()=>openMercOne(k)));
  on("out",i=>{const m=L[+i];if(crewSwap([m],[],-1))toast("🛏 <b>"+tmName(m)+"</b>이(가) 쉰다",2400);else toast("쉬는 자리가 가득 찼다",2400);re();});
  on("in",i=>{const m=L[+i];if(h.team.length>=CREW_CAP){openSwap(-1,m,()=>openMercOne(k));return;}if(crewSwap([],[m],-1))toast("⚔ <b>"+tmName(m)+"</b> 합류 · "+(m.z>=0?GANG_ZONES[m.z][0]+" 구역":"구역을 기다린다"),2600);re();});
+ on("hg",v=>{const[i,id]=v.split(","),m=L[+i];crewGuard(m,m.g===id&&hgdOn(m)?0:id);re();});
  on("z",v=>{const[i,z]=v.split(",");crewMove(L[+i],+z);re();});
  on("hi",u=>{crewHire(k,+u,Z.slice().sort((a,b)=>crewIn(a).length-crewIn(b).length)[0]);re();});}
 function openTeam(z){
@@ -11999,7 +12003,7 @@ function updateVil(e,d,t,dt,finish){
  if(police.some(q=>!q.dead&&dist(q,e)<240)&&e.vt<70){finish(14);return;}
  if(!e._lit){e._lit=3;if(d<600)floater(e.x,e.y-98,"치익… 치익…","#ffb347");}
  if(Math.random()<dt*12)particles.push({x:e.x+rand(-6,6),y:e.y-30,vx:rand(-12,12),vy:rand(-50,-20),t:0,life:.5,col:pick(["#ffb347","#ff7b3c","#ffe08a"]),size:4});
- if((e._lit-=dt)<=0){startBuildingFire(e.tb,false);e.outed=true;e.heat=40;
+ if((e._lit-=dt)<=0){const gd=e.tb.home&&hgdStop(e.tb.home,e);if(gd){e.outed=true;e.heat=40;hgdCall(gd,"집에 불을 지르려던 놈을 막았습니다! 지금 달아납니다!");finish(14);return;}startBuildingFire(e.tb,false);e.outed=true;e.heat=40;
   if(d<700)setTimeout(()=>{if(!e.dead)toast("🔥 <b>방화범이 불을 지르고 달아난다!</b><br>잡으면 사례금 <b>"+wonKo(VIL_PAY)+"</b>",4200);},1600);}
  finish(14);}
 function vilDown(e,mine){if(e.vil==="twin"){twinDown(e,mine);return;}mkCrime(e.x,e.y,mine?-8:0);if(!mine||e.gone)return;player.money+=VIL_PAY;sCoin();addKarma("good","robber");
@@ -22057,6 +22061,8 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-30",title:"용병에게 집 맡기기",items:["용병 창에서 집 지키기를 누르면 용병이 내 집 앞을 지킨다","집에 불이 나면 용병이 전화로 알려 주고 직접 끈다","방화범과 신창완도 막아 준다. 여러 명을 맡기면 더 잘 막는다"]},
+ {date:"2026-12-30",title:"집 화재 · 불 끄기",items:["방화나 화재로 집에 불이 나면 꺼질 때까지 못 들어간다","불은 30%를 넘으면 잘 안 꺼지고, 50%부터 대형 화재, 70%부터는 소방차가 와야 꺼진다","소방관이 쓰러지면 불이 잘 안 꺼진다","내 집이 모두 타면 전 재산의 5%를 잃는다"]},
  {date:"2026-12-30",title:"신창완은 부잣집과 은행만 턴다",items:["신창완이 서민은 건드리지 않고 부잣집과 은행만 턴다","내가 부자면 내 집이나 은행 예금도 털린다. 신창완이 잡히면 돈을 돌려받는다","달리기가 더 빨라져서 잡기 어려워졌다","잡혀도 금방 탈옥한다"]},
  {date:"2026-12-30",title:"신창완 모습 수정",items:["신창완이 옆이나 뒤를 볼 때 보이지 않던 오류를 고쳤다"]},
  {date:"2026-12-30",title:"새 시민 · 체포 · 경찰서와 교도소",items:["거리의 사람들과 경찰이 새 모습으로 바뀌었다","사고를 친 사람은 누구든 체포되어 갇힌다. 가끔 사람들끼리 싸운다","탈옥수 신창완이 나타난다. 잡으면 현상금을 받는다","경찰서 안을 걸어 다닐 수 있고, 유치장과 이어진다","남산에 서울교도소가 생겼다. 교도소 안도 모두 새로 만들었다"]},
@@ -25517,7 +25523,7 @@ const OUT_IN=[22,38],OUT_HIDE=[45,75],OUT_RICH=5e8,OUT_ME=1e8,SW_REST=900000;let
 const swLoad=d=>{const n=v=>Number.isFinite(+v)?clamp(Math.floor(+v),0,2e8):0;d=d&&typeof d==="object"?d:{};return{h:n(d.h),b:n(d.b),t:Math.min(+d.t||0,Date.now())};};
 const swOf=()=>story.sw||(story.sw=swLoad()),swOk=()=>Date.now()-swOf().t>SW_REST;
 function outSpots(){const L=[],in1=inInterior&&inInterior.homeId;
- PROPERTIES.forEach(h=>{const me=ownedHomes.has(h.id);if(me?!(player.money>=OUT_ME&&swOk())||in1===h.id:h.vl||h.price<OUT_RICH)return;L.push({k:"home",n:h.name,x:h.x,y:h.y+16,me});});
+ PROPERTIES.forEach(h=>{const me=ownedHomes.has(h.id);if(me?!(player.money>=OUT_ME&&swOk())||in1===h.id:h.vl||h.price<OUT_RICH)return;L.push({k:"home",id:h.id,n:h.name,x:h.x,y:h.y+16,me});});
  BUILDINGS.forEach(b=>{if(/한강은행/.test(b.name)&&!(b.fire>0)&&!(inInterior&&inInterior.kind==="bank"))L.push({k:"bank",n:b.name.replace(/^\S+ /,""),x:b.x+b.w/2,y:b.y+b.h+26,me:bank.dep>=OUT_ME&&swOk()});});return L;}
 const outNear=(o,r,see)=>outSpots().map(t=>[t,dist(t,o)]).filter(a=>a[1]<r&&(!see||lineOfSight(o.x,o.y,a[0].x,a[0].y+20))).sort((a,b)=>a[1]-b[1]).map(a=>a[0])[0];
 /* 턴 돈. 내 것이면 가진 돈의 2%까지만 (많아야 5,000만 원) 가져가고, 신창완이 잡히면 돌아온다 */
@@ -25536,6 +25542,7 @@ function outAct(e,d,dt){
  e.vx*=.6;e.vy*=.6;e.face=-Math.PI/2;
  if(!q.n){q.n=1;q.w=2.8;floater(e.x,e.y-98,"🔧 철컥… 철컥…","#ffe9a8");}
  if((q.w-=dt)>0)return true;
+ {const gd=T.me&&T.id&&hgdStop(T.id,e);if(gd){e.crime=null;e.ccd=rand(100,160);e._rn=0;e.crimeRun=9;e.crimeFrom={x:T.x,y:T.y-60};floater(e.x,e.y-98,"어이쿠, 지키는 사람이 있네","#ffe9a8");hgdCall(gd,"신창완이 집을 털려고 해서 쫓아냈습니다!");return true;}}
  floater(e.x,e.y-98,T.k==="bank"?"금고 구경 좀 하겠습니다":"실례합니다","#ffe9a8");e.crime=null;enemies=enemies.filter(o=>o!==e);outIn={e,T,end:timeNow+rand(5,8)};return true;}
 function outTick(){
  if(outIn&&timeNow>outIn.end){const{e,T}=outIn;outIn=null;e.x=T.x;e.y=T.y+6;e.vx=e.vy=0;e._take=(e._take||0)+outTake(T);e._rn=0;e.crimeRun=9;e.crimeFrom={x:T.x+rand(-60,60),y:T.y-60};e.ccd=rand(90,150);enemies.push(e);
@@ -28700,9 +28707,9 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
 function startBuildingFire(b,byPlayer){
  initBuildingState(b);
  if(b.fire>0)return;
- b.fire=b.hp<b.maxhp*.5?35:8;b._hs=b._fl=b._cT=undefined;b._ht=b._fw=b._lv=b._ash=0;b._ff=null;b._ffGo=0;b._wet=0;b._luc=0;b._fk=null;b._fgen=0;b._fireNews=true;b.repairT=0;
+ b.fire=b.hp<b.maxhp*.5?35:8;b._hs=b._fl=b._cT=undefined;b._ht=b._fw=b._lv=b._ash=0;b._ff=null;b._ffGo=b._gTold=0;b._wet=0;b._luc=0;b._fk=null;b._fgen=0;b._fireNews=true;b.repairT=0;
  news("속보: "+b.name+"에 화재가 발생했습니다. 소방차가 출동 중입니다.");
- toast(b.home&&ownedHomes.has(b.home)?"🔥 <b>내 집 "+b.name+"에 불이 났다!</b><br>불이 꺼질 때까지 집에 들어갈 수 없다":"🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
+ if(!homeGuards(b.home||(vlIs(b.name)?"villa":"")).length)toast(b.home&&ownedHomes.has(b.home)?"🔥 <b>내 집 "+b.name+"에 불이 났다!</b><br>불이 꺼질 때까지 집에 들어갈 수 없다":"🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-(b.x+b.w/2),ci.y-(b.y+b.h/2))<420)ci.panic=Math.max(ci.panic,6);});
  stockShock("호텔",-0.02,"화재");stockShock("유통",-0.015,"화재");
  if(byPlayer)addKarma("bad","fire");
@@ -28762,7 +28769,7 @@ const fireLv=b=>b.fire<30?0:b.fire<50?1:b.fire<70?2:3,FIRE_NM=["작은 불","번
 let fireW={n:FW_MAX,re:0,cd:0,id:0};
 const fireSpot=b=>({x:b.x+b.w*(b._hs===undefined?.5:b._hs),y:b.y+b.h+18}),fireNear=b=>(FIRE_HOT[fireLv(b)]||90)+32;
 function fireTick(dt){if(citizens.some(c=>c._ffOut))citizens=citizens.filter(c=>!c._ffOut);fireW.cd-=dt;if(fireW.n<FW_MAX){if(fireW.n>0)fireW.id+=dt;if(!fireW.n||fireW.id>2.5){fireW.re+=dt;if(fireW.re>=FW_FILL){fireW.n=FW_MAX;fireW.re=fireW.id=0;beep(740,.12,"sine",.04);}}}}
-function fireSpotTick(b,dt){const lv=fireLv(b),mine=b.home?ownedHomes.has(b.home):vlIs(b.name)&&vlMine();
+function fireSpotTick(b,dt){hgdFire(b,dt);if(!(b.fire>0))return;const lv=fireLv(b),mine=b.home?ownedHomes.has(b.home):vlIs(b.name)&&vlMine();
  if(lv>(b._lv||0)&&b.hp>0){if(mine||Math.hypot(b.x+b.w/2-player.x,b.y+b.h-player.y)<900)toast("🔥 <b>"+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>"+["","불이 번져서 잘 꺼지지 않는다","<b>대형 화재</b>가 됐다! 물을 계속 뿌려야 한다","<b>이제 소방차가 와야 끌 수 있다!</b>"][lv],4200);if(lv===2)news("속보: "+b.name+" 화재가 대형 화재로 번졌습니다.");}b._lv=lv;
  if((b._ht=(b._ht||0)-dt)<=0){b._ht=rand(4.5,6.5);const o=b._hs===undefined?.5:b._hs,g=Math.min(.42,170/b.w);let n=o;for(let i=0;i<9&&Math.abs(n-o)<g;i++)n=rand(.12,.88);b._hs=n;}
  /* 소방차가 없으면 다시 부른다 */
@@ -28800,6 +28807,32 @@ function fireMark(b){const P=fireSpot(b);if(Math.hypot(player.x-P.x,player.y-P.y
   if(fireW.n<FW_MAX){const W=66,y2=player.y+16;px(ctx,player.x-W/2-2,y2-2,W+4,10,"rgba(10,14,30,.85)");px(ctx,player.x-W/2,y2,W*(fireW.n?fireW.n/FW_MAX:fireW.re/FW_FILL),6,fireW.n?"#7dd3fc":"#8a93a8");}});}
 function homeFlames(b){ /* 집 그림 위로 창문마다 불길이 새어 나온다 */
  for(let r=0;r<3;r++)for(let i=0;i<4;i++){if(hash2(i+r*4,b.x)*70>b.fire+14)continue;const x=b.x+b.w*(.17+i*.2+hash2(r,i)*.06),y=b.y+b.h*(.36+r*.24),H=(16+b.fire*.4)*(.8+hash2(i+r*5,3)*.4+Math.sin(timeNow*7+i*2+r)*.12);flame(x,y,14+b.fire*.12,H,i+r*4);}}
+/* ===== 용병에게 집 맡기기 =====
+   m.g = 지키는 집. 구역 순찰에서 빠져 집 앞에 선다. 불이 나면 전화로 알리고 직접 끄며, 방화범과 신창완을 막는다 */
+const hgdOn=m=>!!m.g&&ownedHomes.has(m.g)&&!(m.r>0)&&!m.f&&!m.j,homeGuards=id=>id?hgOf().team.filter(m=>m.g===id&&hgdOn(m)):[],hgdName=id=>(PROPERTIES.find(h=>h.id===id)||{name:"집"}).name,hgdHomes=()=>PROPERTIES.filter(h=>ownedHomes.has(h.id)),hgdNick=m=>tmName(m).split(" ").pop();
+function crewGuard(m,id){const h=hgOf();if(!h.team.includes(m)||m.j||m.r>0)return;const e=tfMen("my").find(e=>e._mm===m);
+ if(id&&ownedHomes.has(id)){m.g=id;m.f=0;if(e){e._foe=null;floater(e.x,e.y-112,"집은 제가 지키겠습니다!","#a7f3c9");if(dist(e,player)<900&&!e._ms)e._bye=0;}toast("🏠 <b>"+tmName(m)+"</b>이(가) <b>"+hgdName(id)+"</b>을(를) 지킨다<br>불이 나거나 도둑이 오면 바로 알려 준다",3400);}
+ else{m.g=0;if(e){e._tz=m.z;e.homeX=e.x;e.homeY=e.y;e.wt=0;}toast("🧭 <b>"+tmName(m)+"</b>이(가) 집 지키기를 끝냈다",2400);}
+ tfMenT=0;saveGame(true);}
+let hgdT=0;
+function hgdTick(dt){if((hgdT-=dt)>0)return;hgdT=.6;const h=hgOf();for(const m of h.team)if(m.g&&!ownedHomes.has(m.g))m.g=0;
+ if(inInterior||inStation||player.dead||sera.s===2)return;const out=tfMen("my");
+ for(const H of hgdHomes()){const L=homeGuards(H.id);if(!L.length)continue;const D=Math.hypot(H.x-player.x,H.y-player.y);
+  L.slice(0,3).forEach((m,i)=>{let e=out.find(e=>e._mm===m);const X=H.x+[-78,78,0][i],Y=H.y+[74,74,104][i];
+   if(e&&e._ms)return;
+   if(!e){if(D>1350||TM[m.k].nm&&citizens.some(c=>c.npcId===m.k&&!c.dead&&inView(c.x,c.y,60)))return;e=crewMake(m,X,Y);e._tz=m.z;e.wx=X;e.wy=Y;e.face=Math.PI/2;collide(e,14);enemies.push(e);}
+   else if(Math.hypot(e.x-H.x,e.y-H.y)>620&&!e._foe&&!inView(e.x,e.y,60)&&!inView(X,Y,60)){e.x=X;e.y=Y;e.vx=e.vy=0;collide(e,14);}
+   e.homeX=H.x;e.homeY=H.y+90;e._hgd=H.id;if(e._foe)return;
+   const b=homeFire(H.id);if(b){const P=fireSpot(b);e.wx=P.x+(i===1?80:i?0:-80);e.wy=P.y+78;e.wt=2;if(Math.hypot(P.x-e.x,P.y-e.y)<190){e.face=Math.atan2(P.y-30-e.y,P.x-e.x);if(inView(e.x,e.y,60))for(let k=0;k<14;k++)particles.push({x:e.x+Math.cos(e.face)*18,y:e.y-34,vx:Math.cos(e.face)*rand(140,230)+rand(-18,18),vy:Math.sin(e.face)*rand(110,190)-rand(40,100),t:-k*.04,life:rand(.35,.6),col:pick(["#7dd3fc","#bfe0ff","#ffffff"]),size:rand(4,7)});}}
+   else if((e.wt||0)<1||Math.hypot(e.wx-H.x,e.wy-H.y-90)>240){e.wt=rand(5,10);e.wx=X+rand(-46,46);e.wy=Y+rand(-12,26);}});}}
+/* 불이 났을 때: 지키는 용병이 전화하고, 70% 전까지는 직접 끈다 */
+function hgdFire(b,dt){const id=b.home||(vlIs(b.name)?"villa":""),L=homeGuards(id);if(!L.length)return;
+ if(!b._gTold){b._gTold=1;hgdCall(L[0],"<b>"+hgdName(id)+"</b>에 불이 났습니다! 제가 끄고 있을 테니 빨리 와 주세요!");}
+ if(fireLv(b)>2){if(b._gTold<2){b._gTold=2;hgdCall(L[0],"불이 너무 커졌습니다! 저 혼자는 못 끕니다. 소방차가 와야 합니다!");}return;}
+ if(!(b._luc>0)){b.fire=Math.max(0,b.fire-dt*Math.min(2.4,.75*L.length));if(b.fire<=0){onFireOut(b,"용병 "+hgdNick(L[0]));hgdCall(L[0],"불을 껐습니다. 이제 들어오셔도 됩니다.");L.forEach(m=>crewExp(m,25));}}}
+function hgdCall(m,t){toast("📞 <b>"+tmName(m)+"</b><br>“"+t+"”",6500);beep(880,.12,"triangle",.05);setTimeout(()=>beep(1046,.14,"triangle",.05),150);}
+/* 막을 확률: 한 명 60%, 두 명 78%, 세 명부터 90% */
+function hgdStop(id,e){const L=homeGuards(id),n=L.length;if(!n||Math.random()>[0,.6,.78,.9][Math.min(3,n)])return null;crewExp(L[0],30);tfMen("my").forEach(o=>{if(o._hgd===id&&!o.dead&&dist(o,e)<700)o._foe=e;});return L[0];}
 const RAIN_OUT=10; /* 비에 불이 꺼지는 시간(초) */
 function onFireOut(b,who){
  b.fire=0;b._ffGo=0;b._wet=0;
@@ -28812,7 +28845,7 @@ function onFireOut(b,who){
  saveGame(true);}
 function updateBuildingsFire(dt){fireTick(dt);
  fireB().forEach(b=>{initBuildingState(b);
-  if(b.fire>0){fireSpotTick(b,dt);
+  if(b.fire>0){fireSpotTick(b,dt);if(!(b.fire>0))return;
    if(b._luc>0){ /* 루시퍼의 불: 30초 동안 비로도 물로도 꺼지지 않는다 */
     b._luc-=dt;b._wet=0;b.hp=Math.max(0,b.hp-dt*b.maxhp*LUC_BURN);
     if(b._luc<=0)b._fk=null;
@@ -29747,7 +29780,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-240";
+const BUILD="20261230-241";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
