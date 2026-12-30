@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlethird-cache-20261230-p194"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlethird-cache-20261230-p195"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -26,7 +26,7 @@ const CORE = [
   "../castle/assets/shop-porsche4-v2.webp",
   "../castle/assets/shop-porsche5-v2.webp",
   "../castle/assets/cars-work-v1.webp",
-  "../castle/assets/lucifer-dirs-v11.png","../castle/assets/courtroom.webp","../castle/assets/prison-v4.webp","../castle/assets/shop-cell-v2.webp","../castle/assets/penthouse-v5.webp","../castle/assets/pent-plant-v1.png","../castle/assets/cinema-lobby-v2.webp","../castle/assets/cinema-hall-v3.webp","../castle/assets/roof-night-v2.webp","../castle/assets/roof-day-v2.webp","../castle/assets/elevator-gold-v2.webp","../castle/assets/elevator-v2.webp","../castle/assets/cafe-v2.webp","../castle/assets/bank-v2.webp","../castle/assets/home-semi-v2.webp","../castle/assets/home-one-v2.webp","../castle/assets/home-two-v2.webp","../castle/assets/home-three-v2.webp","../castle/assets/home-jamsil-v2.webp","../castle/assets/home-jamsil-night-v2.webp","../castle/assets/courtroom-scale.png",
+  "../castle/assets/lucifer-dirs-v11.png","../castle/assets/courtroom.webp","../castle/assets/prison-v4.webp","../castle/assets/shop-cell-v3.webp","../castle/assets/penthouse-v5.webp","../castle/assets/pent-plant-v1.png","../castle/assets/cinema-lobby-v2.webp","../castle/assets/cinema-hall-v3.webp","../castle/assets/roof-night-v2.webp","../castle/assets/roof-day-v2.webp","../castle/assets/elevator-gold-v2.webp","../castle/assets/elevator-v2.webp","../castle/assets/cafe-v2.webp","../castle/assets/bank-v2.webp","../castle/assets/home-semi-v2.webp","../castle/assets/home-one-v2.webp","../castle/assets/home-two-v2.webp","../castle/assets/home-three-v2.webp","../castle/assets/home-jamsil-v2.webp","../castle/assets/home-jamsil-night-v2.webp","../castle/assets/courtroom-scale.png",
   "../castle/assets/lucifer-front-v9.png",
   "../castle/assets/fonts/fonts.css"
 ];
