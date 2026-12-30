@@ -1969,9 +1969,32 @@ DEALER_GONE.add("b|120|1140");
 const DEALER_MORE={BMW:["롤스로이스"],재규어:["랜드로버"],르노:["닛산"],쉐보레:["대우"],현대:["KG","기타"]},dealerBrands=q=>[q.brand,...(DEALER_MORE[q.brand]||[])];
 /* 매장이 있던 자리는 작은 쉼터 */
 /* 하는 일이 없던 상가와 작은 가게도 없앤다. 빈자리(LOTS)는 나무와 잔디로 채우고, 산 사람은 bizLoad에서 돈을 돌려받는다 */
-const LOTS=[{x:130,y:1130,w:360,h:260}],SHOP_GONE=/^(위례 상가|광주 상가|과천 상가|반포 한강상가|서울역 상가|조명 상가|공구 상가|타일 상가|전자 상가|원단 상가|남대문 수입상가|남대문 그릇상가|전통 공예품|부채 가게|귀금속 상가|종로 악기점|명동 기념품|명동 환전소|K-POP 스토어|명동 화장품|의류 도매|동대문 악세서리|을지로 인쇄|연극 포스터|하남 쇼핑몰|천호 로데오)$/;
+const LOTS=[{x:120,y:1130,w:170,h:260}],SHOP_GONE=/^(위례 상가|광주 상가|과천 상가|반포 한강상가|서울역 상가|조명 상가|공구 상가|타일 상가|전자 상가|원단 상가|남대문 수입상가|남대문 그릇상가|전통 공예품|부채 가게|귀금속 상가|종로 악기점|명동 기념품|명동 환전소|K-POP 스토어|명동 화장품|의류 도매|동대문 악세서리|을지로 인쇄|연극 포스터|하남 쇼핑몰|천호 로데오)$/;
 for(let i=BUILDINGS.length;i--;){const b=BUILDINGS[i];if(b.art||b.zoo||!SHOP_GONE.test(b.name))continue;BUILDINGS.splice(i,1);DEALER_GONE.add("b|"+Math.round(b.x)+"|"+Math.round(b.y));
  if(!BUILDINGS.some(o=>o.x<b.x+b.w&&o.x+o.w>b.x&&o.y<b.y+b.h&&o.y+o.h>b.y))LOTS.push({x:b.x,y:b.y,w:b.w,h:b.h});}
+/* 집 정면 그림 크기와 문이 있는 가로 자리. 문이 h.x에 오게 놓는다 */
+const HOME_PIC={semi:[290,299,.37],one:[342,389,.5],two:[353,428,.56],three:[419,459,.42],jamsil:[386,483,.5]};
+/* 가게 정면 그림: 이름으로 고른다 (안쪽 그림을 고르는 shopRoomKey와 같은 갈래). 명품샵·백화점·관청·유명한 건물은 원래 모습 그대로 */
+const BLD_PIC={ak:[453,301],bank:[441,240],book:[451,381],burger:[466,365],cafe:[423,376],chick:[433,302],cloth:[445,396],conv:[470,321],flower:[442,422],galleria:[454,199],gogi:[467,362],hosp:[484,287],hotel:[374,446],hyundai:[408,374],lotte:[409,337],market:[499,274],nc:[435,319],office:[442,418],pharm:[488,334],shinsegae:[428,370],snack:[475,353],soup:[432,267],theater:[480,298]};
+function bldPic(b){const n=b.name||"";if(b.dept)return b.dept;if(b.art||b.zoo||b.lux||b.police||/백화점|케이블카|비닐|정미소|농기구|회관$|직판장|경찰|소방|군부대/.test(n)&&!/세종문화회관/.test(n))return null;
+ if(b.cloth)return"cloth";if(/은행/.test(n))return"bank";if(/병원/.test(n))return"hosp";if(/편의점/.test(n))return"conv";
+ if(b.food||/카페|찻집|떡|국밥|맛집|먹거리|먹자|족발|분식|디저트|노포|호프|갈치|포장마차|순대/.test(n))return/고깃|갈비|맛집|먹자|족발|순대/.test(n)?"gogi":/카페|커피|찻집|디저트/.test(n)?"cafe":/버거/.test(n)?"burger":/치킨|호프|포장마차/.test(n)?"chick":/분식|떡|먹거리|만두/.test(n)?"snack":"soup";
+ return/약국/.test(n)?"pharm":/서점/.test(n)?"book":/꽃/.test(n)?"flower":/시장/.test(n)?"market":isClothingShop(n)?"cloth":/호텔/.test(n)?"hotel":/극장|세종문화회관/.test(n)?"theater":/테크노|법조|오피스|무역|빌딩|학원가|프레스|한강물산/.test(n)?"office":null;}
+/* 그림이 늘어나지 않게 건물 자리를 그림 비율에 맞춘다. 문 앞줄은 그대로 두고 뒤쪽을 줄인다. 가게 주인 기록은 옛 자리 열쇠(KEY_OLD)로 이어진다 */
+/* 백화점 여섯 곳: 실제 동네 빈자리에 세운다. 롯데는 명동 백화점 자리를 그대로 잇고, 갤러리아 자리의 사무실은 산 값을 돌려준다 */
+{const m=BUILDINGS.find(b=>b.name==="명동 백화점");if(m)Object.assign(m,{name:"롯데백화점 본점",dept:"lotte"});
+ for(const[k,n,x,y,w]of[["galleria","갤러리아백화점 명품관",10010,8312,776],["hyundai","현대백화점 무역센터점",10430,9512,364],["shinsegae","신세계백화점 강남점",6766,8312,300],["nc","NC백화점 송파점",12406,13540,364],["ak","AK플라자 백화점 분당점",10006,17140,364]]){
+  const c=o=>o.x<x+w&&o.x+o.w>x&&o.y<y+358&&o.y+o.h>y;
+  for(let i=BUILDINGS.length;i--;)if(c(BUILDINGS[i])){DEALER_GONE.add("b|"+Math.round(BUILDINGS[i].x)+"|"+Math.round(BUILDINGS[i].y));BUILDINGS.splice(i,1);}
+  for(let i=LOTS.length;i--;)if(c(LOTS[i]))LOTS.splice(i,1);
+  BUILDINGS.push({x,y:y+3,w,h:355,name:n,c:"#cfc6b4",roof:"#8a8478",sign:"#fff",dept:k});}}
+const KEY_OLD=new Map();
+BUILDINGS.forEach(b=>{const k=bldPic(b);if(!k)return;const[iw,ih]=BLD_PIC[k],a=ih/iw*.955,ey=b.y+b.h,ox=b.x,oy=b.y,ow=b.w;
+ const oh=BUILDINGS.some(o=>o!==b&&o.x<b.x+b.w&&o.x+o.w>b.x&&o.y<b.y&&o.y+o.h>b.y-190)||expOnRoad(b.x+b.w/2,b.y-110)||expOnRoad(b.x+b.w/2,b.y-60)||b.x<CORE_W&&b.y<CORE_H?60:120;
+ const w=Math.round(Math.min(b.w,(b.h+oh-4)/a)),h=Math.round(Math.min(b.h,w*a*.84));
+ Object.assign(b,{x:Math.round(ox+(ow-w)/2),w,h,y:Math.round(ey-h),art:"../castle/assets/bld-"+k+"-v1.webp",ab:Math.round(ih*.955),oh,pic:k});
+ KEY_OLD.set("b|"+b.x+"|"+b.y,"b|"+Math.round(ox)+"|"+Math.round(oy));
+ if(b.y-oy>=150)LOTS.push({x:ox,y:oy,w:ow,h:b.y-oy-46,back:1});});
 const LOT_G=new Map();for(const l of LOTS)for(let i=Math.floor(l.x/400);i<=(l.x+l.w)/400;i++)for(let j=Math.floor(l.y/400);j<=(l.y+l.h)/400;j++){const k=i*1000+j;LOT_G.has(k)?LOT_G.get(k).push(l):LOT_G.set(k,[l]);}
 const inLot=(x,y)=>{const L=LOT_G.get(Math.floor(x/400)*1000+Math.floor(y/400));return !!L&&L.some(l=>x>l.x&&x<l.x+l.w&&y>l.y&&y<l.y+l.h);};
 /* 한강 충돌: 다리 구간만 비워둔다 (기존 다리 + 확장 대로·고속도로 다리) */
@@ -8131,12 +8154,12 @@ if(document.fonts){document.fonts.ready.then(()=>{clearBuildingCache(0);clearObj
 function drawBuilding(b){
  if(b.zoo){drawZooGate(b);return;}
  const nf=nightFactor(),rm=Math.max(52,b.w*.13+12),bm=Math.max(46,b.w*.2+16);
- if(b.x-20>cam.x+VW/ZOOM/2+8||b.x+b.w+rm<cam.x-VW/ZOOM/2-8||b.y-60>cam.y+VH/ZOOM/2+8||b.y+b.h+bm<cam.y-VH/ZOOM/2-8)return;
+ if(b.x-20>cam.x+VW/ZOOM/2+8||b.x+b.w+rm<cam.x-VW/ZOOM/2-8||b.y-(b.oh||60)>cam.y+VH/ZOOM/2+8||b.y+b.h+bm<cam.y-VH/ZOOM/2-8)return;
  const sig=SCALE+"|"+(nf>.32?2:nf>.3?1:0)+"|"+isTouch()+"|"+b.name+"|"+b.price+"|"+b.heal+"|"+b.c+"|"+b.roof+(b.art?"|"+(bldArt(b)?1:0):"");
  let e=_bldCache.get(b);
  if(e&&e.sig!==sig){dropBuildingCache(b);e=null;}
  if(!e){
-   const ox=snapB(b.x-20),oy=snapB(b.y-60),cw=Math.ceil((b.x+b.w+rm-ox)*SCALE),ch=Math.ceil((b.y+b.h+bm-oy)*SCALE),bytes=cw*ch*4;
+   const ox=snapB(b.x-20),oy=snapB(b.y-(b.oh||60)),cw=Math.ceil((b.x+b.w+rm-ox)*SCALE),ch=Math.ceil((b.y+b.h+bm-oy)*SCALE),bytes=cw*ch*4;
    let ok=_bldBaked<2; /* 한 화면에 두 채까지만 새로 만들어 걸을 때 끊기지 않게 */
    while(ok&&_bldBytes+bytes>_bldMax()){const f=_bldCache.entries().next().value;
      if(!f||_bldFrame-f[1].at<3){ok=false;break;} /* 다 지금 보이는 건물이면 그냥 바로 그린다 */
@@ -9465,6 +9488,7 @@ function staticSolids(){
    {x:2300,y:2302,w:530,h:156},{x:2970,y:2302,w:760,h:156},
    {x:3870,y:2302,w:760,h:156},{x:4770,y:2302,w:1065,h:156},
    {x:5975,y:2302,w:760,h:156},{x:6875,y:2302,w:525,h:156}, /* 청계천 (다리 구간 제외) */
+   ...PROPERTIES.map(homeBox).filter(Boolean).map(B=>({x:B.x+4,y:B.y+B.h*.35,w:B.w-8,h:B.h*.65-24})), /* 그림으로 선 집 */
    ...hanRiverSolids(), /* 한강 전체 (다리 구간만 비워둔다) */
    {x:5520,y:1500,w:280,h:190}, /* 동대문 */
    {x:11380-184,y:8280-62,w:368,h:88}, /* 골든캐슬 타워 포디움 (광장·로비 앞은 걸어다닐 수 있다) */
@@ -11899,9 +11923,10 @@ function cineTick(dt){
  if($("cineGo"))$("cineGo").onclick=()=>{closePanel();if(inInterior||inStation||player.jailed){toast("🧭 밖으로 나간 뒤 지도에서 <b>골든캐슬</b>을 찾아가자",3600);return;}startAutoNav({x:h.x,y:h.y,fare:0,dist:Math.hypot(h.x-player.x,h.y-player.y)*10,label:"골든캐슬"});};}
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=false;
-const NOTICE={id:"1230i",title:"새 나무와 잔디밭",items:[
+const NOTICE={id:"1230j",title:"새 가게와 집 모습",items:[
+ ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐다. 가지고 있던 가게와 집은 그대로다."],
  ["🏎 광화문 자동차 매장이 없어졌다","차는 브랜드 매장에서 산다. 롤스로이스는 <b>BMW</b>, 랜드로버는 <b>재규어</b>, 닛산은 <b>르노</b>, 대우는 <b>쉐보레</b>, KG와 승용차·중고 승용차는 <b>현대</b> 매장에서 함께 판다. 이 매장을 가지고 있었다면 산 값을 돌려받는다."],
- ["🌿 빈 상가를 정리했다","들어가도 할 일이 없던 상가와 작은 가게를 없애고 나무와 벤치가 있는 쉼터로 바꿨다. 그 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다. 향수와 선크림, 립밤은 <b>명동 백화점</b>에서 판다."],
+ ["🌿 빈 상가를 정리했다","들어가도 할 일이 없던 상가와 작은 가게를 없애고 나무와 벤치가 있는 쉼터로 바꿨다. 그 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다. 향수와 선크림, 립밤은 <b>백화점</b>에서 판다."],
  ["🌳 나무를 새로 심었다","은행나무, 벚나무, 소나무, 느티나무, 플라타너스 <b>열 종류</b>와 덤불을 심었다. 길마다 가로수가 다르고, 한강공원에는 벚나무가 많다. 공원과 산, 들판에는 <b>새 잔디</b>를 깔고 구불구불한 흙길과 꽃밭, 돌, 연못을 놓았다."],
  ["🍜 새 자판기와 쓰레기통","거리 곳곳에 <b>라면, 아이스크림, 간식</b> 자판기가 생겼다. <b>컵라면 10가지와 아이스크림 10가지</b> 중에서 골라 산다. 라면은 체력, 아이스크림은 기력이 많이 찬다. 공원과 지하철역에는 분리수거함도 생겼다."],
  ["💡 거리가 달라졌다","가로등 세 종류와 <b>전봇대</b> 두 종류를 새로 세웠다. 전봇대는 큰길을 따라 <b>전선</b>으로 이어지고, 밤이면 가로등 아래 길바닥이 환해진다."],
@@ -11995,7 +12020,7 @@ const BIZ_PUBLIC=/정부서울청사|서울시청|세종문화회관|우체국|�
 let biz={own:{},ev:300},_bizL=null,_bizM=null,_bizT=0;
 function bizReset(){mkLoad(null);biz={own:{},ev:300};_bizT=0;if(typeof ownedHomes!=="undefined"&&ownedHomes.has("home8"))bizGift();}
 const bizHash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
-const bizKey=(x,y)=>"b|"+Math.round(x)+"|"+Math.round(y); /* 이름이 바뀌어도 같은 건물 */
+const bizKey=(x,y)=>{const k="b|"+Math.round(x)+"|"+Math.round(y);return KEY_OLD.get(k)||k;}; /* 이름이 바뀌어도 같은 건물 */
 const bizRound=v=>{const p=Math.pow(10,Math.max(4,Math.floor(Math.log10(v))-2));return Math.round(v/p)*p;};
 function bizList(){
  if(_bizL)return _bizL;const L=[],H=PROPERTIES.find(h=>h.id==="home8");
@@ -21465,20 +21490,20 @@ $("destClose").onclick=()=>{$("destScr").style.display="none";toast("열차에�
 function wonKo(n){const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=Math.round(n%1e4);
  return [e?e.toLocaleString()+"억":"",m?m.toLocaleString()+"만":"",w||!e&&!m?w.toLocaleString():""].filter(Boolean).join(" ")+(w||!e&&!m?"원":" 원");}
 const PROPERTIES=[
- {id:"home14",name:"광화문 반지하",x:540,y:1940,price:18000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
- {id:"home1",name:"광화문 오피스텔 원룸",x:528,y:1260,price:28000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
- {id:"home2",name:"광화문 투룸",x:2072,y:1260,price:52000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
- {id:"home3",name:"덕수궁 돌담길 주택",x:445,y:3630,price:130000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
- {id:"home4",name:"명동 아파트",x:5042,y:3260,price:90000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
+ {id:"home14",name:"광화문 반지하",x:540,y:1940,pw:190,price:18000000,room:"semi",tier:1,desc:"길가 창문으로 발걸음이 보이는 반지하. 좁아도 침대·책상·주방·욕실이 다 있다."},
+ {id:"home1",name:"광화문 오피스텔 원룸",x:400,y:1385,pw:196,price:28000000,room:"one",tier:1,desc:"광화문광장 바로 옆 원룸. 침실·욕실·주방·거실이 다 있다."},
+ {id:"home2",name:"광화문 투룸",x:2042,y:1080,pw:150,price:52000000,room:"two",tier:2,desc:"세종대로가 보이는 투룸. 악마들과 살기 넉넉하다."},
+ {id:"home3",name:"덕수궁 돌담길 주택",x:585,y:3890,pw:150,price:130000000,room:"three",tier:2,desc:"돌담길 옆 조용한 주택. 마당 대신 골목이 있다."},
+ {id:"home4",name:"명동 아파트",x:5482,y:3240,pw:200,price:90000000,room:"three",tier:3,desc:"명동 한복판 아파트. 쇼핑과 계약 모두 가깝다."},
  {id:"home5",name:"시청 펜트하우스",x:2022,y:2660,price:660000000,tier:3,desc:"서울광장이 내려다보이는 펜트하우스. 침실·옷방·욕실·넓은 거실에 테라스 전망까지 있다."},
- {id:"home6",name:"동대문 오피스텔",x:5650,y:2950,price:25000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
+ {id:"home6",name:"동대문 오피스텔",x:5650,y:3090,pw:230,price:25000000,room:"one",tier:2,desc:"동대문시장이 내려다보이는 오피스텔. 밤시장 구경이 가깝다."},
  {id:"home7",name:"한강뷰 펜트하우스",x:5200,y:5650,price:1810000000,tier:3,desc:"한강이 한눈에 보이는 펜트하우스. 테라스 난간에서 야경을 볼 수 있다."},
  {id:"home8",name:"골든캐슬",x:11380,y:8280,price:9010000000,tier:3,golden:true,desc:"청담동 한복판 9층 건물 전체를 통째로 판다. 1층 카페, 2층 바, 3층 휴게실, 4층 게임룸, 5층 영화관, 6층 수영장·스파, 7층 도서관, 8층 파티룸, 9층 펜트하우스까지 있다. 엘리베이터로 층을 오간다."},
- {id:"home9",name:"잠실 한강뷰 아파트",x:16180,y:8280,price:510000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
- {id:"home10",name:"방배 주택",x:4180,y:9480,price:150000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
- {id:"home11",name:"과천 전원주택",x:4600,y:13300,price:100000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
- {id:"home12",name:"하남 전원주택",x:20980,y:4680,price:65000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
- {id:"home13",name:"성남 들판 주택",x:10400,y:15600,price:70000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
+ {id:"home9",name:"잠실 한강뷰 아파트",x:16270,y:8600,pw:290,price:510000000,room:"jamsil",tier:3,desc:"안방 유리문을 열면 한강이 한눈에 보이는 베란다가 있는 잠실 아파트."},
+ {id:"home10",name:"방배 주택",x:4180,y:9700,pw:250,price:150000000,room:"three",tier:2,desc:"사당·방배 카페거리 옆 조용한 주택."},
+ {id:"home11",name:"과천 전원주택",x:4600,y:13300,pw:250,price:100000000,room:"three",tier:2,desc:"과천 들판 한가운데 전원주택. 청계산이 보인다."},
+ {id:"home12",name:"하남 전원주택",x:21040,y:4860,pw:190,price:65000000,room:"two",tier:2,desc:"강동·하남 들판 옆 전원주택. 논밭과 검단산이 가깝다."},
+ {id:"home13",name:"성남 들판 주택",x:10520,y:15720,pw:230,price:70000000,room:"two",tier:2,desc:"성남 들판 옆 주택. 판교·분당 방향으로 가기 좋다."}
 ];
 /* 골든캐슬: 9층 건물 전체가 플레이어 소유. 집 버튼은 9층 펜트하우스로 간다. */
 const BEST_HOME_ID="home8";
@@ -23494,7 +23519,7 @@ function drawTreeArt(t){const A=TREE_ART[t.k];if(!A){treeS(t);return;}
  t.a=t.a===undefined?1:t.a+((hide?.38:1)-t.a)*.18;if(t.a<.985)ctx.globalAlpha=t.a;
  const ok=treeArt(t.k,t.x,t.y+6,t.f);ctx.globalAlpha=1;if(!ok)treeS(t);}
 /* 쉼터 벤치: 한 곳 걸러 하나. 차도나 건물에 걸치면 놓지 않는다 */
-LOTS.forEach((l,i)=>{const x=Math.round(l.x+l.w*.47),y=Math.round(l.y+l.h*.62);if(i%2===0&&!rectOnRoad(x,y,76,34)&&!rectInBuilding(x,y,76,34)&&!inParkingBay(x+38,y+15,40)){FACILITIES.push({type:"bench",x,y,w:76,h:30});FAC_SOLIDS.push({x,y:y+8,w:76,h:22});}});
+LOTS.forEach((l,i)=>{const x=Math.round(l.x+l.w*.47),y=Math.round(l.y+l.h*.62);if(!l.back&&i%2===0&&!rectOnRoad(x,y,76,34)&&!rectInBuilding(x,y,76,34)&&!inParkingBay(x+38,y+15,40)){FACILITIES.push({type:"bench",x,y,w:76,h:30});FAC_SOLIDS.push({x,y:y+8,w:76,h:22});}});
 /* 연못: 물에는 못 들어가고, 연못과 흙길 위에 놓여 있던 것은 치운다 */
 for(const p of PONDS)FAC_SOLIDS.push({x:p.x-150,y:p.y-112,w:300,h:170},{x:p.x-20,y:p.y+58,w:150,h:46});
 for(let i=DECOR.length;i--;){const d=DECOR[i];if(nearPond(d.x,d.y,20)||d.type==="shrub"&&nearTrail(d.x,d.y,14))DECOR.splice(i,1);}
@@ -23541,6 +23566,7 @@ for(let i=LAMPS.length;i--;)if(nearPond(LAMPS[i].x,LAMPS[i].y,-6))LAMPS.splice(i
 /* 나무 심기: 길가에는 길마다 정해진 가로수, 공원·산·궁에는 어울리는 나무. 가게 문과 간판, 매장 앞은 가리지 않는다 */
 for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x:Math.round(l.x+l.w*(a+hash2(l.x,l.y+a)*.08-.04)),y:Math.round(l.y+l.h*(b+hash2(l.y,l.x+b)*.08-.04)),r:22}); /* 쉼터 나무 */
 (function placeTrees(){
+ const HB=PROPERTIES.map(homeBox).filter(Boolean);
  /* 칸마다 가까운 것만 적어 두고 찾는다 (전부 훑으면 게임이 늦게 열린다) */
  const cells=(L,m)=>{const g={};for(const q of L)for(let i=Math.floor((q.x-m)/300);i<=Math.floor((q.x+(q.w||0)+m)/300);i++)for(let j=Math.floor((q.y-m)/300);j<=Math.floor((q.y+(q.h||0)+m)/300);j++)(g[i+","+j]=g[i+","+j]||[]).push(q);return(x,y)=>g[Math.floor(x/300)+","+Math.floor(y/300)]||[];};
  const cB=cells(BUILDINGS,215),cL=cells(LAMPS,60),cP=cells(POLES,80),cR=cells(PROPS,60),cF=cells(FACILITIES,70);
@@ -23549,13 +23575,14 @@ for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x
  const near=(L,x,y,m,n)=>L.some(q=>Math.abs(q.x+(q.w||0)/2-x)<m+(q.w||0)/2&&Math.abs(q.y+(q.h||0)/2-y)<(n||m)+(q.h||0)/2);
  const front=(x,y)=>cB(x,y).some(b=>b.zoo?x>b.x-60&&x<b.x+b.w+60&&y>b.y-20&&y<b.y+b.h+170:y>b.y+b.h-16&&y<b.y+b.h+210&&(b.art?x>b.x-90&&x<b.x+b.w+90:x>b.x-20&&x<b.x+b.w+20)); /* 건물 정면 */
  const free=(x,y)=>x>70&&y>70&&x<W-70&&y<H-70&&!onRoad(x,y,17)&&!inParkingBay(x,y,46)&&!cB(x,y).some(b=>x-22<b.x+b.w-6&&x+22>b.x+6&&y-14<b.y+b.h-6&&y+12>b.y+6)&&!front(x,y)&&!isWaterAt(x,y)
-  &&!near(cL(x,y),x,y,52,30)&&!near(cP(x,y),x,y,74,34)&&!near(cR(x,y),x,y,30)&&!near(cF(x,y),x,y,60,46)&&!near(CIRCLES,x,y,90)&&!near(BILLBOARDS,x,y,170,120)&&!KN.some(k=>Math.abs(k.x+14-x)<96&&Math.abs(k.y-y)<80)&&!nearPond(x,y,34)&&!nearTrail(x,y,26);
+  &&!near(cL(x,y),x,y,52,30)&&!near(cP(x,y),x,y,74,34)&&!near(cR(x,y),x,y,30)&&!near(cF(x,y),x,y,60,46)&&!near(CIRCLES,x,y,90)&&!near(BILLBOARDS,x,y,170,120)&&!KN.some(k=>Math.abs(k.x+14-x)<96&&Math.abs(k.y-y)<80)&&!nearPond(x,y,34)&&!nearTrail(x,y,26)&&!HB.some(B=>x>B.x-40&&x<B.x+B.w+40&&y>B.y&&y<B.y+B.h+150);
  const wild=(x,y)=>{const h=hash2(x*.37,y*.41),z=expZoneAt(x,y),palace=x>5540&&x<5860&&y<1720||x>940&&x<1660&&y<1800;
   if(z==="mountain")return h<.36?"pine2":h<.72?"pine3":h<.84?"zelk":h<.93?"ginkgo2":"cherry2";
   if(palace)return h<.5?"pine3":h<.7?"pine2":h<.86?"ginkgo2":"cherry2";
   if(y>5540&&y<6310)return h<.5?"cherry2":h<.75?"zelk":"plane"; /* 한강공원은 벚꽃길 */
   return h<.28?"zelk":h<.48?"cherry2":h<.66?"ginkgo2":h<.82?"plane":h<.91?"pine2":"pine3";};
  const street=(i,x,y)=>{const h=hash2(x*.21,y*.33);return[h<.35?"ginkgo1":"ginkgo3","plane",h<.6?"cherry1":"ginkgo3",h<.3?"ginkgo1":"ginkgo3",h<.55?"pine1":"plane"][i%5];};
+ for(let i=PROPS.length;i--;){const p=PROPS[i],x=p.x+p.w/2,y=p.y+p.h;if(p.type==="crate"&&HB.some(B=>x>B.x-20&&x<B.x+B.w+20&&y>B.y+B.h*.3&&y<B.y+B.h+60))PROPS.splice(i,1);}
  const old=TREES.slice();TREES.length=0;
  const plant=(x,y,k,m)=>{if(crowd(x,y,m)||!free(x,y))return false;const A=TREE_ART[k],t={x,y,r:22,k,f:/2$|3$|zelk|plane/.test(k)&&hash2(y,x)<.5?-1:1};TREES.push(t);add(t);return true;};
  ROADS.forEach((r,i)=>{const hz=r.w>r.h,len=hz?r.w:r.h;if(len<900)return; /* 가로수: 큰길 양쪽 보도에 줄 맞춰 */
@@ -23565,6 +23592,8 @@ for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x
  for(const t of old){const g=isGrassAt(t.x,t.y)||EXP_PARKS.some(p=>t.x>p.x0&&t.x<p.x1&&t.y>p.y0&&t.y<p.y1)||t.x>940&&t.x<1660&&t.y<3050||t.x<760&&t.y>3300&&t.y<4400;
   if(g)plant(t.x,t.y,wild(t.x,t.y),inLot(t.x,t.y)?105:expZoneAt(t.x,t.y)==="mountain"?120:150);}
  for(let i=DECOR.length;i--;){const d=DECOR[i];if(crowd(d.x,d.y,d.type==="shrub"?58:44))DECOR.splice(i,1);}
+ /* 새 그림에는 메뉴판과 화분이 이미 있다. 가게와 집 문 앞을 가리는 옛 상자·간판·고깔·화분은 치운다 */
+ for(let i=DECOR.length;i--;){const d=DECOR[i];if(d.type==="bollard")continue;if(HB.some(B=>d.x>B.x-14&&d.x<B.x+B.w+14&&d.y>B.y+B.h*.3&&d.y<B.y+B.h+50)||d.type!=="bike"&&cB(d.x,d.y).some(b=>(b.pic||b.zoo===undefined&&b.art)&&d.x>b.x-14&&d.x<b.x+b.w+14&&d.y>b.y+b.h-60&&d.y<b.y+b.h+56))DECOR.splice(i,1);}
  _staticSolids=null;
 })();
 /* ===== 경마장 =====
@@ -24589,8 +24618,16 @@ function drawCheongdamTower(h,owned){
  px(ctx,cx-tw/2-9,gy-126,tw+18,3.4,owned?"#4ade80":"#e8c84a");
  ctx.fillStyle="#fff";ctx.fillText(label,cx,gy-107);
 }
+function homeBox(h){const q=h.pw&&HOME_PIC[h.room];return q?{x:h.x-h.pw*q[2],y:h.y+6-h.pw*q[1]/q[0],w:h.pw,h:h.pw*q[1]/q[0]}:null;}
+function drawHomePic(h,B,im){const owned=ownedHomes.has(h.id);
+ pxShadow(ctx,B.x+B.w/2,h.y+2,B.w*.5);px(ctx,B.x+B.w,B.y+B.h*.3,16,B.h*.7-6,"rgba(22,26,20,.16)");
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.imageSmoothingEnabled=false;
+ const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h)),cx=B.x+B.w/2;ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
+ const tw=ctx.measureText(label).width;px(ctx,cx-tw/2-9,B.y-30,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,B.y-30,tw+18,3.4,owned?"#4ade80":"#e8c84a");
+ ctx.fillStyle="#fff";ctx.fillText(label,cx,B.y-11);ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.fillStyle="#cfd3ff";ctx.fillText(h.name,h.x,h.y+24);}
 function drawHouseDoors(drawables){
  PROPERTIES.forEach(h=>{
+   const B=homeBox(h);if(B){if(!inView(B.x+B.w/2,B.y+B.h/2,B.h*.6+60))return;const im=bldArt({art:"../castle/assets/bld-"+h.room+"-v1.webp"});if(im){drawables.push({y:h.y-18,f:()=>drawHomePic(h,B,im)});return;}}
    if(!inView(h.x,h.y,h.id==="home8"?560:220))return;
    drawables.push({y:h.y+34,f:()=>{
      const owned=ownedHomes.has(h.id);
@@ -26880,6 +26917,7 @@ function initBuildingState(b){
  if(b.maxhp===undefined){b.maxhp=buildingMaxHp(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;b._fireNews=false;}
  return b;}
 BUILDINGS.forEach(initBuildingState);
+setTimeout(()=>{for(const k in BLD_PIC)bldArt({art:"../castle/assets/bld-"+k+"-v1.webp"});for(const k in HOME_PIC)bldArt({art:"../castle/assets/bld-"+k+"-v1.webp"});},1500); /* 걷다가 옛 모습이 잠깐 보이지 않게 미리 받아 둔다 */
 function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
  if(angelAtk)return;
  if(inInterior||inStation)return;
@@ -27889,7 +27927,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p184";
+const BUILD="20261230-p185";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
