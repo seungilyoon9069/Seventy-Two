@@ -4373,7 +4373,7 @@ function drawCityHuman(c,e){
    x+=fx*2.6;y-=Math.abs(Math.sin(e.walk*2.2))*1.8;
  }
  if(e.dm){drawDemon(c,x,y,DEMONS[e.dm-1],e.face,e.walk,0,e);if(e.hurtT>.18){c.globalAlpha=.5;pxEllipse(c,x,y-46,20,30,"#ffffff",BLOCK*2);c.globalAlpha=1;}return;}
- if(fkDraw(e,()=>{const go=()=>drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);if(e._ti!==undefined)twinDraw(e,x,y,go);else go();})){if(KILLER_FK[e.sprite]&&!e.vil&&e.attackT>.02)killerSlash(e,x,y);drawCuff(e);return;}
+ if(fkDraw(e,()=>{const go=()=>drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);if(e._ti!==undefined)twinDraw(e,x,y,go);else if(e._ffB)ffDraw(e,x,y,go);else go();})){if(KILLER_FK[e.sprite]&&!e.vil&&e.attackT>.02)killerSlash(e,x,y);drawCuff(e);return;}
  if(FOLK8[e.sprite]){if(e._sh>.02&&!(e._sn&&e._ck<.98)){c.globalAlpha=1-.4*e._sh;drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);c.globalAlpha=1;return;}if(e._sn&&e._ck<.98){c.globalAlpha=Math.max(.01,e._ck);drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);c.globalAlpha=1;return;}drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);return;}
  drawSheet(e,NPC_SHEETS[e.sprite],x,y,e.face,e.walk,moving,e.attackT,e.hurtT,e.small?HUMAN_H*.76:HUMAN_H,
    e.sub==="robber"?{tint:"#101828",tintA:0.34}:{}); /* 강도는 어두운 옷차림 */
@@ -7485,7 +7485,7 @@ function drawCitizenLife(c){
 }
 function drawHuman(e,x,y,face,walk,moving,attackT,hurt){
  if(koOn(e)&&!e._koD){e._koD=true;try{koPose(e,()=>drawHuman(e,x,y,Math.PI/2,0,false,0,0));}finally{e._koD=false;}return;}
- if(fkDraw(e,()=>drawFolk8(e,x,y,face,walk,moving,attackT,hurt))){drawCuff(e);return;}
+ if(fkDraw(e,()=>{const go=()=>drawFolk8(e,x,y,face,walk,moving,attackT,hurt);if(e._ffB)ffDraw(e,x,y,go);else go();})){drawCuff(e);return;}
  if(FOLK8[e.sprite]){drawFolk8(e,x,y,face,walk,moving,attackT,hurt);return;}
  const set=NPC_SHEETS[e.soldier&&/^pol/.test(e.sprite)?(e.soldierSF?"army-sf":"army-maj"):e.swat&&/^pol[01]$/.test(e.sprite)?"pol"+(+e.sprite[3]+2):e.sprite||"cit0"]; /* 일반 특공대원은 검은 제복, 특공대장만 전용 그림 */
  const h=HUMAN_H; /* 시민·경찰·계약자 전부 루시퍼·플레이어와 같은 키·비율 */
@@ -22787,7 +22787,7 @@ const jobLook=role=>{const q=role&&JOB_LOOK.find(q=>q[0].test(role));return q?pi
 const FK_IN={bteller:["bankw","station","office-f"],bmanager:["bankm","bankm","bankboss"],barista:["cafe","store"],"army-maj":["soldier"]},FK_ROLE=[[/간호/,"nurse"],[/의사|약사/,"doctor"],[/경비/,"guard"],[/요리|주방|부엌/,"cook"],[/정비|정미소/,"mech"],[/농부/,"farmer"],[/이장|어르신/,"grandpa"],[/수사관|형사/,"detect"],[/시장 상인/,"market"],[/역무원/,"station"],[/소방/,"fire"]];
 function fkInside(n){if(n.fk||n.npcId||n.sit||n.inJail||!n.sprite)return;const r=n.role||"",q=FK_ROLE.find(q=>q[0].test(r));let k=null;
  if(/^pol[0-3]$/.test(n.sprite))k=q?q[1]:fkPick(COP_FK)[0];else if(FK_IN[n.sprite])k=q?q[1]:pick(FK_IN[n.sprite]);
- else{const m=/^cit([0-7])$/.exec(n.sprite);if(m){if(q)k=q[1];else{const L=CIT_FK.filter(c=>c[1]===+m[1]);if(L.length)k=fkPick(L)[0];}}}
+ else{const m=/^cit([0-7])$/.exec(n.sprite);if(m){if(q)k=q[1]==="fire"?"ff"+irand(1,4):q[1];else{const L=CIT_FK.filter(c=>c[1]===+m[1]);if(L.length)k=fkPick(L)[0];}}}
  if(k)fkSet(n,k);}
 function makeInteriorNPCs(kind,desc){makeInteriorNPCs0(kind,desc);interiorNPCs.forEach(fkInside);}
 function makeInteriorNPCs0(kind,desc){
@@ -28333,7 +28333,7 @@ function burnDown(b){if(b._ash)return;b._ash=1;b.hp=0;if(b.fire<99){if(dist({x:b
 const FT_N=[1,1,2,3],FF_ONE=.35,fireTrucks=b=>cars.filter(c=>c.kind==="fire"&&!c.dead&&c.fireTarget===b&&(c.fireState==="go"||c.fireState==="spray"));
 function fireReport(b,lv,dt){
  if(!b._rep){if(b._rT===undefined)b._rT=rand(60,110);if(b._cry||b._hT||b._gTold)b._rT=Math.min(b._rT,b._rS||(b._rS=rand(14,24)));if(lv>1)b._rT=Math.min(b._rT,5);if((b._rT-=dt)>0)return;
-  b._rep=1;b._cT=0;const c=citizens.filter(c=>!c.dead&&c.act&&c.act.type==="fire"&&c.act.b===b)[0],id=b.home||(vlIs(b.name)?"villa":"");if(c)floater(c.x,c.y-98,"📞 119죠? 여기 불났어요!","#ffe9a8");
+  b._rep=1;b._cT=0;ffLoad();const c=citizens.filter(c=>!c.dead&&c.act&&c.act.type==="fire"&&c.act.b===b)[0],id=b.home||(vlIs(b.name)?"villa":"");if(c)floater(c.x,c.y-98,"📞 119죠? 여기 불났어요!","#ffe9a8");
   if(ownedHomes.has(id)||Math.hypot(b.x+b.w/2-player.x,b.y+b.h-player.y)<1100)toast("📞 "+(c?"시민이":homeGuards(id).length||b._hM?"용병이":"누군가")+" <b>119에 신고했다</b><br>"+b.name+"(으)로 소방차 <b>"+FT_N[lv]+"대</b>가 출동한다",4200);news("속보: "+b.name+" 화재 신고가 들어와 소방대가 출동했습니다.");}
  if((b._cT=(b._cT||0)-dt)>0)return;b._cT=2.5;const n=fireTrucks(b).length;if(n>=FT_N[lv])return;
  if(b._tN&&FT_N[lv]>b._tN&&Math.hypot(b.x+b.w/2-player.x,b.y+b.h-player.y)<1300)toast("🚒 불이 커져서 <b>소방차가 더 온다</b> (모두 "+FT_N[lv]+"대)",3200);b._tN=Math.max(b._tN||0,FT_N[lv]);dispatchFireTruck(b);}
@@ -28341,11 +28341,11 @@ function fireReport(b,lv,dt){
 function truckStop(b,c){if(c._fsB===b&&c._fs)return c._fs;const U=fireTrucks(b).filter(o=>o!==c&&o._fsB===b&&o._fs).map(o=>o._fs),ok=p=>p&&U.every(u=>Math.hypot(u.x-p.x,u.y-p.y)>165),cx=b.x+b.w/2,y=b.y+b.h+30;let best=nearestRoadPoint(cx,y);if(!ok(best))for(const[a,q]of[[230,0],[-230,0],[0,230],[0,-230],[420,0],[-420,0],[0,420],[0,-420]]){const p=nearestRoadPoint(best.x+a,best.y+q);if(ok(p)){best=p;break;}}c._fsB=b;return c._fs=best;}
 const ffLive=b=>(b._ff||[]).filter(c=>!c.dead).length,FF_AT=[[-74,72],[74,72],[0,96],[-138,78],[138,78],[-42,112],[42,112],[-110,116],[110,116]];
 function ffDrop(b,t){const bk=t.y<b.y+b.h-10,sx=t.x<b.x+b.w/2?-1:1,X=bk?(sx<0?b.x-24:b.x+b.w+24):t.x,Y=bk?b.y+b.h+46:t.y+26,k=Math.max(0,fireTrucks(b).indexOf(t))%3;
- t._ffB=b;t._ff=[0,1,2].map(i=>{const c=makeCitizen();Object.assign(c,{x:X+(i-1)*30,y:Y+(bk?i*18:0),fk:"n-fire",_ffB:b,_ffI:k*3+i,_ffC:t,speed:92,acc:null,act:null,hp:CIT_HP*1.6});const F=FOLK8["n-fire"];if(F&&!F.im)folkLoad(F,"n-fire");collide(c,13);citizens.push(c);return c;});t._ffN=3;b._ff=(b._ff||[]).filter(c=>!c.dead).concat(t._ff);}
+ if(b._ffQ===undefined)b._ffQ=irand(0,3);ffLoad();t._ffB=b;t._ff=[0,1,2].map(i=>{const c=makeCitizen();Object.assign(c,{x:X+(i-1)*30,y:Y+(bk?i*18:0),fk:"n-ff"+(1+(b._ffQ+k*3+i)%4),_ffB:b,_ffI:k*3+i,_ffC:t,speed:92,acc:null,act:null,hp:CIT_HP*1.6});c._fs=c.sprite;collide(c,13);citizens.push(c);return c;});t._ffN=3;b._ff=(b._ff||[]).filter(c=>!c.dead).concat(t._ff);}
 function ffMove(c,dt){const b=c._ffB,on=b.fire>0,t=c._ffC,P=fireSpot(b),tx=on?P.x+FF_AT[c._ffI][0]:t.x+(c._ffI%3-1)*34,ty=on?P.y+FF_AT[c._ffI][1]:t.y+26,D=Math.hypot(tx-c.x,ty-c.y);c.act=c.chatWith=null;c.panic=0;c.path=null;c._ffT=(c._ffT||0)+(on?0:dt);
  if(!on&&(D<50||c._ffT>9||c._ffT>3&&!inView(c.x,c.y,60))){c._ffOut=1;c.vx=c.vy=0;return;}
- if(on&&(D<26||c._ffS&&D<120&&Math.hypot(P.x-c.x,P.y-c.y)<210)){c._ffS=1;c.vx=c.vy=0;c.face=Math.atan2(P.y-40-c.y,P.x-c.x);if(b._ffGo&&inView(c.x,c.y,80)&&Math.random()<dt*34)particles.push({x:c.x+Math.cos(c.face)*20,y:c.y-34,vx:Math.cos(c.face)*rand(150,230)+rand(-18,18),vy:Math.sin(c.face)*rand(120,200)-rand(40,100),t:0,life:rand(.35,.6),col:pick(["#7dd3fc","#bfe0ff","#ffffff"]),size:rand(4,7)});return;}
- c._ffS=0;steer(c,tx,ty,c.speed,dt);c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);
+ if(on&&(D<26||c._ffS&&D<120&&Math.hypot(P.x-c.x,P.y-c.y)<210)){c._ffS=1;c.vx=c.vy=0;c.face=Math.atan2(P.y-40-c.y,P.x-c.x);if(!c._ffT0)c._ffT0=timeNow;if(b._ffGo&&timeNow-c._ffT0>.45&&inView(c.x,c.y,80)&&Math.random()<dt*9)particles.push({x:c._ffPx+rand(-14,14),y:P.y-34+rand(-10,10),vx:rand(-60,60),vy:rand(-110,-30),t:0,life:rand(.3,.6),col:pick(["#bfe0ff","#ffffff","#dfe6ee"]),size:rand(3,6)});return;}
+ c._ffS=0;c._ffT0=0;steer(c,tx,ty,c.speed,dt);c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);
  if((c._ffW=(c._ffW||0)+dt)>1){c._ffW=0;if(c._ffX!==undefined&&Math.hypot(c.x-c._ffX,c.y-c._ffY)<14){c._ffK=(c._ffK||0)+1;if(c._ffK>1){c.x=tx;c.y=ty;collide(c,13);c._ffK=0;}}c._ffX=c.x;c._ffY=c.y;}}
 function ffSpray(b,t,dt){ /* 소방차 한 대가 서 있는 동안 */ if(!t._ff||t._ffB!==b)ffDrop(b,t);const n=t._ff.filter(c=>!c.dead).length;b._ffGo=1;
  if(n<t._ffN){t._ffN=n;const a=ffLive(b);if(Math.hypot(t.x-player.x,t.y-player.y)<1500)toast("🚒 <b>소방관이 쓰러졌다!</b><br>"+(a?"남은 소방관 "+a+"명. 불이 더 천천히 꺼진다":"불을 끌 사람이 없다. 불이 다시 커진다!"),4200);news("속보: "+b.name+" 화재 현장에서 소방관이 쓰러졌습니다.");if(!n)t._ffR=35;}
@@ -28357,12 +28357,24 @@ function flame(x,y,w,h,i){ /* 아래는 넓고 위로 갈수록 흔들리며 가
 function fireMark(b){const P=fireSpot(b);if(Math.hypot(player.x-P.x,player.y-P.y)>620)return;const k=.5+.5*Math.sin(timeNow*7);
  if(b._fw){ctx.globalAlpha=.25+.25*k;pxEllipse(ctx,P.x,P.y,FIRE_HOT[fireLv(b)],FIRE_HOT[fireLv(b)]*.8,"#ff3b2e",4);ctx.globalAlpha=1;}
  for(let i=0;i<4;i++){const H=(.6+fireLv(b)*.25)*(34+14*Math.sin(timeNow*9+i*2))*(b._fw?1.5:1);flame(P.x-27+i*18,P.y+(i%2)*4,24,H*1.15,i);}
- labelQueue.push(()=>{const t=b._fw?"⚠ 불길이 치솟는다! 물러나!":fireLv(b)>2?"🚒 소방차가 와야 꺼진다":"🎯 여기에 물 뿌리기";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const w=ctx.measureText(t).width+14,y=P.y+30;px(ctx,P.x-w/2,y,w,20,b._fw?"rgba(150,20,14,.92)":"rgba(20,24,32,.88)");ctx.fillStyle=b._fw?"#fff":"#bfe0ff";ctx.fillText(t,P.x,y+15);
+ labelQueue.push(()=>{const t=b._fw?"⚠ 불길이 치솟는다! 물러나!":fireLv(b)>2?b._ffGo&&ffLive(b)?"🚒 소방관이 끄는 중":"🚒 소방차가 와야 꺼진다":"🎯 여기에 물 뿌리기";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const w=ctx.measureText(t).width+14,y=P.y+30;px(ctx,P.x-w/2,y,w,20,b._fw?"rgba(150,20,14,.92)":"rgba(20,24,32,.88)");ctx.fillStyle=b._fw?"#fff":"#bfe0ff";ctx.fillText(t,P.x,y+15);
   if(fireW.n<FW_MAX){const W=66,y2=player.y+16;px(ctx,player.x-W/2-2,y2-2,W+4,10,"rgba(10,14,30,.85)");px(ctx,player.x-W/2,y2,W*(fireW.n?fireW.n/FW_MAX:fireW.re/FW_FILL),6,fireW.n?"#7dd3fc":"#8a93a8");}});}
 function homeFlames(b){ /* 집 그림 위로 창문마다 불길이 새어 나온다 */
  for(let r=0;r<3;r++)for(let i=0;i<4;i++){if(hash2(i+r*4,b.x)*70>b.fire+14)continue;const x=b.x+b.w*(.17+i*.2+hash2(r,i)*.06),y=b.y+b.h*(.36+r*.24),H=(16+b.fire*.4)*(.8+hash2(i+r*5,3)*.4+Math.sin(timeNow*7+i*2+r)*.12);flame(x,y,14+b.fire*.12,H,i+r*4);}}
 /* 내가 건물 안이나 지하철역에 있는 동안에도 불은 커진다. 소방차가 움직일 수 없으니 69%에서 멈춘다 */
 function fireAway(dt){for(const b of fireB()){if(!(b.fire>0)||b._luc>0||!(b.hp>0))continue;hgdFire(b,dt);if(!(b.fire>0))continue;if(b.fire<69)b.fire=Math.min(69,b.fire+dt*FIRE_GROW);b.hp=Math.min(b.hp,b.maxhp*(1-b.fire/104));const lv=fireLv(b),id=b.home||(vlIs(b.name)?"villa":"");if(lv>(b._lv||0)&&ownedHomes.has(id))toast("🔥 <b>내 집 "+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>불이 계속 커지고 있다!",4600);b._lv=Math.max(lv,b._lv||0);}}
+
+/* 소방관 네 사람: 달려갈 때는 노즐을 들고, 자리를 잡으면 두 손으로 물을 뿌린다. 물줄기는 노즐에서 불길까지 휘어 간다
+   그림 순서: 왼쪽 보기, 오른쪽 보기, 준비, 뿌리기 세 장(여자는 네 장). nz=노즐 끝 [발 가운데에서 옆, 바닥에서 위] */
+const FF_NZ=[[0,[-52,136],[-50,135],[-47,138]],[0,[-62,165],[-56,152],[-52,154]],[[58,152],[40,139],[39,140],[36,139]],[0,[31,153],[25,156],[31,150],[30,154]]],ffLoad=()=>{for(let i=1;i<5;i++){const n="n-ff"+i,F=FOLK8[n];if(!F.im)folkLoad(F,n);}};
+[1,2,3,4].forEach(i=>{FOLK8["n-ff"+i]={im:null,w:300,h:300,tall:i===1?268:i===4?270:264,base:9,n:1,a8:0,rows:FK_ROWS,at:FK_ROWS.map((d,r)=>[[r>4?300:0,0,300,300,0,0]]),ff:FF_NZ[i-1]};FW_NONE.push("n-ff"+i);});
+function ffDraw(e,x,y,fn){const F=FOLK8[e.sprite],b=e._ffB;if(!F||!F.ff||!F.ok||!b||!e._ffS||!(b.fire>0)||e.dead){fn();return;}
+ const q=timeNow-(e._ffT0||timeNow),on=b._ffGo&&q>.4,Z=F.ff,n=Z.length-1,P=fireSpot(b),nat=e.sprite<"n-ff3"?-1:1,dx=P.x-x,dir=Math.abs(dx)<26?nat:dx<0?-1:1,f=on?1+Math.floor((timeNow*7+e._ffI*1.7)%n):0,s=(HUMAN_H+4)/F.tall,kick=on&&Math.sin(timeNow*23+e._ffI)>.55?-dir*1.5:0,X=snapB(x)+kick,Y=snapB(y);
+ if(on){const z=Z[f],ax=X+dir*Math.abs(z[0])*s,ay=Y-z[1]*s,tx=P.x+((e._ffI*37)%5-2)*13,ty=P.y-34-(e._ffI%3)*9,L=Math.max(40,Math.hypot(tx-ax,ty-ay)),cx=ax+dir*L*.36,cy=Math.min(ay,ty)-L*.34;e._ffPx=tx;
+  const N=Math.min(46,Math.ceil(L/5)+6);for(let i=2;i<N;i++){const u=i/N,v=1-u,wx=ax*v*v+2*cx*u*v+tx*u*u,wy=ay*v*v+2*cy*u*v+ty*u*u,w=3+u*7,j=(i*7+Math.floor(timeNow*26)*5)%11;ctx.globalAlpha=.82-u*.22;px(ctx,snapB(wx-w/2),snapB(wy-w/2),w,w,j<3?"#ffffff":j<6?"#cfeaff":"#8fcdf5");
+   if(j===4)px(ctx,snapB(wx+(i%2?w:-w)),snapB(wy+5),3,3,"#e6f5ff");}
+  for(let i=0;i<6;i++){const a=i*1.05+timeNow*3,r=8+((timeNow*46+i*9)%15);ctx.globalAlpha=.6*(1-r/26);px(ctx,snapB(tx+Math.cos(a)*r),snapB(ty+Math.sin(a)*r*.7),5,5,"#ffffff");}ctx.globalAlpha=1;}
+ pxEllipse(ctx,X+3,Y+2,28,8,"rgba(16,20,14,.32)",3);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(X,Y+2+F.base*s);if(dir!==nat)ctx.scale(-1,1);ctx.drawImage(F.im,(2+f)*300,0,300,300,-150*s,-300*s,300*s,300*s);ctx.restore();}
 /* ===== 용병에게 집 맡기기 =====
    m.g = 지키는 집. 구역 순찰에서 빠져 집 앞에 선다. 불이 나면 전화로 알리고 직접 끄며, 방화범과 신창완을 막는다 */
 const hgdOn=m=>!!m.g&&ownedHomes.has(m.g)&&!(m.r>0)&&!m.f&&!m.j,homeGuards=id=>id?hgOf().team.filter(m=>m.g===id&&hgdOn(m)):[],hgdName=id=>(PROPERTIES.find(h=>h.id===id)||{name:"집"}).name,hgdHomes=()=>PROPERTIES.filter(h=>ownedHomes.has(h.id)),hgdNick=m=>tmName(m).split(" ").pop();
@@ -29363,7 +29375,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p213";
+const BUILD="20261230-p214";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
