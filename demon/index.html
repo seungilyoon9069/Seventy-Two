@@ -22063,7 +22063,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
  {date:"2026-12-30",title:"용병에게 집 맡기기",items:["용병 창에서 집 지키기를 누르면 용병이 내 집 앞을 지킨다","집에 불이 나면 용병이 전화로 알려 주고 직접 끈다","순찰하는 용병이나 가까이 있는 용병과 부하도 불을 보면 직접 끈다","방화범과 신창완도 막아 준다. 여러 명을 맡기면 더 잘 막는다"]},
- {date:"2026-12-30",title:"집 화재 · 불 끄기",items:["방화나 화재로 집에 불이 나면 꺼질 때까지 못 들어간다","불은 직접 물을 부어 끈다. 끄지 않으면 10초에 2%씩 계속 커진다","30%를 넘으면 잘 안 꺼지고, 50%부터 대형 화재다. 70%부터는 소방차만 끌 수 있다","누군가 119에 신고하면 소방차가 온다. 한 대에 소방관 3명이 타고, 불이 클수록 세 대까지 온다","소방관 네 사람이 새 모습으로 호스를 들고 물을 뿌린다","소방관이 쓰러지면 불이 잘 안 꺼진다","내 집이 모두 타면 전 재산의 5%를 잃는다"]},
+ {date:"2026-12-30",title:"집 화재 · 불 끄기",items:["방화나 화재로 집에 불이 나면 꺼질 때까지 못 들어간다","불은 직접 물을 부어 끈다. 끄지 않으면 10초에 2%씩 계속 커진다","30%를 넘으면 잘 안 꺼지고, 50%부터 대형 화재다. 70%부터는 소방차만 끌 수 있다","누군가 119에 신고하면 소방차가 온다. 한 대에 소방관 3명이 타고, 불이 클수록 세 대까지 온다","소방관 아홉 사람이 새 모습으로 호스를 들고 물을 뿌린다","소방관이 쓰러지면 불이 잘 안 꺼진다","내 집이 모두 타면 전 재산의 5%를 잃는다"]},
  {date:"2026-12-30",title:"신창완은 부잣집과 은행만 턴다",items:["신창완이 서민은 건드리지 않고 부잣집과 은행만 턴다","내가 부자면 내 집이나 은행 예금도 털린다. 신창완이 잡히면 돈을 돌려받는다","달리기가 더 빨라져서 잡기 어려워졌다","잡혀도 금방 탈옥한다"]},
  {date:"2026-12-30",title:"신창완 모습 수정",items:["신창완이 옆이나 뒤를 볼 때 보이지 않던 오류를 고쳤다"]},
  {date:"2026-12-30",title:"새 시민 · 체포 · 경찰서와 교도소",items:["거리의 사람들과 경찰이 새 모습으로 바뀌었다","사고를 친 사람은 누구든 체포되어 갇힌다. 가끔 사람들끼리 싸운다","탈옥수 신창완이 나타난다. 잡으면 현상금을 받는다","경찰서 안을 걸어 다닐 수 있고, 유치장과 이어진다","남산에 서울교도소가 생겼다. 교도소 안도 모두 새로 만들었다"]},
@@ -23245,7 +23245,7 @@ const jobLook=role=>{const q=role&&JOB_LOOK.find(q=>q[0].test(role));return q?pi
 const FK_IN={bteller:["bankw","station","office-f"],bmanager:["bankm","bankm","bankboss"],barista:["cafe","store"],"army-maj":["soldier"]},FK_ROLE=[[/간호/,"nurse"],[/의사|약사/,"doctor"],[/경비/,"guard"],[/요리|주방|부엌/,"cook"],[/정비|정미소/,"mech"],[/농부/,"farmer"],[/이장|어르신/,"grandpa"],[/수사관|형사/,"detect"],[/시장 상인/,"market"],[/역무원/,"station"],[/소방/,"fire"]];
 function fkInside(n){if(n.fk||n.npcId||n.sit||n.inJail||!n.sprite)return;const r=n.role||"",q=FK_ROLE.find(q=>q[0].test(r));let k=null;
  if(/^pol[0-3]$/.test(n.sprite))k=q?q[1]:fkPick(COP_FK)[0];else if(FK_IN[n.sprite])k=q?q[1]:pick(FK_IN[n.sprite]);
- else{const m=/^cit([0-7])$/.exec(n.sprite);if(m){if(q)k=q[1]==="fire"?"ff"+irand(1,4):q[1];else{const L=CIT_FK.filter(c=>c[1]===+m[1]);if(L.length)k=fkPick(L)[0];}}}
+ else{const m=/^cit([0-7])$/.exec(n.sprite);if(m){if(q)k=q[1]==="fire"?"ff"+irand(1,9):q[1];else{const L=CIT_FK.filter(c=>c[1]===+m[1]);if(L.length)k=fkPick(L)[0];}}}
  if(k)fkSet(n,k);}
 function makeInteriorNPCs(kind,desc){makeInteriorNPCs0(kind,desc);interiorNPCs.forEach(fkInside);}
 function makeInteriorNPCs0(kind,desc){
@@ -28799,7 +28799,7 @@ function fireReport(b,lv,dt){
 function truckStop(b,c){if(c._fsB===b&&c._fs)return c._fs;const U=fireTrucks(b).filter(o=>o!==c&&o._fsB===b&&o._fs).map(o=>o._fs),ok=p=>p&&U.every(u=>Math.hypot(u.x-p.x,u.y-p.y)>165),cx=b.x+b.w/2,y=b.y+b.h+30;let best=nearestRoadPoint(cx,y);if(!ok(best))for(const[a,q]of[[230,0],[-230,0],[0,230],[0,-230],[420,0],[-420,0],[0,420],[0,-420]]){const p=nearestRoadPoint(best.x+a,best.y+q);if(ok(p)){best=p;break;}}c._fsB=b;return c._fs=best;}
 const ffLive=b=>(b._ff||[]).filter(c=>!c.dead).length,FF_AT=[[-74,72],[74,72],[0,96],[-138,78],[138,78],[-42,112],[42,112],[-110,116],[110,116]];
 function ffDrop(b,t){const bk=t.y<b.y+b.h-10,sx=t.x<b.x+b.w/2?-1:1,X=bk?(sx<0?b.x-24:b.x+b.w+24):t.x,Y=bk?b.y+b.h+46:t.y+26,k=Math.max(0,fireTrucks(b).indexOf(t))%3;
- if(b._ffQ===undefined)b._ffQ=irand(0,3);ffLoad();t._ffB=b;t._ff=[0,1,2].map(i=>{const c=makeCitizen();Object.assign(c,{x:X+(i-1)*30,y:Y+(bk?i*18:0),fk:"n-ff"+(1+(b._ffQ+k*3+i)%4),_ffB:b,_ffI:k*3+i,_ffC:t,speed:92,acc:null,act:null,hp:CIT_HP*1.6});c._fs=c.sprite;collide(c,13);citizens.push(c);return c;});t._ffN=3;b._ff=(b._ff||[]).filter(c=>!c.dead).concat(t._ff);}
+ if(b._ffQ===undefined)b._ffQ=irand(0,8);ffLoad();t._ffB=b;t._ff=[0,1,2].map(i=>{const c=makeCitizen();Object.assign(c,{x:X+(i-1)*30,y:Y+(bk?i*18:0),fk:"n-ff"+(1+(b._ffQ+(k*3+i)*4)%9),_ffB:b,_ffI:k*3+i,_ffC:t,speed:92,acc:null,act:null,hp:CIT_HP*1.6});c._fs=c.sprite;collide(c,13);citizens.push(c);return c;});t._ffN=3;b._ff=(b._ff||[]).filter(c=>!c.dead).concat(t._ff);}
 function ffMove(c,dt){const b=c._ffB,on=b.fire>0,t=c._ffC,P=fireSpot(b),tx=on?P.x+FF_AT[c._ffI][0]:t.x+(c._ffI%3-1)*34,ty=on?P.y+FF_AT[c._ffI][1]:t.y+26,D=Math.hypot(tx-c.x,ty-c.y);c.act=c.chatWith=null;c.panic=0;c.path=null;c._ffT=(c._ffT||0)+(on?0:dt);
  if(!on&&(D<50||c._ffT>9||c._ffT>3&&!inView(c.x,c.y,60))){c._ffOut=1;c.vx=c.vy=0;return;}
  if(on&&(D<26||c._ffS&&D<120&&Math.hypot(P.x-c.x,P.y-c.y)<210)){c._ffS=1;c.vx=c.vy=0;c.face=Math.atan2(P.y-40-c.y,P.x-c.x);if(!c._ffT0)c._ffT0=timeNow;if(b._ffGo&&timeNow-c._ffT0>.45&&inView(c.x,c.y,80)&&Math.random()<dt*9)particles.push({x:c._ffPx+rand(-14,14),y:P.y-34+rand(-10,10),vx:rand(-60,60),vy:rand(-110,-30),t:0,life:rand(.3,.6),col:pick(["#bfe0ff","#ffffff","#dfe6ee"]),size:rand(3,6)});return;}
@@ -28822,13 +28822,13 @@ function homeFlames(b){ /* 집 그림 위로 창문마다 불길이 새어 나�
 /* 내가 건물 안이나 지하철역에 있는 동안에도 불은 커진다. 소방차가 움직일 수 없으니 69%에서 멈춘다 */
 function fireAway(dt){for(const b of fireB()){if(!(b.fire>0)||b._luc>0||!(b.hp>0))continue;hgdFire(b,dt);if(!(b.fire>0))continue;if(b.fire<69)b.fire=Math.min(69,b.fire+dt*FIRE_GROW);b.hp=Math.min(b.hp,b.maxhp*(1-b.fire/104));const lv=fireLv(b),id=b.home||(vlIs(b.name)?"villa":"");if(lv>(b._lv||0)&&ownedHomes.has(id))toast("🔥 <b>내 집 "+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>불이 계속 커지고 있다!",4600);b._lv=Math.max(lv,b._lv||0);}}
 
-/* 소방관 네 사람: 달려갈 때는 노즐을 들고, 자리를 잡으면 두 손으로 물을 뿌린다. 물줄기는 노즐에서 불길까지 휘어 간다
+/* 소방관 아홉 사람(8번은 50대, 9번은 60대라 키가 작다): 달려갈 때는 노즐을 들고, 자리를 잡으면 두 손으로 물을 뿌린다. 물줄기는 노즐에서 불길까지 휘어 간다
    그림 순서: 왼쪽 보기, 오른쪽 보기, 준비, 뿌리기 세 장(여자는 네 장). nz=노즐 끝 [발 가운데에서 옆, 바닥에서 위] */
-const FF_NZ=[[0,[-52,136],[-50,135],[-47,138]],[0,[-62,165],[-56,152],[-52,154]],[[58,152],[40,139],[39,140],[36,139]],[0,[31,153],[25,156],[31,150],[30,154]]],ffLoad=()=>{for(let i=1;i<5;i++){const n="n-ff"+i,F=FOLK8[n];if(!F.im)folkLoad(F,n);}};
-[1,2,3,4].forEach(i=>{FOLK8["n-ff"+i]={im:null,w:300,h:300,tall:i===1?268:i===4?270:264,base:9,n:1,a8:0,rows:FK_ROWS,at:FK_ROWS.map((d,r)=>[[r>4?300:0,0,300,300,0,0]]),ff:FF_NZ[i-1]};FW_NONE.push("n-ff"+i);});
+const FF_NZ=[[0,[-52,136],[-50,135],[-47,138]],[0,[-62,165],[-56,152],[-52,154]],[[58,152],[40,139],[39,140],[36,139]],[0,[31,153],[25,156],[31,150],[30,154]],[0,[71,88],[66,87]],[0,[68,89],[64,87]],[0,[69,87],[65,87]],[0,[71,88],[65,88]],[0,[69,88],[64,88]]],ffLoad=()=>{for(let i=1;i<10;i++){const n="n-ff"+i,F=FOLK8[n];if(!F.im)folkLoad(F,n);}};
+[1,2,3,4,5,6,7,8,9].forEach(i=>{FOLK8["n-ff"+i]={im:null,w:300,h:300,tall:[268,264,264,270,262,262,268,279,292][i-1],base:9,n:1,a8:0,rows:FK_ROWS,at:FK_ROWS.map((d,r)=>[[r>4?300:0,0,300,300,0,0]]),ff:FF_NZ[i-1]};FW_NONE.push("n-ff"+i);});
 function ffDraw(e,x,y,fn){const F=FOLK8[e.sprite],b=e._ffB;if(!F||!F.ff||!F.ok||!b||!e._ffS||!(b.fire>0)||e.dead){fn();return;}
  const q=timeNow-(e._ffT0||timeNow),on=b._ffGo&&q>.4,Z=F.ff,n=Z.length-1,P=fireSpot(b),nat=e.sprite<"n-ff3"?-1:1,dx=P.x-x,dir=Math.abs(dx)<26?nat:dx<0?-1:1,f=on?1+Math.floor((timeNow*7+e._ffI*1.7)%n):0,s=(HUMAN_H+4)/F.tall,kick=on&&Math.sin(timeNow*23+e._ffI)>.55?-dir*1.5:0,X=snapB(x)+kick,Y=snapB(y);
- if(on){const z=Z[f],ax=X+dir*Math.abs(z[0])*s,ay=Y-z[1]*s,tx=P.x+((e._ffI*37)%5-2)*13,ty=P.y-34-(e._ffI%3)*9,L=Math.max(40,Math.hypot(tx-ax,ty-ay)),cx=ax+dir*L*.36,cy=Math.min(ay,ty)-L*.34;e._ffPx=tx;
+ if(on){const z=Z[f],ax=X+dir*Math.abs(z[0])*s,ay=Y-z[1]*s,tx=P.x+((e._ffI*37)%5-2)*13,ty=P.y-34-(e._ffI%3)*9,L=Math.max(40,Math.hypot(tx-ax,ty-ay)),lo=e.sprite>"n-ff4",cx=ax+dir*L*(lo?.44:.36),cy=Math.min(ay,ty)-L*(lo?.1:.34);e._ffPx=tx;
   const N=Math.min(46,Math.ceil(L/5)+6);for(let i=2;i<N;i++){const u=i/N,v=1-u,wx=ax*v*v+2*cx*u*v+tx*u*u,wy=ay*v*v+2*cy*u*v+ty*u*u,w=3+u*7,j=(i*7+Math.floor(timeNow*26)*5)%11;ctx.globalAlpha=.82-u*.22;px(ctx,snapB(wx-w/2),snapB(wy-w/2),w,w,j<3?"#ffffff":j<6?"#cfeaff":"#8fcdf5");
    if(j===4)px(ctx,snapB(wx+(i%2?w:-w)),snapB(wy+5),3,3,"#e6f5ff");}
   for(let i=0;i<6;i++){const a=i*1.05+timeNow*3,r=8+((timeNow*46+i*9)%15);ctx.globalAlpha=.6*(1-r/26);px(ctx,snapB(tx+Math.cos(a)*r),snapB(ty+Math.sin(a)*r*.7),5,5,"#ffffff");}ctx.globalAlpha=1;}
@@ -29835,7 +29835,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-243";
+const BUILD="20261230-244";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
