@@ -2934,7 +2934,7 @@ function maintainTraffic(dt){
  if(maintainTraffic.t<0.12)return;
  maintainTraffic.t=0;
  cars=cars.filter(c=>!(c._cop&&!c.driver&&!c.chaseCar&&c!==player.inCar&&!c.dead&&dist(c,player)>1250&&!inView(c.x,c.y,160)));
- cars=cars.filter(c=>!(c.driver&&!c._slyC&&!c.traffic&&!c.chaseCar&&c!==player.inCar&&
+ cars=cars.filter(c=>!(c.driver&&!c._slyC&&!(c.fireTarget&&(c.fireState==="go"||c.fireState==="spray"))&&!c.traffic&&!c.chaseCar&&c!==player.inCar&&
   dist(c,player)>1250&&!inView(c.x,c.y,160))&&!(c.gang&&c.traffic&&c.lane&&c!==player.inCar&&(dist(c,player)>1500&&!inView(c.x,c.y,160)||(lanePosOf(c)-c.lane.to)*c.lane.dir>8))); /* 철수한 경찰차 정리 */
  let moved=0;
  for(const c of cars){
@@ -11951,9 +11951,9 @@ function bankRaid(){ /* 가까운 은행에서 셋이 돈 가방을 들고 뛰�
  police.filter(q=>!q.dead&&!q.chase&&!q.soldier&&!isThrall(q)).sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y)).slice(0,3).forEach(q=>{q.investigate={x,y:y+40,t:18};});
  mkCrime(x,y,25);toast("🏦 <b>은행이 털렸다!</b> "+spotTxt({x,y})+"<br>강도 셋이 달아난다. 잡으면 한 명에 사례금 <b>"+wonKo(VIL_PAY)+"</b>",5200);
  news("속보: "+b.b.name.replace(/^\S+ /,"")+"에 무장 강도 세 명이 들어 현금을 훔쳐 달아났습니다. 한 명은 총을 갖고 있습니다.");return true;}
-const arsonOk=b=>b.fire<=0&&b.hp>b.maxhp*.6&&b.w>=150&&b.h>=110&&!/캐슬|한강물산|은행|경찰|소방|병원|법원|교도소|구치소/.test(b.name||"");
+const arsonOk=b=>b.home?b.fire<=0&&!(b.repairT>0)&&ownedHomes.has(b.home):b.fire<=0&&b.hp>b.maxhp*.6&&b.w>=150&&b.h>=110&&!/캐슬|한강물산|은행|경찰|소방|병원|법원|교도소|구치소/.test(b.name||"");
 function arsonStart(){
- if(BUILDINGS.some(b=>b.fire>0&&Math.hypot(b.x-player.x,b.y-player.y)<1500))return false;const p=gangSpot(player.x,player.y,460,720);if(!p)return false;
+ if(fireB().some(b=>b.fire>0&&Math.hypot(b.x-player.x,b.y-player.y)<1500))return false;const p=gangSpot(player.x,player.y,460,720);if(!p)return false;
  enemies.push(makeVil("fire",p.x,p.y,{name:"방화범",hp:170,up:12,sp:150,dm:9,tier:1,col:"#ff7b3c",sprite:"con0"}));return true;}
 function tickVils(dt){
  for(const k of ["bank","fire"]){const l=vils(k);let gone=0; /* 놓친 악당은 멀리서 사라진다 */
@@ -11985,7 +11985,7 @@ function updateVil(e,d,t,dt,finish){
  if(!e.outed&&e.hp<e.maxhp){e.outed=true;e.heat=40;floater(e.x,e.y-100,"쳇, 들켰네","#ffb3b3");toast("🔥 <b>저 사람이 방화범이다!</b><br>잡으면 사례금 <b>"+wonKo(VIL_PAY)+"</b>",3800);}
  if(e.outed){e.heat=Math.max(e.heat,3);vilRun(e,d<800?player:{x:e.homeX,y:e.homeY},138,dt);e._ot=(e._ot||0)+dt;
   finish(14);return;}
- if(!e.tb||e.tb.fire>0){e.tb=BUILDINGS.filter(arsonOk).map(b=>[b,Math.hypot(b.x+b.w/2-e.x,b.y+b.h-e.y)]).filter(a=>a[1]<1000).sort((a,b)=>a[1]-b[1])[0];e.tb=e.tb&&e.tb[0];if(!e.tb){e.dead=true;e.gone=true;return;}}
+ if(!e.tb||e.tb.fire>0){if(e._hm===undefined)e._hm=Math.random()<.3?1:0;e.tb=fireB().filter(arsonOk).map(b=>[b,Math.hypot(b.x+b.w/2-e.x,b.y+b.h-e.y)-(b.home&&e._hm?600:0)]).filter(a=>a[1]<1000).sort((a,b)=>a[1]-b[1])[0];e.tb=e.tb&&e.tb[0];if(!e.tb){e.dead=true;e.gone=true;return;}}
  const gx=clamp(e.x,e.tb.x+30,e.tb.x+e.tb.w-30),gy=e.tb.y+e.tb.h+22,gd=Math.hypot(gx-e.x,gy-e.y);
  if(gd>34&&e.vt<45){steer(e,gx,gy,72,dt);finish(14);return;}
  if(gd>90){e.dead=true;e.gone=true;return;} /* 길이 막혀 못 닿으면 조용히 물러난다 */
@@ -16729,7 +16729,7 @@ function finishRide(early){
    player.x=r.home.x;player.y=r.home.y+36;
    followers.forEach((f,i)=>{f.x=player.x-44-i*38;f.y=player.y+30;});
    enterInterior(homeDesc(r.home,9));
-   toast("🏠 <b>"+r.home.name+"</b>에 도착했다",4200);
+   if(inInterior)toast("🏠 <b>"+r.home.name+"</b>에 도착했다",4200);
  }else{ /* 집 이동 취소 */
    collide(player,15);
    toast("🏠 집으로 이동을 취소했다");}
@@ -17110,7 +17110,7 @@ function finishAutoNav(arrived,why){
  player.vx=player.vy=0;player.moving=false;player.walkAmp=0;
  if(arrived&&a.goal.home&&!a.car){ /* 집까지 걸어왔으면 안으로 들어간다 */
    const h=a.goal.home;interiorReturn={x:h.x,y:h.y+36};player.x=h.x;player.y=h.y+36;enterInterior(homeDesc(h,9));
-   toast("🏠 <b>"+h.name+"</b>에 도착했다",4200);
+   if(inInterior)toast("🏠 <b>"+h.name+"</b>에 도착했다",4200);
    followers.forEach((f,i)=>{f.x=player.x-44-i*38;f.y=player.y+30;});cam.x=player.x;cam.y=player.y;beep(880,.14,"triangle",.05);
  }else if(arrived){
    toast("📍 <b>"+a.name+"</b>에 도착했다",4600);
@@ -17209,8 +17209,8 @@ function nearestInteract(){
        toast("💸 보석금을 내고 풀려났다");updateHUD();saveGame(true);}
      else toast("돈이 부족하다. 형량을 채우거나 철창문을 공격해서 탈옥하라!");}};}return null;}
  if(!player.inCar){const bb=nearestBurningBuilding(230);
-   if(bb)return{label:"E 💦 "+bb.name+" 불 끄기 (화재 "+Math.round(bb.fire)+"%)",
-     x:bb.x+bb.w/2,y:bb.y+bb.h,fn:()=>sprayBuildingFire(bb)};}
+   if(bb)return{label:"E 💦 "+bb.name+" 불 끄기 ("+(fireW.n?"물 "+fireW.n+"/"+FW_MAX:"물 채우는 중")+")",
+     x:fireSpot(bb).x,y:fireSpot(bb).y,fn:()=>sprayBuildingFire(bb)};}
  if(player.inCar)return{label:player.inCar.kind==="tank"?"E 🛡 탱크에서 내리기":"E 차에서 내리기",
    x:player.x,y:player.y-30,fn:exitCar};
  {const g=sera.s===2&&guardOut("hg-sera");if(g&&dist(g,player)<84)return{label:seraLeft()?"E 💬 한강희에게 말 걸기":"E 🪢 한강희 밧줄 풀기",x:g.x,y:g.y,by:g.y-150,fn:()=>seraTouch(g)};}
@@ -18926,7 +18926,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      if(c._poisonTick>0.5){c._poisonTick=0;
        damageEntity(c,(c.poisonDps||6)*0.5,0,"citizen",false);if(c.dead)return;}}
    if(c.stunT>0){c.vx*=0.8;c.vy*=0.8;c.x+=c.vx*dt;c.y+=c.vy*dt;collide(c,13);return;}
-   if(c.press&&tickPress(c,dt))return;if(c._run&&knRun(c,dt))return;if(c._sly&&slyMove(c,dt))return;if(c._slyP&&slyStand(c,dt))return;
+   if(c.press&&tickPress(c,dt))return;if(c._run&&knRun(c,dt))return;if(c._sly&&slyMove(c,dt))return;if(c._slyP&&slyStand(c,dt))return;if(c._ffB){ffMove(c,dt);return;}
    c.thanksT=Math.max(0,(c.thanksT||0)-dt);
    c.waveT=Math.max(0,(c.waveT||0)-dt);c.nodT=Math.max(0,(c.nodT||0)-dt);
    const pd=dist(c,player);
@@ -20812,6 +20812,7 @@ function render(){
      if(n.role&&(n.hostileKind||isThrall(n))){ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";
        ctx.fillStyle="#bfe0ff";ctx.fillText(n.role,n.x,n.y-86);}}}));
  }else{
+ homeFB().forEach(b=>{if((b.fire>0||b.repairT>0)&&inView(b.x+b.w/2,b.y+b.h/2,620))drawables.push({y:b.y+b.h+(b.home==="home8"?60:14),f:()=>drawBuildingDamage(b)});});
  BUILDINGS.forEach(b=>{if(inView(b.x+b.w/2,b.y+b.h/2,620))drawables.push({y:b.y+b.h,f:()=>{drawBuilding(b);drawBuildingDamage(b);}});});
  KN.forEach(k=>{if(inView(k.x+30,k.y,110))drawables.push({y:k.y+2,f:()=>knProp(k)});});if(kn.st)drawables.push({y:kn.st.y,f:knBagDraw});
  TREES.forEach(t=>{if(inView(t.x,t.y-90,250))drawables.push({y:t.y+10,f:()=>drawTreeArt(t)});});
@@ -22597,6 +22598,7 @@ function openClothingShop(mode,cat,brand){
 
 function openItemWindow(){openClothingShop("items","acc","all");}
 function openProperty(h){
+ if(homeShut(h.id))return;
  const owned=ownedHomes.has(h.id);
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
   '<div style="font-size:13px;color:#e2bd78">🏠 부동산 매물</div><h2>'+h.name+'</h2>'+
@@ -22894,7 +22896,7 @@ function makeInteriorNPCs0(kind,desc){
  if(kind==="lobby"||/백화점/.test(desc.name||"")&&floor===1)cop(880,360,"경비",110).sprite=gdPick(desc);
  if(kind==="shop"&&floor>1){guest(620,470,"직원");}
 }
-function enterInterior(desc,quiet){if(desc&&/^서울교도소$/.test(desc.name)){prisonVisit();return;}if(desc&&!quiet&&vlIs(desc.name)&&!vlDoor(desc))return;
+function enterInterior(desc,quiet){if(desc&&desc.kind==="home"&&!inInterior&&(desc.homeId?homeShut(desc.homeId):vlIs(desc.name)&&homeShut("villa")))return;if(desc&&/^서울교도소$/.test(desc.name)){prisonVisit();return;}if(desc&&!quiet&&vlIs(desc.name)&&!vlDoor(desc))return;
  player.pose=null;
  desc.floors=buildingFloors(desc);desc.floor=clamp(desc.floor||1,1,Math.max(1,desc.floors));
  resetHomeDoor(); /* 내 집 현관문은 들어올 때마다 잠긴 상태로 시작한다 */
@@ -28226,7 +28228,7 @@ setTimeout(()=>{for(const k in BLD_PIC)bldArt({art:bldFile(k)});bldArt({art:"ass
 function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
  if(angelAtk)return;
  if(inInterior||inStation)return;
- BUILDINGS.forEach(b=>{initBuildingState(b);
+ fireB().forEach(b=>{initBuildingState(b);
   const nx=clamp(cx,b.x,b.x+b.w),ny=clamp(cy,b.y,b.y+b.h);
   const d=Math.hypot(cx-nx,cy-ny);
   if(d>radius)return;
@@ -28236,18 +28238,17 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
   burst(nx,ny,"#c9a86a",10,220);
   if(ignite&&b.fire<=0&&Math.random()<0.75)startBuildingFire(b,byPlayer);
   else if(b.hp<=0&&b.fire<=0)startBuildingFire(b,byPlayer);
-  if(b.fire>0&&flameK){if(flameK==="lucifer")b._luc=LUC_FIRE;if(b._fk!=="lucifer"||!(b._luc>0))b._fk=flameK;if(flameK==="lucifer")b._fk=flameK;b._fgen=0;}
+  if(b.fire>0&&flameK){if(flameK==="lucifer")b._luc=LUC_FIRE;if(b._fk!=="lucifer"||!(b._luc>0))b._fk=flameK;if(flameK==="lucifer")b._fk=flameK;b._fgen=0;if(b.hp>0)b.fire=Math.max(b.fire,28);}
   if(byPlayer&&hit>60&&timeNow-(b._crimeT||-99)>8){b._crimeT=timeNow;reportCrime(6,b.name+" 건물 파손",{x:cx,y:cy,chance:0.65});}
  });}
 function startBuildingFire(b,byPlayer){
  initBuildingState(b);
  if(b.fire>0)return;
- b.fire=28;b._wet=0;b._luc=0;b._fk=null;b._fgen=0;b._fireNews=true;b.repairT=0;
+ b.fire=b.hp<b.maxhp*.5?35:8;b._hs=b._fl=b._cT=undefined;b._ht=b._fw=b._lv=b._ash=0;b._ff=null;b._ffGo=0;b._wet=0;b._luc=0;b._fk=null;b._fgen=0;b._fireNews=true;b.repairT=0;
  news("속보: "+b.name+"에 화재가 발생했습니다. 소방차가 출동 중입니다.");
- toast("🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
+ toast(b.home&&ownedHomes.has(b.home)?"🔥 <b>내 집 "+b.name+"에 불이 났다!</b><br>불이 꺼질 때까지 집에 들어갈 수 없다":"🔥 <b>"+b.name+" 화재!</b> 소방차가 출동한다",4200);
  citizens.forEach(ci=>{if(!ci.dead&&Math.hypot(ci.x-(b.x+b.w/2),ci.y-(b.y+b.h/2))<420)ci.panic=Math.max(ci.panic,6);});
  stockShock("호텔",-0.02,"화재");stockShock("유통",-0.015,"화재");
- setTimeout(()=>dispatchFireTruck(b),2500);
  if(byPlayer)addKarma("bad","fire");
  if(byPlayer)reportCrime(10,b.name+" 방화·파괴",{x:b.x+b.w/2,y:b.y+b.h,chance:0.8});}
 function makeFireTruck(x,y){
@@ -28255,9 +28256,9 @@ function makeFireTruck(x,y){
   dead:false,driver:false,parked:true,police:false,chaseCar:false,traffic:false,lane:null,
   braking:false,honkT:0,w:64,h:161,kind:"fire",taxi:false,model:0,route:0,fireState:null,fireTarget:null};}
 function dispatchFireTruck(b){
- let truck=cars.find(c=>c.kind==="fire"&&!c.dead&&c!==player.inCar);
+ if(!b||!(b.fire>0))return;let truck=cars.find(c=>c.kind==="fire"&&!c.dead&&c!==player.inCar&&(!c.fireTarget||!(c.fireTarget.fire>0)||c.fireTarget===b));if(!truck&&cars.filter(c=>c.kind==="fire"&&!c.dead).length>2)return;
  if(!truck){truck=makeFireTruck(FIRE_STATION.x,FIRE_STATION.y+165);cars.push(truck);}
- if(truck.fireState==="spray"&&truck.fireTarget&&truck.fireTarget.fire>0)return;
+ if(truck.fireTarget===b&&(truck.fireState==="spray"||truck.fireState==="go"))return;fireTruckAt(truck,b);
  truck.parked=false;truck.driver=true;truck.traffic=false;truck.lane=null;
  truck.fireState="go";truck.fireTarget=b;truck.base=165;
  floater(truck.x,truck.y-84,"🚒 소방차 출동!","#ffb3c8");
@@ -28265,19 +28266,20 @@ function dispatchFireTruck(b){
 function updateFireTruck(c,dt){
  if(c===player.inCar)return;
  const b=c.fireTarget;
- if(c.fireState==="go"&&b){
+ if(c.fireState==="go"&&b){if(!(b.fire>0)){c.fireState="return";return;}c._goT=(c._goT||0)+dt;
   const stop=nearestRoadPoint(b.x+b.w/2,b.y+b.h+30);
   const dd=driveOnRoad(c,dt,stop.x,stop.y,172,115);
   if(Math.random()<dt*2.4){beepAt(c,880,.12,"triangle",.032);setTimeout(()=>beepAt(c,660,.12,"triangle",.032),130);}
-  if(dd<70){c.fireState="spray";c.speed=0;c.braking=true;
+  if(c._goT>42||c._goT>24&&!inView(c.x,c.y,120)&&!inView(stop.x,stop.y,120)){c.x=stop.x;c.y=stop.y;}
+  if(dd<70||c._goT>42){c.fireState="spray";c.speed=0;c.braking=true;
    floater(c.x,c.y-84,"🚒 소방대 도착 — 방수 시작!","#bfe0ff");
    news("속보: 소방대가 "+b.name+" 화재를 진압하고 있습니다.");}
  }else if(c.fireState==="spray"&&b){
   c.speed=0;c.braking=true;
   c.angle=angLerp(c.angle,Math.atan2((b.y+b.h/2)-c.y,(b.x+b.w/2)-c.x),Math.min(1,dt*2));
   if(b.fire>0){
-   if(!(b._luc>0))b.fire=Math.max(0,b.fire-dt*7);
-   for(let i=0;i<3;i++)particles.push({
+   const fp=ffSpray(b,c,dt);if(!(b._luc>0))b.fire=Math.max(0,b.fire-dt*fp);
+   if(fp)for(let i=0;i<3;i++)particles.push({
     x:c.x+Math.cos(c.angle)*46,y:c.y+Math.sin(c.angle)*46-18,
     vx:Math.cos(c.angle)*rand(260,360)+rand(-30,30),
     vy:Math.sin(c.angle)*rand(260,360)-rand(60,130),
@@ -28285,13 +28287,66 @@ function updateFireTruck(c,dt){
    if(b.fire<=0)onFireOut(b,"소방대");
   }else c.fireState="return";
  }else if(c.fireState==="return"){
+  if(!inView(c.x,c.y,220)&&!inView(FIRE_STATION.x,FIRE_STATION.y+165,120)){c.x=FIRE_STATION.x;c.y=FIRE_STATION.y+165;}
   const dd=driveOnRoad(c,dt,FIRE_STATION.x,FIRE_STATION.y+165,150,105);
   if(dd<60){c.fireState=null;c.fireTarget=null;c.speed=0;c.parked=true;c.driver=false;
    c.angle=-Math.PI/2;floater(c.x,c.y-84,"🚒 소방서 복귀","#ffd9d9");}
  }}
+/* ===== 집에도 불이 난다 =====
+   집은 BUILDINGS에 없어서 불이 붙지 않았다. 집마다 건물과 같은 칸을 하나씩 두고 화재만 함께 계산한다.
+   불타는 동안에는 집에 못 들어간다. 불이 꺼지면 바로 들어갈 수 있다 */
+const homeFB=(()=>{let L=null;return()=>{if(!L)L=PROPERTIES.filter(h=>!h.vl).map(h=>{const g=h.id==="home8",B=g?{x:h.x-GOLD_W*.4,y:h.y+98-GOLD_H,w:GOLD_W*.8,h:GOLD_H-98}:homeBox(h)||{x:h.x-60,y:h.y-90,w:120,h:100};return initBuildingState({name:h.name,home:h.id,x:B.x,y:B.y,w:B.w,h:B.h});});return L;};})();
+const fireB=()=>BUILDINGS.concat(homeFB()),homeFire=id=>{const b=id==="villa"?vlB():homeFB().find(b=>b.home===id);return b&&b.fire>0?b:null;};
+function homeShut(id){const b=homeFire(id);if(!b)return false;toast("🔥 <b>"+b.name+"</b>이(가) 불타고 있다! 들어갈 수 없다<br>불을 끄거나 꺼질 때까지 기다려야 한다",4200);beep(150,.25,"sawtooth",.05);return true;}
+/* ===== 불 끄기 =====
+   30% 전: 작은 불, 금방 꺼진다 · 30%: 잘 안 꺼진다 · 50%: 대형 화재 · 70%: 소방차가 와야 꺼진다 · 100%: 다 탄다(내 집이면 전 재산의 5%를 잃는다)
+   물은 여섯 번 뿌리면 다시 채운다. 불길은 자리를 옮겨 다니고 30%부터는 치솟는다 */
+const FW_MAX=6,FW_FILL=4,FW_GAP=.55;
+const fireLv=b=>b.fire<30?0:b.fire<50?1:b.fire<70?2:3,FIRE_NM=["작은 불","번지는 불","대형 화재","초대형 화재"],FIRE_POW=[5,2.6,2,0],FIRE_GROW=[1,1.15,1.25,1.1],FIRE_HOT=[0,82,100,115];
+let fireW={n:FW_MAX,re:0,cd:0,id:0};
+const fireSpot=b=>({x:b.x+b.w*(b._hs===undefined?.5:b._hs),y:b.y+b.h+18}),fireNear=b=>(FIRE_HOT[fireLv(b)]||90)+32;
+function fireTick(dt){if(citizens.some(c=>c._ffOut))citizens=citizens.filter(c=>!c._ffOut);fireW.cd-=dt;if(fireW.n<FW_MAX){if(fireW.n>0)fireW.id+=dt;if(!fireW.n||fireW.id>2.5){fireW.re+=dt;if(fireW.re>=FW_FILL){fireW.n=FW_MAX;fireW.re=fireW.id=0;beep(740,.12,"sine",.04);}}}}
+function fireSpotTick(b,dt){const lv=fireLv(b),mine=b.home?ownedHomes.has(b.home):vlIs(b.name)&&vlMine();
+ if(lv>(b._lv||0)&&b.hp>0){if(mine||Math.hypot(b.x+b.w/2-player.x,b.y+b.h-player.y)<900)toast("🔥 <b>"+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>"+["","불이 번져서 잘 꺼지지 않는다","<b>대형 화재</b>가 됐다! 물을 계속 뿌려야 한다","<b>이제 소방차가 와야 끌 수 있다!</b>"][lv],4200);if(lv===2)news("속보: "+b.name+" 화재가 대형 화재로 번졌습니다.");}b._lv=lv;
+ if((b._ht=(b._ht||0)-dt)<=0){b._ht=rand(4.5,6.5);const o=b._hs===undefined?.5:b._hs,g=Math.min(.42,170/b.w);let n=o;for(let i=0;i<9&&Math.abs(n-o)<g;i++)n=rand(.12,.88);b._hs=n;}
+ /* 소방차가 없으면 다시 부른다 */
+ if((b._cT=(b._cT===undefined?12:b._cT)-dt)<=0){b._cT=20;if(!cars.some(c=>c.kind==="fire"&&!c.dead&&c.fireTarget===b&&(c.fireState==="go"||c.fireState==="spray")))dispatchFireTruck(b);}
+ if(!lv){b._fw=0;b._fl=undefined;return;}
+ const P=fireSpot(b),hot=FIRE_HOT[lv];
+ if(b._fl===undefined)b._fl=rand(3,5);if((b._fl-=dt)<=0){b._fl=rand(5,8);b._fw=0;
+  if(inView(P.x,P.y,80)){for(let i=0;i<34;i++){const a=rand(0,Math.PI*2);particles.push({x:P.x+Math.cos(a)*rand(0,60),y:P.y+Math.sin(a)*rand(0,26),vx:Math.cos(a)*rand(20,120),vy:rand(-220,-90),t:0,life:rand(.4,.9),col:pick(["#ff7b3c","#ffb347","#ff4d2e","#ffe08a"]),size:rand(7,13)});}beepAt({x:P.x,y:P.y},120,.3,"sawtooth",.05);}
+  if(!player.inCar&&!player.dead&&Math.hypot(player.x-P.x,(player.y-P.y)*1.25)<hot){const v=Math.min(player.hp-1,player.maxhp*(.04+.04*lv));if(v>0){player.hp-=v;player.hurtT=.3;const a=Math.atan2(player.y-P.y,player.x-P.x);player.x+=Math.cos(a)*34;player.y+=Math.sin(a)*34;collide(player,15);floater(player.x,player.y-92,"앗 뜨거! -"+Math.round(v),"#ff8a5c");shake=Math.max(shake||0,4);updateHUD();}}}
+ else b._fw=b._fl<1.1?1:0;}
+/* 다 탔다: 내 집이면 전 재산(돈·예금·주식·집·차, 빚은 뺀다)의 5%를 잃는다 */
+const myWealth=()=>Math.max(0,player.money+bank.dep-bank.loan+reservedBuyCash()+stockValue()+PROPERTIES.filter(h=>ownedHomes.has(h.id)).reduce((a,h)=>a+homeSell(h),0)+garage.reduce((a,g)=>a+(g&&g.car?garageSell(g):0),0));
+function burnDown(b){if(b._ash)return;b._ash=1;b.hp=0;news("속보: "+b.name+"이(가) 화재로 모두 탔습니다.");const id=b.home||(vlIs(b.name)?"villa":"");if(!id||!ownedHomes.has(id)){if(dist({x:b.x+b.w/2,y:b.y+b.h},player)<1200)toast("🔥 <b>"+b.name+"</b>이(가) 모두 타 버렸다",3800);return;}
+ let v=Math.round(myWealth()*.05),r=v;const a=Math.min(Math.max(0,player.money),r);player.money-=a;r-=a;const q=Math.min(bank.dep,r);bank.dep-=q;r-=q;v-=r;shake=Math.max(shake||0,8);beep(90,.6,"sawtooth",.06);
+ toast("🔥 <b>내 집 "+b.name+"이(가) 모두 타 버렸다!</b><br>재산 피해 <b>-"+wonKo(v)+"</b> "+(r>0?"(가진 돈과 예금을 모두 잃었다)":"(전 재산의 5%)"),7000);updateHUD();saveGame(true);}
+/* ===== 소방관: 소방차에서 둘이 내려 물을 뿌린다. 쓰러지면 그만큼 불이 안 꺼진다 ===== */
+const ffLive=b=>(b._ff||[]).filter(c=>!c.dead).length,FF_POW=[0,1.7,3.9];
+function ffDrop(b,t){const bk=t.y<b.y+b.h-10,sx=t.x<b.x+b.w/2?-1:1,X=bk?(sx<0?b.x-24:b.x+b.w+24):t.x,Y=bk?b.y+b.h+46:t.y+26;b._ff=[0,1].map(i=>{const c=makeCitizen();Object.assign(c,{x:X+(i?26:-26),y:Y+(bk?i*22:0),fk:"n-fire",_ffB:b,_ffI:i,_ffC:t,speed:92,acc:null,act:null,hp:CIT_HP*1.6});const F=FOLK8["n-fire"];if(F&&!F.im)folkLoad(F,"n-fire");collide(c,13);citizens.push(c);return c;});b._ffN=2;}
+function ffMove(c,dt){const b=c._ffB,on=b.fire>0,t=c._ffC,P=fireSpot(b),tx=on?P.x+(c._ffI?74:-74):t.x+(c._ffI?34:-34),ty=on?P.y+72:t.y+26,D=Math.hypot(tx-c.x,ty-c.y);c.act=c.chatWith=null;c.panic=0;c.path=null;c._ffT=(c._ffT||0)+(on?0:dt);
+ if(!on&&(D<50||c._ffT>9||c._ffT>3&&!inView(c.x,c.y,60))){c._ffOut=1;c.vx=c.vy=0;return;}
+ if(on&&(D<26||c._ffS&&D<120&&Math.hypot(P.x-c.x,P.y-c.y)<210)){c._ffS=1;c.vx=c.vy=0;c.face=Math.atan2(P.y-40-c.y,P.x-c.x);if(b._ffGo&&inView(c.x,c.y,80)&&Math.random()<dt*34)particles.push({x:c.x+Math.cos(c.face)*20,y:c.y-34,vx:Math.cos(c.face)*rand(150,230)+rand(-18,18),vy:Math.sin(c.face)*rand(120,200)-rand(40,100),t:0,life:rand(.35,.6),col:pick(["#7dd3fc","#bfe0ff","#ffffff"]),size:rand(4,7)});return;}
+ c._ffS=0;steer(c,tx,ty,c.speed,dt);c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);
+ if((c._ffW=(c._ffW||0)+dt)>1){c._ffW=0;if(c._ffX!==undefined&&Math.hypot(c.x-c._ffX,c.y-c._ffY)<14){c._ffK=(c._ffK||0)+1;if(c._ffK>1){c.x=tx;c.y=ty;collide(c,13);c._ffK=0;}}c._ffX=c.x;c._ffY=c.y;}}
+function ffSpray(b,t,dt){ /* 소방차가 서 있는 동안 */ if(!b._ff||!b._ff.length)ffDrop(b,t);const n=ffLive(b);b._ffGo=1;
+ if(n<b._ffN){b._ffN=n;toast("🚒 <b>소방관이 쓰러졌다!</b><br>"+(n?"한 명만 남아서 불이 잘 꺼지지 않는다":"불을 끌 사람이 없다. 다른 소방관이 올 때까지 시간이 걸린다"),4600);news("속보: "+b.name+" 화재 현장에서 소방관이 쓰러졌습니다.");if(!n)b._ffR=35;}
+ if(!n&&(b._ffR=(b._ffR||0)-dt)<=0){ffDrop(b,t);toast("🚒 다른 소방관들이 도착했다",2600);}
+ return FF_POW[ffLive(b)];}
+function fireTruckAt(t,b){ /* 멀면 가까운 소방서에서 출발한 것으로 친다 */ t._goT=0;if(Math.hypot(t.x-b.x,t.y-b.y)<2300)return;for(let i=0;i<24;i++){const a=rand(0,6.28),R=rand(1300,1900),p=nearestRoadPoint(clamp(b.x+Math.cos(a)*R,200,W-200),clamp(b.y+Math.sin(a)*R,200,H-200));if(p&&!inView(p.x,p.y,160)&&Math.hypot(p.x-b.x,p.y-b.y)<2200){t.x=p.x;t.y=p.y;t.speed=60;return;}}}
+function flame(x,y,w,h,i){ /* 아래는 넓고 위로 갈수록 흔들리며 가늘어지는 불꽃 */
+ const n=Math.max(5,Math.min(12,h/6|0)),e=h/n;for(let L=0;L<3;L++){const H=h*[1,.72,.42][L],W=w*[1,.66,.36][L];ctx.fillStyle=["#e8401f","#ff8a2e","#ffe08a"][L];ctx.beginPath();for(let k=0;k<n;k++){const q=k*e;if(q>=H)break;const u=q/H,ww=W*(u<.25?.8+u*.8:1-Math.pow((u-.25)/.75,1.3)*.92),sx=Math.sin(timeNow*8+i*1.7+u*4)*u*w*.22;ctx.rect(x-ww/2+sx,y-q-e-.4,ww,e+.8);}ctx.fill();}}
+function fireMark(b){const P=fireSpot(b);if(Math.hypot(player.x-P.x,player.y-P.y)>620)return;const k=.5+.5*Math.sin(timeNow*7);
+ if(b._fw){ctx.globalAlpha=.25+.25*k;pxEllipse(ctx,P.x,P.y,FIRE_HOT[fireLv(b)],FIRE_HOT[fireLv(b)]*.8,"#ff3b2e",4);ctx.globalAlpha=1;}
+ for(let i=0;i<4;i++){const H=(.6+fireLv(b)*.25)*(34+14*Math.sin(timeNow*9+i*2))*(b._fw?1.5:1);flame(P.x-27+i*18,P.y+(i%2)*4,24,H*1.15,i);}
+ labelQueue.push(()=>{const t=b._fw?"⚠ 불길이 치솟는다! 물러나!":fireLv(b)>2?"🚒 소방차가 와야 꺼진다":"🎯 여기에 물 뿌리기";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";const w=ctx.measureText(t).width+14,y=P.y+30;px(ctx,P.x-w/2,y,w,20,b._fw?"rgba(150,20,14,.92)":"rgba(20,24,32,.88)");ctx.fillStyle=b._fw?"#fff":"#bfe0ff";ctx.fillText(t,P.x,y+15);
+  if(fireW.n<FW_MAX){const W=66,y2=player.y+16;px(ctx,player.x-W/2-2,y2-2,W+4,10,"rgba(10,14,30,.85)");px(ctx,player.x-W/2,y2,W*(fireW.n?fireW.n/FW_MAX:fireW.re/FW_FILL),6,fireW.n?"#7dd3fc":"#8a93a8");}});}
+function homeFlames(b){ /* 집 그림 위로 창문마다 불길이 새어 나온다 */
+ for(let r=0;r<3;r++)for(let i=0;i<4;i++){if(hash2(i+r*4,b.x)*70>b.fire+14)continue;const x=b.x+b.w*(.17+i*.2+hash2(r,i)*.06),y=b.y+b.h*(.36+r*.24),H=(16+b.fire*.4)*(.8+hash2(i+r*5,3)*.4+Math.sin(timeNow*7+i*2+r)*.12);flame(x,y,14+b.fire*.12,H,i+r*4);}}
 const RAIN_OUT=10; /* 비에 불이 꺼지는 시간(초) */
 function onFireOut(b,who){
- b.fire=0;b._wet=0;
+ b.fire=0;b._ffGo=0;b._wet=0;
  const dmg=1-b.hp/b.maxhp;
  b.repairT=dmg>0.04?Math.round(60+dmg*300):0;
  news("속보: "+b.name+" 화재가 "+who+"에 의해 진압됐습니다."+
@@ -28299,9 +28354,9 @@ function onFireOut(b,who){
  toast("🧯 <b>"+b.name+" 화재 진압!</b>"+(b.repairT?" 복구 "+Math.ceil(b.repairT/60)+"분":""),4200);
  stockShock("호텔",0.012,"화재 진압");stockShock("유통",0.01,"화재 진압");
  saveGame(true);}
-function updateBuildingsFire(dt){
- BUILDINGS.forEach(b=>{initBuildingState(b);
-  if(b.fire>0){
+function updateBuildingsFire(dt){fireTick(dt);
+ fireB().forEach(b=>{initBuildingState(b);
+  if(b.fire>0){fireSpotTick(b,dt);
    if(b._luc>0){ /* 루시퍼의 불: 30초 동안 비로도 물로도 꺼지지 않는다 */
     b._luc-=dt;b._wet=0;b.hp=Math.max(0,b.hp-dt*b.maxhp*LUC_BURN);
     if(b._luc<=0)b._fk=null;
@@ -28310,8 +28365,7 @@ function updateBuildingsFire(dt){
     if(inView(b.x+b.w/2,b.y+b.h/2,360)&&Math.random()<dt*16)particles.push({x:b.x+Math.random()*b.w,y:b.y+rand(-20,b.h*.4),vx:rand(-10,10),vy:rand(-60,-34),t:0,life:rand(.7,1.2),col:Math.random()<.5?"rgba(236,240,244,.5)":"rgba(190,200,210,.45)",size:rand(5,9)});
     if(b._wet>=RAIN_OUT){onFireOut(b,"비");return;}
    }else{b._wet=0;
-   b.fire=Math.min(100,b.fire+dt*1.6);
-   b.hp=Math.max(0,b.hp-dt*(6+b.fire*0.55));}
+   if(b.hp>0){b.fire=Math.min(100,b.fire+dt*FIRE_GROW[fireLv(b)]);b.hp=b.fire>=100?0:Math.min(b.hp,b.maxhp*(1-b.fire/104));}}
    if(inView(b.x+b.w/2,b.y+b.h/2,620)){
     const n=isTouch()?2:4;
     for(let i=0;i<n;i++)if(Math.random()<dt*(14+b.fire*0.5))
@@ -28322,13 +28376,13 @@ function updateBuildingsFire(dt){
     if(Math.random()<dt*0.5)floater(b.x+b.w/2,b.y-26,"🔥 "+b.name+" 화재 "+Math.round(b.fire)+"%","#ffb347");}
    /* 옆 건물로 번질 수 있다 */
    if(b._fk==="satan"&&(b._fgen||0)<2&&b.fire>32&&weather!=="rain"&&Math.random()<dt*.16){ /* 사탄의 불은 옆 건물로 빨리 번진다 (두 번까지) */
-    const o=BUILDINGS.filter(o=>o!==b&&o.fire<=0&&o.hp>0&&!(o.repairT>0)&&Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<620).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
-    if(o){startBuildingFire(o,false);o._fk="satan";o._fgen=(b._fgen||0)+1;b._fgen=9;}}
+    const o=fireB().filter(o=>o!==b&&o.fire<=0&&o.hp>0&&!(o.repairT>0)&&Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<620).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
+    if(o){startBuildingFire(o,false);o.fire=Math.max(o.fire,28);o._fk="satan";o._fgen=(b._fgen||0)+1;b._fgen=9;}}
    if(b.fire>72&&Math.random()<dt*0.012){
-    const near=BUILDINGS.filter(o=>o!==b&&o.fire<=0&&
+    const near=fireB().filter(o=>o!==b&&o.fire<=0&&
      Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<560);
     if(near.length)startBuildingFire(pick(near),false);}
-   if(b.hp<=0&&b.fire>0&&!(b._luc>0)){b.fire=Math.max(0,b.fire-dt*4);
+   if(b.hp<=0&&b.fire>0&&!(b._luc>0)){burnDown(b);b.fire=Math.max(0,b.fire-dt*4);
     if(b.fire<=0)onFireOut(b,"전소");}
   }else if(b.repairT>0){
    b.repairT-=dt;
@@ -28340,7 +28394,7 @@ function updateBuildingsFire(dt){
 function drawBuildingDamage(b){
  initBuildingState(b);
  const dmg=1-b.hp/b.maxhp;
- if(dmg>0.03){
+ if(dmg>0.03&&!b.home){
   /* 그을음·균열 */
   ctx.fillStyle="rgba(18,16,14,"+Math.min(0.55,dmg*0.7)+")";
   ctx.fillRect(b.x,b.y-30,b.w,b.h+30);
@@ -28352,16 +28406,17 @@ function drawBuildingDamage(b){
   if(dmg>0.55){ /* 무너진 지붕·잔해 */
    px(ctx,b.x+8,b.y-38,b.w*0.4,20,"#3a3632");px(ctx,b.x+b.w*0.55,b.y-30,b.w*0.36,16,"#2e2a26");
    for(let i=0;i<8;i++)px(ctx,b.x+14+i*(b.w-28)/7,b.y+b.h+4,16,9,"#57504a");}}
- if(b.fire>0){
-  for(let i=0;i<9;i++){const fx=b.x+16+hash2(b.x,i)*(b.w-32);
+ if(b.fire>0){fireMark(b);if(b.home)homeFlames(b);
+  else for(let i=0;i<9;i++){const fx=b.x+16+hash2(b.x,i)*(b.w-32);
    const fh=(26+b.fire*0.9)*(0.7+hash2(i,b.y+Math.floor(timeNow*6))*0.6);
+   if(b._fk!=="lucifer"){flame(fx+6,b.y+20,20,26+b.fire*.8*(.8+Math.sin(timeNow*7+i*2)*.12),i);continue;}
    px(ctx,fx,b.y+20-fh,13,fh,pick(b._fk==="lucifer"?["#9d3df2","#6a1fd0","#3f1289"]:["#ff7b3c","#ffb347","#ff4d2e"]));
    px(ctx,fx+3,b.y+20-fh*0.62,7,fh*0.62,b._fk==="lucifer"?"#cf8bff":"#ffe08a");}
   ctx.fillStyle="rgba(50,50,58,.5)";
   for(let i=0;i<4;i++)px(ctx,b.x+b.w*0.2+i*b.w*0.18,b.y-70-i*22-Math.sin(timeNow*2+i)*6,42,20,"rgba(50,50,58,.45)");
   hpBar(b.x+b.w/2,b.y-52,b.fire/100,Math.min(180,b.w*0.6),"#ff7b3c");
   ctx.fillStyle="#ffb347";ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
-  ctx.fillText("🔥 화재 "+Math.round(b.fire)+"%",b.x+b.w/2,b.y-60);
+  ctx.fillText("🔥 "+(b.hp>0?FIRE_NM[fireLv(b)]:"모두 탔다")+" "+Math.round(b.fire)+"%",b.x+b.w/2,b.y-60);
  }else if(b.repairT>0){
   /* 복구 비계 */
   ctx.strokeStyle="rgba(180,190,200,.85)";ctx.lineWidth=3;
@@ -28373,7 +28428,7 @@ function drawBuildingDamage(b){
  }}
 function nearestBurningBuilding(maxD){
  let best=null,bd=maxD||220;
- BUILDINGS.forEach(b=>{initBuildingState(b);if(b.fire<=0)return;
+ fireB().forEach(b=>{initBuildingState(b);if(b.fire<=0)return;
   const nx=clamp(player.x,b.x,b.x+b.w),ny=clamp(player.y,b.y,b.y+b.h);
   const d=Math.hypot(player.x-nx,player.y-ny);
   if(d<bd){bd=d;best=b;}});
@@ -28381,7 +28436,9 @@ function nearestBurningBuilding(maxD){
 function sprayBuildingFire(b){
  if(!b||b.fire<=0)return;
  const isFireJob=jobRank("fire")>0||inJobPlace("fire");
- const power=isFireJob?16:10;
+ if(!fireW.n){toast("🪣 물을 채우는 중이다… "+Math.ceil(FW_FILL-fireW.re)+"초",1200);return;}if(fireW.cd>0)return;
+ const SP=fireSpot(b),lv=fireLv(b),on=Math.hypot(player.x-SP.x,player.y-SP.y)<fireNear(b);player.face=Math.atan2(SP.y-30-player.y,SP.x-player.x);fireW.n--;fireW.cd=FW_GAP;fireW.id=fireW.re=0;
+ const power=FIRE_POW[lv]*(isFireJob?1.3:1)*(on?1:.25);if(lv>2)floater(player.x,player.y-104,"불이 너무 크다! 소방차가 와야 한다","#ff8a5c");else if(!on)floater(player.x,player.y-104,"불길에서 멀다! 🎯 쪽으로","#ffb347");
  const keep=b._luc>0;if(!keep)b.fire=Math.max(0,b.fire-power);
  for(let i=0;i<26;i++)particles.push({
   x:player.x,y:player.y-30,
@@ -28398,7 +28455,7 @@ function sprayBuildingFire(b){
   toast("🚒 진압 보상 <b>+"+reward.toLocaleString()+"원</b> · 소방 숙련도 +25",4600);
   news("소식: 시민 소방 보조가 "+b.name+" 화재 진압을 도왔습니다.");
   updateHUD();saveGame(true);}
- else toast("💦 물을 뿌렸다 — 화재 "+Math.round(b.fire)+"% (계속 뿌리자)",1800);}
+ else if(!fireW.n)toast("🪣 물이 떨어졌다! 다시 채우는 동안 기다리자",1800);}
 /* 저장·복원·초기화 */
 function jobsStocksSaveData(){
  return{jobs:{fatigue:Math.round(jobFatigue),stats:jobStats},
@@ -28408,8 +28465,8 @@ function jobsStocksSaveData(){
    news:stocks.news,realized:Math.round(stocks.realized),fees:Math.round(stocks.fees),
    day:stocks.day,minute:stocks.minute,orderSeq:stocks.orderSeq,log:stocks.log},
   bestHomeGranted:bestHomeGranted,
-  buildings:BUILDINGS.map((b,i)=>{initBuildingState(b);
-   return(b.hp<b.maxhp||b.fire>0||b.repairT>0)?{i:i,hp:Math.round(b.hp),fire:Math.round(b.fire),repairT:Math.round(b.repairT)}:null;})
+  buildings:fireB().map((b,i)=>{initBuildingState(b);
+   return(b.hp<b.maxhp||b.fire>0||b.repairT>0)?{i:b.home?"h:"+b.home:i,hp:Math.round(b.hp),fire:Math.round(b.fire),repairT:Math.round(b.repairT),...(b._ash?{a:1}:{})}:null;})
    .filter(Boolean)};}
 function restoreJobsStocks(d){
  jobStats=(d.jobs&&d.jobs.stats)||{};
@@ -28435,16 +28492,16 @@ function restoreJobsStocks(d){
    stocks=freshStocks({p:s.p,held:s.held,avg:s.avg,log:s.log||[]});}
   ordPrice=stocks.p[stockSel];
  }else stocks=freshStocks();
- BUILDINGS.forEach(b=>{initBuildingState(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;});
- (d.buildings||[]).forEach(s=>{const b=BUILDINGS[s.i];if(!b)return;
+ fireB().forEach(b=>{initBuildingState(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;});
+ (d.buildings||[]).forEach(s=>{const b=/^h:/.test(s.i)?homeFB().find(b=>"h:"+b.home===s.i):BUILDINGS[s.i];if(!b)return;
   initBuildingState(b);b.hp=clamp(+s.hp||b.maxhp,0,b.maxhp);
-  b.fire=clamp(+s.fire||0,0,100);b.repairT=Math.max(0,+s.repairT||0);
+  b.fire=clamp(+s.fire||0,0,100);b._ash=s.a?1:0;b._ff=null;b._lv=fireLv(b);b.repairT=Math.max(0,+s.repairT||0);
   if(b.fire>0)setTimeout(()=>dispatchFireTruck(b),3000);});}
 function resetJobsStocks(){
  jobStats={};jobFatigue=0;jobShift=null;clearInterval(jobTimer);
  stocks=freshStocks();demonTip=null;stockShockQueue=[];
  stockSel=0;stockTab="list";ordPrice=stocks.p[0];ordQty=10;candleSel=null;
- BUILDINGS.forEach(b=>{initBuildingState(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;});}
+ fireB().forEach(b=>{initBuildingState(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;});}
 
 /* ================= 자동 저장 =================
    위치·레벨·돈·계약 악마·퀘스트·수배·형량·인벤토리·도감·산 집·실내 상태를
@@ -29233,7 +29290,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-p210";
+const BUILD="20261230-p211";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
