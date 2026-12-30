@@ -11930,7 +11930,7 @@ function cineTick(dt){
 /* ===== 업데이트 공지: 이어하기로 들어온 사람에게 공지마다 한 번. id를 바꾸면 새 공지로 다시 뜬다 ===== */
 const MY_GAME=true; /* 공개용(castle/)에서는 false */
 const NOTICE={id:"1230j",title:"새 가게와 집 모습",items:[
- ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐다. 가지고 있던 가게와 집은 그대로다."],
+ ["🏪 가게와 집의 바깥 모습이 바뀌었다","카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔이 새 모습으로 섰다. 백화점도 여섯 곳이 생겼다. 롯데(명동), 갤러리아(청담), 현대(삼성), 신세계(서초), NC(문정), AK플라자(분당). 반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트도 진짜 건물이 됐고, <b>골든캐슬</b>은 금빛 유리 탑으로 새로 섰다. 가지고 있던 가게와 집은 그대로다."],
  ["🏎 광화문 자동차 매장이 없어졌다","차는 브랜드 매장에서 산다. 롤스로이스는 <b>BMW</b>, 랜드로버는 <b>재규어</b>, 닛산은 <b>르노</b>, 대우는 <b>쉐보레</b>, KG와 승용차·중고 승용차는 <b>현대</b> 매장에서 함께 판다. 이 매장을 가지고 있었다면 산 값을 돌려받는다."],
  ["🌿 빈 상가를 정리했다","들어가도 할 일이 없던 상가와 작은 가게를 없애고 나무와 벤치가 있는 쉼터로 바꿨다. 그 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다. 향수와 선크림, 립밤은 <b>백화점</b>에서 판다."],
  ["🌳 나무를 새로 심었다","은행나무, 벚나무, 소나무, 느티나무, 플라타너스 <b>열 종류</b>와 덤불을 심었다. 길마다 가로수가 다르고, 한강공원에는 벚나무가 많다. 공원과 산, 들판에는 <b>새 잔디</b>를 깔고 구불구불한 흙길과 꽃밭, 돌, 연못을 놓았다."],
@@ -21601,7 +21601,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
  ...(MY_GAME?[{date:"2026-12-30",title:"롤스로이스 라 로즈 누아르 드롭테일",items:["SSSS급 드롭테일이 내 차고에 들어왔다"]}]:[]),
- {date:"2026-12-30",title:"새 가게와 집 모습",items:["카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔의 바깥 모습을 새로 그렸다","반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트가 진짜 건물 모습이 됐다","롯데, 갤러리아, 현대, 신세계, NC, AK플라자 백화점이 생겼다"]},
+ {date:"2026-12-30",title:"새 가게와 집 모습",items:["카페, 시장, 고깃집, 회사, 분식집, 약국, 서점, 치킨집, 옷가게, 버거집, 편의점, 꽃집, 국밥집, 극장, 은행, 병원, 호텔의 바깥 모습을 새로 그렸다","반지하, 원룸, 투룸, 쓰리룸, 잠실 아파트가 진짜 건물 모습이 됐다. 골든캐슬도 새 모습이다","롯데, 갤러리아, 현대, 신세계, NC, AK플라자 백화점이 생겼다"]},
  {date:"2026-12-30",title:"광화문 자동차 매장 없앰",items:["광화문 자동차 매장을 없애고 작은 쉼터를 만들었다. 롤스로이스는 BMW, 랜드로버는 재규어, 닛산은 르노, 대우는 쉐보레, KG와 승용차·중고 승용차는 현대 매장에서 판다","할 일이 없던 상가와 작은 가게를 없애고 쉼터로 바꿨다. 향수와 선크림, 립밤은 명동 백화점에서 판다","매장이나 가게를 가지고 있었다면 산 값과 쌓인 돈을 돌려받는다"]},
  {date:"2026-12-30",title:"새 나무와 잔디밭",items:["은행나무, 벚나무, 소나무, 느티나무, 플라타너스 열 종류와 덤불을 새로 심고 공원과 산, 들판에 새 잔디를 깔았다. 각진 경계를 없애고 흙길, 꽃밭, 돌, 연못을 놓았다. 나무 뒤에 서면 나무가 비쳐 보인다","라면, 아이스크림, 간식 자판기와 쓰레기통, 분리수거함을 거리와 공원, 지하철역에 나눠 놓았다","컵라면 10가지와 아이스크림 10가지를 자판기에서 골라 살 수 있다. 편의점에서도 몇 가지를 판다"]},
  {date:"2026-12-30",title:"새 가로등과 전봇대",items:["가로등 세 종류와 전봇대 두 종류를 세웠다. 전봇대는 큰길을 따라 전선으로 이어지고 밤에는 가로등 아래가 환하다"]},
@@ -24018,7 +24018,7 @@ for(let i=LAMPS.length;i--;)if(nearPond(LAMPS[i].x,LAMPS[i].y,-6))LAMPS.splice(i
 /* 나무 심기: 길가에는 길마다 정해진 가로수, 공원·산·궁에는 어울리는 나무. 가게 문과 간판, 매장 앞은 가리지 않는다 */
 for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x:Math.round(l.x+l.w*(a+hash2(l.x,l.y+a)*.08-.04)),y:Math.round(l.y+l.h*(b+hash2(l.y,l.x+b)*.08-.04)),r:22}); /* 쉼터 나무 */
 (function placeTrees(){
- const HB=PROPERTIES.map(homeBox).filter(Boolean);
+ const HB=PROPERTIES.map(homeBox).filter(Boolean);HB.push({x:11165,y:8190,w:430,h:150}); /* 끝은 골든캐슬 정원 */
  /* 칸마다 가까운 것만 적어 두고 찾는다 (전부 훑으면 게임이 늦게 열린다) */
  const cells=(L,m)=>{const g={};for(const q of L)for(let i=Math.floor((q.x-m)/300);i<=Math.floor((q.x+(q.w||0)+m)/300);i++)for(let j=Math.floor((q.y-m)/300);j<=Math.floor((q.y+(q.h||0)+m)/300);j++)(g[i+","+j]=g[i+","+j]||[]).push(q);return(x,y)=>g[Math.floor(x/300)+","+Math.floor(y/300)]||[];};
  const cB=cells(BUILDINGS,215),cL=cells(LAMPS,60),cP=cells(POLES,80),cR=cells(PROPS,60),cF=cells(FACILITIES,70);
@@ -24958,7 +24958,16 @@ function collideInterior(e,r){
 }
 /* 골든캐슬 외관: 작은 단독주택이 아니라 로비·조경·조명·간판을 갖춘
    프리미엄 고층 타워로 그린다. 입구(광장)는 h.y+34 아래, 타워는 위로 솟는다. */
+/* 골든캐슬 정면 그림. 높아서 뒤쪽 큰길을 가리므로 내가 뒤로 지나가면 비친다 */
+const GOLD_W=430,GOLD_H=GOLD_W*1321/880;
+function drawGoldenPic(h,owned,im){
+ const cx=h.x,by=h.y+58,x=cx-GOLD_W/2,y=by-GOLD_H,back=player.y<h.y-40&&player.y>y-20&&Math.abs(player.x-cx)<(player.y>h.y-190?150:120);
+ pxShadow(ctx,cx,by-6,GOLD_W*.46);
+ ctx.globalAlpha=back?.38:1;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,x,y,GOLD_W,GOLD_H);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=1;
+ const label="🏰 골든캐슬 · "+(owned?"내 집":"매물 "+wonKo(homePrice(h)));ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
+ const tw=ctx.measureText(label).width,ly=by-152;px(ctx,cx-tw/2-9,ly,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,ly,tw+18,3.4,owned?"#4ade80":"#e8c84a");ctx.fillStyle="#fff";ctx.fillText(label,cx,ly+19);}
 function drawCheongdamTower(h,owned){
+ {const im=bldArt({art:"assets/bld-golden-v1.webp"});if(im){drawGoldenPic(h,owned,im);return;}}
  const cx=h.x,gy=h.y+34,night=nightFactor()>0.3;
  const W=336,x0=cx-W/2,lobbyTop=gy-96,floorH=31,floors=11,towerTop=lobbyTop-floors*floorH;
  /* ---- 광장·조경 ---- */
@@ -25080,7 +25089,7 @@ function drawHomePic(h,B,im){const owned=ownedHomes.has(h.id);
 function drawHouseDoors(drawables){
  PROPERTIES.forEach(h=>{
    const B=homeBox(h);if(B){if(!inView(B.x+B.w/2,B.y+B.h/2,B.h*.6+60))return;const im=bldArt({art:"assets/bld-"+h.room+"-v1.webp"});if(im){drawables.push({y:h.y-18,f:()=>drawHomePic(h,B,im)});return;}}
-   if(!inView(h.x,h.y,h.id==="home8"?560:220))return;
+   if(!inView(h.x,h.y,h.id==="home8"?700:220))return;
    drawables.push({y:h.y+34,f:()=>{
      const owned=ownedHomes.has(h.id);
      if(h.id==="home8"){drawCheongdamTower(h,owned);return;}
@@ -27369,7 +27378,7 @@ function initBuildingState(b){
  if(b.maxhp===undefined){b.maxhp=buildingMaxHp(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;b._fireNews=false;}
  return b;}
 BUILDINGS.forEach(initBuildingState);
-setTimeout(()=>{for(const k in BLD_PIC)bldArt({art:"assets/bld-"+k+"-v1.webp"});for(const k in HOME_PIC)bldArt({art:"assets/bld-"+k+"-v1.webp"});},1500); /* 걷다가 옛 모습이 잠깐 보이지 않게 미리 받아 둔다 */
+setTimeout(()=>{for(const k in BLD_PIC)bldArt({art:"assets/bld-"+k+"-v1.webp"});bldArt({art:"assets/bld-golden-v1.webp"});for(const k in HOME_PIC)bldArt({art:"assets/bld-"+k+"-v1.webp"});},1500); /* 걷다가 옛 모습이 잠깐 보이지 않게 미리 받아 둔다 */
 function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
  if(angelAtk)return;
  if(inInterior||inStation)return;
@@ -28381,7 +28390,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261230-214";
+const BUILD="20261230-215";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
