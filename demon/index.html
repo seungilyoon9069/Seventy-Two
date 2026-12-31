@@ -140,7 +140,9 @@ button{font-family:inherit;cursor:pointer}
 .tbtn{width:64px;height:64px;border-radius:50%;border:3px solid #000;color:#fff;font-size:13px;box-shadow:0 4px 0 rgba(0,0,0,.5);touch-action:none}
 .tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
 #btnAtk{background:#e63946;font-size:16px}#btnSkill{background:#7c3aed}#btnSkill2{background:#0e7490;grid-column:span 2;width:auto;height:54px;border-radius:27px}#btnAct{background:#f59e0b;color:#111}#btnDash{background:#2563eb}
-#game{cursor:crosshair}
+html,body,#wrap,#wrap *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffbe4%22/%3E%3Cstop offset=%22.4%22 stop-color=%22%23f4cf76%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a06a1e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M4 3L26 14.6 15.6 17.2 11 27.4Z%22 fill=%22url%28%23g%29%22 stroke=%22%231a1006%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22/%3E%3Cpath d=%22M4 3L15.6 17.2 11 27.4Z%22 fill=%22%234a2c08%22 fill-opacity=%22.38%22/%3E%3Cpath d=%22M4 3L15.6 17.2%22 stroke=%22%23fff6d2%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M20 20L23.4 23.4 20 26.8 16.6 23.4Z%22 fill=%22url%28%23g%29%22 stroke=%22%231a1006%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,default!important}
+#wrap :is(button,label,select,summary,a,.charCard,[role=button],[onclick],input:not([type=text]):not([type=search]):not([type=password]):not([type=email]):not(:not([type]))):not(:disabled),#wrap :is(button,label,a,.charCard,[role=button],[onclick]):not(:disabled) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23ffe59a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d39a3a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M4 3L26 14.6 15.6 17.2 11 27.4Z%22 fill=%22none%22 stroke=%22%23ffd36e%22 stroke-opacity=%22.55%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 3L26 14.6 15.6 17.2 11 27.4Z%22 fill=%22url%28%23g%29%22 stroke=%22%231a1006%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22/%3E%3Cpath d=%22M4 3L15.6 17.2 11 27.4Z%22 fill=%22%234a2c08%22 fill-opacity=%22.38%22/%3E%3Cpath d=%22M4 3L15.6 17.2%22 stroke=%22%23fff6d2%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M20 20L23.4 23.4 20 26.8 16.6 23.4Z%22 fill=%22url%28%23g%29%22 stroke=%22%231a1006%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
+#wrap :is(input[type=text],input[type=search],input[type=password],input[type=email],input:not([type]),textarea){cursor:text!important}
 .tbtn{position:relative;overflow:hidden;line-height:1.2;padding:2px;word-break:keep-all}
 #btnSkill,#btnSkill2{font-size:11.5px}
 .tbtn .skName{display:block;padding:0 5px;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere}
@@ -21415,7 +21417,7 @@ function render(){
    ctx.globalAlpha=1;
  }
  /* 조준 표시: PC 마우스 커서만 (모바일은 스킬을 눌렀을 때만 범위가 나온다) */
- if(!skillAim&&mode==="play"&&!isTouch()&&!player.inCar&&!player.dead&&!inStation&&!inInterior&&!player.pose){
+ if(!skillAim&&mode==="play"&&!isTouch()&&!player.inCar&&!player.dead&&!inStation&&!inInterior&&!player.pose&&0){
    const aim=aimTarget(); /* 작은 동그라미와 점만 */
    ctx.globalAlpha=0.8;ctx.strokeStyle="#ffffff";ctx.lineWidth=2;
    ctx.beginPath();ctx.arc(aim.x,aim.y,8,0,7);ctx.stroke();
@@ -22297,7 +22299,7 @@ $("codexX").onclick=closeCodex;$("codexTabM").onclick=()=>{closeCodex();mxTab=0;
 $("btnSound").onclick=()=>{soundOn=!soundOn;$("btnSound").lastElementChild.textContent=soundOn?"소리":"무음";};
 $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>주먹</b> 주먹 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
- :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 (조준선 표시) · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>기절</b> V · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
+ :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>기절</b> V · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnView").onclick=()=>{viewSize=(viewSize+1)%3;try{localStorage.setItem("castle-view",viewSize);}catch(e){}resize();toast("🔍 화면 크기: <b>"+VIEW_N[viewSize]+"</b>"+(player.inCar?"<br>차에서 내리면 바뀐다":""),2000);};
 /* 가로 화면: 되는 휴대폰은 바로 눕히고, 안 되는 휴대폰은 방법을 알려 준다 */
 $("btnLand").onclick=async()=>{const o=screen.orientation,el=document.getElementById("wrap"),tip=()=>toast("📱 휴대폰의 <b>화면 회전 잠금</b>을 풀고 옆으로 눕히면 가로 화면이 된다",4600);
@@ -22308,6 +22310,7 @@ $("btnFull").onclick=()=>{const el=document.getElementById("wrap");
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
  else toast("이 화면에서는 전체화면을 쓸 수 없다");};
 /* 오른쪽 클릭은 이동이다 (pointerdown에서 처리). 브라우저 메뉴만 막는다 */
+addEventListener("contextmenu",e=>{const t=e.target;if(!(t&&t.closest&&t.closest("input,textarea,[contenteditable]")))e.preventDefault();},true);
 cv.addEventListener("contextmenu",e=>{e.preventDefault();trackMouse(e);});
 /* ================= 지하철 목적지 ================= */
 function openDest(){
@@ -31758,7 +31761,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-281";
+const BUILD="20261231-282";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
