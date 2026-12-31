@@ -158,9 +158,9 @@ function mercFit(o){const D=TM[o&&o.k];if(!D||o.k==="jin")return"받을 수 없�
  if((D.nm||D.one)&&A.some(m=>m.k===o.k))return"이미 있는 용병이다";return"";}
 const read=g=>{try{if(g.k==="money"){const v=Math.floor(+g.v);return v>0&&v<=1e13?v:null;}if(g.k==="relic")return RELICS[g.v]?g.v:null;if(g.k==="merc"){const o=JSON.parse(g.v);return TM[o.k]?{k:o.k,...(o.u?{u:1}:{}),...(o.l?{l:N(o.l,1,200)|0,x:N(o.x||0,0,1e5)}:{}),...(TM[o.k].ns?{i:N(o.i||0,0,TM[o.k].ns.length-1)|0}:{})}:null;}}catch(e){}return null;};
 const gName=(k,v)=>k==="money"?wonKo(v):k==="relic"?RELICS[v].n:tmName(v);
-function put(k,v){ /* 내 게임에 넣는다. 돌려주는 말이 있으면 못 넣은 것 */
+function put(k,v,re){ /* 내 게임에 넣는다. 돌려주는 말이 있으면 못 넣은 것 */
  if(k==="money"){player.money+=v;}
- else if(k==="relic"){if(rlHas(v))return"이미 가지고 있다";(story.rl||(story.rl={}))[v]=1;delete rlGone()[v];rlHp();}
+ else if(k==="relic"){if(rlHas(v))return"이미 가지고 있다";if(!re&&RELICS[v].w!=="h"&&rlFull(1))return"유물함이 가득 찼다. 팔거나 버린 뒤에 받을 수 있다";(story.rl||(story.rl={}))[v]=1;delete rlGone()[v];rlHp();}
  else{const e=mercFit(v);if(e)return e;const h=hgOf(),D=TM[v.k],m={z:-1,r:0,...v};if(h.team.length<CREW_CAP)h.team.push(m);else h.bn.push(m);crewFix(h);tfMenT=0;}
  updateHUD();return"";}
 async function give(to,k,v,raw){ /* 먼저 내 것에서 빼고 보낼 상자에 적어 저장한 뒤 보낸다. 중간에 꺼져도 다시 보내지고, 두 번 들어가지 않는다 */
@@ -175,7 +175,7 @@ let fl=false;
 async function flush(show){if(fl||dead||!linked||!ready||mode!=="play")return;fl=true;try{for(const g of ONS.o.slice()){let ok=1;const gv=read(g),oi=gv===null?"":gid(g.k,gv);try{await fb.up({["gifts/"+g.to+"/"+g.id]:{u:uid,k:g.k,v:g.v,t:fb.now()},...(oi?{["own/"+oi]:"g-"+g.to}:{})});}catch(e){ok=/permission/i.test(String(e&&(e.code||e.message)))?0:-1;}
    if(ok<0)break;
    if(!ok&&(oi?(await fb.get("own/"+oi).catch(()=>0))!==uid:await fb.get("friends/"+uid+"/"+g.to).catch(()=>1))){ONS.o.splice(ONS.o.indexOf(g),1);continue;} /* 아직 친구인데 막혔으면 이미 도착해 있는 선물이다 */
-   ONS.o.splice(ONS.o.indexOf(g),1);const v=read(g);if(!ok){if(v!==null)put(g.k,v);toast("친구가 아니라서 선물이 돌아왔다",2600);}else if(show)toast("🎁 <b>"+nick(pub[g.to])+"</b>에게 선물을 보냈다",2600);saveGame(false);await cloud();}}finally{fl=false;}}
+   ONS.o.splice(ONS.o.indexOf(g),1);const v=read(g);if(!ok){if(v!==null)put(g.k,v,1);toast("친구가 아니라서 선물이 돌아왔다",2600);}else if(show)toast("🎁 <b>"+nick(pub[g.to])+"</b>에게 선물을 보냈다",2600);saveGame(false);await cloud();}}finally{fl=false;}}
 async function take(id){const g=gifts[id];if(!g||dead||!linked||mode!=="play")return;
  if(!ONS.c.includes(id)){const v=read(g);if(v===null){await fb.del("gifts/"+uid+"/"+id).catch(()=>{});return;}const e=put(g.k,v);if(e){toast("🎁 "+e,2600);return;}
   ONS.c.push(id);if(ONS.c.length>200)ONS.c.shift();saveGame(false);sCoin();toast("🎁 <b>"+gName(g.k,v)+"</b>을(를) 받았다!",2800);
