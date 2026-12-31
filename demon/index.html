@@ -19239,7 +19239,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  rings=rings.filter(r=>{r.t+=dt;r.r+=(r.max-r.r)*Math.min(1,dt*7);return r.t<0.55;});
  strikes=strikes.filter(st=>{st.t+=dt;return st.t<0.32;});
  zones=zones.filter(z=>{z.t+=dt;
-   if(Math.random()<dt*22)particles.push({x:z.x+rand(-z.r,z.r)*.8,y:z.y+rand(-z.r,z.r)*.45,vx:rand(-14,14),vy:rand(-52,-22),t:0,life:rand(.5,1),col:z.col,size:rand(4,8)});
+   if(!z.lq&&Math.random()<dt*22)particles.push({x:z.x+rand(-z.r,z.r)*.8,y:z.y+rand(-z.r,z.r)*.45,vx:rand(-14,14),vy:rand(-52,-22),t:0,life:rand(.5,1),col:z.col,size:rand(4,8)});
    if(inInterior||inStation){
      (inInterior?interiorNPCs:stationNPCs).forEach(n=>{
        if(!n.dead&&Math.hypot(n.x-z.x,n.y-z.y)<z.r&&Math.random()<dt*2)
@@ -32330,7 +32330,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-305";
+const BUILD="20261231-306";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
