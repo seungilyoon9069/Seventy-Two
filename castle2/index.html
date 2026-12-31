@@ -25012,6 +25012,7 @@ const RL_LUCK=.06,RELICS={
  yusa:{n:"삼국유사",w:"r",b:{devil:10},d:["계약자와 빙의된 존재에게 주는 피해 +10%"]}};
 const rlSrc=k=>"../castle/assets/rl-"+k+"-v1.webp",rlPic=(k,s)=>'<img src="'+rlSrc(k)+'" alt="" style="width:'+(s||"100%")+';height:'+(s||"100%")+';object-fit:contain;image-rendering:auto;display:block">';
 for(const k in RELICS)RELICS[k].svg=rlPic(k);
+const RL_MAX=5,rlN=()=>Object.keys(RELICS).filter(k=>RELICS[k].w!=="h"&&rlHas(k)).length,rlFull=q=>{const f=rlN()>=RL_MAX;if(f&&!q)toast("유물함이 가득 찼다 <b>("+RL_MAX+"개)</b><br>팔거나 버리면 새 유물을 얻을 수 있다",3200);return f;};
 const rlHas=k=>!!(story.rl&&story.rl[k]),rlOn=rlHas;
 function rlB(s){const q=story.rl;if(!q)return 0;let v=0;for(const k in q){const D=RELICS[k];if(!D||!rlHas(k))continue;v+=D.b[s]||0;if(D.nb&&D.nb[s]&&isNight())v+=D.nb[s];}return v;}
 const rlLow=()=>rlOn("nanjung")&&player.hp<=player.maxhp*.3?1.1:1,rlCut=s=>1-Math.min(60,rlB(s))/100,rlUp=s=>1+rlB(s)/100;
@@ -25033,7 +25034,7 @@ function rlGet(k){const D=RELICS[k];if(!D||rlHas(k))return;(story.rl||(story.rl=
  sContract();burst(player.x,player.y-34,"#ffd60a",60,300);updateHUD();saveGame(true);
  openPanel('<div style="text-align:center"><div class="sk" style="text-align:center;color:#ffd98a">유물을 얻었다</div><div style="height:min(34vh,230px);margin:6px 0 10px;filter:drop-shadow(0 0 22px rgba(255,214,120,.45))">'+rlPic(k==="sword"?"sword2":k)+'</div><h2 style="margin:0 0 6px;text-align:center">'+D.n+'</h2><div class="dlgText" style="text-align:center">'+D.d.join("<br>")+'</div><div class="sk" style="text-align:center;margin-top:8px">'+"갖고만 있으면 능력이 나온다. 메뉴의 <b>유물함</b>에서 볼 수 있다"+'</div><button class="dBtn gold" id="rlOk" style="text-align:center">확인</button></div>');$("rlOk").onclick=closePanel;}
 function rlFind(ch){ /* 우연히 얻는 유물. 아주 드물고 하루 여덟 시간씩 해도 한 달에 네 개쯤이다(RL_LUCK으로 맞춘다). 어디서 나오는지는 알려 주지 않는다 */
- if(player.dead||player.jailed||dgame)return false;const now=Date.now(),f=story.rf||0;if(f<=now&&now-f<36e5||Math.random()>=ch*RL_LUCK)return false;
+ if(player.dead||player.jailed||dgame||rlFull(1))return false;const now=Date.now(),f=story.rf||0;if(f<=now&&now-f<36e5||Math.random()>=ch*RL_LUCK)return false;
  const L=Object.keys(RELICS).filter(k=>RELICS[k].w==="r"&&!raOn(k)&&!rlHas(k)&&!rlGone()[k]);if(!L.length)return false;story.rf=now;const k=pick(L);let n=0;
  const go=()=>{if(rlHas(k)||rlGone()[k]||n++>120)return;if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}rlGet(k);};setTimeout(go,900);return true;}
 /* ===== 동상 앞 북 =====
@@ -25049,7 +25050,7 @@ function drumSound(p){if(msMute||!soundOn)return;try{AC=AC||new(window.AudioCont
 const SJ_N=20,SJ_SAY=["안녕하십니까, 전하","전하, 광화문에 또 왔습니다","오늘도 많은 사람이 지나갑니다","한글을 만들어 주셔서 고맙습니다","백성이 쉽게 배우라고 만드셨지요","덕분에 누구나 읽고 씁니다","스물여덟 글자였다고 들었습니다","밤늦도록 책을 읽으셨다지요","측우기 이야기도 들었습니다","전하, 이 도시를 지켜봐 주십시오"];let sjT=-9,sjI=0,sjWait=false;
 const sjFree=()=>!rlHas("hunmin")&&!raOn("hunmin")&&!rlGone().hunmin&&!(auc&&auc.k==="hunmin");
 function sjTalk(){if(timeNow-sjT<1&&timeNow>=sjT||sjWait)return;sjT=timeNow;player.face=Math.atan2(1040-player.y,1300-player.x);player._dir=dirFromFace(player.face);floater(player.x,player.y-104,SJ_SAY[sjI++%SJ_SAY.length],"#ffe9a8");beep(392,.09,"triangle",.035);
- if(player.dead||player.jailed||dgame||!sjFree())return;story.sj=Math.min(SJ_N,(story.sj|0)+1);if(story.sj<SJ_N){if(story.sj%5===0)saveGame(false);return;}
+ if(player.dead||player.jailed||dgame||!sjFree()||story.sj>=SJ_N-1&&rlFull())return;story.sj=Math.min(SJ_N,(story.sj|0)+1);if(story.sj<SJ_N){if(story.sj%5===0)saveGame(false);return;}
  sjWait=true;let n=0;const go=()=>{if(!sjFree()||n++>120){sjWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}sjWait=false;story.sj=0;rlGet("hunmin");};burst(1300,960,"#ffd60a",50,260);setTimeout(go,900);}
 function sjAct(){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;const d=Math.hypot(Math.max(1230-player.x,0,player.x-1370),Math.max(1022-player.y,0,player.y-1068));return d<62?{label:"E 💬 세종대왕 동상에 말 걸기",x:1300,y:1040,fn:sjTalk}:null;}
 const drumFree=()=>!rlHas("sword")&&!raOn("sword")&&!rlGone().sword&&!(auc&&auc.k==="sword");
@@ -25057,6 +25058,7 @@ function drumHit(D){if(timeNow-D.t<.22&&timeNow>=D.t)return;D.t=timeNow;drumSoun
  if(player.dead||player.jailed||dgame||drWait||!drumFree())return;
  const d=aucDay(),S=story.dr&&story.dr.d===d?story.dr:(story.dr={d,n:0,t:story.dr?story.dr.t:0});if(S.n>=DR_DAY)return;S.n++;S.t++;
  if(S.t<DR_SURE&&Math.random()>=DR_P){if(S.n===DR_DAY)toast("🥁 팔이 저리다. 오늘은 그만 치자",3600);if(S.n%20===0)saveGame(false);return;}
+ if(rlFull()){S.t--;return;}
  drWait=true;let n=0;const go=()=>{if(!drumFree()||n++>120){drWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}drWait=false;story.dr=null;rlGet("sword");};
  burst(1300,1160,"#ffd60a",50,260);setTimeout(go,900);}
 function drumNear(r){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;let B=null,m=r;for(const D of DRUMS){const d=Math.hypot(D.x-player.x,D.y-player.y);if(d<m){m=d;B=D;}}return B;}
@@ -25070,7 +25072,7 @@ function rlHtml(){const q=Object.keys(RELICS).filter(rlHas);
 function rlBind(){const b=$("rlOpen");if(!b)return;b.onclick=()=>openRelics();$("uiCard").querySelectorAll("[data-rlbox]").forEach(x=>x.onclick=()=>openRelics());}
 function openRelics(){
  const L=Object.keys(RELICS).filter(rlHas);
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏺 유물함</h2><div class="sk" id="rlBox">가진 유물 <b>'+L.length+'개</b> · 갖고만 있으면 능력이 모두 나온다</div>'+
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏺 유물함</h2><div class="sk" id="rlBox">가진 유물 <b>'+rlN()+' / '+RL_MAX+'개</b>'+(L.length>rlN()?' · 특별한 유물 <b>'+(L.length-rlN())+'개</b>':"")+' · 갖고만 있으면 능력이 모두 나온다</div>'+
   (L.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0">'+L.map(k=>{const D=RELICS[k],l=k==="sarira"?rlLeft():0;return'<div style="display:flex;gap:9px;align-items:center;padding:8px;background:rgba(0,0,0,.38);border:1.5px solid #c9a35a"><div style="flex:0 0 64px;height:64px">'+rlPic(k)+'</div><div style="flex:1;min-width:0;text-align:left"><div class="nm" style="color:#ffd98a">'+D.n+'</div><div class="ds">'+D.d.join("<br>")+(l>0?'<br><span style="color:#ff9f8a">다시 쓰기까지 '+Math.ceil(l/60)+"분</span>":"")+'</div>'+(D.w==="h"?"":'<div style="display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-top:5px"><button class="dBtn" data-rs="'+k+'" style="margin:0;padding:6px;text-align:center">💰 '+wonKo(raV(k))+'에 팔기</button><button class="dBtn" data-rx="'+k+'" style="margin:0;padding:6px;text-align:center">버리기</button></div>')+'</div></div>';}).join("")+'</div>':'<div class="sk" style="padding:26px 0;text-align:center">아직 가진 유물이 없다</div>')+
   rlOwners());
  $("uiClose").onclick=closePanel;rlOwnBind();$("uiCard").querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{const k=b.dataset.rx;if(!b.dataset.s){b.dataset.s=1;b.textContent="정말 버릴까? 한 번 더 누르기";return;}if(!rlHas(k))return;raDrop(k);saveGame(true);toast("<b>"+RELICS[k].n+"</b>을(를) 버렸다",2400);openRelics();});$("uiCard").querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs;if(!b.dataset.s){b.dataset.s=1;b.textContent="정말 팔까? 한 번 더 누르기";return;}if(!rlHas(k))return;const v=raV(k);raDrop(k);player.money+=v;sCoin();updateHUD();saveGame(true);toast("💰 <b>"+RELICS[k].n+"</b>을(를) <b>"+wonKo(v)+"</b>에 팔았다",2600);openRelics();});}
@@ -25130,7 +25132,7 @@ function aucEnd(quiet){clearInterval(aucEl);const A=auc;if(!A)return;auc=null;co
  openPanel('<div style="text-align:center"><h2 style="text-align:center">🔨 경매 끝</h2><div style="height:120px;margin:8px 0;opacity:.55">'+rlPic(A.k)+'</div><div class="dlgText" style="text-align:center">'+(who?"낙찰 · <b>"+who.n+"</b><br><b>"+wonKo(A.v)+"</b>":"아무도 사지 않았다")+(A.my?who?"<br>내 유물이 팔렸다. 돈을 받았다":"<br>유물은 그대로 내 것이다":left?"<br>오늘 남은 물건 "+left+"개":"<br>오늘 물건은 모두 나갔다")+'</div><button class="dBtn gold" id="aucOk" style="text-align:center">확인</button></div>');$("aucOk").onclick=closePanel;}
 function aucQuit(){ /* 자리를 뜨면 남은 사람끼리 마저 끝낸다. 내가 부른 값이 가장 높으면 그대로 산다 */
  if(!auc)return;for(let g=0;g<400;g++){const v=aucBidV(1.1),L=auc.R.map((r,i)=>i).filter(i=>aucCan(auc.R[i],i,v));if(!L.length)break;auc.v=v;auc.lead=pick(L);}aucEnd(true);}
-function aucBid(x){if(!auc||auc.my||auc.lead===99)return;const v=aucBidV(x);if(player.money<v){toast("돈이 부족하다",1800);return;}auc.v=v;auc.lead=99;auc.c=0;auc.w=rand(1.3,2.2);auc.said="<b>나</b> “"+wonKo(v)+"!”";sCoin();aucDraw();}
+function aucBid(x){if(rlFull())return;if(!auc||auc.my||auc.lead===99)return;const v=aucBidV(x);if(player.money<v){toast("돈이 부족하다",1800);return;}auc.v=v;auc.lead=99;auc.c=0;auc.w=rand(1.3,2.2);auc.said="<b>나</b> “"+wonKo(v)+"!”";sCoin();aucDraw();}
 const aucFace=s=>'<div style="width:46px;height:46px;margin:0 auto;background-image:url('+npcArt(s)+');background-size:1300% auto;background-position:66.666% 0;background-repeat:no-repeat"></div>';
 function aucDraw(){const D=RELICS[auc.k],me=auc.lead===99,a=aucBidV(1.1),b=aucBidV(1.3),old=$("aucBox");
  const h='<div class="sk" style="text-align:center;color:#ff9f8a">'+(auc.my?'내가 내놓은 유물':'오늘의 '+aucToday().k.length+"/"+aucN()+'번째 물건')+(auc.from>=0?' · '+whoN(auc.from)+' 내놓음':'')+'</div><div style="display:flex;gap:12px;align-items:center;margin:6px 0"><div style="flex:0 0 min(36%,150px);height:min(24vh,150px)">'+rlPic(auc.k)+'</div><div style="flex:1;min-width:0;text-align:left"><h2 style="margin:0 0 4px;text-align:left">'+D.n+'</h2><div class="ds">'+D.d.join("<br>")+'</div></div></div>'+
@@ -25148,11 +25150,11 @@ function openAucSell(){if(auc)return;if(!blackOpen()){toast("🔨 “오늘은 �
 let rlS=null;
 function rlOwners(){const g=rlGone(),L=Object.keys(g),d=aucDay();return L.length?'<div class="gradeTitle" style="color:#ff9f8a">남이 가진 유물</div>'+L.map(k=>{const q=g[k],p=whoAt(q.w),bt=q.b===d,st=q.t===d;return'<div style="display:flex;gap:9px;align-items:center;padding:8px;margin:6px 0;background:rgba(0,0,0,.38);border:1.5px solid #4c3f2c"><div style="flex:0 0 56px;height:56px;opacity:.8">'+rlPic(k)+'</div><div style="flex:1;min-width:0;text-align:left"><div class="nm" style="color:#ffd98a">'+RELICS[k].n+'</div><div class="ds">'+whoN(q.w)+(p?" · "+p.n:"")+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px"><button class="dBtn" data-gb="'+k+'" style="margin:0;padding:6px;text-align:center"'+(bt?" disabled":"")+'>'+(bt?"내일 다시":"📞 사겠다고 하기")+'</button><button class="dBtn" data-gs="'+k+'" style="margin:0;padding:6px;text-align:center"'+(st||!p?" disabled":"")+'>'+(st?"내일 다시":rlS&&rlS.k===k?"길안내 다시":"🖐 훔치러 가기")+'</button></div></div></div>';}).join(""):"";}
 function rlOwnBind(){const g=rlGone();$("uiCard").querySelectorAll("[data-gb]").forEach(b=>b.onclick=()=>rlBuyCall(b.dataset.gb));
- $("uiCard").querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const k=b.dataset.gs,q=g[k];if(!q||q.t===aucDay())return;const p=whoAt(q.w);rlS={k,p:0,on:0,x:p.x,y:p.y,n:p.n};closePanel();if(!inInterior&&!inStation&&!player.jailed)startAutoNav({x:p.x,y:p.y,label:p.n});toast("🖐 <b>"+RELICS[k].n+"</b><br>"+p.n+" 앞에서 몰래 훔칠 수 있다. 밤이거나 은신 중이면 덜 들킨다",4600);updateHUD();});}
-function rlBuyCall(k){const q=rlGone()[k];if(!q||q.b===aucDay())return;q.b=aucDay();saveGame(false);const o={sprite:AUC_WHO[q.w][0],name:whoN(q.w),sub:"📞 전화"};
+ $("uiCard").querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const k=b.dataset.gs,q=g[k];if(!q||q.t===aucDay()||rlFull())return;const p=whoAt(q.w);rlS={k,p:0,on:0,x:p.x,y:p.y,n:p.n};closePanel();if(!inInterior&&!inStation&&!player.jailed)startAutoNav({x:p.x,y:p.y,label:p.n});toast("🖐 <b>"+RELICS[k].n+"</b><br>"+p.n+" 앞에서 몰래 훔칠 수 있다. 밤이거나 은신 중이면 덜 들킨다",4600);updateHUD();});}
+function rlBuyCall(k){const q=rlGone()[k];if(!q||q.b===aucDay()||rlFull())return;q.b=aucDay();saveGame(false);const o={sprite:AUC_WHO[q.w][0],name:whoN(q.w),sub:"📞 전화"};
  if(Math.random()<.35){storyDlg({...o,lines:["<b>"+RELICS[k].n+"</b>? 팔 생각 없소."],btns:[{t:"알겠소",fn:()=>openRelics()}]});return;}
  const v=aucWon(q.v*rand(1.6,2.6));storyDlg({...o,lines:["<b>"+RELICS[k].n+"</b> 말이오? 좋소. <b>"+wonKo(v)+"</b>이면 넘기겠소."],btns:[{t:"💰 "+wonKo(v)+"에 산다",fn:()=>{if(player.money<v){toast("돈이 부족하다",2000);return;}if(!rlGone()[k])return;player.money-=v;rvS().w[q.w]+=v;closePanel();sCoin();rlGet(k);}},{t:"너무 비싸다",fn:()=>openRelics()}]});}
-function rlStealAct(){if(!rlS||rlS.on||inInterior||inStation||player.inCar||player.jailed||Math.hypot(player.x-rlS.x,player.y-rlS.y)>90)return null;return{label:"E 🖐 "+RELICS[rlS.k].n+" 훔치기",x:rlS.x,y:rlS.y-20,fn:()=>{const q=rlS&&rlGone()[rlS.k];if(!q){rlS=null;return;}if(wanted>0){toast("경찰에게 쫓기는 중에는 훔칠 수 없다",2200);return;}q.t=aucDay();rlS.on=1;rlS.p=0;rlS.t=0;saveGame(false);toast("🖐 숨을 죽이고 문을 딴다. 자리를 뜨면 실패한다",2600);}};}
+function rlStealAct(){if(!rlS||rlS.on||inInterior||inStation||player.inCar||player.jailed||Math.hypot(player.x-rlS.x,player.y-rlS.y)>90)return null;return{label:"E 🖐 "+RELICS[rlS.k].n+" 훔치기",x:rlS.x,y:rlS.y-20,fn:()=>{const q=rlS&&rlGone()[rlS.k];if(!q){rlS=null;return;}if(wanted>0){toast("경찰에게 쫓기는 중에는 훔칠 수 없다",2200);return;}if(rlFull())return;q.t=aucDay();rlS.on=1;rlS.p=0;rlS.t=0;saveGame(false);toast("🖐 숨을 죽이고 문을 딴다. 자리를 뜨면 실패한다",2600);}};}
 function rlStealTick(dt){const S=rlS;if(!S)return;if(!rlGone()[S.k]){rlS=null;return;}if(!S.on)return;
  const fail=t=>{rlS=null;toast(t,3600);updateHUD();};if(player.dead||player.jailed||player.inCar||inInterior||Math.hypot(player.x-S.x,player.y-S.y)>110){fail("🖐 자리를 떠나서 실패했다. 내일 다시 노려 보자");return;}
  S.p+=dt/(stealthT>0?8:12)*100;if((S.t+=dt)<1)return;S.t=0;floater(player.x,player.y-96,"🖐 "+Math.min(100,Math.round(S.p))+"%","#ffd98a");
@@ -25536,7 +25538,7 @@ function phDeal(i,P){ /* 정해진 거래를 마친다 */
  if(player.money<P.v)return poor();
  if(P.k==="biz"){const z=bizGet(P.id),q=z&&bvOwn(P.id);if(!q||q[0]!==i)return phSay(i,"nosell");player.money-=P.v;bvPaid("b",P.id,P.v);biz.own[P.id]=bizNew(z,P.v);}
  else if(P.k==="home"){const q=bvHome(P.id);if(!q||q[0]!==i)return phSay(i,"nosell");player.money-=P.v;bvPaid("m",P.id,P.v);ownedHomes.add(P.id);}
- else if(P.k==="relic"){const q=rlGone()[P.id];if(!q||q.w!==i)return phSay(i,"nosell");player.money-=P.v;S.w[i]+=P.v;setTimeout(()=>rlGet(P.id),1200);}
+ else if(P.k==="relic"){const q=rlGone()[P.id];if(!q||q.w!==i||rlFull())return phSay(i,"nosell");player.money-=P.v;S.w[i]+=P.v;setTimeout(()=>rlGet(P.id),1200);}
  else if(P.k==="peace"){player.money-=P.v;S.w[i]+=P.v;S.g[i]=0;phBad[i]=0;if(S.vs&&S.vs.i===i)S.vs=null;S.f[i]=Math.max(0,S.f[i]);const e=bvBody(i);if(e)e._hs={v:false,t:timeNow+300};sCoin();updateHUD();return phSay(i,"peaceY");}
  else if(P.k==="gift"){if(S.vs&&S.vs.i===i&&P.v>=2e6)S.vs=null;player.money-=P.v;S.w[i]+=P.v;rvLike(i,clamp(Math.log10(P.v/1e5)*.55,.1,2.5));S.g[i]=Math.max(0,S.g[i]-clamp(P.v/1e8,.1,2));sCoin();updateHUD();return phSay(i,"giftY");}
  rvLike(i,.5);sContract();updateHUD();return phSay(i,"deal");}
@@ -30747,7 +30749,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p238";
+const BUILD="20261231-p239";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
