@@ -1,0 +1,104 @@
+{
+  "character": "김강철 (Kim Gangcheol)",
+  "source_master": "40371 (은 체인 목걸이 · 코랄 입술 · 나른한 반눈 · 5:5 웨이브 헤어)",
+  "canvas": [
+    560,
+    560
+  ],
+  "foot_anchor_y": 518,
+  "head_height_lock_px": 146,
+  "directions": [
+    "SOUTH",
+    "SW",
+    "WEST",
+    "NW",
+    "NORTH",
+    "NE",
+    "EAST",
+    "SE"
+  ],
+  "frames_per_direction": 64,
+  "total_frames": 512,
+  "qa": {
+    "SOUTH": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 146,
+      "fy_range": [
+        516,
+        519
+      ],
+      "clipped": 0
+    },
+    "SW": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 145,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 0
+    },
+    "WEST": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 146,
+      "fy_range": [
+        517,
+        518
+      ],
+      "clipped": 0
+    },
+    "NW": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 145,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 0
+    },
+    "NORTH": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 145,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 0
+    },
+    "NE": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 145,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 0
+    },
+    "EAST": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 147,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 1
+    },
+    "SE": {
+      "count": 64,
+      "loop_exact": true,
+      "head_h_med": 145,
+      "fy_range": [
+        517,
+        519
+      ],
+      "clipped": 0
+    }
+  }
+}
