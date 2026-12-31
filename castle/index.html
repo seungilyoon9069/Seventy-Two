@@ -1281,6 +1281,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <div id="topBtns">
   <button id="btnSave"><i class="ui" style="--i:0"></i><span>저장</span></button>
   <button id="btnBag"><i class="ui" style="--i:1"></i><span>가방</span></button>
+  <button id="btnRelic"><i class="ui" style="background:url(assets/rl-jar-v1.webp) center/contain no-repeat"></i><span>유물함</span></button>
   <button id="btnMyCar"><i class="ui" style="--i:2"></i><span>내 차</span></button>
   <button id="btnWardrobe"><i class="ui" style="--i:3"></i><span>옷장</span></button>
   <button id="btnItems"><i class="ui" style="--i:4"></i><span>장착품</span></button>
@@ -1689,6 +1690,7 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/버스/.test(label))return"버스 타기";
  if(/개찰구/.test(label))return"요금 내기";
  if(/보석금/.test(label))return"보석금";
+ if(/북 치기/.test(label))return"북 치기";
  if(/말 걸기/.test(label))return"말 걸기";
  if(/일어나기/.test(label))return"일어나기";
  if(/앉기|앉아/.test(label))return"앉기";
@@ -2111,7 +2113,7 @@ BUILDINGS.filter(b=>b.name==="잠실 타워").slice(1).forEach(b=>b.name="석촌
 for(let i=BUILDINGS.length;i--;){const b=BUILDINGS[i],K="b|"+Math.round(b.x)+"|"+Math.round(b.y);if(b.name==="덕수궁"&&b.y>4000){DEALER_GONE.add(K);BUILDINGS.splice(i,1);continue;}if(landKey(b.name))b.k0=K;if(b.fireStation)b.w=320;const L=landKey(b.name);if(L==="cable"){b.x-=10;b.w=320;}
  if(L==="museum")b.y-=75;if(L==="station")b.x-=40;if(L==="jss"||L==="jst")b.y-=90;if(L==="army"){b.x+=120;b.w=440;} /* 옆 가게에 가리지 않게 */
  if(b.name==="한복 상가"&&b.x<2500&&b.y<900)b.w=200;if(b.name==="분당 카페"&&Math.abs(b.x-20030)<60&&b.y>2600&&b.y<3200)b.w=290;}
-BUILDINGS.push({x:2365,y:3570,w:300,h:200,name:"암시장",c:"#3a3a3c",roof:"#1f1f22",sign:"#fff"});
+BUILDINGS.push({x:6700,y:14500,w:300,h:200,name:"암시장",c:"#3a3a3c",roof:"#1f1f22",sign:"#fff"});
 BUILDINGS.push({x:30893,y:2333,w:620,h:360,name:"용문산 대저택",c:"#d8d2c6",roof:"#3a3d44",sign:"#fff"});
 BUILDINGS.push({x:2350,y:4840,w:600,h:330,name:"서울교도소",c:"#8a8a86",roof:"#4a505c",sign:"#fff"}); /* 남산 자락 */
 const oh_h0=(ow,w0,a,h0)=>Math.round(Math.min(h0,w0*a*.84));
@@ -2217,7 +2219,7 @@ function addDecor(x,y,type){DECOR.push({x:x,y:y,type:type,s:hash2(x*0.37,y*0.53)
 for(let y=470;y<1760;y+=138){addDecor(664,y,"bollard");addDecor(1936,y+64,"bollard");}
 for(let x=1010;x<1620;x+=122){addDecor(x,574,"shrub");addDecor(x+58,1488,"shrub");}
 for(let y=660;y<1460;y+=172){addDecor(990,y,"planter");addDecor(1610,y+82,"planter");}
-[730,1060,1390].forEach(y=>{addDecor(1214,y,"flag");addDecor(1386,y,"flag");});
+[730,1060,1390].forEach(y=>{const d=y===1390?44:0;addDecor(1214-d,y,"flag");addDecor(1386+d,y,"flag");}); /* 이순신 동상 북을 안 가리게 */
 [[1060,760],[1540,760],[1060,1300],[1540,1300],[1130,1660],[1470,1660]].forEach(q=>addDecor(q[0],q[1],"bike"));
 [[960,1620],[1620,1620],[960,500],[1620,500]].forEach(q=>addDecor(q[0],q[1],"crate"));
 for(let x=2140;x<7480;x+=186){addDecor(x,1656,"bollard");addDecor(x+92,2000,"planter");}
@@ -8245,6 +8247,13 @@ function drawSejong(x,y){
  px(ctx,x-30,y-166,14,9,"#2c2620");px(ctx,x+16,y-166,14,9,"#2c2620"); /* 관 날개 */
  px(ctx,x-16,y-172,32,4.4,"#c9a84c");
 }
+/* 새 그림이 있으면 그림으로, 아직 못 받았으면 예전 도트로. 가로 168, 바닥은 y+38 */
+const YI_IM=new Image();YI_IM.src="assets/statue-yi-v1.webp";const YI_W=168;let yiA=1;
+function drawYiStatue(x,y){const im=YI_IM;if(!im.complete||!im.naturalWidth){bakeObj(STAT_OBJ[1],[1190,1110,1410,1400],"y",()=>drawYiSunSin(x,y));return;}
+ const h=YI_W*im.naturalHeight/im.naturalWidth,b=y+38,hide=player.y<y+4&&player.y>b-h&&Math.abs(player.x-x)<52;
+ yiA+=((hide?.4:1)-yiA)*.18;if(yiA<.985)ctx.globalAlpha=yiA; /* 뒤에 서면 비쳐 보인다 */
+ bakeObj(STAT_OBJ[1],[x-YI_W/2-14,b-h-4,x+YI_W/2+14,b+14],"yi",()=>{pxEllipse(ctx,x,b-13,YI_W*.53,22,"rgba(18,22,16,.3)",3);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,x-YI_W/2,b-h,YI_W,h);ctx.imageSmoothingEnabled=false;});
+ ctx.globalAlpha=1;drumFx(im,h,b);}
 function drawYiSunSin(x,y){
  pedestal(x,y,88,"이순신장군");
  const B="#55626e",BL="#71808c",BD="#3d4852";
@@ -9898,7 +9907,8 @@ function staticSolids(){
  if(_staticSolids)return _staticSolids;
  _staticSolids=[...YM_S,...BUILDINGS.map(walkBox),
    {x:1140,y:120,w:320,h:140},{x:420,y:190,w:700,h:60},{x:1480,y:190,w:700,h:60},
-   {x:1246,y:1000,w:108,h:62},{x:1256,y:1276,w:88,h:52},
+   {x:1246,y:1000,w:108,h:62},{x:1252,y:1312,w:96,h:46},{x:1226,y:1324,w:148,h:24}, /* 이순신 장군 동상 둥근 바닥 */
+  
    {x:2300,y:2302,w:530,h:156},{x:2970,y:2302,w:760,h:156},
    {x:3870,y:2302,w:760,h:156},{x:4770,y:2302,w:1065,h:156},
    {x:5975,y:2302,w:760,h:156},{x:6875,y:2302,w:525,h:156}, /* 청계천 (다리 구간 제외) */
@@ -14788,7 +14798,7 @@ function storyLoad(d){
   if(pk[1])pk[1].i=s1Move(pk[1].i);if(sn===1){const n=s1Move(clamp(d.i|0,0,15));d={...d,i:n,on:!!d.on&&(d.i|0)!==13,met:false};}}
  const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
  story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
- story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk,d.rg);story.rq=rlEqLoad(d.rq,story.rl);story.rs=+d.rs||0;story.rf=+d.rf||0;story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.rv=rvLoad(d.rv);story.mf=mnLoad(d.mf);story.mq=mqLoad(d.mq);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
+ story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk,d.rg);story.rs=+d.rs||0;story.rf=+d.rf||0;story.dr=drLoad(d.dr);story.bk=d.bk?1:0;story.bh=clamp(d.bh|0,0,4);story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.rv=rvLoad(d.rv);story.mf=mnLoad(d.mf);story.mq=mqLoad(d.mq);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
  story.ep=clamp(d.ep|0,0,EPS.length);story.es=clamp(d.es|0,0,EP_N-1);story.fr=clamp(d.fr|0,0,72);story.fl=d.fl===2?2:1;story.xe=d.xe?1:0;story.mx=clamp(d.mx|0,0,STORY.length);if(Array.isArray(d.dn))story.dn=[...new Set(d.dn.map(k=>k|0).filter(k=>k>=0&&k<EPS.length))];
  if(!(d.v>=3)&&epNow()){story.on=false;story.cur=0;story.hello=1;} /* 연대기가 생기기 전 저장 */
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
@@ -14978,12 +14988,27 @@ function knTip(){ /* 전부 진짜 정보다 */
  return pick(L.length?L:[()=>pick(KN_HOW)])();}
 function knStock(){if(demonTip)return"이미 큰 소식이 하나 돌고 있어. <b>"+STOCK_DEFS[demonTip.i].name+"</b>, 곧 "+(demonTip.up?"오른다":"떨어진다")+".";
  const i=irand(0,STOCK_DEFS.length-1),up=Math.random()<.65;demonTip={i,up,at:stockTickN+6};stockLog("👂 거리의 소문: "+STOCK_DEFS[i].name+" 주가가 곧 "+(up?"오를":"내릴")+" 것 같다…");return"<b>"+STOCK_DEFS[i].name+"</b> 주식이요, 조금 있으면 크게 <b>"+(up?"오를":"떨어질")+"</b> 거예요. 확실한 데서 들었어요.";}
+/* ===== 암시장 소문 =====
+   암시장은 산속에 숨어 있다. 지도에 나오지 않고 이름으로 찾아도 안 나온다. 직접 찾아가면 그때부터 지도에 표시된다.
+   거리의 대화, 소문 듣기, 말 걸어 오는 시민으로만 알 수 있다. story.bk 찾았는지 · story.bh 들은 소문 단계(0~4) */
+const BM_CHAT=["주말에 암시장이 열린대","암시장? 그게 진짜 있어?","토요일 밤에 경매를 한다던데","산속에 암시장이 있다더라","귀한 물건이 나온다며?"],
+ BM_HINT=["주말마다 어디선가 <b>암시장</b>이 열린대요. 밤새 <b>경매</b>를 한다던데요.","암시장 경매는 <b>토요일 밤 8시</b>에 시작해서 자정이면 끝난대요. 아무나 들여보내 주지는 않는다더라고요.",
+  "암시장은 시내에 없어요. <b>한강 남쪽 산속</b>에 숨어 있다던데, 가 봤다는 사람마다 말이 달라요.","등산하던 분이 그러는데, <b>청계산</b> 깊은 데서 불 켜진 건물을 봤대요. 나무가 하도 빽빽해서 다시는 못 찾았대요.",
+  "<b>경마공원 근처 청계산 숲</b>이래요. 나무에 가려서 찻길에서는 안 보인대요. 저한테 들었다고 하지 마세요."];
+const bmKnown=()=>!!story.bk,bmHide=b=>isBlack(b.name)&&!bmKnown();
+function bmHint(){const s=clamp(story.bh|0,0,4),k=Math.random()<.6?s:irand(0,s);if(k===s&&s<4){story.bh=s+1;saveGame(false);}return BM_HINT[k];}
+const bmWeekend=()=>{const d=nowClock().getDay();return d===0||d===5||d===6;};
+function bmMeet(c){c.enc=null;const bye={t:"관심 없어요",fn:closePanel};
+ knDlg(c,{t:pick(["저기요, 혹시 <b>주말에 암시장이 열린다는데</b> 알고 있어요?","이상한 거 하나 물어봐도 돼요? <b>암시장 경매</b>라고 들어 보셨어요?","쉿, 조용히요. <b>암시장</b> 이야기 들었어요?"]),btns:[
+  {t:"👂 처음 듣는데요. 자세히 말해 주세요",g:1,fn:()=>knDlg(c,{sub:"👂 떠도는 소문",t:bmHint(),btns:[{t:"고마워요",g:1,fn:closePanel}]})},
+  {t:"🤫 알고 있어요",fn:()=>knDlg(c,{t:bmKnown()?"진짜요? 가 보셨어요? …저는 못 들은 걸로 할게요.":pick(["역시 소문이 돌고 있군요. 혹시 어딘지 알게 되면 저도 좀 알려 주세요.","그렇죠? 저만 들은 게 아니었네요. 조심하세요."]),btns:[{t:"그래요",g:1,fn:closePanel}]})},bye]});}
+function bmFind(){if(story.bk||inInterior||inStation)return;const b=blackB();if(!b||Math.hypot(player.x-b.x-b.w/2,player.y-b.y-b.h)>330)return;story.bk=1;story.bh=4;toast("🌲 숲속에 숨은 <b>암시장</b>을 찾았다<br>이제 지도에 표시된다",4200);beep(523,.2,"triangle",.05);saveGame(true);}
 /* ---------- 거리의 뜻밖의 만남 ---------- */
 const knPrice=()=>Math.round(clamp(player.money*.002,3e4,2e6)/1e4)*1e4;
 function knEnc(c){if(c.npcId||c.press||c.courtSit||c._deal)return null;
  if(c.enc===undefined){const r=Math.random(),k=kn.miss>=4?r*.62:r;c.enc=k<.24?"tip":k<.36?"sell":k<.49?"scam":k<.62?"hid":null;if(c.enc)kn.miss=0;else kn.miss++;}
  if(c.enc==="hid"&&side)return null;return c.enc;}
-function knMeet(c,k){c._hey=0;const talk={t:"💬 그냥 이야기하기",fn:()=>{c.enc=null;openTalkPanel(c);}},bye={t:"지나간다",fn:closePanel};beep(587,.1,"triangle",.04);
+function knMeet(c,k){c._hey=0;if(k==="black"){beep(587,.1,"triangle",.04);bmMeet(c);return;}const talk={t:"💬 그냥 이야기하기",fn:()=>{c.enc=null;openTalkPanel(c);}},bye={t:"지나간다",fn:closePanel};beep(587,.1,"triangle",.04);
  if(k==="tip")return knDlg(c,{t:pick(["아, 마침 잘 만났다. 이거 아세요?","저기요, 도움이 될지 모르겠는데… 들어 보실래요?","혼자 알고 있기 아까워서 그러는데요."]),btns:[{t:"💡 뭔데요?",g:1,fn:()=>{c.enc=null;knDlg(c,{sub:"💡 유익한 정보",t:Math.random()<.45?pick(KN_HOW):knTip(),btns:[{t:"고마워요",g:1,fn:closePanel}]});updateHUD();sCoin();}},talk,bye]});
  if(k==="hid"){const L=KN_HID.map((q,i)=>i).filter(i=>!kn.h.includes(i));if(c._hq===undefined)c._hq=pick(L.length?L:KN_HID.map((q,i)=>i));const q=KN_HID[c._hq],old=kn.h.includes(c._hq);
   return knDlg(c,{t:q.hi,btns:[{t:"🗝 무슨 일이에요?",g:1,fn:()=>knOffer(c,q,{h:c._hq},Math.round(q.r*(old?.4:1)))},talk,bye]});}
@@ -15055,13 +15080,13 @@ function knPerk(c){const o=knP(c.npcId),id=c.npcId;let t;const it=(n,k)=>addItem
 /* 자리로 돌아와 서 있기 · 말 걸러 다가오기 */
 function knStay(c,dt){c.act=null;c.chatWith=null;c.path=null;const d=dist(c,player);
  if(c._hey>0){c._hey-=dt;if(d>74)steer(c,player.x,player.y,96,dt);else{c.vx*=.7;c.vy*=.7;c.face=angLerp(c.face,Math.atan2(player.y-c.y,player.x-c.x),dt*7);}
-  if((c._heyF=(c._heyF||0)-dt)<=0){c._heyF=3.4;c.waveT=1.3;floater(c.x,c.y-96,pick(["저기요, 잠깐만요!","할 말이 있어요!","이쪽이요, 이쪽!"]),"#ffe08a");}if(c._hey<=0){c.needPath=true;c.enc=undefined;}return;}
+  if((c._heyF=(c._heyF||0)-dt)<=0){c._heyF=3.4;c.waveT=1.3;floater(c.x,c.y-96,c.enc==="black"?pick(["저기요, 혹시 암시장 알아요?","주말에 암시장이 열린대요","쉿, 잠깐만요"]):pick(["저기요, 잠깐만요!","할 말이 있어요!","이쪽이요, 이쪽!"]),"#ffe08a");}if(c._hey<=0){c.needPath=true;c.enc=undefined;}return;}
  const k=c.fix,h=Math.hypot(k.x-c.x,k.y-c.y);
  if(h>14){if(h>260&&!inView(c.x,c.y,80)&&!inView(k.x,k.y,80)||h>1500){c.x=k.x;c.y=k.y;c.vx=c.vy=0;}else{c._bk=(c._bk||0)+dt;steer(c,k.x,k.y,h>120?86:46,dt);if(c._bk>25){c.x=k.x;c.y=k.y;c._bk=0;}}return;}
  c._bk=0;c.vx*=.6;c.vy*=.6;c.face=angLerp(c.face,d<170?Math.atan2(player.y-c.y,player.x-c.x):Math.PI/2,dt*4);
  if(d<260&&Math.random()<dt*.09){const o=knP(k.id);floater(c.x,c.y-96,o.g?"…":o.w?"🎁 줄 게 있어요!":knLv(o.a)>=2?pick(["왔어요?","오늘도 왔네!","밥은 먹었어요?"]):pick(k.id==="kn-fish"?["쉿…","물었다! …아니네"]:["어서 와요~","구경하고 가세요"]),"#fff3c4");}}
 let _knT=0;
-function knTick(dt){if(player.dead||player.jailed||mode!=="play")return;kn.t+=dt;if((_knT-=dt)>0)return;const s=.5;_knT=s;
+function knTick(dt){if(player.dead||player.jailed||mode!=="play")return;kn.t+=dt;if((_knT-=dt)>0)return;const s=.5;_knT=s;bmFind();
  citizens.forEach(c=>{if(c._run&&c.dead&&!c._run.sly){const v=c._run.v;c._run=null;player.money+=v;toast("💰 떨어뜨린 <b>"+wonKo(v)+"</b>을 되찾았다",2600);updateHUD();}});
  if(kn.debt&&kn.t>=kn.debt.t){const v=kn.debt.v;kn.debt=null;player.money+=v;sCoin();toast("📱 <b>아까 그 사람</b>에게서 돈이 들어왔다<br>“아이가 나았어요. 이자까지 넣었어요.” <b>+"+wonKo(v)+"</b>",6000);updateHUD();saveGame(true);}
  if(inInterior||inStation)return;
@@ -15071,7 +15096,7 @@ function knTick(dt){if(player.dead||player.jailed||mode!=="play")return;kn.t+=dt
  if((kn.gf-=s)<=0){kn.gf=rand(480,780);const L=KN.filter(k=>{const o=kn.p[k.id];return o&&!o.w&&!o.g&&knLv(o.a)>=1&&storyNpc(k.id);});if(L.length){const k=pick(L);knP(k.id).w=1;toast("📱 <b>"+showName(storyNpc(k.id))+"</b>의 문자<br>“지나가다 들러요. 줄 게 있어요!” ("+k.w+")",5200);updateHUD();}}
  if((kn.ap-=s)<=0){kn.ap=20;if(wanted>0||player.inCar||ride||war||clash&&dist(clash,player)<900||$("uiPanel").style.display==="flex"||enemies.some(e=>!e.dead&&e.aggro&&dist(e,player)<500))return;
   const c=citizens.filter(c=>!c.dead&&!c.npcId&&!c.press&&!c.courtSit&&!isThrall(c)&&!(c.charmedT>0)&&c.panic<=0&&!c.act&&!c._enemyOfPlayer&&c.enc!==null&&dist(c,player)>80&&dist(c,player)<360).sort((a,b)=>dist(a,player)-dist(b,player))[0];
-  if(c){kn.ap=rand(170,300);const r=Math.random();c.enc=side?(r<.4?"tip":r<.65?"sell":"scam"):r<.25?"tip":r<.42?"sell":r<.66?"scam":"hid";c._hey=20;c._heyF=0;}}}
+  if(c){kn.ap=rand(170,300);const r=Math.random();c.enc=side?(r<.4?"tip":r<.65?"sell":"scam"):r<.25?"tip":r<.42?"sell":r<.66?"scam":"hid";if(Math.random()<(bmWeekend()?.28:.13)*(bmKnown()?.4:1))c.enc="black";c._hey=20;c._heyF=0;}}}
 function knTouch(){const r=citizens.find(c=>c._run&&c._run.t>1.6&&!c.dead&&dist(c,player)<66);if(r)return{label:r._run.sly?"E 🖐 붙잡기":"E 🖐 사기꾼 붙잡기",x:r.x,y:r.y,fn:()=>{if(r._run)r._run.sly?slyCatch(r):knCatch(r);}};
  if(kn.st&&Math.hypot(kn.st.x-player.x,kn.st.y-player.y)<70)return{label:"E 🧳 숨겨 둔 가방 열기",x:kn.st.x,y:kn.st.y,fn:knOpen};return null;}
 function knOpen(){const s=kn.st;if(!s)return;kn.st=null;rlFind(.02);player.money+=s.v;sCoin();burst(s.x,s.y-10,"#ffd60a",44,260);floater(s.x,s.y-60,"🧳 +"+wonKo(s.v),"#ffd60a");
@@ -15691,7 +15716,8 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
     같이 맞아 폭행·살인으로 신고되는 일이 없게 한다 (몬스터 처치는 범죄가 아니다).
     몬스터가 없을 때 사람을 때리는 건 지금처럼 범죄다. */
  let enemyHits=enemies.filter(e=>!e.dead&&!isCrew(e)&&!(e.flyH>50)&&inArc(e));if(enemyHits.some(e=>!birdCalm(e)))enemyHits=enemyHits.filter(e=>!birdCalm(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
- const hitMonster=enemyHits.length>0;
+ const hitMonster=enemyHits.length>0,drum=!hitMonster&&DRUMS.find(D=>inArc(D)||inArc({x:D.cx,y:D.cy+8})); /* 북을 칠 때는 옆에 선 사람이 맞지 않는다 */
+ if(drum){drumHit(drum);return;}
  if(enemyHits.length)petSetTarget(enemyHits[0]);
  else if(_aim.enemy)petSetTarget(_aim.enemy);
  enemyHits.forEach(e=>{const tough=e.kind==="contractor";
@@ -16727,7 +16753,7 @@ function openTalkPanel(c){
    document.querySelectorAll("[data-talk]").forEach(b=>b.onclick=()=>{
      c.nodT=1;c.waveT=0.8;
      const tk=b.dataset.talk;if(tk==="pay"){player.money-=5000;updateHUD();}
-     const line2=tk==="name"||tk==="pay"?askName(c,tk==="pay"):tk==="rumor"&&nameRumor(c)||talkLines(c,tk);
+     const line2=tk==="name"||tk==="pay"?askName(c,tk==="pay"):tk==="rumor"&&(Math.random()<(bmKnown()?.06:.22)&&bmHint()||nameRumor(c))||talkLines(c,tk);
      floater(c.x,c.y-92,line2.replace(/<[^>]+>/g,"").slice(0,22)+(line2.length>22?"…":""),"#fff");
      render(line2);beep(660,.09,"triangle",.04);});
  };
@@ -17084,7 +17110,7 @@ function mapPlaces(){
  myCars().forEach(c=>{if(c!==player.inCar)L.push({k:"mycar",n:"내 "+myCarName(c),x:c.x,y:c.y,d:c.dead?"터졌다":"잠겨 있다"});});
  bizMine().forEach(z=>L.push({k:"biz",n:"내 "+bizName(z),x:z.x,y:z.y,d:"내 사업"}));
  PROPERTIES.forEach(h=>L.push({k:"house",n:h.name,x:h.x,y:h.y,d:ownedHomes.has(h.id)?"내 집":"매물 "+(h.room?ROOM_KIND[h.room][0]+" ":"")+wonKo(homePrice(h))}));
- BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home")return;
+ BUILDINGS.forEach(b=>{const k=buildingKind(b);if(k==="home"||bmHide(b))return;
    if(dealerOf(b)){L.push({k:"carshop",n:b.name,x:b.x+b.w/2,y:b.y+b.h+34,d:dealerBrands(dealerOf(b)).map(q=>q==="기타"?"승용차 · 중고차":q).join(" · ")+" 사기 · 24시간"});return;}
    L.push({k,n:b.name,lux:!!b.lux,x:b.x+b.w/2,y:b.y+b.h+26,d:k==="lobby"?"":shopOpen(k,b.name)?"영업 중":"영업 종료 ("+shopHours(k,b.name).label+")"});});
  FACILITIES.forEach(f=>{if(f.type==="bus"||f.type==="subway"||f.type==="stall")
@@ -17161,7 +17187,7 @@ function pickMapPoint(wx,wy){
    let label=null,bd=560;
    const consider=(x,y,name)=>{const d=Math.hypot(x-cx,y-cy);
      if(name&&d<bd){bd=d;label=name;}};
-   BUILDINGS.forEach(b=>consider(b.x+b.w/2,b.y+b.h/2,b.name));
+   BUILDINGS.forEach(b=>bmHide(b)||consider(b.x+b.w/2,b.y+b.h/2,b.name));
    FACILITIES.forEach(f=>consider(f.x+(f.w||0)/2,f.y+(f.h||0)/2,f.name));
    PROPERTIES.forEach(h=>consider(h.x,h.y,h.name));
    DESTINATIONS.forEach(d=>consider(d.x,d.y,d.name));
@@ -17369,7 +17395,8 @@ function updateAutoNav(dt){
  if(a.t>a.lim){if((a.re=(a.re||0)+1)<3){a.lim=undefined;a.av=null;nvFix(player);a.t=0;a.q=navSearch(player.x,player.y,a.x,a.y);}else finishAutoNav(false,"길이 막혀 멈췄다");}
 }
 
-function nearestInteract(){
+function nearestInteract(){return nearestAct0()||(ride?null:drumAct());}
+function nearestAct0(){
  if(ride)return null;
  if(player.pose){
    if(player.pose.type==="sit"&&!player.pose.leaving)
@@ -19225,7 +19252,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        c.vx*=0.82;c.vy*=0.82;
        c.face=angLerp(c.face,Math.atan2(c.chatWith.y-c.y,c.chatWith.x-c.x),dt*5);
        if(Math.random()<dt*0.34){c.nodT=0.7;
-         floater(c.x,c.y-88,pick(["그러니까 말이야","어제 그거 봤어?","점심 뭐 먹지?","주말에 뭐 해?","날씨 좋다","버스 또 늦네","그 카페 가봤어?","사진 찍어줄까?"]),"#fff");}
+         floater(c.x,c.y-88,pick(Math.random()<.07?BM_CHAT:["그러니까 말이야","어제 그거 봤어?","점심 뭐 먹지?","주말에 뭐 해?","날씨 좋다","버스 또 늦네","그 카페 가봤어?","사진 찍어줄까?"]),"#fff");}
      }else if(act.type==="fire"){fireWatch(c,act,dt);
      }else if(act.type==="watch"){
        c.vx*=0.82;c.vy*=0.82;
@@ -21016,7 +21043,7 @@ function render(){
  PROPS.forEach(p=>{if(!p.dead&&inView(p.x+p.w/2,p.y+p.h/2,140))drawables.push({y:p.y+p.h,f:()=>propS(p)});});
  FACILITIES.forEach(f=>{if(inView(f.x+f.w/2,f.y+f.h/2,300))drawables.push({y:f.y+f.h,f:()=>facS(f)});});
  if(inView(1300,1000,220))drawables.push({y:1064,f:()=>bakeObj(STAT_OBJ[0],[1190,860,1410,1130],"s",()=>drawSejong(1300,1062))});
- if(inView(1300,1260,220))drawables.push({y:1330,f:()=>bakeObj(STAT_OBJ[1],[1190,1110,1410,1400],"y",()=>drawYiSunSin(1300,1328))});
+ if(inView(1300,1230,260))drawables.push({y:1345,f:()=>drawYiStatue(1300,1328)});
  if(inView(1056,270,160))drawables.push({y:308,f:()=>bakeObj(STAT_OBJ[2],[980,190,1130,340],"h",()=>drawHaetae(1056,306))});
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);}});});
  drawHouseDoors(drawables);
@@ -21350,7 +21377,7 @@ function mapBase(c,w,h,v,u){ /* 땅·물·길. u: 화면 1px이 그림 몇 점�
  F(YM_X,YM_T,W-YM_X,YM_Y-YM_T,MAP_C.mtn);F(YM_X,0,W-YM_X,768,MAP_C.mtn);EXP_FIELDS.forEach(f=>E(f,1,MAP_C.field));EXP_MTNS.forEach(m=>{E(m,1,MAP_C.mtn);E(m,.6,MAP_C.top);});
  [[960,540,680,980],[820,2420,960,620],[3620,1240,480,460],[2300,4750,2100,970],[2400,30,5200,270],[0,5560,W,220],[0,6200,W,140]].forEach(q=>F(...q,MAP_C.park));
  F(0,5780,W,420,MAP_C.water);[[2300,2310,5100,140],[15150,6200,100,7800],[3800,10750,11400,100],[9130,0,100,5780]].forEach(q=>F(...q,MAP_C.water));
- if(v.z>=2)BUILDINGS.forEach(b=>{const x=X(b.x),y=Y(b.y);if(x>w||y>h||x+b.w*s<0||y+b.h*sy<0)return;c.fillStyle=MAP_C.bld;c.fillRect(x,y,Math.max(1,b.w*s),Math.max(1,b.h*sy));});
+ if(v.z>=2)BUILDINGS.forEach(b=>{const x=X(b.x),y=Y(b.y);if(bmHide(b)||x>w||y>h||x+b.w*s<0||y+b.h*sy<0)return;c.fillStyle=MAP_C.bld;c.fillRect(x,y,Math.max(1,b.w*s),Math.max(1,b.h*sy));});
  const L=[],V=(x,y0,y1,k)=>L.push([x,y0,x,y1,k||0]),G=(y,x0,x1,k)=>L.push([x0,y,x1,y,k||0]);
  EXP_VX_E.forEach(x=>V(x,vxTop(x),H));EXP_VX_S.forEach(x=>V(x,CORE_H,H));EXP_HY_E.forEach(y=>G(y,CORE_W,hyEnd(y)));EXP_HY_S.forEach(y=>G(y,0,W));
  V(810,0,5780);V(1790,0,5780);V(1300,1520,6900);[3970,4486,5006].forEach(x=>V(x,3000,5760));V(4486,5760,6900);[5905,6805].forEach(x=>V(x,300,5780));V(6805,5780,6900);
@@ -21363,7 +21390,7 @@ function mapPin(c,x,y,r,col,em){ /* 물방울 핀 */
  if(em){c.font=r*1.25+"px Galmuri11,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText(em,x,y-r*1.5);c.textBaseline="alphabetic";}
  else{c.beginPath();c.arc(x,y-r*1.55,r*.38,0,7);c.fillStyle="#fff";c.fill();}}
 function mapDot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill();c.strokeStyle="#fff";c.lineWidth=r*.42;c.stroke();}
-function mapGoals(){return[[storySpot(),"#e0a100","!"],[sideSpot(),"#2f8fd0","?"],[seraSpot(),"#e0457b","♥"],[clashSpot(),"#e8741a","!"],[warSpot(),"#d8303f","!"],...ops.map(M=>[msLead(M),"#2f9e55","!"]),[dgame?dgameSpot():null,"#d8303f","!"],[devil,"#8b2fb0","!"],[rlS,"#d8303f","🖐"],[blackOpen()&&blackAt(),"#c9a35a","🏺"]].filter(q=>q[0]);}
+function mapGoals(){return[[storySpot(),"#e0a100","!"],[sideSpot(),"#2f8fd0","?"],[seraSpot(),"#e0457b","♥"],[clashSpot(),"#e8741a","!"],[warSpot(),"#d8303f","!"],...ops.map(M=>[msLead(M),"#2f9e55","!"]),[dgame?dgameSpot():null,"#d8303f","!"],[devil,"#8b2fb0","!"],[rlS,"#d8303f","🖐"],[blackOpen()&&bmKnown()&&blackAt(),"#c9a35a","🏺"]].filter(q=>q[0]);}
 function mapMe(c,x,y,r){ /* 나: 바라보는 쪽을 가리키는 화살표 */
  c.save();c.translate(x,y);c.beginPath();c.arc(0,0,r*1.9,0,7);c.fillStyle="rgba(214,58,58,.2)";c.fill();c.rotate((player.face||0)+Math.PI/2);c.beginPath();c.moveTo(0,-r*1.35);c.lineTo(r,r);c.lineTo(0,r*.5);c.lineTo(-r,r);c.closePath();c.fillStyle="#d63a3a";c.fill();c.strokeStyle="#fff";c.lineWidth=r*.34;c.lineJoin="round";c.stroke();c.restore();}
 function mapWanted(c,X,Y,s){if(!(wanted>0&&lastKnown))return;const bl=Math.floor(timeNow*2.4)%2===0; /* 수색 구역: 안에 있으면 별이 안 식는다 */
@@ -21408,7 +21435,7 @@ function drawMinimap(target){
  const mx=X(me.x),my2=Y(me.y);hold(mx,my2,9*u);
  MAP_NAMES.forEach(([t,x,y,p,k])=>{if(on({x,y}))label(t,X(x),Y(y),p===1?12:11,k===1?"#2b6f93":k===2?"#4b6b35":"#3a2c1c");});
  const mapSeen=new Set(); /* 같은 이름은 한 번만 */
- if(v.z>=2)BUILDINGS.filter(b=>on(b)&&(landBig(b.name)||b.dept||b.zoo||b.golden||/은행|병원|시장/.test(b.name)||v.z>=5)).sort((a,b)=>(landBig(b.name)?2:b.dept||b.zoo?1:0)-(landBig(a.name)?2:a.dept||a.zoo?1:0)).filter(b=>!mapSeen.has(b.name)&&mapSeen.add(b.name)).forEach(b=>label(b.name.replace(/^[^가-힣A-Za-z0-9]+/,""),X(b.x+b.w/2),Y(b.y+b.h/2),10,landBig(b.name)||b.dept?"#7a3b1d":"#5d5140"));
+ if(v.z>=2)BUILDINGS.filter(b=>on(b)&&!bmHide(b)&&(landBig(b.name)||b.dept||b.zoo||b.golden||/은행|병원|시장/.test(b.name)||v.z>=5)).sort((a,b)=>(landBig(b.name)?2:b.dept||b.zoo?1:0)-(landBig(a.name)?2:a.dept||a.zoo?1:0)).filter(b=>!mapSeen.has(b.name)&&mapSeen.add(b.name)).forEach(b=>label(b.name.replace(/^[^가-힣A-Za-z0-9]+/,""),X(b.x+b.w/2),Y(b.y+b.h/2),10,landBig(b.name)||b.dept?"#7a3b1d":"#5d5140"));
  if(v.z>=2)enemies.forEach(e=>{if(e.rival&&!e.dead&&!e.mayor&&on(e))label(showName(e),X(e.x),Y(e.y)+11*u,10,"#7a2fa8");});
  for(let i=mapHits.length-1;i>=0;i--){const p=mapHits[i];if(!on(p))continue;const x=X(p.x),y=Y(p.y);mapDot(c,x,y,8*u,i<3?"#d63a3a":"#e8741a");c.fillStyle="#fff";c.font=10*u+"px Galmuri11,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(i+1,x,y);c.textBaseline="alphabetic";}
  const pin=mapPick||(autoNav?{x:autoNav.x,y:autoNav.y}:null);
@@ -24287,7 +24314,7 @@ for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x
  const near=(L,x,y,m,n)=>L.some(q=>Math.abs(q.x+(q.w||0)/2-x)<m+(q.w||0)/2&&Math.abs(q.y+(q.h||0)/2-y)<(n||m)+(q.h||0)/2);
  const front=(x,y)=>cB(x,y).some(b=>b.zoo?x>b.x-60&&x<b.x+b.w+60&&y>b.y-20&&y<b.y+b.h+170:y>b.y+b.h-16&&y<b.y+b.h+(b.yard?330:210)&&(b.art?x>b.x-90&&x<b.x+b.w+90:x>b.x-20&&x<b.x+b.w+20)); /* 건물 정면 */
  const free=(x,y)=>x>70&&y>70&&x<W-70&&y<H-70&&!onRoad(x,y,17)&&!inParkingBay(x,y,46)&&!cB(x,y).some(b=>x-22<b.x+b.w-6&&x+22>b.x+6&&y-14<b.y+b.h-6&&y+12>b.y+6)&&!front(x,y)&&!isWaterAt(x,y)
-  &&!near(cL(x,y),x,y,52,30)&&!near(cP(x,y),x,y,74,34)&&!near(cR(x,y),x,y,30)&&!near(cF(x,y),x,y,60,46)&&!near(CIRCLES,x,y,90)&&!near(BILLBOARDS,x,y,170,120)&&!KN.some(k=>Math.abs(k.x+14-x)<96&&Math.abs(k.y-y)<80)&&!nearPond(x,y,34)&&!nearTrail(x,y,26)&&!(ymIn(x,y)&&(nearTrail(x,y-85,45)||nearTrail(x,y-170,8)||Math.abs(x-31203)<330&&y>2690&&y<2950))&&!HB.some(B=>x>B.x-40&&x<B.x+B.w+40&&y>B.y&&y<B.y+B.h+150);
+  &&!near(cL(x,y),x,y,52,30)&&!near(cP(x,y),x,y,74,34)&&!near(cR(x,y),x,y,30)&&!near(cF(x,y),x,y,60,46)&&!near(CIRCLES,x,y,90)&&!near(BILLBOARDS,x,y,170,120)&&!KN.some(k=>Math.abs(k.x+14-x)<96&&Math.abs(k.y-y)<80)&&!(Math.abs(x-1300)<150&&y>1040&&y<1580)&&!nearPond(x,y,34)&&!nearTrail(x,y,26)&&!(ymIn(x,y)&&(nearTrail(x,y-85,45)||nearTrail(x,y-170,8)||Math.abs(x-31203)<330&&y>2690&&y<2950))&&!HB.some(B=>x>B.x-40&&x<B.x+B.w+40&&y>B.y&&y<B.y+B.h+150);
  const wild=(x,y)=>{const h=hash2(x*.37,y*.41),z=expZoneAt(x,y),palace=x>5540&&x<5860&&y<1720||x>940&&x<1660&&y<1800;
   if(ymIn(x,y))return h<.42?"pine2":h<.8?"pine3":h<.88?"zelk":h<.94?"ginkgo2":"cherry2";
   if(z==="mountain")return h<.36?"pine2":h<.72?"pine3":h<.84?"zelk":h<.93?"ginkgo2":"cherry2";
@@ -24295,13 +24322,16 @@ for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x
   if(y>5540&&y<6310)return h<.5?"cherry2":h<.75?"zelk":"plane"; /* 한강공원은 벚꽃길 */
   return h<.28?"zelk":h<.48?"cherry2":h<.66?"ginkgo2":h<.82?"plane":h<.91?"pine2":"pine3";};
  const street=(i,x,y)=>{const h=hash2(x*.21,y*.33);return[h<.35?"ginkgo1":"ginkgo3","plane",h<.6?"cherry1":"ginkgo3",h<.3?"ginkgo1":"ginkgo3",h<.55?"pine1":"plane"][i%5];};
- for(let i=PROPS.length;i--;){const p=PROPS[i],x=p.x+p.w/2,y=p.y+p.h;if(p.type==="crate"&&HB.some(B=>x>B.x-20&&x<B.x+B.w+20&&y>B.y+B.h*.3&&y<B.y+B.h+60))PROPS.splice(i,1);}
+ for(let i=PROPS.length;i--;){const p=PROPS[i],x=p.x+p.w/2,y=p.y+p.h;if(p.type==="crate"&&(Math.abs(x-1300)<130&&y>1060&&y<1480||HB.some(B=>x>B.x-20&&x<B.x+B.w+20&&y>B.y+B.h*.3&&y<B.y+B.h+60)))PROPS.splice(i,1);}
  const old=TREES.filter(t=>t.ym||!ymIn(t.x,t.y));TREES.length=0;
  const plant=(x,y,k,m)=>{if(crowd(x,y,m)||!free(x,y))return false;const A=TREE_ART[k],t={x,y,r:22,k,f:/2$|3$|zelk|plane/.test(k)&&hash2(y,x)<.5?-1:1};TREES.push(t);add(t);return true;};
  ROADS.forEach((r,i)=>{const hz=r.w>r.h,len=hz?r.w:r.h;if(len<900)return; /* 가로수: 큰길 양쪽 보도에 줄 맞춰 */
   for(const s of [0,1])for(let d=170+s*130;d<len-90;d+=260)for(const e of [0,34,-34,68,-68]){
    const x=hz?r.x+d+e:s?r.x+r.w+27:r.x-27,y=hz?(s?r.y+r.h+31:r.y-24):r.y+d+e,z=expZoneAt(x,y);if(z!=="city"&&z!=="core"||isGrassAt(x,y))continue;
    if(plant(x,y,street(i,x,y),190))break;}});
+ {const b=BUILDINGS.find(b=>b.name==="암시장"),cx=b.x+b.w/2,cy=b.y+b.h; /* 암시장을 가리는 빽빽한 숲 */
+  for(let y=cy-620;y<cy+760;y+=74)for(let x=cx-820;x<cx+820;x+=98){const h=hash2(x*.17,y*.23),g=hash2(y*.31,x*.19),X=x+(h-.5)*70,Y=y+(g-.5)*50;if(Math.hypot((X-cx)/800,(Y-cy)/680)>1-h*.12)continue;
+   plant(X,Y,h<.34?"pine2":h<.66?"pine3":h<.86?"zelk":"plane",78);}}
  for(const t of old){const g=isGrassAt(t.x,t.y)||EXP_PARKS.some(p=>t.x>p.x0&&t.x<p.x1&&t.y>p.y0&&t.y<p.y1)||t.x>940&&t.x<1660&&t.y<3050||t.x<760&&t.y>3300&&t.y<4400;
   if(g)plant(t.x,t.y,wild(t.x,t.y),inLot(t.x,t.y)?105:t.ym?92:expZoneAt(t.x,t.y)==="mountain"?120:150);}
  for(let i=DECOR.length;i--;){const d=DECOR[i];if(crowd(d.x,d.y,d.type==="shrub"?58:44))DECOR.splice(i,1);}
@@ -24921,10 +24951,10 @@ function killerSlash(e,x,y){ /* 덮칠 때만 칼이 번뜩인다 */
  for(let i=0;i<7;i++){const a=-.95+i*.3;if(i/7>q*1.5)break;ctx.globalAlpha=.85-i*.1;px(ctx,snapB(x+f*Math.cos(a)*44),snapB(y-44+Math.sin(a)*32),5,5,"#ff5a64");}ctx.globalAlpha=1;}
 function fkDraw(e,fn){const k=fkOf(e);if(!k)return false;const s=e.sprite;e.sprite=k;try{fn();}finally{e.sprite=s;}return true;}
 /* ===== 유물 =====
-   story.rl {이름: 1} 가진 유물 · story.rq [이름] 장착한 유물(다섯 개까지) · story.rs 사리호를 마지막으로 쓴 때 · story.rf 마지막으로 우연히 찾은 때.
-   장착한 것만 효과가 난다. b는 rlB("이름")으로 더해 쓰는 %값. w 얻는 길: h 히든 a 경매 r 우연 · p 어림값(억) */
+   story.rl {이름: 1} 가진 유물 · story.rs 사리호를 마지막으로 쓴 때 · story.rf 마지막으로 우연히 찾은 때.
+   갖고 있으면 모두 효과가 난다. b는 rlB("이름")으로 더해 쓰는 %값. w 얻는 길: h 히든 a 경매 r 우연 · p 어림값(억) */
 let rlT={},auc=null,aucT=20,aucEl=null;
-const RL_LUCK=.06,RL_MAX=5,RELICS={
+const RL_LUCK=.06,RELICS={
  jar:{n:"백자 달항아리",w:"h",b:{hp:10},d:["최대 체력 +10%"]},
  eye:{n:"유리 눈알",w:"h",b:{},d:["지도에 주변 경찰과 적이 보인다","가까운 계약자와 빙의된 존재가 있는 방향을 알려 준다"]},
  sword:{n:"이순신 장군 장검",w:"a",p:20,b:{melee:12,strong:8},d:["근접 공격력 +12%","강한 적에게 주는 피해 +8%"]},
@@ -24957,12 +24987,12 @@ const RL_LUCK=.06,RL_MAX=5,RELICS={
  yusa:{n:"삼국유사",w:"r",b:{devil:10},d:["계약자와 빙의된 존재에게 주는 피해 +10%"]}};
 const rlSrc=k=>"assets/rl-"+k+"-v1.webp",rlPic=(k,s)=>'<img src="'+rlSrc(k)+'" alt="" style="width:'+(s||"100%")+';height:'+(s||"100%")+';object-fit:contain;image-rendering:auto;display:block">';
 for(const k in RELICS)RELICS[k].svg=rlPic(k);
-const rlHas=k=>!!(story.rl&&story.rl[k]),rlOn=k=>!!story.rq&&story.rq.includes(k)&&rlHas(k);
-function rlB(s){const q=story.rq;if(!q||!q.length)return 0;let v=0;for(const k of q){const D=RELICS[k];if(!D||!rlHas(k))continue;v+=D.b[s]||0;if(D.nb&&D.nb[s]&&isNight())v+=D.nb[s];}return v;}
+const rlHas=k=>!!(story.rl&&story.rl[k]),rlOn=rlHas;
+function rlB(s){const q=story.rl;if(!q)return 0;let v=0;for(const k in q){const D=RELICS[k];if(!D||!rlHas(k))continue;v+=D.b[s]||0;if(D.nb&&D.nb[s]&&isNight())v+=D.nb[s];}return v;}
 const rlLow=()=>rlOn("nanjung")&&player.hp<=player.maxhp*.3?1.1:1,rlCut=s=>1-Math.min(60,rlB(s))/100,rlUp=s=>1+rlB(s)/100;
 const rlTake=()=>rlCut("def")/rlLow(),rlPay=v=>Math.round(v*rlCut("shop")),rlMp=v=>Math.ceil(v*rlCut("mana")-1e-6);
 const rlStrong=e=>!!(e.rival||e.mayor||e._hk||e.kind==="contractor"||e.sub==="killer"||e.vil||(e.tier|0)>=4||e.maxhp>=400);
-function rlHit(e){const q=story.rq;if(!q||!q.length)return 1;return rlLow()*(rlStrong(e)?rlUp("strong"):1)*(e.kind==="contractor"||e.kind==="possessed"||e.rival?rlUp("devil"):1);}
+function rlHit(e){if(!story.rl)return 1;return rlLow()*(rlStrong(e)?rlUp("strong"):1)*(e.kind==="contractor"||e.kind==="possessed"||e.rival?rlUp("devil"):1);}
 function rlHp(){ /* 최대 체력: 덤으로 붙은 만큼을 따로 적어 두고 저장할 때는 뺀다 */
  const had=player._rlHp||0,base=player.maxhp-had,w=Math.round(base*rlB("hp")/100);if(w===had)return;
  const r=player.hp/Math.max(1,player.maxhp);player.maxhp=base+w;player._rlHp=w;if(!player.dead&&player.hp>0)player.hp=clamp(player.hp<=0?0:player.maxhp*r,1,player.maxhp);updateHUD();}
@@ -24974,26 +25004,44 @@ function rlSave(){ /* 금제 사리호: 쓰러지는 순간 되살린다. 실제
  toast(rlPic("sarira","54px").replace("display:block","display:block;margin:0 auto 4px")+"<b>금제 사리호가 빛났다!</b><br>쓰러지지 않고 체력 30%로 되살아났다",3800);saveGame(true);}
 const rlLeft=()=>{const t=story.rs?3600-(Date.now()-story.rs)/1000:0;return t>3600?3600:t;};
 function rlLoad(d,hk,gone){const o={};if(d&&typeof d==="object")for(const k in RELICS)if(+d[k]>0)o[k]=1;if(hk&&hk.s>5&&!(gone&&gone.eye))o.eye=1;return o;}
-function rlEqLoad(d,own){const all=Object.keys(own||{});return(Array.isArray(d)?d:all).filter((k,i,a)=>RELICS[k]&&own&&own[k]&&a.indexOf(k)===i).slice(0,RL_MAX);}
-function rlGet(k){const D=RELICS[k];if(!D||rlHas(k))return;(story.rl||(story.rl={}))[k]=1;delete rlGone()[k];const q=story.rq||(story.rq=[]),on=q.length<RL_MAX;if(on)q.push(k);rlHp();
+function rlGet(k){const D=RELICS[k];if(!D||rlHas(k))return;(story.rl||(story.rl={}))[k]=1;delete rlGone()[k];rlHp();
  sContract();burst(player.x,player.y-34,"#ffd60a",60,300);updateHUD();saveGame(true);
- openPanel('<div style="text-align:center"><div class="sk" style="text-align:center;color:#ffd98a">유물을 얻었다</div><div style="height:min(34vh,230px);margin:6px 0 10px;filter:drop-shadow(0 0 22px rgba(255,214,120,.45))">'+rlPic(k==="sword"?"sword2":k)+'</div><h2 style="margin:0 0 6px;text-align:center">'+D.n+'</h2><div class="dlgText" style="text-align:center">'+D.d.join("<br>")+'</div><div class="sk" style="text-align:center;margin-top:8px">'+(on?"바로 장착했다 ("+q.length+"/"+RL_MAX+")":"장착 칸이 가득 찼다. 가방의 유물함에서 바꿔 낄 수 있다")+'</div><button class="dBtn gold" id="rlOk" style="text-align:center">확인</button></div>');$("rlOk").onclick=closePanel;}
+ openPanel('<div style="text-align:center"><div class="sk" style="text-align:center;color:#ffd98a">유물을 얻었다</div><div style="height:min(34vh,230px);margin:6px 0 10px;filter:drop-shadow(0 0 22px rgba(255,214,120,.45))">'+rlPic(k==="sword"?"sword2":k)+'</div><h2 style="margin:0 0 6px;text-align:center">'+D.n+'</h2><div class="dlgText" style="text-align:center">'+D.d.join("<br>")+'</div><div class="sk" style="text-align:center;margin-top:8px">'+"갖고만 있으면 능력이 나온다. 메뉴의 <b>유물함</b>에서 볼 수 있다"+'</div><button class="dBtn gold" id="rlOk" style="text-align:center">확인</button></div>');$("rlOk").onclick=closePanel;}
 function rlFind(ch){ /* 우연히 얻는 유물. 아주 드물고 하루 여덟 시간씩 해도 한 달에 네 개쯤이다(RL_LUCK으로 맞춘다). 어디서 나오는지는 알려 주지 않는다 */
  if(player.dead||player.jailed||dgame)return false;const now=Date.now(),f=story.rf||0;if(f<=now&&now-f<36e5||Math.random()>=ch*RL_LUCK)return false;
  const L=Object.keys(RELICS).filter(k=>RELICS[k].w==="r"&&!rlHas(k)&&!rlGone()[k]);if(!L.length)return false;story.rf=now;const k=pick(L);let n=0;
  const go=()=>{if(rlHas(k)||rlGone()[k]||n++>120)return;if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}rlGet(k);};setTimeout(go,900);return true;}
-function rlHtml(){const n=Object.keys(RELICS).filter(rlHas).length,q=(story.rq||[]).filter(rlHas);
- return'<div class="gradeTitle" style="color:#ffd98a">🏺 유물 <small style="opacity:.75">장착 '+q.length+"/"+RL_MAX+'</small></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0;max-width:440px">'+
-  [0,1,2,3,4].map(i=>'<div data-rlbox="1" title="'+(q[i]?RELICS[q[i]].n:"빈 칸")+'" style="aspect-ratio:1;padding:5px;box-sizing:border-box;background:rgba(0,0,0,.42);border:1.5px solid '+(q[i]?"#c9a35a":"#4c3f2c")+';cursor:pointer;min-width:0">'+(q[i]?rlPic(q[i]):"")+'</div>').join("")+'</div><button class="dBtn" id="rlOpen" style="text-align:center">🏺 유물함 열기 · 가진 유물 '+n+'개</button>';}
+/* ===== 동상 앞 북 =====
+   치면 둥 소리가 나고 북이 출렁인다. 치다 보면 아주 드물게 이순신 장군 장검이 나온다. 이미 누가 가진 장검은 나오지 않는다.
+   story.dr {d 날짜, n 오늘 친 수, t 다 합친 수} · 하루 DR_DAY번까지만 치고, 다 합쳐 DR_SURE번째에는 꼭 나온다 */
+const DRUMS=[{x:1243,y:1346,cx:1241,cy:1321,p:1,t:-9},{x:1357,y:1346,cx:1359,cy:1321,p:.9,t:-9}],DR_DAY=100,DR_P=.003,DR_SURE=1000;let drWait=false;
+function drLoad(d){return d&&typeof d==="object"?{d:String(d.d||"").slice(0,10),n:clamp(d.n|0,0,DR_DAY),t:clamp(d.t|0,0,DR_SURE)}:null;}
+function drumSound(p){if(msMute||!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const t=AC.currentTime,E=AC.destination;
+ for(const[f,g,v,d,ty]of[[150,54,.5,.75,"sine"],[232,96,.16,.28,"triangle"]]){const o=AC.createOscillator(),q=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f*p,t);o.frequency.exponentialRampToValueAtTime(g*p,t+.13);q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(E);o.start(t);o.stop(t+d);}
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.05|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length); /* 북채가 가죽에 닿는 소리 */
+ const l=AC.createBiquadFilter(),q=AC.createGain();l.type="lowpass";l.frequency.value=900;q.gain.value=.22;n.buffer=b;n.connect(l).connect(q).connect(E);n.start(t);}catch(e){}}
+const drumFree=()=>!rlHas("sword")&&!rlGone().sword&&!(auc&&auc.k==="sword");
+function drumHit(D){if(timeNow-D.t<.22&&timeNow>=D.t)return;D.t=timeNow;drumSound(D.p);shake=Math.max(shake,1.5);
+ if(player.dead||player.jailed||dgame||drWait||!drumFree())return;
+ const d=aucDay(),S=story.dr&&story.dr.d===d?story.dr:(story.dr={d,n:0,t:story.dr?story.dr.t:0});if(S.n>=DR_DAY)return;S.n++;S.t++;
+ if(S.t<DR_SURE&&Math.random()>=DR_P){if(S.n===DR_DAY)toast("🥁 팔이 저리다. 오늘은 그만 치자",3600);if(S.n%20===0)saveGame(false);return;}
+ drWait=true;let n=0;const go=()=>{if(!drumFree()||n++>120){drWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}drWait=false;story.dr=null;rlGet("sword");};
+ burst(1300,1160,"#ffd60a",50,260);setTimeout(go,900);}
+function drumNear(r){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;let B=null,m=r;for(const D of DRUMS){const d=Math.hypot(D.x-player.x,D.y-player.y);if(d<m){m=d;B=D;}}return B;}
+function drumAct(){const D=drumNear(74);return D?{label:"E 북 치기",x:D.cx,y:D.cy,fn:()=>{player.face=Math.atan2(D.y-player.y,D.x-player.x);drumHit(D);}}:null;}
+function drumFx(im,h,b){const k=YI_W/im.naturalWidth;for(const D of DRUMS){const q=timeNow-D.t;if(q<0||q>.55)continue; /* 출렁임과 울림 */
+  const s=1+.09*Math.exp(-q*9)*Math.cos(q*46),R=20,sx=(D.cx-R-(1300-YI_W/2))/k,sy=(D.cy-R-(b-h))/k,w=R*2/k;
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.beginPath();ctx.ellipse(D.cx,D.cy,R*s,(R-3)*s,0,0,7);ctx.clip();ctx.drawImage(im,sx,sy,w,w,D.cx-R*s,D.cy-R*s,R*2*s,R*2*s);ctx.restore();
+  ctx.save();ctx.lineWidth=2;ctx.strokeStyle="#fff3cf";for(const o of[0,.13]){const u=(q-o)/.42;if(u<=0||u>=1)continue;ctx.globalAlpha=(1-u)*.75;ctx.beginPath();ctx.ellipse(D.cx,D.cy,20+u*24,18+u*20,0,0,7);ctx.stroke();}ctx.restore();}}
+function rlHtml(){const q=Object.keys(RELICS).filter(rlHas);
+ return'<div class="gradeTitle" style="color:#ffd98a">🏺 유물 <small style="opacity:.75">'+q.length+'개</small></div>'+(q.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:6px 0;max-width:440px">'+q.map(k=>'<div data-rlbox="1" title="'+RELICS[k].n+'" style="aspect-ratio:1;padding:5px;box-sizing:border-box;background:rgba(0,0,0,.42);border:1.5px solid #c9a35a;cursor:pointer;min-width:0">'+rlPic(k)+'</div>').join("")+'</div>':"")+'<button class="dBtn" id="rlOpen" style="text-align:center">🏺 유물함 열기</button>';}
 function rlBind(){const b=$("rlOpen");if(!b)return;b.onclick=()=>openRelics();$("uiCard").querySelectorAll("[data-rlbox]").forEach(x=>x.onclick=()=>openRelics());}
-function openRelics(msg){
- const q=story.rq||(story.rq=[]),L=Object.keys(RELICS).filter(rlHas).sort((a,b)=>rlOn(b)-rlOn(a)),t=$("uiCard").scrollTop,was=!!$("rlBox");
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏺 유물함</h2><div class="sk" id="rlBox">장착한 유물만 능력이 나온다. <b>'+q.filter(rlHas).length+"/"+RL_MAX+'</b> 장착'+(msg?'<br><b style="color:#ff9f8a">'+msg+"</b>":"")+'</div>'+
-  (L.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0">'+L.map(k=>{const D=RELICS[k],on=rlOn(k),l=k==="sarira"?rlLeft():0;return'<div style="display:flex;gap:9px;align-items:center;padding:8px;background:rgba(0,0,0,.38);border:1.5px solid '+(on?"#c9a35a":"#4c3f2c")+'"><div style="flex:0 0 64px;height:64px">'+rlPic(k)+'</div><div style="flex:1;min-width:0;text-align:left"><div class="nm" style="color:#ffd98a">'+D.n+'</div><div class="ds">'+D.d.join("<br>")+(l>0?'<br><span style="color:#ff9f8a">다시 쓰기까지 '+Math.ceil(l/60)+"분</span>":"")+'</div><button class="dBtn'+(on?"":" gold")+'" data-rl="'+k+'" style="margin:5px 0 0;padding:6px;text-align:center">'+(on?"빼기":"장착")+'</button></div></div>';}).join("")+'</div>':'<div class="sk" style="padding:26px 0;text-align:center">아직 가진 유물이 없다</div>')+
-  rlOwners()+'<button class="dBtn" id="rlBk" style="text-align:center">⬅ 가방</button>');if(was)$("uiCard").scrollTop=t;
- $("uiClose").onclick=closePanel;$("rlBk").onclick=()=>openInventory();rlOwnBind();
- $("uiCard").querySelectorAll("[data-rl]").forEach(b=>b.onclick=()=>{const k=b.dataset.rl,i=q.indexOf(k);let m="";if(i>=0)q.splice(i,1);else if(q.filter(rlHas).length>=RL_MAX)m="다섯 개까지만 장착할 수 있다. 먼저 하나를 빼자";else q.push(k);
-  if(!m){beep(i>=0?420:720,.08,"triangle",.05);rlHp();updateSkillUI(true);updateHUD();saveGame(true);}openRelics(m);});}
+function openRelics(){
+ const L=Object.keys(RELICS).filter(rlHas);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏺 유물함</h2><div class="sk" id="rlBox">가진 유물 <b>'+L.length+'개</b> · 갖고만 있으면 능력이 모두 나온다</div>'+
+  (L.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0">'+L.map(k=>{const D=RELICS[k],l=k==="sarira"?rlLeft():0;return'<div style="display:flex;gap:9px;align-items:center;padding:8px;background:rgba(0,0,0,.38);border:1.5px solid #c9a35a"><div style="flex:0 0 64px;height:64px">'+rlPic(k)+'</div><div style="flex:1;min-width:0;text-align:left"><div class="nm" style="color:#ffd98a">'+D.n+'</div><div class="ds">'+D.d.join("<br>")+(l>0?'<br><span style="color:#ff9f8a">다시 쓰기까지 '+Math.ceil(l/60)+"분</span>":"")+'</div></div></div>';}).join("")+'</div>':'<div class="sk" style="padding:26px 0;text-align:center">아직 가진 유물이 없다</div>')+
+  rlOwners());
+ $("uiClose").onclick=closePanel;rlOwnBind();}
 /* 유리 눈알: 지도에 주변 경찰과 적. 숨어 있는 범죄자는 나오지 않고, 계약자와 빙의된 존재는 방향만 */
 function rlEyeMap(c,X,Y,w,h,u,big){
  if(!rlOn("eye"))return;const me=mapSelfPos(),R=2600,near=e=>!e.dead&&Math.hypot(e.x-me.x,e.y-me.y)<R;
@@ -25045,7 +25093,7 @@ function aucStep(){
 function aucEnd(quiet){clearInterval(aucEl);const A=auc;if(!A)return;auc=null;const left=aucMore()?aucN()-aucToday().k.length:0;
  if(A.lead===99&&player.money>=A.v){player.money-=A.v;if(A.from>=0)rvS().w[A.from]+=A.v;else A.R.forEach(r=>{if(r.m>A.v*.8)rvMad(r.i,.5);});sCoin();updateHUD();rlGet(A.k);news("소문: "+RELICS[A.k].n+"이(가) 비밀 경매에서 "+wonKo(A.v)+"에 팔렸다고 합니다.");return;}
  const who=A.R[A.lead];if(who){rlGone()[A.k]={w:who.i,v:A.v};rvS().w[who.i]=Math.max(0,rvS().w[who.i]-A.v);}if(who&&A.from>=0)rvS().w[A.from]+=A.v;
- if(A.my&&who){delete story.rl[A.k];story.rq=(story.rq||[]).filter(k=>k!==A.k);rlHp();player.money+=A.v;sCoin();updateSkillUI(true);updateHUD();}saveGame(true);if(quiet){toast(who?"🔨 낙찰 · <b>"+who.n+"</b> · "+wonKo(A.v):"🔨 아무도 사지 않았다",3400);saveGame(false);return;}
+ if(A.my&&who){delete story.rl[A.k];rlHp();player.money+=A.v;sCoin();updateSkillUI(true);updateHUD();}saveGame(true);if(quiet){toast(who?"🔨 낙찰 · <b>"+who.n+"</b> · "+wonKo(A.v):"🔨 아무도 사지 않았다",3400);saveGame(false);return;}
  openPanel('<div style="text-align:center"><h2 style="text-align:center">🔨 경매 끝</h2><div style="height:120px;margin:8px 0;opacity:.55">'+rlPic(A.k)+'</div><div class="dlgText" style="text-align:center">'+(who?"낙찰 · <b>"+who.n+"</b><br><b>"+wonKo(A.v)+"</b>":"아무도 사지 않았다")+(A.my?who?"<br>내 유물이 팔렸다. 돈을 받았다":"<br>유물은 그대로 내 것이다":left?"<br>오늘 남은 물건 "+left+"개":"<br>오늘 물건은 모두 나갔다")+'</div><button class="dBtn gold" id="aucOk" style="text-align:center">확인</button></div>');$("aucOk").onclick=closePanel;}
 function aucQuit(){ /* 자리를 뜨면 남은 사람끼리 마저 끝낸다. 내가 부른 값이 가장 높으면 그대로 산다 */
  if(!auc)return;for(let g=0;g<400;g++){const v=aucBidV(1.1),L=auc.R.map((r,i)=>i).filter(i=>aucCan(auc.R[i],i,v));if(!L.length)break;auc.v=v;auc.lead=pick(L);}aucEnd(true);}
@@ -30589,7 +30637,7 @@ g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();race
 for(const n of["pointerup","pointercancel","lostpointercapture"])g.addEventListener(n,off);g.addEventListener("contextmenu",e=>e.preventDefault());addEventListener("blur",()=>off());}
 
 $("btnKarma").onclick=()=>{openKarma();$("topBtns").classList.remove("open");};
-$("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
+$("btnRelic").onclick=()=>{openRelics();$("topBtns").classList.remove("open");};$("btnBag").onclick=()=>{openInventory();$("topBtns").classList.remove("open");};
 $("btnChangelog").onclick=()=>{openChangelog();$("topBtns").classList.remove("open");};
 $("btnChangelogTitle").onclick=()=>openChangelog();
 $("btnMove").onclick=()=>{openMove();$("topBtns").classList.remove("open");};$("btnMoveTitle").onclick=()=>openMove();
@@ -30658,7 +30706,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p233";
+const BUILD="20261231-p234";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
