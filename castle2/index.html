@@ -31915,7 +31915,7 @@ const FS_K=1.5,FS_W=1792*FS_K,FS_H=1344*FS_K,FS_T=360*FS_K,FS_B=1027*FS_K,FS_G0=
 const fsL=y=>(325-(y/FS_K-360)*.207)*FS_K,fsR=y=>(1468+(y/FS_K-360)*.2055)*FS_K,fsGoal=t=>({x:t?fsR(FS_MY):fsL(FS_MY),y:FS_MY}); /* t번 골대: 0 왼쪽(우리 골대) */
 /* 자리: 자기 골대에서 앞으로 간 정도, 위아래 */
 const FS_POS=[[.02,.5],[.24,.5],[.46,.2],[.46,.8],[.66,.5]],FS_US=["f0721","f5192","f4408","f3147"],FS_THEM=["f2084","g1","g2","g3","f0918"];
-let fs=null,fsIm=null,fsWait=0;
+let fs=null,fsIm=null,fsBl=null,fsWait=0;
 function fsNow(){try{return!!fs;}catch(e){return false;}}
 function fsMan(t,i,k){return{t,i,k:k?"n-"+k:null,sprite:k?"n-"+k:null,gk:i===0,me:!k,x:0,y:0,vx:0,vy:0,face:t?Math.PI:0,walk:0,sp:k?rand(168,190):0,st:100,cd:rand(.3,1),stun:0,lun:0,kick:0,dive:0,th:rand(0,.3),wx:0,wy:0,wt:0,hold:0,no:0,seed:rand(0,9)};}
 function fsHome(p,b){ /* 공을 따라 줄 전체가 움직인다 */
@@ -31929,10 +31929,10 @@ function fsStart(){
  const imp=()=>{fs={t:FS_TIME,s:[0,0],my:0,end:0,msg:"",mt:0,set:null,dead:0,call:0,pow:-1,all:[],hint:6,hard:Math.min(6,story.fsw|0)};
   fs.me=fsMan(0,4,null);fs.all=[...FS_US.map((k,i)=>fsMan(0,i,k)),fs.me,...FS_THEM.map((k,i)=>fsMan(1,i,k))];fs.all.forEach(p=>{if(p.t)p.sp*=.94+fs.hard*.012;});
   fsKick(0);fs.dead=1.8;fsSay("시합 시작",1.6);fs.cx=FS_CX;fs.cy=670*FS_K;clickHeld=false;clickGo=null;cancelAim();joy.x=joy.y=0;$("toast").style.display="none";$("wrap").classList.add("futsal");resize();particles=[];floaters=[];shake=0;fsHud(1);fsWh(1);};
- if(fs||fsWait)return;fsWait=1;if(!fsIm){fsIm=new Image();fsIm.src="../castle/assets/prison-soccer-v1.webp";}
+ if(fs||fsWait)return;fsWait=1;if(!fsIm){fsIm=new Image();fsIm.src="../castle/assets/prison-soccer-v1.webp";fsBl=new Image();fsBl.src="../castle/assets/futsal-ball-v1.webp";}
  [...FS_US,...FS_THEM].forEach(k=>{const F=FOLK8["n-"+k];if(!F.im)folkLoad(F,"n-"+k);});
- const t0=performance.now(),chk=()=>{const ok=fsIm.complete&&fsIm.naturalWidth;if(ok&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();return;}
-  if(performance.now()-t0>15000||fsIm.complete&&!fsIm.naturalWidth){fsWait=0;fsIm=null;toast("⚽ 경기장을 불러오지 못했다. 잠시 뒤 다시 해 보자",2600);return;}setTimeout(chk,80);};chk();}
+ const t0=performance.now(),chk=()=>{const ok=fsIm.complete&&fsIm.naturalWidth&&fsBl.complete&&fsBl.naturalWidth;if(ok&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();return;}
+  if(performance.now()-t0>15000||fsIm.complete&&!fsIm.naturalWidth||fsBl.complete&&!fsBl.naturalWidth){fsWait=0;fsIm=null;toast("⚽ 경기장을 불러오지 못했다. 잠시 뒤 다시 해 보자",2600);return;}setTimeout(chk,80);};chk();}
 function fsExit(done){const H=fs;if(!H)return;fs=null;$("wrap").classList.remove("futsal");keys.w=keys.a=keys.s=keys.d=false;for(const k in keys)keys[k]=false;joy.x=joy.y=0;shake=0;particles=[];floaters=[];resize();cam.x=player.x;cam.y=player.y;pwCd.futsal=timeNow+PW_CD;pwEx=timeNow+30;prisonPhaseT=Math.max(prisonPhaseT,35);
  if(done){const w=H.s[0]>H.s[1],d=H.s[0]===H.s[1],lv=player.level,e=Math.round((12+lv*9)*(w?1:d?.5:.25)+Math.min(3,H.my)*(2+lv*1.5)),c=w?pwCut(40,1):0;if(w)story.fsw=Math.min(99,(story.fsw|0)+1);gainExp(e);
   toast("⚽ <b>"+H.s[0]+" : "+H.s[1]+" "+(w?"이겼다":d?"비겼다":"졌다")+"</b>"+(H.my?" · 내 골 "+H.my:"")+" · 경험치 +"+e+(c?" · 형량 -"+c+"초":""),4200);}
@@ -32053,7 +32053,7 @@ function fsRender(){
  ctx.save();ctx.translate(VW/2+sh,VH/2+sh*.6);ctx.scale(ZOOM,ZOOM);cam.x=H.cx;cam.y=H.cy;ctx.translate(-Math.round(H.cx*ZOOM*DPR)/(ZOOM*DPR),-Math.round(H.cy*ZOOM*DPR)/(ZOOM*DPR));ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="medium";
  {const hw=VW/ZOOM/2+8,hh=VH/ZOOM/2+8,sx=Math.max(0,(H.cx-hw)/FS_K),sy=Math.max(0,(H.cy-hh)/FS_K),ex=Math.min(1792,(H.cx+hw)/FS_K),ey=Math.min(1344,(H.cy+hh)/FS_K);ctx.drawImage(fsIm,sx,sy,ex-sx,ey-sy,sx*FS_K,sy*FS_K,(ex-sx)*FS_K,(ey-sy)*FS_K);}
  const b=H.b,L=[...H.all].map(p=>({y:p.y,f:()=>fsDraw(p)}));L.push({y:b.own&&Math.sin(b.own.face)<-.3?b.own.y-1:b.y+(b.own?6:0),f:()=>{
-  ctx.fillStyle="rgba(16,24,12,.34)";ctx.beginPath();ctx.ellipse(b.x+2,b.y+1,8.5-Math.min(3,b.z*.03),4,0,0,7);ctx.fill();const y=b.y-6.5-b.z;ctx.save();ctx.translate(b.x,y);ctx.fillStyle="#15171c";ctx.beginPath();ctx.arc(0,0,8.6,0,7);ctx.fill();ctx.fillStyle="#f6f7f4";ctx.beginPath();ctx.arc(0,0,7.3,0,7);ctx.fill();ctx.save();ctx.clip();ctx.rotate(b.r);ctx.fillStyle="#23262e";for(let i=0;i<6;i++){const a=i*Math.PI/3,r=i?6.6:0;ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,i?1.9:2.5,0,7);ctx.fill();}ctx.restore();ctx.restore();}});
+  ctx.fillStyle="rgba(16,24,12,.34)";ctx.beginPath();ctx.ellipse(b.x+2,b.y+1,8.5-Math.min(3,b.z*.03),4,0,0,7);ctx.fill();const y=b.y-6.5-b.z;ctx.save();ctx.translate(b.x,y);ctx.rotate(b.r);ctx.drawImage(fsBl,-8.6,-8.6,17.2,17.2);ctx.restore();}});
  L.sort((a,c)=>a.y-c.y).forEach(d=>d.f());
  particles.forEach(p=>{ctx.globalAlpha=Math.max(0,1-p.t/p.life);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.size||4,p.size||4);});ctx.globalAlpha=1;
  const me=H.me,my=me.y-104+Math.sin(timeNow*5)*2;ctx.fillStyle="#ffe066";ctx.strokeStyle="rgba(20,20,20,.8)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(me.x-7,my);ctx.lineTo(me.x+7,my);ctx.lineTo(me.x,my+9);ctx.closePath();ctx.stroke();ctx.fill();
