@@ -2478,6 +2478,10 @@ function makeCitizen(){const p=pick(CIT_PAL);const z=pick(CIT_ZONES),fq=fkPick(C
  pal:{hair:p[0],hairD:shade(p[0],-36),style:pick(["short","bob","long","pony"]),jacket:p[1],shirt:"#fff",pants:p[2],shoes:"#eee",bag:Math.random()<0.45,skin:pick(["#ffe3c8","#ffd9b3","#f2c79b"])},
  tx:rand(z.x0,z.x1),ty:rand(z.y0,z.y1),wait:rand(0,2),needPath:true};}
 let policeSeq=0;
+const copLv=()=>1+(Math.max(1,player.level)-1)*.06;
+function copFit(p){ /* 레벨이 오르면 거리의 경찰도 다시 맞춘다 */
+ if(p.boss||p._on||p.prisonGuard||p.tempGuard||p.charmedT>0||isThrall(p))return;const h=Math.round((p.soldier?300:p.swat?320:150)*copLv());if(p.maxhp!==h){p.hp=Math.max(1,p.hp/p.maxhp*h);p.maxhp=h;}}
+const copHit=p=>!p||p.prisonGuard||p.tempGuard||!police.includes(p)?1:Math.max(1,player.maxhp/100*(p.boss?.3:p.soldier||p.swat?.6:.85));
 function makePolice(x,y,swat){const si=(policeSeq++)%2,fq=fkPick(COP_FK);
  return{x:x||rand(1900,2400),y:y||rand(1400,1700),vx:0,vy:0,angle:0,face:0,walk:rand(0,6),
  hp:swat?320:150,maxhp:swat?320:150,speed:swat?rand(112,124):rand(96,108) /* 도보 경찰은 걷기(138)·달리기(224) 모두로 따돌릴 수 있다 */,dead:false,hurtT:0,attackT:0,blink:rand(2,5),shootT:rand(1,2),charmedT:0,
@@ -13160,7 +13164,7 @@ function spawnPolice(){
    q.chase=true;police.push(q);chasers.push(q);
  }
  cars.forEach(c=>{if(cop1(c)&&c.crew)chasers.push(...c.crew);});
- chasers.forEach((q,i)=>{const sw=!q.boss&&wanted>=5&&i<wanted-3;if(sw&&q.maxhp<320)q.hp=q.maxhp=320;q.swat=sw;}); /* 경찰특공대: 5성부터 2~4명 */
+ chasers.forEach((q,i)=>{const sw=!q.boss&&wanted>=5&&i<wanted-3;if(!!q.swat!==sw){const f=sw&&!q.swat;q.swat=sw;copFit(q);if(f)q.hp=q.maxhp;}}); /* 경찰특공대: 5성부터 2~4명 */
  /* 군대: 4성부터만 출동. 5성부터 군 특수부대가 섞인다. 3성 이하에선 절대 안 뜬다 */
  const noArmy=story.e2==="army",wantSoldiers=noArmy?0:DISPATCH_SOLDIERS[wanted]||0,wantSF=noArmy?0:DISPATCH_ARMY_SF[wanted]||0;
  let soldierChasers=police.filter(q=>!q.dead&&q.soldier&&q.chase);
@@ -13845,7 +13849,7 @@ function hurtPlayer(dmg,fromAngle,src){
  if(alOf(src)>=0)return; /* 동맹은 나를 다치게 하지 않는다 */
  markPlayerEnemy(src);crewMark(src,1); /* 맞지 않고 피했어도 공격한 상대는 적으로 기억한다 */
  if(player.dead||player.dashT>0.12||zooBus())return;
- if(src&&src.kind==="contractor")dmg*=CONTRACTOR_DMG;
+ if(src&&src.kind==="contractor")dmg*=CONTRACTOR_DMG;else dmg*=copHit(src);
  if(shieldHp>0){const absorbed=Math.min(shieldHp,dmg);shieldHp-=absorbed;dmg-=absorbed;
    burst(player.x,player.y-30,"#7dd3fc",10,160);
    floater(player.x,player.y-92,"🛡️ 막았다! (남은 보호막 "+Math.round(shieldHp)+")","#7dd3fc");
@@ -19390,6 +19394,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  /* ---- 경찰 ---- */
  police.forEach(p=>{if(p.dead||updateJailGuard(p,dt)||thrallWalkOff(p,dt))return;
    if(p.boss&&!isThrall(p)){p.stunT=Math.min(p.stunT||0,.6);p.slowT=Math.min(p.slowT||0,1.2);p.fearT=0;p.charmedT=Math.min(p.charmedT||0,4);} /* 대장급은 기절·공포·정신지배에 잘 걸리지 않는다 */
+   copFit(p);
    p.mayorOrderT=Math.max(0,(p.mayorOrderT||0)-dt);
    p.mayorGuardT=Math.max(0,(p.mayorGuardT||0)-dt);
    if(p.soldier&&!p.chase&&!(p.charmedT>0)&&!(p._enemyOfPlayer&&timeNow-(p._lastHitT||-99)<4)){ /* 군인은 평소 군부대 주변만 순찰한다.
@@ -19517,10 +19522,11 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        policeAlert=true;lastKnown={x:player.x,y:player.y};unseenT=0;lastPoliceSeenT=timeNow;}
      if(policeAlert&&stealthT<=0){ /* 보고 있다 — 차도를 가로질러 쫓는다 */
        p.searchPt=null;
-       const d=steer(p,player.x,player.y,Math.min(p.boss?176:p.soldierSF?172:p.swat?158:p.soldier?142:124,(p.boss?p.speed:p.soldierSF?165:p.swat?150:p.soldier?134:p.speed)+((wanted-1)*2))*(timeSlowT>0?0.45:1),dt); /* 달리면 따돌릴 수 있다 */
+       const D0=dist(p,player),fl=wanted>=3&&!p.boss&&D0>120&&D0<620,fa=p._fa===undefined?p._fa=rand(0,6.28):p._fa,
+        d=steer(p,player.x+(fl?clamp(player.vx,-240,240)*.7+Math.cos(fa)*105:0),player.y+(fl?clamp(player.vy,-240,240)*.7+Math.sin(fa)*70:0),Math.min(p.boss?176:p.soldierSF?172:p.swat?158:p.soldier?142:124,(p.boss?p.speed:p.soldierSF?165:p.swat?150:p.soldier?134:p.speed)+((wanted-1)*2))*(timeSlowT>0?0.45:1),dt); /* 달리면 따돌릴 수 있다 */
        const pw=p.pw?p.pw:p.soldierSF?1.9:p.swat?1.6:p.soldier?1.35:1; /* 경찰 < 군인 < 특공대 < 군 특수부대 */
-       if(d<52&&p.attackT<=0){p.attackT=p.boss?NAMED_COPS[p.npcId].cd:1.25;hurtPlayer((5+wanted*1.2)*pw,p.face,p);}
-       else if(d>110&&d<(p.boss?400:p.soldierSF?390:340)&&p.attackT<=0&&(!player.inCar||p.boss)&&(p.soldier||p.swat||p.boss)&&lineOfSight(p.x,p.y,player.x,player.y)){ /* 군인·특공대는 멀리서도 쏜다 */
+       if(D0<52&&p.attackT<=0){p.attackT=p.boss?NAMED_COPS[p.npcId].cd:1.25;hurtPlayer((5+wanted*1.2)*pw,p.face,p);}
+       else if(D0>110&&D0<(p.boss?400:p.soldierSF?390:340)&&p.attackT<=0&&(!player.inCar||p.boss)&&(p.soldier||p.swat||p.boss)&&lineOfSight(p.x,p.y,player.x,player.y)){ /* 군인·특공대는 멀리서도 쏜다 */
          p.attackT=p.boss?NAMED_COPS[p.npcId].cd:p.soldierSF?1.3:p.swat?1.6:2;p._shotT=timeNow;p.face=Math.atan2(player.y-p.y,player.x-p.x);const n=p.boss?NAMED_COPS[p.npcId].shots:1;
          for(let k=0;k<n;k++){shootGun(p,player,p.face,{off:rand(-.07,.07)+(k-(n-1)/2)*.13,sp:540,dmg:6*pw,far:480});}beep(900,.07,"square",.03);}
        if(Math.random()<dt*0.22)floater(p.x,p.y-72,pick(["멈춰라!","체포하겠다!","손 들어!","도망 못 간다!"]),"#bfe0ff");
@@ -31276,7 +31282,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-270";
+const BUILD="20261231-271";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
