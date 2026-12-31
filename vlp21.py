@@ -1013,5 +1013,5 @@ function openTrial(){
     R('dig:clamp(+k.dig||0,0,100)}','dig:clamp(+k.dig||0,0,100),wk:clamp(k.wk|0,0,3600),pl:k.pl?1:0,vi:k.vi?1:0}')
     R('function shortAct(label){','function shortAct(label){const pw=/지금!/.test(label)?"지금!":/주방 일|빨래하기|상자 나르기|의자 만들기/.test(label)?"일하기":/농구 하기/.test(label)?"농구":/반성문/.test(label)?"반성문":/면회 부르기/.test(label)?"면회":/치료받기/.test(label)?"치료":"";if(pw)return pw;')
     R('fee:st=>3000000*Math.max(1,st)','fee:st=>500000*Math.max(1,st)');R('fee:st=>30000000*Math.max(1,st)','fee:st=>5000000*Math.max(1,st)') # 변호사 값 내림
-    R('if(WK)folkWalk(F,e,row,s,walk);else cell8(F,f,row,-w/2,0,w,h);','if(WK)folkWalk(F,e,row,s,walk);else if(F.ax===2&&e._kf>=0)jkDraw(e,row,w,h);else cell8(F,f,row,-w/2,0,w,h);')
+    R('if(WK)folkWalk(F,e,row,s,walk);else cell8(F,f,row,-w/2,0,w,h);','if(WK)folkWalk(F,e,row,s,walk);else if(F.ax&&e._kf>=0)akDraw(e,F,row,w,h);else cell8(F,f,row,-w/2,0,w,h);')
     return s
