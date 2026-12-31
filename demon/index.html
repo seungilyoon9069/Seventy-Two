@@ -21106,7 +21106,7 @@ function render(){
  /* 카메라를 픽셀 격자에 맞춰 프레임 깨짐(시머링)을 줄인다 */
  ctx.translate(-snapB(cam.x),-snapB(cam.y)); /* 카메라를 픽셀 격자에 고정해 시머링 제거 */
  labelQueue.length=0;
- if(inStation)drawStation();else if(inInterior)drawInterior();else{drawGround(shx,shy);drawBlood();drawGroundFire();}lqGround();
+ if(inStation)drawStation();else if(inInterior)drawInterior();else{drawGround(shx,shy);drawGroundFire();}lqGround();
  /* 깊이 정렬해서 그리기 */
  const drawables=[];
  courtDrawables(drawables);lqFlames(drawables);
@@ -22442,7 +22442,7 @@ const CHANGELOG=[
  {date:"2026-12-31",title:"용병과 함께 타는 차",items:["따라다니는 용병이 <b>차와 택시에 함께 타고</b>, 내리면 같이 내린다","차에서 내릴 때도 <b>F</b>를 누른다. 탱크 포격은 클릭과 Space로 한다","카지노 <b>환전소와 바</b>로 가는 길이 막혀 있던 것을 고쳤다. 계단 옆으로 바로 걸어 들어갈 수 있다"]},
  {date:"2026-12-31",title:"로또 지난 회차 확인",items:["로또 창 맨 위 <b>내 당첨 확인</b>에서 내가 산 <b>최근 10회차</b>의 당첨번호와 등수를 볼 수 있다","시민과 이야기할 때 <b>거리에서 본 그 사람</b> 얼굴이 나온다","탑골공원, 동대문, 남대문시장, 명동 바닥에 남아 있던 옛 그림을 정리했다","끊겨 보이던 <b>종로 찻길과 청계천</b>이 동대문까지 이어진다"]},
  {date:"2026-12-31",title:"카지노 개장",items:["강남에 <b>카지노</b>가 문을 열었다. 하루 종일 연다","<b>텍사스 홀덤, 블랙잭, 바카라, 룰렛, 크랩스, 식보, 쓰리카드 포커, 빅식스, 키노, 슬롯머신</b>을 실제 규칙과 배당으로 즐긴다","큰돈을 걸고 싶으면 <b>VIP 바카라</b>로 가자. <b>환전소</b>에서 내 기록을 볼 수 있다"]},
- {date:"2026-12-31",title:"용병 · 도감 · 거리 · 횡단보도",items:["따라오는 용병이 건물과 담을 돌아서 길을 찾아온다","<b>도감</b>에서 용병도 볼 수 있다. 목록을 내려도 닫기 단추가 늘 보인다","서로 겹쳐 있던 의자와 쓰레기통, 거리 물건을 정리했다","루시퍼 Q <b>검은 불꽃 폭발</b>이 보라색 지옥불로 새로 바뀌었다","가게나 건물 앞 안내창이 사라졌다. <b>F</b>나 행동 단추를 누르면 바로 들어간다","용병에게 <b>말로</b> 고용하겠다고 하면 알아듣는다","횡단보도가 크게 늘었다. 시민들은 신호와 오는 차를 보고 건넌다","차에 치이면 속도만큼 다치고 피가 난다","루시퍼 <b>정신지배</b>가 이어지는 시간이 줄었다"]},
+ {date:"2026-12-31",title:"용병 · 도감 · 거리 · 횡단보도",items:["따라오는 용병이 건물과 담을 돌아서 길을 찾아온다","<b>도감</b>에서 용병도 볼 수 있다. 목록을 내려도 닫기 단추가 늘 보인다","서로 겹쳐 있던 의자와 쓰레기통, 거리 물건을 정리했다","루시퍼 Q <b>검은 불꽃 폭발</b>이 보라색 지옥불로 새로 바뀌었다","가게나 건물 앞 안내창이 사라졌다. <b>F</b>나 행동 단추를 누르면 바로 들어간다","용병에게 <b>말로</b> 고용하겠다고 하면 알아듣는다","횡단보도가 크게 늘었다. 시민들은 신호와 오는 차를 보고 건넌다","차에 치이면 속도만큼 다친다","루시퍼 <b>정신지배</b>가 이어지는 시간이 줄었다"]},
  {date:"2026-12-31",title:"동맹 신청",items:["메뉴 <b>세력</b>에서 누구에게나 <b>동맹</b>을 신청할 수 있다. 상대가 받아들이면 동맹이 된다.","동맹끼리는 <b>서로 공격할 수 없다</b>.","<b>구역 보호권</b>을 쓰면 8시간 동안 내 구역을 빼앗기지 않는다. <b>서울시청</b> 1층 안내원에게 사서 메뉴 <b>세력</b>에서 쓴다.","4시간 넘게 쉬었다 오면 한동안 경험치를 <b>1.5배</b> 받는다."]},
  {date:"2026-12-31",title:"누구와도 대화하기",items:["보스의 <b>오른팔과 왼팔, 조직원, 시장 경호원, 용병, 가게 주인과 직원</b>에게도 하고 싶은 말을 직접 쓸 수 있다. 사람마다 성격과 말투가 다르다","친해지면 번호를 준다. 휴대폰의 <b>조직 사람 · 가게 사람 · 내 팀</b>에서 문자를 보낸다","<b>보스한테 동맹하자고 전해줘</b>처럼 말하면 자기 보스에게 말을 전한다. 답은 보스가 스스로 정한다","내 용병에게 <b>따라와 · 순찰해 · 돌아와 · 쉬어</b>라고 문자로 시킬 수 있다","아주 친한 조직원은 자기 보스가 내 구역을 노릴 때 몰래 귀띔해 주기도 한다"]},
  {date:"2026-12-31",title:"성격이 있는 AI봇",items:["<b>동맹하자</b>, <b>같이 명동 공격하자</b>, <b>도와줘</b>라고 말해 보자. 받아들일지 거절할지는 스스로 판단한다. 함께 이기면 그 구역은 내 것이 된다","친할수록 말이 다정해지고 미움을 사면 거칠어진다. 동맹은 <b>얻는 것이 있을 때만</b> 맺는다. 먼저 제안하기도 하고, 끊거나 배신하기도 한다","문자나 대화로 <b>욕을 하면</b> 사람마다 다르게 반응한다. 웃어넘기기도 하고, 화를 내거나, 직접 찾아오거나, 사람을 보내거나, 고소하기도 한다","찾아오기 전에 <b>사과</b>하면 마음을 돌릴 수도 있다","문자가 오면 <b>휴대폰 단추의 화면에 불</b>이 들어오고 안 읽은 수가 뜬다","알아들을 수 없는 말을 계속하면 답답해하다가 화를 낸다"]},
@@ -26029,12 +26029,10 @@ function walkSafe(c,dt){if(c.charmedT>0||c.fix||c.dead)return;const v=Math.hypot
  if(c.crossing&&c.path||c.panic>0||c._jay){if(!carNear(c.x+c.vx/v*70,c.y+c.vy/v*70,c._jay&&!c.crossing?3:1.3,c._jay&&!c.crossing?150:80))return;}
  if(!onRoad(c.x+Math.sign(c.vx)*20,c.y,-4)&&Math.abs(c.vx)>6){c.vy=0;c.vx=Math.sign(c.vx)*Math.min(v,70);}else if(!onRoad(c.x,c.y+Math.sign(c.vy)*20,-4)&&Math.abs(c.vy)>6){c.vx=0;c.vy=Math.sign(c.vy)*Math.min(v,70);}else c.vx=c.vy=0;
  if(!c.crossing&&!c.panic&&!c.act&&(c._kb1=(c._kb1||0)+dt)>1.2){c._kb1=0;c.needPath=true;}}
-/* 차에 치이면 속도만큼 체력이 줄고 피가 난다 */
-let bloodS=[];
+/* 차에 치이면 속도만큼 체력이 줄고 먼지가 인다 */
 function carHurt(c,e,k){if(e._chT>timeNow)return 0;e._chT=timeNow+.7;const v=Math.abs(c.speed||0),d=clamp(v*.42*Math.sqrt(carMass(c)),26,190),a=c.angle+(c.speed<0?Math.PI:0);
- for(let i=0;i<16;i++){const q=a+rand(-.8,.8),s=rand(60,260);particles.push({x:e.x+rand(-6,6),y:e.y-rand(14,52),vx:Math.cos(q)*s,vy:Math.sin(q)*s-60,t:0,life:rand(.35,.7),col:pick(["#a80f1a","#c4161c","#7d0a12"]),size:rand(3,6)});}
- bloodS.push({x:e.x+Math.cos(a)*16,y:e.y+4,t:timeNow,s:Math.random()*99|0,w:clamp(d*.24,10,30)});if(bloodS.length>40)bloodS.shift();const nx=e.x+Math.cos(a)*26,ny=e.y+Math.sin(a)*26;if(!rectInBuilding(nx-8,ny-8,16,16)){e.x=nx;e.y=ny;}return d;}
-function drawBlood(){if(inInterior||inStation||!bloodS.length)return;bloodS=bloodS.filter(b=>timeNow-b.t<45);for(const b of bloodS){if(!inView(b.x,b.y,60))continue;const g=Math.min(1,(timeNow-b.t)*2.5+.3);ctx.globalAlpha=.62*Math.min(1,(45-timeNow+b.t)/8);pxEllipse(ctx,b.x,b.y,b.w*g,b.w*.42*g,"#7d0a12",3);pxEllipse(ctx,b.x+(b.s%9)-4,b.y,b.w*.6*g,b.w*.24*g,"#a0121b",3);for(let i=0;i<4;i++)px(ctx,b.x+((b.s*(i+3)*7)%50-25)*g,b.y+((b.s*(i+5)*5)%18-9)*g,4,3,"#8a0d15");ctx.globalAlpha=1;}}
+ for(let i=0;i<9;i++){const q=a+rand(-.8,.8),s=rand(60,260);particles.push({x:e.x+rand(-6,6),y:e.y-rand(14,52),vx:Math.cos(q)*s,vy:Math.sin(q)*s-60,t:0,life:rand(.35,.7),col:pick(["#d8d2c4","#b9b3a6","#ece7da"]),size:rand(3,6)});}
+ const nx=e.x+Math.cos(a)*26,ny=e.y+Math.sin(a)*26;if(!rectInBuilding(nx-8,ny-8,16,16)){e.x=nx;e.y=ny;}return d;}
 /* ===== 루시퍼 Q: 보라색 지옥불 =====
    한 칸 320. 0 바닥 1 폭발 2 번짐 3·4 잦아듦 5 불씨 6 연기 7 빈 바닥, 8~23 타는 불꽃(바닥 없이, 사람 앞뒤로 나눠 그린다)
    끝날 때는 테두리부터 안으로 오므라들며 사라진다 */
@@ -31836,7 +31834,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-285";
+const BUILD="20261231-286";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
