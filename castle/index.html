@@ -136,7 +136,7 @@ button{font-family:inherit;cursor:pointer}
 #touch{position:absolute;inset:auto 0 0 0;z-index:8;display:none;justify-content:flex-end;align-items:flex-end;padding:0 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none}
 /* 플로팅 스틱: 왼쪽 아래 넓은 영역 어디를 눌러도 그 자리에서 스틱이 잡힌다.
    고정된 작은 원 안에 엄지를 정확히 넣어야 하는 불편을 없앤다 */
-#stickZone{position:absolute;left:0;bottom:0;width:46%;height:48%;z-index:7;display:none;touch-action:none}
+#stickZone{position:absolute;left:0;bottom:0;width:48%;height:56%;z-index:7;display:none;touch-action:none}
 @media(pointer:coarse){#wrap.playing #stickZone{display:block}}
 #stick{width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.45);position:absolute;left:14px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none;touch-action:none}
 #knob{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.85);border:3px solid #000;position:absolute;left:32px;top:32px}
@@ -1174,6 +1174,21 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 @media(pointer:coarse) and (orientation:landscape) and (max-height:520px) and (max-width:760px){#uiCard #cs{grid-template-columns:minmax(0,1fr) 196px}#uiCard #cs .csCh{display:grid;grid-template-columns:repeat(4,1fr)}#uiCard #cs .csCh button{min-width:0;padding:2px}}
 @media(hover:hover) and (pointer:fine){#topBtns #btnLand{display:none!important}}#btnLand .ui{rotate:90deg}
 #dirTitle{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px auto 0;font-size:15px}#dirTitle button{min-width:62px;min-height:44px;background:#2a2119;color:#fff;border:2px solid #6e5433;font:inherit}#dirTitle button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#f0d9a4}@media(hover:hover) and (pointer:fine){#dirTitle{display:none}}
+/* 화면을 덜 가리게: 메뉴는 작게, 조작은 반투명한 동그라미, 안내는 비치게 */
+#wrap.playing #topBtns{width:216px!important;gap:0 2px!important;background:rgba(14,12,11,.74)!important;background-clip:padding-box!important;border-width:5px!important}#wrap.playing #topBtns::before{display:none!important}
+#wrap.playing #topBtns button{min-height:44px!important;padding:2px 0!important;gap:2px!important;font-size:10.5px!important;border-bottom-color:rgba(210,171,104,.14)}#wrap.playing #topBtns .ui{--z:20px!important}
+@media(hover:hover) and (pointer:fine){#wrap.playing #topBtns button{min-height:38px!important}}
+@media(pointer:coarse) and (max-height:520px){#wrap.playing #topBtns{width:324px!important}}
+#statBox,#infoBox,#objective,#sentence{background:rgba(14,12,11,.6)!important;background-clip:padding-box!important}
+#toast,#wrap.doorbell-on #toast{background:rgba(12,10,9,.62)!important;border-color:rgba(210,171,104,.28)!important;text-shadow:1px 1px 0 #000,0 0 3px #000}
+@media(max-width:760px){#toast,#wrap.doorbell-on #toast{width:fit-content!important;max-width:min(86vw,330px)!important;margin-left:auto!important;margin-right:auto!important;font-size:11px!important;line-height:1.35!important}}
+@media(pointer:coarse){.tbtn,#stick,#knob,#btnFire{background-image:none!important;border-radius:50%!important;filter:none!important}
+ .tbtn,#btnFire{background-color:rgba(20,17,15,.3)!important;box-shadow:inset 0 0 0 1.5px rgba(255,244,214,.38)!important}#btnAtk{background-color:rgba(140,30,48,.34)!important}
+ #stick{background-color:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)!important}#knob{background-color:rgba(255,255,255,.36)!important}
+ .tbtn .ski{opacity:.86}.tbtn:active{background-color:rgba(255,244,214,.34)!important}
+ #btnForm.ready,#btnForm.on{box-shadow:inset 0 0 0 2px rgba(246,227,180,.9),0 0 10px 2px rgba(246,227,180,.6)!important}#btnAct.ready{box-shadow:inset 0 0 0 2px rgba(246,227,180,.9),0 0 8px 2px rgba(246,227,180,.6)!important}
+ .hs:not(.hsPc){background:rgba(20,17,15,.42)!important;background-clip:padding-box!important}}
+#wrap:has(#topBtns.open) #toast{visibility:hidden}#wrap.playing #topBtns{background:rgba(14,12,11,.82)!important}
 /* 가방 */
 .bgT{display:flex;gap:4px;overflow-x:auto;margin:8px 0;scrollbar-width:none}.bgT button{flex:1 0 auto;min-height:44px;padding:0 10px;font-size:14px;background:#1c1714;color:var(--sub);border:1px solid #6e5433;white-space:nowrap}.bgT button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#fff3cf}
 .bgC{position:relative;box-sizing:border-box;width:100%;aspect-ratio:1;min-width:0;padding:3px;display:flex;align-items:center;justify-content:center;background:#15110f;border:1.5px solid #6e5433;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
@@ -22114,7 +22129,7 @@ function stickPlace(){const r=stick.offsetWidth/2;
  stick.style.position="fixed";stick.style.bottom="auto";
  stick.style.left=(stickCx-r)+"px";stick.style.top=(stickCy-r)+"px";}
 function stickMove(e){
- const max=stick.offsetWidth/2-14; /* 노브가 원 가장자리까지 닿는 거리 */
+ const max=Math.min(30,stick.offsetWidth/2-14); /* 이만큼 밀면 최대 속도. 짧을수록 방향이 빨리 바뀐다 */
  let dx=e.clientX-stickCx,dy=e.clientY-stickCy;
  const d=Math.hypot(dx,dy);
  if(d>max){ /* 중심이 엄지를 따라와 최대 기울기를 유지한다 */
@@ -22128,8 +22143,7 @@ stickZone.addEventListener("pointerdown",e=>{
  e.preventDefault();stickId=e.pointerId;
  try{stickZone.setPointerCapture(e.pointerId);}catch(err){}
  const r=stick.offsetWidth/2;
- stickCx=clamp(e.clientX,r+4,innerWidth*0.52);
- stickCy=clamp(e.clientY,innerHeight*0.42,innerHeight-r-4);
+ stickCx=e.clientX;stickCy=e.clientY;
  stickPlace();stickMove(e);});
 stickZone.addEventListener("pointermove",e=>{if(e.pointerId===stickId)stickMove(e);});
 const stickEnd=e=>{if(e.pointerId!==stickId)return;stickId=null;
