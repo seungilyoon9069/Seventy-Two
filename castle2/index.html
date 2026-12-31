@@ -15524,6 +15524,9 @@ function koPose(e,fn){
   px(ctx,e.x-20,e.y+14,40,6,"#1a1424");px(ctx,e.x-18,e.y+16,36*clamp((e._ko-timeNow)/KO_T,0,1),2,"#ffd60a");});}
 function drawKoRing(){if(!koRing)return;const a=(timeNow-koRing.t)/.7;if(a>=1){koRing=null;return;}ctx.globalAlpha=.55*(1-a);for(let i=0;i<44;i++){const q=i/44*6.283;px(ctx,snapB(koRing.x+Math.cos(q)*KO_SEE),snapB(koRing.y+Math.sin(q)*KO_SEE),5,5,"#ffd60a");}ctx.globalAlpha=1;}
 let quietHit=false; /* 1번과 한강희의 공격: 맞을 때 튀는 점과 화면 흔들림이 없다 */
+/* 화면을 눌러 때리면 누른 쪽을 본다. 단추나 글쇠로 때리면 바로 곁의 적을 보고, 없으면 보던 쪽 그대로 때린다 */
+let atkTap=0;
+function meleeAim(){if(atkTap)return aimTarget();let b=null,bd=100;if(inInterior||inStation)b=nearestEnemy(100);else enemies.forEach(e=>{if(e.dead||isCrew(e)||isThrall(e)||gangCalm(e)||birdCalm(e)||!contractorSeen(e)||(e.vil||e.sub==="killer")&&!e.outed||e.sub==="rat"&&!e.provoked||e.kind==="possessed"&&!e.revealed)return;const d=dist(e,player);if(d<bd){bd=d;b=e;}});return b?{angle:Math.atan2(b.y-player.y,b.x-player.x),enemy:b}:{angle:player.face,enemy:null};}
 function playerAttack(kind){quietHit=!selChar||selChar>=6;try{meleeAttack(kind);}finally{quietHit=false;}}
 function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 1번·한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
@@ -15531,7 +15534,7 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
  if(!k7&&atkCool>0&&!(player.attackT>0&&player.attackT<atkP().rec))return; /* 회수 구간에서 다음 타로 연결 */
  if(zooRide()){toast("🚙 내려야 싸울 수 있다",1800);return;}
  if(player.pose){if(trial&&player.pose.type==="sit")player.pose=null;else{standUp();return;}}
- const _aim=aimTarget();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
+ const _aim=meleeAim();if((_aim.mouse||_aim.enemy)&&Math.hypot(player.vx,player.vy)<35)player.face=_aim.angle;
  player.combo=k7?(player.comboT>0&&player.combo===0&&player.atkKind===(kind==="foot"?"foot":"fist")?1:0):(player.comboT>0?(player.combo+1)%3:0);player.comboT=0.9;player._k7c=k7c;const hv=k7?player.combo===1:player.combo===2; /* 무거운 한 방 */
  player.atkKind=kind==="foot"&&canKick()?"foot":"fist";
  const _P=atkP(),kick=isKicker();
@@ -21619,7 +21622,9 @@ addEventListener("keyup",e=>{const k=physKey(e);keyReleased[k]=true;
 addEventListener("blur",()=>{if(skillAim&&skillAim.kb)skillAim=null;
  for(const k in keys)keys[k]=false; /* 창을 벗어나면 눌린 키가 남아 혼자 움직이지 않게 */
  joy.x=joy.y=0;joy.active=false;});
-function trackMouse(e){if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
+let touchAt=-9e9;["touchstart","touchend"].forEach(t=>addEventListener(t,()=>{touchAt=performance.now();},{capture:true,passive:true}));
+function trackMouse(e){if(e.type==="mousemove"&&performance.now()-touchAt<1200)return; /* 손가락으로 누른 자리를 마우스로 착각하지 않는다 */
+ if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
  mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true;mouse.last=performance.now();}
 /* 캔버스 밖(HUD 위 등)에서도 커서 위치를 놓치지 않게 창 전체에서 추적한다 */
 addEventListener("pointermove",trackMouse);
@@ -21798,7 +21803,7 @@ function onCanvasDown(e){
  clickGo=null; /* 공격하면 걸음을 멈춘다 */
  /* 클릭한 쪽(마우스 커서)을 바라보며 공격 */
  if(!player.inCar&&Math.hypot(player.vx,player.vy)<35)player.face=Math.atan2(wy-player.y,wx-player.x);
- playerAttack(foot?"foot":"fist");
+ atkTap=1;try{playerAttack(foot?"foot":"fist");}finally{atkTap=0;}
 }
 $("prompt").addEventListener("click",()=>{if(window._inter&&!arresting)window._inter.fn();});
 /* 가상 스틱 (플로팅): 왼쪽 아래 영역 어디를 눌러도 그 자리가 중심이 된다.
@@ -30509,7 +30514,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p230";
+const BUILD="20261231-p231";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
