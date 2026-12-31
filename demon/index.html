@@ -624,6 +624,16 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #bossFill{height:100%;width:100%;background:linear-gradient(#ff5a5a 50%,#c2182b 50%)}
 @media(max-width:760px){#bossBar{top:calc(214px + env(safe-area-inset-top,0px));width:56vw;left:7px;transform:none;font-size:11.5px}}
 .vdIn{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;margin:4px 0;background:#f4ecd8;color:#1a1424;border:2px solid #1a1424;border-radius:4px;font:inherit;font-size:16px}
+#btnInfo{position:absolute;left:50%;transform:translateX(-50%);z-index:9;display:none;padding:8px 14px;font:inherit;font-size:13.5px;white-space:nowrap;cursor:pointer;background:linear-gradient(#3a3128,#1d1815);color:#f3dfae;border:1px solid #cfa55f;box-shadow:0 0 0 2px #0a0908,0 4px 8px rgba(0,0,0,.5)}
+#wrap.driving #btnInfo{display:none!important}
+.phI{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='7' y='1.5' width='14' height='25' rx='3' fill='%2320242c' stroke='%23f3dfae' stroke-width='2'/%3E%3Crect x='9.5' y='5' width='9' height='15' fill='%232f6fb0'/%3E%3Ccircle cx='14' cy='23' r='1.4' fill='%23f3dfae'/%3E%3C/svg%3E") 50%/contain no-repeat!important}
+.phNew{position:relative}#btnMenu.phNew{position:absolute}.phNew::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#ff3b4a;border:2px solid #17121f}
+.phDot{flex:0 0 auto;min-width:20px;height:20px;border-radius:10px;background:#ff3b4a;color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center}
+#phBox{max-width:560px;margin:0 auto}.phTop{display:flex;align-items:center;gap:10px;margin:0 34px 8px 0}.phTop b{display:block;color:#ffd98a;font-weight:normal;font-size:17px}.phTop small{opacity:.65}
+#phLog{height:min(42dvh,360px);overflow-y:auto;padding:10px;background:rgba(0,0,0,.4);border:1.5px solid #4c3f2c;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.phM{align-self:flex-start;max-width:82%;display:flex;align-items:flex-end;gap:6px}.phM.me{align-self:flex-end;flex-direction:row-reverse}.phM span{padding:8px 11px;border-radius:12px 12px 12px 3px;background:#352c3f;color:#fff;line-height:1.5;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}.phM.me span{background:#d2ab68;color:#1a120a;border-radius:12px 12px 3px 12px}.phM small{flex:0 0 auto;font-size:10.5px;opacity:.55}.phW{letter-spacing:2px}
+#phChip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#phChip button{width:auto;margin:0;padding:7px 11px;font-size:12.5px}
+#phForm{display:flex;gap:7px;margin-bottom:8px}#phForm button{width:auto;margin:0;flex:0 0 auto;padding:8px 16px}#phIn{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:8px 12px;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #d2ab68;font:inherit;font-size:16px}
 #stkQ{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;margin:4px 0;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #d2ab68;border-radius:8px;font:inherit;font-size:16px}
 .stkChips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .stkChips button{min-height:36px;padding:5px 11px;background:rgba(255,255,255,.07);color:#e0d3b8;border:1.5px solid #7a5a2f;border-radius:99px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -1272,6 +1282,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnBiz"><i class="ui" style="--i:27"></i><span>내 사업</span></button>
   <button id="btnMerc"><i class="ui" style="background:url(assets/face-m-ls-v4.png) 50% 0/170% auto no-repeat"></i><span>용병</span></button>
   <button id="btnTurf"><i class="ui" style="--i:28"></i><span>세력</span></button>
+  <button id="btnPhone"><i class="ui phI"></i><span>휴대폰</span></button>
   <button id="btnInstall"><i class="ui" style="--i:17"></i><span>홈 화면</span></button>
   <button id="btnMove"><i class="ui" style="--i:0"></i><span>저장 옮기기</span></button>
 </div>
@@ -1291,7 +1302,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button type="button" class="hs hsPc" id="hsPc3"><span class="hsIn"></span><span class="hsKey">4</span></button>
   <button type="button" class="hs hsPc" id="hsPc4"><span class="hsIn"></span><span class="hsKey">5</span></button>
 </div>
-<button id="prompt" type="button" aria-label="상호작용"></button><canvas id="vaultDial" width="128" height="150" aria-label="금고 다이얼"></canvas>
+<button id="prompt" type="button" aria-label="상호작용"></button><button id="btnInfo" type="button">ℹ️ 가게 정보</button><canvas id="vaultDial" width="128" height="150" aria-label="금고 다이얼"></canvas>
 <div id="toast" class="panel"></div>
 <div id="doorBell" role="alertdialog" aria-label="현관문 초인종">
   <div id="doorBellTitle">🔔 딩동! 현관문 초인종</div>
@@ -1635,7 +1646,7 @@ function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이
  if(/상영관 들어/.test(label))return"상영관";
  if(/현관문/.test(label))return"현관문";
  if(/내 집|집 들어가기/.test(label))return"집 들어가기";
- if(/매물/.test(label))return"매물 보기";
+ if(/매물|의 집$/.test(label))return"매물 보기";
  if(/들어가기/.test(label))return"들어가기";
  if(/나가기/.test(label))return"나가기";
  if(/자기|침대/.test(label))return"자기";
@@ -3261,7 +3272,7 @@ const PUNCH_VS_CONTRACTOR=0.5,CONTRACTOR_DMG=1.1;
 function rivalHp(e){const lv=e.rivalLv||10;return Math.round(e.mayor?(8300+Math.max(0,lv-32)*280)*(e._s2?1.5:1):e.rival?940+lv*62:720+lv*43);}
 function rivalSetLv(e,lv){const k=e.maxhp?e.hp/e.maxhp:1;e.rivalLv=Math.max(e.rivalLv||1,lv);e.maxhp=rivalHp(e);e.hp=e.dead?0:Math.max(1,Math.round(e.maxhp*k));}
 function rivalExpNeed(e){return 80+(e.rivalLv||1)*16;}
-function rivalDmgMul(e){return (e.mayor?1.35:1)*(1+((e.rivalLv||1)-10)*0.022)*((e.demon?e.demon.g.power:2)/2.6)*(1+.04*rvN(e));}
+function rivalDmgMul(e){return (e.mayor?1.35:1)*(1+((e.rivalLv||1)-10)*0.022)*((e.demon?e.demon.g.power:2)/2.6)*(1+.04*rvN(e))*(e.mayor?1:1+.03*rvS().h[rvIx(e)]);}
 function rivalGainMoney(e,amount,why){
  if(!e||e.dead||!(amount>0))return;
  e.money=(e.money||0)+amount;
@@ -3684,7 +3695,7 @@ function rivalRecognize(e,d){
    floater(e.x,e.y-106,pick([
      "👁 너도 계약자군. 능력은 모르겠는데?",
      "👁 계약자다… 강한 악마를 가졌나?",
-     "👁 숨지 마라. 붙어보자"]),"#e9d5ff");
+     "👁 숨지 마라. 다 보인다"]),"#e9d5ff");
    if(!e._metPlayer){e._metPlayer=true;
      toast("👁 <b>"+showName(e)+" Lv."+e.rivalLv+"</b>이(가) 너를 계약자로 알아봤다<br>서로 능력은 모른다 — 직접 써봐야 안다",4600);}
  }
@@ -3705,7 +3716,7 @@ function rivalThink(e,d){
  if(e.mayorAllyT>0&&d<980&&stealthT<=0){e.goal="fight";return;}
  if(d<430&&stealthT<=0&&!player.dead&&!player.jailed){
    if(e.mayor){e.goal=rivalAngry(e)?"fight":"scheme";return;} /* 시장은 먼저 덤비지 않는다 */
-   if(e.aggro||player.level>=5&&(e.person==="전투"||e.rivalLv>=player.level-4)){ /* 초보(5레벨 전)에게는 먼저 덤비지 않는다 */e.goal="fight";return;}
+   if(e.aggro||rvWill(e)){ /* 먼저 덤빌지는 그때그때 스스로 정한다 */e.goal="fight";return;}
    /* 약해도 숨지 않는다 — 대놓고 구역을 지킨다 */
    e.goal=e.person==="탐욕"?"earn":"patrol";return;
  }
@@ -12436,7 +12447,8 @@ function openMyCars(){
 const BIZ_KIND={stall:["🍢","노점",.04],conv:["🏪","편의점",.025],food:["🍽","음식점",.022],shop:["🛍","가게",.018],car:["🏎","자동차 매장",.013],cine:["🎬","영화관",.014],tower:["🏢","건물",.011],hospital:["🏥","병원",.009],bank:["🏦","은행",.008],zoo:["🦁","동물원",.013]};
 const BIZ_TICK=5,BIZ_UNIT=600,BIZ_CAP=18,BIZ_PR=[["싸게",.75,5],["보통",1,0],["비싸게",1.35,-5]],BIZ_MAT={stall:.35,conv:.6,food:.38,shop:.5,car:.7,cine:.4,tower:.15,hospital:.45,bank:.3,zoo:.35},BIZ_SH=[["전부",1,0],["70%",.7,6],["50%",.5,12]];
 /* 나라 건물과 한강파 본거지는 살 수 없다 */
-const BIZ_PUBLIC=/정부서울청사|서울시청|세종문화회관|우체국|역사박물관|프레스센터|명동성당|탑골공원|덕수궁|시립미술관|^서울역$|안내|체육관|운동장|마을회관|한강물산|디자인플라자|법조타운|남산서울타워|대저택$|^암시장$/;
+const BIZ_PUBLIC=/정부서울청사|서울시청|세종문화회관|우체국|역사박물관|프레스센터|명동성당|탑골공원|덕수궁|시립미술관|^서울역$|안내|체육관|운동장|마을회관|한강물산|디자인플라자|법조타운|남산서울타워|서울교도소|대저택$|^암시장$/;
+BUILDINGS.forEach(b=>{if(/교도소/.test(b.name))DEALER_GONE.add("b|"+Math.round(b.x)+"|"+Math.round(b.y));});
 let biz={own:{},ev:300},_bizL=null,_bizM=null,_bizT=0;
 function bizReset(){mkLoad(null);biz={own:{},ev:300};_bizT=0;if(typeof ownedHomes!=="undefined"&&ownedHomes.has("home8"))bizGift();}
 const bizHash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
@@ -12539,13 +12551,13 @@ function bizEvent(z){
  else{const bad=o.rep<45;o.rep=clamp(o.rep+(bad?-8:6),0,100);toast(bad?"📝 "+n+"에 불만 후기가 올라왔다. 평판이 내렸다":"⭐ "+n+"에 좋은 후기가 올라왔다. 평판이 올랐다",3600);}}
 function bizTake(L){let v=0;L.forEach(z=>{const o=bizOwn(z);v+=Math.floor(o.till);o.till-=Math.floor(o.till);});if(v>0){player.money+=v;sCoin();floater(player.x,player.y-90,"+"+wonKo(v),"#ffd60a");updateHUD();saveGame(false);}return v;}
 function bizBuy(z){
- const v=bizPrice(z);if(bizOwn(z))return;if(player.money<v){toast("💰 돈이 모자란다. <b>"+wonKo(v)+"</b>이 필요하다",3000);return;}
- player.money-=v;biz.own[z.id]=bizNew(z,v);sContract();burst(player.x,player.y-40,"#ffd60a",40,240);
+ const v=bizAsk(z);if(bizOwn(z)||bizNo(z))return;if(player.money<v){toast("💰 돈이 모자란다. <b>"+wonKo(v)+"</b>이 필요하다",3000);return;}
+ player.money-=v;bvPaid("b",z.id,v);biz.own[z.id]=bizNew(z,v);sContract();burst(player.x,player.y-40,"#ffd60a",40,240);
  toast("👑 <b>"+escHtml(z.n)+"</b>의 새 사장이 됐다!<br>번 돈은 가게 금고에 쌓인다. 메뉴 <b>내 사업</b>에서 걷는다",5200);
  if(v>=1e9)news("속보: "+z.n.replace(/^\S*[^\w가-힣]\S*\s/,"")+"의 주인이 바뀌었습니다.");updateHUD();saveGame(true);openBizOne(z);}
 function bizSellOff(z){
- const o=bizOwn(z);if(!o)return;const v=bizSell(z)+Math.floor(o.till);delete biz.own[z.id];player.money+=v;sCoin();
- toast("💸 <b>"+escHtml(z.n)+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(o.paid?"<br>산 값보다 "+(v>=o.paid?"<b>"+wonKo(v-o.paid)+"</b> 더 받았다":"<b>"+wonKo(o.paid-v)+"</b> 덜 받았다"):""),4600);updateHUD();saveGame(true);openBiz();}
+ const o=bizOwn(z);if(!o)return;const v=bizSell(z)+Math.floor(o.till);delete biz.own[z.id];player.money+=v;sCoin();const to=z.gold?-1:bvTake("b",z.id,bizPrice(z));
+ toast("💸 <b>"+escHtml(z.n)+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(to>=0?"<br>산 사람: <b>"+whoN(to)+"</b>":"")+(o.paid?"<br>산 값보다 "+(v>=o.paid?"<b>"+wonKo(v-o.paid)+"</b> 더 받았다":"<b>"+wonKo(o.paid-v)+"</b> 덜 받았다"):""),4600);updateHUD();saveGame(true);openBiz();}
 /* 한 번 누르면 되묻고, 다시 누르면 실행한다 */
 function sureBtn(b,txt,fn){if(b._sure){fn();return;}const t=b.textContent;b._sure=true;b.textContent=txt;b.style.background="#8f2d2d";setTimeout(()=>{if(b.isConnected){b._sure=false;b.textContent=t;b.style.background="";}},3500);}
 const homePrice=h=>h.vl?h.price:bizRound(h.price*homeMood(h));
@@ -12553,7 +12565,7 @@ const homeSell=h=>Math.round(homePrice(h)*.97);
 function sellHome(h){
  if(!ownedHomes.has(h.id))return;if(wanted>0){toast("🚨 쫓기는 동안에는 집을 팔 수 없다",3000);return;}
  let v=homeSell(h);ownedHomes.delete(h.id);if(h.id==="home8")["g1","g5"].forEach(id=>{const o=biz.own[id];if(o&&!o.paid){v+=Math.floor(o.till);delete biz.own[id];}});
- player.money+=v;sCoin();toast("💸 <b>"+h.name+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(ownedHomes.size?"":"<br>이제 돌아갈 집이 없다"),4600);updateHUD();saveGame(true);openProperty(h);}
+ player.money+=v;sCoin();const to=h.vl||h.golden?-1:bvTake("m",h.id,homePrice(h));toast("💸 <b>"+h.name+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>"+(to>=0?"<br>산 사람: <b>"+whoN(to)+"</b>":"")+(ownedHomes.size?"":"<br>이제 돌아갈 집이 없다"),4600);updateHUD();saveGame(true);openProperty(h);}
 /* 지금 들어와 있는 가게 */
 function bizInside(){const d=inInterior;if(!d)return null;if(d.homeId==="home8"&&!d.roof&&!d.hall)return bizList().find(z=>z.gold===(d.floor||1))||null;const a=String(d.shopKey||"").split("|");return a.length>2&&bizGet(bizKey(+a[a.length-2],+a[a.length-1]))||null;}
 function bizDesk(){const d=inInterior;if(d.kind==="bank")return bkPt(1290,470);{const R=shopRoom();if(R){const q=R.q;if(!q.b){ /* 자리를 따로 정하지 않은 전시관: 안내대 옆 빈 바닥 */
@@ -12565,7 +12577,7 @@ const bizDist=z=>{const p=inInterior&&interiorReturn||player;return Math.round(M
 const bizRow=(a,b,c)=>'<div style="display:flex;justify-content:space-between;gap:10px"><span>'+a+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+b+'</b></div>';
 function bizCell(z){
  const o=bizOwn(z),c=bizClosed(z),K=BIZ_KIND[z.k];
- return'<div class="dcell got" style="text-align:left;padding:9px 11px"><b>'+K[0]+" "+bizName(z).replace(/^[^\w가-힣]+\s*/,"")+'</b><div class="sk">'+K[1]+" · "+bizDist(z).toLocaleString()+"m"+(o?(c?" · "+c:"")+"<br>금고 <b>"+wonKo(o.till)+"</b> · 10분에 "+wonKo(bizFlow(z).net):"<br>값 <b>"+wonKo(bizPrice(z))+"</b> · 10분에 약 "+wonKo(z.v*K[2]))+'</div><button class="dBtn'+(o?" gold":"")+'" data-bz="'+escHtml(z.id)+'">'+(o?"👑 운영하기":"🤝 살펴보기")+"</button></div>";}
+ return'<div class="dcell got" style="text-align:left;padding:9px 11px"><b>'+K[0]+" "+bizName(z).replace(/^[^\w가-힣]+\s*/,"")+'</b><div class="sk">'+K[1]+" · "+bizDist(z).toLocaleString()+"m"+(o?(c?" · "+c:"")+"<br>금고 <b>"+wonKo(o.till)+"</b> · 10분에 "+wonKo(bizFlow(z).net):"<br>주인 "+shopBoss(z,z.b)[0]+"<br>값 <b>"+wonKo(bizAsk(z))+"</b> · 10분에 약 "+wonKo(z.v*K[2]))+'</div><button class="dBtn'+(o?" gold":"")+'" data-bz="'+escHtml(z.id)+'">'+(o?"👑 운영하기":"🤝 살펴보기")+"</button></div>";}
 const BIZ_MATN={conv:"물건값",shop:"물건값",car:"차 들여오는 값",cine:"필름값·전기",tower:"관리비",hospital:"약값·장비",bank:"예금 이자",zoo:"먹이값"};
 let bizTab="mine",bizPg=0;
 function openBiz(tab){
@@ -12577,15 +12589,15 @@ function openBiz(tab){
   (near&&!bizOwn(near)?'<div class="gradeTitle" style="color:#e2bd78">지금 여기</div><div class="dgrid">'+bizCell(near)+'</div>':"")+
   '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px">'+T.map(t=>'<button class="dBtn'+(t[0]===bizTab?" gold":"")+'" data-bt="'+t[0]+'" style="width:auto;margin:0;padding:7px 11px;font-size:12px">'+t[1]+'</button>').join("")+'</div>'+
   (L.length?'<div class="dgrid">'+L.map(bizCell).join("")+'</div>':'<div class="sk">'+(bizTab==="mine"?"아직 내 사업이 없다. 위에서 종류를 골라 가까운 매물을 보자.":"살 수 있는 매물이 없다.")+'</div>')+
-  (all>8?'<div class="dgrid"><button class="dBtn" id="bzP"'+(bizPg?"":" disabled")+'>◀ 앞</button><button class="dBtn" id="bzN"'+((bizPg+1)*8<all?"":" disabled")+'>다음 ▶ ('+(bizPg+1)+"/"+Math.ceil(all/8)+')</button></div>':""));
- $("uiClose").onclick=closePanel;const a=$("bzAll");if(a)a.onclick=()=>{const v=bizTake(bizMine());openBiz();if(v)toast("💰 가게 금고에서 <b>"+wonKo(v)+"</b>을 걷었다",2600);};
+  '<button class="dBtn" id="bzRich">🏙 서울 부자 순위</button>'+(all>8?'<div class="dgrid"><button class="dBtn" id="bzP"'+(bizPg?"":" disabled")+'>◀ 앞</button><button class="dBtn" id="bzN"'+((bizPg+1)*8<all?"":" disabled")+'>다음 ▶ ('+(bizPg+1)+"/"+Math.ceil(all/8)+')</button></div>':""));
+ $("bzRich").onclick=()=>openRich();$("uiClose").onclick=closePanel;const a=$("bzAll");if(a)a.onclick=()=>{const v=bizTake(bizMine());openBiz();if(v)toast("💰 가게 금고에서 <b>"+wonKo(v)+"</b>을 걷었다",2600);};
  $("uiCard").querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>openBiz(b.dataset.bt));$("uiCard").querySelectorAll("[data-bz]").forEach(b=>b.onclick=()=>openBizOne(bizGet(b.dataset.bz)));
  if($("bzP")){$("bzP").onclick=()=>{bizPg--;openBiz();};$("bzN").onclick=()=>{bizPg++;openBiz();};}}
 function openBizOne(z){
- const o=bizOwn(z),K=BIZ_KIND[z.k],here=bizNear()===z,v=bizPrice(z),mood=mkInfo(z.x,z.y,bizMood(z));
+ const o=bizOwn(z),K=BIZ_KIND[z.k],here=bizNear()===z,v=o?bizPrice(z):bizAsk(z),bq=bvOwn(z.id),W=shopBoss(z,z.b),mood=mkInfo(z.x,z.y,bizMood(z));
  const nav=here?"":'<button class="dBtn" id="bzGo">🧭 가 보기 ('+bizDist(z).toLocaleString()+'m)</button>',X='<button class="panelX" id="uiClose" aria-label="닫기">✕</button>';
- if(!o){openPanel(X+'<h2>'+K[0]+" "+escHtml(z.n).replace(/^[^\w가-힣]+\s*/,"")+'</h2><div class="sk">'+bizRow("종류",K[1])+bizRow("인수 값",wonKo(v),"#ffd60a")+mood+bizRow("10분 매출","약 "+wonKo(z.v*K[2]/(1-BIZ_MAT[z.k])))+bizRow("그중 내 몫","약 "+wonKo(z.v*K[2]),"#4ade80")+(turfAt(z.x,z.y)<0||z.gold?"":bizRow("구역 주인",tfTxt(hgOf().o[turfAt(z.x,z.y)])+(tfTax(z)>1?"":z.k==="zoo"?" · 세금 10%":" · 세금 10%, 습격 위험"),tfTax(z)>1?"#4ade80":"#ff8fa3"))+bizRow("가진 돈",wonKo(player.money))+
-   '<div style="margin-top:8px">쌀 때 사서 비쌀 때 팔면 남지만, 급락하면 크게 잃는다. 범죄와 사건이 많은 동네는 값이 떨어진다. 팔 때는 수수료 3%를 뗀다.</div></div><button class="dBtn gold" id="bzBuy"'+(player.money<v?" disabled":"")+'>🤝 '+wonKo(v)+"에 인수하기"+(player.money<v?" (돈 부족)":"")+'</button>'+nav+'<button class="dBtn" id="bzBack">목록</button>');
+ if(!o){openPanel(X+'<h2>'+K[0]+" "+escHtml(z.n).replace(/^[^\w가-힣]+\s*/,"")+'</h2><div class="sk">'+bizRow("종류",K[1])+bizRow("주인",W[0]+(bq?" · AI봇":""),bq?"#ff9f8a":"#ffd98a")+bizRow(bq?"주인이 부르는 값":"인수 값",wonKo(v),"#ffd60a")+mood+bizRow("10분 매출","약 "+wonKo(z.v*K[2]/(1-BIZ_MAT[z.k])))+bizRow("그중 내 몫","약 "+wonKo(z.v*K[2]),"#4ade80")+(turfAt(z.x,z.y)<0||z.gold?"":bizRow("구역 주인",tfTxt(hgOf().o[turfAt(z.x,z.y)])+(tfTax(z)>1?"":z.k==="zoo"?" · 세금 10%":" · 세금 10%, 습격 위험"),tfTax(z)>1?"#4ade80":"#ff8fa3"))+bizRow("가진 돈",wonKo(player.money))+
+   '<div style="margin-top:8px">쌀 때 사서 비쌀 때 팔면 남지만, 급락하면 크게 잃는다. 범죄와 사건이 많은 동네는 값이 떨어진다. 팔 때는 수수료 3%를 뗀다.</div></div><button class="dBtn gold" id="bzBuy"'+(player.money<v||bizNo(z)?" disabled":"")+'>🤝 '+(bizNo(z)?"주인이 나에게 팔지 않는다":wonKo(v)+"에 인수하기"+(player.money<v?" (돈 부족)":""))+'</button>'+nav+'<button class="dBtn" id="bzBack">목록</button>');
   $("bzBuy").onclick=()=>bizBuy(z);}
  else{const f=bizFlow(z),c=bizClosed(z),full=bizUp(z),up=Math.max(0,full-Math.floor(o.fund)),btn=(k,i,t,on)=>'<button class="dBtn'+(on?" gold":"")+'" data-'+k+'="'+i+'" style="margin:0;padding:9px 4px;text-align:center">'+t+'</button>',tri='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:5px 0 9px">',rent=z.k==="tower";
   openPanel(X+'<h2>👑 '+bizName(z)+'</h2><div class="sk">'+bizRow("상태",c||"영업 중",c?"#ff8fa3":"#4ade80")+bizRow("평판",Math.round(o.rep)+"/100")+(turfAt(z.x,z.y)<0?"":bizRow("구역 주인",tfTxt(hgOf().o[turfAt(z.x,z.y)])+(tfTax(z)>1?" · 매출 +10%":" · 세금 10%, 습격 위험"),tfTax(z)>1?"#4ade80":"#ff8fa3"))+'<div style="margin:6px 0;padding:6px 0;border-top:1px solid #6b4a2f;border-bottom:1px solid #6b4a2f">'+bizRow("10분 매출",wonKo(f.all))+bizRow(BIZ_MATN[z.k]||"재료비","-"+wonKo(f.mat))+bizRow("인건비","-"+wonKo(f.cost))+(f.keep>0?bizRow("가게에 다시 투자","-"+wonKo(f.keep)):"")+bizRow("내 몫 (매출의 "+Math.round(f.net/f.all*100)+"%)",wonKo(f.net),"#4ade80")+'</div>'+(o.paid?bizRow("산 값 → 지금",wonKo(o.paid)+" → "+wonKo(v),v>=o.paid?"#4ade80":"#ff8fa3"):"")+bizRow("금고",wonKo(o.till)+" / "+wonKo(f.cap),"#ffd60a")+mood+'</div>'+
@@ -14631,7 +14643,7 @@ function epListHtml(){const k=epAt(),on=epOn(),n=epCnt(),all=MY_GAME;return'<div
   (all||n?'<details class="epAll"><summary>'+(all?'📚 72편 모두 보기 (눌러서 시작)':'끝낸 이야기 '+n+'편 보기')+'</summary>'+EPS.map((e,i)=>{const h=epHas(i),x=(h?"✅ ":"")+(i+1)+"편 「"+e.n+"」 · "+e.place+" · "+DEMONS[e.no-1].name;return all?'<button class="dBtn stPk" data-ep="'+i+'">'+x+'</button>':h?x+"<br>":"";}).join("")+'</details>':"")+'</div>'+
   (k<72&&!on&&(all||s1At()>=STORY.length)?'<button class="dBtn gold" id="epGo">👹 72악마 연대기 '+(k+1)+'편 하기</button>':"")+(on&&all?'<button class="dBtn" id="epBk">📖 본편으로 돌아가기</button>':"");}
 function storyNow(){const q=epNow();if(q)return q;const s=storyList()[story.i]||null;return s&&s.by?s.by[story.side]||s.by.cop:s;}
-function resetStory(){hkZ=null;outIn=null;outFar=0;knReset();stReset();bank=newBank();bizReset();zooDex=new Set();hkR={};rlT={};auc=null;rlS=null;rvG=null;rvInc=60;aucT=20;hrLoad(null);zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30,3:150};killerRich=0;killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
+function resetStory(){hkZ=null;outIn=null;outFar=0;knReset();stReset();bank=newBank();bizReset();zooDex=new Set();hkR={};rlT={};phP=[];phLast=[];phT=240;phLive=null;phBad=[0,0,0,0,0,0];auc=null;rlS=null;rvG=null;rvInc=60;aucT=20;hrLoad(null);zqLoad(null);zAskT=0;heist=vaultProg=null;tips=[];hotSpot=null;footage=null;crewT=crewCd=papaT=papaCd=0;killerT={1:80,2:30,3:150};killerRich=0;killerHp={};gangT=4;gangPair=0;gangWarnT=gangMercyT=-99;gangCarT=2;gangLotT={};story={i:0,cur:0,on:false,end:null,ep:0,es:0,fr:0};side=null;sideCool={};bookPend=null;graves=[];copDead={};nameKnownIds=new Set();}
 function storySave(){return{...story,...hkZ,v:4,h6:1,known:[...nameKnownIds]};}
 function kSave(o,mx){const q={};if(o&&typeof o==="object")for(const k of [1,2])if(+o[k]>0)q[k]=Math.min(mx,+o[k]);return q;}
 function storyLoad(d){
@@ -17261,9 +17273,10 @@ function nearestInteract(){
  {const k=knTouch()||twinTouch();if(k)return k;}
  {const c=epRumorAt();if(c)return{label:"E 💬 소문 물어보기 (스토리)",x:c.x,y:c.y,by:c.y-140,fn:()=>epRumor(c)};}
  {const s=storyNow(),c=s&&s.npc&&storyNpc(s.npc);if(c&&dist(c,player)<84)return{label:"E 📖 "+showName(c)+"에게 말 걸기 (스토리)",x:c.x,y:c.y,by:c.y-150,fn:storyTalk};}
+ {const a=bvAct();if(a)return a;}
  {const g=enemies.find(e=>e.npcId!=="hg-sera"&&!e.vil&&!isCrew(e)&&gangCalm(e)&&e._st!=="gone"&&!(e._st==="ally"&&(e._foe||stBusy()&&storyNow().k==="mayor"))&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,player)<62);
-  if(g)return{label:"E 💬 "+(nameKnown(g)?trueName(g):g.title)+"에게 말 걸기",x:g.x,y:g.y,fn:()=>openGangPanel(g)};}
- {const m=getMayor();if(m&&!m.aggro&&!isThrall(m)&&!(m.charmedT>0)&&!(m.stunT>0)&&!rivalAngry(m)&&dist(m,player)<78)return{label:"E 💬 서울시장에게 말 걸기",x:m.x,y:m.y,fn:()=>mayorTalk(m)};}
+  if(g)return{label:"E 💬 "+(nameKnown(g)?trueName(g):g.title)+"에게 말 걸기",x:g.x,y:g.y,fn:()=>bvIx(g)>=0&&!g._st&&!g._tf?bvTalk(bvIx(g),g):openGangPanel(g)};}
+ {const m=getMayor();if(m&&!m.aggro&&!isThrall(m)&&!(m.charmedT>0)&&!(m.stunT>0)&&!rivalAngry(m)&&dist(m,player)<78)return{label:"E 💬 서울시장에게 말 걸기",x:m.x,y:m.y,fn:()=>bvTalk(2,m)};}
  for(const cl of CIRCLES){if(contracted.has(cl.d.no))continue;
    if(Math.hypot(cl.x-player.x,cl.y-player.y)<66){
      if(!circleActive(cl))
@@ -17284,7 +17297,7 @@ function nearestInteract(){
      x:c.x,y:c.y,fn:()=>(c.kind==="taxi"&&c.driver)?openTaxiPanel(c):enterCar(c)};}
  /* 집 매물 / 내 집 출입구 */
  for(const h of PROPERTIES){if(Math.hypot(h.x-player.x,h.y-player.y)<86)
-   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+" 매물 보기 ("+wonKo(homePrice(h))+")",
+   return{label:ownedHomes.has(h.id)?"E 🏠 내 집 들어가기 ("+h.name+")":"E 🏠 "+h.name+(bvHome(h.id)?" 살펴보기 · "+whoN(bvHome(h.id)[0])+"의 집":" 매물 보기 ("+wonKo(homePrice(h))+")"),
      x:h.x,y:h.y,fn:()=>openProperty(h)};}
  if(thralls.length&&!player.inCar&&Math.hypot(player.vx,player.vy)<20){
    const s=thralls.filter(s=>!s.t.dead&&!s.stowed&&!s.job&&dist(s.t,player)<58).sort((a,b)=>dist(a.t,player)-dist(b.t,player))[0];
@@ -17309,7 +17322,7 @@ function nearestInteract(){
  if(nearB){const kind=buildingKind(nearB),hh=shopHours(kind,nearB.name),open=shopOpen(kind,nearB.name);
    return{label:"E 🚪 "+nearB.name+(isBlack(nearB.name)?blackOpen()?" 들어가기":" · 문 두드리기":vlIs(nearB.name)?vlOpen()?" 들어가기":(HK_OPEN?" · 초인종 누르기":" 들어가기"):kind==="home"?"":nearB.zoo?" 들어가기 ("+(nearB.zoo==="race"?"입장권 1만원":bizOwn(bizGet(bizKey(nearB.x,nearB.y)))?"주인은 무료":zqEnd()?"명예 사육사 무료":"입장권 "+ZOO_INFO[nearB.zoo].fee/1e4+"만원")+")":open?" 들어가기 ("+hh.label+" 영업 중)":" · 영업 종료 ("+hh.label+")"),
    x:clamp(player.x,nearB.x,nearB.x+nearB.w),y:clamp(player.y,nearB.y,nearB.y+nearB.h),
-   fn:()=>enterBuilding(nearB)};}
+   si:{b:nearB},fn:()=>enterBuilding(nearB)};}
  for(const p of PROPS){if(p.type!=="vending"||p.dead)continue;
    if(Math.hypot(p.x+p.w/2-player.x,p.y+22-player.y)<72){const q=VEND[p.v]||VEND.vend_snack;return{label:"E "+q.name+" — 고르기",x:p.x+p.w/2,y:p.y+22,fn:()=>openShop(null,q)};}}
  for(const f of FACILITIES){
@@ -17319,7 +17332,7 @@ function nearestInteract(){
      fn:()=>openBusPanel(f)};
    if(f.type==="stall"&&d<104){const q=bizGet("st|"+f.x+"|"+f.y);if(q&&bizRuin(q))return{label:"🏗 "+f.name+" 수리 중",x:f.x+f.w/2,y:f.y+f.h,fn:()=>toast("🏗 부서진 가게를 고치는 중이다. "+bizClosed(q),2600)};}
   if(f.type==="stall"&&d<104)return{label:"E "+f.name+" "+rlPay(f.price).toLocaleString()+"원"+(f.kind==="flower"?" (마력 회복)":" (체력+"+healAmt(f.heal)+")")+
-     ((gameHour()>=8&&gameHour()<23)?"":" · 영업 종료 (8~23시)"),x:cx,y:cy,fn:()=>{
+     ((gameHour()>=8&&gameHour()<23)?"":" · 영업 종료 (8~23시)"),si:{f},x:cx,y:cy,fn:()=>{
      if(!(gameHour()>=8&&gameHour()<23)){
        toast("🔒 <b>"+f.name+"</b>은(는) 영업이 끝났다 (8~23시)<br>편의점은 24시간 열려 있다",4200);return;}
      if(f.kind==="flower"){if(player.money<f.price){toast("돈이 부족하다");return;}
@@ -19908,7 +19921,7 @@ function updateCityEnemy(e,d,t,dt){
        part.done=true;checkQuests();}});}
  /* 상호작용 프롬프트: 모바일에서는 큰 노란 터치 버튼 + 오른쪽 아래 버튼 강조 */
  const inter=nearestInteract();window._inter=inter;
- const pr=$("prompt"),actBtn=$("btnAct");
+ const pr=$("prompt"),actBtn=$("btnAct");setTimeout(siBtn,0);
  if(arresting){
    pr.textContent="🚔 체포 중… 움직여서 빠져나가라! "+Math.round(player.arrest*100)+"%";
    pr.style.display="block";pr.style.pointerEvents="none";
@@ -21577,6 +21590,8 @@ addEventListener("keydown",e=>{
    else if(!skillAim)playerSkill(skSlot); /* 못 쓸 때는 이유를 보여준다 */}
  if(k==="h")carFixStart(); /* 차 직접 수리 */
  if(k==="v")koAttack(); /* 조용히 기절 */
+ if(k==="n"&&$("uiPanel").style.display!=="flex"){const o=siNear();if(o)openShopInfo(o);} /* 가게 정보 */
+ if(k==="p"){if($("phBox"))closePanel();else if($("uiPanel").style.display!=="flex")openPhone();} /* 휴대폰 */
  if(k==="c")crewCall(); /* 용병 부르기 */
  if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
  if(/^[1-5]$/.test(k))useSlot(+k-1); /* 회복 칸 */
@@ -21914,7 +21929,7 @@ for(let i=0;i<5;i++)for(const id of ["hs"+i,"hsPc"+i]){const b=$(id);if(!b)conti
  b.addEventListener("pointercancel",end);b.addEventListener("pointerleave",end);
  b.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();if(id.includes("Pc")&&mode==="play"&&!player.dead)openInventory(i);});
  b.addEventListener("click",e=>{if(e.detail===0)useSlot(i);});}
-bindBtn("btnAct",()=>{if(window._inter)window._inter.fn();});
+bindBtn("btnAct",()=>{if(window._inter)window._inter.fn();});bindBtn("btnInfo",()=>{const o=siNear();if(o)openShopInfo(o);});
 bindBtn("btnDash",()=>btnHeld.dash=true,()=>btnHeld.dash=false);
 /* ================= 도감 ================= */
 let _codexIO=null;
@@ -22098,6 +22113,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-31",title:"휴대폰 · 가게 정보 · AI봇",items:["메뉴에 <b>휴대폰</b>이 생겼다. AI봇을 만나 말을 걸고 번호를 물어보면 문자를 주고받을 수 있다. 번호를 줄지는 그 사람 마음이다","하고 싶은 말을 직접 쓰면 그때 형편에 맞게 답한다. 건물을 사고팔거나, 화해하거나, 돈을 보낼 수도 있다","가게 앞에 서면 <b>가게 정보</b> 단추가 나온다. 주인, 지금 시세, 무엇을 하는 곳인지 볼 수 있다","AI봇도 건물과 집, 주식, 차를 사고판다. AI봇의 건물은 그 사람에게 사야 한다","<b>서울 부자 순위</b>에서 누가 무엇을 가졌는지 볼 수 있다","악마 계약자가 무조건 먼저 덤비지 않는다. 덤빌지 말지는 스스로 정한다"]},
  {date:"2026-12-30",title:"유물",items:["유물이 새로 생겼다. 유물마다 다른 능력이 있다","가방의 유물함에서 다섯 개까지 장착할 수 있다. 장착한 유물만 능력이 나온다"]},
  {date:"2026-12-31",title:"새 캐릭터 김강철",items:["10번 <b>김강철</b>을 고를 수 있다. 검은 봉 두 개로 싸운다","첫째 단추는 쌍봉, 둘째 단추는 돌려치기다. 이어서 세 번 누르면 큰 한 방이 나간다","하던 게임에서도 옷장이나 옷가게의 「캐릭터 바꾸기」에서 고를 수 있다"]},
  {date:"2026-12-30",title:"더 똑똑해진 경쟁자",items:["서울시장, 한강파 보스, 흑조파 보스와 악마 계약자들이 상황을 보고 스스로 판단한다","팀원을 모으고 힘을 기르고, 이길 만한 구역을 노리고, 한쪽이 너무 커지면 서로 손을 잡는다","싸울 때는 내 공격을 피하고, 밀리면 물러나 숨을 고른다","사람을 시켜 내 집에 불을 지르거나 집과 은행을 털고, 집에 쳐들어오기도 한다. 용병에게 집을 맡기면 막아 준다","시킨 일을 하던 사람을 잡으면 누가 시켰는지 알 수 있다. 그 사람을 쓰러뜨리면 빼앗긴 돈을 되찾는다"]},
@@ -23107,10 +23123,10 @@ function openProperty(h){
   '<div style="font-size:13px;color:#e2bd78">🏠 부동산 매물</div><h2>'+h.name+'</h2>'+
   '<img src="'+(h.vl?"assets/shop-villa-v1.webp":(homeRoomKey(homeDesc(h))?ROOMS[h.room]:ROOMS.pent).img)+'" alt="집 안 모습" style="display:block;margin:4px auto 8px;max-width:100%;max-height:min(210px,32vh);image-rendering:pixelated;border:2px solid #6b4a2f">'+
   '<div class="sk">'+(h.room?'<b>'+ROOM_KIND[h.room][0]+'</b> · ':'')+(h.vl?'':'🛡 경찰 <b style="color:#7dd3fc">별 '+homeDef(homeDesc(h))+'개까지 방어</b> (넘으면 문을 부순다)<br>')+h.desc+'<br>침대에서 자면 체력 회복 · 냉장고·TV·샤워 사용 가능<br>'+
-  (owned?'<b style="color:#4ade80">내 집이다.</b>':'가격 <b style="color:#e2bd78">'+wonKo(homePrice(h))+'</b> · 보유 '+wonKo(player.money))+(h.vl?'</div>':'</div><div class="sk">'+mkInfo(h.x,h.y,homeMood(h))+'</div>')+
+  (owned?'<b style="color:#4ade80">내 집이다.</b>':(bvHome(h.id)?'주인 <b style="color:#ff9f8a">'+whoN(bvHome(h.id)[0])+'</b> · AI봇<br>':"")+'가격 <b style="color:#e2bd78">'+wonKo(homeAsk(h))+'</b> · 보유 '+wonKo(player.money))+(h.vl?'</div>':'</div><div class="sk">'+mkInfo(h.x,h.y,homeMood(h))+'</div>')+
   (owned?'<button class="dBtn gold" id="uiEnter">🏠 집 들어가기</button><button class="dBtn" id="uiSell">💸 팔기 '+wonKo(homeSell(h))+'</button>'
-        :'<button class="dBtn gold" id="uiBuy" '+(player.money<homePrice(h)?"disabled":"")+'>💰 '+
-          wonKo(homePrice(h))+'에 사기'+(player.money<homePrice(h)?" (돈 부족)":"")+'</button>'+
+        :'<button class="dBtn gold" id="uiBuy" '+(player.money<homeAsk(h)?"disabled":"")+'>💰 '+
+          wonKo(homeAsk(h))+'에 사기'+(player.money<homeAsk(h)?" (돈 부족)":"")+'</button>'+
           (h.vl?'<button class="dBtn" data-visit="1">🚪 집 구경하기</button>':h.id==="home8"?'<button class="dBtn" data-visit="5">🎬 5층 영화관 구경 가기 (누구나 무료)</button><button class="dBtn" data-visit="1">☕ 1층 카페 들어가기</button>':""))); /* 닫기는 우상단 X만 */
  $("uiClose").onclick=closePanel;
  document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>{closePanel();if(wanted>0){toast("🚨 <b>경찰에 쫓기는 손님은 들어올 수 없다</b><br>별을 없앤 뒤 다시 오자",3600);return;}
@@ -23120,8 +23136,8 @@ function openProperty(h){
    enterInterior(homeDesc(h,h.id==="home8"?1:undefined));};
  const sb=$("uiSell");if(sb)sb.onclick=()=>sureBtn(sb,"정말 팔기? "+wonKo(homeSell(h)),()=>sellHome(h));
  const bb=$("uiBuy");if(bb)bb.onclick=()=>{
-   if(player.money<homePrice(h))return;
-   player.money-=homePrice(h);ownedHomes.add(h.id);if(h.id==="home8")bizGift();sContract();
+   if(player.money<homeAsk(h))return;
+   const hv=homeAsk(h);player.money-=hv;bvPaid("m",h.id,hv);ownedHomes.add(h.id);if(h.id==="home8")bizGift();sContract();
    burst(h.x,h.y-40,"#ffd60a",44,260);
    toast("🏠 <b>"+h.name+"</b>을(를) 샀다!<br>이제 내 집이다. 들어가서 자고 쉬어라",5200);
    news("속보: 광화문 계약자가 "+h.name+"의 새 주인이 됐습니다.");
@@ -25370,7 +25386,7 @@ function rlStealTick(dt){const S=rlS;if(!S)return;if(!rlGone()[S.k]){rlS=null;re
    story.rv {w [재산], g [나에게 품은 원한], l [시켜서 빼앗아 간 내 돈], t 다음 일까지 남은 초}
    사람을 시켜 불을 지르고, 집과 은행을 털고, 집에 쳐들어온다. 서로에게도 한다. 시킨 놈을 잡아야 누가 시켰는지 안다 */
 const RV_W=[150e8,120e8,200e8,90e8,60e8,45e8],RV_CUT=3e7;let rvInc=60,rvG=null;
-function rvLoad(d){d=d&&typeof d==="object"?d:{};const a=(q,f,m)=>[0,1,2,3,4,5].map(i=>Array.isArray(q)&&Number.isFinite(+q[i])?clamp(+q[i],0,m):f(i));return{w:a(d.w,i=>RV_W[i],5e10),g:a(d.g,()=>0,6),l:a(d.l,()=>0,1e10),t:Number.isFinite(+d.t)&&d.t!==undefined?clamp(+d.t,30,1800):rand(600,1200),d:[0,1,2,3,4,5].map(i=>Array.isArray(d.d)&&RV_DO[d.d[i]]?d.d[i]:""),p:d.p&&RVF.includes(d.p.a)&&RVF.includes(d.p.b)&&d.p.a!==d.p.b?{a:d.p.a,b:d.p.b,t:clamp(+d.p.t||0,0,1500)}:null};}
+function rvLoad(d){d=d&&typeof d==="object"?d:{};const a=(q,f,m)=>[0,1,2,3,4,5].map(i=>Array.isArray(q)&&Number.isFinite(+q[i])?clamp(+q[i],0,m):f(i));return{w:a(d.w,i=>RV_W[i],5e10),g:a(d.g,()=>0,6),l:a(d.l,()=>0,1e10),t:Number.isFinite(+d.t)&&d.t!==undefined?clamp(+d.t,30,1800):rand(600,1200),d:[0,1,2,3,4,5].map(i=>Array.isArray(d.d)&&RV_DO[d.d[i]]?d.d[i]:""),...bvLoad(d),f:[0,1,2,3,4,5].map(i=>Array.isArray(d.f)&&Number.isFinite(+d.f[i])?clamp(+d.f[i],-5,10):0),ph:phLoad(d.ph),p:d.p&&RVF.includes(d.p.a)&&RVF.includes(d.p.b)&&d.p.a!==d.p.b?{a:d.p.a,b:d.p.b,t:clamp(+d.p.t||0,0,1500)}:null};}
 const rvS=()=>story.rv||(story.rv=rvLoad()),rvIx=e=>e.mayor?2:3+(e.rivalIdx|0),rvE=i=>enemies.find(e=>e.rival&&!e.dead&&!isThrall(e)&&rvIx(e)===i),rvUp=i=>i<2?!gangRest(AUC_WHO[i][0])&&!gangThrall(AUC_WHO[i][0]):!!rvE(i);
 const rvN=e=>{if(!e.rival)return 0;const g=story.rg,i=rvIx(e);let n=0;if(g)for(const k in g)if(g[k].w===i)n++;return n;},rvMad=(i,v)=>{const S=rvS();if(i>=0&&i<6)S.g[i]=clamp(S.g[i]+v,0,6);};
 const rvHomes=()=>hgdHomes().filter(h=>!h.vl&&homeFB().some(b=>b.home===h.id)),rvB=id=>homeFB().find(b=>b.home===id);
@@ -25379,11 +25395,11 @@ function rvTake(i,from){ /* 가진 돈이나 예금의 1%까지, 많아야 3,000
  const v=Math.min(RV_CUT,Math.floor((from==="bank"?bank.dep:player.money)*.01/1e4)*1e4);if(!(v>0))return 0;if(from==="bank")bank.dep-=v;else player.money-=v;const S=rvS();S.l[i]+=v;S.w[i]+=v;updateHUD();saveGame(true);return v;}
 function rvBack(i,v){const S=rvS();v=Math.min(v,S.l[i]);if(!(v>0))return 0;S.l[i]-=v;S.w[i]=Math.max(0,S.w[i]-v);player.money+=v;sCoin();updateHUD();saveGame(true);return v;}
 function rvTick(dt){
- rvBrainTick(dt);const S=rvS();if((rvInc-=dt)<=0){rvInc=60;for(let i=0;i<6;i++)if(rvUp(i))S.w[i]=Math.min(5e10,S.w[i]+RV_W[i]*rand(.001,.004));}
+ rvBrainTick(dt);const S=rvS();phTick(dt);if(!S.sd)bvSeed();if((rvInc-=dt)<=0){rvInc=60;bvRent();for(let i=0;i<6;i++)if(rvUp(i))S.w[i]=Math.min(5e10,S.w[i]+RV_W[i]*rand(.001,.004));}
  if((S.t-=dt)>0)return;if(turfBusy()||war||clash||wanted>0||player.dead||rvG||inInterior&&inInterior.homeId||$("uiPanel").style.display==="flex"){S.t=40;return;}
  const ok=player.level>=5&&Math.random()<.55&&rvPlot();if(!ok)rvFeud();S.t=rand(900,1700);}
 function rvPlot(kind,by){
- const S=rvS(),A=[0,1,2,3,4,5].filter(i=>rvUp(i)&&!(i===0&&story.e2==="gang"));if(by===undefined){if(!A.length)return false;let q=Math.random()*A.reduce((a,i)=>a+1+S.g[i],0);by=A[0];for(const i of A)if((q-=1+S.g[i])<=0){by=i;break;}}
+ const S=rvS(),A=[0,1,2,3,4,5].filter(i=>rvUp(i)&&S.f[i]<5&&!(i===0&&story.e2==="gang"));if(by===undefined){if(!A.length)return false;let q=Math.random()*A.reduce((a,i)=>a+1+S.g[i],0);by=A[0];for(const i of A)if((q-=1+S.g[i])<=0){by=i;break;}}
  const H=pick(rvHomes()),b=H&&rvB(H.id),K=[];if(b&&arsonOk(b))K.push("fire");if(H&&player.money>=2e7)K.push("home");if(H)K.push("raid");if(bank.dep>=2e7)K.push("bank");kind=kind||rvKind(by,K);if(!K.includes(kind))return false;
  const out=!inInterior&&!inStation,D=H?Math.hypot(H.x-player.x,H.y-player.y):1e9;
  if(kind==="bank"){if(out&&!vils("bank").length&&bankRaid()){const v=rvTake(by,"bank");vils("bank").forEach(e=>{e._by=by;e._cut=v;});if(v)setTimeout(()=>toast("🏦 <b>내 예금 "+wonKo(v)+"도 사라졌다</b><br>달아나는 강도를 모두 잡으면 되찾는다",4600),5400);return true;}
@@ -25450,7 +25466,7 @@ function rvBrain(i){
   if(w>2e9)add("train",.45+(e.rivalLv<player.level+6?.3:0)+(P==="전투"?.2:0),()=>{S.w[i]-=2e8;rivalGainExp(e,60,"");});
   add("war",.35+(P==="영역"?.3:0),()=>go("expand"));if(near&&w<8e9)add("save",.6,()=>{S.w[i]+=3e7;});}
  U.sort((a,b)=>b[1]-a[1]);const c=U[0];c[2]();S.d[i]=c[0];return c[0];}
-function rvBrainTick(dt){const S=rvS();if(S.p&&(S.p.t-=dt)<=0)S.p=null;if((rvBt-=dt)>0)return;rvBt=15;rvBrain(rvBi);rvBi=(rvBi+1)%6;}
+function rvBrainTick(dt){const S=rvS();if(S.p&&(S.p.t-=dt)<=0)S.p=null;if((rvBt-=dt)>0)return;rvBt=15;rvBrain(rvBi);bvLife(rvBi);rvBi=(rvBi+1)%6;}
 const rvPlan=f=>{const i=RVF.indexOf(f),S=story.rv;if(i<0||!S||!rvUp(i))return"";const p=S.p&&S.p.t>0&&(S.p.a===f?S.p.b:S.p.b===f?S.p.a:"");return(S.d[i]?"<br>🧠 "+RV_DO[S.d[i]]:"")+(p?"<br>🤝 "+TF[p].n+" 쪽과 손잡음":"");};
 /* 무슨 일을 시킬지: 돈이 아쉬우면 털고, 원한이 깊으면 불을 지르거나 쳐들어온다 */
 function rvKind(i,K){const S=rvS(),mad=S.g[i],poor=S.w[i]<RV_W[i]*.8,w=k=>k==="fire"?.6+mad*.35:k==="raid"?.5+mad*.45:1+(poor?1.2:0);let q=Math.random()*K.reduce((a,k)=>a+w(k),0);for(const k of K)if((q-=w(k))<=0)return k;return K[0];}
@@ -25471,6 +25487,322 @@ const aucCan=(r,i,v)=>{if(i===auc.lead||r.m<=0)return false;const L=auc.R[auc.le
 function aucPick(){ /* 이번에 부를 사람과 값. 없으면 null */
  const v=aucBidV(1.1),L=shuffleArr(auc.R.map((r,i)=>i)).filter(i=>aucCan(auc.R[i],i,v)&&Math.random()<(auc.c>=2?.97:auc.c===1?Math.max(.55,AUC_ST[auc.R[i].i].p):AUC_ST[auc.R[i].i].p));if(!L.length)return null;
  const i=L[0],r=auc.R[i],big=aucBidV(1.25);return Math.random()<AUC_ST[r.i].j&&r.m*.9>=big?{i,v:big,j:big>v}:{i,v};}
+/* ===== AI봇의 살림 =====
+   여섯 명이 플레이어처럼 건물 · 집 · 주식 · 차를 사고팔고 용병을 고용한다. 퀘스트만 하지 않는다. 번호는 AUC_WHO와 같다.
+   story.rv.b {건물: [주인, 산 값]} · m {집: [주인, 산 값]} · s [주식 {종목 코드: [주식 수, 평균 값]}] · c [차 이름들] · h [용병 수] · n [요즘 산 것] · sd 처음 나눠 줬는지 */
+const BV_ST=[{b:1.2,s:.6,c:1.1,m:.7,tp:.14,sl:.09,mo:1},{b:.8,s:1.1,c:.7,m:.6,tp:.25,sl:.15,mo:1},{b:1.5,s:.9,c:.4,m:1,tp:.1,sl:.07,mo:0},{b:.9,s:1.4,c:1.3,m:1.2,tp:.18,sl:.1,mo:1},{b:1,s:.9,c:.8,m:.7,tp:.12,sl:.12,mo:-1},{b:1.3,s:1,c:.6,m:.9,tp:.1,sl:.08,mo:-1}]; /* 저마다 다른 버릇: b 건물 s 주식 c 차 m 집을 좋아하는 정도 · tp 이만큼 벌면 판다 sl 이만큼 잃으면 판다 · mo 1 오르는 주식 -1 떨어진 주식을 산다 */
+const BV_MAX=9,bvNew=()=>({b:{},m:{},s:[{},{},{},{},{},{}],c:[[],[],[],[],[],[]],h:[0,0,0,0,0,0],n:["","","","","",""],sd:0});
+function bvLoad(d){const o=bvNew(),t=v=>Math.max(0,Math.min(1e12,+v||0)),own=(q,to,n)=>{if(q&&typeof q==="object")for(const k of Object.keys(q).slice(0,n)){const a=q[k];if(Array.isArray(a)&&AUC_WHO[a[0]])to[k.slice(0,40)]=[a[0]|0,t(a[1])];}};
+ if(!d||typeof d!=="object"||!d.sd)return o;o.sd=1;own(d.b,o.b,80);own(d.m,o.m,20);
+ for(let i=0;i<6;i++){const q=Array.isArray(d.s)&&d.s[i];if(q&&typeof q==="object")for(const k of Object.keys(q).slice(0,8)){const a=q[k];if(Array.isArray(a)&&a[0]>0&&a[1]>0)o.s[i][k.slice(0,10)]=[Math.floor(t(a[0])),t(a[1])];}
+  if(Array.isArray(d.c)&&Array.isArray(d.c[i]))o.c[i]=d.c[i].filter(n=>bvCar(n)).slice(0,3);if(Array.isArray(d.h))o.h[i]=clamp(d.h[i]|0,0,5);if(Array.isArray(d.n))o.n[i]=String(d.n[i]||"").replace(/[<>&"]/g,"").slice(0,40);}
+ return o;}
+const bvCar=n=>SUPER_MODELS.find(m=>m.name===n&&m.won>0&&!/드롭테일/.test(n)),bvCode=k=>STOCK_DEFS.findIndex(d=>d.code===k);
+const bvOwn=id=>{const q=!biz.own[id]&&rvS().b[id];return q||null;},bvHome=id=>{const q=!ownedHomes.has(id)&&rvS().m[id];return q||null;};
+const bvBiz=i=>Object.keys(rvS().b).filter(k=>rvS().b[k][0]===i&&!biz.own[k]).map(bizGet).filter(Boolean),bvHomes=i=>PROPERTIES.filter(h=>{const q=bvHome(h.id);return q&&q[0]===i;});
+const bvStk=i=>{const q=rvS().s[i];return stocks?Object.keys(q).reduce((a,k)=>{const j=bvCode(k);return a+(j<0?0:q[k][0]*stocks.p[j]);},0):0;};
+const bvWorth=i=>rvS().w[i]+bvBiz(i).reduce((a,z)=>a+bizPrice(z),0)+bvHomes(i).reduce((a,h)=>a+homePrice(h),0)+bvStk(i)+rvS().c[i].reduce((a,n)=>a+bvCar(n).won*.8,0);
+/* AI봇이 가진 건물은 시세보다 조금 더 줘야 판다. 나에게 원한이 있으면 더 비싸게 부른다 */
+const bvUp=q=>Math.max(1,1.1+rvS().g[q[0]]*.05-rvS().f[q[0]]*.012),bizAsk=z=>{const q=bvOwn(z.id);return q?bizRound(bizPrice(z)*bvUp(q)):bizPrice(z);},homeAsk=h=>{const q=bvHome(h.id);return q?bizRound(homePrice(h)*bvUp(q)):homePrice(h);};
+function bvPaid(kind,id,v){ /* 내가 AI봇의 것을 샀다: 돈은 그 사람에게 간다 */
+ const S=rvS(),q=S[kind][id];if(!q)return"";delete S[kind][id];S.w[q[0]]=Math.min(5e10,S.w[q[0]]+v);return whoN(q[0]);}
+function bvTake(kind,id,v,not){ /* 매물이 나왔다: 돈이 넉넉한 AI봇이 산다 */
+ const S=rvS(),L=shuffleArr([0,1,2,3,4,5]).filter(i=>i!==not&&rvUp(i)&&S.w[i]>v*1.8&&(kind==="b"?bvBiz(i).length<BV_MAX:bvHomes(i).length<3));if(!L.length||Math.random()>.7)return-1;
+ const i=L[0];S.w[i]-=v;S[kind][id]=[i,v];return i;}
+let bvNews=0;
+const bvTell=(i,t,big)=>{rvS().n[i]=t.slice(0,40);if(big&&timeNow>bvNews){bvNews=timeNow+300;news("소문: "+whoN(i)+" 쪽이 "+t+"고 합니다.");}};
+const bvNm=n=>String(n).replace(/^[^\w가-힣]+\s*/,"");
+function bvSeed(){ /* 처음부터 가지고 있던 건물: 저마다 자기 동네에서 재산의 3분의 1쯤 */
+ const S=rvS();S.sd=1;for(let i=0;i<6;i++){const p=whoAt(i);if(!p)continue;let left=Math.min(S.w[i],RV_W[i])*.35,n=0;
+  for(const z of shuffleArr(bizList().filter(z=>!z.gold&&!biz.own[z.id]&&!S.b[z.id]&&z.k!=="stall").sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,30))){const v=bizPrice(z);if(v>left||n>=4)continue;left-=v;S.w[i]-=v;S.b[z.id]=[i,v];n++;}}}
+function bvSell(i,z,why){const S=rvS(),v=Math.round(bizPrice(z)*.97);delete S.b[z.id];S.w[i]=Math.min(5e10,S.w[i]+v);const j=bvTake("b",z.id,bizPrice(z),i);bvTell(i,josa(bvNm(z.n),"을","를")+" "+(j>=0?whoN(j)+"에게 ":"")+"팔았다",v>=1e9);return why||"sell";}
+function bvStock(i,sum){ /* 버릇대로 고른 주식을 산다 */
+ const S=rvS(),st=BV_ST[i],own=S.s[i];if(!stocks||Object.keys(own).length>=5)return"";
+ const L=STOCK_DEFS.map((d,j)=>({j,u:(st.mo?st.mo*clamp(chgPct(j),-12,12):6-d.vol*200)+(d.div||0)*.6+rand(0,7)})).filter(o=>!own[STOCK_DEFS[o.j].code]&&stocks.p[o.j]>0&&Math.abs(chgPct(o.j))<25).sort((a,b)=>b.u-a.u),o=L[0];if(!o)return"";
+ const p=stocks.p[o.j],n=Math.floor(sum/(p*(1+FEE_RATE)));if(n<1)return"";S.w[i]-=Math.ceil(n*p*(1+FEE_RATE));own[STOCK_DEFS[o.j].code]=[n,p];bvTell(i,STOCK_DEFS[o.j].name+" 주식을 샀다",sum>=1e9);return"stock";}
+function bvStkSell(i,all){const S=rvS(),own=S.s[i],st=BV_ST[i];if(!stocks)return"";let r="";for(const k of Object.keys(own)){const j=bvCode(k);if(j<0){delete own[k];continue;}const[n,a]=own[k],p=stocks.p[j],g=p/a-1;if(!all&&g<st.tp&&g>-st.sl)continue;
+  S.w[i]=Math.min(5e10,S.w[i]+Math.floor(n*p*(1-FEE_RATE-TAX_RATE)));delete own[k];bvTell(i,STOCK_DEFS[j].name+" 주식을 팔았다",n*p>=1e9&&Math.abs(g)>.1);r="stkSell";if(all)break;}return r;}
+function bvLife(i){ /* 한 번에 한 가지씩 살림을 한다 */
+ const S=rvS(),st=BV_ST[i];if(!rvUp(i))return"";const tot=bvWorth(i),w=S.w[i],B=bvBiz(i),day=nowClock().getDay(),keep=tot*(day===5||day===6?.55:.3);
+ const cut=bvStkSell(i,false);if(cut)return cut;
+ if(w<tot*.12||w<2e8){ /* 돈이 마르면 주식, 차, 건물 차례로 판다 */
+  if(bvStkSell(i,true))return"stkSell";if(S.c[i].length){const n=S.c[i].pop();S.w[i]+=Math.round(bvCar(n).won*.8);bvTell(i,josa(n,"을","를")+" 팔았다");return"carSell";}
+  const z=B.sort((a,b)=>bizPrice(b)/S.b[b.id][1]-bizPrice(a)/S.b[a.id][1])[0];return z?bvSell(i,z):"";}
+ const hot=B.find(z=>bizPrice(z)>S.b[z.id][1]*1.35);if(hot&&Math.random()<.35)return bvSell(i,hot);
+ const H=bvHomes(i),hh=H.find(h=>homePrice(h)>S.m[h.id][1]*1.4);if(hh&&Math.random()<.3){const v=Math.round(homePrice(hh)*.97);delete S.m[hh.id];S.w[i]+=v;bvTell(i,josa(hh.name,"을","를")+" 팔았다",v>=1e9);return"homeSell";}
+ const free=w-keep;if(free<5e7)return"";const U=[["stock",st.s],["biz",B.length<BV_MAX?st.b:0],["home",H.length<3?st.m*.35:0],["car",S.c[i].length<3?st.c*.35:0],["crew",i>2&&S.h[i]<5?.4:0],["",.8]];
+ let q=Math.random()*U.reduce((a,u)=>a+u[1],0),k="";for(const u of U)if((q-=u[1])<=0){k=u[0];break;}
+ if(k==="stock")return bvStock(i,Math.min(free*.6,tot*rand(.03,.1)));
+ if(k==="biz"){const L=[];for(let t=0;t<26;t++){const z=pick(bizList());if(z.gold||biz.own[z.id]||S.b[z.id]||z.k==="stall"||L.includes(z))continue;const v=bizPrice(z);if(v>free*.8||v<tot*.008)continue;L.push(z);}
+  const z=L.map(z=>[z,BIZ_KIND[z.k][2]*30-bizMood(z)*(st.mo<0?1.6:1)+Math.min(.6,bizPrice(z)/tot*4)+rand(0,.3)]).sort((a,b)=>b[1]-a[1])[0];if(!z)return"";const v=bizPrice(z[0]);S.w[i]-=v;S.b[z[0].id]=[i,v];bvTell(i,josa(bvNm(z[0].n),"을","를")+" 샀다",v>=1e9);return"biz";}
+ if(k==="home"){const h=pick(PROPERTIES);if(h.vl||h.golden||h.id==="home1"||h.id==="home14"||ownedHomes.has(h.id)||S.m[h.id]||homePrice(h)>free*.7)return"";const v=homePrice(h);S.w[i]-=v;S.m[h.id]=[i,v];bvTell(i,josa(h.name,"을","를")+" 샀다",v>=1e9);return"home";}
+ if(k==="car"){const m=pick(SUPER_MODELS);if(!bvCar(m.name)||S.c[i].includes(m.name)||m.won>free*.25||m.won<8e7)return"";S.w[i]-=m.won;S.c[i].push(m.name);bvTell(i,josa(m.name,"을","를")+" 샀다",m.won>=1e9);return"car";}
+ if(k==="crew"){S.w[i]-=6e7;S.h[i]++;bvTell(i,"용병을 새로 고용했다");return"crew";}
+ return"";}
+function bvRent(){const S=rvS();for(const k in S.b){if(biz.own[k]||!bizGet(k)){delete S.b[k];continue;}const i=S.b[k][0],z=bizGet(k);S.w[i]=Math.min(5e10,S.w[i]+z.v*BIZ_KIND[z.k][2]*.08);}for(const k in S.m)if(ownedHomes.has(k)||!PROPERTIES.some(h=>h.id===k))delete S.m[k];} /* 1분마다 건물에서 들어오는 돈 */
+const homeTag=h=>bvHome(h.id)?"🏠 "+whoN(bvHome(h.id)[0])+"의 집":"🏠 매물 "+wonKo(homePrice(h)),bizNo=z=>{const q=bvOwn(z.id);return!!q&&rvS().g[q[0]]>=4;};
+/* ===== 가게 정보: 주인 · 지금 시세 · 뭐 하는 곳인지 ===== */
+const BO_F="강고권남문민배백서손송신안양오우유윤임장전정조주차최한허홍황",BO_G=["미숙","정호","영란","태식","순자","경수","혜경","상철","은주","병철","명희","동욱","선영","기훈","옥순","재석","지혜","용만","수정","종철","현숙","성민","복남","윤정","광수","미란","덕배","소영","창식","보라"];
+const boName=id=>{const h=bizHash(id+"주인");return BO_F[h%BO_F.length]+BO_G[(h>>>6)%BO_G.length];};
+function shopBoss(z,b){ /* [주인, 어떤 사람인지] */
+ const n=b?b.name:z.n;if(z){if(biz.own[z.id])return["나 ("+escHtml(displayName())+")","내 사업",1];const q=bvOwn(z.id);if(q)return[whoN(q[0]),"AI봇",2];if(z.gold)return ownedHomes.has("home8")?["나","",1]:["골든캐슬 주인",""];}
+ if(!z)return isGangHQ(b)?[whoN(0),"한강파"]:/대저택$|^암시장$/.test(n)?["알려지지 않았다",""]:/경찰|소방|군부대|정부|우체국|박물관|교도소|법조|덕수궁|서울역/.test(n)?["나라","공공 건물"]:/성당/.test(n)?["성당",""]:["서울시","공공 건물"];
+ if(z.k==="bank")return["한강금융","회사"];if(z.k==="hospital")return["서울의료재단","재단"];if(z.k==="zoo")return["서울시","맡아 운영할 사람을 찾는다"];if(/백화점/.test(n))return["백화점 본사","회사"];if(b&&b.lux||z.k==="shop"&&/명품|^🏎/.test(n))return[bvNm(n).split(" ")[0]+" 본사","회사"];
+ return[boName(z.id),z.k==="tower"?"건물주":"개인 사장"];}
+const SI_T=[[/대저택$/,"사유지다. 아무나 들어갈 수 없다."],[/^암시장$/,"늘 문이 닫혀 있다."],[/카센터/,"부서진 차를 고치고 색칠과 튜닝을 한다."],[/🏎/,"새 차를 전시하고 판다. 마음에 들면 바로 살 수 있다."],[/에르메스|샤넬|디올|프라다|구찌|루이비통|나이키|발렌시아가|명품/,"비싼 옷과 가방, 시계를 파는 브랜드 매장이다."],[/백화점/,"여러 매장이 모인 큰 백화점이다."],[/옷가게|패션|의류|아동복|청담 패션/,"옷과 신발을 고르고 바로 갈아입을 수 있다."],[/운동화|신발/,"신발을 판다."],[/액세서리|귀금속|안경/,"몸에 걸치는 장신구를 판다."],[/약국/,"약과 치료제를 판다. 다쳤을 때 들르자."],[/서점|교보/,"책을 파는 곳이다."],[/꽃/,"꽃을 판다."],[/한복/,"한복을 판다."],[/수산/,"싱싱한 생선과 해산물을 판다."],[/시장/,"여러 가게가 모인 시장이다."],[/카페|커피|찻집/,"커피와 차, 디저트를 판다. 먹으면 체력이 찬다."],[/디저트|떡/,"달콤한 간식을 판다. 먹으면 체력이 찬다."],[/호프|포장마차/,"안주와 술을 파는 곳이다."],[/편의점/,"도시락과 음료, 생활용품을 판다."],[/극장/,"연극과 영화를 보는 곳이다."],[/호텔/,"손님이 묵어 가는 호텔이다."],[/학원/,"학원이 모인 건물이다."],[/정미소/,"쌀을 찧는 곳이다."],[/비닐하우스|농가/,"채소를 기르는 곳이다."],[/농산물/,"농부가 기른 것을 바로 판다."],[/농기구/,"농기구를 고친다."],[/한강물산/,"겉으로는 무역 회사다. 한강파 사람들이 드나든다."],[/경찰/,"경찰이 일하는 곳이다. 유치장이 있다."],[/소방/,"소방차가 불이 나면 바로 나간다."],[/교도소/,"죄를 지은 사람이 갇히는 곳이다."],[/군부대/,"군인이 지키는 곳이다."],[/덕수궁/,"옛 임금이 살던 궁궐이다."],[/서울역/,"기차가 오가는 역이다."],[/정부/,"나라의 공무원들이 일하는 곳이다."],[/체육관|운동장/,"경기와 운동을 하는 곳이다."],[/법조/,"법원과 변호사 사무실이 모인 곳이다."],[/남산서울타워/,"서울이 한눈에 보이는 탑이다."],[/프레스/,"기자들이 일하는 곳이다."],[/마을회관/,"동네 사람들이 모이는 곳이다."],[/시청/,"서울시장이 일하는 곳이다."],[/세종문화회관/,"공연을 하는 큰 극장이다."],[/박물관|미술관|플라자/,"전시를 보는 곳이다."],[/우체국/,"편지와 소포를 보내는 곳이다."],[/성당/,"오래된 성당이다."],[/경마/,"말이 달리는 경주를 보고 돈을 건다."]];
+const SI_K={stall:"길에서 먹을거리를 파는 노점이다.",food:"음식을 파는 곳이다. 먹으면 체력이 찬다.",shop:"물건을 파는 가게다.",tower:"회사들이 세 들어 있는 건물이다. 주인은 임대료를 받는다.",bank:"돈을 맡기고 찾는 은행이다.",hospital:"다친 몸을 치료하는 병원이다.",zoo:"동물을 구경하는 곳이다.",cine:"영화를 보는 곳이다.",conv:"도시락과 음료, 생활용품을 판다.",car:"차를 파는 곳이다."};
+const siAt=o=>o.b?bizGet(bizKey(o.b.x,o.b.y))||null:bizGet("st|"+o.f.x+"|"+o.f.y)||null;
+function siAbout(o,z){const n=o.b?o.b.name:o.f.name,t=SI_T.find(q=>q[0].test(n)),s=t&&!(z&&z.k==="stall")?t[1]:z&&SI_K[z.k]||"서울에 있는 건물이다.";return s+(o.b&&o.b.food&&o.b.price&&z&&/food|conv/.test(z.k)?"<br>대표 메뉴 "+rlPay(o.b.price).toLocaleString()+"원":o.f&&o.f.price?"<br>"+rlPay(o.f.price).toLocaleString()+"원":"");}
+function siNear(){ /* 지금 앞에 선 가게나 건물 */
+ const q=window._inter;return!q||inInterior||inStation||player.inCar||player.dead||player.jailed||player.prison?null:q.si||null;}
+function openShopInfo(o){
+ const z=siAt(o),b=o.b,n=b?b.name:o.f.name,W=shopBoss(z,b),kd=b?buildingKind(b):"",hh=b?shopHours(kd,n):{label:"8~23시"},op=b?shopOpen(kd,n):gameHour()>=8&&gameHour()<23,hid=/대저택$|^암시장$/.test(n),mood=z?bizMood(z):1,d=Math.round((mood-1)*100),i=z&&!z.gold?turfAt(z.x,z.y):-1,mine=z&&biz.own[z.id],ask=z?bizAsk(z):0,q=z&&bvOwn(z.id);
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div style="font-size:13px;color:#e2bd78">ℹ️ 가게 정보</div><h2>'+escHtml(mine&&mine.nm||n)+'</h2><div class="sk" style="font-size:15px;line-height:1.55;color:#f3e6c8">'+siAbout(o,z)+'</div><div class="sk">'+
+  bizRow("주인",W[0]+(W[1]?' <small style="opacity:.75">· '+W[1]+"</small>":""),W[2]===1?"#4ade80":W[2]===2?"#ff9f8a":"#ffd98a")+(z?bizRow("종류",BIZ_KIND[z.k][1]):"")+
+  (z?bizRow("지금 시세",wonKo(bizPrice(z))+' <small style="color:'+(d>0?"#ff8fa3":d<0?"#7dd3fc":"#cbbf9f")+'">'+(d>0?"▲ +":d<0?"▼ ":"")+d+"%</small>","#ffd60a"):hid?"":bizRow("지금 시세","팔지 않는 건물"))+
+  (q&&ask!==bizPrice(z)?bizRow("주인이 부르는 값",wonKo(ask)):"")+(hid?"":bizRow("영업 시간",hh.label+(op?" · 영업 중":" · 닫음"),op?"#4ade80":"#ff8fa3"))+
+  (z?bizRow("10분에 버는 돈","약 "+wonKo(bizRound(z.v*BIZ_KIND[z.k][2]))):"")+(i>=0?bizRow("구역 주인",tfTxt(hgOf().o[i])):"")+'</div>'+(z&&!z.gold?mkChart(z.x,z.y):"")+
+  (b?'<button class="dBtn gold" id="siIn">🚪 들어가기</button>':"")+(z?'<button class="dBtn'+(mine?" gold":"")+'" id="siBuy">'+(mine?"👑 운영하기 · 팔기":bizNo(z)?"🤝 주인이 나에게 팔지 않는다":"🤝 사기 "+wonKo(ask))+'</button>':"")+'<button class="dBtn" id="siRich">🏙 서울 부자 순위</button>');
+ $("uiClose").onclick=closePanel;const a=$("siIn");if(a)a.onclick=()=>{closePanel();enterBuilding(b);};if($("siBuy"))$("siBuy").onclick=()=>openBizOne(z);$("siRich").onclick=()=>openRich();}
+/* 가게 앞에 서면 들어가기와 함께 뜨는 단추 */
+let _siS="";function siBtn(){const o=siNear(),b=$("btnInfo"),on=o&&$("uiPanel").style.display!=="flex"&&mode==="play",p=$("prompt"),pc=!isTouch(),s=on?(pc?"p"+p.offsetTop+"|"+VW+"|"+VH:"t"+VW+"x"+VH):"";if(s===_siS)return;_siS=s;if(!on){b.style.display="none";return;}
+ b.textContent=pc?"ℹ️ 가게 정보 (N)":"ℹ️ 가게 정보";b.style.display="block";b.style.bottom=pc?Math.round(b.offsetParent.clientHeight-p.offsetTop+8)+"px":getComputedStyle(p).bottom;}
+/* 서울 부자 순위 */
+const bvW=v=>wonKo(Math.round(v/1e4)*1e4);
+const bvMe=()=>player.money+(bank.dep||0)+(stocks?stockValue():0)+bizMine().reduce((a,z)=>a+bizSell(z),0)+PROPERTIES.filter(h=>ownedHomes.has(h.id)).reduce((a,h)=>a+homeSell(h),0);
+function openRich(sel){
+ const S=rvS(),L=[0,1,2,3,4,5].map(i=>({i,n:whoN(i),v:bvWorth(i)})).concat([{i:99,n:"나",v:bvMe()}]).sort((a,b)=>b.v-a.v);
+ const more=i=>{const B=bvBiz(i),H=bvHomes(i),K=Object.keys(S.s[i]).filter(k=>bvCode(k)>=0),g=rlGone(),R=Object.keys(g).filter(k=>g[k].w===i);
+  return'<div class="sk" style="text-align:left">'+bizRow("현금",bvW(S.w[i]))+bizRow("건물과 가게",B.length?wonKo(B.reduce((a,z)=>a+bizPrice(z),0)):"없음")+B.map(z=>'<button class="dBtn" data-rz="'+escHtml(z.id)+'" style="margin:3px 0;padding:6px 9px;font-size:12.5px">'+BIZ_KIND[z.k][0]+" "+escHtml(bvNm(z.n))+" · "+wonKo(bizPrice(z))+'</button>').join("")+(H.length?bizRow("집",H.map(h=>h.name).join(", ")):"")+
+   (K.length?bizRow("주식",bvW(bvStk(i)))+K.map(k=>{const j=bvCode(k),r=(stocks.p[j]/S.s[i][k][1]-1)*100;return'<div style="display:flex;justify-content:space-between;opacity:.85"><small>'+STOCK_DEFS[j].name+" "+fmtQty(S.s[i][k][0])+'</small><small style="color:'+(r>=0?"#ff8fa3":"#7dd3fc")+'">'+(r>=0?"+":"")+r.toFixed(1)+"%</small></div>";}).join(""):bizRow("주식","없음"))+
+   (S.c[i].length?bizRow("차",S.c[i].join(", ")):"")+(R.length?bizRow("유물",R.map(k=>RELICS[k].n).join(", ")):"")+(i<3?bizRow("팀원",hgOf().n[RVF[i]]+"명"):S.h[i]?bizRow("용병",S.h[i]+"명"):"")+(S.n[i]?bizRow("요즘",S.n[i]):"")+'</div>';};
+ const t=$("uiCard").scrollTop,was=!!$("richBox");openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🏙 서울 부자 순위</h2><div class="sk" id="richBox">누르면 무엇을 가졌는지 볼 수 있다</div>'+L.map((o,r)=>'<button class="dBtn'+(o.i===99?" gold":"")+'" data-rc="'+o.i+'" style="display:flex;justify-content:space-between;gap:8px"><span>'+(r+1)+"위 · "+o.n+'</span><b>'+bvW(o.v)+'</b></button>'+(o.i===sel?more(o.i):"")).join("")+'<button class="dBtn" id="richBk">🏢 내 사업</button>');
+ if(was)$("uiCard").scrollTop=t;$("uiClose").onclick=closePanel;$("richBk").onclick=()=>openBiz("mine");$("uiCard").querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.rc;if(i===99)openBiz("mine");else openRich(i===sel?undefined:i);});
+ $("uiCard").querySelectorAll("[data-rz]").forEach(b=>b.onclick=()=>openBizOne(bizGet(b.dataset.rz)));}
+/* ===== 휴대전화와 AI봇의 마음 =====
+   story.rv.f [나와의 친분 -5~10] · ph [{o 번호를 받았는지, q 거절한 때, u 안 읽은 수, l 돈을 준 날, bl 나를 무시하는 때까지, m [[0 나 / 1 상대, 말, 시각]]}] · g 는 원한.
+   글을 읽고 무슨 이야기인지 고른 뒤 지금 형편(재산 · 하는 일 · 원한 · 친분 · 날씨)에 맞춰 답한다 */
+const phNew=()=>[0,1,2,3,4,5].map(()=>({o:0,q:0,u:0,l:"",bl:0,m:[]}));
+function phLoad(d){const L=phNew();if(Array.isArray(d))L.forEach((p,i)=>{const q=d[i];if(!q||typeof q!=="object")return;p.o=q.o?1:0;p.q=+q.q||0;p.u=clamp(q.u|0,0,99);p.l=String(q.l||"").slice(0,10);p.bl=+q.bl||0;p.m=Array.isArray(q.m)?q.m.filter(a=>Array.isArray(a)&&typeof a[1]==="string").slice(-40).map(a=>[a[0]?1:0,a[1].slice(0,300),+a[2]||0]):[];});return L;}
+const rvLike=(i,v)=>{const S=rvS();if(i>=0&&i<6)S.f[i]=clamp(S.f[i]+v,-5,10);};
+let phP=[],phLast=[],phT=240,phLive=null,phBad=[0,0,0,0,0,0],bvTm=3;
+/* 먼저 덤빌지는 그때그때 스스로 정한다: 성격 · 원한 · 친분 · 힘 차이 */
+function rvWill(e){const i=rvIx(e),S=rvS();if(timeNow-(e._playerHitT===undefined?-999:e._playerHitT)<90)return true;if(e._hs&&timeNow<e._hs.t&&timeNow>e._hs.t-400)return e._hs.v;
+ let p=({전투:.42,영역:.22,탐욕:.1}[e.person]||.15)+S.g[i]*.12-S.f[i]*.09;if(e.rivalLv<player.level-4)p*=.35;if(S.f[i]>=4)p=0;const v=player.level>=5&&Math.random()<p;e._hs={v,t:timeNow+rand(100,240)};
+ if(!v&&dist(e,player)<330&&!(e._hiT>timeNow)){e._hiT=timeNow+60;floater(e.x,e.y-106,pick(S.f[i]>=4?["왔어?","오랜만이다"]:S.g[i]>=2?["오늘은 봐준다","눈에 띄지 마라"]:["지나가라","볼일 있으면 말로 해","싸울 기분 아니야"]),"#e9d5ff");}return v;}
+function bvTemper(){ /* 보스와 시장은 원한이 깊을 때만, 그것도 가끔 먼저 덤빈다 */
+ if(player.level<5||player.dead||player.jailed||inInterior||inStation||stealthT>0||stBusy()||$("uiPanel").style.display==="flex")return;const S=rvS();
+ for(const i of[0,1,2]){if(S.g[i]<3||S.f[i]>=2||i===0&&story.e2==="gang")continue;const e=i===2?rvE(2):bvBody(i);if(!e||e._st||e._foe||e.aggro||isThrall(e)||e.charmedT>0||dist(e,player)>300||homeTruce(e)||Math.random()>.05+S.g[i]*.015)continue;if(i===2){e._playerHitT=timeNow;e.goal="fight";floater(e.x,e.y-110,"더는 못 참겠군","#ffd60a");}else(i?icRage:gangRage)(e,player);return;}}
+const bvBody=i=>i<2?enemies.find(e=>e.npcId===AUC_WHO[i][0]&&!e.dead):rvE(i);
+const bvCalm=e=>!e.dead&&!e.aggro&&!e._foe&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&!["fight","duel"].includes(e.goal)&&!(timeNow-(e._playerHitT===undefined?-999:e._playerHitT)<90);
+function bvAct(){for(const i of[3,4,5]){const e=rvE(i);if(e&&bvCalm(e)&&dist(e,player)<84)return{label:"E 💬 "+showName(e)+"에게 말 걸기",x:e.x,y:e.y,by:e.y-140,fn:()=>bvTalk(i,e)};}return null;}
+const bvIx=e=>e.mayor?2:["hg-boss","ic-boss"].indexOf(e.npcId);
+const phNo=i=>"010-****-"+String(1000+bizHash("ph"+i+AUC_WHO[i][0])%9000);
+/* ===== 말 =====
+   여섯 사람의 말투: 한강철 · 장천 · 한태석 · 강유나 · 박건우 · 최하린. |로 나눈 것 가운데 하나를 쓴다 */
+const BT={
+hi:["그래, 무슨 일인가.|잘 지냈나.|한강 바람이 차군. 말해 보게.","왜, 돈 빌리러 왔니.|말해라, 듣고 있다.|또 너니.","오, 자네군. 용건이 있나?|시민의 이야기는 언제나 듣네.|바쁘지만 잠깐은 괜찮네.","응, 돈 되는 얘기야?|왜? 짧게 해.|안녕. 오늘은 바빠.","어, 왜.|명동 일이면 나한테 말해.|그래, 뭔데.","어, 안녕!|왔네. 심심했는데.|왜? 붙자고?"],
+hiF:["자네 왔나. 밥은 먹었나.|반갑네. 별일 없지?","오, 왔니. 앉아라.|너 전화는 받는다.","자네라면 언제든 환영하네.|마침 자네 생각을 하던 참이네.","어, 너구나. 잘 지냈어?|네 연락은 받아야지.","왔냐. 밥 먹었어?|오, 너냐. 잘 왔다.","왔다! 뭐 하고 놀까.|네가 제일 반갑다."],
+hiM:["…자네와 할 말은 없네.|그날 일, 잊지 않았네.","간도 크다. 나한테 말을 거니.|네 빚은 아직 남았다.","자네가 무슨 낯으로 연락하나.|용건만 말하게.","너 때문에 손해 본 거 다 적어 놨어.|뭐야, 사과하려고?","네가 감히 나한테 말을 걸어?|할 말 있으면 빨리 해.","너 저번에 재밌었어. 다시 붙어.|뭐, 이번엔 안 져."],
+how:["나야 늘 같지. 요즘은 {do}이네.|그럭저럭이네. {do}이라 한가하진 않아.","살 만하다. 지금 {do}이다.|바쁘다. {do}이라서.","시장 일이 다 그렇지. 요즘은 {do}이네.|도시가 조용하면 나도 편하네. {do}일세.","돈이 잘 돌면 기분도 좋지. 지금 {do}이야.|괜찮아. {do}이라 바쁘긴 해.","바빠. 지금 {do}이야.|구역 챙기느라 정신없다. {do}이거든.","심심해 죽겠어. {do}인데 재미없어.|좋아! {do}이야."],
+do_:["지금 {do}이네.{n}","{do}이다. 왜, 도와줄 거니.{n}","{do}이네. 시민은 몰라도 되는 일이지만.{n}","{do}. 시간은 돈이야.{n}","{do}이야. 방해하지 마.{n}","{do}! 너는 뭐 해?{n}"],
+where:["{at}에 있네. 할 말이 있으면 오게.","{at}이다. 올 거면 혼자 와라.","{at}에 있네. 늘 그 자리지.","지금 {at} 근처. 왜, 오게?","{at}. 내 동네니까 조심해서 와.","{at}! 붙으러 올 거야?"],
+name:["한강철이네. 한강파를 맡고 있지.","장천이다. 다른 사람이랑 헷갈리지 마라.","한태석일세. 서울시장이지.","강유나. 청담에서는 다 알아.","박건우. 명동은 내가 본다.","최하린! 동대문이야."],
+me:["자네는 {me} 아닌가. 이름은 기억하는 편이네.","{me}. 이름은 외워 뒀다.","{me}, 맞지? 서류에서 본 것 같네.","{me}. 돈 될 사람 이름은 안 까먹어.","{me}잖아. 내 구역 드나드는 놈은 다 알아.","{me}! 싸움 잘하는 애 이름은 다 외워."],
+rich:["남의 지갑은 왜 묻나. {w}쯤 되네.|먹고살 만하네. 식구들이 많아서 나가는 돈도 많지.","{w}. 뺏어 갈 생각이면 관둬라.|바다에서 버는 돈은 세지 않는다.","공직자 재산은 공개돼 있네. {w} 정도지.|시장 월급이야 뻔하지 않나.","{w}. 아직 모자라.|통장 볼 때가 제일 좋아. {w}쯤.","{w} 정도. 명동이 돈이 되거든.|왜, 빌려 달라고?","몰라, {w}쯤? 돈은 싸우다 보면 들어와.|{w}. 근데 돈보다 싸움이지."],
+stk:["나는 {s}{를} 가지고 있네. 오래 들고 가는 편이지. 자네 돈이니 자네가 정하게.","{s} 봐라. 나는 샀다. 잃어도 나 찾아오지 마라.","{s}{가} 괜찮아 보이더군. 내가 말했다고는 하지 말게.","{s}. 난 이미 들어가 있어. 늦게 타면 손해야.","나는 {s} 샀어. 떨어지면 더 살 거야.","{s} 샀는데 잘 모르겠어. 그냥 이름이 멋있잖아."],
+stk0:["지금은 주식을 다 정리했네. 이럴 땐 쉬는 것도 방법이지.","지금은 안 들고 있다. 현금이 제일이다.","요즘은 지켜보는 중이네.","지금은 현금 들고 기다리는 중. 떨어지면 들어갈 거야.","다 팔았어. 건물이 낫더라.","지금 없어. 그래프 보면 졸려."],
+bld:["{b}{를} 가지고 있네. 욕심나는 곳이라도 있나?","{b}, 다 내 거다. 살 돈은 있니.","{b}{를} 갖고 있네만, 싸게 넘길 생각은 없네.","{b}. 값만 맞으면 팔아. 어디?","{b}. 내 구역에서 장사하려면 나를 거쳐야지. 사고 싶은 데 있어?","{b}{가} 내 거야. 관리하기 귀찮아. 살래?"],
+bld0:["지금은 가진 건물이 없네.","건물은 다 팔았다.","개인 건물은 정리했네.","지금은 없어. 싸게 나온 거 찾는 중이야.","지금은 없어. 곧 살 거야.","없어. 건물은 귀찮아."],
+ask:["{x} 말인가. {v}이면 넘기겠네.","{x}? {v} 가져와라.","{x}{라} 했나. {v}은 받아야겠네.","{x}. {v}. 그 밑으로는 안 돼.","{x}? {v} 주면 넘길게.","{x} 살 거야? {v}만 줘."],
+nosell:["그건 팔 생각이 없네.","안 판다.","지금은 넘길 뜻이 없네.","지금 팔면 손해야. 안 팔아.","안 팔아. 내 거야.","싫어. 그건 마음에 들어."],
+hagY:["허, 좋네. {v}. 이게 마지막이네.","질기다. {v}. 더는 없다.","자네 흥정을 잘하는군. {v}으로 하지.","…{v}. 이번만이야.","알았어, {v}. 됐지?","그래, {v}! 귀찮으니까."],
+hagN:["더는 못 깎네.","깎아 달라는 놈이 제일 싫다.","그 값이 맞는 값일세.","안 깎아. 싫으면 말고.","한 푼도 못 빼.","안 돼. 그 값이야."],
+deal:["좋네. 서류는 보내 두지. 이제 자네 것이네.","돈 받았다. 이제 네 거다.","거래가 끝났군. 잘 쓰게.","입금 확인했어. 거래 끝.","받았어. 잘 관리해.","됐다! 이제 네 거야."],
+poor:["돈이 모자라 보이는군. 채워서 다시 오게.","돈도 없이 말을 꺼냈니.","준비가 되면 다시 이야기하세.","잔고부터 채우고 와.","돈이 모자라잖아.","어, 돈 없네? 모아서 와."],
+buyY:["{x} 말인가. {v}이면 내가 사겠네.","{x}? {v} 준다. 팔아라.","{x}{라}. {v}이면 어떤가.","{x}, {v}. 바로 보낼 수 있어.","{x}? {v}이면 살게.","{x}! {v} 줄게."],
+buyN:["지금은 살 생각이 없네.","관심 없다.","지금은 여유가 없네.","그 값엔 안 사.","지금은 됐어.","필요 없어."],
+rel:["{r}{를} 가지고 있네. 귀한 물건이지. {v}이면 생각해 보겠네.","{r}? {v} 내놔라. 그럼 준다.","{r} 말인가. {v}은 돼야 하네.","{r}. {v}. 깎지 마.","{r}{를} 갖고 싶어? {v}.","{r}! 예쁘지. {v} 주면 줄게."],
+rel0:["유물은 지금 없네. 자네가 가졌다면 구경이나 시켜 주게.","없다. 있으면 네가 가져와라.","지금은 없네. 좋은 물건이 있으면 알려 주게.","지금은 없어. 있으면 나한테 팔아.","없어. 어디 있는지 알면 말해.","없어! 넌 있어?"],
+auc:["경매는 토요일 밤이네. 갈지 말지는 그날 정하지.","토요일 밤에 보자. 나보다 많이 부를 자신 있니.","조용히 하게. 토요일 밤에 알게 될 걸세.","토요일. 돈 모으는 중이야. 내 거 뺏지 마.","토요일에 갈 거야. 마음에 드는 게 나오면.","토요일 밤! 부르는 맛이 있지."],
+aucX:["무슨 경매 말인가.","처음 듣는다.","글쎄, 모르는 이야기네.","무슨 소리야?","몰라, 그런 거.","경매? 그게 뭔데?"],
+turf:["지금 우리 구역은 {t}이네. 지키는 게 넓히는 것보다 어렵지.","구역은 {t}이다. 곧 더 늘어난다.","시에서 맡은 구역이 {t}이네. 원래 다 시의 것이지만.","나는 구역보다 건물이야. 땅싸움은 돈이 안 돼.","명동은 내 거야. 넘보지 마.","구역은 관심 없어. 센 놈이 있는 데가 내 구역이지."],
+pactY:["좋네. 자네와는 다투지 않겠네.","좋다. 네 등은 안 친다. 나도 치지 마라.","좋네, 당분간은 서로 돕는 걸로 하지.","좋아. 서로 돈 벌게 해 주는 사이로.","그래, 너는 내 동네 드나들어도 돼.","좋아! 대신 가끔 붙어 줘."],
+pactN:["아직 자네를 잘 모르네. 조금 더 두고 보지.","친구? 돈부터 보여 줘라.","정치에 친구는 없네. 서로 필요한 사이가 있을 뿐이지.","친구가 되면 나한테 뭐가 남는데?","아직은 아니야. 하는 거 봐서.","나 이기면 생각해 볼게."],
+peace0:["마음에 담아 둔 것 없네.","화낸 적 없다. 화나면 너도 알게 된다.","무슨 말인가. 우리 사이에 문제는 없네.","사과할 일 없어. 있으면 청구했지.","됐어, 별일 아니야.","뭐가? 난 재밌었는데."],
+peace:["말로 끝날 일은 아니네. {v}을 보내면 없던 일로 하지.","미안하면 돈으로 해라. {v}.","성의를 보이게. {v}이면 덮어 두겠네.","사과는 {v}어치만 받을게.","{v}. 그럼 잊어 줄게.","음… {v} 주면 봐줄게."],
+peaceF:["됐네. 자네니까 넘어가지.","너니까 한 번 봐준다.","자네라면 덮어 두겠네.","이번 한 번만 넘어갈게.","됐어. 다음엔 조심해.","괜찮아! 다 풀렸어."],
+peaceY:["받았네. 이 일은 끝났네.","받았다. 이제 빚 없다.","좋네. 서로 잊도록 하지.","확인했어. 장부에서 지웠어.","됐어. 없던 일로 하자.","오케이, 끝!"],
+sorryN:["지금은 듣고 싶지 않네.","늦었다.","때가 아니네.","싫어. 아직 화났어.","꺼져.","싫어, 다시 붙어."],
+giftQ:["{v}을 보내겠다고? 이유 없는 돈은 무겁네만.","{v}? 진짜 보내는 거니.","{v}이라. 후원금으로 처리하면 되겠나.","{v}? 진짜면 받을게.","{v}? 갑자기 왜? 준다면 받지.","{v}? 나 주는 거야?"],
+giftY:["고맙네. 잊지 않겠네.","받았다. 기억해 둔다.","고맙네. 자네 이름을 적어 두지.","고마워. 너 마음에 든다.","고맙다. 명동 오면 밥 살게.","와, 고마워!"],
+loanY:["{v} 보냈네. 갚을 생각 말고 밥이나 먹게.","{v} 보냈다. 이번만 이자 없다.","{v}을 보냈네. 조용히 쓰게.","{v} 보냈어. 이런 일 잘 없어.","{v} 보냈어. 아껴 써.","{v} 보냈어! 맛있는 거 먹어."],
+loanN:["돈을 빌려주면 사람을 잃는 법이네.","내 돈 빌리면 이자가 세다. 관둬라.","은행에 가 보게.","나한테서 돈을 빌려? 재밌네. 싫어.","나도 쓸 데 많아.","나도 돈 없어. 거짓말이야. 싫어."],
+loan2:["오늘은 이미 줬네.","하루에 한 번이다.","오늘은 그만하게.","오늘 줬잖아.","아까 줬잖아.","또? 내일 와."],
+fightY:["피할 생각은 없네. {at}{로} 오게.","좋다. {at}{로} 와라. 도망가지 말고.","시장에게 싸움을 거는 건가. {at}에 있네.","내 시간 비싼데. {at}{로} 와.","좋아. {at}{로} 와. 거기서 끝내자.","진짜? {at}{로} 와! 기다릴게."],
+fightNow:["","","","후회하지 마.","덤벼 봐.","좋아, 지금!"],
+fightN:["주먹은 마지막에 쓰는 걸세. 오늘은 아니네.","오늘은 기분이 아니다.","품위를 지키게.","싸워서 돈이 나와? 됐어.","지금은 바빠. 나중에.","오늘은 쉴래. 다음에 꼭."],
+meet:["{at}에 있네. 차나 한잔하세.","{at}{로} 와라. 혼자.","{at}{로} 오게. 잠깐은 볼 수 있네.","{at}. 늦으면 간다.","{at}에 있어. 와.","{at}{로} 와! 기다릴게."],
+hit:["우리는 그런 식으로 일하지 않네. 다른 데를 알아보게.","증거 있니. 없으면 조용히 해라.","시장에게 할 소리가 아니군.","내가 왜? 돈 안 되는 일은 안 해.","몰라. 네가 원한 산 데가 한둘이야?","아니야! 난 직접 가지, 사람 안 시켜."],
+hitY:["…자네가 먼저 선을 넘었네.","그래, 내가 시켰다. 어쩔 거니.","세상일은 돌고 도는 법이지.","손해 본 만큼 가져온 것뿐이야.","그러게 왜 내 구역을 건드려.","맞아. 화났었거든."],
+ins:["입이 거칠군. 나이 먹으면 후회하네.|그쯤 하게.","혀 조심해라. 바다는 깊다.|한 번만 더 해라.","말을 가려 하게.|기록해 두겠네.","욕도 돈 내고 해.|수준하고는.","너 방금 뭐라고 했냐.|명동 오지 마라.","뭐? 나와!|한 번만 더 해 봐."],
+block:["더 들을 것 없네.","끊는다.","대화는 여기까지네.","차단할게.","연락하지 마.","너랑 말 안 해."],
+love:["허, 늙은이한테 무슨 소리인가.","미쳤니.","나는 가정이 있는 사람이네.","나 비싸.","갑자기 뭐냐.","엥? 갑자기?"],
+nice:["빈말이라도 고맙군.","아부하지 마라. 나쁘진 않다.","시민의 응원이 힘이 되네.","알아. 그래도 고마워.","뭐, 내가 좀 하지.","헤헤, 그치?"],
+ty:["별말을.","됐다.","당연한 일이네.","말로만?","됐어.","응!"],
+bye:["들어가게.","끊는다.","살펴 가게.","응. 끊을게.","그래, 가라.","잘 가! 또 연락해."],
+wx:["{wx} 강가는 더하지.","{wx} 항구 쪽은 늘 이렇다.","{wx} 시설 점검을 시켜야겠군.","{wx} 이런 날은 손님이 줄어.","{wx} 거리에 사람이 없어.","{wx} 싸우기 딱 좋아."],
+eat:["국밥 한 그릇이면 족하네. 자네는 먹었나?","회 먹었다. 인천 게 제일이다.","도시락으로 때웠네.","청담에 괜찮은 데 있어. 네가 사.","명동 칼국수. 줄 서도 먹을 만해.","떡볶이! 동대문 게 맛있어."],
+job:["식구들을 먹이는 일이지. 구역을 지키고 가게를 돌보네.","돈 빌려주고 받는다. 그게 다다.","이 도시를 굴리는 일이네.","돈 버는 거. 건물이랑 주식.","명동 관리. 여긴 내가 없으면 엉망이야.","싸우는 거. 그게 일이야."],
+age:["마흔아홉이네. 비 오면 무릎이 먼저 알지.","마흔하나다.","쉰둘일세.","스물아홉. 그런 건 왜 물어.","서른넷.","스물일곱!"],
+car:["{c}{를} 타네. 조용해서 좋아.","{c}. 빌려 달라는 소리는 하지 마라.","{c}{를} 타고 다니네.","{c}. 예쁘지?","{c}. 명동에서 제일 눈에 띄지.","{c}! 엄청 빨라."],
+car0:["차는 식구들이 몰아 주네.","차는 많다. 내 이름으로 된 게 없을 뿐이다.","관용차를 쓰네.","지금 고르는 중이야.","요즘은 걸어 다녀. 구역이 좁아서.","차 없어. 뛰면 돼."],
+dem:["그런 이야기는 전화로 하는 게 아니네.","악마? 사람이 더 무섭다.","시민들이 들으면 곤란한 이야기군.","더 강한 악마가 필요해. 소문 들으면 알려 줘.","강한 놈 소문 있으면 나한테 먼저 말해.","내 악마는 늘 배고파해."],
+sleep:["나이가 들면 잠이 줄지. 자네는 쉬게.","밤에 일하는 사람이 자면 되겠니.","시장은 늦게 자네.","아직 할 일 있어. 먼저 자.","밤이 진짜 장사지.","안 졸려! 너는?"],
+lol:["허허.","웃기니.","즐거워 보이는군.","뭐가 웃겨.","웃지 마, 정든다.","ㅋㅋㅋ"],
+why:["이유야 살다 보면 생기는 법이지.","이유 없다.","깊은 뜻이 있네.","돈 되니까.","그냥 그런 거야.","그냥!"],
+yes:["좋네.","그래.","알겠네.","응.","그래.","응!"],
+no:["알겠네.","그럼 말아라.","그럼 다음에 하지.","그래, 그럼.","싫으면 말고.","아쉽네."],
+friend:["{o}? 가까이 지내는 편이네.","{o}? 지금은 손잡았다. 지금은.","{o}{과}는 협력하는 사이일세.","{o}? 지금은 같은 편.","{o}? 나쁘지 않아.","{o}? 괜찮은 애야."],
+other:["{o}? 만만한 사람은 아니지. 조심하게.","{o}? 곧 내 밑으로 들어온다.","{o}? 좋게 말해 줄 게 별로 없군.","{o}? 돈 쓰는 법을 몰라.","{o}? 내 구역만 안 건드리면 상관없어.","{o}? 붙어 보고 싶어."],
+top:["요즘 제일 큰 건 {o}이지.","{o}{가} 제일 크다. 그래서 먼저 칠 거다.","{o}{가} 신경 쓰이는군.","돈은 {o}{가} 제일 많아. 곧 바뀌어.","{o}. 근데 명동은 못 들어와.","{o}! 그래서 붙고 싶어."],
+unk:["무슨 뜻인지 조금 더 말해 보게.|흠, 그런가.|그 이야기는 다음에 하세.|나는 그쪽은 잘 모르네.","똑바로 말해라. 못 알아듣겠다.|그래서 뭐.|그런 건 모른다.|돈 얘기 아니면 짧게 해라.","좀 더 정확히 말해 주게.|그건 검토해 보겠네.|그런 일은 아래 사람에게 묻게.|흥미롭군. 계속해 보게.","무슨 말이야?|그래서 돈이 돼?|그건 몰라. 관심 없어.|음, 그래.","뭔 소리야.|그래서?|그건 모르겠고.|명동 얘기 아니면 나는 몰라.","응? 다시 말해 봐.|몰라, 그런 거.|그런가?|어려운 얘기네."],
+unkQ:["글쎄, 그건 나도 모르겠군.|자네 생각은 어떤가?","내가 그걸 어떻게 아니.|네가 알아봐라.","답하기 곤란한 질문이군.|확인해 봐야겠네.","몰라. 정보도 돈이야.|그건 네가 알아봐.","몰라.|그걸 왜 나한테 물어.","몰라! 너는 알아?|글쎄?"],
+numY:["적어 두게. 급한 일이 있으면 연락하게.","번호 준다. 돈 얘기할 때만 걸어라.","자네라면 괜찮겠지. 아무에게나 주는 번호가 아니네.","좋아. 대신 쓸데없는 얘기는 하지 마.","그래, 저장해. 명동 일 있으면 연락하고.","좋아! 심심하면 연락해."],
+numN:["아직 그럴 사이는 아닌 것 같네.|조금 더 지켜보고 정하겠네.","내 번호는 비싸다.|처음 보는 놈한테 안 준다.","공식 창구로 연락하게.|곤란하네. 다음에 다시 이야기하지.","싫어. 이득이 없잖아.|번호? 나중에.","내가 왜?|아직 너를 못 믿겠어.","싫은데? 다음에 물어봐.|음, 오늘은 싫어."],
+numM:["자네에게 줄 번호는 없네.","네 번호는 이미 안다. 밤길 조심해라.","무슨 낯으로 묻나.","네가 끼친 손해부터 갚아.","꺼져.","이기고 나서 물어봐."],
+numW:["방금 말하지 않았나. 다음에 묻게.","두 번 말하게 하지 마라.","조급하군. 다음에 하세.","아까 싫다고 했잖아.","또 물어? 다음에.","아까 물어봤잖아!"]};
+const phFill=(t,o)=>t.replace(/\{(\w+|[가-힣]+)\}/g,(m,k)=>{if(o[k]!==undefined)return o[k];return m;}).replace(/([^\s])\{(를|가|라|과|로)\}/g,(m,c,j)=>{const q=c.charCodeAt(0)-44032,b=q>=0&&q<11172&&q%28>0;return c+({를:b?"을":"를",가:b?"이":"가",라:b?"이라":"라",과:b?"과":"와",로:b&&q%28!==8?"으로":"로"})[j];});
+const phPlace=i=>{const e=i>2?rvE(i):null;return e?mkZone(e.x,e.y):(whoAt(i)||{n:"서울"}).n;};
+const RV_DOT={men:"사람을 모으는 중",train:"힘을 기르는 중",war:"다른 구역을 보는 중",pact:"손잡을 곳을 찾는 중",earn:"돈을 버는 중",save:"돈을 모으는 중",hold:"구역을 지키는 중"};
+const phShort=v=>v>=1e8?Math.round(v/1e8).toLocaleString()+"억 원":wonKo(v);
+function phSay(i,k,o){const S=rvS(),L=String(BT[k][i]||"").split("|"),L2=L.length>1?L.filter(t=>t!==phLast[i]):L,t=pick(L2);phLast[i]=t;
+ const own=bvStkBest(i),B=bvBiz(i),wx={rain:"비가 오는군.",snow:"눈이 오는군.",clear:"맑군.",cloud:"흐리군."}[weather]||"날이 이렇군.";
+ return phFill(t,{do:RV_DOT[S.d[i]]||"쉬는 중",at:phPlace(i),w:phShort(bvWorth(i)),me:displayName(),n:S.n[i]&&Math.random()<.6?" "+S.n[i].replace(/다$/,i===0||i===2?"네":i===1?"다":"어")+".":"",s:own||"",b:B.slice(0,3).map(z=>bvNm(z.n)).join(", "),t:i<3?tfN(RVF[i])+"곳":"",c:S.c[i][0]||"",wx,...o});}
+const bvStkBest=i=>{const q=rvS().s[i],k=Object.keys(q).filter(k=>bvCode(k)>=0).sort((a,b)=>q[b][0]*q[b][1]-q[a][0]*q[a][1])[0];return k?STOCK_DEFS[bvCode(k)].name:"";};
+function phWon(t){let v=0,m;const q=t.replace(/[,\s]/g,""),r=/(\d+(?:\.\d+)?)(조|억|천만|백만|십만|만|천)?/g,U={조:1e12,억:1e8,천만:1e7,백만:1e6,십만:1e5,만:1e4,천:1e3};while(m=r.exec(q))v+=parseFloat(m[1])*(U[m[2]]||1);return Math.floor(v);}
+const phNorm=t=>t.toLowerCase().replace(/[^가-힣a-z0-9ㄱ-ㅎㅏ-ㅣ]/g,"");
+const phZ=(L,t)=>L.map(z=>[z,phNorm(bvNm(z.n||z.name))]).filter(a=>a[1].length>1&&t.includes(a[1])).sort((a,b)=>b[1].length-a[1].length).map(a=>a[0])[0];
+const PH_ALIAS=[/한강철|한강파/,/장천|흑조파/,/한태석|시장님|서울시장/,/강유나|유나/,/박건우|건우/,/최하린|하린/];
+/* 내 말을 읽고 답을 정한다. {t 답, a 할 일} */
+function phReply(i,text){
+ const S=rvS(),raw=text.trim(),t=phNorm(raw),f=S.f[i],g=S.g[i],mad=g>=2.5&&f<4,fr=f>=4,P=phP[i]&&Date.now()<phP[i].x?phP[i]:null,say=(k,o,p)=>{phP[i]=p?{...p,x:Date.now()+9e5}:null;return phSay(i,k,o);},keep=(k,o)=>phSay(i,k,o),has=r=>r.test(t);
+ const yes=/^(응|어|ㅇㅇ|ㅇㅋ|웅|그래|좋아|좋다|좋지|콜|ok|오케이|네|넵|예|살게|살래|산다|사겠|할게|팔게|판다|팔래|보낼게|보낸다|낼게|줄게|알겠|알았|받아)/.test(t)&&t.length<14,no=/^(아니|아냐|싫|안해|안사|안팔|안보|됐어|됐다|노|ㄴㄴ|필요없|그만|다음에|나중에)/.test(t);
+ if(/씨발|시발|ㅅㅂ|ㅆㅂ|개새|새끼|병신|ㅂㅅ|지랄|ㅈㄹ|좆|닥쳐|꺼져|죽여|죽인|죽을래|멍청|바보|쓰레기같/.test(t)){phBad[i]++;rvMad(i,.25);rvLike(i,-.6);if(phBad[i]>=3){phBad[i]=0;S.ph[i].bl=Date.now()+6e5;return say("block");}return say("ins");}
+ if(P){
+  if(P.k==="go"&&yes){phP[i]=null;setTimeout(()=>phGo(i),400);return keep("yes");}
+  if(/깎|비싸|싸게|할인|조금만|네고/.test(t)&&(P.k==="biz"||P.k==="home"||P.k==="relic"||P.k==="peace")){if(!P.h&&Math.random()<.35+f*.06){P.h=1;const lo=P.k==="biz"&&bizGet(P.id)?bizPrice(bizGet(P.id)):P.k==="home"?homePrice(PROPERTIES.find(h=>h.id===P.id)):0,nv=Math.max(lo,aucWon(P.v*rand(.88,.95)));if(nv>=P.v)return keep("hagN");P.v=nv;return keep("hagY",{v:wonKo(P.v)});}P.h=1;return keep("hagN");}
+  if(yes&&P.k!=="go"){phP[i]=null;return phDeal(i,P);}
+  if(no){phP[i]=null;return keep("no");}
+ }
+ /* 사고팔기 */
+ const mine=phZ(bizMine().filter(z=>!z.gold),t),his=phZ(bvBiz(i),t),hh=phZ(bvHomes(i),t);
+ if(his||hh){const z=his||hh,x=bvNm(z.n||z.name);if(g>=4||!fr&&Math.random()<.12)return say("nosell");const v=his?bizAsk(z):homeAsk(z);return say("ask",{x,v:wonKo(v)},{k:his?"biz":"home",id:z.id,v});}
+ if(mine&&!/사고싶|얼마에샀/.test(t)){const v=aucWon(bizPrice(mine)*(rand(.92,.97)+Math.max(0,f)*.003));if(S.w[i]<v*1.4||mad||bvBiz(i).length>=BV_MAX)return say("buyN");return say("buyY",{x:bvNm(mine.n),v:wonKo(v)},{k:"sell",id:mine.id,v});}
+ const o=PH_ALIAS.findIndex((r,j)=>j!==i&&r.test(raw));
+ if(PH_ALIAS[i].test(raw)&&/누구|어때|어떻|생각|맞|이지|이야|인가/.test(raw))return say("name");
+ if(o>=0&&!/팔|경매/.test(t)){const al=i<3&&o<3&&rvAlly(RVF[i],RVF[o]);return say(al?"friend":"other",{o:/한강파|흑조파/.test(raw)&&o<2?["한강파","흑조파"][o]:whoN(o)});}
+ if(has(/유물|국보|보물|골동/)){const k=Object.keys(rlGone()).find(k=>rlGone()[k].w===i);if(!k)return say("rel0");if(mad)return say("nosell");const v=aucWon(rlGone()[k].v*rand(1.5,2.1)*(fr?.88:1));return say("rel",{r:RELICS[k].n,v:wonKo(v)},{k:"relic",id:k,v});}
+ if(has(/경매|암시장/))return say(vlDone()?"auc":"aucX");
+ if(has(/빌려|꿔줘|꿔주|돈좀|돈줘|용돈|도와줘돈/)){if(mad||f<3)return say("loanN");const d=aucDay();if(S.ph[i].l===d)return say("loan2");const v=Math.min(3e7,Math.max(1e6,Math.floor(S.w[i]*.001*(f/4)/1e6)*1e6));S.ph[i].l=d;S.w[i]-=v;player.money+=v;rvLike(i,-1);sCoin();updateHUD();return say("loanY",{v:wonKo(v)});}
+ {const v=phWon(raw);if(v>=1e5&&has(/줄게|줄께|보낼|보내줄|선물|송금|입금|드릴|드려|받아|후원|가져/)){if(player.money<v)return say("poor");return say("giftQ",{v:wonKo(v)},{k:"gift",v});}}
+ if(has(/미안|죄송|사과|잘못했|화해|용서|휴전|화풀|그만싸우|싸우지말/)){if(g<.8){if(g>0)S.g[i]=0;return say("peace0");}if(fr){S.g[i]=0;return say("peaceF");}if(g>4.5&&Math.random()<.4)return say("sorryN");const v=aucWon(clamp(player.money*.012*g,5e6,3e8));return say("peace",{v:wonKo(v)},{k:"peace",v});}
+ if(has(/네가시켰|니가시켰|너가시켰|시킨거|시켰지|불질렀|불냈|털었|훔쳤|쳐들어|범인이|네짓|니짓|왜공격|왜때/)){return say(S.l[i]>0&&(g>=2||Math.random()<.35)?"hitY":"hit");}
+ if(has(/붙자|싸우자|싸울래|덤벼|결투|한판|맞짱|때려줄|이길수있|싸움하자/)){const e=bvBody(i),will=Math.random()<({전투:.85,영역:.5,탐욕:.25}[e&&e.person]||.35)+g*.1-(fr?.2:0);if(!will||!e)return say("fightN");
+  if(i>2){e._hs={v:true,t:timeNow+300};if(phLive===i&&!homeTruce(e)){setTimeout(()=>{closePanel();e._playerHitT=timeNow;e.goal="fight";e.aggro=true;},1500);return say("fightNow");}}return say("fightY",{},{k:"go"});}
+ if(has(/만나|볼래|보자|갈게|놀자|놀러|찾아갈|데이트|한잔/)){if(phLive===i)return say(fr?"hiF":"hi");return mad?say("sorryN"):say("meet",{},{k:"go"});}
+ if(has(/어디|위치|어딨|어느동네/))return mad?say("sorryN"):say("where",{},phLive===i?null:{k:"go"});
+ if(has(/친구|동맹|손잡|같은편|한편|친하게|우리편|편먹/)){if(mad)return say("sorryN");if(f>=2.5&&Math.random()<.5+f*.07){rvLike(i,1.2);return say("pactY");}return say("pactN");}
+ if(has(/주식|종목|투자|코인|상한가|떡상/))return say(bvStkBest(i)&&!(mad&&Math.random()<.5)?"stk":"stk0");
+ if(has(/건물|부동산|가게|상가|빌딩|땅|집있|무슨집|매물/))return say(bvBiz(i).length?"bld":"bld0");
+ if(has(/차뭐|무슨차|차있|차종|타고다|슈퍼카|자동차|차좋|네차|니차/))return say(S.c[i].length?"car":"car0");
+ if(has(/구역|세력|전쟁|쟁탈|영역|조직/))return say("turf");
+ if(has(/누가제일|누가가장|제일세|제일강|제일부자|일등|1등|최고부자/)){const L=[0,1,2,3,4,5].filter(j=>j!==i).sort((a,b)=>bvWorth(b)-bvWorth(a));return say("top",{o:whoN(L[0])});}
+ if(has(/재산|얼마있|돈많|부자|통장|돈얼마|얼마벌|자산/))return say("rich");
+ if(has(/악마|계약자|마법진|루시퍼/))return say("dem");
+ if(has(/내이름|나누구|내가누구|나알아|나기억/))return say("me");
+ if(has(/이름|누구|정체/))return say("name");
+ if(has(/몇살|나이|연세/))return say("age");
+ if(has(/무슨일해|직업|일이뭐|뭐하는사람|뭐해먹고/))return say("job");
+ if(has(/날씨|비와|비오|눈와|눈오|춥|추워|덥|더워/))return say("wx");
+ if(has(/밥|먹었|먹을|배고|점심|저녁|아침|맛집|식사|술/)){rvLike(i,.05);return say("eat");}
+ if(has(/잘자|졸려|잠|자니|자냐|안자/))return say("sleep");
+ if(has(/사랑|좋아해|사귀|결혼|예쁘|이쁘|잘생/)&&!has(/뭐좋아/))return say(has(/예쁘|이쁘|잘생/)?"nice":"love");
+ if(has(/멋있|멋져|최고|대단|존경|짱|잘하|훌륭/)){if(Math.random()<.6)rvLike(i,.15);return say("nice");}
+ if(has(/고마|감사|땡큐|ㄱㅅ/)){rvLike(i,.05);return say("ty");}
+ if(has(/잘가|잘있|끊|바이|안녕히|이만|다음에봐|나중에봐|ㅂㅂ|ㅃ/))return say("bye");
+ if(has(/뭐해|뭐하|뭐함|모해|머해|바빠|뭐하는중/))return say("do_");
+ if(has(/잘지|어때|요즘|어떻게지|별일|괜찮아|근황/))return say("how");
+ if(has(/안녕|하이|ㅎㅇ|헬로|여보세요|반가|저기|있잖|야$|보스|형님|누나|언니|오빠|사장/))return say(mad?"hiM":fr?"hiF":"hi");
+ if(/^[ㅋㅎ]+$/.test(t))return say("lol");
+ if(has(/왜/))return say("why");
+ if(yes)return say("yes");if(no)return say("no");
+ return say(/\?|까$|니$|냐$|나요$|가요$|어요$|뭐|무엇|언제|어떻/.test(raw)?"unkQ":"unk");}
+function phDeal(i,P){ /* 정해진 거래를 마친다 */
+ const S=rvS(),poor=()=>phSay(i,"poor");
+ if(P.k==="sell"){const z=bizGet(P.id),o=z&&bizOwn(z);if(!o||S.w[i]<P.v)return phSay(i,"buyN");const v=P.v+Math.round(o.up*.7+o.fund)+Math.floor(o.till);delete biz.own[z.id];S.w[i]-=P.v;S.b[z.id]=[i,P.v];player.money+=v;sCoin();bvTell(i,josa(bvNm(z.n),"을","를")+" 샀다");rvLike(i,.4);updateHUD();toast("💸 <b>"+escHtml(bvNm(z.n))+"</b>을(를) 팔았다. <b>+"+wonKo(v)+"</b>",3600);return phSay(i,"deal").replace("이제 자네 것이네","잘 쓰겠네").replace("이제 네 거다","이제 내 거다").replace("이제 네 거야","이제 내 거야").replace("잘 쓰게","고맙네").replace("잘 관리해","내가 잘 관리할게").replace("돈 받았다","돈 보냈다").replace("입금 확인했어","입금했어").replace("받았어","보냈어");}
+ if(player.money<P.v)return poor();
+ if(P.k==="biz"){const z=bizGet(P.id),q=z&&bvOwn(P.id);if(!q||q[0]!==i)return phSay(i,"nosell");player.money-=P.v;bvPaid("b",P.id,P.v);biz.own[P.id]=bizNew(z,P.v);}
+ else if(P.k==="home"){const q=bvHome(P.id);if(!q||q[0]!==i)return phSay(i,"nosell");player.money-=P.v;bvPaid("m",P.id,P.v);ownedHomes.add(P.id);}
+ else if(P.k==="relic"){const q=rlGone()[P.id];if(!q||q.w!==i)return phSay(i,"nosell");player.money-=P.v;S.w[i]+=P.v;setTimeout(()=>rlGet(P.id),1200);}
+ else if(P.k==="peace"){player.money-=P.v;S.w[i]+=P.v;S.g[i]=0;S.f[i]=Math.max(0,S.f[i]);const e=bvBody(i);if(e)e._hs={v:false,t:timeNow+300};sCoin();updateHUD();return phSay(i,"peaceY");}
+ else if(P.k==="gift"){player.money-=P.v;S.w[i]+=P.v;rvLike(i,clamp(Math.log10(P.v/1e5)*.55,.1,2.5));S.g[i]=Math.max(0,S.g[i]-clamp(P.v/1e8,.1,2));sCoin();updateHUD();return phSay(i,"giftY");}
+ rvLike(i,.5);sContract();updateHUD();return phSay(i,"deal");}
+function phGo(i){const e=bvBody(i),p=e||whoAt(i);if(!p||inInterior||inStation||player.jailed)return;closePanel();startAutoNav({x:p.x,y:p.y+(e?30:0),label:whoN(i)});}
+/* ===== 직접 만나 말 걸기 ===== */
+function bvTalk(i,e){
+ e.vx=e.vy=0;const S=rvS(),sp=AUC_WHO[i][0],known=()=>i===2||nameKnownIds.has(i<2?AUC_WHO[i][0]:"r"+(i-3)),sub=()=>["한강파 보스","흑조파 보스","서울시장","청담의 계약자","명동의 계약자","동대문의 계약자"][i]+" · "+(S.f[i]>=6?"아주 가깝다":S.f[i]>=3?"가깝다":S.g[i]>=2.5?"나에게 화가 나 있다":S.f[i]<=-2?"나를 싫어한다":"잘 모르는 사이");
+ if(i===2)tfMeet("mayor");else if(i<2)tfMeetE(e);
+ const show=l=>storyDlg({sprite:sp,name:whoN(i),sub:sub(),lines:[l],btns:[{t:"💬 말하기 (직접 쓰기)",fn:()=>openChat(i,true)},...(S.ph[i].o?[]:[{t:"📱 번호 물어보기",fn:()=>show(bvAskNo(i))}]),...(known()?[]:[{t:"📇 이름 물어보기",fn:()=>{if(S.g[i]>=2.5){show(phSay(i,"sorryN"));return;}nameKnownIds.add(i<2?AUC_WHO[i][0]:"r"+(i-3));show(phSay(i,"name"));}}]),...(i<3?[{t:"🗨 다른 이야기",fn:()=>i===2?mayorTalk(e):openGangPanel(e)}]:[]),{t:"대화 끝내기",fn:closePanel}]});
+ show(phSay(i,S.g[i]>=2.5&&S.f[i]<4?"hiM":S.f[i]>=4?"hiF":"hi"));}
+function bvAskNo(i){ /* 줄지 말지는 그 사람 마음 */
+ const S=rvS(),p=S.ph[i];if(p.q&&Date.now()-p.q<6e5&&Date.now()>p.q)return phSay(i,"numW");
+ if(S.g[i]>=2.5){p.q=Date.now();return phSay(i,"numM");}
+ if(Math.random()<[.4,.35,.3,.35,.4,.55][i]+S.f[i]*.12-S.g[i]*.15+(player.level>=20?.12:0)){p.o=1;p.q=0;if(i!==2)nameKnownIds.add(i<2?AUC_WHO[i][0]:"r"+(i-3));rvLike(i,.3);sCoin();toast("📱 <b>"+whoN(i)+"</b>의 번호를 받았다<br>메뉴의 <b>휴대폰</b>에서 문자를 보낼 수 있다",4800);saveGame(true);return phSay(i,"numY")+"<br><b>"+phNo(i)+"</b>";}
+ p.q=Date.now();rvLike(i,.15);return phSay(i,"numN");}
+/* ===== 휴대폰 화면 ===== */
+const phUn=()=>story.rv?rvS().ph.reduce((a,p)=>a+(p.o?p.u:0),0):0,phTime=t=>{const d=new Date(t+(9+timeOffsetH)*36e5);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
+const phFace=(i,z)=>'<div style="flex:0 0 '+z+'px;height:'+z+'px;border-radius:50%;background-color:#2a2230;background-image:url('+npcArt(AUC_WHO[i][0])+');background-size:1300% auto;background-position:66.666% 0;background-repeat:no-repeat"></div>';
+function phBadge(){const b=$("btnPhone"),n=phUn();if(b&&b._n!==n){b._n=n;b.querySelector("span").textContent=n?"휴대폰 "+n:"휴대폰";b.classList.toggle("phNew",n>0);const m=$("btnMenu");if(m)m.classList.toggle("phNew",n>0);}}
+function openPhone(){
+ if(player.jailed||player.prison){toast("📱 갇혀 있는 동안에는 휴대폰을 쓸 수 없다",2400);return;}
+ const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o).sort((a,b)=>{const q=i=>{const m=S.ph[i].m;return m.length?m[m.length-1][2]:0;};return q(b)-q(a);});phLive=null;
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📱 휴대폰</h2>'+(L.length?'<div class="sk">번호를 아는 사람</div>'+L.map(i=>{const p=S.ph[i],m=p.m[p.m.length-1];return'<button class="dBtn" data-ph="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left">'+phFace(i,46)+'<span style="flex:1;min-width:0"><b>'+whoN(i)+'</b> <small style="opacity:.6">'+phNo(i)+'</small><br><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">'+(m?(m[0]?"":"나: ")+escHtml(m[1]):"아직 나눈 문자가 없다")+'</small></span>'+(p.u?'<i class="phDot">'+p.u+'</i>':"")+'</button>';}).join(""):'<div class="sk" style="line-height:1.6">아직 아는 번호가 없다.<br>한강파 보스, 흑조파 보스, 서울시장, 악마 계약자를 만나 <b>말 걸기</b>를 누르고 번호를 물어보자. 줄지 말지는 그 사람 마음이다.</div>')+'<button class="dBtn" id="phRich">🏙 서울 부자 순위</button>');
+ $("uiClose").onclick=closePanel;$("phRich").onclick=()=>openRich();$("uiCard").querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>openChat(+b.dataset.ph));}
+let phTmp=[],phBusy=0;
+function openChat(i,live){
+ const S=rvS(),p=S.ph[i];phLive=live?i:null;if(live)phTmp=[];const M=()=>live?phTmp:p.m;p.u=live?p.u:0;phBadge();
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="phBox"><div class="phTop">'+phFace(i,42)+'<div><b>'+whoN(i)+'</b><small>'+(live?"마주 보고 이야기하는 중":phNo(i))+'</small></div></div><div id="phLog" aria-live="polite"></div><div id="phChip"></div><form id="phForm"><input id="phIn" type="text" maxlength="120" enterkeyhint="send" autocomplete="off" placeholder="하고 싶은 말을 쓰기" aria-label="하고 싶은 말"><button class="dBtn gold" type="submit">'+(live?"말하기":"보내기")+'</button></form>'+(live?"":'<button class="dBtn" id="phBk">⬅ 휴대폰</button>')+'</div>');
+ const draw=w=>{const L=$("phLog");if(!L||L._i!==i)return;L.innerHTML=M().map(m=>'<div class="phM'+(m[0]?"":" me")+'"><span>'+escHtml(m[1])+'</span>'+(m[2]&&!live?'<small>'+phTime(m[2])+'</small>':"")+'</div>').join("")+(w?'<div class="phM"><span class="phW">· · ·</span></div>':"");L.scrollTop=L.scrollHeight;
+  const P=phP[i]&&Date.now()<phP[i].x?phP[i]:null,C=P&&!w?P.k==="go"?["🧭 찾아가기","다음에"]:P.k==="gift"?[wonKo(P.v)+" 보내기","안 보낸다"]:P.k==="sell"?[wonKo(P.v)+"에 팔기","안 판다"]:P.k==="peace"?[wonKo(P.v)+" 주기","안 준다"]:[wonKo(P.v)+"에 사기","깎아 줘","안 산다"]:["뭐 해?","주식 추천해 줘","건물 있어?","우리 친하게 지내자"];
+  $("phChip").innerHTML=C.map((c,k)=>'<button type="button" class="dBtn'+(P&&!k?" gold":"")+'">'+c+'</button>').join("");$("phChip").querySelectorAll("button").forEach((b,k)=>b.onclick=()=>send(P?k===C.length-1?"아니, 됐어":k?"깎아 줘":"그래, 좋아":C[k]));};
+ $("phLog")._i=i;
+ const send=t=>{t=t.replace(/\s+/g," ").trim().slice(0,120);if(!t||phBusy>Date.now())return;const now=Date.now(),A=M();A.push([0,t,now]);if(!live&&A.length>40)A.splice(0,A.length-40);
+  if(!live&&!rvUp(i)){draw();saveGame(false);phNote("지금은 답이 없다");return;}
+  if(p.bl>now){draw();saveGame(false);phNote("답을 하지 않는다");return;}
+  const r=phReply(i,t),wait=live?500:clamp(500+r.length*28,800,2200);phBusy=now+wait;draw(true);
+  setTimeout(()=>{phBusy=0;A.push([1,r,Date.now()]);if(!live&&A.length>40)A.splice(0,A.length-40);beep(740,.06,"triangle",.04);const L=$("phLog"),on=L&&L._i===i&&$("uiPanel").style.display==="flex";if(on)draw();else if(!live){p.u++;phBadge();toast("📱 <b>"+whoN(i)+"</b><br>"+escHtml(r),4600);}saveGame(false);},wait);};
+ const phNote=t=>{const c=$("phChip");if(c)c.innerHTML='<small style="opacity:.7">'+t+'</small>';};
+ $("uiClose").onclick=closePanel;if($("phBk"))$("phBk").onclick=openPhone;$("phForm").onsubmit=e=>{e.preventDefault();const q=$("phIn"),v=q.value;if(phBusy>Date.now())return;q.value="";send(v);};draw();if(!isTouch())$("phIn").focus();}
+/* 먼저 오는 문자: 번호를 준 사람이 할 말이 있을 때만 */
+const PM={bought:["얼마 전 {x}{를} 샀네. 지나가다 들르게.","{x} 샀다. 이제 내 거다.","{x}{를} 새로 맡게 됐네.","{x} 샀어. 싸게 잘 샀지.","{x} 내가 샀어. 근처 오면 연락해.","나 {x} 샀어! 구경 와."],
+ want:["자네 {x} 말일세, {v}에 넘기지 않겠나?","네 {x}, {v}에 팔아라.","{x}{를} {v}에 양보할 생각 없나?","{x} 팔아. {v} 바로 보낼게.","{x} 나한테 팔 생각 없어? {v}.","{x} 나 줘! {v} 줄게."],
+ offer:["{x}{를} 정리하려 하네. {v}이면 자네에게 먼저 넘기지.","{x} 살래? {v}.","{x}{를} 내놓을까 하네. {v}이면 어떤가.","{x} 팔려고. {v}. 너한테 먼저 말하는 거야.","{x} 살 생각 있어? {v}.","{x} 귀찮아졌어. {v}에 살래?"],
+ mad:["자네가 한 일, 아직 기억하네.","밤길 조심해라.","지켜보고 있네.","손해 본 거 꼭 받아 낼 거야.","명동 오지 마라.","다음에 보면 제대로 붙어."],
+ hi:["별일 없나. 요즘 조용하군.","살아 있니.","시정에 협조해 줘서 고맙네.","요즘 어디서 돈 벌어?","명동 언제 와?","심심해. 뭐 해?"],
+ auc:["오늘 밤 거기서 보겠군.","오늘 밤 온다며. 돈은 챙겼니.","오늘 밤, 자네도 오나?","오늘 밤 내 거 뺏지 마.","오늘 밤에 갈 거야?","오늘 밤 갈 거지?"]};
+function phPing(i){const S=rvS(),p=S.ph[i],f=S.f[i],g=S.g[i];let k="",o={},P=null;
+ const cap=/^(?!.*주식).+[을를] 샀다$/.test(S.n[i])&&S.n[i]!==p._n;
+ if(g>=2.5&&f<4)k="mad";else if(blackOpen()&&p._a!==aucDay()){k="auc";p._a=aucDay();}
+ else{const M=bizMine().filter(z=>!z.gold&&S.w[i]>bizPrice(z)*1.6),B=bvBiz(i).filter(z=>bizAsk(z)<player.money*1.2),r=Math.random();
+  if(M.length&&r<.34&&bvBiz(i).length<BV_MAX){const z=pick(M),v=aucWon(bizPrice(z)*rand(1.02,1.16));k="want";o={x:bvNm(z.n),v:wonKo(v)};P={k:"sell",id:z.id,v};}
+  else if(B.length&&r<.58){const z=pick(B),v=aucWon(bizPrice(z)*rand(1.01,1.08));k="offer";o={x:bvNm(z.n),v:wonKo(v)};P={k:"biz",id:z.id,v};}
+  else if(cap&&r<.85){k="bought";p._n=S.n[i];o={x:S.n[i].replace(/[을를] 샀다$/,"")};}else k="hi";}
+ const t=phFill(PM[k][i],o);if(P)phP[i]={...P,x:Date.now()+9e5};p.m.push([1,t,Date.now()]);if(p.m.length>40)p.m.shift();p.u++;phBadge();beep(880,.07,"square",.03);toast("📱 <b>"+whoN(i)+"</b><br>"+escHtml(t),5200);saveGame(false);}
+function phTick(dt){
+ if((bvTm-=dt)<=0){bvTm=3;bvTemper();phBadge();const S=rvS();for(let i=0;i<6;i++)if(S.f[i]<0)S.f[i]=Math.min(0,S.f[i]+.004);}
+ if((phT-=dt)>0)return;phT=rand(420,780);if(player.dead||player.jailed||player.prison||wanted>0||race||dgame||war||$("uiPanel").style.display==="flex")return;
+ const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o&&rvUp(i)&&S.ph[i].u<3&&S.ph[i].bl<Date.now());if(L.length)phPing(pick(L));}
 /* ===== 숨은 이야기: 주인 없는 물건 =====
    앉거나 자판기·가게를 쓰다가 우연히 단서를 찾으면 열린다. 공지하지 않는다.
    story.hc 나온 사건 수(여섯 번째면 실패) · story.hk {s 단계, c 세부, k 첫 단서, p 살필 곳} · hkR 저장하지 않는 것 */
@@ -26661,7 +26993,7 @@ function drawCheongdamTower(h,owned){
    if(night){pxEllipse(ctx,tx,gy-32,30,34,"rgba(255,220,140,.14)",3);
      px(ctx,tx-3,gy+14,6,4,"#ffe9a8");}});
  /* 내 집 표지: 캐노피 위 */
- const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h));
+ const label=owned?"🏠 내 집":homeTag(h);
  ctx.font="bold 14px Galmuri11,sans-serif";
  const tw=ctx.measureText(label).width;
  px(ctx,cx-tw/2-9,gy-126,tw+18,27,"rgba(10,14,30,.85)");
@@ -26673,10 +27005,10 @@ function drawHomePic(h,B,im){const owned=ownedHomes.has(h.id);
  pxShadow(ctx,B.x+B.w/2,h.y+2,B.w*.5);px(ctx,B.x+B.w,B.y+B.h*.3,16,B.h*.7-6,"rgba(22,26,20,.16)");
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";if(player.y<h.y-20&&player.y>B.y&&player.x>B.x+B.w*.1&&player.x<B.x+B.w*.9)ctx.globalAlpha=.4; /* 높은 집 뒤로 지나가면 비친다 */
  ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
- const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h)),cx=B.x+B.w/2;ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
+ const label=owned?"🏠 내 집":homeTag(h),cx=B.x+B.w/2;ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
  const tw=ctx.measureText(label).width;px(ctx,cx-tw/2-9,B.y-30,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,B.y-30,tw+18,3.4,owned?"#4ade80":"#e8c84a");
  ctx.fillStyle="#fff";ctx.fillText(label,cx,B.y-11);ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.fillStyle="#cfd3ff";ctx.fillText(h.name,h.x,h.y+24);}
-function vlSign(h){const o=ownedHomes.has(h.id),t=o?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h));ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";const w=ctx.measureText(t).width,x=h.x+190,y=h.y-34;px(ctx,x-2,y+20,5,24,"#4a3524");px(ctx,x-w/2-9,y-4,w+18,27,"rgba(10,14,30,.9)");px(ctx,x-w/2-9,y-4,w+18,3.4,o?"#4ade80":"#e8c84a");ctx.fillStyle="#fff";ctx.fillText(t,x,y+15);}
+function vlSign(h){const o=ownedHomes.has(h.id),t=o?"🏠 내 집":homeTag(h);ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";const w=ctx.measureText(t).width,x=h.x+190,y=h.y-34;px(ctx,x-2,y+20,5,24,"#4a3524");px(ctx,x-w/2-9,y-4,w+18,27,"rgba(10,14,30,.9)");px(ctx,x-w/2-9,y-4,w+18,3.4,o?"#4ade80":"#e8c84a");ctx.fillStyle="#fff";ctx.fillText(t,x,y+15);}
 function drawHouseDoors(drawables){
  PROPERTIES.forEach(h=>{
    if(h.vl){if(inView(h.x,h.y,420))drawables.push({y:h.y-30,f:()=>vlSign(h)});return;}
@@ -26704,7 +27036,7 @@ function drawHouseDoors(drawables){
      px(ctx,h.x-70,h.y+14,134,4,"#a89d84");
      px(ctx,h.x+56,h.y-2,16,20,"#2e6da8");px(ctx,h.x+56,h.y-2,16,5,"#7fb3d5");
      px(ctx,h.x+62,h.y+18,4,12,"#5d4a2e");
-     const label=owned?"🏠 내 집":"🏠 매물 "+wonKo(homePrice(h));
+     const label=owned?"🏠 내 집":homeTag(h);
      ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
      const tw=ctx.measureText(label).width;
      px(ctx,h.x-tw/2-9,h.y-112,tw+18,27,"rgba(10,14,30,.85)");
@@ -30063,7 +30395,7 @@ new MutationObserver(menuAria).observe($("topBtns"),{attributes:true,attributeFi
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
-$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
+$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnPhone").onclick=()=>{openPhone();$("topBtns").classList.remove("open");};$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
 /* 악셀: 스틱과 함께 눌러야 해서 손가락 번호로 따로 기억한다. 손가락이 조금 미끄러져도 풀리지 않는다 */
 {const g=$("rcGas"),off=e=>{if(e&&e.pointerId!==raceGas)return;raceGas=null;g.classList.remove("on");};
 g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();raceGas=e.pointerId;g.classList.add("on");try{g.setPointerCapture(e.pointerId);}catch(_){}});
@@ -30139,7 +30471,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-249";
+const BUILD="20261231-250";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
