@@ -1707,7 +1707,7 @@ const isTouch=()=>touchMQ.matches;
 const actSign=()=>isTouch()?"👆 터치":"F";               /* 간판·말풍선용 짧은 표기 */
 const actPhrase=()=>isTouch()?"노란 상호작용 버튼":"F"; /* 문장 속 표기 */
 function promptLabel(label){return isTouch()?"👆 터치! "+label.replace(/^E\s+/,""):label.replace(/^E(?=\s)/,"F");}
-function shortAct(label){ /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이름 */
+function shortAct(label){const pw=/지금!/.test(label)?"지금!":/주방 일|빨래하기|상자 나르기|의자 만들기/.test(label)?"일하기":/농구 하기/.test(label)?"농구":/반성문/.test(label)?"반성문":/면회 부르기/.test(label)?"면회":/치료받기/.test(label)?"치료":"";if(pw)return pw; /* 오른쪽 아래 큰 버튼에 들어갈 짧은 이름 */
  if(/퀘스트|거래|계약/.test(label))return"거래·계약";
  if(/자판기|먹기/.test(label))return"먹기";
  if(/탱크에서 내리기/.test(label))return"내리기";
@@ -10444,12 +10444,12 @@ function arrestPlayer(indoor){
  if(st<4&&!(extraSentence>0)&&!Object.keys(crimeLog).some(isBigCrime)){settleAtStation(indoor,pts);return;}
  player.arrest=0;player.jailed=true;player.jailT=0;
  /* 구형: 범죄 심각도에 비례 (경범죄 짧게, 경찰 살해·건물 파괴 길게) + 탈옥·집행유예 추가분 */
- sentenceTotal=sentenceT=Math.round(Math.min(JAIL_MAX,(JAIL_STAR[st]||Math.round(clamp(60+pts*4,60,150)))+extraSentence)*rlCut("jail"));
+ sentenceTotal=sentenceT=Math.round(Math.min(JAIL_MAX,(JAIL_STAR[st]||Math.round(clamp(60+pts*4,60,150)*2))*REC_X[recN()]+extraSentence)*rlCut("jail"));
  const pros=!!thrallIn("prosecutor");if(pros)sentenceTotal=sentenceT=Math.max(5,Math.round(sentenceT/2)); /* 검사 수하는 구형을 절반만 한다 */
  const seized=Math.min(player.money,200000,Math.max(500,Math.floor(player.money*0.08)));
  player.money-=seized;
  const charges=Object.entries(crimeLog).sort((a,b)=>isBigCrime(b[0])-isBigCrime(a[0])||b[1]-a[1]).slice(0,4); /* 큰 죄부터 읽는다 */
- trial={stars:st,base:sentenceT,seized,charges:charges.length?charges:[["소란",1]],lawyer:null,step:0,score:0,last:pros?"👑 검사가 구형을 절반으로 낮췄다":"",pros,
+ trial={stars:st,base:sentenceT,seized,charges:charges.length?charges:[["소란",1]],lawyer:null,step:0,score:0,last:(pros?"👑 검사가 구형을 절반으로 낮췄다":"")+(recN()?(pros?" · ":"")+"📋 "+recTx(recN())+" · 형이 "+REC_X[recN()]+"배":""),pros,
   max:0,cut:0,openT:1.6};trial.qs=trialMake(trial.charges);
  wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;
  if(indoor){inInterior=null;inStation=false;interiorNPCs=[];stationNPCs=[];indoorZoom=false;resize();$("minimap").style.display="block";}
@@ -10490,7 +10490,7 @@ function openTrial(){
 function finishTrial(){
  const t=trial;if(!t)return;
  const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=trialSc(t)+LAWYERS[t.lawyer].bonus+(t.ace===2?1:t.ace?2:0)+(proOf(t)?proOf(t).b:0)+(t.pros?2:0)-heavy;
- const fine=Math.round((300000+t.base*20000)*(1+t.stars*0.5)*rlCut("fine")/10000)*10000;
+ const fine=Math.round((300000+t.base*10000)*(1+t.stars*0.5)*rlCut("fine")/10000)*10000;
  if(!t.rigged&&!t.plea&&!t.fineSay&&v>=3&&v<5&&t.stars<5&&player.money>=fine){ /* 벌금형: 돈을 낼지 감옥에 갈지 고른다 */
    const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12-(t.cut||0))));
    trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: 💸 벌금형</b><br>벌금 '+fine.toLocaleString()+'원을 내면 바로 풀려난다. 내지 않으면 감옥에서 형을 산다.</div>'+
@@ -10501,17 +10501,17 @@ function finishTrial(){
  let title,body;
  if(t.rigged){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
    body="판사가 멍한 눈으로 망치를 두드렸다. “피고인은… 무죄… 주인님….” 방청석이 술렁였지만 아무도 이유를 몰랐다. 압수된 "+t.seized.toLocaleString()+"원도 돌려받았다.";}
- else if(t.plea){sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*.9));extraSentence=0;trial=null;enterPrison();
-   title="⛓ 징역 "+koT(sentenceT);body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다.";}
+ else if(t.plea){sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*.9));extraSentence=0;trial=null;recAdd();enterPrison();
+   title="⛓ 징역 "+koT(sentenceT);body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다. <b>"+recTx(recN())+"</b>이 됐다.";}
  else if(v>=6){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
-   body="혐의를 인정할 증거가 부족하다. 압수됐던 "+t.seized.toLocaleString()+"원을 돌려받고 풀려났다.";}
+   body="혐의를 인정할 증거가 부족하다. 압수됐던 "+t.seized.toLocaleString()+"원을 돌려받고 풀려났다."+(t.lawyer==="pro"&&t.pr==="muhyeok"&&recN()?(story.rec=recN()-1,"<br>🥂 권무혁이 예전 기록까지 뒤져 <b>전과 하나</b>를 지웠다."):"");}
  else if(v>=5){title="📄 집행유예";extraSentence=40;releaseFromJail();
    body="반성하는 태도를 보아 풀어준다. 다음에 또 잡히면 구형이 40초 늘어난다.";}
  else if(v>=3&&t.stars<5&&player.money>=fine&&t.fineSay!=="jail"){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
    body="벌금 "+fine.toLocaleString()+"원을 내고 풀려났다.";}
- else{const cut=clamp(v,0,3)*0.12+(t.cut||0);sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();
+ else{const cut=clamp(v,0,3)*0.12+(t.cut||0);sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;recAdd();enterPrison();
    title="⛓ 징역 "+koT(sentenceT);
-   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+koT(t.base)+"에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
+   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+koT(t.base)+"에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 일을 해서 형을 줄이거나, 탈옥할 방법을 찾아야 한다. <b>"+recTx(recN())+"</b>이 됐다.";}
  t.who="판사";trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
  $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
@@ -10601,6 +10601,67 @@ function leavePrison(){ /* 석방·탈옥·사망 뒤 도시로 돌아온다 */
  if(player.x>W){[player.x,player.y]=prisonFront();player.vx=player.vy=0;player.face=Math.PI/2;cam.x=player.x;cam.y=player.y;
    followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;fo.trail=null;});}}
 function wakePrison(){if(!player.prisonSleep)return;player.prisonSleep=false;player.x=prX(464);player.y=prY(207);}
+/* ===== 전과 =====
+   story.rec 0~3: 징역을 살 때마다 하나 는다. 다음 형이 길어진다. 바깥에서 REC_DAY초 동안 안 잡히면 하나 준다 */
+const REC_X=[1,1.5,2,3],REC_DAY=1440,recN=()=>clamp(story.rec|0,0,3),recTx=n=>n>=3?"전과 3범 이상":"전과 "+n+"범";
+function recAdd(){story.rec=Math.min(3,recN()+1);story.rt=0;}
+function recTick(dt){if(!recN()||player.jailed||player.dead||wanted>0)return;story.rt=(+story.rt||0)+dt;if(story.rt>=REC_DAY){story.rt=0;story.rec=recN()-1;toast("📋 조용히 지낸 덕에 전과가 하나 지워졌다"+(recN()?" · "+recTx(recN()):""),3600);}}
+/* ===== 교도소에서 할 일 =====
+   E로 시작하고, 머리 위 막대의 바늘이 초록에 올 때 E를 누른다. 창을 띄우지 않는다.
+   prisonKit.wk 일해서 줄인 초(형의 절반까지) · pl 반성문을 냈다 · vi 면회를 했다 */
+const PW_AT={
+ cook:{x:219,y:1172,n:"🍳 주방 일 돕기",say:"🔪",ok:"밥 짓기를 마쳤다"},
+ wash:{x:722,y:280,n:"🧺 빨래하기",say:"🫧",ok:"빨래를 다 널었다"},
+ pack:{x:470,y:1150,n:"📦 채소 상자 나르기",say:"📦",ok:"상자를 다 옮겼다"},
+ wood:{x:1548,y:1165,n:"🪑 의자 만들기",say:"🔨",ok:"의자를 하나 만들었다"},
+ plea:{x:1240,y:1195,n:"✍️ 소장에게 반성문 쓰기",say:"✍️",once:"pl",ok:"소장이 반성문을 끝까지 읽었다"},
+ ball:{x:318,y:578,n:"🏀 농구 하기",ball:1},
+ meet:{x:896,y:1165,n:"☎️ 변호사 면회 부르기",once:"vi"},
+ heal:{x:1035,y:235,n:"💊 치료받기"}};
+const PW_CUT=25,PW_CD=40,PW_HOOP=[424,556];
+let PW=null,pwCd={},pwEx=0;
+const pwBusy=()=>!!PW||timeNow<pwEx&&timeNow>pwEx-60;
+const pwZone=w=>({a:rand(.12,.88-w),w}),pwPos=()=>{const u=(PW.t*PW.v)%2;return u<1?u:2-u;};
+function pwCut(n,cap){ /* 형을 줄인다. 일로는 형의 절반까지만 */
+ if(cap){n=Math.min(n,Math.max(0,Math.floor(sentenceTotal*.5)-(prisonKit.wk|0)));prisonKit.wk=(prisonKit.wk|0)+n;}
+ n=Math.min(n,Math.max(0,Math.floor(sentenceT-1)));sentenceT-=n;return n;}
+function pwStart(k){const D=PW_AT[k];player.vx=player.vy=0;clickGo=null;PW={k,D,t:0,v:D.ball?.95:.8,hit:0,miss:0,shot:0,z:pwZone(D.ball?.2:.24),x:player.x,y:player.y,by:null};player.face=D.ball?0:-Math.PI/2;beep(520,.08,"triangle",.04);}
+function pwTap(){const P=PW;if(!P||P.by||P.t<.25)return;const u=pwPos(),ok=u>=P.z.a-.015&&u<=P.z.a+P.z.w+.015;
+ if(P.D.ball){P.by={t:0,ok};P.shot++;if(ok)P.hit++;beep(330,.06,"square",.03);return;}
+ if(ok){P.hit++;floater(player.x,player.y-96,P.D.say,"#fff");beep(660+P.hit*90,.09,"triangle",.05);}else{P.miss++;floater(player.x,player.y-96,"앗!","#ff9a9a");beep(190,.12,"square",.04);}
+ if(P.hit>=3)return pwDone();P.v+=.08;P.t=0;P.z=pwZone(Math.max(.15,.24-P.hit*.035));}
+function pwDone(){const P=PW,D=P.D;PW=null;pwCd[P.k]=timeNow+PW_CD;pwEx=timeNow+30;
+ if(D.ball){const e=Math.round((2+player.level*1.5)*P.hit),w=P.hit>=3,c=w?pwCut(15,1):0;if(P.hit)gainExp(e);
+  toast("🏀 <b>5번 던져 "+P.hit+"골!</b> "+(w?"이겼다":"아깝다")+(P.hit?" · 경험치 +"+e:"")+(c?" · 형량 -"+c+"초":""),3600);beep(w?990:300,.16,"triangle",.05);}
+ else if(P.k==="plea"){prisonKit.pl=1;const c=pwCut(Math.round(sentenceTotal*(P.miss?.07:.1)));toast("✍️ <b>"+D.ok+"</b> · 형량 -"+koT(c),3800);beep(880,.14,"triangle",.05);}
+ else{const c=pwCut(Math.max(12,PW_CUT-P.miss*4),1),m=c?50000:20000;player.money+=m;toast("<b>"+D.ok+"</b> · "+(c?"형량 -"+c+"초 · ":"더는 형을 줄일 수 없다 · ")+"품삯 "+m.toLocaleString()+"원",3200);sCoin();}
+ updateHUD();saveGame(false);}
+function pwMeet(){const L=Object.keys(LAWT).filter(id=>mnCan(lwKey(id))&&mnI(lwKey(id)).up);
+ if(!L.length){toast("☎️ 부를 변호사가 없다. 밖에서 변호사 <b>번호</b>를 받아 두면 면회를 와 준다",3800);return;}
+ const id=pick(L),K=lwKey(id);prisonKit.vi=1;const c=pwCut(Math.round(sentenceTotal*.15));mnLike(K,.2,6);pwEx=timeNow+30;
+ toast("☎️ <b>"+LAWT[id].n+"</b> 변호사가 면회를 왔다 · 형량 -"+koT(c)+"<br>“"+escHtml(mnSay(K,"tip"))+"”",5600);beep(740,.1,"triangle",.05);updateHUD();saveGame(false);}
+function pwAct(){ /* 가까운 일거리 */
+ if(PW)return{label:"E 지금!",x:player.x,y:player.y,fn:pwTap};if(prisonAlarm>0)return null;
+ for(const k in PW_AT){const D=PW_AT[k],x=prX(D.x),y=prY(D.y);if(Math.hypot(x-player.x,y-player.y)>(D.ball?120:88))continue;
+  if(D.once&&prisonKit[D.once])return null;const cd=Math.ceil((pwCd[k]||0)-timeNow);
+  if(cd>0&&cd<=90)return{label:D.n+" — "+cd+"초 뒤",x,y:y-20,fn:()=>{}};
+  return{label:"E "+D.n+(k==="plea"?" (한 번만, 형량 -10%)":k==="meet"?" (한 번만, 형량 -15%)":k==="heal"?"":D.ball?" (경험치)":" (형량 -"+PW_CUT+"초)"),x,y:y-20,fn:()=>{
+   if(k==="meet")return pwMeet();
+   if(k==="heal"){if(player.hp>=player.maxhp){toast("💊 다친 곳이 없다",2000);return;}pwCd[k]=timeNow+60;player.hp=player.maxhp;floater(player.x,player.y-92,"💊 다 나았다","#4ade80");updateHUD();return;}
+   pwStart(k);}};}
+ return null;}
+function pwTick(dt){const P=PW;if(!P)return;
+ if(!player.jailed||!player.prison||prisonAlarm>0||player.dead||player.prisonSleep||Math.hypot(player.x-P.x,player.y-P.y)>34){PW=null;return;}
+ pwEx=timeNow+30;P.t+=dt;if(!P.by)return;P.by.t+=dt/.75;
+ if(P.by.t>=1&&!P.by.s){P.by.s=1;const x=prX(PW_HOOP[0]),y=prY(PW_HOOP[1]);floater(x,y-50,P.by.ok?"🏀 골!":"빗나갔다",P.by.ok?"#ffd60a":"#cfd6de");beep(P.by.ok?880:200,.1,P.by.ok?"triangle":"square",.05);}
+ if(P.by.t>=1.45){P.by=null;if(P.shot>=5)return pwDone();P.t=0;P.v=.95+P.shot*.07;P.z=pwZone(.2-P.shot*.012);}}
+function pwDraw(){const P=PW;if(!P||!player.prison)return;const x=player.x,y=player.y-112,w=84;ctx.save();
+ if(P.D.ball){const hx=prX(PW_HOOP[0]),hy=prY(PW_HOOP[1]);let bx=x+13,by=player.y-44+Math.abs(Math.sin(timeNow*6))*22,b=P.by;
+  if(b){const u=Math.min(1,b.t),m=b.ok?0:26;bx=x+(hx+m-x)*u;by=player.y-62+(hy-player.y+62-m*.3)*u-Math.sin(u*Math.PI)*110;if(b.t>1)by+=(b.t-1)*120;}
+  ctx.fillStyle="#1c120a";ctx.beginPath();ctx.arc(bx,by,9,0,7);ctx.fill();ctx.fillStyle="#e07a2c";ctx.beginPath();ctx.arc(bx,by,7.4,0,7);ctx.fill();ctx.strokeStyle="#7a3a12";ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(bx-7,by);ctx.lineTo(bx+7,by);ctx.moveTo(bx,by-7);ctx.lineTo(bx,by+7);ctx.stroke();}
+ if(!P.by){ctx.fillStyle="rgba(12,12,18,.72)";ctx.fillRect(x-w/2-3,y-3,w+6,13);ctx.fillStyle="#4a4f5c";ctx.fillRect(x-w/2,y,w,7);ctx.fillStyle="#4ade80";ctx.fillRect(x-w/2+P.z.a*w,y,P.z.w*w,7);ctx.fillStyle="#fff";ctx.fillRect(x-w/2+pwPos()*w-1.5,y-3,3,13);}
+ const n=P.D.ball?5:3;for(let i=0;i<n;i++){ctx.fillStyle=i<P.hit?"#ffd60a":P.D.ball&&i<P.shot?"#7a4040":"rgba(20,20,28,.7)";ctx.beginPath();ctx.arc(x+(i-(n-1)/2)*11,y-11,3.6,0,7);ctx.fill();}
+ ctx.restore();}
 let prisonMealT=0,prisonCleanT=0,_prZ=0;
 /* 감옥 하루: 감방에 갇힌 시간과 자유시간이 번갈아 온다. 비상벨이 울리면 교도관이 몰려온다.
    탈옥 방법: ① 감방문·정문 부수기 ② 숟가락으로 땅굴 파기 ③ 순찰 교도관의 열쇠 훔치기 ④ 교도관 정신지배 */
@@ -10667,7 +10728,7 @@ function prWatch(dt){ /* 0.25초마다 눈길을 살핀다 */
  if((prEye-=dt)>0)return;prEye=.25;const C=prCops();
  if(prisonAlarm>0){if(C.some(n=>prView(n,420)))prSaw();return;}
  const body=prisonFolk.find(n=>n._ko&&C.some(q=>prView(q,260,n)));if(body){prisonBell("쓰러진 교도관이 발견됐다.");return;}
- if(prisonFree||inCell()){prSus=0;return;}
+ if(prisonFree||inCell()||pwBusy()){prSus=0;return;}
  const w=C.find(n=>prView(n,340));if(!w){prSus=Math.max(0,prSus-.1);return;}
  if(!prSus)floater(w.x,w.y-104,"?","#ffe27a");prSus+=dist(w,player)<150?.5:.25;
  if(prSus>=1){prSus=0;floater(w.x,w.y-104,"!","#ff8fa3");prisonBell("감방 밖에 있는 것을 들켰다.");prSaw();}}
@@ -10687,7 +10748,7 @@ function prisonCalm(){ /* 문을 고치고 처음 상태로 */
  prisonGates().forEach(d=>{d.maxhp=4500+player.level*300;d.hp=d.maxhp;d.dead=false;d._bell=false;d.shake=0;});
  if(cd){cd.maxhp=900+player.level*110;cd.hp=cd.maxhp;cd.dead=false;cd.open=false;cd.shake=0;}
  clearPrisonGuards();prisonFolk.forEach(n=>{n._ko=0;n.hp=undefined;});prSus=0;prisonAlarm=0;_prWave=0;_prAdd=0;prisonFree=false;prisonPhaseT=PRISON_LOCK;}
-const JAIL_STAR={4:180,5:300,6:600,7:1200},JAIL_MAX=1500,koT=n=>{n=Math.ceil(n);const m=Math.floor(n/60),q=n%60;return m?m+"분"+(q?" "+q+"초":""):q+"초";};
+const JAIL_STAR={4:360,5:600,6:1200,7:2400},JAIL_MAX=3600,koT=n=>{n=Math.ceil(n);const m=Math.floor(n/60),q=n%60;return m?m+"분"+(q?" "+q+"초":""):q+"초";};
 function addSentence(n){sentenceT=Math.min(JAIL_MAX,sentenceT+n);sentenceTotal=Math.max(sentenceTotal,Math.ceil(sentenceT));updateHUD();}
 function inCell(){return player.x>prX(412)&&player.x<prX(518)&&player.y<prY(246);}
 function toCell(){player.prisonSleep=false;clickGo=null;player.x=prX(466);player.y=prY(207);player.vx=player.vy=0;player.face=Math.PI/2;cam.x=player.x;cam.y=player.y;
@@ -10739,7 +10800,7 @@ function tickPrison(dt){
  if(_prNotice>0&&!player.jailed){_prNotice-=dt;
    if(_prNotice<=0&&!player.dead){reportCrime(8,"탈옥",{auto:true});while(wanted<2)raiseStar("탈옥");
      toast("📢 <b>탈옥한 사실이 들통났다!</b> 경찰이 찾기 시작했다",4600);news("속보: 서울교도소 점호에서 수감자 한 명이 사라진 사실이 확인됐습니다.");}}
- if(player.jailed)_prNotice=0;
+ recTick(dt);if(player.jailed)_prNotice=0;
  if(player.prison&&!player.jailed)leavePrison();
  jailBreakTick(dt);if(!player.prison)return;
  prisonMealT=Math.max(0,prisonMealT-dt);prisonCleanT=Math.max(0,prisonCleanT-dt);_digT=Math.max(0,_digT-dt);
@@ -10760,16 +10821,16 @@ function tickPrison(dt){
    else if(prisonAlarm<=0){prisonCalm();addSentence(15);toast("🔕 비상벨이 멎었다. 문을 고치고 형량이 <b>15초</b> 늘었다",3800);}}
  else{ /* 일과 */
    prisonPhaseT-=dt;
-   if(prisonFree&&prisonPhaseT<20&&!cd._warn){cd._warn=true;if(!inCell())toast("🔔 20초 뒤 자유시간이 끝난다. <b>감방으로 돌아가라</b>",3600);}
+   if(prisonFree&&prisonPhaseT<20&&!cd._warn){cd._warn=true;if(!inCell()&&!pwBusy())toast("🔔 20초 뒤 자유시간이 끝난다. <b>감방으로 돌아가라</b>",3600);}
    if(prisonPhaseT<=0){
      prisonFree=!prisonFree;prisonPhaseT=prisonFree?PRISON_FREE:PRISON_LOCK;cd._warn=false;
-     if(prisonFree){if(!player.prisonSleep)toast("🔔 <b>자유시간</b> · 감방문이 열렸다. "+PRISON_FREE+"초 동안 밥을 먹거나 청소할 수 있다",3800);beep(660,.12,"triangle",.05);}
-     else if(!inCell()){toCell();addSentence(10);toast("👮 제시간에 돌아오지 않아 감방으로 끌려왔다 · 형량 +10초",3800);}}
+     if(prisonFree){if(!player.prisonSleep)toast("🔔 <b>자유시간</b> · 감방문이 열렸다. "+PRISON_FREE+"초 동안 일·농구·식사를 할 수 있다",3800);beep(660,.12,"triangle",.05);}
+     else if(!inCell()&&!pwBusy()){toCell();addSentence(10);toast("👮 제시간에 돌아오지 않아 감방으로 끌려왔다 · 형량 +10초",3800);}}
    if(!cd.dead)cd.open=prisonFree||!!cd.keyed;
    if(cd.open)cd.hp=cd.maxhp;
    if(!prisonFree&&cd.keyed&&!inCell()&&prisonCopNear(150))prisonBell("감방 밖에 있는 것을 들켰다.");
  }
- prWatch(dt);
+ prWatch(dt);pwTick(dt);
  if(prisonFree)cd.keyed=false;
  if(player.prisonSleep){
    if(Math.hypot(player.vx,player.vy)>20||player.attackT>0)wakePrison();
@@ -10784,11 +10845,12 @@ function tickPrison(dt){
 function prisonBehind(n){return Math.cos(Math.atan2(player.y-n.y,player.x-n.x)-n.face)<-0.15;} /* 교도관 등 뒤에 있나 */
 function prisonInteract(){
  const near=(x,y,r)=>Math.hypot(prX(x)-player.x,prY(y)-player.y)<r,at=(x,y,label,fn)=>({label,x:prX(x),y:prY(y),fn});
- if(player.prisonSleep)return{label:"E 일어나기",x:player.x,y:player.y,fn:wakePrison};
+ if(PW)return pwAct();if(player.prisonSleep)return{label:"E 일어나기",x:player.x,y:player.y,fn:wakePrison};
  const n=prisonFolk.filter(q=>!q._ko&&dist(q,player)<66).sort((a,b)=>dist(a,player)-dist(b,player))[0];
  if(n&&n.f.cop&&n.f.p.length>1&&!prisonKit.key&&prisonBehind(n))return{label:"E 🗝 열쇠 슬쩍하기 (들킬 수 있다)",x:n.x,y:n.y,fn:()=>{
    if(Math.random()<0.4){prisonKit.key=true;floater(player.x,player.y-92,"🗝 열쇠!","#ffd60a");beep(990,.1,"triangle",.05);toast("🗝 <b>열쇠를 훔쳤다!</b> 감방문과 정문을 열 수 있다<br>모두 감방에 있는 시간에 정문을 열면 덜 들킨다",5200);saveGame(false);}
    else prisonBell("열쇠에 손대다 들켰다.");}};
+ {const w=pwAct();if(w)return w;}
  const dug=near(DIG_AT[0],DIG_AT[1],34);
  if((prisonKit.spoon||prisonKit.dig>0)&&dug){
    if(prisonKit.dig>=100)return at(DIG_AT[0],DIG_AT[1],"E 🕳 땅굴로 빠져나가기",()=>prisonEscape("땅굴을 기어서",false));
@@ -15208,7 +15270,7 @@ function storyLoad(d){
  const sn=d.sn===3?3:d.sn===2?2:1,pk={};if(d.pk&&typeof d.pk==="object")for(const k of [1,2,3])if(d.pk[k])pk[k]={i:clamp(d.pk[k].i|0,0,199)};if(!(d.v>=2)){ /* 1번 스토리가 길어지기 전 저장 */
   if(pk[1])pk[1].i=s1Move(pk[1].i);if(sn===1){const n=s1Move(clamp(d.i|0,0,15));d={...d,i:n,on:!!d.on&&(d.i|0)!==13,met:false};}}
  const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
- story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
+ story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),rec:clamp(d.rec|0,0,3),rt:clamp(+d.rt||0,0,1440),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
  story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk,d.rg);story.rs=+d.rs||0;story.rf=+d.rf||0;story.dr=drLoad(d.dr);story.cs=csLoad(d.cs);story.sj=clamp(d.sj|0,0,SJ_N-1);story.bk=d.bk?1:0;story.bh=clamp(d.bh|0,0,4);story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.ra=raLoad(d.ra,story.rl);story.sh=clamp(+d.sh||0,0,Date.now()+SH_T);story.shn=d.shn?1:0;story.rb=clamp(+d.rb||0,0,7200);story.rv=rvLoad(d.rv);story.mf=mnLoad(d.mf);story.mq=mqLoad(d.mq);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
  story.ep=clamp(d.ep|0,0,EPS.length);story.es=clamp(d.es|0,0,EP_N-1);story.fr=clamp(d.fr|0,0,72);story.fl=d.fl===2?2:1;story.xe=d.xe?1:0;story.mx=clamp(d.mx|0,0,STORY.length);if(Array.isArray(d.dn))story.dn=[...new Set(d.dn.map(k=>k|0).filter(k=>k>=0&&k<EPS.length))];
  if(!(d.v>=3)&&epNow()){story.on=false;story.cur=0;story.hello=1;} /* 연대기가 생기기 전 저장 */
@@ -21698,7 +21760,7 @@ function render(){
  }
  /* 떠오르는 글자 */
  ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
- floaters.forEach(f=>{if(!inView(f.x,f.y,40))return;const fx2=clampLabelX(f.x,ctx.measureText(f.txt).width/2);const fy=rivalPlateLift(f.x,f.y);ctx.globalAlpha=1-f.t/1.5;ctx.fillStyle="#000";ctx.fillText(f.txt,fx2+2,fy+2);ctx.fillStyle=f.col;ctx.fillText(f.txt,fx2,fy);});
+ pwDraw();floaters.forEach(f=>{if(!inView(f.x,f.y,40))return;const fx2=clampLabelX(f.x,ctx.measureText(f.txt).width/2);const fy=rivalPlateLift(f.x,f.y);ctx.globalAlpha=1-f.t/1.5;ctx.fillStyle="#000";ctx.fillText(f.txt,fx2+2,fy+2);ctx.fillStyle=f.col;ctx.fillText(f.txt,fx2,fy);});
  ctx.globalAlpha=1;
  /* 상호작용 대상 표시: 발밑 고리 + 머리 위 터치 말풍선 (말풍선 자체를 눌러도 된다) */
  const interNow=window._inter;
@@ -22726,7 +22788,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>3분</b>, 5개 <b>5분</b>, 6개 <b>10분</b>, 7개 <b>20분</b>","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>6분</b>, 5개 <b>10분</b>, 6개 <b>20분</b>, 7개 <b>40분</b>","감옥에 갈 때마다 <b>전과</b>가 쌓여 다음 형이 길어진다. 조용히 지내면 하나씩 지워진다","교도소에서 <b>주방·빨래·상자·의자 만들기</b>로 형을 줄이고, 농구, 반성문, 변호사 면회, 치료도 할 수 있다","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -31609,7 +31671,7 @@ function applySave(d){
  extraSentence=Math.max(0,num(d.extraSentence,0,100000,0));
  if(!player.jailed)sentenceT=0;
  restoreTrial(d);
- {const k=d.prisonKit||{};prisonKit={spoon:!!k.spoon,key:!!k.key,dig:clamp(+k.dig||0,0,100)};}
+ {const k=d.prisonKit||{};prisonKit={spoon:!!k.spoon,key:!!k.key,dig:clamp(+k.dig||0,0,100),wk:clamp(k.wk|0,0,3600),pl:k.pl?1:0,vi:k.vi?1:0};}
  (Array.isArray(d.contracted)?d.contracted:[]).forEach(no=>{
    if(no>=1&&no<=72)contracted.add(no|0);});
  const fNos=(Array.isArray(d.followerNos)?d.followerNos:[]).filter(no=>contracted.has(no)).slice(0,1);
@@ -32203,7 +32265,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-295";
+const BUILD="20261231-296";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
