@@ -746,7 +746,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('.panelX:active{transform','#codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}\n.panelX:active{transform')
     R('pl.push("📰 의심 "+','pl.push("📰 기자 의심 "+')
     R('const CHANGELOG=[\n','''const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>3분</b>, 5개 <b>5분</b>, 6개 <b>10분</b>, 7개 <b>20분</b>","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>6분</b>, 5개 <b>10분</b>, 6개 <b>20분</b>, 7개 <b>40분</b>","감옥에 갈 때마다 <b>전과</b>가 쌓여 다음 형이 길어진다. 조용히 지내면 하나씩 지워진다","교도소에서 <b>주방·빨래·상자·의자 만들기</b>로 형을 줄이고, 농구, 반성문, 변호사 면회, 치료도 할 수 있다","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -931,8 +931,8 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R("누구와 함께 재판을 받을까?</div>'+rigBtn()+","누구와 함께 재판을 받을까?</div><div class=\"ctAns\">'+rigBtn()+")
     R("    courtBtns(t));bindCourtBtns();\n   $(\"trPlea\")","    courtBtns(t)+'</div>');bindCourtBtns();\n   $(\"trPlea\")")
     # ===== 별 개수로 정하는 형량: 4개 3분, 5개 5분, 6개 10분, 7개 20분 =====
-    R('function addSentence(n){sentenceT=Math.min(600,sentenceT+n);','const JAIL_STAR={4:180,5:300,6:600,7:1200},JAIL_MAX=1500,koT=n=>{n=Math.ceil(n);const m=Math.floor(n/60),q=n%60;return m?m+"분"+(q?" "+q+"초":""):q+"초";};\nfunction addSentence(n){sentenceT=Math.min(JAIL_MAX,sentenceT+n);')
-    R('Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence)','Math.min(JAIL_MAX,(JAIL_STAR[st]||Math.round(clamp(60+pts*4,60,150)))+extraSentence)')
+    R('function addSentence(n){sentenceT=Math.min(600,sentenceT+n);','const JAIL_STAR={4:360,5:600,6:1200,7:2400},JAIL_MAX=3600,koT=n=>{n=Math.ceil(n);const m=Math.floor(n/60),q=n%60;return m?m+"분"+(q?" "+q+"초":""):q+"초";};\nfunction addSentence(n){sentenceT=Math.min(JAIL_MAX,sentenceT+n);')
+    R('Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence)','Math.min(JAIL_MAX,(JAIL_STAR[st]||Math.round(clamp(60+pts*4,60,150)*2))+extraSentence)')
     R('trial.base=Math.min(480,trial.base+n)','trial.base=Math.min(JAIL_MAX,trial.base+n)')
     R('base:clamp(+t.base||6,5,480)','base:clamp(+t.base||6,5,JAIL_MAX)')
     R('다음에 잡히면 구형 +25초','다음에 잡히면 구형 +1분')
@@ -990,4 +990,26 @@ function talkLines0(c,topic){''')
   player.money-=f;t.lawyer="pro";t.pr=k;t.topLaw=false;t.last="👔 "+PRO_LAW[k].n+" 변호사가 옆자리에 섰다";beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});}
 function openTrial(){
  const t=trial;''')
+    R('(300000+t.base*20000)','(300000+t.base*10000)') # 형은 두 배, 벌금은 그대로
+    # ===== 전과 · 교도소에서 할 일 =====
+    R('let prisonMealT=0,',open('prwork.js','r').read()+'let prisonMealT=0,')
+    R('clamp(60+pts*4,60,150)*2))+extraSentence)','clamp(60+pts*4,60,150)*2))*REC_X[recN()]+extraSentence)')
+    R('last:pros?"👑 검사가 구형을 절반으로 낮췄다":""','last:(pros?"👑 검사가 구형을 절반으로 낮췄다":"")+(recN()?(pros?" · ":"")+"📋 "+recTx(recN())+" · 형이 "+REC_X[recN()]+"배":"")')
+    R('Math.round(t.base*.9));extraSentence=0;trial=null;enterPrison();','Math.round(t.base*.9));extraSentence=0;trial=null;recAdd();enterPrison();')
+    R('Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();','Math.round(t.base*(1-cut)));extraSentence=0;trial=null;recAdd();enterPrison();')
+    R('형을 10% 줄였다.";}','형을 10% 줄였다. <b>"+recTx(recN())+"</b>이 됐다.";}')
+    R('얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}','일을 해서 형을 줄이거나, 탈옥할 방법을 찾아야 한다. <b>"+recTx(recN())+"</b>이 됐다.";}')
+    R('원을 돌려받고 풀려났다.";}','원을 돌려받고 풀려났다."+(t.lawyer==="pro"&&t.pr==="muhyeok"&&recN()?(story.rec=recN()-1,"<br>🥂 권무혁이 예전 기록까지 뒤져 <b>전과 하나</b>를 지웠다."):"");}')
+    R('jh:clamp(+d.jh||0,0,240)','rec:clamp(d.rec|0,0,3),rt:clamp(+d.rt||0,0,1440),jh:clamp(+d.jh||0,0,240)')
+    R(' if(player.jailed)_prNotice=0;',' recTick(dt);if(player.jailed)_prNotice=0;')
+    R('else if(!inCell()){toCell();addSentence(10);','else if(!inCell()&&!pwBusy()){toCell();addSentence(10);')
+    R('if(prisonFree&&prisonPhaseT<20&&!cd._warn){cd._warn=true;if(!inCell())','if(prisonFree&&prisonPhaseT<20&&!cd._warn){cd._warn=true;if(!inCell()&&!pwBusy())')
+    R('초 동안 밥을 먹거나 청소할 수 있다','초 동안 일·농구·식사를 할 수 있다')
+    R(' prWatch(dt);\n if(prisonFree)cd.keyed',' prWatch(dt);pwTick(dt);\n if(prisonFree)cd.keyed')
+    R(' const dug=near(DIG_AT[0]',' {const w=pwAct();if(w)return w;}\n const dug=near(DIG_AT[0]')
+    R(' if(player.prisonSleep)return{label:"E 일어나기"',' if(PW)return pwAct();if(player.prisonSleep)return{label:"E 일어나기"')
+    R('if(prisonFree||inCell()){prSus=0;return;}','if(prisonFree||inCell()||pwBusy()){prSus=0;return;}')
+    R(' floaters.forEach(f=>{if(!inView(f.x,f.y,40))return;',' pwDraw();floaters.forEach(f=>{if(!inView(f.x,f.y,40))return;')
+    R('dig:clamp(+k.dig||0,0,100)}','dig:clamp(+k.dig||0,0,100),wk:clamp(k.wk|0,0,3600),pl:k.pl?1:0,vi:k.vi?1:0}')
+    R('function shortAct(label){','function shortAct(label){const pw=/지금!/.test(label)?"지금!":/주방 일|빨래하기|상자 나르기|의자 만들기/.test(label)?"일하기":/농구 하기/.test(label)?"농구":/반성문/.test(label)?"반성문":/면회 부르기/.test(label)?"면회":/치료받기/.test(label)?"치료":"";if(pw)return pw;')
     return s
