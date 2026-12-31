@@ -746,7 +746,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('.panelX:active{transform','#codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}\n.panelX:active{transform')
     R('pl.push("📰 의심 "+','pl.push("📰 기자 의심 "+')
     R('const CHANGELOG=[\n','''const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>3분</b>, 5개 <b>5분</b>, 6개 <b>10분</b>, 7개 <b>20분</b>","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. <b>국선 변호사</b>는 무료다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["수배 별이 많을수록 형이 길다. 4개 <b>3분</b>, 5개 <b>5분</b>, 6개 <b>10분</b>, 7개 <b>20분</b>","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -893,7 +893,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     # ===== 재판: 혐의·증거·변호사, 큰 법정 =====
     R('function releaseFromJail(){',open('court.js').read()+'function releaseFromJail(){')
     R('  qs:shuffleArr(TRIAL_QS.map((q,i)=>i)).slice(0,3).map(i=>({i,o:shuffleArr([0,1,2])})),openT:1.6};','  max:0,cut:0,openT:1.6};trial.qs=trialMake(trial.charges);')
-    R(' pro:{icon:"👔",name:"변호사 선임"',' gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 나라에서 붙여 준다 · 증거를 가끔 막아 준다"},\n pro:{icon:"👔",name:"변호사 선임"')
+    R(' pro:{icon:"👔",name:"변호사 선임"',' gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 증거를 가끔 막아 준다 · 가끔 A급, 아주 드물게 S급이 온다"},\n pro:{icon:"👔",name:"변호사 선임"')
     R('ds:"나쁜 답을 하나 알려준다 · 판결에 조금 유리"','ds:"증거를 자주 막아 준다 · 판결에 조금 유리"')
     R('ds:"가장 좋은 답을 알려준다 · 판결에 많이 유리"','ds:"증거를 거의 다 막고 좋은 답도 알려준다"')
     R('t.lawyer=t.lawyer||"none";t.step=3;finishTrial();','t.lawyer=t.lawyer||"none";t.step=t.qs.length;finishTrial();')
@@ -910,8 +910,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('aria-label="닫기">✕</button><h2>⚖️ 재판</h2>\'+html);\n $("uiPanel").classList.add("trialField");','aria-label="닫기">✕</button>\'+(n?\'<i class="ctNo">⚖️ \'+n+"</i>":"")+html);\n $("uiPanel").classList.add("trialField");$("uiCard").scrollTop=0;')
     R("trialPanel('<div class=\"sk\">🕴 검사: “피고인을 ","t.who=\"검사\";trialPanel('<div class=\"sk\">🕴 검사: “피고인을 ")
     R(" trialPanel('<div class=\"taskBox\"><b>🧑‍⚖️ 판결: '+title"," t.who=\"판사\";trialPanel('<div class=\"taskBox\"><b>🧑‍⚖️ 판결: '+title")
-    R(" const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n"," const c=id===\"lawyer\"&&t.lawyer===\"gov\"?govLaw():citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n")
-    R(' const on=courtOpen();if(on!==courtZ){',' const on=courtOpen();if(!on&&citizens.some(c=>c._law0))citizens=citizens.filter(c=>!c._law0);\n if(on!==courtZ){')
+    R(" const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n"," const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n")
     # 화면: 크게 보이고 말하는 사람을 따라간다
     a=s.index(' if(window.courtZ)PIX=');b=s.index('\n',a);s=s[:a]+' if(window.courtZ)PIX=Math.max(1.5,Math.round((VW<640?1.35:VH<520?1.3:clamp(Math.min(VW/640,VH*.72/290),1.3,2.2))*DPR*BLOCK*2)/2); /* 법정은 크게, 말하는 사람을 따라간다 */'+s[b:]
     a=s.index('   if(!_cc||timeNow-_ccT>.2){_ccT=timeNow;const q=$("uiCard")');b=s.index('   return _cc;}',a)
@@ -945,4 +944,50 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R("<small>징역 '+jt+'초</small>","<small>징역 '+koT(jt)+'</small>")
     R('const sN=Math.ceil(sentenceT)+"초"','const sN=koT(sentenceT)')
     R('(남은 형량 "+Math.ceil(sentenceT)+"초)"','(남은 형량 "+koT(sentenceT)+")"',2)
+    # ===== 국선 변호사 김병구 =====
+    R('function courtNpc(t,id){return id==="lawyer"&&t.topLaw?"lawyer2":id;}','function courtNpc(t,id){return id!=="lawyer"?id:t.lawyer==="gov"?t.ace===2?"lawyer01":t.ace?"lawyer00":"lawyer0":t.lawyer==="mine"&&thrallIn("lawyer")?thrallIn("lawyer").t.npcId:proOf(t)?proOf(t).npc:t.topLaw?"lawyer2":id;}')
+    R('그만큼 비싸긴 합니다만."}\n];','그만큼 비싸긴 합니다만."},\n {id:"lawyer0",name:"변호사 김병구",role:"하급 국선 변호사",sprite:"cit1",fk:"byeonggu",x:2005,y:1660,flavor:"저, 저기… 국, 국선 변호사 김병구입니다. 도, 돈은 안 받습니다. 저, 정말이에요."},\n {id:"lawyer00",name:"변호사 나태호",role:"20년차 국선 변호사",sprite:"cit1",fk:"taeho",x:2005,y:1060,flavor:"하아… 국선만 이십 년째요. 상담은 짧게 합시다. 서 있는 것도 귀찮으니까."},\n {id:"lawyer01",name:"변호사 강인혜",role:"A급 국선 변호사",sprite:"cit5",fk:"inhye",x:2005,y:1420,flavor:"안녕하세요! 국선 변호사 강인혜예요. 혹시 제 가방 못 보셨… 아, 들고 있네요!"},\n {id:"lawyer03",name:"변호사 문지호",role:"신입 변호사",sprite:"cit6",fk:"jiho",x:2060,y:1480,flavor:"안녕하세요, 변호사 문지호입니다. 힘든 일 있으시면 편하게 말씀하세요."},\n {id:"lawyer04",name:"변호사 한도윤",role:"논리파 변호사",sprite:"cit1",fk:"doyun",x:2060,y:1240,flavor:"한도윤입니다. 결론부터 말씀해 주시면 서로 시간을 아낄 수 있습니다."},\n {id:"lawyer05",name:"변호사 백서린",role:"승률 높은 변호사",sprite:"cit5",fk:"seorin",x:2060,y:1120,flavor:"백서린이에요. 저를 찾는 분들은 대개 급하시던데… 당신은 어느 쪽이에요?"},\n {id:"lawyer06",name:"변호사 권무혁",role:"전설의 변호사",sprite:"cit4",fk:"muhyeok",x:2060,y:1360,flavor:"권무혁일세. 내 이름을 처음 듣는다면, 그만큼 착하게 살았다는 뜻이겠지."}\n];')
+    R('if(n.fix)knDress(c,n.fix);','if(n.fix)knDress(c,n.fix);if(n.fk)fkSet(c,n.fk);')
+    R('FOLK8["n-robber2"].v=2;','FOLK8["n-robber2"].v=2;FOLK8["n-byeonggu"]={im:null,w:236,h:300,tall:272,base:9,n:1,a8:0,rows:FK_ROWS,at:FK_ROWS.map((_,i)=>[[0,i*300,236,300,0,0]])};FOLK8["n-taeho"]={...FOLK8["n-byeonggu"],tall:266};FOLK8["n-inhye"]={...FOLK8["n-byeonggu"],tall:262};FW_NONE.push("n-byeonggu","n-taeho","n-inhye");["jiho","doyun","seorin","muhyeok"].forEach(n=>{FOLK8["n-"+n]={...FOLK8["n-byeonggu"],tall:266};FW_NONE.push("n-"+n);});')
+    R('function talkLines(c,topic){','''const BG_SAY=["저, 저기… 지, 지금 맡은 사건이 여, 여든일곱 건이에요. 오, 오늘 아침에 세 건이 더 왔어요.","어, 어제도 사무실에서 잤습니다. 서, 서류가 이불이에요. 새, 생각보다 따뜻합니다.","제, 제가 말은 더듬어도 기, 기록은 끝까지 읽습니다. 하, 한 장도 안 빼고요.","수, 수임료요? 저, 저는 안 받습니다. 나, 나라에서 조금 나와요. 저, 정말 조금…","이, 이겨 본 적이요? 이, 있습니다! 하, 한 번… 아, 아니, 두 번이요.","서, 서정혁 선배님은 양복이 참 비싸 보이죠. 저, 저는 이 양복 하나로 오 년째입니다.","재, 재판이 있으면 부르세요. 떠, 떨리긴 해도 도, 도망은 안 갑니다."];
+const TH_SAY=["재판이요? 다 거기서 거기예요. 기록 첫 장만 보면 끝이 보입니다.","로펌에서 오라고는 하죠. 근데 출근이 아홉 시래요. 안 갑니다.","이긴 횟수요? 안 셉니다. 세는 게 더 귀찮아서.","병구요? 애는 착해요. 서류를 다 읽는 게 문제지. 중요한 건 한 장인데.","제가 배당될 일은 거의 없을 겁니다. 순번표를 자꾸 뒤로 넣거든요.","커피나 한 잔 합시다. 아, 가지러 가기 귀찮네. 됐습니다."];
+const IH_SAY=["오늘 법원에 비둘기가 들어왔거든요? 제가 변호해 줬어요. 무죄로 날아갔어요!","법전으로 라면 냄비 받치면 안 되는 거 아시죠? 저는 어제 알았어요.","재판 들어가기 전에 꼭 젤리를 하나 먹어요. 곰 모양은 미안해서 못 먹고요.","이의 있습니다! …아, 습관이에요. 편의점에서도 가끔 해요.","병구 선배 서류요? 제가 들어 드리려다 다 쏟았어요. 순서는… 비밀이에요.","엉뚱하다는 말은 많이 듣는데요, 재판에서는 꽤 잘해요. 진짜예요!","태호 선배님은 의자만 보이면 앉아요. 의자가 선배님을 부르나 봐요."];
+function talkLines(c,topic){if(c.npcId==="lawyer01")return topic==="daily"?pick(IH_SAY):pick(["있잖아요! ","아, 그거요! ","비밀인데요… "])+talkLines0(c,topic);if(c.npcId==="lawyer00")return topic==="daily"?pick(TH_SAY):"하아… "+talkLines0(c,topic);if(c.npcId!=="lawyer0")return talkLines0(c,topic);return topic==="daily"?pick(BG_SAY):stut(talkLines0(c,topic));}
+function talkLines0(c,topic){''')
+    R('["판사","검사","변호사","할머니"]','["판사","검사","변호사","국선","할머니"]')
+    R(' c.courtSit={face:q[2]};c.sit={face:q[2]};}',' c.courtSit={face:q[2],up:id==="lawyer"&&!!c.fk};c.sit=c.courtSit.up?null:{face:q[2]};if(!c.sit)c.y-=14;} /* 국선 변호사는 서 있다 */')
+    R('||!!c.courtSit;','||!!c.courtSit&&!c.courtSit.up;')
+    R('c.sit={face:c.courtSit.face};return;}','c.sit=c.courtSit.up?null:{face:c.courtSit.face};return;}')
+    R('player.money-=fee;t.lawyer=k;','player.money-=fee;t.lawyer=k;if(k==="gov"){t.ace=govRoll();t.last=t.ace===2?"🌼 A급! 강인혜가 뛰어오다 문턱에 걸릴 뻔하고 활짝 웃었다":t.ace?"🎉 S급 당첨! 20년차 국선 변호사 나태호가 하품을 하며 들어왔다":"📄 김병구가 서류를 잔뜩 안고 뛰어 들어왔다";}')
+    R('+LAWYERS[t.lawyer].bonus','+LAWYERS[t.lawyer].bonus+(t.ace===2?1:t.ace?2:0)+(proOf(t)?proOf(t).b:0)')
+    R(' if(!trial.charges.length)',' trial.pr=Object.prototype.hasOwnProperty.call(PRO_LAW,t.pr)?t.pr:null;trial.ace=trial.lawyer==="gov"?t.ace===2?2:t.ace?1:0:0;if(!trial.charges.length)')
+    # ===== 국선 변호사 직접 대화 · 번호 =====
+    R('const mnKey=e=>{if(!e)return null;',open('lawtalk.js','r').read()+'const mnKey=e=>{if(!e)return null;if(e.npcId&&LAWT[e.npcId])return lwKey(e.npcId);')
+    R(' if(a[0]==="s"){const z=bizGet(a[1])',' {const D=lwOf(K);if(D)return{n:D.n,tn:D.n,kn:1,law:1,j:D.j,a:D.a,p:D.p,b:-1,bn:"선배님",fk:D.fk,up:citizens.some(c=>c.npcId===a[2]&&!c.dead),tier:0};}\n if(a[0]==="s"){const z=bizGet(a[1])')
+    R('const mnFace=(I,z)=>I.c?','const mnFace=(I,z)=>I.fk?\'<div style="flex:0 0 \'+z+\'px;height:\'+z+\'px;border-radius:50%;background:#2a2230 url(assets/folk8-n-\'+I.fk+\'-v1.webp) 50% 0/150% auto no-repeat"></div>\':I.c?')
+    R('function mnSay(K,k,o){const I=mnI(K),L=String((MT[k]||MT.unk)[I.p]).split("|")','function mnSay(K,k,o){const I=mnI(K),D=lwOf(K),L=String(D&&D[k]&&k.length>1&&typeof D[k]==="string"?D[k]:(MT[k]||MT.unk)[I.p]).split("|")')
+    R('mnL[K]=t;return mnFill(I,t,o);}','mnL[K]=t;{const r=mnFill(I,t,o);return K==="s:law:lawyer0"?stut(r):r;}}')
+    R('{const r=phRude(t);if(r)return mnInsult(K,r,live,e);}','{const r=phRude(t);if(r)return mnInsult(K,r,live,e);}if(I.law){const r=lwRead(K,t,say);if(r)return r;}')
+    R(' if(rel){const m=mnMsg(raw);',' if(rel&&!I.law){const m=mnMsg(raw);')
+    R('J.m?["따라와","순찰해","돌아와","힘들지 않아?"]:','J.law?["변호해 줄 수 있어?","재판 비결 알려 줘",p.o?"뭐 해?":"번호 알려 줘"]:J.m?["따라와","순찰해","돌아와","힘들지 않아?"]:')
+    R('+sec("가게 사람",A.filter(k=>k[0]==="s"))','+sec("변호사",A.filter(lwOf))+sec("가게 사람",A.filter(k=>k[0]==="s"&&!lwOf(k)))')
+    R('if(I.shop)return I.sh;const id=K.slice(2)','if(I.shop)return I.sh;if(I.law)return"법원 근처";const id=K.slice(2)')
+    R('''    '<button class="dBtn" data-talk="daily">💬 일상 이야기</button>'+''','''    (LAWT[c.npcId]?'<button class="dBtn" id="lwT">✏️ 직접 말하기</button>':'')+
+    '<button class="dBtn" data-talk="daily">💬 일상 이야기</button>'+''')
+    R('   knFace(c,$("knF"));$("uiClose").onclick=closePanel;','   knFace(c,$("knF"));$("uiClose").onclick=closePanel;if($("lwT"))$("lwT").onclick=()=>openMan(lwKey(c.npcId),true,c);')
+    # ===== 돈 받는 변호사 고르기 =====
+    R('(id==="lawyer"&&s.t.npcId==="lawyer2")','(id==="lawyer"&&/^lawyer\\d/.test(s.t.npcId||""))')
+    R('LAW_HELP[t&&t.npcId==="lawyer2"?"lawyer":t&&t.npcId]','LAW_HELP[t&&/^lawyer\\d/.test(t.npcId||"")?"lawyer":t&&t.npcId]')
+    R('ds:"증거를 자주 막아 준다 · 판결에 조금 유리"','ds:"문지호부터 진 적 없는 권무혁까지 고른다"')
+    R("fee=Math.round(l.fee(t.stars)*rlCut(\"law\")),no=player.money<fee;","fee=Math.round(l.fee(t.stars)*(k===\"pro\"?PRO_LAW.jiho.fee:1)*rlCut(\"law\")),no=player.money<fee;")
+    R("(fee?fee.toLocaleString()+\"원 · \":\"\")+(no?\"돈이 부족하다\":l.ds)","(fee?fee.toLocaleString()+\"원\"+(k===\"pro\"?\"부터\":\"\")+\" · \":\"\")+(no?\"돈이 부족하다\":l.ds)")
+    R('const k=b.dataset.lw,fee=','const k=b.dataset.lw;if(k==="pro"){proPick(t);return;}const fee=')
+    R('function openTrial(){\n const t=trial;','''function proPick(t){const K=Object.keys(PRO_LAW),F=p=>Math.round(LAWYERS.pro.fee(t.stars)*p.fee*rlCut("law"));if(trial!==t||t.lawyer)return;
+ trialPanel('<div class="sk">👔 어느 변호사를 부를까? · 💰 '+player.money.toLocaleString()+'원</div><div class="ctAns">'+K.map((k,i)=>{const p=PRO_LAW[k],f=F(p),no=player.money<f;
+  return'<button class="dBtn gold" data-nk="'+(i+1)+'" data-pl="'+k+'"'+(no?" disabled":"")+'><b>'+(i+1)+'</b> '+p.n+' <small>'+f.toLocaleString()+'원 · 방어 '+Math.round(p.def*100)+'% · '+(no?"돈이 부족하다":p.ds)+'</small></button>';}).join("")+
+  '<button class="dBtn" data-nk="6" id="plBk"><b>6</b> ← 다시 고르기</button></div>');$("plBk").onclick=openTrial;
+ $("uiCard").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const k=b.dataset.pl,f=F(PRO_LAW[k]);if(trial!==t||t.lawyer||player.money<f)return;
+  player.money-=f;t.lawyer="pro";t.pr=k;t.topLaw=false;t.last="👔 "+PRO_LAW[k].n+" 변호사가 옆자리에 섰다";beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});}
+function openTrial(){
+ const t=trial;''')
     return s

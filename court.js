@@ -16,7 +16,8 @@ const CT_ANS=[[["그 증거를 누가 언제 찾았는지 확인해 주십시오
  [["그 시간에 다른 곳에 있었습니다. 카드 기록을 보시면 압니다",2],["우연히 지나가던 길이었습니다",1],["잘 찾았네요. 대단하십니다",0]],
  [["그것만으로는 제가 했다고 말할 수 없습니다",2],["뭔가 잘못된 것 같습니다",1],["누가 넘겼습니까? 가만두지 않겠습니다",0]]];
 const CT_WIT=[TRIAL_QS[3],["🙍 목격자","맞아요, 저 사람이었어요. 밤이었지만 확실해요.",[["그 골목에는 가로등이 있었습니까?",2],["밤에는 다들 비슷해 보입니다",1],["밤길 조심하시죠",0]]],["🙍 목격자","도망가는 뒷모습을 봤습니다. 머리 모양이 똑같아요.",[["뒷모습만 보고 저라고 하신 겁니까?",2],["흔한 머리 모양입니다",1],["앞모습도 보여 드릴까요?",0]]]];
-const CT_DEF={gov:.45,pro:.7,top:.92,mine:.92};
+/* 무료 국선: 거의 김병구, 가끔 A급 강인혜, 아주 드물게 20년차 S급 나태호 (t.ace 0·2·1) */
+const GOV_ACE=.03,GOV_A=.2,govRoll=()=>{const r=Math.random();return r<GOV_ACE?1:r<GOV_ACE+GOV_A?2:0;},CT_DEF={ace:.95,inh:.65,gov:.45,pro:.7,top:.92,mine:.92};
 const CT_WHO={"판사":[750,215,"judge"],"검사":[250,425,"prosecutor"],"변호":[1250,385,"lawyer"],"목격":[750,520,""],"나":[1250,570,""]};
 function trialMake(charges){ /* 혐의가 많을수록 질문도 많다: 다섯에서 아홉 */
  const o=()=>shuffleArr([0,1,2]),q=[];
@@ -28,15 +29,22 @@ function trialQ(t,q){ /* [말하는 사람, 말, 답, 증거] */
  return(q.k==="wit"?CT_WIT:TRIAL_QS)[q.i];}
 const trialQOk=(t,q)=>!!q&&Array.isArray(q.o)&&[0,1,2].every(x=>q.o.includes(x))&&(q.k==="adm"?!!t.charges[q.c]:q.k==="evi"?!!t.charges[q.c]&&!!ctEvi(t.charges[q.c][0])[2][q.e]&&!!CT_ANS[q.a]:q.k==="wit"?!!CT_WIT[q.i]:q.k==="etc"&&!!TRIAL_QS[q.i]);
 const trialSc=t=>t.max?Math.round(t.score/t.max*6):t.score;
-/* 국선 변호사: 재판 동안만 법정에 나온다 */
-function govLaw(){let c=citizens.find(q=>q._law0&&!q.dead);if(!c){c=makeCitizen();c._law0=1;c.sprite="cit5";c.acc=null;fkSet(c,"office-f");{const P=FOLK8["n-office-f"];if(P&&!P.im)folkLoad(P,"n-office-f");}c.x=2060;c.y=1870;citizens.push(c);}return c;}
+/* 국선 변호사 김병구: 말을 더듬는다. 낱말 첫 글자를 한 번 더 말한다 */
+/* 돈을 받는 변호사: 비쌀수록 잘 막는다. t.pr에 고른 사람 이름표를 적는다 */
+const PRO_LAW={jiho:{npc:"lawyer03",n:"문지호",def:.6,b:-1,fee:.5,ds:"다정한 신입 · 값이 싸다",say:[" 제가 꼭 지켜 드릴게요."," 이분, 나쁜 분 아닙니다."],y:"🙂 문지호가 돌아보며 살짝 웃었다",x:"😟 문지호가 “죄송해요, 다음엔 꼭…” 하고 고개를 숙였다"},
+ yun:{npc:"lawyer",n:"윤세아",def:.7,b:0,fee:1,ds:"형사 전문 · 무난하게 잘한다",say:[""],y:"",x:""},
+ doyun:{npc:"lawyer04",n:"한도윤",def:.78,b:0,fee:2,tip:1,ds:"침착한 논리파 · 좋은 답도 알려준다",say:[" 이상이 첫째, 둘째는 필요도 없겠군요."," 감정이 아니라 기록으로 말씀드리는 겁니다."],y:"👓 한도윤이 안경을 밀어 올리며 자료를 덮었다",x:"👓 한도윤이 조용히 다음 자료를 폈다"},
+ seorin:{npc:"lawyer05",n:"백서린",def:.86,b:1,fee:5,tip:1,ds:"거의 지지 않는다 · 좋은 답도 알려준다",say:[" 검사님, 준비가 그것뿐인가요?"," 더 하실 말씀 있으세요? 없으시겠죠."],y:"💄 백서린이 여유롭게 웃으며 머리를 넘겼다",x:"💄 백서린이 “흥, 하나쯤은 드리죠” 하고 웃었다"},
+ muhyeok:{npc:"lawyer06",n:"권무혁",def:.97,b:2,fee:20,tip:1,ds:"진 적 없는 전설 · 좋은 답도 알려준다",say:[" 재판장님도 이미 아시리라 믿습니다."," 젊은 검사님, 이건 내가 가르친 내용일 텐데."],y:"🥂 권무혁이 눈짓 한 번으로 법정을 조용하게 만들었다",x:"🥂 권무혁이 미소를 거두고 소매를 매만졌다"}};
+const proOf=t=>t&&t.lawyer==="pro"?PRO_LAW[t.pr]||PRO_LAW.yun:null;
+const stut=s=>{let n=0;return s.replace(/(^|[ “])([가-힣])(?=[가-힣])/g,(m,a,b)=>n++%3?m:a+b+", "+b);};
 function trialAsk(t){
- const q=t.qs[t.step],Q=trialQ(t,q),L=t.lawyer,n=t.qs.length,step=t.step,best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0),good=L==="top"||L==="mine",e=Q[3];
- const def=(q.k==="evi"||q.k==="wit")&&CT_DEF[L];t.who=Q[0].split(" ")[1].slice(0,2);
+ const q=t.qs[t.step],Q=trialQ(t,q),L=t.ace===2?"inh":t.ace?"ace":t.lawyer,n=t.qs.length,step=t.step,P=proOf(t),best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0),good=L==="top"||L==="mine"||L==="ace"||!!(P&&P.tip),e=Q[3];
+ const def=(q.k==="evi"||q.k==="wit")&&(P?P.def:CT_DEF[L]);t.who=Q[0].split(" ")[1].slice(0,2);
  trialPanel('<div class="ctLine">'+(t.last?"<small>"+escHtml(t.last)+"</small>":"")+(e?'<span class="ctEvi">'+e[0]+" 증거 · "+e[1]+"</span>":"")+"<b>"+Q[0]+"</b> “"+Q[1]+"”</div>"+
-  '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def?"":good&&x===best?" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
+  '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def?"":good&&x===best?L==="ace"?" 💡 “그냥 이걸로 해요”":" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
    return'<button class="dBtn'+(tip&&good?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> '+Q[2][x][0]+(tip?"<small>"+tip+"</small>":"")+(q.k==="adm"&&x===0?"<small> 형이 10% 줄어든다</small>":"")+"</button>";}).join("")+
-  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 변호사에게 맡긴다<small> 막아 낼 확률 '+Math.round(def*100)+"%</small></button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
+  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 '+(L==="gov"?"김병구":L==="ace"?"나태호":L==="inh"?"강인혜":P?P.n:"변호사")+'에게 맡긴다<small> 막아 낼 확률 '+Math.round(def*100)+"%</small></button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
  const go=(v,say)=>{t.score+=v;t.max+=2;t.step++;t.last=say;beep(v===2?988:v===1?660:220,.14,v?"triangle":"square",.05);saveGame(false);};
  $("uiCard").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{
   if(trial!==t||t.step!==step)return;const x=b.dataset.an|0,v=Q[2][x][1];
@@ -44,7 +52,7 @@ function trialAsk(t){
   go(v,v===2?"✅ 판사가 고개를 끄덕였다":v===1?"➖ 판사의 표정은 그대로다":"❌ 판사가 얼굴을 찌푸렸다");openTrial();});
  if($("trDef"))$("trDef").onclick=()=>{
   if(trial!==t||t.step!==step)return;const ok=q.r<def;t.who="변호";
-  trialPanel('<div class="ctLine"><b>👔 변호사</b> “이의 있습니다! '+(e?e[3]:"증인은 그날 술을 마셨습니다. 똑똑히 봤다는 말은 믿기 어렵습니다!")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 판사를 바라본다</button></div>',(step+1)+" / "+n);
+  trialPanel('<div class="ctLine"><b>👔 변호사</b> '+(L==="gov"?"김병구 ":L==="ace"?"나태호 ":L==="inh"?"강인혜 ":P?P.n+" ":"")+'“'+(x=>L==="gov"?stut(x):L==="ace"?"하아… "+x+" 이거 이십 년 전에도 본 겁니다. 빨리 끝냅시다.":L==="inh"?"잠깐만요, 잠깐만요! "+x+" "+pick(["방금 저 좀 멋있지 않았어요?","어젯밤 꿈에서 연습한 그대로예요!","아, 서류를 거꾸로 들고 있었네요. 그래도 맞아요!","이거 끝나면 떡볶이 먹으러 가요!"]):P?x+pick(P.say):x)("이의 있습니다! "+(e?e[3]:"증인은 그날 술을 마셨습니다. 똑똑히 봤다는 말은 믿기 어렵습니다!"))+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 판사를 바라본다</button></div>',(step+1)+" / "+n);
   beep(523,.16,"square",.05);
-  $("trNext").onclick=()=>{if(trial!==t||t.step!==step)return;t.who="판사";go(ok?2:0,"");
+  $("trNext").onclick=()=>{if(trial!==t||t.step!==step)return;t.who="판사";go(ok?2:0,L==="gov"?ok?"✅ 김병구가 안경을 고쳐 쓰며 작게 웃었다":"📄 김병구가 서류를 와르르 떨어뜨렸다":L==="ace"?ok?"😪 나태호가 하품을 하며 자리에 앉았다":"😪 나태호가 “에이, 귀찮게…” 하고 중얼거렸다":L==="inh"?ok?"🌼 강인혜가 신나서 손을 번쩍 들었다가 얼른 내렸다":"🌼 강인혜가 “어라, 이게 아닌데?” 하고 고개를 갸웃했다":P?ok?P.y:P.x:"");
    trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+(ok?e?"이의를 받아들입니다. 이 증거는 빼겠습니다.":"이의를 받아들입니다. 증인은 내려가 주십시오.":"이의를 기각합니다. 계속하세요.")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 계속</button></div>',(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};};};}
