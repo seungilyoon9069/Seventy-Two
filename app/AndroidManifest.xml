@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.castle.game" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <application android:label="캐슬" android:icon="@mipmap/ic" android:allowBackup="true" android:fullBackupContent="@xml/bk" android:dataExtractionRules="@xml/bk31" android:hardwareAccelerated="true" android:largeHeap="true" android:usesCleartextTraffic="false" android:appCategory="game" android:resizeableActivity="true" android:theme="@style/T">
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true"/>
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

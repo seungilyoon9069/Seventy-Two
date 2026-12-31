@@ -29,6 +29,7 @@
  /* 휴대폰이 허락하면 화면 자체를 돌린다. 그러면 글자판도 같은 방향으로 나온다. 안 되면 위의 틀 돌리기를 쓴다 */
  var tried=0,lock=function(){var o=screen.orientation,e=d.documentElement;if(tried||dir==="auto"||!o||!o.lock||!e.requestFullscreen)return;tried=1;
   Promise.resolve(d.fullscreenElement?0:e.requestFullscreen()).then(function(){return o.lock(dir==="land"?"landscape":"portrait");}).then(fit,function(){if(d.fullscreenElement)d.exitFullscreen().catch(function(){});fit();});};
+ window.__rot=function(){return rot;};
  window.__dir=function(v){dir=v;tried=0;if(v==="auto"){try{screen.orientation.unlock();}catch(e){}if(d.fullscreenElement)d.exitFullscreen().catch(function(){});}else lock();try{localStorage.setItem(K,v);}catch(e){}fit();};
  window.__typ=function(v){clearTimeout(t);if(v){typ=true;fit();}else t=setTimeout(function(){typ=false;scrollTo(0,0);fit();},420);};
  if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);}

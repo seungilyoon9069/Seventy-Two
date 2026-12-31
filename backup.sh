@@ -6,6 +6,7 @@ find $B -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 mkdir -p $B/wk $B/on
 cp turn.html *.py *.js *.css *.cjs *.json *.sh $B/ 2>/dev/null; cp wk/pre_vl.html wk/*.json $B/wk/ 2>/dev/null
 cp on/*.py on/*.js on/*.json on/*.cjs $B/on/ 2>/dev/null
+mkdir -p $B/app; cp -r app/src app/res app/AndroidManifest.xml app/mk.sh $B/app/ # 서명 열쇠(app/key)는 절대 넣지 않는다
 cat > $B/README.md <<'R'
 # 캐슬 원본 보관
 게임을 만드는 데 쓰는 원본. 완성된 게임은 main 가지에 있다.
