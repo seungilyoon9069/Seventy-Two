@@ -1467,7 +1467,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>🏠 집 버튼</b> — 화면 오른쪽 위 <b>🏠 집</b> 버튼을 누르면 내가 산 집으로 자동 이동한다. 집은 출입구에서 매물을 보고 산다. 경찰이 쫓는 중(3성 이상 추격)에는 못 간다. 지도에 내 집이 노란 집 표시로 뜬다.<br>
     <b>🚖 택시</b> — 택시에 가까이 가서 타기를 고르면 <b>지도에서 목적지를 찍어</b> 요금(기본 4,800원+거리)을 확인하고 자동으로 이동한다. 이동 중 화면에서 남은 거리·요금이 보이고, 중간에 내리면 남은 거리만큼 환불된다. 훔쳐 타기도 여전히 가능하다.<br>
     <b>🚌 버스</b> — 정류장에서 <b>노선·정류장을 고르거나 지도에서 정류장을 찍으면</b> 요금 1,500원으로 버스가 차도를 달려 데려다준다.<br>
-    <b>⚔ 경쟁 계약자·서울시장</b> — 죽이는 것도 가능하다. 공격하면 상대가 능력을 드러내며 반격한다. 신상공개됐거나 먼저 공격해온 계약자는 정당방위·감사로 끝나지만, 아직 정체가 안 드러난 계약자나 시장을 사람들 앞에서 죽이면 목격 신고와 큰 수배가 따른다. 쓰러뜨려도 시간이 지나면 더 강해져 돌아오니, 성장 속도를 보고 상대하라.
+    <b>⚔ 경쟁 계약자·서울시장</b> — 죽이는 것도 가능하다. 공격하면 상대가 능력을 드러내며 반격한다. 신상공개됐거나 먼저 공격해온 계약자는 정당방위·감사로 끝나지만, 아직 정체가 안 드러난 계약자를 사람들 앞에서 죽이면 목격 신고와 큰 수배가 따른다. <b>AI봇과 싸우는 것만으로는 경찰이 오지 않는다.</b> 싸우다 시민을 다치게 하면 신고가 들어가고, 죽이면 바로 출동한다. 쓰러뜨려도 시간이 지나면 더 강해져 돌아오니, 성장 속도를 보고 상대하라.
   </div>
   </div>
 
@@ -3231,7 +3231,7 @@ function contractorCounter(e){
  e.aggro=true;e.mode="live";
  if(e.rival)e.goal="fight";
  const wit=contractorWitnesses(e,380);
- if(wit>=3&&!e._wasExposed&&!e._attackReported){
+ if(wit>=3&&!e.rival&&!e._wasExposed&&!e._attackReported){
    e._attackReported=true;
    toast("👀 목격자 "+wit+"명 앞에서 계약자를 공격했다<br>시민 눈에는 평범한 사람을 때린 것으로 보였다 — 신고 위험!",4600);
    reportCrime(6,"계약자 공격 목격",{x:e.x,y:e.y,chance:Math.min(0.9,0.35+0.1*wit)});
@@ -3264,7 +3264,7 @@ function contractorCounter(e){
  floater(e.x,e.y-96,"😈 계약자의 반격! 능력은 아직 모른다","#e9d5ff");
  beep(320,.16,"sawtooth",.045);
  /* 가까운 경찰은 계약자 쪽으로 개입한다 (시장 경호 경찰은 시장 편) */
- police.filter(q=>!q.dead&&!q.chase&&!(q.charmedT>0)&&!(e.mayor&&q.mayorGuardT>0)&&dist(q,e)<520)
+ if(!e.rival)police.filter(q=>!q.dead&&!q.chase&&!(q.charmedT>0)&&!(e.mayor&&q.mayorGuardT>0)&&dist(q,e)<520)
    .slice(0,2).forEach(q=>{q.investigate={x:e.x,y:e.y,t:12};
      floater(q.x,q.y-92,"🚔 악마 계약자다! 개입한다","#bfe0ff");});
 }
@@ -3451,7 +3451,7 @@ function contractorUseAbility(e,target,opts){
    e.detectBuffT=12;
    floater(e.x,e.y-100,"🔮 탐지! 숨을 곳은 없다","#c4b5fd");
    if(e.mayor)mayorScheme(e,"police",true);
-   else police.filter(q=>!q.dead&&dist(q,e)<620).slice(0,2)
+   else if(!e.rival)police.filter(q=>!q.dead&&dist(q,e)<620).slice(0,2)
      .forEach(q=>{q.investigate={x:player.x,y:player.y,t:14};});
    shoot(angTo,540,dmgBase*0.8,10,false);
  }else if((type==="charm"||type==="mindcontrol")&&!rivalAngry(e)){ /* 내가 먼저 치지 않았으면 남을 시켜 때리지 않는다 */
@@ -3461,7 +3461,7 @@ function contractorUseAbility(e,target,opts){
    citizens.filter(c=>!c.dead&&!(c.charmedT>0)&&dist(c,e)<360).slice(0,e.mayor?5:3)
      .forEach(c=>{c.counterTarget=player;c.counterT=16;c.panic=0;c.act=null;c.chatWith=null;n++;
        floater(c.x,c.y-88,e.mayor?"💗 시장님 명령이다!":"💗 계약자님 명령이다!","#ff8fab");});
-   police.filter(q=>!q.dead&&!(q.charmedT>0)&&dist(q,e)<520).slice(0,e.mayor?3:1)
+   if(!e.rival)police.filter(q=>!q.dead&&!(q.charmedT>0)&&dist(q,e)<520).slice(0,e.mayor?3:1)
      .forEach(q=>{q.mayorOrderT=18;q.mayorGuardT=Math.max(q.mayorGuardT||0,24);n++;});
    enemies.filter(o=>!o.dead&&o.kind==="city"&&o.sub==="robber"&&dist(o,e)<620).slice(0,2)
      .forEach(o=>{o.mayorHireT=30;o.aggro=true;n++;});
@@ -3611,11 +3611,14 @@ function restoreRivals(list){
  });
 }
 /* 이 계약자를 내가 최근(90초)에 때렸나, 또는 수사로 내 이름이 시장에게 넘어갔나. 가만히 있는 플레이어에게 경찰·시민·강도를 보내지 않는다 */
+/* 나와 AI봇이 싸우는 중인가 (경찰은 끼어들지 않는다) */
+const pvWith=e=>!!e&&!!e.rival&&timeNow-(e._playerHitT===undefined?-99:e._playerHitT)<20;
+const pvOn=()=>enemies.some(e=>!e.dead&&(pvWith(e)||/^(hg|ic)-boss$/.test(e.npcId||"")&&e._foe===player)&&dist(e,player)<900);
 function rivalAngry(e){return !!e&&e.mayor&&!!story.named||!!e&&timeNow-(e._playerHitT===undefined?-999:e._playerHitT)<90;}
 function mayorScheme(e,kind,force){
  if(!e||!e.mayor||e.dead)return;
  const d=dist(e,player);
- const angry=rivalAngry(e);
+ const angry=rivalAngry(e);if(angry){police.forEach(q=>{q.mayorOrderT=q.mayorGuardT=0;});if(kind==="police")kind=Math.random()<.5?"robber":"rally";}
  if(!force&&d>2600||(kind==="robber"||kind==="rival")&&!angry)kind="profit";
  if(kind==="police"){
    const cops=police.filter(q=>!q.dead&&!q.soldier&&!(q.charmedT>0))
@@ -3653,8 +3656,8 @@ function mayorScheme(e,kind,force){
        if(angry&&d<1200&&stealthT<=0){c.counterTarget=player;c.counterT=15;c.panic=0;c.act=null;c.chatWith=null;
          floater(c.x,c.y-88,"👑 시장님 말씀이다! 저 사람을 막아라!","#ffe9a8");}
        else floater(c.x,c.y-88,"👑 시장님 만세!","#ffe9a8");});
-   police.filter(q=>!q.dead&&!q.soldier&&dist(q,e)<900).slice(0,2)
-     .forEach(q=>{q.mayorGuardT=50;if(angry&&d<1300&&stealthT<=0)q.mayorOrderT=20;});
+   if(!angry)police.filter(q=>!q.dead&&!q.soldier&&dist(q,e)<900).slice(0,2)
+     .forEach(q=>{q.mayorGuardT=50;});
    const gain=irand(90,260)*10000;
    rivalGainMoney(e,gain,"시민 후원금·행사비");
    e.influence=clamp((e.influence||0)+4,0,100);
@@ -3709,7 +3712,7 @@ function rivalRecognize(e,d){
    if(!e._metPlayer){
      e._metPlayer=true;
      floater(e.x,e.y-112,story.watch>0?"👑 뉴스에서 본 얼굴이군. 수상한데…":"👑 너도 계약자군. 능력은 모르겠지만, 서울은 내 거다","#ffd60a");
-     toast("👑 <b>서울시장 한태석이 너를 알아봤다</b><br>계약자라는 것만 안다 — 서로 능력은 모른다<br>"+(story.named?"수사 기록에서 네 이름을 봤다. 이제 경찰을 보낸다":"아직 이름은 모른다. 먼저 때리지 않으면 경호만 한다"),5600);
+     toast("👑 <b>서울시장 한태석이 너를 알아봤다</b><br>계약자라는 것만 안다 — 서로 능력은 모른다<br>"+(story.named?"수사 기록에서 네 이름을 봤다. 이제 사람들을 보낸다":"아직 이름은 모른다. 먼저 때리지 않으면 경호만 한다"),5600);
      mayorScheme(e,"police",true);
    }else floater(e.x,e.y-108,pick(["👑 또 왔군, 계약자","👑 내 도시에서 사라져라","👑 네 악마가 뭔지 보여줘라"]),"#ffd60a");
  }else{
@@ -10709,6 +10712,7 @@ function addTips(l,pts,why,x,y){
    toast("👁 <b>목격자가 봤다!</b> 🚨 표시가 뜬 사람이 곧 신고한다<br>그 전에 홀리거나 입을 막으면 아무도 너인 줄 모른다",4600);}
  updateHUD();}
 function powerSeen(){ /* 거리에서 악마 능력을 쓰는 모습 */
+ if(pvOn())return;
  const cm=camSees();if(cm&&timeNow-_camPowT>4){_camPowT=timeNow;if(Math.random()<.75){shoot4("power",cm);return;}}
  if(stealthT>0||inInterior||inStation||player.jailed||wanted>0||timeNow-_powT<8)return;
  const see=(q,rr)=>!q.dead&&!isThrall(q)&&!(q.charmedT>0)&&dist(q,player)<rr&&lineOfSight(q.x,q.y,player.x,player.y);
@@ -13944,7 +13948,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
      floater(e.x,e.y-100,"👁 계약자다! 능력은 아직 모른다","#e9d5ff");
    burst(e.x,e.y-34,"#c084fc",18,220);
    if(e.mayor&&byPlayer&&!e._mayorAttackWarned){e._mayorAttackWarned=true;
-     floater(e.x,e.y-112,"👑 감히 시장을 공격해? 경찰! 강도들!","#ffd60a");
+     floater(e.x,e.y-112,"👑 감히 시장을 공격해? 저놈을 막아라!","#ffd60a");
      mayorScheme(e,"police",true);}
  }
  if(e.hp>0){
@@ -14059,10 +14063,9 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
          toast("👑 <b>서울시장을 쓰러뜨렸다. 아무도 못 봤다.</b><br>5분 뒤 더 강해져 돌아올 수 있다",5600);
          setTimeout(()=>news("속보: 서울시장 한태석이 행방불명됐습니다. 시청은 긴급 회의를 열었습니다."),4000);
        }else{
-         toast("👑 <b>서울시장을 쓰러뜨렸지만 목격자가 "+(witC+witP)+"명이다!</b><br>시민 눈에는 시장을 살해한 것으로 보였다",6200);
-         news("속보: 서울시장 한태석이 습격당해 쓰러졌습니다. 경찰이 용의자를 추적 중입니다.");
+         toast("👑 <b>서울시장을 쓰러뜨렸지만 목격자가 "+(witC+witP)+"명이다!</b><br>5분 뒤 더 강해져 돌아올 수 있다",6200);
+         news("속보: 서울시장 한태석이 습격당해 쓰러졌습니다. 시청은 긴급 회의를 열었습니다.");
          sns("📱 SNS: 시장님이 쓰러졌어요… 악마 같은 게 옆에 있었어요 #속보");
-         reportCrime(18,"서울시장 살해 목격",{auto:true});
          citizens.filter(c=>!c.dead&&Math.hypot(c.x-e.x,c.y-e.y)<420)
            .forEach(c=>{c.panic=Math.max(c.panic,4);});
        }
@@ -14077,6 +14080,9 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
      }else if(witC+witP===0||stealthT>0){
        toast("⚔ 악마 계약자 "+showName(e)+"을(를) 쓰러뜨렸다. <b>아무도 못 봤다.</b>");
        setTimeout(()=>news("속보: 악마 계약자로 추정되는 "+showName(e)+"("+e.cage+")이(가) 숨진 채 발견됐습니다. 범인의 흔적은 아직 찾지 못했습니다."),5000);
+     }else if(e.rival){
+       toast("⚔ <b>"+showName(e)+" Lv."+e.rivalLv+"을(를) 쓰러뜨렸다!</b><br>시간이 지나면 더 강해져 돌아온다",4600);
+       news("속보: "+placeName()+"에서 큰 싸움이 벌어졌다는 목격담이 이어지고 있습니다.");
      }else{
        e.dead=false;exposeContractor(e,"시민들 앞에서 쓰러지는 장면이 목격됐습니다.");e.dead=true;
        toast("⚔ 악마 계약자를 쓰러뜨렸지만 <b>목격자가 "+(witC+witP)+"명</b>이다!<br>시민 눈에는 평범한 사람을 죽인 것으로 보였다 — 신고 위험!",5200);
@@ -19450,11 +19456,11 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      :(!p.chase?enemies.filter(e=>!e.dead&&e.kind==="possessed"&&e.revealed&&dist(p,e)<520)
        .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null);
    if(p.possessedTarget&&(p.possessedTarget.dead||!p.possessedTarget.revealed))p.possessedTarget=null;
-   const demonNearP=!p.chase?enemies.filter(e=>!e.dead&&(e.kind==="lesser"||(e.kind==="contractor"&&e.abilityKnown&&!e.exposed&&!(e.mayor&&p.mayorGuardT>0)))&&dist(p,e)<210)
+   const demonNearP=!p.chase?enemies.filter(e=>!e.dead&&(e.kind==="lesser"||(e.kind==="contractor"&&e.abilityKnown&&!e.exposed&&!pvWith(e)&&!(e.mayor&&p.mayorGuardT>0)))&&dist(p,e)<210)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
-   const exposedP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="contractor"&&e.exposed&&!(e.mayor&&p.mayorGuardT>0)&&dist(p,e)<560)
+   const exposedP=!p.chase?enemies.filter(e=>!e.dead&&e.kind==="contractor"&&e.exposed&&!pvWith(e)&&!(e.mayor&&p.mayorGuardT>0)&&dist(p,e)<560)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
-   const robberP=!p.chase?enemies.filter(e=>!e.dead&&!e._cuf&&(e.kind==="city"?crookOpen(e)||e.sub==="drunk"&&e.heat>0:e.kind==="contractor"&&e.heat>0&&!e.mayor)&&dist(p,e)<460)
+   const robberP=!p.chase?enemies.filter(e=>!e.dead&&!e._cuf&&(e.kind==="city"?crookOpen(e)||e.sub==="drunk"&&e.heat>0:e.kind==="contractor"&&e.heat>0&&!e.mayor&&!pvWith(e))&&dist(p,e)<460)
      .sort((a,b)=>dist(p,a)-dist(p,b))[0]:null;
    const drunkP=!p.chase&&!robberP?enemies.filter(e=>!e.dead&&e.kind==="city"&&e.sub==="drunk"&&dist(p,e)<240)[0]:null;
    if(possP){ /* 빙의 사건 대응: 출동해서 빙의 존재를 제압한다 (숙주는 살린다) */
@@ -30803,7 +30809,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p240";
+const BUILD="20261231-p241";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
