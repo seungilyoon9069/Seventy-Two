@@ -1240,6 +1240,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .raceMoney{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:8px 0;padding:8px 10px;border:1px solid var(--g3);background:rgba(0,0,0,.34);font-size:13px;color:var(--sub)}.raceMoney b{color:var(--g1);font-size:16px;font-weight:normal;flex-basis:100%}
 .rcRow{display:flex;gap:10px;padding:5px 8px;border-bottom:1px solid rgba(210,171,104,.22);font-size:13px}.rcRow b{width:20px;color:var(--g2)}.rcRow span{flex:1}.rcRow i{font-style:normal;color:var(--sub)}.rcRow.on{background:rgba(226,189,120,.18);color:var(--g1)}
 /* 로또 */
+.ltLs{max-height:230px;overflow-y:auto}
 .lb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:1px;border-radius:50%;font:bold 12px Galmuri11,sans-serif;font-style:normal;color:#1a120a;vertical-align:middle;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.25)}
 .lb.c0{background:#f2bf3a}.lb.c1{background:#5b93dd;color:#fff}.lb.c2{background:#d9525c;color:#fff}.lb.c3{background:#8d8f98;color:#fff}.lb.c4{background:#63ad55}.lb.off{opacity:.3}
 .lb.pop,.ltSum.pop{animation:lbPop .35s backwards steps(4)}.ltSum.pop{animation-delay:2.2s}@keyframes lbPop{from{transform:scale(0);opacity:0}}
@@ -22812,7 +22813,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["교도소 자유시간에 운동장에서 <b>풋살 5대5</b>를 할 수 있다. 수감자들과 한 팀이 되어 교도관 팀과 겨룬다. 이기면 경험치를 얻고 형이 줄어든다","수배 별이 많을수록 형이 길다. 4개 <b>6분</b>, 5개 <b>10분</b>, 6개 <b>20분</b>, 7개 <b>40분</b>","감옥에 갈 때마다 <b>전과</b>가 쌓여 다음 형이 길어진다. 조용히 지내면 하나씩 지워진다","교도소에서 <b>주방·빨래·상자·의자 만들기</b>로 형을 줄이고, 농구, 반성문, 변호사 면회, 치료도 할 수 있다","흑조파 <b>장천 · 유성락</b>의 공격 동작이 새로워지고, 왼팔 <b>양대</b>가 새로 왔다","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다. 값도 크게 내렸다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["로또를 <b>매일 오후 8시</b>에 추첨한다. 하루 <b>100장</b>까지 살 수 있고, 꺼 둔 사이에 추첨했으면 다시 켤 때 결과가 나온다","교도소 자유시간에 운동장에서 <b>풋살 5대5</b>를 할 수 있다. 수감자들과 한 팀이 되어 교도관 팀과 겨룬다. 이기면 경험치를 얻고 형이 줄어든다","수배 별이 많을수록 형이 길다. 4개 <b>6분</b>, 5개 <b>10분</b>, 6개 <b>20분</b>, 7개 <b>40분</b>","감옥에 갈 때마다 <b>전과</b>가 쌓여 다음 형이 길어진다. 조용히 지내면 하나씩 지워진다","교도소에서 <b>주방·빨래·상자·의자 만들기</b>로 형을 줄이고, 농구, 반성문, 변호사 면회, 치료도 할 수 있다","흑조파 <b>장천 · 유성락</b>의 공격 동작이 새로워지고, 왼팔 <b>양대</b>가 새로 왔다","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다. 값도 크게 내렸다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -32329,7 +32330,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-304";
+const BUILD="20261231-305";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32798,16 +32799,16 @@ function race3End(r){
  saveGame(false);}
 
 /* ===================== 로또 =====================
-   1~45 가운데 4개. 추첨은 당첨번호 4개 + 보너스 1개. 5분마다 추첨한다.
+   1~45 가운데 4개. 추첨은 당첨번호 4개 + 보너스 1개. 매일 한국 시간 오후 8시에 추첨한다.
    1·2·3등 확률은 진짜 로또(6/45)의 1·2·3등보다 100배 높다. 4·5등도 자주 나온다 */
-const LOTTO_T=300,LOTTO_PRICE=5000,LOTTO_MAX=20;
+const LOTTO_PRICE=5000,LOTTO_MAX=100,LOTTO_DAY=864e5,lottoNext=(now=Date.now())=>(Math.floor((now-11*36e5)/LOTTO_DAY)+1)*LOTTO_DAY+11*36e5; /* 한국 20시 = 세계시 11시 */
 const LOTTO_WIN=[0,5000000000,1500000000,100000000,10000,5000];
 const LOTTO_P=[0,100/8145060,600/8145060,22800/8145060,.05,.2];
-const lottoNew=()=>({no:1,t:LOTTO_T,tk:[],last:null,hist:[]}),LOTTO_KEEP=10; /* hist=번호를 산 회차 결과. 새것부터 10개 */
+const lottoNew=()=>({no:1,at:lottoNext(),tk:[],last:null,hist:[]}),LOTTO_KEEP=10; /* hist=번호를 산 회차 결과. 새것부터 10개 */
 let lotto=lottoNew(),lottoPick=[],lottoShow=0;
 const lottoOk=a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(n=>Number.isInteger(n)&&n>=1&&n<=45);
 function lottoLoad(d){lotto=lottoNew();lottoPick=[];if(!d||typeof d!=="object")return;
- lotto.no=Math.max(1,d.no|0);lotto.t=clamp(+d.t||LOTTO_T,1,LOTTO_T);
+ lotto.no=Math.max(1,d.no|0);lotto.at=+d.at>0?Math.min(+d.at,lottoNext()):lottoNext();
  const tk=a=>(Array.isArray(a)?a:[]).filter(t=>t&&lottoOk(t.n)).slice(0,LOTTO_MAX).map(t=>({n:t.n,a:t.a?1:0,r:clamp(t.r|0,0,5)}));lotto.tk=tk(d.tk);
  const rd=l=>l&&lottoOk(l.w)&&l.b>=1&&l.b<=45?{no:l.no|0,w:l.w,b:l.b|0,tk:tk(l.tk),sum:Math.max(0,+l.sum||0)}:null;lotto.last=rd(d.last);
  lotto.hist=(Array.isArray(d.hist)?d.hist:lotto.last?[lotto.last]:[]).map(rd).filter(l=>l&&l.tk.length).slice(0,LOTTO_KEEP);}
@@ -32822,11 +32823,11 @@ function lottoRoll(tk){ /* 당첨번호를 뽑는다. 정해진 확률로 산 �
    return{w:lottoSort(w),b:r===2||r===4?t.find(v=>!w.includes(v)):lottoSome(1,[...w,...t])[0]};}}
  const a=lottoSome(5);return{w:lottoSort(a.slice(0,4)),b:a[4]};}
 const lottoBall=(n,cls,i)=>'<i class="lb c'+Math.min(4,Math.floor((n-1)/10))+(cls?" "+cls:"")+'"'+(i===undefined?"":' style="animation-delay:'+i*.45+'s"')+'>'+n+'</i>';
-const lottoLeft=()=>Math.floor(lotto.t/60)+":"+String(Math.floor(lotto.t%60)).padStart(2,"0");
+const lottoLeft=()=>{const t=Math.max(0,Math.ceil((lotto.at-Date.now())/1000)),z=n=>String(n).padStart(2,"0");return Math.floor(t/3600)+":"+z(Math.floor(t/60)%60)+":"+z(t%60);};
 function lottoDraw(){
  const tk=lotto.tk,{w,b}=lottoRoll(tk);let sum=0;const c=[0,0,0,0,0,0];
  tk.forEach(t=>{t.r=lottoRank(t.n,w,b);c[t.r]++;sum+=LOTTO_WIN[t.r];});
- const no=lotto.no,rd={no,w,b,tk,sum};lotto={no:no+1,t:LOTTO_T,tk:[],last:rd,hist:tk.length?[rd,...lotto.hist].slice(0,LOTTO_KEEP):lotto.hist};if(tk.length)lottoSel=0;
+ const no=lotto.no,rd={no,w,b,tk,sum};const at=lottoNext();lotto={no:no+Math.max(1,Math.round((at-lotto.at)/LOTTO_DAY)),at,tk:[],last:rd,hist:tk.length?[rd,...lotto.hist].slice(0,LOTTO_KEEP):lotto.hist};if(tk.length)lottoSel=0;
  const open=!!document.getElementById("ltRoot")&&$("uiPanel").style.display==="flex";
  if(tk.length){const best=[1,2,3,4,5].find(r=>c[r]);player.money+=sum;
   if(!open)toast('<i class="ui" style="--i:26"></i> <b>로또 '+no+'회 추첨</b><br>'+w.map(n=>lottoBall(n)).join("")+' + '+lottoBall(b)+'<br>'+(best?[1,2,3,4,5].filter(r=>c[r]).map(r=>"<b>"+r+"등</b> "+c[r]+"장").join(" · ")+" · +"+wonKo(sum):"아쉽게 다 빗나갔다"),7500);
@@ -32835,13 +32836,13 @@ function lottoDraw(){
   updateHUD();saveGame(false);}
  if(open){lottoShow=tk.length?1:0;openLotto();if(sum)setTimeout(sCoin,2300);}}
 function lottoTick(dt){if(race)return; /* 경주 중에는 추첨을 미룬다 */
- lotto.t-=dt;if(lotto.t<=0)lottoDraw();const e=document.getElementById("ltLeft");if(e){const s=lottoLeft();if(e._s!==s){e._s=s;e.textContent=s;}}}
+ if(Date.now()>=lotto.at)lottoDraw();const e=document.getElementById("ltLeft");if(e){const s=lottoLeft();if(e._s!==s){e._s=s;e.textContent=s;}}}
 let lottoSel=0; /* 보고 있는 지난 회차 */
 let lottoHold=null; /* 자동으로 뽑아 두고 아직 사지 않은 번호 */
 const lottoAuto=n=>Array.from({length:n},()=>({n:lottoSort(lottoSome(4)),a:1,r:0}));
 function lottoBuy(list){
  const n=Math.min(list.length,LOTTO_MAX-lotto.tk.length,Math.floor(player.money/LOTTO_PRICE));
- if(n<=0){toast(lotto.tk.length>=LOTTO_MAX?"이번 회차는 "+LOTTO_MAX+"장까지 살 수 있다":"돈이 부족하다");return;}
+ if(n<=0){toast(lotto.tk.length>=LOTTO_MAX?"하루 "+LOTTO_MAX+"장까지 살 수 있다. 오후 8시 추첨이 끝나면 다시 살 수 있다":"돈이 부족하다");return;}
  player.money-=n*LOTTO_PRICE;lotto.tk.push(...list.slice(0,n));sCoin();updateHUD();saveGame(false);openLotto();}
 function openLotto(){
  const card=$("uiCard"),was=document.getElementById("ltRoot")?card.scrollTop:0,show=lottoShow;lottoShow=0;
@@ -32850,20 +32851,20 @@ function openLotto(){
  if(lottoHold){lottoHold=lottoHold.slice(0,room);if(!lottoHold.length)lottoHold=null;}
  const hold=lottoHold,H=lotto.hist,S=H[lottoSel]||H[lottoSel=0],win=S?[...S.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="ltRoot"></div><h2><i class="ui" style="--z:24px;--i:26"></i> 로또</h2>'+
-  '<div class="raceMoney"><b>'+lotto.no+'회 추첨까지 <span id="ltLeft">'+lottoLeft()+'</span></b><span>한 장 '+LOTTO_PRICE.toLocaleString()+'원 · 보유 '+wonKo(player.money)+'</span></div>'+
+  '<div class="raceMoney"><b>'+lotto.no+'회 · 매일 오후 8시 추첨 · <span id="ltLeft">'+lottoLeft()+'</span></b><span>한 장 '+LOTTO_PRICE.toLocaleString()+'원 · 보유 '+wonKo(player.money)+'</span></div>'+
   (L?'<div class="ltLast"><div class="sk">'+L.no+'회 당첨번호</div><div class="ltBalls">'+L.w.map((n,i)=>lottoBall(n,show?"pop":"",show?i:undefined)).join("")+'<em>+</em>'+lottoBall(L.b,show?"pop":"",show?4:undefined)+'<small>보너스</small></div>'+
     (L.tk.length?'<div class="sk ltSum'+(show?" pop":"")+'">'+(L.sum?'🎉 <b>당첨금 +'+wonKo(L.sum)+'</b>':"내 번호는 모두 빗나갔다")+'</div>':"")+'</div>':"")+
   (H.length?'<div class="gradeTitle" style="color:#e2bd78">내 당첨 확인 <span class="sk">최근 '+LOTTO_KEEP+'회차</span></div><div class="ltHs">'+H.map((l,i)=>{const r=Math.min(...l.tk.map(t=>t.r||9));return'<button class="dBtn'+(i===lottoSel?" gold":"")+'" data-lh="'+i+'" aria-pressed="'+(i===lottoSel)+'">'+l.no+'회<small>'+(r<9?r+"등":"꽝")+'</small></button>';}).join("")+'</div>'+
-    '<div class="ltLast"><div class="sk">'+S.no+'회 당첨번호</div><div class="ltBalls">'+S.w.map(n=>lottoBall(n)).join("")+'<em>+</em>'+lottoBall(S.b)+'<small>보너스</small></div><div class="sk ltSum">'+(S.sum?'🎉 '+[1,2,3,4,5].map(r=>[r,S.tk.filter(t=>t.r===r).length]).filter(a=>a[1]).map(a=>a[0]+"등 "+a[1]+"장").join(" · ")+'<br><b>당첨금 +'+wonKo(S.sum)+' 받았다</b>':"내 번호는 모두 빗나갔다")+'</div></div>'+win.map((t,i)=>row(t,i,S.w,S.b)).join(""):"")+
+    '<div class="ltLast"><div class="sk">'+S.no+'회 당첨번호</div><div class="ltBalls">'+S.w.map(n=>lottoBall(n)).join("")+'<em>+</em>'+lottoBall(S.b)+'<small>보너스</small></div><div class="sk ltSum">'+(S.sum?'🎉 '+[1,2,3,4,5].map(r=>[r,S.tk.filter(t=>t.r===r).length]).filter(a=>a[1]).map(a=>a[0]+"등 "+a[1]+"장").join(" · ")+'<br><b>당첨금 +'+wonKo(S.sum)+' 받았다</b>':"내 번호는 모두 빗나갔다")+'</div></div>'+'<div class="ltLs">'+win.map((t,i)=>row(t,i,S.w,S.b)).join("")+'</div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">번호 고르기 <span class="sk" id="ltN">'+lottoPick.length+'/4</span></div>'+
   '<div class="ltGrid">'+Array.from({length:45},(_,i)=>'<button data-ln="'+(i+1)+'" class="'+(lottoPick.includes(i+1)?"on":"")+'">'+(i+1)+'</button>').join("")+'</div>'+
   '<div class="ltIn"><input id="ltIn" type="text" inputmode="text" autocomplete="off" maxlength="20" placeholder="직접 입력: 3 11 27 45" value="'+lottoPick.join(" ")+'"><button class="dBtn" id="ltClear">지우기</button></div>'+
   '<div class="ltBtns"><button class="dBtn gold" id="ltBuy" '+(lottoPick.length===4&&room>0?"":"disabled")+'>이 번호로 사기 · '+wonKo(LOTTO_PRICE)+'</button><button class="dBtn" id="ltFill">'+(lottoPick.length&&lottoPick.length<4?"나머지 자동":"자동으로 고르기")+'</button></div>'+
-  '<div class="ltBtns">'+[1,5,10,20].map(n=>'<button class="dBtn" data-la="'+n+'" '+(room>=n&&player.money>=n*LOTTO_PRICE?"":"disabled")+'>자동 '+n+'장</button>').join("")+'</div>'+
+  '<div class="ltBtns">'+[1,10,50,100].map(n=>'<button class="dBtn" data-la="'+n+'" '+(room>=n&&player.money>=n*LOTTO_PRICE?"":"disabled")+'>자동 '+n+'장</button>').join("")+'</div>'+
   (hold?'<div class="ltHold" id="ltHold"><div class="sk"><b>자동 번호 '+hold.length+'장</b> · 아직 사지 않았다</div>'+
     '<button class="dBtn gold" id="ltHoldBuy" '+(player.money>=hold.length*LOTTO_PRICE?"":"disabled")+'>'+hold.length+'장 사기 · '+wonKo(hold.length*LOTTO_PRICE)+'</button>'+
-    '<div class="ltBtns"><button class="dBtn" id="ltHoldRe">다시 뽑기</button><button class="dBtn" id="ltHoldNo">취소</button></div>'+hold.map((t,i)=>row({n:t.n,a:1},i)).join("")+'</div>':"")+
-  '<div class="gradeTitle" style="color:#e2bd78">이번 회차 내 번호 <span class="sk">'+lotto.tk.length+'/'+LOTTO_MAX+'</span></div>'+(lotto.tk.length?lotto.tk.map((t,i)=>row({n:t.n,a:t.a},i)).join(""):'<div class="sk">아직 산 번호가 없다.</div>')+
+    '<div class="ltBtns"><button class="dBtn" id="ltHoldRe">다시 뽑기</button><button class="dBtn" id="ltHoldNo">취소</button></div><div class="ltLs">'+hold.map((t,i)=>row({n:t.n,a:1},i)).join("")+'</div></div>':"")+
+  '<div class="gradeTitle" style="color:#e2bd78">오늘 내 번호 <span class="sk">'+lotto.tk.length+'/'+LOTTO_MAX+'</span></div>'+(lotto.tk.length?'<div class="ltLs">'+lotto.tk.map((t,i)=>row({n:t.n,a:t.a},i)).join("")+'</div>':'<div class="sk">아직 산 번호가 없다.</div>')+
   '<div class="gradeTitle" style="color:#e2bd78">당첨 안내</div><div class="ltHelp">'+[["1등","4개 모두","1/"+Math.round(1/LOTTO_P[1]).toLocaleString()],["2등","3개 + 보너스","1/"+Math.round(1/LOTTO_P[2]).toLocaleString()],["3등","3개","1/"+Math.round(1/LOTTO_P[3])],["4등","2개 + 보너스","약 1/20"],["5등","2개","약 1/5"]].map((r,i)=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span><i>'+wonKo(LOTTO_WIN[i+1])+'</i><small>'+r[2]+'</small></div>').join("")+'</div>'+
   '<div class="sk">1·2·3등은 진짜 로또보다 <b>100배</b> 잘 된다. 4·5등 확률은 한 장만 샀을 때이고, 많이 사면 한 장당 확률은 낮아진다. 당첨금은 추첨할 때 바로 들어온다.</div>');
  $("uiClose").onclick=closePanel;card.scrollTop=show?0:was;
