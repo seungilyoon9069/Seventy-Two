@@ -1,0 +1,90 @@
+{
+  "character": "Yangdae (양대)",
+  "frame_size": [
+    560,
+    560
+  ],
+  "fps_suggested": 15,
+  "directions": {
+    "SOUTH": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "SW": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "WEST": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "NW": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "NORTH": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "NE": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "EAST": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    },
+    "SE": {
+      "frames": 64,
+      "loop_exact": true,
+      "height_median": 400,
+      "fy_range": [
+        518,
+        518
+      ],
+      "edge_touch": 0
+    }
+  }
+}
