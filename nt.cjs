@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:760}});p.on('pageerror',e=>console.log('오류',e.message));await p.goto('http://127.0.0.1:8123/castle/');await p.waitForFunction(()=>typeof startNewGame==='function');
+await p.evaluate(()=>{startNewGame();mode='play';closePanel();nightFactor=()=>1;try{isNight=()=>true}catch(e){}setInterval(()=>{enemies.length=0;mode='play';closePanel()},100);player.x=1300;player.y=1230;});await p.waitForTimeout(2500);await p.screenshot({path:'shots/nt.png'});
+await p.evaluate(()=>{const f=FACILITIES.find(f=>f.type==='subway');enterStation(f);});await p.waitForTimeout(2000);await p.screenshot({path:'shots/nt2.png'});await b.close()})()

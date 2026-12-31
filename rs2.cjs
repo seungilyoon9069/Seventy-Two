@@ -1,0 +1,3 @@
+require('./lib.cjs')({width:1300,height:820},async p=>{const S=[];const go=async(n,x,y,t)=>{await p.evaluate(([x,y,t])=>{closePanel();player.x=x;player.y=y;if(t!=null)timeNow=Math.floor(timeNow/20)*20+t},[x,y,t]);await p.waitForTimeout(900);await p.screenshot({path:'shots/rs_'+n+'.jpg',type:'jpeg',quality:80})};
+await p.evaluate(()=>{const b=BUILDINGS.filter(b=>b.x>2400&&b.x<4500&&b.y<1400&&b.y>300&&b.w>200)[1];initBuildingState(b);b.hp=b.maxhp*.3;b.repairT=300;window.RB=[b.x+b.w/2,b.y+b.h+60,b.name]});const r=await p.evaluate(()=>RB);console.log(r);
+await go(0,5560,3230,2);await go(1,5700,3000,2);await go(2,790,1500,12);await go(3,6400,4400,6);})

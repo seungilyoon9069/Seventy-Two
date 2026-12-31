@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/015027925502/scratchpad; cp base220.html st/demon/index.html; (cd st && git checkout -q demon/version.json); v/bin/python deptpatch.py && v/bin/python streetpatch.py && (cd st && python3 tools/make_public.py 20261230-p192 | tail -1)

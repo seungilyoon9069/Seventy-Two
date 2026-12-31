@@ -1,0 +1,3 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2});const er=[];p.on('pageerror',e=>er.push(e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>m.type()==='error'&&er.push(m.text()));
+await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{try{return BUILDINGS.filter(b=>b.dept).map(b=>b.name+' '+[b.x,b.y,b.w,b.h]+' set'+deptSet({kind:buildingKind(b),name:b.name})+' '+buildingKind(b)).join('\n')}catch(e){return String(e)}});console.log(r);console.log('오류',er);await b.close();})()

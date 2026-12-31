@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1800);
+console.log(await p.evaluate(()=>{const o=[];
+o.push(['백화점',...BUILDINGS.filter(b=>b.dept).map(b=>[b.name,b.x,b.y,b.w,b.h,b.oh,expDistrictName(b.x,b.y),rectOnRoad(b.x,b.y,b.w,b.h),buildingKind(b)].join(','))]);
+const top=b=>b.y+b.h-b.w*BLD_PIC[b.pic][1]/BLD_PIC[b.pic][0]*.955;const cov=BUILDINGS.filter(b=>b.pic&&rectOnRoad(b.x+10,top(b)+40,b.w-20,10));o.push(['도로덮음',cov.length,cov.slice(0,30).map(b=>b.name+b.x+','+b.y+','+b.w+','+b.oh).join(' ')]);
+const why=(x,y,w,h)=>[rectOnRoad(x,y,w,h)&&'road',...BUILDINGS.filter(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y-24).map(b=>b.name),PARKING_BAYS.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1])&&'park',...FACILITIES.filter(f=>!/bench/.test(f.type)&&x<f.x+(f.w||20)&&x+w>f.x&&y<f.y+(f.h||30)&&y+h>f.y).map(f=>f.type+f.x+','+f.y),x<30&&'edge',...LOTS.filter(l=>!l.back&&l.x<x+w&&l.x+l.w>x&&l.y<y+h&&l.y+l.h>y).map(l=>'lot')].filter(Boolean);
+for(const h of PROPERTIES.filter(h=>h.pw)){const B=homeBox(h);o.push([h.name,JSON.stringify(why(B.x,B.y,B.w,B.h+30))]);}
+for(const[id,ws,R]of[['home2',[200,170,150,130],420],['home3',[230,200,170,150],520],['home9',[290,260,230],420],['home12',[230,200],420]]){const h=PROPERTIES.find(q=>q.id===id),q=HOME_PIC[h.room];for(const w of ws){const H=w*q[1]/q[0];let best=null;for(let dy=-R;dy<=R;dy+=20)for(let dx=-R;dx<=R;dx+=10){const d=Math.hypot(dx,dy);if(best&&d>=best[0])continue;if(why(h.x+dx-w*q[2]-4,h.y+dy+6-H,w+8,H+34).filter(z=>z!=='lot').length)continue;best=[Math.round(d),h.x+dx,h.y+dy,w];}o.push([h.name,JSON.stringify(best)]);}}
+o.push(['투룸이유',why(2072-90,1260+6-200,180,230).join()]);
+return o.map(e=>e.join(' ')).join('\n');}),er);await b.close();})()

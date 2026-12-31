@@ -1,0 +1,33 @@
+# 쌍둥이 불량배
+def go(s):
+    def R(a,b,n=1):
+        nonlocal s
+        assert s.count(a)==n,(s.count(a),a[:100]);s=s.replace(a,b)
+    R('let guardT=1;\n',open('twin.js',encoding='utf8').read()+'let guardT=1;\n')
+    R('FOLK8["n-robber2"].v=2;','FOLK8["n-robber2"].v=2;\n["twin1","twin2"].forEach(n=>{FOLK8["n-"+n]={im:null,w:264,h:300,tall:262,base:9,n:1,a8:0,rows:FK_ROWS,at:FK_ROWS.map((_,i)=>[[0,i*300,264,300,0,0]])};FW_NONE.push("n-"+n);});')
+    R('killer3:"n-killer3"};','killer3:"n-killer3",twin1:"n-twin1",twin2:"n-twin2"};')
+    R('if(KILLER_FK[e.sprite]&&e.attackT>.02)killerSlash','if(KILLER_FK[e.sprite]&&!e.vil&&e.attackT>.02)killerSlash')
+    R('if(fkDraw(e,()=>drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT))){if(KILLER','if(fkDraw(e,()=>{const go=()=>drawFolk8(e,x,y,e.face,e.walk,moving,e.attackT,e.hurtT);if(e._ti!==undefined)twinDraw(e,x,y,go);else go();})){if(KILLER')
+    R("(KILLER_FK[o.sprite]?'background-size:120% auto;","(KILLER_FK[o.sprite]?'background-size:'+(/^twin/.test(o.sprite)?250:120)+'% auto;")
+    R(' if(e.vil==="bank"){\n  const cop',' if(e.vil==="twin"){twinMove(e,d,t,dt,finish,seeMe);return;}\n if(e.vil==="bank"){\n  const cop')
+    R('function vilDown(e,mine){','function vilDown(e,mine){if(e.vil==="twin"){twinDown(e,mine);return;}')
+    R(' if((bankT-=dt)<=0)bankT=',' twinTick(dt);\n if((bankT-=dt)<=0)bankT=')
+    R('e.vil==="fire")&&!e.outed)','e.vil==="fire"||e.vil==="twin")&&!e.outed)',s.count('e.vil==="fire")&&!e.outed)'))
+    R('||e._tf||e.vil||e.rival','||e._tf||e.vil&&e.vil!=="twin"||e.rival')
+    R('function lawWhy(e){return ','function lawWhy(e){return e.vil==="twin"?"금품 갈취":')
+    R('function plainName(e){return ','function plainName(e){return e.vil==="twin"?"불량배 "+TWIN_NM[e._ti]:')
+    R('"에서 강도 "+trueName(e)','"에서 "+(e.vil==="twin"?"불량배 ":"강도 ")+trueName(e)')
+    R(' {const k=knTouch();if(k)return k;}',' {const k=knTouch()||twinTouch();if(k)return k;}')
+    R('carFind=null;sly={t:rand(110,170)};','carFind=null;twinR=null;twinT=rand(80,130);sly={t:rand(110,170)};')
+    R('function tfStr(f){const m=getMayor();return ','function tfStr(f){const m=getMayor();return (twOk()&&twSide()===f?2.5:0)+')
+    R('if(o.mg)h.mg=1;','if(o.mg)h.mg=1;if(typeof o.tw==="string"&&TF[o.tw])h.tw=o.tw;if(o.twm)h.twm=1;')
+    R('const gangCalm=e=>e._tf==="my"?true:','const gangCalm=e=>e._tf==="my"||e._help>timeNow?true:')
+    R('e.npcId!=="hg-sera"&&!isCrew(e)&&gangCalm(e)','e.npcId!=="hg-sera"&&!e.vil&&!isCrew(e)&&gangCalm(e)')
+    R('if(isCrew(e)&&(byPlayer||src===player||isThrall(src)||isCrew(src)))return;','if((isCrew(e)||e._help>timeNow&&twSide()==="my")&&(byPlayer||src===player||isThrall(src)||isCrew(src)))return;')
+    R('const crewNear=o=>','const crewNear=o=>!(o._help>timeNow)&&')
+    R(' war.on=true;war.t=150;crewCome();',' war.on=true;war.t=150;if(twSide()===f||twSide()==="my")twJoin();crewCome();')
+    R(' put(hg,-1);put(ic,1);',' put(hg,-1);put(ic,1);if(twSide()==="hg"||twSide()==="ic")twJoin();')
+    R('rvList(f).map(tmName).join(", ")+"</b>":""))+','rvList(f).map(tmName).join(", ")+"</b>":"")+(h.twm&&twSide()===f?"<br>👥 쌍둥이 <b style=\'color:#c9a2ff\'>민국, 민정</b>":""))+')
+    R('twinR=null;twinT=rand(80,130);sly=','twinR=null;twinOut=0;twST=0;twinT=rand(80,130);sly=')
+    R('const JIN_H=1.22;','const JIN_H=1.02;')
+    return s

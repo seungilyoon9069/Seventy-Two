@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>'LOTS '+LOTS.filter(l=>l.x>6000&&l.x<13500&&l.y>15500&&l.w>=250&&l.h>=150).map(l=>[l.x,l.y,l.w,l.h,l.back||0].join(',')).join(' ')+'\n'+BUILDINGS.filter(b=>b.x>6200&&b.x<12300&&b.y>16300&&b.y<18200).map(b=>[b.name,b.x,b.y,b.w,b.h].join(',')).join(' | ')+'\n'+BUILDINGS.filter(b=>b.dept).map(b=>[b.name,b.x,b.y,b.w,b.h,b.oh].join()).join(' | ')));await b.close();})()

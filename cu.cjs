@@ -1,0 +1,3 @@
+require('./lib2.cjs')({width:1000,height:640},async p=>{await p.evaluate(()=>{window.noC=1;closePanel()});console.log(await p.evaluate(()=>{const k=e=>{const c=getComputedStyle(e).cursor;return (c.startsWith('url')?'그림 ':'')+c.split(',').pop().trim()};const o={판:k($('game')),메뉴:k($('btnMenu')),메뉴속:k($('btnMenu').firstElementChild||$('btnMenu'))};openInventory();o.창=k($('uiCard'));o.단추=k($('uiClose'));const i=document.createElement('input');$('uiCard').append(i);o.글칸=k(i);i.type='range';o.막대=k(i);return JSON.stringify(o)}));
+// 화살표 그림이 실제로 읽히는지
+console.log(await p.evaluate(()=>new Promise(r=>{const m=getComputedStyle($('game')).cursor.match(/url\("(.*?)"\)/),im=new Image();im.onload=()=>r(im.width+'x'+im.height);im.onerror=()=>r('못 읽음');im.src=m[1]})))})

@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/version.json');
+const r=await p.evaluate(async()=>{const f=new FontFace('G','url(/demon/assets/fonts/Galmuri11-Bold.woff2)');await f.load();document.fonts.add(f);const im=new Image();im.src='/demon/assets/bld-office-v1.webp';await im.decode();const o={};
+for(const[k,s,bg,hi,wall,gl]of[['gov','정부청사','#3b3f3a','#d9c27a',[1.04,1,.88],[.86,.98,.92]],['post','우체국','#b3261e','#ffffff',[1.05,.96,.92],[.98,.98,.98]],['city','서울시청','#1f4e79','#ffffff',[.96,1,1.04],[.9,1.05,1.08]],['kyobo','교보문고','#1e5a3a','#ffe9b0',[1,1,.94],[.84,1.06,.86]]]){
+ const c=document.createElement('canvas');c.width=442;c.height=418;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,442,418),a=d.data;
+ for(let i=0;i<a.length;i+=4){const y=(i/4/442)|0;if(y<58)continue;const B=a[i+2]>a[i]+34&&a[i+2]>a[i+1]-6,m=B?gl:(Math.abs(a[i]-a[i+2])<34&&a[i]>120)?wall:null;if(m)for(let q=0;q<3;q++)a[i+q]=Math.min(255,a[i+q]*m[q]);}
+ g.putImageData(d,0,0);g.fillStyle=bg;g.fillRect(125,10,192,40);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(125,10,192,3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(125,47,192,3);
+ g.font='33px G';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(0,0,0,.5)';g.fillText(s,223,33);g.fillStyle=hi;g.fillText(s,221,31);o[k]=c.toDataURL('image/webp',.92);}return o;});
+for(const k in r)fs.writeFileSync(`st/demon/assets/bld-${k}-v1.webp`,Buffer.from(r[k].split(',')[1],'base64'));
+await p.setContent('<body style="background:#998;margin:0">'+Object.values(r).map(s=>`<img src="${s}">`).join(''));await p.setViewportSize({width:900,height:850});await p.screenshot({path:'shots/sign.png'});await b.close();})()

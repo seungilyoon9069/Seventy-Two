@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:1500,height:1300},deviceScaleFactor:1,serviceWorkers:'block'})).newPage();await p.goto('http://localhost:8123/demon/'+(process.argv[2]||''));await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{const o={};o.b=BUILDINGS.filter(b=>b.x<7600&&b.y<6200).map((b,i)=>[b.name,b.pic||(b.art?'art':'-'),b.x|0,b.y|0,b.w|0,b.h|0,b.oh||0]);
+o.p=PROPERTIES.map(homeBox).map((B,i)=>B&&[PROPERTIES[i].name,'집',B.x|0,B.y|0,B.w|0,B.h|0]).filter(q=>q&&q[2]<7600&&q[3]<6200);
+o.f=FACILITIES.filter(f=>f.x<7600&&f.y<6200&&/subway|bus|stall|vending|phone|planter/.test(f.type)).map(f=>[f.name||f.type,f.type,f.x|0,f.y|0,f.w|0,f.h|0]);
+o.v=PROPS.filter(f=>f.x<7600&&f.y<6200).map(f=>[f.type,f.x|0,f.y|0,f.w|0,f.h|0]);o.r=ROADS.filter(r=>r.x<7600&&r.y<6200).map(r=>[r.x,r.y,r.w,r.h]);o.bay=PARKING_BAYS.filter(q=>q[0]<7600&&q[1]<6200);return o;});require('fs').writeFileSync('core.json',JSON.stringify(r));console.log(r.b.length,r.p.length,r.f.length,r.v.length);
+for(const k of['b','p','f'])console.log(k,r[k].filter(q=>q[2]<2900&&q[3]<3100).map(q=>q.join(' ')).join('\n'));await b.close();})()

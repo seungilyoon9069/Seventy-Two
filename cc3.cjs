@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:900,height:900},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log('오류',e.message+(e.stack||'').split('\n')[1]));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+const shot=n=>p.screenshot({path:'shots/'+n+'.png'}),ev=(f,a)=>p.evaluate(f,a);
+await ev(()=>{startNewGame();mode='play';closePanel();gameHour=()=>13;player.money=1e10;const m=SUPER_MODELS.findIndex(q=>q.name==='페라리 296 GTB');const c=garageCar(m,1790,2300,Math.PI/2);cars.push(c);garage.push({m,car:c});c.hp=c.maxhp*.3;window.C=c;player.x=c.x+60;player.y=c.y;cam.x=c.x;cam.y=c.y;setInterval(()=>{enemies.length=0;player.hp=player.maxhp;if(document.getElementById('uiPanel').style.display==='flex')closePanel();},100);});
+await p.waitForTimeout(1200);console.log(await ev(()=>[document.getElementById('btnFix').textContent,C.x,C.y].join()));await ev(()=>document.getElementById('btnFix').click());
+let last='',n=0;const t0=Date.now();while(Date.now()-t0<42000){await p.waitForTimeout(400);const s=await ev(()=>towCar&&towCar.towT?towCar.towT.s+' '+[towCar.x-C.x,towCar.y-C.y].map(Math.round):'끝');const k=s.split(' ')[0];if(k!==last){console.log(((Date.now()-t0)/1000).toFixed(1),s);last=k;if(k==='hook'){await p.waitForTimeout(700);await shot('w0');}if(k==='leave'){await p.waitForTimeout(500);await shot('w1');}}if(k==='끝')break;}
+console.log(await ev(()=>{const q=ccNear(C);return[q[0].name,Math.round(q[1]),cars.includes(C),C.parked,player.money].join()}));
+// 차에 탄 채 카센터 이용
+await ev(()=>{const b=ccNear(C)[0],d=ccDoor(b);C.x=d.x;C.y=d.y+60;C.speed=0;player.inCar=C;player.x=C.x;player.y=C.y;C.parked=false;cam.x=C.x;cam.y=C.y;});await p.waitForTimeout(700);console.log(await ev(()=>document.getElementById('btnFix').textContent));await shot('w2');
+await b.close();})()

@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:2400,height:1500}});await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1300);console.log(await p.evaluate(()=>{startNewGame();mode='play';closePanel();stealthT=1e9;setInterval(()=>{if($('uiPanel').style.display==='flex')closePanel()},60);[player.x,player.y]=VL_FRONT;player.y-=60;cam.x=player.x;cam.y=player.y;const V=BUILDINGS.find(b=>vlIs(b.name));
+const r=[];for(const[x,y]of[[6990,7700],[7850,7700],[7430,7990]]){const o={x,y};collide(o,16);r.push([x,y,isRoadAt(x,y)])}return JSON.stringify([r,TREES.filter(t=>t.x>V.x&&t.x<V.x+V.w&&t.y>V.y-200&&t.y<V.y+V.h+20).length])}));
+await p.waitForTimeout(2500);await p.screenshot({path:'shots/wide.png'});
+await p.evaluate(()=>{player.x=7850;player.y=7900;cam.x=7850;cam.y=7900;startAutoNav({x:VL_FRONT[0],y:VL_FRONT[1],label:'압구정 대저택'})});await p.waitForTimeout(12000);console.log('길안내',await p.evaluate(()=>[player.x|0,player.y|0,Math.hypot(player.x-VL_FRONT[0],player.y-VL_FRONT[1])|0].join()));
+await b.close()})()

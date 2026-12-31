@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log('LIST',await p.evaluate(()=>{const o={};for(const b of BUILDINGS){let k=null;try{const d={kind:buildingKind(b),name:b.name,b};k=b.art?'ART':b.zoo?'zoo':d.kind==='bank'?'bank':shopRoomKey(d)||homeRoomKey(d)||'-'+d.kind;}catch(e){k='ERR '+e.message.slice(0,40);}(o[k]=o[k]||[]).push(b.name);}
+return JSON.stringify(Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[v.length,[...new Set(v)].slice(0,5)]])))+'\nROOMS '+Object.keys(ROOMS).join(' ');}));await b.close();})()

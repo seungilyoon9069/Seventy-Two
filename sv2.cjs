@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:1100,height:700},serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto('http://localhost:8123/castle/');await p.waitForTimeout(1500);
+await p.evaluate(()=>{startNewGame();mode='play';closePanel();const S=rvS();S.al[3]=900;S.f[3]=4;S.ph[3].o=1;S.vs={i:5,k:'me',t:200,a:0,r:0};S.ph[3].m=[[1,'안녕',1]];saveGame(true)});await p.reload();await p.waitForTimeout(1800);
+await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>/이어서/.test(b.innerText)&&b.offsetParent);b&&b.click()});await p.waitForTimeout(2000);
+console.log('저장',await p.evaluate(()=>JSON.stringify([rvS().al.map(Math.round),rvS().vs,rvS().ph[3].o,rvS().ph[3].m,Math.round(rvS().f[3])])));
+/* 식품관 손님 */
+console.log('식품관',await p.evaluate(async()=>{try{const d=BUILDINGS.concat(typeof SHOPS!=='undefined'?SHOPS:[]).find(z=>/백화점/.test(z.name||z.n||''));return typeof foodHall+' '+(d?d.name||d.n:'')+' '+fhTick.toString().slice(0,40)+' / '+outTick.toString().slice(0,18)+' / '+rvTick.toString().slice(0,30)}catch(e){return e.message}}));console.log(er);await b.close()})()

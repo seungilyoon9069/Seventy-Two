@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:900}});await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);await p.evaluate(()=>{startNewGame();mode='play';closePanel();stealthT=1e9;setInterval(()=>{if($('uiPanel').style.display==='flex')closePanel()},60)});
+for(const[n,x,y]of[['a',7430,7480],['b',5480,7480],['c',10280,3900]]){await p.evaluate(([x,y])=>{player.x=x;player.y=y;cam.x=x;cam.y=y;},[x,y]);await p.waitForTimeout(1500);await p.screenshot({path:`shots/lot-${n}.png`});}
+await b.close()})()

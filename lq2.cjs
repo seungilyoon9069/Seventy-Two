@@ -1,0 +1,2 @@
+require('./lib.cjs')({width:900,height:640},async p=>{await p.evaluate(async()=>{player.x=2600;player.y=1560;hgOf().team=[];await w(900);selChar=selChar;playerSkill(1,{x:player.x+20,y:player.y+190});});let i=0;for(const t of[60,120,150,250,900,900,3000]){await p.waitForTimeout(t);await p.screenshot({path:'shots/k'+(i++)+'.jpg',type:'jpeg',quality:70,clip:{x:200,y:180,width:500,height:420}})}
+console.log(await p.evaluate(()=>JSON.stringify([lqL.length,lqL[0]&&lqL[0].t.toFixed(1),LQ.src.slice(-15)])))})

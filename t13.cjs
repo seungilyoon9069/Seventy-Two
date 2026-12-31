@@ -1,0 +1,8 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+const P={...devices['iPhone 13']},C={viewport:{width:1280,height:720},deviceScaleFactor:1};
+const run=async([n,o,pg,act])=>{const x=await b.newContext(o),p=await x.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/demon/'+pg);await p.waitForTimeout(1300);
+const r=await p.evaluate(async act=>{startNewGame();mode='play';closePanel();const w=ms=>new Promise(r=>setTimeout(r,ms));await w(400);document.head.insertAdjacentHTML('beforeend','<style>#toast{display:none!important}</style>');
+if(act==='race'){openRace();const q=[...$("uiCard").querySelectorAll("button")].find(e=>/참가/.test(e.textContent));q.click();await w(2500);return JSON.stringify(['race',!!race,PIX,+ZOOM.toFixed(2)]);}
+if(act==='film'){const B=BUILDINGS.find(b=>buildingKind(b)==='cine'||/영화|시네마|CGV/i.test(b.name));player.x=B?B.x+B.w/2:0;player.y=B?B.y+B.h+30:0;if(B)enterBuilding(B);await w(800);closePanel();inInterior.hall=inInterior.hall||1;player.pose={type:"sit",prog:1,x:player.x,y:player.y,fromX:player.x,fromY:player.y};await w(400);return JSON.stringify([B&&B.name,filmOn(),PIX,+ZOOM.toFixed(3)]);}
+player.x=10600;player.y=9230;await w(2200);closePanel();return 'ok';},act).catch(e=>'ERR '+e.message.slice(0,200));await p.waitForTimeout(300);console.log('view',n,r,er);await p.screenshot({path:'../x-'+n+'.png'});await x.close();};
+const q=[['raceP',P,'','race'],['raceC',C,'','race'],['filmP',P,'','film'],['filmO',P,'old.html','film'],['cityO',P,'old.html',''],['cityN',P,'','']];await Promise.all([0,1,2].map(async()=>{while(q.length)await run(q.shift());}));await b.close();})()

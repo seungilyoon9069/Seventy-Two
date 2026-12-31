@@ -1,0 +1,4 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:900,height:700},serviceWorkers:'block'})).newPage();
+await p.goto('file:///tmp/claude-0/s/015027925502/scratchpad/st/demon/index.html');await p.waitForFunction(()=>typeof startNewGame==='function');
+console.log(JSON.stringify(await p.evaluate(()=>{const c=(L,k)=>L.reduce((m,q)=>{const t=q[k]+(q.w?":"+q.w+"x"+q.h:"");m[t]=(m[t]||0)+1;return m},{});
+return{F:c(FACILITIES,"type"),P:c(PROPS,"type"),D:c(DECOR,"type"),near:[...FACILITIES,...PROPS].filter(q=>Math.abs(q.x-1300)<450&&Math.abs(q.y-1250)<260).map(q=>[q.type,q.x,q.y,q.w,q.h,q.v]),nd:DECOR.filter(q=>Math.abs(q.x-1300)<450&&Math.abs(q.y-1250)<260).map(q=>[q.type,q.x|0,q.y|0]),glob:Object.keys(window).filter(k=>/bike|BIKE/.test(k))}})));await b.close()})()

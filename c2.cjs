@@ -1,0 +1,5 @@
+// 친구 게임: 명소·지도·체력칸·오류
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(['castle','castle2'].map(async d=>{const x=await b.newContext({viewport:{width:411,height:765},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await x.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));p.on('response',r=>{if(r.status()==404)er.push('404 '+r.url())});
+await p.goto('http://localhost:8123/'+d+'/');await p.waitForTimeout(1500);
+const r=await p.evaluate(async()=>{startNewGame();mode='play';closePanel();const o=[];const w=t=>new Promise(r=>setTimeout(r,t));for(const k of['police','duksu','tower','station']){const b=BUILDINGS.find(b=>landKey(b.name)===k);interiorReturn={x:b.x,y:b.y+b.h+50};enterInterior({kind:buildingKind(b),name:b.name,shopKey:b.name+"|"+b.x+"|"+b.y});await w(500);o.push(k+interiorNPCs.length+(roomMap().shop||''));exitInterior();await w(100);}$("minimap").click();mapZoomTo(4,2000,2000);drawMinimap($("bigmap"));return o.join()+' '+BUILD;});
+await p.waitForTimeout(400);await p.screenshot({path:'shots/c_'+d+'.png'});console.log(d,r,er.slice(0,4));}));await b.close();})()

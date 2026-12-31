@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:411,height:765},hasTouch:true,isMobile:true,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log('오류',e.message));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1800);
+console.log(await p.evaluate(()=>{startNewGame();mode='play';closePanel();staticSolids();const free=(x,y)=>{const e={x,y};collide(e,15);return Math.hypot(e.x-x,e.y-y)<1;};const c={},ex={};
+ for(const r of ROADS){const v=r.h>r.w,L=v?r.h:r.w;for(let s=100;s<L-100;s+=60)for(const sd of[-1,1]){const g=d=>v?[sd<0?r.x-d:r.x+r.w+d,r.y+s]:[r.x+s,sd<0?r.y-d:r.y+r.h+d];const q=g(20);if(q[0]<60||q[1]<80||q[0]>W-60||q[1]>H-60||onRoad(q[0],q[1],0)||isWaterAt(q[0],q[1]))continue;let w=0;while(w<60&&free(...g(8+w)))w+=6;if(w<36){const z=g(8+w);
+  const hit=s=>z[0]>s.x-16&&z[0]<s.x+s.w+16&&z[1]>s.y-16&&z[1]<s.y+s.h+16;const so=_staticSolids.find(hit),f=FACILITIES.find(hit),bl=BUILDINGS.find(hit),t=TREES.find(t=>Math.hypot(t.x-z[0],t.y+8-z[1])<20);
+  const k=f?'물건 '+f.type:bl?'건물':so?'벽 '+[so.x,so.y,so.w,so.h].map(Math.round):t?'나무':z[0]>W+0?'밖':'그밖';c[k]=(c[k]||0)+1;ex[k]=ex[k]||z.map(Math.round)+'';}}}
+ return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,n])=>k+' '+n+' @'+ex[k]).join('\n');}));await b.close();})()

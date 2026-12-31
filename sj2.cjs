@@ -1,0 +1,5 @@
+const m=process.argv[2]==='m';
+require('./lib2.cjs')(m?{width:390,height:760,mobile:true}:{width:1000,height:640},async p=>{console.log(m?'폰':'PC',await p.evaluate(async()=>{window.noC=1;closePanel();citizens=[];player.x=1300;player.y=1100;const f=()=>{citizens=[];police=[];};f();await w(500);f();closePanel();story.sj=0;await w(200);const b=$('btnAct').getBoundingClientRect();return JSON.stringify([window._inter&&window._inter.label,!!sjAct(),$('btnAct').textContent,b.width,b.x|0,b.y|0])}));
+ await p.screenshot({path:'shots/sj'+(m?'m':'p')+'.jpg',type:'jpeg',quality:75});
+ for(let i=0;i<20;i++){await p.evaluate(()=>{citizens=[];police=[];closePanel();});if(m){const b=await p.evaluate(()=>{const r=$('btnAct').getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});await p.touchscreen.tap(...b);}else await p.keyboard.press('f');await p.waitForTimeout(1130);}
+ await p.waitForTimeout(1500);console.log(await p.evaluate(()=>[story.sj,rlHas('hunmin'),$('uiPanel').style.display].join()));})

@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:1100,height:800},serviceWorkers:'block'})).newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);console.log(await p.evaluate(()=>{
+const o=[];const w=330,h=330;const L=[];o.push(W+'x'+H+' '+[typeof LOTS,typeof DECOR,typeof SPOTS,typeof MANSIONS,typeof PROPERTIES].join());o.push(BUILDINGS.filter(b=>/미술관|동대문|시장/.test(b.name)).map(b=>[b.name,b.x,b.y,b.w,b.h].join()).join('|'));
+const road=(x,y)=>onRoad(x,y,16)||expOnRoad(x,y);
+for(let y=400;y<10000;y+=50)for(let x=100;x<16000;x+=50){if(BUILDINGS.some(b=>x<b.x+b.w+16&&x+w>b.x-16&&y<b.y+b.h+40&&y+h+90>b.y-(b.oh||0)))continue;let bad=0;for(let i=0;i<=8&&!bad;i++)for(let k=0;k<=8;k++)if(road(x+w*i/8,y+(h+60)*k/8)){bad=1;break}if(!bad&&!PROPERTIES.some(p=>p.x>x-260&&p.x<x+w+260&&p.y>y-60&&p.y<y+h+260))L.push([x,y,expZoneAt(x+w/2,y+h/2)])}
+o.push(L.length);const seen={};for(const l of L){const k=(l[0]/900|0)+','+(l[1]/900|0);if(!seen[k]){seen[k]=l}}o.push(JSON.stringify(Object.values(seen)));return o.join('\n')}).catch(e=>e.message));await b.close()})()

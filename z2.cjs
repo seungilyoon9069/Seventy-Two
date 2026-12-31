@@ -1,0 +1,1 @@
+require('./lib.cjs')({width:1300,height:1000},async p=>{for(const[n,x,y]of[["a",3860,1680],["b",2500,3500],["c",4300,3560],["d",5660,1660]]){await p.evaluate(async([x,y])=>{player.x=x;player.y=y;cam.x=x;cam.y=y;await w(1300)},[x,y]);await p.screenshot({path:`shots/z_${n}.jpg`,type:'jpeg',quality:75})}})

@@ -1,0 +1,10 @@
+const{chromium}=require('playwright');const[G,ph]=process.argv.slice(2);(async()=>{const b=await chromium.launch(),c=await b.newContext({...(ph?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1100,height:760}}),serviceWorkers:'block'}),p=await c.newPage(),E=[];p.on('pageerror',e=>E.push(e.message.slice(0,200)));await p.goto('http://127.0.0.1:8123/'+G+'/');await p.waitForFunction(()=>typeof startNewGame==='function');
+await p.evaluate(()=>{startNewGame();mode='play';closePanel();player.money=1e12;window.__c=setInterval(()=>{enemies.length=0;player.hp=player.maxhp},100);});await p.waitForTimeout(700);
+const r=await p.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms)),R=Math.random,T=()=>$('toast').textContent.slice(0,14);closePanel();
+story.rl={jar:1,crane:1,lion:1,duck:1,clock:1};o.네개=[rlN(),rlFull(1)];story.rl.pole=1;o.다섯=[rlN(),rlFull(1)];
+player.x=1300;player.y=1092;story.sj=0;for(let i=0;i<25;i++){sjT=-9;sjTalk();}await w(1200);o.동상꽉참=[story.sj,rlHas('hunmin'),T()];
+Math.random=()=>0;story.rf=0;o.우연=rlFind(1);story.dr=null;drumHit(DRUMS[0]);Math.random=R;await w(1200);o.북=[rlHas('sword'),drWait,story.dr.t];
+rlGone().sillok={w:0,v:1e9};const m=player.money;rlBuyCall('sillok');o.사기=[rlGone().sillok.b||'그대로',player.money===m];auc={k:'bell',v:1e8,lead:-1,c:0,R:[],my:false};aucBid(1.1);o.경매=auc.lead;auc=null;
+o.이야기유물=(rlGet('eye',1),rlHas('eye'));closePanel();openRelics();o.글=$('rlBox').textContent.slice(0,40);raDrop('duck');openRelics();o.버린뒤=$('rlBox').textContent.slice(0,16);await w(300);return o;});
+await p.screenshot({path:'shots/mx-'+G+'.png'});Object.assign(r,await p.evaluate(async()=>{const o={};closePanel();sjT=-9;sjTalk();await new Promise(r=>setTimeout(r,1300));o.자리나면=[rlHas('hunmin'),rlN()];closePanel();story.rl={jar:1,crane:1,lion:1,duck:1,clock:1,pole:1,sword:1,bell:1};const d=JSON.parse(JSON.stringify(storySave()));storyLoad(d);o.이미더가진사람=rlN();return o;}));
+console.log(G,JSON.stringify(r),E);await b.close()})().catch(e=>{console.log(G,'실패',e.message.slice(0,400));process.exit(1)})

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1800);
+console.log(await p.evaluate(()=>{const o=[];
+for(const[x,y,w,h]of[[10430,8312,364,358],[10430,9512,364,358],[11206,8312,364,358],[11206,9512,364,358],[11206,7112,364,358],[12406,8312,364,358],[12830,8312,364,358],[12406,8740,364,358]])o.push([x,y,'건물',BUILDINGS.filter(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y).map(b=>b.name),'길',rectOnRoad(x,y,w,h),'주차',PARKING_BAYS.filter(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]).length,'집',PROPERTIES.filter(q=>q.x>x-60&&q.x<x+w+60&&q.y>y-60&&q.y<y+h+60).map(q=>q.name)]);
+const fac=(x,y,w,h)=>FACILITIES.filter(f=>x<f.x+(f.w||20)&&x+w>f.x&&y<f.y+(f.h||30)&&y+h>f.y);
+const L0=LOTS[0];const hit=(x,y,w,h)=>rectOnRoad(x,y,w,h)||BUILDINGS.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y-24)||PARKING_BAYS.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1])||fac(x,y,w,h).some(f=>!/bench|sign/.test(f.type))||L0.x<x+w&&L0.x+L0.w>x&&L0.y<y+h&&L0.y+L0.h>y;
+const cap={semi:220,one:230,two:230,three:250,jamsil:330},R={};
+for(const h of PROPERTIES.filter(h=>h.room)){const q=HOME_PIC[h.room],c=[];for(const w of[cap[h.room],200,170,140]){const H=w*q[1]/q[0];let best=null;for(let dy=-460;dy<=460;dy+=20)for(let dx=-560;dx<=560;dx+=20){const d=Math.hypot(dx,dy);if(best&&d>=best[0])continue;const X=h.x+dx,Y=h.y+dy;if(hit(X-w*q[2]-4,Y+6-H,w+8,H+34))continue;best=[Math.round(d),X,Y,w];}if(best)c.push(best);}o.push([h.id,h.name,h.x,h.y,JSON.stringify(c)]);}
+return o.map(e=>e.join(' ')).join('\n');}));await b.close();})()

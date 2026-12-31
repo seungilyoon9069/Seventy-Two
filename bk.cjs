@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{startNewGame();const o={};BUILDINGS.forEach(b=>{const k=(b.kind||b.type||'')+'/'+(b.pic||'');o[k]=(o[k]||0)+1});
+return JSON.stringify(o)+'\n'+JSON.stringify(BUILDINGS.find(b=>/은행/.test(b.name||'')))+'\n'+BUILDINGS.filter(b=>/은행|저택|금고|빌라|아파트|펜트|주택|한남|골든|팰리스|리버|채$|아틀/.test(b.name||'')).map(b=>[b.name,b.kind,b.pic,b.x|0,b.y|0,b.w|0,b.h|0]).join(' | ')+'\n own '+[...ownedHomes]}));await b.close()})()

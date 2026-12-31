@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log(e.stack.slice(0,400)));await p.goto(`http://localhost:8123/demon/`);await p.waitForTimeout(1500);
+await p.evaluate(()=>{startNewGame();mode='play';closePanel();rvS().ph[3].o=1;addEventListener('click',e=>console.log('CLICK '+e.target.tagName+' '+e.target.className+' '+e.target.outerHTML.slice(0,90)+' prevented '+e.defaultPrevented),true)});p.on('console',m=>/CLICK/.test(m.text())&&console.log(m.text()));
+for(const d of [100,300,500,900]){await p.evaluate(()=>{closePanel();openPhone()});await p.waitForTimeout(d);await p.click('#uiCard [data-ph]');await p.waitForTimeout(150);console.log(d,await p.evaluate(()=>!!$('phBox')))}
+await b.close()})()

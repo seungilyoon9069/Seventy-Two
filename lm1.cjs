@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>BUILDINGS.filter(b=>/경찰서|소방서|군부대|역사박물관|시립미술관|명동성당|덕수궁|디자인플라자|서울역|서울타워|케이블카/.test(b.name)).map(b=>[b.name,b.x,b.y,b.w,b.h,b.x+b.w/2,b.y+b.h,buildingKind(b),bizKey(b.x,b.y),'near:'+BUILDINGS.filter(o=>o!==b&&o.x<b.x+b.w+150&&o.x+o.w>b.x-150&&o.y<b.y+b.h&&o.y+o.h>b.y-450).map(o=>o.name+o.x+','+o.y+','+o.w+','+o.h).join(';')].join(' | ')).join('\n')));await b.close();})()

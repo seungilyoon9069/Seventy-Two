@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1800);
+console.log(await p.evaluate(()=>{const o={};const f=(L,n)=>{const c={};let tot=0;L.forEach(q=>{const x=q.x+(q.w||0)/2,y=q.y+(q.h||0);if(BUILDINGS.some(b=>b.pic&&x>b.x-10&&x<b.x+b.w+10&&y>b.y+b.h-40&&y<b.y+b.h+44)){c[q.type||q.k||'?']=(c[q.type||q.k||'?']||0)+1;}else tot++;});o[n]=c;o[n+'나머지']=tot;};f(PROPS,'물건');f(DECOR,'꾸밈');f(FACILITIES,'시설');return JSON.stringify(o)}));await b.close();})()

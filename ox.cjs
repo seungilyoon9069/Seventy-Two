@@ -1,0 +1,14 @@
+// 나가기 버튼: 모든 방·전시관·위층·옥상·상영관·지하철·동물원에서 눌러 끝까지 나가지는지 (빨리감기)
+const {chromium}=require('playwright');const K=+process.argv[2]||0,N=+process.argv[3]||1;(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:411,height:765},serviceWorkers:'block'})).newPage();const er={};p.on('pageerror',e=>{const s=e.message+(e.stack||'').split('\n')[1];er[s]=(er[s]||0)+1;});await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(async([K,N])=>{startNewGame();mode='play';closePanel();const out=[],seen={};const L=[];
+for(const B of BUILDINGS){if(B.zoo)continue;const d={kind:buildingKind(B),name:B.name,shopKey:B.name+"|"+B.x+"|"+B.y,price:B.price||0,heal:B.heal||0,brand:B.brand};const k=(shopRoomKey(d)||d.kind);if(seen[k])continue;seen[k]=1;const r={x:B.x,y:B.y+B.h+50};L.push([k,r,d]);if(buildingFloors(d)>1)L.push([k+' '+buildingFloors(d)+'층',r,{...d,floor:buildingFloors(d)}]);if(dealerOf(d))for(let i=2;i<dealerOf(d).halls.length;i++)L.push([k+' 관'+i,r,{...d,ph:i}]);}
+for(const h of PROPERTIES){const d={kind:'home',name:h.name,homeId:h.id};const m=homeRoomKey(d)||(isPenthouse(d)?'pent':'?');if(seen['h'+m])continue;seen['h'+m]=1;L.push(['집 '+h.name+' '+m,{x:h.x,y:h.y+90},d]);}
+{const h=PROPERTIES.find(h=>h.id==='home8');if(h){ownedHomes.add('home8');for(const f of[1,2,3,4,5,6,7,8,9])L.push(['골든 '+f,{x:h.x,y:h.y+90},{kind:'home',name:h.name,homeId:'home8',golden:true,floor:f}]);L.push(['골든 옥상',{x:h.x,y:h.y+90},{kind:'home',name:h.name,homeId:'home8',golden:true,floor:9},'roof']);L.push(['골든 상영관',{x:h.x,y:h.y+90},{kind:'home',name:h.name,homeId:'home8',golden:true,floor:5},'hall']);}}
+{const f=FACILITIES.find(f=>f.type==='subway');L.push(['지하철',null,f]);}
+for(const B of BUILDINGS)if(B.zoo)L.push(['동물원 '+B.zoo,{x:B.x,y:B.y+B.h+50},{kind:'zoo',zoo:B.zoo,name:B.name,shopKey:B.name+"|"+B.x+"|"+B.y}]);
+let n=0;for(let i=K;i<L.length;i+=N){const[k,r,d,m]=L[i];try{wanted=0;player.hp=player.maxhp;player.pose=null;clickGo=null;outNav=null;if(r){interiorReturn=r;enterInterior({...d,_sr:undefined},true);if(m==='roof')goRoof(true);if(m==='hall')goHall(true);}else enterStation(d);
+interiorNPCs=interiorNPCs.slice(0,3);
+$("btnOut").click();if(!outNav){out.push(k+' 시작안됨');continue;}let t=0,forced='';const o0=toast;for(;t<150&&(inInterior||inStation);t+=.05){update(.05);if(elevatorRide&&typeof updateElevator==='function'){}if((t*20|0)%200===0)await new Promise(r=>setTimeout(r,0));}
+if(inInterior||inStation)out.push(k+' ✗못나감 '+[player.x|0,player.y|0]+' '+JSON.stringify(outPlan()));else{n++;if(t>25)out.push(k+' 오래'+t.toFixed(0)+'초');}
+if(inInterior)exitInterior();}catch(e){out.push(k+' ERR '+e.message+(e.stack||'').split('\n')[1]);inInterior=null;inStation=false;}}
+return '나감 '+n+' / '+Math.ceil((L.length-K)/N)+'\n'+out.join('\n');},[K,N]));console.log(JSON.stringify(er));await b.close();})()

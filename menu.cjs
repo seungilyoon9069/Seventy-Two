@@ -1,0 +1,3 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch(),x=await b.newContext({...devices['iPhone 13'],serviceWorkers:'block'}),er=[];
+for(const v of ['vend_ramen','vend_ice']){const p=await x.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/castle/');await p.waitForTimeout(1500);await p.evaluate(v=>{startNewGame();mode='play';player.money=50000;closePanel();openShop(null,VEND[v]);document.head.insertAdjacentHTML('beforeend','<style>#toast{display:none!important}</style>');},v);await p.waitForTimeout(900);await p.screenshot({path:'../shots/'+v+'.png'});}
+console.log('err',er);await b.close();})()

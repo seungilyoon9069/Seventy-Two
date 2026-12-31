@@ -1,0 +1,10 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const nw=process.argv[2]==='new',b=await chromium.launch(),c=await b.newContext({viewport:{width:1100,height:760},serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>console.log(e.message));
+let h=fs.readFileSync('st/demon/index.html','utf8');const R=(a,q,n)=>{const k=h.split(a).length-1;if(!k)console.log('없음',a.slice(0,60));h=h.split(a).join(q);};
+if(nw){const D=(k,e)=>'data:image/'+e+';base64,'+fs.readFileSync('gt/'+k+'.'+e).toString('base64');
+R('[["lawn",["grass","lawn"],.85],','[["ROAD",["asphalt"],.62],["WALK",["pave"],.33],["PLAZA",["stone","paveWarm"],.3],["DIRT",["dirt"],.6],["lawn",["grass","lawn"],.85],');
+h=h.replace('im.src="assets/"+f+"-v1.webp";}','im.src=({ROAD:"'+D('road','webp')+'",WALK:"'+D('walk','webp')+'",PLAZA:"'+D('plaza','webp')+'",DIRT:"'+D('dirt2','webp')+'"'+(process.argv[3]?',lawn:"'+D('grass2','webp')+'"':'')+'})[f]||"assets/"+f+"-v1.webp";}');
+R(' ctx.fillStyle="rgba(70,64,50,.20)";\n for(let gx=Math.floor(vx/168)',' ctx.fillStyle="rgba(0,0,0,0)";\n for(let gx=Math.floor(vx/168)');R('ctx.fillStyle="rgba(90,82,62,.4)";','ctx.fillStyle="rgba(0,0,0,0)";');R(' speckle(r[0],r[1],r[2],r[3],13,["#b7ad92","#d0c7ae"],r[0]*0.01);','');R(' drawGroundDetail(vx,vy,vw,vh);','');}
+await p.route('**/demon/',r=>r.fulfill({contentType:'text/html',body:h}));await p.goto('http://127.0.0.1:8123/demon/');await p.waitForFunction(()=>typeof startNewGame==='function');
+await p.evaluate(()=>{startNewGame();mode='play';closePanel();setInterval(()=>{enemies.length=0;player.hp=player.maxhp},100);});
+for(const[n,x,y]of[['b',560,760],['c',1300,1230],['d',2350,1180],['e',700,2960]]){await p.evaluate(([x,y])=>{player.x=x;player.y=y;player.vx=player.vy=0;document.querySelectorAll('body *').forEach(e=>{if(!e.querySelector('canvas')&&e.tagName!=='CANVAS'&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE')e.style.visibility='hidden'})},[x,y]);await p.waitForTimeout(1300);await p.screenshot({path:'shots/gm-'+(nw?process.argv[3]?'g':'n':'o')+'-'+n+'.png'});}
+await b.close()})().catch(e=>console.log('실패',e.message.slice(0,300)))

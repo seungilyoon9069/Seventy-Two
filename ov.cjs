@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1200);
+console.log(await p.evaluate(()=>{const top=b=>b.pic?b.y+b.h-BLD_PIC[b.pic][1]/BLD_PIC[b.pic][0]*.955*b.w:b.y;const o=[];for(const a of BUILDINGS){if(!landKey(a.name))continue;for(const b of BUILDINGS){if(a===b)continue;const f=b.y+b.h>a.y+a.h?b:a,g=f===b?a:b;const w=Math.min(f.x+f.w,g.x+g.w)-Math.max(f.x,g.x),h=Math.min(g.y+g.h,f.y+f.h)-Math.max(top(f),top(g));if(w>8&&h>8)o.push(f.name+' 앞 ['+[f.x,Math.round(top(f)),f.w,f.y+f.h]+'] ▶ '+g.name+' ['+[g.x,Math.round(top(g)),g.w,g.y+g.h]+'] '+Math.round(w)+'x'+Math.round(h));}
+ for(const h of PROPERTIES){const B=homeBox(h);if(B&&B.x<a.x+a.w&&B.x+B.w>a.x&&B.y<a.y+a.h&&B.y+B.h>top(a))o.push('집 '+h.name+' '+a.name);}
+ for(const B of BILLBOARDS)if(B.x>a.x-60&&B.x<a.x+a.w+60&&B.y<a.y+a.h+60&&B.y>top(a)-20)o.push('광고판 '+a.name+' '+[B.x,B.y,a.y+a.h]);}
+return o.join('\n')}));await b.close();})()

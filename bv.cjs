@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage(),er=[];p.on('pageerror',e=>er.push(e.message+(e.stack||'').slice(0,400)));await p.goto('http://localhost:8123/'+(process.argv[2]||'demon')+'/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const R=[];startNewGame();mode='play';closePanel();player.money=5e10;const S=rvS();const w=()=>[0,1,2,3,4,5].map(i=>Math.round(bvWorth(i)/1e8));R.push('시작 '+w());bvSeed();R.push('건물 '+[0,1,2,3,4,5].map(i=>bvBiz(i).map(z=>z.n+wonKo(bizPrice(z))).join(', ')).join(' / '));
+const c={};let hr=0;for(let t=0;t<7200;t+=5){mkTick(5);rvBt=0;if(t%15===0){const i=rvBi;rvBrain(i);const k=bvLife(i)||'-';c[k]=(c[k]||0)+1;rvBi=(i+1)%6}if(t%60===0){bvRent();for(let i=0;i<6;i++)if(rvUp(i))S.w[i]=Math.min(5e10,S.w[i]+RV_W[i]*rand(.001,.004))}if(t%1800===0)R.push('재산 '+w()+' 현금 '+S.w.map(v=>Math.round(v/1e8)))}
+R.push(JSON.stringify(c));[0,1,2,3,4,5].forEach(i=>R.push(whoN(i)+' 건물 '+bvBiz(i).length+' 집 '+bvHomes(i).map(h=>h.name)+' 주식 '+Math.round(bvStk(i)/1e8)+'억 '+JSON.stringify(S.s[i])+' 차 '+S.c[i]+' 용병 '+S.h[i]+' 요즘 '+S.n[i]));
+saveGame(true);const d=JSON.parse(localStorage.getItem(SAVE_KEY)),a=JSON.stringify(story.rv);applySave(d);R.push('저장같음 '+(JSON.stringify([story.rv.b,story.rv.s,story.rv.c,story.rv.m,story.rv.h])===JSON.stringify(((q)=>[q.b,q.s,q.c,q.m,q.h])(JSON.parse(a))))+' '+a.length+'자');
+R.push('교도소 '+bizList().some(z=>/교도소/.test(z.n)));
+// 사기
+const id=Object.keys(rvS().b)[0],z=bizGet(id),o=rvS().b[id][0],w0=rvS().w[o],m0=player.money,ask=bizAsk(z);bizBuy(z);R.push('사기 '+z.n+' '+wonKo(ask)+' 낸 돈 '+wonKo(m0-player.money)+' 주인이 받은 돈 '+wonKo(rvS().w[o]-w0)+' '+!!biz.own[id]+' '+!rvS().b[id]);bizSellOff(z);R.push('판 뒤 주인 '+shopBoss(z,z.b));
+// 정보
+const q=['광화문 국밥','서울시청','서울병원','한강은행 광화문점','롯데백화점 본점','용문산 대저택','암시장','서울교도소','카센터 장충점','덕수궁','에르메스','테헤란로 빌딩','🏢 한강물산'];q.forEach(n=>{const b=BUILDINGS.find(b=>b.name.includes(n));if(!b)return R.push(n+' 없음');openShopInfo({b});R.push('ℹ '+$('uiCard').innerText.replace(/\n+/g,' | ').slice(0,260));});
+openRich(3);R.push($('uiCard').innerText.replace(/\n+/g,' | ').slice(0,700));closePanel();return R.join('\n')}).catch(e=>e.message+e.stack));console.log(er.slice(0,3));await b.close()})()

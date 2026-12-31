@@ -1,0 +1,33 @@
+/* 체력 칸: 작고 얇게 */
+#statBox{width:128px!important;border-width:6px!important;padding:0 1px!important}
+#statBox::before,#infoBox::before{top:-9px;width:5px;height:5px}
+#statBox .bar{height:4px!important;margin:3px 45px 6px 12px!important;border-width:0!important;box-shadow:0 0 0 1px rgba(138,101,52,.55)!important}
+#statBox .bar::before{left:-13px;top:-3px;width:10px;height:10px;background-size:290px 10px;background-position:calc(var(--i)*-10px) 0}
+#statBox .bar span{top:-4px!important;width:44px;height:12px;font-size:9px!important;line-height:12px!important;letter-spacing:-.3px}
+#statBox #stBar{height:2px!important;margin:-4px 45px 6px 12px!important}
+#karmaBar .bar{margin:3px 18px 6px 12px!important}#karmaBar .bar span{width:17px}
+#statBox #expBar{height:4px!important;margin:3px 45px 4px 12px!important}#statBox #expBar::before{left:-13px;top:-4px;width:13px;height:12px;content:"XP";font-size:8px;line-height:12px}#statBox #expBar span{font-size:9px!important;top:-4px!important;height:12px!important;line-height:12px!important}
+#money{font-size:10px!important;line-height:12px}#money em{font-size:9.5px}#wanted{font-size:11px;margin-bottom:1px}
+/* 시계와 작은 지도 */
+#infoBox{width:80px;box-sizing:border-box;border-width:6px!important;padding-bottom:55px!important;overflow:hidden}
+#clock{font-size:12px!important;line-height:13px}#place,#weatherTxt{display:none!important}
+#minimap{width:66px!important;height:52px!important;top:calc(var(--ib,90px) - 59px)!important;right:calc(14px + env(safe-area-inset-right,0px))!important;image-rendering:auto}
+#btnMate{right:calc(92px + env(safe-area-inset-right,0px))}#btnGm{right:calc(92px + env(safe-area-inset-right,0px))}
+@media(max-width:760px){#objective,#objective.open,#objective.alert{max-width:calc(100vw - 136px)}}
+@media(min-width:761px) and (min-height:521px){#infoBox{width:122px;padding-bottom:91px!important}#minimap{width:108px!important;height:86px!important;top:calc(var(--ib,130px) - 94px)!important;right:14px!important}#btnHome{width:122px!important}#clock{font-size:14px!important;line-height:16px}#place{display:block!important}#btnMate,#btnGm{right:134px}}
+@media(pointer:coarse) and (max-height:520px){#btnHome{right:calc(154px + env(safe-area-inset-right,0px))!important}#btnMenu{right:calc(93px + env(safe-area-inset-right,0px))!important}#btnMate{right:calc(213px + env(safe-area-inset-right,0px))}#wrap.playing #topBtns{right:calc(93px + env(safe-area-inset-right,0px))}#saveTag{left:146px}}
+#objective .dgQuit:first-child{margin:0 3px 0 0;padding:0 5px}
+/* 큰 지도 */
+#mapCard{border:8px solid transparent!important;border-image:var(--lux) 8!important;background:var(--lac) padding-box!important;box-shadow:none!important;padding:8px 6px!important;box-sizing:border-box;width:min(600px,100%)}
+#mapTitle{font-size:15px;margin-bottom:6px;color:var(--g1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mapTitle span{font-size:11px;color:var(--sub)}
+#mapFind{width:100%;margin-bottom:6px}#mapQ{min-height:38px;padding:6px 10px;border:1px solid var(--g3);font-size:16px}
+#mapChips{padding:6px 0 0}#mapChips button{border:1px solid var(--g3);background:#1d1917;color:var(--cr);font-size:12px;min-height:32px;padding:4px 9px}
+#mapBox{position:relative;width:min(100%,560px,calc((100dvh - 330px)*1.25));min-width:150px;margin:0 auto;line-height:0}
+#mapCard #bigmap,#mapCard.finding #bigmap,#mapCard.listing #bigmap{width:100%;max-width:none;border:1px solid var(--g2);box-sizing:border-box;image-rendering:auto;background:#e9e1cb;touch-action:none;cursor:pointer}
+#mapCard.listing #mapBox{width:min(100%,560px,max(150px,calc((100dvh - 330px - min(34dvh,230px))*1.25)))}
+#mapZoom{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;gap:4px}
+#mapZoom button{width:34px;height:34px;padding:0;border:1px solid var(--g3);background:rgba(20,17,15,.9);color:var(--g1);font-size:17px;line-height:30px;box-shadow:none}
+#mapLegend{font-size:11.5px;line-height:1.55;color:var(--cr);margin-top:6px}
+#mapBtns{margin-top:8px}#mapBtns button{border:1px solid var(--g1);box-shadow:none;font-size:14px;padding:8px 24px;min-height:42px}
+#mapConfirm{background:linear-gradient(#f3dfae,#cfa55f)!important;color:#1a120a!important}#mapConfirm:disabled{background:#2b2623!important;color:#8d8168!important;border-color:var(--g3)}#mapCancel{background:#1d1917;color:var(--cr);border-color:var(--g3)!important}
+@media(max-height:560px){#mapCard.finding #mapBox{width:min(100%,max(150px,calc((100dvh - 236px)*1.25)))}#mapCard.listing #mapBox{display:none}}

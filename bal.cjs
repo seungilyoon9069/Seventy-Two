@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log('오류',e.message));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1200);
+console.log(await p.evaluate(()=>{startNewGame();mode='play';closePanel();const out=[];
+for(const[x,y]of[[2562,2637],[3822,2637],[4082,2833],[4732,537],[5122,4356],[3562,3098],[3562,3938]]){const w=306,B={x,y:y-30,w,h:200},hs=PROPERTIES.filter(h=>{const c=homeBox(h);return c&&c.x<B.x+B.w&&c.x+c.w>B.x&&c.y<B.y+B.h&&c.y+c.h>B.y}).map(h=>h.name),l=[185,185,145,185,176,203,203][out.length];const d={x:x+153,y:y+l-3+66},s=carCallSpot(null,d);out.push([x,y,hs,s&&Math.round(Math.hypot(s.x-d.x,s.y-d.y))].join());}
+const all=[...SUPER_MODELS.keys()].filter(i=>i!==RUDOLPH&&!SUPER_MODELS[i].gift),d=[400,620,1050,1250],W=[3,1.5,1.5,1],base=all.map(m=>tuneBase(m)),P=all.map(garagePrice);
+const sc=a=>W.reduce((s,w,i)=>s+a[i]/d[i]*w,0)/7;
+for(const[f,q,lim]of[[.03,.5,1],[.02,.5,1],[.015,.4,.8],[.01,.35,.7]]){const g=all.map((m,i)=>{const l=all.map((_,j)=>j).filter(j=>P[j]>=P[i]*1.5&&P[j]<=P[i]*3);return[.07,.12,.12,.12].map((t,k)=>{const s=l.map(j=>base[j][k]).sort((a,b)=>a-b),r=s.length>1?s[Math.floor((s.length-1)*q)]:0;return Math.min(Math.max(r/base[i][k]-1,f),t*lim)})});
+ const S=base.map(sc),T=base.map((a,i)=>sc(a.map((v,k)=>k<4?v*(1+g[i][k]):v)));let c=[0,0],c2=0,n=[0,0],mx=0;for(let i=0;i<all.length;i++)for(let j=0;j<all.length;j++)if(P[j]>=P[i]*4&&S[i]<=S[j]){const k=P[i]<1.5e8?0:1;n[k]++;if(T[i]>S[j]){c[k]++;mx=Math.max(mx,T[i]/S[j]-1);}if(T[i]>T[j])c2++;}
+ out.push(f+' '+q+' 싼차역전 '+c[0]+'/'+n[0]+' 비싼차 '+c[1]+'/'+n[1]+' 둘다튜닝 '+c2+' 최대차 '+(mx*100).toFixed(1)+'% 평균상승 '+(T.reduce((a,v,i)=>a+v/S[i]-1,0)/all.length*100).toFixed(1)+'%');}
+return out.join('\n')}));await b.close();})()

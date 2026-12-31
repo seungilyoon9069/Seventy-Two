@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:1100,height:700},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log(e.stack.slice(0,400)));await p.goto(`http://localhost:8123/${process.argv[2]}/`);await p.waitForTimeout(1500);const ev=(f,a)=>p.evaluate(f,a),w=ms=>p.waitForTimeout(ms);
+await ev(()=>{startNewGame();mode='play';player.level=15;closePanel();sly.t=brawlT=outlawAt=gangT=bankT=arsonT=clashT=1e9;setInterval(()=>{if($('uiPanel').style.display==='flex')closePanel();mode='play';wanted=0;player.hp=player.maxhp;cars=[];citizens=[];police=[]},60)});
+const near=async(i,v)=>{await ev(([i,v])=>{const e=rvE(i);e._playerHitT=undefined;e.aggro=false;e.goal='patrol';e.hp=e.maxhp;e._hs=v===null?null:{v,t:timeNow+300};const q={x:e.x+150,y:e.y+20};collide(q,14);player.x=q.x;player.y=q.y;ownedHomes.clear()},[i,v]);await w(3500);return ev(i=>{const e=rvE(i);return e.goal+' '+!!e.aggro+' '+Math.round(dist(e,player))},i)};
+for(const i of[3,4,5])console.log(i,'안 싸울 마음:',await near(i,false),'| 싸울 마음:',await near(i,true));
+console.log('맞으면',await ev(()=>{const e=rvE(3);e._hs={v:false,t:timeNow+300};e.aggro=false;e.goal='patrol';damageEntity(e,5,0,'fist',true);return rvWill(e)}));
+// 보스 원한
+console.log('보스',await ev(()=>{const R=[];for(const[i,G]of[[0,0],[0,5],[1,0],[1,5]]){const e=bvBody(i);if(!e){R.push(i+' 없음');continue}player.x=e.x+120;player.y=e.y;story.sn=99;let n=0;const S=rvS();S.g[i]=G;S.f[i]=0;for(let k=0;k<200;k++){e._foe=null;enemies.forEach(o=>{if(o._foe===player)o._foe=null});bvTemper();if(e._foe===player)n++}e._foe=null;R.push(whoN(i)+' 원한'+G+' '+n+'/200')}return R.join(' , ')}));
+// 메뉴에서 말걸기 보스
+console.log('보스 말걸기',await ev(()=>{const R=[];for(const i of[0,1,2]){const e=bvBody(i);if(!e){R.push('없음');continue}enemies.forEach(o=>{o._foe=null});rvS().g=[0,0,0,0,0,0];e._playerHitT=undefined;player.x=e.x+30;player.y=e.y+5;const q=nearestInteract();R.push(q&&q.label);if(q&&/말 걸기/.test(q.label)){q.fn();R.push($('uiCard').innerText.replace(/\n+/g,' | '))}}return R.join('\n')}));
+await b.close()})()

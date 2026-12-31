@@ -1,0 +1,3 @@
+require('./lib.cjs')({width:1300,height:1000},async p=>{
+console.log(await p.evaluate(async()=>{const o={};for(const[x,y]of[[1300,1700],[4400,3300],[9000,9800],[2500,3500]]){player.x=x;player.y=y;cam.x=x;cam.y=y;await w(2500);citizens.forEach(c=>{const k=c.sprite+(c.look?"|"+c.look:"");o[k]=o[k]||Object.keys(c).filter(k=>/art|skin|sheet|sp|look|kid|gen|sex|fem|age/i.test(k)).map(k=>k+"="+(typeof c[k]=="object"?"{}":c[k])).join(",")})}return Object.entries(o).slice(0,60).map(a=>a.join(": ")).join("\n")}));
+for(const[n,x,y]of[["nd",2500,3500],["md",4300,3500],["cg",3300,2400],["jd",500,3700]]){await p.evaluate(async([x,y])=>{player.x=x;player.y=y;cam.x=x;cam.y=y;await w(1300)},[x,y]);await p.screenshot({path:`shots/z_${n}.jpg`,type:'jpeg',quality:75})}})

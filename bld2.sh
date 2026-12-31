@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/015027925502/scratchpad; cp base221.html st/demon/index.html; git -C st checkout -q demon/version.json; v/bin/python mappatch.py && v/bin/python namepatch.py && v/bin/python laypatch.py && (cd st && mkdir -p ../keep && mv demon/old.html ../keep/ 2>/dev/null; python3 tools/make_public.py 20261230-p193 | tail -1; cp ../keep/old.html demon/old.html)

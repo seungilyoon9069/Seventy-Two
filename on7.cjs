@@ -1,0 +1,26 @@
+const{chromium}=require('playwright');const U='http://127.0.0.1:8123/online/',S=Date.now().toString(36).slice(-5);
+(async()=>{const b=await chromium.launch(),E=[];
+const mk=async(n,ph)=>{const c=await b.newContext(ph?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1200,height:760}}),p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>E.push(n+' '+e.message.slice(0,200)));p.on('console',m=>/온라인/.test(m.text())&&E.push(n+' '+m.text().slice(0,200)));await p.goto(U,{waitUntil:'load'});await p.waitForSelector('#onId',{timeout:20000});return p;};
+const say=(k,v)=>console.log(k,JSON.stringify(v)),w=ms=>new Promise(r=>setTimeout(r,ms));
+const up=async(p,id,nm,ch)=>{await p.fill('#onId',id);await p.fill('#onPw','pass12');await p.click('#onUp');await p.waitForSelector('#onOut',{timeout:20000});await p.fill('#nameInput',nm);await p.evaluate(c=>{selChar=c},ch);await p.click('#startBtn');await p.waitForFunction(()=>mode==='play');await p.evaluate(()=>{closePanel();const i=document.querySelector('#introScr');});};
+const [A,B]=await Promise.all([mk('A'),mk('B',1)]);await A.screenshot({path:'shots/on-t1.png'});
+const a='aa'+S,z='bb'+S;await Promise.all([up(A,a,'민수<b>',1),up(B,z,'영희',8)]);
+await Promise.all([A,B].map(p=>p.evaluate(()=>{window.__q=setInterval(()=>{const o=$("uiPanel").style.display==="flex";if(o&&!$("onPan")&&!$("onWon"))closePanel();player.hp=player.maxhp},300)})));
+await B.evaluate(()=>{player.x=1390;player.y=1450});await A.evaluate(()=>{player.x=1310;player.y=1450});await w(2500);
+
+await B.evaluate(()=>clearInterval(__q));await A.evaluate(()=>clearInterval(__q));
+await Promise.all([[A,20],[B,50]].map(([p,L])=>p.evaluate(L=>{closePanel();ON.safe=1;player.level=L;player.maxhp=100+14*(L-1);player.hp=player.maxhp;wanted=0;crimePoints=0;police=[];spawnContractorOff=1;window.__k=setInterval(()=>{player.arrest=0;enemies.length=0;if($("uiPanel").style.display==="flex")closePanel()},100)},L)));
+const list=p=>p.evaluate(()=>police.filter(q=>!q.dead&&dist(q,player)<1100).map(q=>[q._on?'받음':'내것',q._on?q._oi:q._i,q.title||(q.soldier?'군인':q.swat?'특공':'경찰'),Math.round(q.x),Math.round(q.y),Math.round(q.hp/q.maxhp*100)+'%',Math.round(q.maxhp),q.fk,q.chase?'추격':'']).sort((a,b)=>a[1]<b[1]?-1:1));
+await A.evaluate(()=>{for(let i=0;i<3;i++)police.push(makePolice(player.x+120+i*60,player.y+120))});await B.evaluate(()=>{police.push(makePolice(player.x+200,player.y+60))});
+await w(2500);say('A가 보는 경찰',await list(A));say('B가 보는 경찰',await list(B));
+await B.evaluate(()=>{wanted=2;crimePoints=10;lastCrimeT=timeNow;window.__h=[];const h=hurtPlayer;hurtPlayer=(d,a,s)=>{const b=player.hp;h(d,a,s);__h.push([s&&s._on?'A의 경찰':s&&police.includes(s)?'내 경찰':'?',+(b-player.hp).toFixed(1),+((b-player.hp)/player.maxhp*100).toFixed(1)]);}});
+await A.evaluate(()=>{window.__h=[];const h=hurtPlayer;hurtPlayer=(d,a,s)=>{__h.push(1);h(d,a,s)}});
+await w(6000);say('B만 별2: B가 맞은 것',await B.evaluate(()=>__h));say('A가 맞은 것',await A.evaluate(()=>__h.length));say('A의 경찰이 쫓는 사람',await A.evaluate(()=>police.filter(q=>!q._on&&dist(q,player)<900).map(q=>q._tg&&q._tg===[...ON.R.keys()][0]?'B':q._tg?'A':'-')));
+await B.screenshot({path:'shots/on7b.png'});await A.screenshot({path:'shots/on7a.png'});
+await B.evaluate(()=>{wanted=0;player.hp=player.maxhp;police.forEach(q=>q.chase=false)});await A.evaluate(()=>{wanted=0});await w(1200);
+const id=await B.evaluate(()=>{const q=police.find(q=>q._on&&!q.dead);q.hp=q.maxhp;const h=q.hp;damageEntity(q,q.maxhp*.4,0,'police',true);window.__q1=q;return[q._oi,Math.round(q.hp/q.maxhp*100),wanted,crimePoints]});await w(1100);say('B가 A의 경찰을 때림',[id,await A.evaluate(i=>{const q=police.find(q=>q._i===i);return q?[Math.round(q.hp/q.maxhp*100),wanted,q._tg===[...ON.R.keys()][0]?'B 쫓음':'?']:'없음'},id[0])]);
+await B.evaluate(()=>{damageEntity(__q1,1e6,0,'police',true)});await w(1300);say('B가 쓰러뜨림',[await A.evaluate(i=>{const q=police.find(q=>q._i===i);return[q?q.dead:'사라짐',wanted]},id[0]),await B.evaluate(()=>[wanted,police.filter(q=>q._on&&q.dead).length])]);
+await B.evaluate(()=>{wanted=0;crimePoints=0;const q=police.find(q=>q._on&&!q.dead);q.charmedT=20;window.__c=q});await w(1300);say('홀리면',[await B.evaluate(()=>[__c._on,__c.charmedT>0]),(await list(A)).length,(await list(B)).length]);
+say('A',await list(A));say('B',await list(B));
+const n=await list(B);await A.evaluate(()=>{const s=BUILDINGS.find(b=>/편의점/.test(b.name));enterInterior(s,"shop")});await w(3200);say('A가 가게로 들어감: B에 남은 경찰',[n.length,(await list(B)).map(q=>q[0])]);
+say('쌓이지 않나',await B.evaluate(()=>police.length));say('오류',E);await b.close();})().catch(e=>{console.log('실패',e.message.slice(0,500));process.exit(1)});

@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:900,height:700},deviceScaleFactor:1,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>console.log('오류',e.message));
+await p.route(/folk8-n-/,r=>r.fulfill({path:'wk/s/'+r.request().url().match(/folk8-n-(.*)-v1/)[1]+'.webp',contentType:'image/webp'}));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+await p.evaluate(async()=>{for(const k of['n-robber','n-robber2']){FOLK8[k]={im:null,w:112,h:200,tall:182,base:6,n:1,a8:0,rows:["front","frontL","left","backL","back","backR","right","frontR"],at:[...Array(8)].map((_,i)=>[[0,i*200,112,200,0,0]])};FW_NONE.push(k);folkLoad(FOLK8[k],k);await new Promise(r=>setTimeout(r,1800));
+ const F=FOLK8[k];for(let i=0;i<8;i++)folkFrame(F,i);}});
+await p.waitForTimeout(4000);for(let t=0;t<24;t++){const u=await p.evaluate(t=>{const c=document.createElement('canvas');c.width=1280;c.height=404;const o=ctx;ctx=c.getContext('2d');ctx.fillStyle='#8f9b8a';ctx.fillRect(0,0,1280,404);ctx.scale(2,2);['n-robber2','n-robber'].forEach((K,r)=>
+ [Math.PI/2,Math.PI*.75,Math.PI,-Math.PI*.75,-Math.PI/2,-Math.PI/4,0,Math.PI/4].forEach((f,j)=>drawFolk8({sprite:K,x:0,y:0,vx:Math.cos(f)*60,vy:Math.sin(f)*60},42+j*79,92+r*98,f,t/24*Math.PI*2,true,0,0)));ctx=o;return c.toDataURL();},t);fs.writeFileSync('wk/o/p'+String(t).padStart(2,0)+'.png',Buffer.from(u.split(',')[1],'base64'));}
+await b.close();})()

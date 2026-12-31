@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(['demon','castle','castle2'].map(async(d,i)=>{const p=await(await b.newContext({...(i===1?devices['iPhone 13']:{viewport:{width:1280,height:720}}),serviceWorkers:'block'})).newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/'+d+'/');await p.waitForTimeout(1500);
+console.log('지움',d,await p.evaluate(async()=>{startNewGame();mode='play';closePanel();const w=t=>new Promise(r=>setTimeout(r,t)),o={build:BUILD};gameHour=()=>13;
+o.매장남음=BUILDINGS.filter(b=>/광화문 자동차/.test(b.name)).length+mapPlaces().filter(p=>/광화문 자동차/.test(p.n)).length;
+const sold=new Set();for(const b of BUILDINGS.filter(b=>dealerOf(b))){dealerBrands(dealerOf(b)).forEach(q=>CAR_BRANDS[q].forEach(m=>sold.add(m)));}
+o.못사는차=Object.values(CAR_BRANDS).flat().filter(m=>!sold.has(m)).map(garageName);
+const buy=async(br,m)=>{const B=BUILDINGS.find(b=>dealerOf(b)&&dealerOf(b).brand===br);player.x=B.x+B.w/2;player.y=B.y+B.h+30;enterBuilding(B);await w(500);player.money=1e12;closePanel();openCarShop(m);const n=garage.length,e=document.querySelector('[data-buycar="'+m+'"]');if(!e)return br+' 없음';e.click();const c=garage[garage.length-1];const r=[br,garageName(m),garage.length-n,Math.round(Math.hypot(c.car.x-B.x-B.w,c.car.y-B.y-B.h/2)/10)+'m'];inInterior=null;player.x=B.x+B.w/2;player.y=B.y+B.h+40;await w(200);return r;};
+o.사기=[await buy('현대',-2),await buy('BMW',CAR_BRANDS['롤스로이스'][0]),await buy('재규어',CAR_BRANDS['랜드로버'][0]),await buy('르노',CAR_BRANDS['닛산'][0]),await buy('쉐보레',CAR_BRANDS['대우'][0])];
+closePanel();openMyCars();closePanel();o.환불키=DEALER_GONE.has(bizKey(120,1140));o.돈전=player.money=0;const D={own:{}};
+player.x=310;player.y=1400;cam.x=310;cam.y=1260;await w(1200);return JSON.stringify(o);}).catch(e=>e.message.slice(0,300)),er);
+if(!i){await p.evaluate(()=>{closePanel();for(const e of document.body.querySelectorAll('*'))if(e.tagName!=='CANVAS'&&!e.querySelector('canvas'))e.style.visibility='hidden';});await p.screenshot({path:'../shots/rest.png'});}}));await b.close();})()

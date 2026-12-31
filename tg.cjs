@@ -1,0 +1,2 @@
+require('./lib.cjs')({width:1300,height:1100},async p=>{await p.evaluate(async()=>{player.x=3860;player.y=1700;cam.x=3860;cam.y=1500;await w(2500)});await p.screenshot({path:'shots/tg.png'});
+console.log(await p.evaluate(()=>JSON.stringify([LOTS.filter(l=>Math.abs(l.x-3800)<500&&l.y>900&&l.y<1700),BUILDINGS.filter(l=>Math.abs(l.x-3800)<500&&l.y>800&&l.y<1700).map(b=>[b.name,b.x,b.y,b.w,b.h])])))})

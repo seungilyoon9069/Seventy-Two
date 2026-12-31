@@ -1,0 +1,130 @@
+# 유물 30개 · 유물함 · 암시장 경매
+def go(s):
+    def R(a,b,n=1):
+        nonlocal s
+        assert s.count(a)==n,(s.count(a),a[:120]);s=s.replace(a,b)
+    a=s.index('/* ===== 유물 =====');b=s.index('/* ===== 숨은 이야기: 주인 없는 물건 =====')
+    s=s[:a]+open('relic3.js',encoding='utf8').read()+open('bot.js',encoding='utf8').read()+open('phone.js',encoding='utf8').read()+open('temper.js',encoding='utf8').read()+open('ally.js',encoding='utf8').read()+open('tone.js',encoding='utf8').read()+open('men.js',encoding='utf8').read()+s[b:]
+    # 저장 · 새 게임
+    R('story.rl=rlLoad(d.rl,story.hk);','story.rl=rlLoad(d.rl,story.hk,d.rg);story.rq=rlEqLoad(d.rq,story.rl);story.rs=+d.rs||0;story.rf=+d.rf||0;story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.rv=rvLoad(d.rv);')
+    R('hkR={};rlT={};','hkR={};rlT={};auc=null;rlS=null;rvG=null;rvInc=60;aucT=20;')
+    R('jailed:false,arrest:0,dead:false});','jailed:false,arrest:0,dead:false,_rlHp:0});')
+    R('maxhp:player.maxhp,mp:Math.round(player.mp)','maxhp:player.maxhp-(player._rlHp||0),mp:Math.round(player.mp)')
+    R(' player.maxhp=Math.max(160+(player.level-1)*14,num(',' player._rlHp=0;player.maxhp=Math.max(160+(player.level-1)*14,num(')
+    # 가방
+    i=s.index("  rlHtml()+'<div class=\"gradeTitle\" style=\"color:#4ade80\">💚 회복")
+    j=s.index('$("uiClose").onclick=closePanel;',i);s=s[:j]+'rlBind();'+s[j:]
+    # 받는 피해 · 주는 피해
+    R('*(demonForm?0.6:1)*(wrathT>0?0.7:1)); /* 현현 중엔 본체라','*(demonForm?0.6:1)*(wrathT>0?0.7:1)*rlTake()); /* 현현 중엔 본체라')
+    R('const dmg=(hv?21:14)*(kick?1.3:1)*power,','const dmg=(hv?21:14)*(kick?1.3:1)*power*rlUp("melee"),')
+    R(' if(isThrall(src))dmg*=2;\n if(byPlayer&&wrathT>0)dmg*=1.6;',' if(isThrall(src))dmg*=2*rlUp("thr");\n if(byPlayer&&dmg>0&&(!src||src===player))dmg*=rlHit(e);\n if(byPlayer&&wrathT>0)dmg*=1.6;')
+    R(' if(byPlayer&&wrathT>0)dmg*=1.6;\n if(byPlayer&&!n.hostileKind',' if(byPlayer&&dmg>0)dmg*=rlHit(n);\n if(byPlayer&&wrathT>0)dmg*=1.6;\n if(byPlayer&&!n.hostileKind')
+    # 스킬
+    R(' opts=opts||{};let hit=0;\n if(inInterior||inStation){ /* 실내에서는',' opts=opts||{};let hit=0;dmg*=rlUp("skill");\n if(inInterior||inStation){ /* 실내에서는')
+    R('damageInteriorNPC(n,p.dmg,Math.atan2(p.vy,p.vx));hit=true;','damageInteriorNPC(n,p.dmg*rlUp("skill"),Math.atan2(p.vy,p.vx));hit=true;')
+    R('damageEntity(e,p.dmg,Math.atan2(p.vy,p.vx),kind||e.kind);hit=true;','damageEntity(e,p.dmg*rlUp("skill"),Math.atan2(p.vy,p.vx),kind||e.kind);hit=true;')
+    R('e.poisonDps=Math.max(e.poisonDps||0,z.dps);','e.poisonDps=Math.max(e.poisonDps||0,z.owner?z.dps:z.dps*rlUp("skill"));')
+    R('function skillRadius(type,power){\n power=power||3;','function skillRadius(type,power){return type==="soulbind"?SOUL_T:skillRadius0(type,power)*rlUp("area");}\nfunction skillRadius0(type,power){\n power=power||3;')
+    R('const mpCost=Math.ceil(meta.mp*(demonForm?0.5:1));','const mpCost=rlMp(meta.mp*(demonForm?0.5:1));')
+    R('*(demonForm&&type!=="pledge"&&type!=="slumber"?0.55:1);','*(demonForm&&type!=="pledge"&&type!=="slumber"?0.55:1)*rlCut("cd");')
+    R('skill5Cool=skill5CoolMax=meta.cd;','skill5Cool=skill5CoolMax=meta.cd*rlCut("cd");')
+    for k in('soulbind','verdict','revive'):R('skill5CoolMax=SKILL_META.%s.cd'%k,'skill5CoolMax=SKILL_META.%s.cd*rlCut("cd")'%k)
+    R('player.mp<SKILL_META.soulbind.mp)return"마력이 부족하다 ("+SKILL_META.soulbind.mp+','player.mp<rlMp(SKILL_META.soulbind.mp))return"마력이 부족하다 ("+rlMp(SKILL_META.soulbind.mp)+')
+    R('player.mp-=SKILL_META.soulbind.mp;','player.mp-=rlMp(SKILL_META.soulbind.mp);')
+    for k in('verdict','revive'):R('Math.ceil(SKILL_META.%s.mp*(demonForm?0.5:1))'%k,'rlMp(SKILL_META.%s.mp*(demonForm?0.5:1))'%k)
+    R('Math.ceil(SKILL_META[demonSkillType(d,slot)].mp*0.5)','rlMp(SKILL_META[demonSkillType(d,slot)].mp*0.5)')
+    R('" · 마력 "+SKILL_META[demonSkillType(d,slot)].mp)','" · 마력 "+rlMp(SKILL_META[demonSkillType(d,slot)].mp))')
+    R('   stealthT=18;\n','   stealthT=Math.round(18*rlUp("hide"));\n');R('루시퍼의 은신 18초','루시퍼의 은신 "+Math.round(stealthT)+"초')
+    R('stealthT=5+power*1.4;','stealthT=(5+power*1.4)*rlUp("hide");')
+    # 마기 · 경험치 · 회복 · 속도
+    R('gain=demonForm?n*0.5:n;','gain=(demonForm?n*0.5:n)*rlUp("magi");');R('magi-=MAGI_DRAIN*dt;','magi-=MAGI_DRAIN*rlCut("mana")*dt;')
+    R('MAGI_MAX/MAGI_DRAIN)+"초','MAGI_MAX/MAGI_DRAIN/rlCut("mana"))+"초')
+    R('let v=n*(1+petB("exp")/100);','let v=n*(1+(petB("exp")+rlB("exp"))/100);')
+    R(' if(!m||!(n>0)||crewLv(m)>=LV_MAX)return;let up=0;',' if(!m||!(n>0)||crewLv(m)>=LV_MAX)return;n*=rlUp("men");let up=0;')
+    R('player.hp+dt*(demonForm?9:3));','player.hp+dt*(demonForm?9:3)*rlUp("regen"));')
+    R('const healAmt=h=>Math.max(h,Math.round(player.maxhp*h*.006));','const healAmt=(h,med)=>Math.round(Math.max(h,Math.round(player.maxhp*h*.006))*(med?1:rlUp("food")));')
+    R('"체력+"+healAmt(d.heal)+(healSec','"체력+"+healAmt(d.heal,MEDS[n])+(healSec');R('const h=healAmt(d.heal);','const h=healAmt(d.heal,med);')
+    R('outfitStats().spd+petB("spd"))/100)','outfitStats().spd+petB("spd")+rlB("spd"))/100)',2)
+    # 돈
+    R('const list=vd?vd.list:catalogFor(desc);','const list=(vd?vd.list:catalogFor(desc)).map(q=>[q[0],rlPay(q[1]),...q.slice(2)]);')
+    R('function eat(price,heal,name,item){','function eat(price,heal,name,item){price=rlPay(price);')
+    s=s.replace('it.price.toLocaleString()','rlPay(it.price).toLocaleString()');R('player.money<it.price','player.money<rlPay(it.price)',2);R('player.money-=it.price;','player.money-=rlPay(it.price);')
+    R('f.name+" "+f.price.toLocaleString()+"원"+(f.kind==="flower"','f.name+" "+rlPay(f.price).toLocaleString()+"원"+(f.kind==="flower"')
+    R('function thrallWage(){return 30000+player.level*1000;}','function thrallWage(){return Math.round((30000+player.level*1000)*rlUp("wage"));}')
+    R('else{player.money+=o.wage;sCoin();','else{o.wage=Math.round(o.wage*rlUp("wage"));player.money+=o.wage;sCoin();')
+    R(' if(pay){player.money+=s.r;',' const rw=Math.round(s.r*rlUp("quest"));if(pay){player.money+=rw;');R('(pay?"보상 +"+wonKo(s.r)','(pay?"보상 +"+wonKo(rw)')
+    R('const q=side;side=null;if(q.kq)','const q=side;side=null;q.r=Math.round(q.r*rlUp("quest"));if(q.kq)')
+    R('r=nw?2000000+s.ep*150000:0;','r=nw?Math.round((2000000+s.ep*150000)*rlUp("quest")):0;')
+    R('{const r=questReward(d);\n','{const r={...questReward(d)};r.money=Math.round(r.money*rlUp("quest"));\n')
+    R('closePanel();if(!t.r)return;t.r=0;t.s++;','closePanel();if(!t.r)return;const rw=Math.round(q.r*rlUp("quest"));t.r=0;t.s++;')
+    R('addKarma("good","help");player.money+=q.r;gainExp(60+','addKarma("good","help");player.money+=rw;gainExp(60+')
+    a=s.index('function tqEnd(c)');b=s.index('\n',s.index('이야기가 이어진다',a));s=s[:a]+s[a:b].replace('wonKo(q.r)','wonKo(rw)')+s[b:]
+    R(' const pay=wage+s.tips+bonus;',' const pay=Math.round((wage+s.tips+bonus)*rlUp("job"));')
+    R('const reward=isFireJob?irand(30000,60000):irand(8000,15000);','const reward=Math.round((isFireJob?irand(30000,60000):irand(8000,15000))*rlUp("job"));')
+    # 경찰 · 재판
+    R('[wanted]/(hidden?1.7:1);','[wanted]/(hidden?1.7:1)/rlUp("star");')
+    R('Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence);','Math.round(Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence)*rlCut("jail"));')
+    R('fee=l.fee(t.stars)','fee=Math.round(l.fee(t.stars)*rlCut("law"))');R('fee=LAWYERS[k].fee(t.stars)','fee=Math.round(LAWYERS[k].fee(t.stars)*rlCut("law"))')
+    R('const witR=points<=2?150:points<=6?280:380;','const witR=(points<=2?150:points<=6?280:380)*rlCut("wit");')
+    R('citizens.filter(c=>see(c,280))','citizens.filter(c=>see(c,280*rlCut("wit")))')
+    # 차
+    R('const hs0=hurtStage(c);c.hp-=dmg;','if(c===player.inCar)dmg/=rlUp("carhp");const hs0=hurtStage(c);c.hp-=dmg;')
+    R('damageCar(c,crashLoss(c,','damageCar(c,rlCut("crash")*crashLoss(c,',2)
+    R('terrCap=Math.max(1,feel[0]*','terrCap=Math.max(1,feel[0]*rlUp("car")*')
+    # 수하
+    R(' if(fight)return 235;const d=dist(e,player);return d>240?320:d>120?240:150;}',' if(fight)return 235;const d=dist(e,player);return(d>240?320:d>120?240:150)*rlUp("come");}')
+    # 지도
+    R('  mapWanted(c,X,Y,s);if(wanted>0)police.forEach','  mapWanted(c,X,Y,s);rlEyeMap(c,X,Y,w,h,1);if(wanted>0)police.forEach')
+    R(' /* 내 것 */\n const icon=',' rlEyeMap(c,X,Y,w,h,u,1);\n /* 내 것 */\n const icon=')
+    R('[devil,"#8b2fb0","!"]].filter','[devil,"#8b2fb0","!"],[rlS,"#d8303f","🖐"],[blackOpen()&&blackAt(),"#c9a35a","🏺"]].filter')
+    # 우연히 찾기
+    R('f.cool=timeNow+45;const r=Math.random();','f.cool=timeNow+45;if(rlFind(.003))return;const r=Math.random();')
+    R('function outlawDown(e){','function outlawDown(e){rlFind(.06);');R('function slyCatch(c){const R=c._run;if(!R)return;','function slyCatch(c){const R=c._run;if(!R)return;rlFind(.015);')
+    R('function knCatch(c){','function knCatch(c){rlFind(.015);');R('const s=kn.st;if(!s)return;kn.st=null;','const s=kn.st;if(!s)return;kn.st=null;rlFind(.02);')
+    R('  onFireOut(b,"플레이어");\n','  onFireOut(b,"플레이어");rlFind(.015);\n')
+    R(' if(!side)return;side.cur++;',' if(!side)return;side.cur++;if(side.cur>=side.c)rlFind(.01);')
+    R('function hkFind(w){','function hkFind(w){rlFind(w==="shop"?.0005:.001);')
+    R('   if(mg)gainMagi(mg,',"   if(kind===\"contractor\"||kind===\"possessed\"||e.sub===\"killer\"||e.vil)rlFind(kind===\"possessed\"?.006:.02);\n   if(mg)gainMagi(mg,")
+    # 암시장 건물
+    R('BUILDINGS.push({x:30893,y:','BUILDINGS.push({x:2365,y:3570,w:300,h:200,name:"암시장",c:"#3a3a3c",roof:"#1f1f22",sign:"#fff"});\nBUILDINGS.push({x:30893,y:')
+    R('/교도소/.test(n)?"prison":','/^암시장$/.test(n)?"black":/교도소/.test(n)?"prison":')
+    R('mart|car|villa)$/.test(k)?k:null','mart|car|villa|black)$/.test(k)?k:null')
+    R('villa:[1300,747],','villa:[1300,747],black:[1000,876],');R('villa:[620,150]}','villa:[620,150],black:[300,130]}')
+    R('남산서울타워|대저택$/;','남산서울타워|대저택$|^암시장$/;')
+    R('function enterBuilding(b){\n initBuildingState(b);\n','function enterBuilding(b){\n initBuildingState(b);if(isBlack(b.name)&&!(b.fire>0)&&!blackDoor())return;\n')
+    R('return{label:"E 🚪 "+nearB.name+(vlIs(','return{label:"E 🚪 "+nearB.name+(isBlack(nearB.name)?blackOpen()?" 들어가기":" · 문 두드리기":vlIs(')
+    R(' if(!shopOpen(kind,b.name)){const hh',' if(!isBlack(b.name)&&!shopOpen(kind,b.name)){const hh')
+    R('Object.assign(LAND_WHO,{ccdesk:','Object.assign(LAND_WHO,{auct:{role:"경매 진행자",sprite:()=>"bmanager"},bguard:{role:"암시장 경호원",sprite:()=>"bguard",hp:220}});Object.assign(LAND_SEE,{auc1:"🏺 <b>유리 안의 유물.</b> 조명을 받아 은은하게 빛난다",auc2:"🗿 <b>오래된 도자기와 조각.</b> 어디서 왔는지는 아무도 묻지 않는다"});Object.assign(LAND_WHO,{ccdesk:')
+    R('function landAct(k,d){\n','function landAct(k,d){\n if(k==="auc"){openAuc();return;}if(k==="aucs"){openAucSell();return;}\n')
+    R(' if(id==="police"&&hkAsk()',' if(id==="black")blackPeople(mk,R);\n if(id==="police"&&hkAsk()')
+    R('Object.assign(SHOP_R,{"villa":','Object.assign(SHOP_R,{"black":'+open('blroom.json',encoding='utf8').read()+',"villa":')
+    R(' const talkCit=citizens.filter(c=>!c.dead&&!isThrall(c)&&c.panic<=0&&dist(c,player)<60)',' {const a=rlStealAct();if(a)return a;}\n const talkCit=citizens.filter(c=>!c.dead&&!isThrall(c)&&c.panic<=0&&dist(c,player)<60)')
+    # AI 플레이어와 보스
+    R('rivalSetLv(e,player.level+(e.mayor?12:1+e.rivalIdx))','rivalSetLv(e,player.level+(e.mayor?16:5+e.rivalIdx))');R('e.rivalLv<player.level+(e.mayor?12:1+e.rivalIdx)','e.rivalLv<player.level+(e.mayor?16:5+e.rivalIdx)')
+    R('((e.demon?e.demon.g.power:2)/2.6);','((e.demon?e.demon.g.power:2)/2.6)*(1+.04*rvN(e));')
+    R('function rivalAttack(e,target,d,dt){\n','function rivalAttack(e,target,d,dt){\n if(target===player){rvDodge(e,dt);rvSlide(e,dt);}\n')
+    R('   e.basicCd=e.mayor?1.45:1.8;\n   rivalShoot(e,target.x,target.y,','   e.basicCd=e.mayor?1.2:1.45;const T0=rvLead(target);\n   rivalShoot(e,T0.x,T0.y,')
+    R('     kills.contractor++;storyHit(e.rival','     kills.contractor++;if(e.rival)rvDown(rvIx(e));storyHit(e.rival')
+    R('if(e._tw)turfDown(e,mine);if(!mine)return;\n news("속보: "+placeName()','if(e._tw)turfDown(e,mine);if(!mine)return;if(id==="hg-boss")rvDown(0);\n news("속보: "+placeName()')
+    R('!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;','!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;if(e.npcId==="ic-boss")rvDown(1);')
+    R(' if(!tfAwake(dt))return;tickMen(dt);',' if(!tfAwake(dt))return;tickMen(dt);aibTick(dt);')
+    R(' for(const k of ["bank","fire"]){const l=vils(k);',' rvGoonTick();for(const k of ["bank","fire","goon"]){const l=vils(k);')
+    R('&&(k==="bank"||e.outed))&&!inView','&&(k==="bank"||e.outed||k==="goon"&&!rvG))&&!inView')
+    R('function vilDown(e,mine){','function vilDown(e,mine){if(e.vil==="goon"&&rvG&&!e.gone)rvG.dn=(rvG.dn||0)+1;')
+    R(' if(e.vil==="bank"){\n',' if(e.vil==="goon"){rvGoon(e,d,t,dt,finish,seeMe);return;}\n if(e.vil==="bank"){\n')
+    R('toast("🔥 <b>저 사람이 방화범이다!</b>','toast((e._job?"🏠 <b>저 사람이 도둑이다!</b>":"🔥 <b>저 사람이 방화범이다!</b>")+"')
+    R('"치익… 치익…","#ffb347"','e._job?"🔧 철컥… 철컥…":"치익… 치익…","#ffb347"')
+    R(' if(Math.random()<dt*12)particles.push({x:e.x+rand(-6,6),y:e.y-30',' if(!e._job&&Math.random()<dt*12)particles.push({x:e.x+rand(-6,6),y:e.y-30')
+    R('hgdCall(gd,"집에 불을 지르려던 놈을 막았습니다! 지금 달아납니다!");finish(14);return;}','hgdCall(gd,(e._job?"집을 털려던 놈을":"집에 불을 지르려던 놈을")+" 막았습니다! 지금 달아납니다!");finish(14);return;}if(e._job){e._cut=rvTake(e._by,"home");e.outed=true;e.heat=40;toast("🏠 <b>도둑이 내 집을 털었다!</b><br><b>"+wonKo(e._cut)+"</b>을 들고 달아난다. 잡으면 되찾는다",5000);finish(14);return;}')
+    R('if(!mine||e.gone)return;player.money+=VIL_PAY;sCoin();addKarma("good","robber");\n','if(!mine||e.gone)return;player.money+=VIL_PAY;sCoin();addKarma("good","robber");rvCaught(e);\n if(e._job||e.vil==="goon"){toast("🏅 <b>"+e.mtype.name+(e._job?"을":"을")+" 잡았다!</b> 사례금 <b>+"+wonKo(VIL_PAY)+"</b>",4000);return;}\n')
+    R('(i===TF[f].hq?1.5:1);L.push({f,i,o,w});});','(i===TF[f].hq?1.5:1)*rvWarW(f,o,i);if(w>0)L.push({f,i,o,w});});h.pl=null;')
+    R('  const fd=dist(e,f),kind=me?"":kindOfEnt(f),meph=gangHasMeph(e)','  if(me&&bossWit(e,t,dt,finish))return;const fd=dist(e,f),kind=me?"":kindOfEnt(f),meph=gangHasMeph(e)')
+    R('  fightMove(e,f,e._mad?{...t,','  if(me&&bossWit(e,t,dt,finish))return;fightMove(e,f,e._mad?{...t,')
+    R('"<br><small>"+lead[f]+" · "+tfBoss(f).at+(','"<br><small>"+lead[f]+" · "+tfBoss(f).at+rvPlan(f)+(')
+    # 문 앞 비우기
+    R('const MAP_NAMES=[[','{const b=BUILDINGS.find(b=>b.name==="암시장");if(b){const hit=(x,y)=>x>b.x-30&&x<b.x+b.w+30&&y>b.y-(b.oh||0)-10&&y<b.y+b.h+120;for(let i=DECOR.length;i--;)if(hit(DECOR[i].x,DECOR[i].y))DECOR.splice(i,1);for(let i=PROPS.length;i--;){const p=PROPS[i];if(/crate|planter|trash/.test(p.type)&&hit(p.x+p.w/2,p.y+p.h/2))PROPS.splice(i,1);}}}\nconst MAP_NAMES=[[')
+    # 알림
+    R(' {date:"2026-12-30",title:"용병에게 집 맡기기"',''' {date:"2026-12-30",title:"유물",items:["유물이 새로 생겼다. 유물마다 다른 능력이 있다","가방의 유물함에서 다섯 개까지 장착할 수 있다. 장착한 유물만 능력이 나온다"]},
+ {date:"2026-12-30",title:"더 똑똑해진 경쟁자",items:["서울시장, 한강파 보스, 흑조파 보스와 악마 계약자들이 상황을 보고 스스로 판단한다","팀원을 모으고 힘을 기르고, 이길 만한 구역을 노리고, 한쪽이 너무 커지면 서로 손을 잡는다","싸울 때는 내 공격을 피하고, 밀리면 물러나 숨을 고른다","사람을 시켜 내 집에 불을 지르거나 집과 은행을 털고, 집에 쳐들어오기도 한다. 용병에게 집을 맡기면 막아 준다","시킨 일을 하던 사람을 잡으면 누가 시켰는지 알 수 있다. 그 사람을 쓰러뜨리면 빼앗긴 돈을 되찾는다"]},
+ {date:"2026-12-30",title:"용병에게 집 맡기기"''')
+    return s

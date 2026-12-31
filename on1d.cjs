@@ -1,0 +1,13 @@
+const{chromium}=require('playwright');const U='http://127.0.0.1:8123/online/',S=Date.now().toString(36).slice(-5);
+(async()=>{const b=await chromium.launch(),E=[];
+const mk=async(n,ph)=>{const c=await b.newContext(ph?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1200,height:760}}),p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>E.push(n+' '+e.message.slice(0,200)));p.on('console',m=>/온라인/.test(m.text())&&E.push(n+' '+m.text().slice(0,200)));await p.goto(U,{waitUntil:'load'});await p.waitForSelector('#onId',{timeout:20000});return p;};
+const say=(k,v)=>console.log(k,JSON.stringify(v)),w=ms=>new Promise(r=>setTimeout(r,ms));
+const up=async(p,id,nm,ch)=>{await p.fill('#onId',id);await p.fill('#onPw','pass12');await p.click('#onUp');await p.waitForSelector('#onOut',{timeout:20000});await p.fill('#nameInput',nm);await p.evaluate(c=>{selChar=c},ch);await p.click('#startBtn');await p.waitForFunction(()=>mode==='play');await p.evaluate(()=>{closePanel();const i=document.querySelector('#introScr');});};
+const [A,B]=await Promise.all([mk('A'),mk('B',1)]);await A.screenshot({path:'shots/on-t1.png'});
+const a='aa'+S,z='bb'+S;await Promise.all([up(A,a,'민수<b>',1),up(B,z,'영희',8)]);
+await Promise.all([A,B].map(p=>p.evaluate(()=>{window.__q=setInterval(()=>{const o=$("uiPanel").style.display==="flex";if(o&&!$("onPan")&&!$("onWon"))closePanel();player.hp=player.maxhp},300)})));
+await B.evaluate(()=>{player.x=1390;player.y=1450});await A.evaluate(()=>{player.x=1310;player.y=1450});await w(2500);
+say('시작',await A.evaluate(()=>({lv:player.level,돈:player.money,cell:ON.st.cell,본사람:[...ON.R.values()].map(q=>[q.n,q.c,Math.round(q.x),q.y|0])})));
+const C=async(p,q,n=1)=>{await w(420);for(let i=0;i<n;i++){const r=await p.evaluate(q=>{const e=document.querySelector(q);if(e)e.click();return e?0:$('uiCard').innerText.slice(0,260)+' | '+$('toast').textContent.slice(0,80)+JSON.stringify([ON.st.freq,ON.st.friends])},q);if(r!==0)throw Error(q+' 없음: '+r);await w(60)}};
+// 친구
+await A.evaluate(()=>{ON.panel()});await w(420);await A.fill('#onAdd',z);say('전',await A.evaluate(()=>[$('onAdd').value,!!$('onAddGo').onclick,(e=>e&&(e.id||e.className))(document.elementFromPoint(...(r=>[r.x+9,r.y+9])($('onAddGo').getBoundingClientRect())))]));await A.evaluate(()=>{window.__l=[];addEventListener('click',e=>__l.push('cap '+e.target.id),true);$('onAddGo').addEventListener('click',()=>__l.push('btn'));window.__t=toast;toast=(m,s)=>{__l.push('T '+m.slice(0,30));__t(m,s)}});await A.click('#onAddGo');await w(900);say('후',await A.evaluate(()=>[$('onAdd')&&$('onAdd').value,$('toast').textContent.slice(0,60)]));say('L',await A.evaluate(()=>__l));say('E',E);process.exit()})()

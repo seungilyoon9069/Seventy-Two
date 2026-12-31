@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage(),er=[];p.on('pageerror',e=>er.push((e.stack||e.message).slice(0,400)));await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const R=[];startNewGame();mode='play';closePanel();bvSeed();player.level=20;player.money=5e9;const S=rvS();
+const h=hgOf();h.team.push({k:'crow',i:0,z:0,r:0,f:0,u:1,x:0,l:1});h.team.push({k:'gu4',i:0,z:0,r:0,f:0,u:0,x:0,l:1});
+const Z=bizList().find(z=>z.k==='food'&&shopBoss(z)[1]==='개인 사장'&&bizHash(z.id+'p')%5<3);const sk='s:'+Z.id+':0',sk2='s:'+Z.id+':1';mnP(sk).kd='food';mnP(sk2).kd='food';mnP(sk2).r='직원';
+const QS=['안녕','이름이 뭐야','너네 보스한테 동맹하자고 전해줘','보스 어디 있어','보스 요즘 어때','내 밑으로 와','뭐해','밥 먹었어?','ㅁㄴㅇㄹ','빨간 구름 의자 삼천','파란 문이 노래해','아까 그 문 말야 삼각형','바보야','병신아','미안해','100만원 줄게','번호 알려줘','고마워'];
+for(const K of['g:hg-shadow','g:hg-ace','g:hg-gold','g:hg-blue','g:hg-red','g:mg-1','g:ic-1','g:hg-sera','c:crow:0',sk,sk2]){story.mq=[];const I=mnI(K);R.push('## '+I.n+' ('+mnSub(I)+')');R.push(QS.map(q=>q+' → '+mnReply(K,q)).join('\n   '))}
+R.push('## 전할 말');for(const q of['보스한테 동맹하자고 전해줘','너네 보스에게 미안하다고 전달해줘','형님한테 안녕이라고 전해 주세요','장천한테 명동 같이 치자고 말해줘','시장님께 전해줘 바보라고','사장님께 가게 팔라고 전해줘','너네 보스에게 전달해줘','보스한테 오늘 밤에 만나자고 말 좀 전해줄래?','한강철한테 “돈 빌려줘”라고 전해'])R.push(q+' ⇒ '+JSON.stringify(mnMsg(q)));
+/* 전달 결과 */
+for(const[K,q]of[['g:hg-shadow','보스한테 동맹하자고 전해줘'],['c:crow:0','장천한테 미안하다고 전해줘'],['g:mg-1','시장님께 안녕하세요라고 전해줘'],[sk2,'사장님한테 가게 팔라고 전해줘'],['g:hg-red','보스한테 병신이라고 전해줘']]){for(let n=0;n<12;n++){story.mq=[];mnP(K).bd=0;mnP(K).f=2;mnQ[K]=null;const r=mnReply(K,q);if(story.mq.length){R.push(q+' → '+r);const M=story.mq[0];mnGo(M);R.push('   결과: '+JSON.stringify(mnP(K).m.slice(-1))+' / 보스 문자 '+JSON.stringify(M.i>=0&&S.ph[M.i].m.slice(-2)));break}else if(n===11)R.push(q+' → 계속 거절: '+r)}}
+return R.join('\n')}).catch(e=>e.message+e.stack));console.log(er.slice(0,3));await b.close()})()

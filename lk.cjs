@@ -1,0 +1,9 @@
+const [,,G]=process.argv,{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:1000,height:640},serviceWorkers:'block'})).newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(`http://localhost:8123/${G}/`);await p.waitForTimeout(1500);const ev=(f,a)=>p.evaluate(f,a),w=t=>p.waitForTimeout(t);
+await ev(()=>{startNewGame();mode='play';closePanel();player.maxhp=player.hp=99999;outlawAt=brawlT=gangT=1e9;window.TT=[];const o=toast;toast=(m,t)=>{TT.push(String(m).replace(/<[^>]+>/g,' '));o(m,t)};killerT={1:1e9,2:1e9,3:0};hkR.nt=0;player.x=VL_FRONT[0];player.y=VL_FRONT[1]});
+await w(3000);await ev(()=>{closePanel();hkR.nt=0;for(let i=0;i<300;i++)hkFind('shop')});await w(1500);
+console.log('새 게임',await ev(()=>JSON.stringify([story.hc,story.hk,hkBoard(),hkSpot(),enemies.filter(e=>e.kno===3).length])));
+await ev(()=>{closePanel();TT.length=0});await p.keyboard.press('e');await w(200);await p.keyboard.press('f');await w(700);console.log('들어가기',await ev(()=>[inInterior&&inInterior.name,TT.join('/')].join(' | ')));await p.screenshot({path:'shots/lk.png'});
+console.log('진행 중 저장',await ev(()=>{storyLoad({hc:4,hk:{s:4,c:1,k:'ear',p:[],on:1,v:1}});const a=JSON.stringify([story.hc,story.hk,vlOpen(),PROPERTIES.includes(VL_HOME)]);const s=JSON.parse(JSON.stringify(storySave()));storyLoad(s);const s2=storySave();return a+' 보존 '+JSON.stringify([s2.hc,s2.hk&&[s2.hk.s,s2.hk.c,s2.hk.v]])}));
+console.log('끝낸 사람',await ev(()=>{storyLoad({hc:6,hk:{s:6,c:0,k:'ear',p:[],on:1,n:6},rl:{eye:6}});const a=[vlOpen(),PROPERTIES.includes(VL_HOME),!!story.rl.eye];ownedHomes.add('villa');storyLoad(storySave());return a.concat('산 사람',vlOpen(),PROPERTIES.includes(VL_HOME)).join()}));
+await ev(()=>{ownedHomes.delete('villa');storyLoad({});closePanel()});await w(1500);console.log('새로',await ev(()=>JSON.stringify([story.hc,story.hk,hkZ])));
+console.log(JSON.stringify(er));await b.close()})()

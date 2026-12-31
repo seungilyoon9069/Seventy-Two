@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();await p.goto('http://localhost:8123/demon/');await p.waitForTimeout(1200);
+console.log('환불',JSON.stringify(await p.evaluate(()=>{startNewGame();const k=[...DEALER_GONE][0],b=BUILDINGS.find(b=>b.name==='🏎 페라리 청담'),k2=bizKey(b.x,b.y);const m=player.money;
+bizLoad({own:{[k]:[1,0,0,0,50,1000,0,5000000,'',0,300,0],[k2]:[1,0,0,0,50,0,0,7000000,'',0,0,0]},ev:300});return{back:player.money-m,gone:!biz.own[k],kept:!!biz.own[k2],names:[bizGet(k2).n]};})));await b.close();})()
