@@ -372,10 +372,14 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #elevBtns button.on{background:#e2bd78;color:#111;border-color:#fff}
 #elevBtns button.cancel{background:rgba(90,30,40,.95)}
 #uiPanel{position:absolute;inset:0;z-index:31;display:none;background:linear-gradient(180deg,rgba(5,6,16,.18) 34%,rgba(5,6,16,.66));align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-start}
-#uiPanel.trialField #uiCard{pointer-events:auto;width:min(560px,94vw);max-height:48dvh;margin-left:auto}
-@media(orientation:landscape) and (max-width:1100px){#uiPanel.trialField #uiCard{width:min(430px,50vw)}}
-@media(min-width:1101px){#uiPanel.trialField #uiCard{width:min(520px,42vw)}}
+#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-end;padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}
+#uiPanel.trialField #uiCard{pointer-events:auto;width:min(900px,100%);max-height:46dvh;margin:0 auto;padding:9px 12px;background:rgba(18,14,12,.86);box-sizing:border-box}
+#uiPanel.trialField .panelX{float:right;margin:-3px -4px 0 8px;width:30px;height:30px;min-width:0;min-height:0;font-size:14px;padding:0}.ctNo{float:right;font-style:normal;font-size:12px;opacity:.75;margin:4px 0 0 8px}
+.ctLine{font-size:15px;line-height:1.45;margin:0 0 7px}.ctLine>small{display:block;opacity:.75;font-size:12px}.ctEvi{display:inline-block;margin:0 7px 2px 0;padding:1px 8px;background:#f3e3b5;color:#3a2812;border:2px solid #b98a3d;font-weight:bold;font-size:13px}
+#uiPanel.trialField .ctAns{display:grid;gap:5px;clear:both}#uiPanel.trialField .dBtn{margin:0 0 5px;padding:8px 10px;font-size:14px;min-height:0}#uiPanel.trialField .ctAns .dBtn{margin:0}#uiPanel.trialField .sk{margin:0 0 7px;font-size:13.5px}
+@media(min-width:641px){#uiPanel.trialField .ctAns{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-height:520px){#uiPanel.trialField #uiCard{padding:7px 10px;max-height:56dvh}#uiPanel.trialField .dBtn{padding:6px 8px;font-size:12.5px;line-height:1.3}#uiPanel.trialField .dBtn small{font-size:11px}.ctLine{font-size:14px;margin-bottom:5px}#uiPanel.trialField .sk{font-size:12.5px;line-height:1.35;margin-bottom:5px}}
+#wrap.incourt:has(#uiPanel.trialField) :is(#touch,#stickZone,#objective,#objectiveMini,#skillBar,#prompt,#hud,#minimap,#btnHome,#btnMenu,#topBtns,#saveTag,#sentence,#btnGm){visibility:hidden!important}
 @media(max-width:760px),(max-height:520px){#wrap.incourt:has(#uiPanel.trialField) :is(#objective,#objectiveMini,#sentence,.hs){visibility:hidden!important}}
 @media(min-width:1101px){#wrap.incourt #prompt{left:66%!important}}
 #sentence{white-space:nowrap}#sentence b{font-size:inherit!important}
@@ -1513,7 +1517,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>🚒 화재·건물 파괴</b> — 폭발·포격·강한 스킬로 건물에 불이 붙고 파괴될 수 있다. 광화문 소방서에서 소방차가 출동해 물을 뿌려 끄고, 플레이어도 가까이서 F로 물을 뿌려 도우면 보상과 소방 숙련도를 받는다. 불이 꺼지면 복구 비계가 세워지고 시간이 지나면 고쳐져 다시 들어갈 수 있으며, 화재·진압·복구는 뉴스와 주가에 반영된다.<br>
     <b>💗 매혹 명령</b> — 매혹된 시민에게 가까이 가서 상호작용하면 <b>물건 사오기</b>(시민 돈으로, 등급별 금액 상한)나 <b>알바 보내기</b>(일해서 돈 벌어오기)를 시킬 수 있다. 동시 2명·명령 간격 20초·시민 1명당 1회 제한이 있고, 목격자가 신고할 수 있으며 매혹이 풀리면 시민이 깨어나 신고할 수도 있다. 반복할수록 신고 확률이 오른다.<br>
     <b>👑 수하 명령</b> — 루시퍼의 <b>영혼 종속</b>으로 만든 수하가 있을 때 <b>6번</b>(모바일 👑 버튼)을 누르면 수하 목록이 열리고 알바·심부름·소매치기·악당 사냥을 시킬 수 있다. 수하는 <b>3명까지</b> 둘 수 있고, 다른 사람에게 마우스를 대고 6을 누르면(휴대폰은 👑 버튼을 꾹 눌러 조준하거나 목록에서 ➕) 새로 들인다. 일하는 동안에는 나를 지키지 못한다.<br>
-    <b>⚖️ 재판</b> — 절도·폭행 같은 가벼운 죄는 경찰서에서 벌금을 내고 풀려난다. 살인·파괴 같은 큰 죄로 체포되면 재판이 열린다. 변호사를 선임할지 고르고 질문 3개에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
+    <b>⚖️ 재판</b> — 절도·폭행 같은 가벼운 죄는 경찰서에서 벌금을 내고 풀려난다. 살인·파괴 같은 큰 죄로 체포되면 재판이 열린다. 변호사를 고르고(국선 변호사는 무료) 검사가 묻는 혐의와 증거에 답하면 무죄·집행유예·벌금형·징역 중 하나로 판결이 난다. 죄가 무거울수록 불리하다. 루시퍼 계약자는 재판 도중 <b>영혼 종속</b>으로 판사·검사·변호사 중 한 명을 수하로 만들어 재판을 조종할 수 있다.<br>
     <b>🏠 집 버튼</b> — 화면 오른쪽 위 <b>🏠 집</b> 버튼을 누르면 내 건물인 골든캐슬 9층 펜트하우스로 자동 이동한다. 경찰이 쫓는 중(3성 이상 추격)에는 못 간다. 지도에 내 집이 노란 집 표시로 뜬다.<br>
     <b>🚖 택시</b> — 택시에 가까이 가서 타기를 고르면 <b>지도에서 목적지를 찍어</b> 요금(기본 4,800원+거리)을 확인하고 자동으로 이동한다. 이동 중 화면에서 남은 거리·요금이 보이고, 중간에 내리면 남은 거리만큼 환불된다. 훔쳐 타기도 여전히 가능하다.<br>
     <b>🚌 버스</b> — 정류장에서 <b>노선·정류장을 고르거나 지도에서 정류장을 찍으면</b> 요금 1,500원으로 버스가 차도를 달려 데려다준다.<br>
@@ -1691,7 +1695,7 @@ function resize(){VW=innerWidth;VH=innerHeight;const coarse=matchMedia("(pointer
  {const q=DPR>=1.5?4:2;PIX=Math.max(2,Math.min(8,Math.round(wantZoom*DPR*BLOCK*q)/q));} /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
  if(/mp$/.test(_rk))PIX=Math.max(1,DPR/1.5); /* 영화 볼 때: 스크린이 다 보이게 멀리 */
  if(raceNow())PIX=Math.max(1.5,Math.round((VW<640?.57:VH<520?.6:.86)*DPR*BLOCK*2)/2); /* 경주: 앞길이 보이게 멀리 */
- if(window.courtZ)PIX=Math.max(1.5,Math.floor(Math.min(VW<640?VW/500:VH<520?VW*.49/600:VW*.55/600,VH*.9/430,1.5)*DPR*BLOCK*2)/2); /* 법정이 한 화면에 들어오게 */
+ if(window.courtZ)PIX=Math.max(1.5,Math.round((VW<640?1.35:VH<520?1.3:clamp(Math.min(VW/640,VH*.72/290),1.3,2.2))*DPR*BLOCK*2)/2); /* 법정은 크게, 말하는 사람을 따라간다 */
  SCALE=PIX/BLOCK;ZOOM=SCALE/DPR;
  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
  if(!mouse.active){mouse.x=VW*0.68;mouse.y=VH*0.42;} /* 마우스를 아직 안 움직였어도 조준 위치는 있다 */}
@@ -2745,6 +2749,10 @@ const WORK={taxi:{name:"택시",r:[0,0,97,188]},
  police:{name:"경찰차",r:[604,0,86,188]},
  fire:{name:"소방차",r:[692,0,127,283]},
  amb:{name:"구급차",r:[821,0,107,226]},
+ cash1:{name:"소형 현금 수송차",r:[0,0,101,190],img:"car-cash1-v1.webp"},
+ cash2:{name:"중형 현금 수송차",r:[0,0,114,255],img:"car-cash2-v1.webp"},
+ cash3:{name:"장갑 현금 수송차",r:[0,0,115,258],img:"car-cash3-v1.webp"},
+ cash4:{name:"대형 현금 수송차",r:[0,0,126,301],img:"car-cash4-v1.webp"},
  wreck:{name:"레카차",r:[0,0,106,268],img:"car-wreck-v1.webp"},
  garbage:{name:"청소차",r:[109,301,127,261],f:[330,400,660]},
  dump:{name:"덤프트럭",r:[238,301,123,268]},
@@ -2887,7 +2895,7 @@ const CAR_HP={sedan:1250,taxi:1250,police:1800,super:1550,bus:3200,truck:2400,am
 const CAR_MASS={super:0.85,sedan:1,taxi:1,police:1.25,amb:1.6,fire:2.6,truck:3.7,bus:4.6,tank:10};
 function carMass(c){const m=carM(c);if(m!=null&&SUPER_MODELS[m].kg)return clamp(SUPER_MODELS[m].kg/1650,.4,5);return CAR_MASS[c.kind==="tank"?"tank":c.police?"police":c.kind]||1;}
 const carTough=c=>{const m=carM(c);if(m!=null&&SUPER_MODELS[m].tough)c.hp=c.maxhp=SUPER_MODELS[m].tough;return c;};
-function carMaxHp(c){const m=carM(c);if(m!=null&&SUPER_MODELS[m].tough)return SUPER_MODELS[m].tough;return CAR_HP[c.kind==="tank"?"tank":c.police?"police":c.kind]||1250;}
+function carMaxHp(c){if(c.cash)return cashHp(c.cash);const m=carM(c);if(m!=null&&SUPER_MODELS[m].tough)return SUPER_MODELS[m].tough;return CAR_HP[c.kind==="tank"?"tank":c.police?"police":c.kind]||1250;}
 function makeTrafficCar(kind){
  const bus=kind==="bus",taxi=kind==="taxi",sup=kind==="super",truck=kind==="truck";
  const model=sup?pickSup():0;
@@ -3032,7 +3040,7 @@ function maintainTraffic(dt){
  let moved=0;
  for(const c of cars){
   if(moved>=5)break;
-  if(!c.traffic||c.dead||!c.lane||c.gang)continue;
+  if(!c.traffic||c.dead||!c.lane||c.gang||c.cash)continue;
   const beyond=(lanePosOf(c)-c.lane.to)*c.lane.dir;
   if(dist(c,player)>1550||beyond>8||(beyond>-90&&!inView(c.x,c.y,220))){
    /* 돌아올 때 새로 뽑는다 — 같은 슈퍼카가 계속 근처에 다시 나타나지 않게 */
@@ -3050,7 +3058,7 @@ function maintainTraffic(dt){
 }
 function recycleTraffic(){ /* 저장 불러오기·순간이동 직후: 먼 차를 한 번에 근처로 */
  if(inStation||inInterior)return;
- cars.forEach(c=>{if(c.traffic&&!c.dead&&!c.gang&&dist(c,player)>900){if((c.kind==="super"||c.kind==="sedan"&&c.mi!=null&&!c.wk)&&!c.owned&&!c.bought)reCar(c,carArea(player.x,player.y));placeTrafficNear(c,player,true);}});
+ cars.forEach(c=>{if(c.traffic&&!c.dead&&!c.gang&&!c.cash&&dist(c,player)>900){if((c.kind==="super"||c.kind==="sedan"&&c.mi!=null&&!c.wk)&&!c.owned&&!c.bought)reCar(c,carArea(player.x,player.y));placeTrafficNear(c,player,true);}});
 }
 /* 하급 악마 9종: 모습(임프·박쥐·망령 × 색)·크기·속도·공격 방식이 다 다르다.
    atk: melee=붙어서 때림, lunge=돌진, spit/bolt=거리 두고 원거리 공격 */
@@ -4107,13 +4115,25 @@ function sirenOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext
  for(const k of [1,1.006]){const q=AC.createOscillator(),w=AC.createGain();q.type="square";q.frequency.value=0;w.gain.value=k;m.connect(w).connect(q.frequency);q.connect(lp);q.start();src.push(q);}
  m.start();lp.connect(g);if(pan)g.connect(pan).connect(AC.destination);else g.connect(AC.destination);siren={src,lp,g,pan,quiet:0};}catch(e){siren=null;}}
 function sirenLevel(){ /* [크기 0~1, 왼쪽 -1 ~ 오른쪽 1] */
- if(player.jailed&&(player.prison?prisonAlarm>0:jbT>0&&jhOn()))return[.5,0,false]; /* 감옥 안 사이렌 */
  const inside=!!(inInterior||inStation),o=inInterior?interiorReturn:inStation?surfaceReturn:player;let v=0,pan=0;
  if(wanted>0&&!player.jailed&&!player.dead)for(const c of cars){if(!c.police||!c.chaseCar||c.dead||c===player.inCar)continue;
   const dx=c.x-o.x,u=1-Math.hypot(dx,c.y-o.y)/1300;if(u>0&&u*u>v){v=u*u;pan=clamp(dx/650,-.8,.8);}}
  if(inside)v*=.4;if(performance.now()<sirenBurst&&v<.45){v=.45;}
  return[v,pan,inside];}
-function sirenTick(quiet){
+/* 교도소 사이렌: 낮은 데서 길게 올라갔다가 천천히 내려오는 왜애애앵 소리. 확성기 울림이 뒤따른다 */
+let jSir=null;
+function jSirTick(quiet){
+ const on=!quiet&&soundOn&&!msMute&&player.jailed&&!courtZ&&(player.prison?prisonAlarm>0:jbT>0&&jhOn());
+ if(on&&!jSir)try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();if(AC.state!=="running")return;
+  const R=2000,P=4.6,n=Math.round(R*P),b=AC.createBuffer(1,n,Math.max(R,8000)),a=b.getChannelData(0),S=b.sampleRate/R;
+  for(let i=0;i<n;i++){const t=i/n*P,u=t<1.5?1-Math.pow(1-t/1.5,2):t<2.5?1:Math.pow(1-(t-2.5)/(P-2.5),1.3);a[i]=330*Math.pow(2.55,u);}
+  const m=AC.createBufferSource(),hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain(),dl=AC.createDelay(1),dg=AC.createGain(),src=[m];
+  m.buffer=b;m.loop=true;m.playbackRate.value=1/S;hp.type="highpass";hp.frequency.value=300;lp.type="lowpass";lp.frequency.value=2100;g.gain.value=0;dl.delayTime.value=.27;dg.gain.value=.34;
+  for(const[k,v]of[[1,.62],[1.012,.42]]){const q=AC.createOscillator(),w=AC.createGain(),l=AC.createGain();q.type="sawtooth";q.frequency.value=0;w.gain.value=k;l.gain.value=v;m.connect(w).connect(q.frequency);q.connect(l).connect(hp);q.start();src.push(q);}
+  m.start();hp.connect(lp).connect(g);g.connect(AC.destination);g.connect(dl).connect(dg).connect(AC.destination);jSir={src,g,dg,q:0};}catch(e){jSir=null;return;}
+ if(!jSir)return;const T=AC.currentTime,now=performance.now();jSir.g.gain.setTargetAtTime(on?.13:0,T,on?.25:quiet?.05:.5);
+ if(on)jSir.q=0;else if(!jSir.q)jSir.q=now;else if(now-jSir.q>2600){try{jSir.src.forEach(q=>q.stop());jSir.g.disconnect();jSir.dg.disconnect();}catch(e){}jSir=null;}}
+function sirenTick(quiet){jSirTick(quiet);
  if((quiet||!soundOn)&&thNow){thNow.g.gain.setTargetAtTime(0,AC.currentTime,.05);thNow.q.stop(AC.currentTime+.4);thNow=null;} /* 멈추거나 소리를 끄면 천둥도 그친다 */
  const [v,pan,inside]=quiet||!soundOn?[0,0,false]:sirenLevel(),now=performance.now();
  if(v>.01&&!siren)sirenOn();if(!siren)return;
@@ -8869,7 +8889,7 @@ function sedanSprite(col,kind){return chunkySprite(kind+"_"+col,27,52,(R,W,H)=>{
 /* ===== 차 파손 다섯 단계: 1 앞이 살짝 · 2 앞이 더 많이 · 3 뒤와 옆까지 · 4 지붕까지 · 5 불타고 터져 검게 탐 =====
    남은 체력과 찌그러짐으로 단계를 정하고, 차 그림을 한 번만 망가뜨려 저장해 쓴다. 고치면 체력이 차서 저절로 깨끗해진다. */
 function hurtStage(c){
- if(toughCar(c)||c.kind==="tank")return 0;if(c.dead||c.burning)return 5;
+ if(toughCar(c)||c.kind==="tank")return 0;if(c.dead&&c.cash)return 4;if(c.dead||c.burning)return 5;
  const r=c.hp/(c.maxhp||1),d=c.owned?0:c.dent||0; /* 내 차는 체력만 본다: 고치면 바로 깨끗해지고 제 속도를 낸다 */
  return Math.max(r<=.201?4:r<=.401?3:r<=.601?2:r<=.801?1:0,d>1.2?2:d>.35?1:0);}
 /* 튼튼함: 제 속도로 몇 번 박으면 한 단계 부서지는지. 경차 15번, 보통 차 20번대, 크고 무거운 차 40번 넘게 */
@@ -10154,8 +10174,9 @@ function addWanted(n,why){addCrime(n*2,why);} /* 구 호출 호환 */
 let trial=null,crimeLog={};
 const LAWYERS={
  none:{icon:"🙋",name:"변호사 없이 혼자",bonus:0,fee:()=>0,ds:"무료 · 도움 없음"},
- pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>3000000*Math.max(1,st),ds:"나쁜 답을 하나 알려준다 · 판결에 조금 유리"},
- top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>30000000*Math.max(1,st),ds:"가장 좋은 답을 알려준다 · 판결에 많이 유리"},
+ gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 나라에서 붙여 준다 · 증거를 가끔 막아 준다"},
+ pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>3000000*Math.max(1,st),ds:"증거를 자주 막아 준다 · 판결에 조금 유리"},
+ top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>30000000*Math.max(1,st),ds:"증거를 거의 다 막고 좋은 답도 알려준다"},
  mine:{icon:"👑",name:"내 수하 변호사",bonus:2,fee:()=>0,ds:"무료 · 최고 로펌만큼 열심히 변호한다"}};
 /* 판사나 변호사를 영혼 종속으로 수하로 삼으면 내 재판을 조종할 수 있다 */
 function thrallIn(id){return thralls.find(s=>!s.t.dead&&(s.t.npcId===id||(id==="lawyer"&&s.t.npcId==="lawyer2")))||null;}
@@ -10223,7 +10244,8 @@ function courtDrawables(out){
 /* 법정이 열리고 닫힐 때 화면 배율을 바꾸고, 재판이 없는데 법정에 남은 사람은 도시로 돌려보낸다 */
 var courtZ=false,_ccS=false;
 function courtTick(){
- const on=courtOpen();if(on!==courtZ){courtZ=on;$("wrap").classList.toggle("incourt",on);resize();if(on){const q=courtCam();cam.x=q.x;cam.y=q.y;}}
+ const on=courtOpen();if(!on&&citizens.some(c=>c._law0))citizens=citizens.filter(c=>!c._law0);
+ if(on!==courtZ){courtZ=on;$("wrap").classList.toggle("incourt",on);resize();if(on){const q=courtCam();cam.x=q.x;cam.y=q.y;}}
  if(!on&&!player.prison&&player.x>W+1000&&(player.y>7600||!player.jailed)&&!inInterior&&!inStation){clearCourtField();[player.x,player.y]=POLICE_FRONT;player.vx=player.vy=0;player.pose=null;cam.x=player.x;cam.y=player.y;
    followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;fo.trail=null;});}}
 /* 선택 창이 떠 있으면 창에 가리지 않는 자리에 법정을 맞춘다. 창이 없으면 나를 따라간다 */
@@ -10231,8 +10253,8 @@ let _ccT=0,_cc=null;
 function courtCam(){
  const p=$("uiPanel"),hw=VW/ZOOM/2,hh=VH/ZOOM/2;_ccS=true;
  if(p.style.display==="flex"&&p.classList.contains("trialField")){
-   if(!_cc||timeNow-_ccT>.2){_ccT=timeNow;const q=$("uiCard").getBoundingClientRect(),w=$("wrap").getBoundingClientRect(),l=q.left-w.left,b=q.bottom-w.top;
-     _cc=l>w.width*.3?{x:cX(750)+(VW/2-l/2*VW/w.width)/ZOOM,y:cY(490)-(VH*.56-VH/2)/ZOOM}:{x:cX(750),y:cY(60)+(VH/2-(b+4)*VH/w.height)/ZOOM};}
+   if(!_cc||timeNow-_ccT>.2){_ccT=timeNow;const q=$("uiCard").getBoundingClientRect(),w=$("wrap").getBoundingClientRect(),top=Math.max(80,(q.top-w.top)*VH/w.height)/ZOOM,W0=trial&&CT_WHO[trial.who]||CT_WHO["판사"],M=8;
+     _cc={x:hw*2>=COURT.w+M*2?cX(750):clamp(cX(W0[0]),COURT.x-M+hw,COURT.x+COURT.w+M-hw),y:(top>=COURT.h+M*2?cY(490)-top/2:clamp(cY(W0[1])-top*.52,COURT.y-M,COURT.y+COURT.h+M-top))+hh};}
    return _cc;}
  _cc=null;
  return{x:hw*2>=COURT.w?cX(750):clamp(player.x,COURT.x+hw,COURT.x+COURT.w-hw),y:hh*2>=COURT.h?cY(490):clamp(player.y-20,COURT.y+hh,COURT.y+COURT.h-hh)};}
@@ -10253,7 +10275,7 @@ function courtFlee(){
  toast("🏃 <b>법정 문을 박차고 달아났다!</b> 경찰이 쫓아온다<br>다음에 잡히면 구형 +25초",5200);
  news("속보: 서울중앙지법 법정에서 피고인이 재판 도중 달아났습니다.");saveGame(true);}
 function seatCourtNpc(t,id){
- const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
+ const c=id==="lawyer"&&t.lawyer==="gov"?govLaw():citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
  const q=COURT_FIELD[id];if(isThrall(c)&&c.x>W)return;if(!c._ct)c._ct={x:c.x,y:c.y};if(c._ctP)return;c.x=cX(q[0]);c.y=cY(q[1]);c.vx=c.vy=0;c.face=q[2];c._dir=undefined;
  c.act=null;c.chatWith=null;c.path=null;c.needPath=false;c.wait=999;
  c.courtSit={face:q[2]};c.sit={face:q[2]};}
@@ -10295,10 +10317,10 @@ function openCourtBind(){
    else if(id==="lawyer"){t.lawyer="mine";t.last="👑 변호사의 눈이 금빛으로 빛났다. “주인님을 위해 전력을 다하겠습니다”";}
    else t.last="👑 판사의 망치가 멈췄다. “…명령만 내려주십시오, 주인님”";
    saveGame(false);openTrial();});}
-function rigBtn(){return judgeIn()?'<button class="dBtn gold" data-nk="5" id="trRig"><b>5</b> 👑 판사에게 무죄를 명령한다 <small>바로 풀려나고 압수된 돈도 돌려받는다</small></button>':"";}
+function rigBtn(){return judgeIn()?'<button class="dBtn gold" data-nk="8" id="trRig"><b>8</b> 👑 판사에게 무죄를 명령한다 <small>바로 풀려나고 압수된 돈도 돌려받는다</small></button>':"";}
 function rigTrial(){ /* 판사 수하에게 무죄를 명령한다 */
  const t=trial;if(!t||t.rigged||!judgeIn())return;
- t.rigged="ok";t.lawyer=t.lawyer||"none";t.step=3;finishTrial();}
+ t.rigged="ok";t.lawyer=t.lawyer||"none";t.step=t.qs.length;finishTrial();}
 const TRIAL_QS=[
  ["🧑‍⚖️ 판사","피고인은 혐의를 인정합니까?",[["잘못을 인정하고 깊이 반성합니다",2],["기억이 잘 나지 않습니다",1],["내가 뭘 잘못했다는 거죠?",0]]],
  ["🕴 검사","피고인은 왜 현장에서 달아났습니까?",[["무서웠습니다. 그래도 도망친 건 제 잘못입니다",2],["그냥 바빠서 뛰어간 겁니다",1],["안 잡힐 줄 알았으니까요",0]]],
@@ -10308,6 +10330,56 @@ const TRIAL_QS=[
  ["🧑‍⚖️ 판사","다시 이런 일이 생기면 어떻게 하겠습니까?",[["먼저 신고하고 법을 지키겠습니다",2],["조심하겠습니다",1],["다음에는 안 잡히겠습니다",0]]],
  ["🕴 검사","악마의 힘을 썼다는 소문이 있습니다.",[["증거가 있다면 이 자리에서 보여주십시오",2],["악마 같은 건 모릅니다",1],["보여드릴까요?",0]]],
  ["🧑‍⚖️ 판사","마지막으로 할 말이 있습니까?",[["사회에 봉사하며 갚을 기회를 주십시오",2],["선처를 바랍니다",1],["빨리 끝내시죠",0]]]];
+/* ===== 재판 진행: 검사가 혐의를 하나씩 묻고, 부인하면 증거를 내밀고, 변호사가 막는다 =====
+   t.qs 칸: {k:"adm",c} 혐의 인정 · {k:"evi",c,e} 증거 · {k:"wit"|"etc",i} 목격자·그 밖 질문. o는 답 순서, r은 변호사가 막는지 정하는 수 */
+const CT_EVI=[
+ [/살해/,"사람의 목숨을 빼앗았습니다",[["📹","현장 CCTV 영상","쓰러진 피해자 곁에 피고인이 서 있습니다. 시간도 정확히 맞습니다.","영상에는 얼굴이 보이지 않습니다. 옷이 비슷한 사람은 서울에 수천 명입니다!"],["🧤","피고인의 장갑","현장에서 나온 장갑입니다. 피고인의 지문이 묻어 있습니다.","그 장갑은 이틀 전에 잃어버렸다고 이미 신고한 물건입니다!"],["📞","119 신고 녹음","신고한 시민이 피고인의 생김새를 그대로 말합니다.","신고한 사람은 100미터 밖에 있었습니다. 그 거리에서 얼굴은 못 봅니다!"]]],
+ [/은행|수송차|강도/,"남의 돈을 힘으로 빼앗았습니다",[["💰","돈 가방의 띠지","피고인의 짐에서 은행 띠지가 나왔습니다.","그 띠지는 은행에서 돈을 찾은 사람이면 누구나 갖고 있습니다!"],["📹","경비실 녹화 영상","피고인이 돈 쪽으로 곧장 걸어갑니다. 길을 미리 알고 있었습니다.","걸어간 것과 가져간 것은 다릅니다. 가져가는 장면은 없습니다!"],["📻","경비원 무전 기록","“저 사람이다!” 하고 외치는 소리가 남아 있습니다.","누구를 가리켰는지는 무전에 나오지 않습니다!"]]],
+ [/절도|소매치기/,"남의 물건을 훔쳤습니다",[["🖐","손잡이의 지문","손잡이에서 피고인의 지문이 나왔습니다.","지나가다 짚은 자국일 수 있습니다. 언제 묻은 지문인지 밝혀 주십시오!"],["📹","골목 CCTV","물건이 사라진 시각에 피고인이 그 옆에 있습니다.","옆에 있었다는 것만으로 도둑이라 할 수는 없습니다!"]]],
+ [/폭발|화재|방화/,"불을 내고 터뜨려 시민을 위험하게 했습니다",[["🔥","소방서 감식 보고서","저절로 난 불이 아닙니다. 누군가 일부러 냈습니다.","보고서에는 누가 냈는지 한 줄도 없습니다!"],["📱","시민이 찍은 동영상","불길 앞에 피고인이 태연하게 서 있습니다.","놀라서 멈춰 선 것입니다. 불을 지르는 장면은 없습니다!"]]],
+ [/탱크|헬기|경찰차/,"나라의 장비를 빼앗거나 부쉈습니다",[["🎖","군과 경찰의 출동 기록","피고인이 장비 바로 앞에 있었다고 적혀 있습니다.","기록을 쓴 사람은 현장에 없었습니다. 전해 들은 말일 뿐입니다!"],["🧤","조종석의 지문","조종간에서 지문이 나왔습니다.","정비하던 사람들 지문도 함께 나왔습니다. 피고인 것이라는 확인이 없습니다!"]]],
+ [/탈옥/,"갇혀 있던 곳에서 달아났습니다",[["📋","근무 일지","빈 감방을 확인한 시각이 적혀 있습니다.","문이 잠겨 있었는지는 일지에 적혀 있지 않습니다!"],["🗝","구부러진 숟가락","피고인의 방에서 나온 도구입니다.","그 숟가락은 식당에서 다 같이 쓰는 것입니다!"]]],
+ [/악마|조종|계약자/,"이상한 힘으로 사람을 다치게 했습니다",[["📷","흐릿한 사진","피고인의 눈이 금빛으로 빛나고 있습니다.","카메라 불빛이 비친 것입니다. 이런 사진은 증거가 될 수 없습니다!"],["📝","피해자의 진술서","“정신을 차려 보니 모르는 곳이었다”고 말합니다.","기억이 없는 분이 어떻게 피고인을 알아봅니까!"]]],
+ [/폭행|공격/,"사람을 때려 다치게 했습니다",[["🩺","병원 진단서","전치 3주입니다. 맞은 자국이 뚜렷합니다.","다친 것은 안타깝습니다. 그러나 누가 때렸는지는 진단서에 없습니다!"],["📱","시민이 찍은 동영상","피고인이 주먹을 휘두르고 있습니다.","영상의 앞부분이 잘렸습니다. 먼저 때린 사람은 상대방입니다!"]]],
+ [/./,"시민의 재산과 질서를 해쳤습니다",[["🧱","부서진 조각","현장에서 가져온 것입니다. 피고인의 신발 자국이 남아 있습니다.","같은 신발은 시장에 얼마든지 있습니다!"],["📹","가로등 CCTV","부서지는 순간 피고인이 바로 옆에 있습니다.","그 시간에 그 길을 지난 사람은 쉰 명이 넘습니다!"]]]];
+const ctEvi=w=>CT_EVI.find(q=>q[0].test(w));
+const CT_ADM=[["네, 인정합니다. 정말 잘못했습니다",1],["사실과 다릅니다. 증거를 보여 주십시오",2],["그래서 어쩌라는 겁니까",0]];
+const CT_ANS=[[["그 증거를 누가 언제 찾았는지 확인해 주십시오",2],["저는 정말 모르는 일입니다",1],["그걸 치웠어야 했는데",0]],
+ [["그 시간에 다른 곳에 있었습니다. 카드 기록을 보시면 압니다",2],["우연히 지나가던 길이었습니다",1],["잘 찾았네요. 대단하십니다",0]],
+ [["그것만으로는 제가 했다고 말할 수 없습니다",2],["뭔가 잘못된 것 같습니다",1],["누가 넘겼습니까? 가만두지 않겠습니다",0]]];
+const CT_WIT=[TRIAL_QS[3],["🙍 목격자","맞아요, 저 사람이었어요. 밤이었지만 확실해요.",[["그 골목에는 가로등이 있었습니까?",2],["밤에는 다들 비슷해 보입니다",1],["밤길 조심하시죠",0]]],["🙍 목격자","도망가는 뒷모습을 봤습니다. 머리 모양이 똑같아요.",[["뒷모습만 보고 저라고 하신 겁니까?",2],["흔한 머리 모양입니다",1],["앞모습도 보여 드릴까요?",0]]]];
+const CT_DEF={gov:.45,pro:.7,top:.92,mine:.92};
+const CT_WHO={"판사":[750,215,"judge"],"검사":[250,425,"prosecutor"],"변호":[1250,385,"lawyer"],"목격":[750,520,""],"나":[1250,570,""]};
+function trialMake(charges){ /* 혐의가 많을수록 질문도 많다: 다섯에서 아홉 */
+ const o=()=>shuffleArr([0,1,2]),q=[];
+ charges.slice(0,3).forEach((c,i)=>{const E=shuffleArr(ctEvi(c[0])[2].map((_,j)=>j));q.push({k:"adm",c:i,o:o()});E.slice(0,charges.length>1?1:2).forEach(e=>q.push({k:"evi",c:i,e,a:irand(0,CT_ANS.length-1),r:Math.random(),o:o()}));});
+ q.push({k:"wit",i:irand(0,CT_WIT.length-1),r:Math.random(),o:o()},{k:"etc",i:pick([1,2,6]),o:o()},{k:"etc",i:7,o:o()});return q;}
+function trialQ(t,q){ /* [말하는 사람, 말, 답, 증거] */
+ if(q.k==="adm"){const c=t.charges[q.c];return["🕴 검사",(q.c?"다음 혐의입니다. ":"")+"피고인은 "+escHtml(c[0])+(c[1]>1?" "+c[1]+"건으로 ":" 혐의로 ")+ctEvi(c[0])[1]+". 인정합니까?",CT_ADM];}
+ if(q.k==="evi"){const e=ctEvi(t.charges[q.c][0])[2][q.e];return["🕴 검사",e[2],CT_ANS[q.a],e];}
+ return(q.k==="wit"?CT_WIT:TRIAL_QS)[q.i];}
+const trialQOk=(t,q)=>!!q&&Array.isArray(q.o)&&[0,1,2].every(x=>q.o.includes(x))&&(q.k==="adm"?!!t.charges[q.c]:q.k==="evi"?!!t.charges[q.c]&&!!ctEvi(t.charges[q.c][0])[2][q.e]&&!!CT_ANS[q.a]:q.k==="wit"?!!CT_WIT[q.i]:q.k==="etc"&&!!TRIAL_QS[q.i]);
+const trialSc=t=>t.max?Math.round(t.score/t.max*6):t.score;
+/* 국선 변호사: 재판 동안만 법정에 나온다 */
+function govLaw(){let c=citizens.find(q=>q._law0&&!q.dead);if(!c){c=makeCitizen();c._law0=1;c.sprite="cit5";c.acc=null;fkSet(c,"office-f");{const P=FOLK8["n-office-f"];if(P&&!P.im)folkLoad(P,"n-office-f");}c.x=2060;c.y=1870;citizens.push(c);}return c;}
+function trialAsk(t){
+ const q=t.qs[t.step],Q=trialQ(t,q),L=t.lawyer,n=t.qs.length,step=t.step,best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0),good=L==="top"||L==="mine",e=Q[3];
+ const def=(q.k==="evi"||q.k==="wit")&&CT_DEF[L];t.who=Q[0].split(" ")[1].slice(0,2);
+ trialPanel('<div class="ctLine">'+(t.last?"<small>"+escHtml(t.last)+"</small>":"")+(e?'<span class="ctEvi">'+e[0]+" 증거 · "+e[1]+"</span>":"")+"<b>"+Q[0]+"</b> “"+Q[1]+"”</div>"+
+  '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def?"":good&&x===best?" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
+   return'<button class="dBtn'+(tip&&good?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> '+Q[2][x][0]+(tip?"<small>"+tip+"</small>":"")+(q.k==="adm"&&x===0?"<small> 형이 10% 줄어든다</small>":"")+"</button>";}).join("")+
+  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 변호사에게 맡긴다<small> 막아 낼 확률 '+Math.round(def*100)+"%</small></button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
+ const go=(v,say)=>{t.score+=v;t.max+=2;t.step++;t.last=say;beep(v===2?988:v===1?660:220,.14,v?"triangle":"square",.05);saveGame(false);};
+ $("uiCard").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{
+  if(trial!==t||t.step!==step)return;const x=b.dataset.an|0,v=Q[2][x][1];
+  if(q.k==="adm"&&x===0){t.cut=Math.min(.3,(t.cut||0)+.1);go(1,"➖ 검사가 고개를 끄덕였다. 인정했으니 증거는 내지 않는다");while(t.qs[t.step]&&t.qs[t.step].k==="evi"&&t.qs[t.step].c===q.c)t.qs.splice(t.step,1);saveGame(false);openTrial();return;}
+  go(v,v===2?"✅ 판사가 고개를 끄덕였다":v===1?"➖ 판사의 표정은 그대로다":"❌ 판사가 얼굴을 찌푸렸다");openTrial();});
+ if($("trDef"))$("trDef").onclick=()=>{
+  if(trial!==t||t.step!==step)return;const ok=q.r<def;t.who="변호";
+  trialPanel('<div class="ctLine"><b>👔 변호사</b> “이의 있습니다! '+(e?e[3]:"증인은 그날 술을 마셨습니다. 똑똑히 봤다는 말은 믿기 어렵습니다!")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 판사를 바라본다</button></div>',(step+1)+" / "+n);
+  beep(523,.16,"square",.05);
+  $("trNext").onclick=()=>{if(trial!==t||t.step!==step)return;t.who="판사";go(ok?2:0,"");
+   trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+(ok?e?"이의를 받아들입니다. 이 증거는 빼겠습니다.":"이의를 받아들입니다. 증인은 내려가 주십시오.":"이의를 기각합니다. 계속하세요.")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 계속</button></div>',(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};};};}
 function releaseFromJail(){
  clearCourtField();
  player.jailed=false;sentenceT=0;trial=null;
@@ -10364,7 +10436,7 @@ function arrestPlayer(indoor){
  player.money-=seized;
  const charges=Object.entries(crimeLog).sort((a,b)=>isBigCrime(b[0])-isBigCrime(a[0])||b[1]-a[1]).slice(0,4); /* 큰 죄부터 읽는다 */
  trial={stars:st,base:sentenceT,seized,charges:charges.length?charges:[["소란",1]],lawyer:null,step:0,score:0,last:pros?"👑 검사가 구형을 절반으로 낮췄다":"",pros,
-  qs:shuffleArr(TRIAL_QS.map((q,i)=>i)).slice(0,3).map(i=>({i,o:shuffleArr([0,1,2])})),openT:1.6};
+  max:0,cut:0,openT:1.6};trial.qs=trialMake(trial.charges);
  wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();player.inCar=null;
  if(indoor){inInterior=null;inStation=false;interiorNPCs=[];stationNPCs=[];indoorZoom=false;resize();$("minimap").style.display="block";}
  fixJailWall();
@@ -10372,45 +10444,35 @@ function arrestPlayer(indoor){
  toast("🚔 <b>"+(indoor?"건물 안에서 ":"")+"체포됐다!</b><br>돈 "+seized.toLocaleString()+"원 압수 · 곧 재판이 열린다",4600);
  news(indoor?"속보: 경찰이 건물 안에서 용의자를 체포해 유치장에 수감했습니다.":"속보: 광화문 소동의 피의자가 체포돼 유치장에 수감됐습니다.");
  updateHUD();saveGame(true);}
-function trialPanel(html){
+function trialPanel(html,n){
  if(trial)stageCourtField(trial);
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>⚖️ 재판</h2>'+html);
- $("uiPanel").classList.add("trialField");
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+(n?'<i class="ctNo">⚖️ '+n+"</i>":"")+html);
+ $("uiPanel").classList.add("trialField");$("uiCard").scrollTop=0;
  $("uiClose").onclick=closePanel;}
 function openTrial(){
  const t=trial;if(!t||!player.jailed)return;t.openT=0;
  if(!t.lawyer){
-   trialPanel('<div class="sk">🕴 검사: “피고인을 <b>'+t.charges.map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")+
-    '</b> 혐의로 기소합니다. 징역 <b>'+t.base+'초</b>를 구형합니다.”<br>수배 '+t.stars+'단계 사건 · 💰 '+player.money.toLocaleString()+'원<br>'+(t.last?"<b>"+escHtml(t.last)+"</b><br>":"")+'누구와 함께 재판을 받을까?</div>'+rigBtn()+
+   t.who="검사";trialPanel('<div class="sk">🕴 검사: “피고인을 <b>'+t.charges.map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")+
+    '</b> 혐의로 기소합니다. 징역 <b>'+t.base+'초</b>를 구형합니다.”<br>수배 '+t.stars+'단계 사건 · 💰 '+player.money.toLocaleString()+'원<br>'+(t.last?"<b>"+escHtml(t.last)+"</b><br>":"")+'누구와 함께 재판을 받을까?</div><div class="ctAns">'+rigBtn()+
     '<button class="dBtn" data-nk="7" id="trPlea"><b>7</b> 🔒 재판 필요 없다, 그냥 감옥 가겠다 <small>죄를 인정해 10% 줄어든 '+Math.round(t.base*.9)+'초</small></button>'+
     Object.keys(LAWYERS).map((k,i)=>{const l=LAWYERS[k],fee=Math.round(l.fee(t.stars)*rlCut("law")),no=player.money<fee;
      if(k==="mine"&&!thrallIn("lawyer"))return"";
      return'<button class="dBtn'+(i?" gold":"")+'" data-nk="'+(i+1)+'" data-lw="'+k+'" '+(no?"disabled":"")+'><b>'+(i+1)+'</b> '+l.icon+" "+l.name+
       ' <small>'+(fee?fee.toLocaleString()+"원 · ":"")+(no?"돈이 부족하다":l.ds)+'</small></button>';}).join("")+
-    courtBtns(t));bindCourtBtns();
-   $("trPlea").onclick=()=>{if(trial!==t||t.lawyer)return;t.lawyer="none";t.step=3;t.plea=true;finishTrial();};
+    courtBtns(t)+'</div>');bindCourtBtns();
+   $("trPlea").onclick=()=>{if(trial!==t||t.lawyer)return;t.lawyer="none";t.step=t.qs.length;t.plea=true;finishTrial();};
    $("uiCard").querySelectorAll("[data-lw]").forEach(b=>b.onclick=()=>{
      const k=b.dataset.lw,fee=Math.round(LAWYERS[k].fee(t.stars)*rlCut("law"));if(trial!==t||t.lawyer||player.money<fee)return;
      player.money-=fee;t.lawyer=k;t.topLaw=k==="top"||(k==="mine"&&thrallIn("lawyer").t.npcId==="lawyer2");beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});
    return;}
- if(t.step>=3){finishTrial();return;}
- const q=t.qs[t.step],Q=TRIAL_QS[q.i],best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0);
- trialPanel('<div class="sk">'+(t.last?escHtml(t.last)+"<br>":"")+'질문 <b>'+(t.step+1)+' / 3</b> · '+LAWYERS[t.lawyer].icon+" "+LAWYERS[t.lawyer].name+'</div>'+
-  '<div class="taskBox"><b>'+Q[0]+'</b>: “'+Q[1]+'”</div>'+rigBtn()+
-  q.o.map((x,i)=>{const tip=(t.lawyer==="top"||t.lawyer==="mine")&&x===best?" 💡 변호사 추천":t.lawyer==="pro"&&x===worst?" ⚠️ 변호사가 말린다":"";
-   return'<button class="dBtn'+((t.lawyer==="top"||t.lawyer==="mine")&&x===best?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> “'+Q[2][x][0]+'”<small>'+tip+'</small></button>';}).join("")+courtBtns(t));bindCourtBtns();
- const step=t.step;
- $("uiCard").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{
-   if(trial!==t||t.step!==step)return;
-   const v=Q[2][b.dataset.an|0][1];t.score+=v;t.step++;
-   t.last=v===2?"✅ 판사가 고개를 끄덕였다":v===1?"➖ 판사의 표정은 그대로다":"❌ 판사가 얼굴을 찌푸렸다";
-   beep(v===2?988:v===1?660:220,.14,v?"triangle":"square",.05);saveGame(false);openTrial();});}
+ if(t.step>=t.qs.length){finishTrial();return;}
+ trialAsk(t);}
 function finishTrial(){
  const t=trial;if(!t)return;
- const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=t.score+LAWYERS[t.lawyer].bonus+(t.pros?2:0)-heavy;
+ const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=trialSc(t)+LAWYERS[t.lawyer].bonus+(t.pros?2:0)-heavy;
  const fine=Math.round((300000+t.base*20000)*(1+t.stars*0.5)*rlCut("fine")/10000)*10000;
  if(!t.rigged&&!t.plea&&!t.fineSay&&v>=3&&v<5&&t.stars<5&&player.money>=fine){ /* 벌금형: 돈을 낼지 감옥에 갈지 고른다 */
-   const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12)));
+   const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12-(t.cut||0))));
    trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: 💸 벌금형</b><br>벌금 '+fine.toLocaleString()+'원을 내면 바로 풀려난다. 내지 않으면 감옥에서 형을 산다.</div>'+
     '<button class="dBtn gold" data-nk="1" id="tfPay"><b>1</b> 💸 벌금 '+fine.toLocaleString()+'원 내기 <small>바로 풀려난다</small></button>'+
     '<button class="dBtn" data-nk="2" id="tfJail"><b>2</b> 🔒 돈 아깝다, 그냥 감옥 가겠다 <small>징역 '+jt+'초</small></button>');
@@ -10427,21 +10489,23 @@ function finishTrial(){
    body="반성하는 태도를 보아 풀어준다. 다음에 또 잡히면 구형이 40초 늘어난다.";}
  else if(v>=3&&t.stars<5&&player.money>=fine&&t.fineSay!=="jail"){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
    body="벌금 "+fine.toLocaleString()+"원을 내고 풀려났다.";}
- else{const cut=clamp(v,0,3)*0.12;sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();
+ else{const cut=clamp(v,0,3)*0.12+(t.cut||0);sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();
    title="⛓ 징역 "+sentenceT+"초";
    body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
- trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
+ t.who="판사";trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
  $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
  news("속보: 광화문 사건 피고인에게 "+title.replace(/^\S+ /,"")+" 판결이 내려졌습니다.");updateHUD();saveGame(true);}
 function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간다 */
  crimeLog={};trial=null;
  if(d.crimeLog&&typeof d.crimeLog==="object")Object.entries(d.crimeLog).slice(0,40).forEach(([k,v])=>{if(v>0)crimeLog[k]=v|0;});
- const t=d.trial;if(!t||!player.jailed||!Array.isArray(t.qs)||t.qs.length!==3||!Array.isArray(t.charges))return;
- if(!t.qs.every(q=>q&&TRIAL_QS[q.i]&&Array.isArray(q.o)&&[0,1,2].every(x=>q.o.includes(x))))return;
+ const t=d.trial;if(!t||!player.jailed||!Array.isArray(t.charges))return;
  trial={stars:clamp(t.stars|0,0,7),base:clamp(+t.base||6,5,480),seized:clamp(+t.seized||0,0,300000000),
   charges:t.charges.filter(c=>Array.isArray(c)).slice(0,4).map(c=>[String(c[0]),c[1]|0]),
-  pros:!!t.pros,topLaw:!!t.topLaw,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:clamp(t.step|0,0,3),score:clamp(t.score|0,0,6),last:"",qs:t.qs,openT:1};}
+  pros:!!t.pros,topLaw:!!t.topLaw,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:0,score:0,max:0,cut:0,last:"",openT:1};
+ if(!trial.charges.length)trial.charges=[["소란",1]];
+ if(Array.isArray(t.qs)&&t.qs.length>2&&t.qs.length<16&&t.qs.every(q=>trialQOk(trial,q))){trial.qs=t.qs;trial.step=clamp(t.step|0,0,t.qs.length);trial.max=clamp(t.max|0,0,32);trial.score=clamp(t.score|0,0,trial.max);trial.cut=clamp(+t.cut||0,0,.3);}
+ else trial.qs=trialMake(trial.charges);}
 function standDownAll(){ /* 수배 종료: 추격조·경찰차·헬기 전부 철수, 수색 기억도 지운다 */
  police.forEach(q=>{q.chase=false;q.swat=false;q.soldierSF=false;q.searchPt=null;});
  cars.forEach(c=>{if(c.kind==="tank"&&c!==player.inCar&&!c.parked)c.dead=true;});
@@ -10898,7 +10962,7 @@ function probeCrime(pts,why,stars){ /* 수사가 끝나 수배로 바뀐다. 그
  const log=story.log||{};story.log={};if(log[why]&&!--log[why])delete log[why];addCrime(pts,why);while(wanted<stars)raiseStar(why);
  Object.keys(log).forEach(k=>{crimeLog[k]=(crimeLog[k]||0)+log[k];});crimePoints=Math.min(60,crimePoints+Object.values(log).reduce((a,b)=>a+b,0)*2);}
 function tickProbe(dt){
- tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);tickBank(dt);tickBiz(dt);zooTick(dt);koTick(dt);tickCrooks(dt);tickMyCars(dt);
+ tickCrew(dt);tickKiller(dt);tickGang(dt);tickGangCars(dt);cashTick(dt);tickBank(dt);tickBiz(dt);zooTick(dt);koTick(dt);tickCrooks(dt);tickMyCars(dt);
  story.jh=Math.max(0,(story.jh||0)-dt);
  if(player.jailed||player.dead)return;
  if(story.case>0){story.case-=dt;story.sus=Math.min(99.5,(story.sus||0)+dt*.1);if(probeStage()===3&&!story.named)suspect(0);}
@@ -12547,7 +12611,7 @@ function twinDraw(e,x,y,fn){if(e.attackT>(e._aL||0)+.02){e._aS=timeNow;e._aN=(e.
  if(back)fx();body(x+lx,y+ly,lean,sq);if(!back)fx();}
 let guardT=1;
 const guardOut=id=>enemies.find(e=>e.sub==="guard"&&!e.dead&&e.npcId===id);
-const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._tw&&!e._tf&&!isIc(e)&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
+const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._cg&&!e._tw&&!e._tf&&!isIc(e)&&!e._st&&!e.dead&&!isThrall(e)&&!(e.charmedT>0)&&!(e.stunT>0)&&dist(e,m)<420);
 function makeGuard(id,x,y){const d=GUARDS[id],T=tfGrow(id,GANG_TIER[d.tier]),e=makeEnemy("city",x,y,"guard");
  e.mtype=d.solo?{...CITY_TYPES.guard,name:d.title,hp:T.hp,speed:T.sp,dmg:T.dm,exp:80+d.tier*90,money:[d.tier*1000000,d.tier*1500000],col:"#ff8fa3"}:{...CITY_TYPES.guard,name:d.title};
  return Object.assign(e,{npcId:id,npcName:d.name,age:d.age,title:d.title,tier:d.tier,sprite:id,hp:T.hp,maxhp:T.hp,speed:T.sp,wt:0});}
@@ -12563,12 +12627,13 @@ function tickGuards(dt){
 function guardRage(foe){let n=0,g0=null;for(const id in GUARDS){const g=guardOut(id);if(g&&!GUARDS[id].solo&&!isThrall(g)&&!(g.charmedT>0)&&g._foe!==foe&&dist(g,foe)<900){g._foe=foe;g._foeT=0;n++;g0=g;}}
  if(n&&foe===player){floater(g0.x,g0.y-112,"🕶 시장님을 지켜라","#ffe9a8");toast("🕶 <b>시장 경호원이 나섰다!</b> (전투등급 7단계)<br>경호원이 곁에 있으면 시장은 거의 다치지 않는다",4200);beep(98,.35,"sawtooth",.05);}}
 function guardHit(e,src,by){
+ if(e._cg){if(!isThrall(e)&&e.hp>0){if(by||src===player||isThrall(src))e._foe=player;else if(!e._foe&&src&&!src.dead&&enemies.includes(src))e._foe=src;}return;}
  if(e._st||e._tw&&!e.npcId)return;
  if(e._tf){const f=by||src===player||isThrall(src)?player:src&&!src.dead&&enemies.includes(src)&&!src._tf?src:null;if(f&&e._foe!==f&&!isThrall(e)&&e.hp>0)manRage(e,f);return;}
  e.aggro=e._foe===player;if(isThrall(e)||e.charmedT>0||e.hp<=0)return;
  const foe=by||src===player||isThrall(src)?player:src&&!src.dead&&!src.mayor&&src.sub!=="guard"&&(citizens.includes(src)||police.includes(src)||enemies.includes(src))?src:null;
  if(foe&&e._foe!==foe&&e._foe!==player){if(isIc(e))icRage(e,foe);else guardRage(foe);}}
-function guardDown(e,mine){if(e._st){stDown(e,mine);return;}if(e._tf){if(!e.gone){if(isCrew(e)){if(e._mm)crewDown(e._mm);}else if(e._rv)e._rv.r=420;else tfMenN(e._tf,-1);}return;}if(e._tw){turfDown(e,mine);if(!e.npcId)return;}hgOf().ko[e.npcId]=koAt(e);if(isIc(e)&&sera.s===2&&!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;if(e.npcId==="ic-boss")rvDown(1);
+function guardDown(e,mine){if(e._cg)return;if(e._st){stDown(e,mine);return;}if(e._tf){if(!e.gone){if(isCrew(e)){if(e._mm)crewDown(e._mm);}else if(e._rv)e._rv.r=420;else tfMenN(e._tf,-1);}return;}if(e._tw){turfDown(e,mine);if(!e.npcId)return;}hgOf().ko[e.npcId]=koAt(e);if(isIc(e)&&sera.s===2&&!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;if(e.npcId==="ic-boss")rvDown(1);
  if(isIc(e)&&sera.s===2){const n=seraLeft();toast(n?"⚔ <b>"+e.title+"을(를) 쓰러뜨렸다!</b> 남은 흑조파 "+n+"명":"🚨 <b>흑조파를 모두 쓰러뜨렸다!</b><br>한강희의 밧줄을 풀어 주자",4200);updateHUD();return;}
  if(isIc(e)&&e.npcId!=="ic-boss"){toast("⚔ <b>"+e.title+"을 쓰러뜨렸다!</b> (전투등급 "+e.tier+"단계)<br>"+koMin(e)+"분 뒤 다시 나타난다",4200);return;}
  if(e.npcId==="ic-boss"){news("속보: 인천 항구 조직의 보스가 서울역에서 쓰러졌습니다.");toast("⚓ <b>인천 흑조파 보스를 쓰러뜨렸다!</b> (전투등급 6단계)<br>“…인천에서 보자.” "+koMin(e)+"분 뒤 다시 나타난다",5200);turfBeat("ic",e);return;}
@@ -12610,6 +12675,7 @@ function fightMove(e,f,t,dt,finish){
   if(!gun&&fd<60&&e.cool<=0){e.cool=t.cool*rand(.95,1.25);e.attackT=.26;e.face=ang;if(me)hurtPlayer(bite,ang,e);else damageEntity(f,t.dmg*1.6,ang,kind,false,e);}
   finish(14);}
 function updateGuard(e,d,t,dt,finish){
+ if(e._cg){cashGuard(e,t,dt,finish);return;}
  if(e._st){updateStoryFolk(e,d,t,dt,finish);return;}if(e._tf){updateMan(e,d,t,dt,finish);return;}if(e._tw&&!e.npcId){e.aggro=true;e._blCd=Math.max(0,(e._blCd||0)-dt);if(e._foe&&!e._foe.dead)fightMove(e,e._foe,t,dt,finish);else if(war&&war.biz&&war.on)shopSmash(e,t,dt,finish);else{e.vx*=.8;e.vy*=.8;finish(14);}return;}if(isIc(e)){updateIc(e,d,t,dt,finish);return;}if(e.npcId==="hg-sera"){seraUpdate(e,dt,finish);return;}
  if(e.npcId==="info"){e.vx=e.vy=0;e.face=angLerp(e.face,d<150&&!player.inCar?Math.atan2(player.y-e.y,player.x-e.x):Math.PI/2,dt*5);finish(14);return;}
  const m=getMayor();let f=e._foe;
@@ -12635,6 +12701,60 @@ let gangCarT=2,gangLotT={};
 const gangDriving=id=>cars.some(c=>c.gang===id&&c.driver&&!c.dead&&c!==player.inCar);
 const gangFree=id=>!gangOut(id)&&!gangRest(id)&&!gangThrall(id)&&!gangDriving(id)&&!stTwin(id);
 function gangEject(c,mad){const id=c.gang;c.gang=null;if(!id||gangOut(id))return;const e=makeGang(id,c.x+54,c.y+12);collide(e,14);enemies.push(e);if(mad){gangRage(e,player);floater(e.x,e.y-112,"내 차에서 내려라","#ffd9d9");}}
+/* ===== 현금 수송차 =====
+   가끔 한 대가 은행 돈을 싣고 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 클수록 단단하고 경비가 많고 돈이 많다.
+   체력은 내 레벨에서 쉬지 않고 때릴 때 sec초쯤 걸리게 맞춘다 */
+const CASH={cash1:{hp:12,men:2,tr:2,star:2,bag:5,v:[2000,4000],w:40,xp:3},cash2:{hp:20,men:3,tr:2,star:3,bag:8,v:[5000,9000],w:30,xp:5},
+ cash3:{hp:30,men:4,tr:3,star:3,bag:11,v:[10000,16000],w:20,xp:8},cash4:{hp:50,men:6,tr:3,star:4,bag:16,v:[25000,40000],w:10,xp:14}};
+let cashT=rand(100,200),cashBags=[];
+const cashOn=()=>cars.find(c=>c.cash&&!c.dead),cashHp=k=>Math.round(CASH[k].hp*(590+50*player.level));
+function cashMake(k){const c=makeTrafficCar("truck"),M=CASH[k];workCar(c,k);Object.assign(c,{cash:k,cashV:Math.round(rand(M.v[0],M.v[1]))*10000,base:rand(84,96)});c.hp=c.maxhp=cashHp(k);return c;}
+function cashPick(){let r=Math.random()*100;for(const k in CASH)if((r-=CASH[k].w)<0)return k;return"cash1";}
+/* 맞기 시작하면 차가 서고 경비원이 내린다. 살짝 스친 것은 넘어간다 */
+function cashHurt(c,dmg){
+ c._chit=(c._chit||0)+dmg;c._cT=timeNow;if(c.cashA||c._chit<c.maxhp*.03)return;c.cashA=true;
+ const M=CASH[c.cash];c.driver=false;c.traffic=false;c.lane=null;c._path=null;c.braking=true;
+ for(let i=0;i<M.men;i++){const s=i%2?1:-1,f=(Math.floor(i/2)-.6)*46,ca=Math.cos(c.angle),sa=Math.sin(c.angle),e=cashMan(c,M,c.x+ca*f-sa*s*(c.w*.5+30),c.y+sa*f+ca*s*(c.w*.5+30));e._foe=player;e.aggro=true;enemies.push(e);if(!i)floater(e.x,e.y-108,"수송차를 지켜라!","#ffd9d9");}
+ {const d=makeCitizen();fkSet(d,"taxi");d.x=c.x+Math.cos(c.angle)*c.h*.3+Math.sin(c.angle)*(c.w*.5+22);d.y=c.y+Math.sin(c.angle)*c.h*.3-Math.cos(c.angle)*(c.w*.5+22);d.panic=8;d.needPath=true;citizens.push(d);floater(d.x,d.y-88,"살려 주세요! 저는 운전만 해요!","#ffd9d9");} /* 운전기사는 달아난다 */
+ beepAt(c,980,.25,"square",.05);addCrime(20,"현금 수송차 강도",c.x,c.y);if(wanted<M.star)raiseStar("현금 수송차 습격",M.star-wanted);}
+function cashMan(c,M,x,y){const T=GANG_TIER[M.tr],hp=Math.round(T.hp*(.45+.035*player.level)),e=makeEnemy("city",x,y,"guard");
+ e.mtype={...CITY_TYPES.guard,name:"수송 경비원",hp,speed:T.sp,dmg:T.dm,exp:90+player.level*4,money:[300000,900000],col:"#9fb4c8"};
+ Object.assign(e,{_cg:c,title:"수송 경비원",tier:M.tr,sprite:"cit1",fk:"n-guard",_fs:"cit1",hp,maxhp:hp,speed:T.sp});collide(e,14);return e;}
+function cashGuard(e,t,dt,finish){
+ let f=e._foe;e._blCd=Math.max(0,(e._blCd||0)-dt);
+ if(f&&(f.dead||!f.dead&&f!==player&&!enemies.includes(f)||f===player&&(player.jailed||stealthT>0)||dist(e,f)>1000))f=e._foe=null;
+ e.aggro=f===player;if(f){fightMove(e,f,t,dt,finish);return;}
+ const c=e._cg;if(c&&!c.dead&&dist(e,c)>90)steer(e,c.x,c.y,110,dt);else{e.vx*=.8;e.vy*=.8;}finish(14);}
+function cashBurst(c){ /* 뒷문이 터지고 돈 가방이 쏟아진다 */
+ const M=CASH[c.cash];c.hp=0;c.dead=true;c.burning=false;c.speed=0;c.driver=c.traffic=false;c.lane=null;c.braking=false;destroyCount++;dgameHit("car");addKarma("bad","car");
+ const bx=c.x-Math.cos(c.angle)*c.h*.42,by=c.y-Math.sin(c.angle)*c.h*.42;let left=c.cashV;
+ for(let i=0;i<M.bag;i++){const v=i===M.bag-1?left:Math.round(c.cashV/M.bag*rand(.8,1.2)/10000)*10000,a=c.angle+Math.PI+rand(-1.15,1.15),s=rand(90,300);left-=v;cashBags.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,z:8,vz:rand(120,220),v,t:0});}
+ burst(bx,by-16,"#ffd60a",40,300);burst(c.x,c.y-20,"rgba(70,70,78,.9)",22,170);shakeAt(c,8);beepAt(c,90,.35,"sawtooth",.08);sCoin();
+ gainExp(M.xp*(20+player.level*6));cashT=rand(360,600);updateHUD();}
+function cashTick(dt){
+ if(inInterior||inStation||player.jailed||mode!=="play")return;
+ for(let i=cashBags.length-1;i>=0;i--){const b=cashBags[i];b.t+=dt;
+  if(b.z>0||b.vz>0){b.z+=b.vz*dt;b.vz-=620*dt;const x=b.x+b.vx*dt,y=b.y+b.vy*dt;if(lineOfSight(b.x,b.y,x,y)){b.x=x;b.y=y;}else b.vx=b.vy=0;if(b.z<=0&&b.vz<0){b.z=0;b.vz=b.vz<-60?-b.vz*.35:0;b.vx*=.4;b.vy*=.4;}}
+  const d=Math.hypot(player.x-b.x,player.y-b.y);
+  if(b.t>.7&&!player.dead){if(d<120){b.x+=(player.x-b.x)*dt*6;b.y+=(player.y-b.y)*dt*6;}
+   if(d<34){cashBags.splice(i,1);player.money+=b.v;cashSum=timeNow-cashSumT<4?cashSum+b.v:b.v;cashSumT=timeNow;sCoin();floater(player.x,player.y-104,"💰 +"+wonKo(cashSum),"#ffd60a");updateHUD();if(!cashBags.length){checkQuests();saveGame(true);}continue;}}
+  if(b.t>150)cashBags.splice(i,1);}
+ cars.forEach(c=>{if(!c.cash)return;const far=dist(c,player),out=!inView(c.x,c.y,200);
+  if(c.dead||c.cashA){if(out&&far>1500)c._gone=true;}else if(out&&(far>3200||c.lane&&(lanePosOf(c)-c.lane.to)*c.lane.dir>-60))c._gone=true;});
+ if(cars.some(c=>c._gone)){cars=cars.filter(c=>!c._gone);if(cashT<=0)cashT=rand(300,480);}
+ if(enemies.some(e=>e._cg&&e._cg._gone&&!inView(e.x,e.y,120)))enemies=enemies.filter(e=>!(e._cg&&e._cg._gone&&!inView(e.x,e.y,120)));
+ if((cashT-=dt)>0)return;if(race||cashOn()||cashBags.length){cashT=30;return;}
+ const c=cashMake(cashPick());if(placeTrafficNear(c,player,false)){cars.push(c);cashT=0;}else cashT=5;}
+let cashSum=0,cashSumT=-9;
+function drawCashBag(b){const x=b.x,y=b.y-b.z;if(b.t>135&&Math.floor(b.t*5)%2)return;pxEllipse(ctx,b.x,b.y+7,10,4,"rgba(14,18,14,.3)",3);
+ px(ctx,x-9,y-9,18,15,"#3b2a14");px(ctx,x-7,y-7,14,11,"#c79a4b");px(ctx,x-7,y-7,14,3,"#e2bd74");px(ctx,x-4,y-14,8,5,"#3b2a14");px(ctx,x-3,y-13,6,3,"#a97c34");px(ctx,x-2,y-4,4,6,"#2f7d3c");}
+/* 앞유리 안의 운전기사와 경비원. 습격당하면 모두 내린다 */
+const CASH_GLASS={cash1:[.29,.19],cash2:[.28,.2],cash3:[.295,.2],cash4:[.196,.19]};
+function drawCashCrew(c){if(c.cashA||c.dead)return;const g=CASH_GLASS[c.cash],f=c.h*(.5-g[0]);ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
+ for(const k of[-1,1]){const y=k*c.w*g[1],b=(x,q,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(f+x,y+q,w,h);};b(-4,-7,4,14,k<0?"#39506e":"#1d222b");b(-1,-4.5,6,9,"#f0c39c");b(-2.5,-5,4,10,k<0?"#24344c":"#101318");b(1.5,-5,1.4,10,"#0b0d12");if(k>0)b(-3.6,4,1.6,2,"#d8b13c");}
+ ctx.fillStyle="rgba(200,225,245,.16)";ctx.fillRect(f-4,-c.w*.33,9,c.w*.66);ctx.restore();}
+function drawCashBar(c){if(!c.cash||c.dead||timeNow-(c._cT||-99)>6)return;const w=64,x=c.x-w/2,y=c.y-Math.max(46,Math.abs(Math.sin(c.angle))*c.h*.5+16);px(ctx,x-2,y-2,w+4,9,"rgba(16,14,28,.75)");px(ctx,x,y,w*clamp(c.hp/c.maxhp,0,1),5,"#ffd60a");}
+function mapCash(c,X,Y,r,far){const q=cashOn();if(q&&(!far||dist(q,player)<2600))mapDot(c,X(q.x),Y(q.y),r,"#f0b400");}
 function tickGangCars(dt){
  cars.forEach(c=>{if(c.gang&&c.driver&&(c.burning||c.dead)){c.driver=false;c.traffic=false;c.lane=null;gangEject(c,timeNow-(c._dmgFloaterT||-99)<12);}});
  if((gangCarT-=dt)>0)return;gangCarT=6;
@@ -15653,6 +15773,7 @@ function damageCar(c,dmg,opts){
  opts=opts||{};
  if(!c||c.dead||c.burning||dmg<=0)return false;
  if(toughCar(c)){burst(c.x+rand(-18,18),c.y-14,c.leopard||isRudolph(c)?"#ffffff":"#d9b8ff",5,150);return false;} /* 내 부가티와 루돌프카는 절대 부서지지 않는다 */
+ if(c.cash){if(!opts.byPlayer)dmg*=.1;else{if(opts.col)dmg*=(590+50*player.level)/640;cashHurt(c,dmg);}}
  if(c===player.inCar&&opts.byPlayer)return false; /* 내 차는 내 공격에 맞지 않는다 */
  if(c===player.inCar)dmg/=rlUp("carhp");const hs0=hurtStage(c);c.hp-=dmg;
  burst(c.x+rand(-18,18),c.y-14,opts.col||"#ffd60a",opts.quiet?4:9,190);
@@ -15665,6 +15786,7 @@ function damageCar(c,dmg,opts){
  c.hp=0;igniteCar(c,opts);return true;}
 function igniteCar(c,opts){
  opts=opts||{};
+ if(c.cash&&!c.dead){cashBurst(c);return;}
  if(c.dead||c.burning||toughCar(c))return; /* 내 부가티는 불도 안 붙는다 */
  c.burning=true;c.burnT=c.kind==="tank"?rand(3.4,4.2):rand(2.4,3.4);
  c.burnByPlayer=!!opts.byPlayer;c.braking=true;
@@ -16867,6 +16989,7 @@ function playerSkillDo(slot,aimOverride){
 }
 
 function enterCar(c){
+ if(c.cash)return;
  if(isRudolph(c)&&!xmasDay()){toast(XMAS_NO,4200);return;}
  if(demonForm)revertDemonForm("car");
  if(c._slyC)slyCarBack(c);
@@ -17722,7 +17845,7 @@ function nearestAct0(){
        x:cl.x,y:cl.y,by:cl.y-demonH(cl.d,26)-34,fn:()=>openDemonPanel(cl)};}}
  for(const g of garage){const c=g.car;if(c.dead&&Math.hypot(c.x-player.x,c.y-player.y)<96)
    return{label:"E 🔧 내 "+garageName(g.m)+" 고치기 ("+wonKo(garageFee(c))+")",x:c.x,y:c.y,fn:()=>garageFix(c)};}
- for(const c of cars){if(c.dead||c.burning||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?250:c.kind==="tank"?120:190))continue;
+ for(const c of cars){if(c.dead||c.burning||c.cash||c.kind==="amb"||Math.abs(c.speed)>(c.kind==="super"?250:c.kind==="tank"?120:190))continue;
    if(Math.hypot(c.x-player.x,c.y-player.y)<(c.kind==="tank"?126:88))
    return{label:c.kind==="tank"?(c.parked?"E 🛡 탱크 타기 (포격 가능)":"E 🛡 탱크 탈취하기! (포격 가능)")
      :c.kind==="fire"?"E 🚒 소방차 타기":c.police?"E 🚔 경찰차 훔치기":isRudolph(c)?"E 🦌 루돌프카"+(xmasDay()?" 타기":" · 크리스마스에만"):c._slyC?"E 🚗 도둑을 끌어내리고 내 차 되찾기":c.bought?"E 🚗 내 "+garageName(c.gm)+" 타기":c.leopard?"E 🤍 화이트 부가티 타기":c.bugatti?"E 🏎 내 부가티 타기":c.kind==="super"?"E 🏎 "+(c.gang?"한강파 간부 차 뺏기 · ":c.gangP?"한강파 차 · ":"")+(c.crook?"차 도둑 끌어내리기 · ":"슈퍼카 훔치기 · ")+superModel(c).name+(c.driver&&!c.crook?" (운전자 있음!)":"")
@@ -21321,7 +21444,8 @@ function render(){
  if(inView(1300,1000,220))drawables.push({y:1064,f:()=>drawSejongStatue(1300,1062)});
  if(inView(1300,1230,260))drawables.push({y:1345,f:()=>drawYiStatue(1300,1328)});
  if(inView(1056,270,160))drawables.push({y:308,f:()=>bakeObj(STAT_OBJ[2],[980,190,1130,340],"h",()=>drawHaetae(1056,306))});
- cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);}});});
+ cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);if(c.cash){drawCashCrew(c);drawCashBar(c);}}});});
+ if(!inInterior&&!inStation)cashBags.forEach(b=>{if(inView(b.x,b.y,40))drawables.push({y:b.y,f:()=>drawCashBag(b)});});
  drawHouseDoors(drawables);
  BILLBOARDS.forEach(b=>{if(inView(b.x,b.y,260))drawables.push({y:b.y+70,f:()=>drawBillboard(b)});});
  if(dgame){const s=dgameSpot();if(s&&inView(s.x,s.y,200))drawables.push({y:s.y+400,f:drawDgameMark});}
@@ -21676,7 +21800,7 @@ function drawMinimap(target){
   const vw=5200*rlUp("map"),vh=vw*h/w,x0=clamp(me.x-vw/2,0,W-vw),y0=clamp(me.y-vh/2,0,H-vh),s=w/vw,X=x=>(x-x0)*s,Y=y=>(y-y0)*s,k=1824/W;
   c.imageSmoothingEnabled=true;c.drawImage(mapWorldCv,x0*k,y0*k,vw*k,vh*k,0,0,w,h);
   mapWanted(c,X,Y,s);rlEyeMap(c,X,Y,w,h,1);if(wanted>0)police.forEach(p=>{if(!p.dead)mapDot(c,X(p.x),Y(p.y),5,"#2f7fe0");});
-  cars.forEach(q=>{if(q.owned&&!q.dead&&q!==player.inCar)mapDot(c,X(q.x),Y(q.y),5,"#2f9e55");});
+  cars.forEach(q=>{if(q.owned&&!q.dead&&q!==player.inCar)mapDot(c,X(q.x),Y(q.y),5,"#2f9e55");});mapCash(c,X,Y,5,true);
   mapGoals().forEach(([p,col])=>{const x=clamp(X(p.x),11,w-11),y=clamp(Y(p.y),26,h-6);mapPin(c,x,y,9,col);});
   const pin=mapPick||(autoNav?autoNav:null);if(pin)mapPin(c,clamp(X(pin.x),11,w-11),clamp(Y(pin.y),26,h-6),9,"#d63a3a");
   mapMe(c,X(me.x),Y(me.y),9);return;}
@@ -21697,6 +21821,7 @@ function drawMinimap(target){
   mapDot(c,X(e.x),Y(e.y),(e.rival?4:3)*u,e.rival?"#a04fd0":e.kind==="possessed"?"#d052c8":"#8d6cc0");});
  if(wanted>0){police.forEach(p=>{if(!p.dead&&on(p))mapDot(c,X(p.x),Y(p.y),3*u,"#2f7fe0");});if(helicopter)mapDot(c,X(helicopter.x),Y(helicopter.y),4*u,"#e02638");}
  rlEyeMap(c,X,Y,w,h,u,1);
+ mapCash(c,X,Y,4.4*u);
  /* 내 것 */
  const icon=(e,x,y)=>{c.font=15*u+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(e,x,y);c.textBaseline="alphabetic";hold(x,y,8*u);};
  cars.forEach(q=>{if(q.owned&&!q.dead&&q!==player.inCar&&on(q)&&(v.z>=1.8||free(X(q.x)-6*u,Y(q.y)-6*u,12*u,12*u))){mapDot(c,X(q.x),Y(q.y),4*u,"#2f9e55");hold(X(q.x),Y(q.y),5*u);}});
@@ -22575,7 +22700,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. <b>국선 변호사</b>는 무료다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -31656,7 +31781,7 @@ function startPlay(msg){
 /* 내 게임만: 레벨 1에서 다시 시험해 본다. 용병은 리사 한 명. 돈·집·차·악마·이야기는 그대로 둔다 */
 function lv1Test(){if(!MY_GAME)return;const L=player.level-1;player.level=1;player.exp=0;player.maxhp=Math.max(160,player.maxhp-14*L);player.maxmp=Math.max(50,player.maxmp-8*L);player.hp=player.maxhp;player.mp=player.maxmp;
  const h=hgOf();ops=[];h.jb=[];h.bn=[];h.team=[{k:"lisa",z:-1,r:0,u:1,f:1}];crewFix(h);tfMenT=0;updateHUD();}
-function startNewGame(){ops=[];msQ=null;if(!MY_GAME)noticeLoad(); /* 친구용은 새로 시작한 사람도 체험 공지를 한 번 본다 */
+function startNewGame(){cashBags=[];cashT=rand(100,200);ops=[];msQ=null;if(!MY_GAME)noticeLoad(); /* 친구용은 새로 시작한 사람도 체험 공지를 한 번 본다 */
 
  window._saveOverwriteOk=true; /* 확인을 거친 명시적 새 시작만 덮어쓰기 허용 */
  const ni=$("nameInput");
@@ -32000,7 +32125,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-292";
+const BUILD="20261231-293";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
