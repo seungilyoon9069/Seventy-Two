@@ -18,6 +18,7 @@ r('if(!u.includes(i))return i;return-1;};','if(!u.includes(i)&&!onTk(k,i))return
 r('?!tmOwn(k)&&!rvOf(k):gdNext(k)','?!tmOwn(k)&&!rvOf(k)&&!onTk(k,0):gdNext(k)')
 r('!rlHas(k)&&!rlGone()[k]','!rlHas(k)&&!rlGone()[k]&&!onRl(k)',2)
 r('if(rlHas(k)||rlGone()[k]||n++>120)return;','if(rlHas(k)||rlGone()[k]||onRl(k)||n++>120)return;')
+r('const sjFree=()=>!rlHas("hunmin")&&','const sjFree=()=>!rlHas("hunmin")&&!onRl("hunmin")&&')
 r('const drumFree=()=>!rlHas("sword")&&','const drumFree=()=>!rlHas("sword")&&!onRl("sword")&&')
 r('if(A.lead===99&&player.money>=A.v){player.money-=A.v;','if(A.lead===99&&player.money>=A.v){player.money-=A.v;ON.pay(A.k,A.v);')
 r('if(!rlGone()[k])return;player.money-=v;','if(!rlGone()[k])return;player.money-=v;ON.pay(k,v);')
