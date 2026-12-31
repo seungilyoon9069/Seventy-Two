@@ -14823,7 +14823,7 @@ function storyLoad(d){
   if(pk[1])pk[1].i=s1Move(pk[1].i);if(sn===1){const n=s1Move(clamp(d.i|0,0,15));d={...d,i:n,on:!!d.on&&(d.i|0)!==13,met:false};}}
  const sd={};if(d.sd&&typeof d.sd==="object")for(const k in ST_SIDE)if(d.sd[k])sd[k]=1;
  story={sn,pk,sd,side:ST_SIDE[d.side]?d.side:null,e2:ST_SIDE[d.e2]?d.e2:null,re:d.re?1:0,rk:clamp(d.rk|0,0,LIFE.length-1),q:clamp(d.q|0,0,9999),met2:!!d.met2,i:clamp(d.i|0,0,(sn===3?STORY3:sn===2?STORY2:STORY).length),e3:d.e3==="save"||d.e3==="take"?d.e3:null,m3:clamp(d.m3|0,0,STORY3.length),cur:Math.max(0,+d.cur||0),on:!!d.on,base:d.base|0,qb:d.qb|0,end:d.end==="burn"||d.end==="keep"?d.end:null,sus:clamp(+d.sus||0,0,99),case:clamp(+d.case||0,0,120),named:!!d.named,watch:clamp(+d.watch||0,0,180),jh:clamp(+d.jh||0,0,240),press:clamp(+d.press||0,0,99),hg:hgSave(d.hg),tq:tqLoad(d.tq),kl:kSave(d.kl,999),ko:kSave(d.ko,Date.now()),log:d.log&&typeof d.log==="object"?Object.fromEntries(Object.entries(d.log).slice(0,12).filter(q=>q[0].length<30).map(q=>[q[0],clamp(q[1]|0,1,99)])):{},cd:clamp(+d.cd||0,0,90)};
- story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk,d.rg);story.rs=+d.rs||0;story.rf=+d.rf||0;story.dr=drLoad(d.dr);story.bk=d.bk?1:0;story.bh=clamp(d.bh|0,0,4);story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.ra=raLoad(d.ra,story.rl);story.sh=clamp(+d.sh||0,0,Date.now()+SH_T);story.shn=d.shn?1:0;story.rb=clamp(+d.rb||0,0,7200);story.rv=rvLoad(d.rv);story.mf=mnLoad(d.mf);story.mq=mqLoad(d.mq);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
+ story.kx=kSave(d.kx,1);story.hc=clamp(d.h6?d.hc|0:Math.min(4,Math.ceil((d.hc|0)*.6)),0,HK_N-1);story.hk=hkLoad(d.hk);vlSale();story.rl=rlLoad(d.rl,story.hk,d.rg);story.rs=+d.rs||0;story.rf=+d.rf||0;story.dr=drLoad(d.dr);story.sj=clamp(d.sj|0,0,SJ_N-1);story.bk=d.bk?1:0;story.bh=clamp(d.bh|0,0,4);story.ac=acLoad(d.ac);story.rg=rgLoad(d.rg,story.rl);story.ra=raLoad(d.ra,story.rl);story.sh=clamp(+d.sh||0,0,Date.now()+SH_T);story.shn=d.shn?1:0;story.rb=clamp(+d.rb||0,0,7200);story.rv=rvLoad(d.rv);story.mf=mnLoad(d.mf);story.mq=mqLoad(d.mq);story.sw=swLoad(d.sw);hkZ=null;if(!HK_OPEN&&!(story.hk&&story.hk.s>5)){hkZ={hc:story.hc,hk:story.hk};story.hc=0;story.hk=null;vlSale();}
  story.ep=clamp(d.ep|0,0,EPS.length);story.es=clamp(d.es|0,0,EP_N-1);story.fr=clamp(d.fr|0,0,72);story.fl=d.fl===2?2:1;story.xe=d.xe?1:0;story.mx=clamp(d.mx|0,0,STORY.length);if(Array.isArray(d.dn))story.dn=[...new Set(d.dn.map(k=>k|0).filter(k=>k>=0&&k<EPS.length))];
  if(!(d.v>=3)&&epNow()){story.on=false;story.cur=0;story.hello=1;} /* 연대기가 생기기 전 저장 */
  if(Array.isArray(d.known))d.known.forEach(k=>{if(typeof k==="string"&&k.length<20)nameKnownIds.add(k);});}
@@ -17420,7 +17420,7 @@ function updateAutoNav(dt){
  if(a.t>a.lim){if((a.re=(a.re||0)+1)<3){a.lim=undefined;a.av=null;nvFix(player);a.t=0;a.q=navSearch(player.x,player.y,a.x,a.y);}else finishAutoNav(false,"길이 막혀 멈췄다");}
 }
 
-function nearestInteract(){return nearestAct0()||(ride?null:drumAct());}
+function nearestInteract(){const a=nearestAct0();return a&&!/^E 빈 마법진/.test(a.label)?a:(ride?null:drumAct()||sjAct())||a;}
 function nearestAct0(){
  if(ride)return null;
  if(player.pose){
@@ -24988,7 +24988,7 @@ const RL_LUCK=.06,RELICS={
  crane:{n:"청자 상감운학문 매병",w:"r",b:{spd:5,hide:15},d:["이동 속도 +5%","은신 지속시간 +15%"]},
  lion:{n:"청자 사자형 향로",w:"r",b:{def:8},d:["방어력 +8%"]},
  duck:{n:"청자 오리형 연적",w:"r",b:{food:20},d:["음식과 음료 회복량 +20%"]},
- hunmin:{n:"훈민정음 해례본",w:"a",p:40,b:{exp:10},d:["레벨업 속도 +10%"]},
+ hunmin:{n:"훈민정음 해례본",w:"a",p:40,b:{exp:5},d:["경험치 획득 +5%"]},
  nanjung:{n:"난중일기",w:"r",b:{},d:["체력이 30% 이하일 때 공격력과 방어력 +10%"]},
  sillok:{n:"조선왕조실록",w:"a",p:30,b:{quest:10,men:15},d:["모든 퀘스트 보상 +10%","수하 경험치 +15%"]},
  jingbi:{n:"징비록",w:"r",b:{jail:20,law:20},d:["재판 형량 -20%","변호사 비용 -20%"]},
@@ -25003,7 +25003,7 @@ const RL_LUCK=.06,RELICS={
  maitreya:{n:"금동미륵보살반가사유상",w:"a",p:40,b:{def:5,star:10},d:["받는 피해 -5%","수배 별 줄어드는 속도 +10%"]},
  bell:{n:"성덕대왕신종",w:"a",p:28,b:{area:15},d:["스킬 범위 +15%"]},
  dongui:{n:"동의보감",w:"r",b:{regen:20,food:10},d:["체력 재생 속도 +20%","음식과 음료 회복량 +10%"]},
- jikji:{n:"직지심체요절",w:"r",b:{cd:5,exp:5},d:["스킬 쿨타임 -5%","레벨업 속도 +5%"]},
+ jikji:{n:"직지심체요절",w:"r",b:{cd:5,exp:5},d:["스킬 쿨타임 -5%","경험치 획득 +5%"]},
  horse:{n:"천마도",w:"a",p:9,b:{spd:8,car:5},d:["이동 속도 +8%","차량 최고속도 +5%"]},
  rider:{n:"기마인물형 토기",w:"r",b:{carhp:15,crash:10},d:["차량 체력 +15%","차량 충돌 피해 -10%"]},
  mask:{n:"하회탈",w:"r",b:{wit:20,hide:15},d:["시민 목격과 신고 반경 -20%","은신 지속시간 +15%"]},
@@ -25045,6 +25045,13 @@ function drumSound(p){if(msMute||!soundOn)return;try{AC=AC||new(window.AudioCont
  for(const[f,g,v,d,ty]of[[150,54,.5,.75,"sine"],[232,96,.16,.28,"triangle"]]){const o=AC.createOscillator(),q=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f*p,t);o.frequency.exponentialRampToValueAtTime(g*p,t+.13);q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(E);o.start(t);o.stop(t+d);}
  const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.05|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length); /* 북채가 가죽에 닿는 소리 */
  const l=AC.createBiquadFilter(),q=AC.createGain();l.type="lowpass";l.frequency.value=900;q.gain.value=.22;n.buffer=b;n.connect(l).connect(q).connect(E);n.start(t);}catch(e){}}
+/* ===== 세종대왕 동상에 말 걸기: 스무 번째에 훈민정음 해례본을 얻는다. 이미 누가 가졌거나 경매로 넘어간 것은 나오지 않는다 ===== */
+const SJ_N=20,SJ_SAY=["안녕하십니까, 전하","전하, 광화문에 또 왔습니다","오늘도 많은 사람이 지나갑니다","한글을 만들어 주셔서 고맙습니다","백성이 쉽게 배우라고 만드셨지요","덕분에 누구나 읽고 씁니다","스물여덟 글자였다고 들었습니다","밤늦도록 책을 읽으셨다지요","측우기 이야기도 들었습니다","전하, 이 도시를 지켜봐 주십시오"];let sjT=-9,sjI=0,sjWait=false;
+const sjFree=()=>!rlHas("hunmin")&&!raOn("hunmin")&&!rlGone().hunmin&&!(auc&&auc.k==="hunmin");
+function sjTalk(){if(timeNow-sjT<1&&timeNow>=sjT||sjWait)return;sjT=timeNow;player.face=Math.atan2(1040-player.y,1300-player.x);player._dir=dirFromFace(player.face);floater(player.x,player.y-104,SJ_SAY[sjI++%SJ_SAY.length],"#ffe9a8");beep(392,.09,"triangle",.035);
+ if(player.dead||player.jailed||dgame||!sjFree())return;story.sj=Math.min(SJ_N,(story.sj|0)+1);if(story.sj<SJ_N){if(story.sj%5===0)saveGame(false);return;}
+ sjWait=true;let n=0;const go=()=>{if(!sjFree()||n++>120){sjWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}sjWait=false;story.sj=0;rlGet("hunmin");};burst(1300,960,"#ffd60a",50,260);setTimeout(go,900);}
+function sjAct(){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;const d=Math.hypot(Math.max(1230-player.x,0,player.x-1370),Math.max(1022-player.y,0,player.y-1068));return d<62?{label:"E 💬 세종대왕 동상에 말 걸기",x:1300,y:1040,fn:sjTalk}:null;}
 const drumFree=()=>!rlHas("sword")&&!raOn("sword")&&!rlGone().sword&&!(auc&&auc.k==="sword");
 function drumHit(D){if(timeNow-D.t<.22&&timeNow>=D.t)return;D.t=timeNow;drumSound(D.p);shake=Math.max(shake,1.5);
  if(player.dead||player.jailed||dgame||drWait||!drumFree())return;
@@ -30740,7 +30747,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p237";
+const BUILD="20261231-p238";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
