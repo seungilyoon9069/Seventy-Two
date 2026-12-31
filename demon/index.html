@@ -4244,6 +4244,13 @@ function obFlag(x,by,h,sd){const im=OB.flag;if(!im.complete||!im.naturalWidth)re
 /* ===== 신호등·횡단보도·도로 화살표·공사장 그림 ===== */
 const RDI={};for(const[k,f]of[["car","sig-car"],["ped","sig-ped"],["pole","sig-pole"],["bar","road-bar"],["arr","road-arrow"],["scaf","scaffold"],["a","site-a"],["b","site-b"]]){const im=RDI[k]=new Image();im.onload=()=>{clearObjCache();GND.t=-1e9;};im.src="assets/"+f+"-v1.webp";}
 const rdOk=k=>RDI[k].naturalWidth>0,rdDraw=(...a)=>{const s=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(...a);ctx.imageSmoothingEnabled=s;};
+let EXC=null;
+function excMark(x,y){ /* 말을 걸 수 있는 직원 머리 위: 금빛 느낌표 */
+ if(!EXC){const c=EXC=document.createElement("canvas"),g=c.getContext("2d");c.width=96;c.height=144;g.translate(48,8);
+  const body=new Path2D("M-13 6Q-14 -1 0 -1Q14 -1 13 6L6 76Q5 82 0 82Q-5 82 -6 76Z"),dot=new Path2D("M0 92L13 105L0 118L-13 105Z"),L=g.createLinearGradient(-14,0,14,0);[[0,"#9a6a22"],[.28,"#ffe9a6"],[.48,"#fffbe6"],[.62,"#f0c45c"],[1,"#8a5a18"]].forEach(q=>L.addColorStop(...q));
+  g.lineJoin="round";g.shadowColor="rgba(255,196,84,.75)";g.shadowBlur=16;g.strokeStyle="#1d1206";g.lineWidth=10;g.stroke(body);g.stroke(dot);g.shadowBlur=0;g.fillStyle=L;g.fill(body);g.fill(dot);
+  g.strokeStyle="rgba(255,240,190,.9)";g.lineWidth=1.6;g.stroke(body);g.stroke(dot);}
+ const s=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(EXC,x-10,y-30+Math.sin(timeNow*2.6+x)*1.6,20,30);ctx.imageSmoothingEnabled=s;}
 function zb(x,y,w,h){ /* 횡단보도 흰 줄 하나. 양 끝은 그대로 두고 길이만 맞춘다 */
  if(!rdOk("bar")){ctx.fillRect(x,y,w,h);return;}const im=RDI.bar;if(!inView(x+w/2,y+h/2,Math.max(w,h)))return;const v=h>=w,L=v?h:w,W=v?w:h,q=Math.min(364,L/2/W*112);
  ctx.save();ctx.globalAlpha*=.9;if(!v){ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);x=y=0;}rdDraw(im,0,0,112,q,x,y,W,L/2+.3);rdDraw(im,0,728-q,112,q,x,y+L/2,W,L/2);ctx.restore();}
@@ -21165,9 +21172,7 @@ function render(){
        if(n.hostileKind==="chief")px(ctx,n.x-tw/2-7,n.y-112,tw+14,3,"#ffd60a");
        ctx.fillStyle=n.hostileKind==="chief"?"#ffd60a":n.clerk?"#ffd60a":"#e3e6f2";
        ctx.fillText(role,n.x,n.y-98);
-       if(n.clerk&&interiorAlertT<=0){px(ctx,n.x-9,n.y-136,18,22,"rgba(255,255,255,.95)");
-         ctx.fillStyle="#e89a2c";ctx.font="bold 16px Galmuri11,sans-serif";
-         ctx.fillText("!",n.x,n.y-119);}});}}));
+       if(n.clerk&&interiorAlertT<=0)excMark(n.x,n.y-114);});}}));
  }else if(inStation){
    crewInDraw(drawables);stationNPCs.filter(n=>!n.dead).forEach(n=>drawables.push({y:n.y,f:()=>{
      if(isThrall(n))drawThrallMark(n,true);
@@ -31753,7 +31758,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-280";
+const BUILD="20261231-281";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
