@@ -746,7 +746,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('.panelX:active{transform','#codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}\n.panelX:active{transform')
     R('pl.push("📰 의심 "+','pl.push("📰 기자 의심 "+')
     R('const CHANGELOG=[\n','''const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. <b>국선 변호사</b>는 무료다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -868,4 +868,67 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R("🚨 비상벨</b>","🚨 사이렌</b>")
     R('허리춤 열쇠가 보여. 앞에서는 절대 안 돼."','허리춤 열쇠가 보여. 뒤에서 기절시켜도 되고. 앞에서는 절대 안 돼."')
     R('순찰 교도관 뒤에서 열쇠 훔치기,','순찰 교도관 뒤에서 열쇠를 훔치거나 <b>기절</b>시켜 빼앗기,')
+    # ===== 현금 수송차, 교도소 사이렌 소리 =====
+    R(' wreck:{name:"레카차"',' cash1:{name:"소형 현금 수송차",r:[0,0,101,190],img:"car-cash1-v1.webp"},\n cash2:{name:"중형 현금 수송차",r:[0,0,114,255],img:"car-cash2-v1.webp"},\n cash3:{name:"장갑 현금 수송차",r:[0,0,115,258],img:"car-cash3-v1.webp"},\n cash4:{name:"대형 현금 수송차",r:[0,0,126,301],img:"car-cash4-v1.webp"},'+'\n wreck:{name:"레카차"')
+    R('function tickGangCars(dt){',open('cash.js').read()+'function tickGangCars(dt){')
+    R('tickGangCars(dt);tickBank(dt);','tickGangCars(dt);cashTick(dt);tickBank(dt);')
+    R('function carMaxHp(c){','function carMaxHp(c){if(c.cash)return cashHp(c.cash);')
+    R('return 0;if(c.dead||c.burning)return 5;','return 0;if(c.dead&&c.cash)return 4;if(c.dead||c.burning)return 5;')
+    R('  if(!c.traffic||c.dead||!c.lane||c.gang)continue;','  if(!c.traffic||c.dead||!c.lane||c.gang||c.cash)continue;')
+    R('if(c.traffic&&!c.dead&&!c.gang&&dist(c,player)>900)','if(c.traffic&&!c.dead&&!c.gang&&!c.cash&&dist(c,player)>900)')
+    R(' if(c===player.inCar&&opts.byPlayer)return false;',' if(c.cash){if(!opts.byPlayer)dmg*=.1;else{if(opts.col)dmg*=(590+50*player.level)/640;cashHurt(c,dmg);}}\n if(c===player.inCar&&opts.byPlayer)return false;')
+    R(' if(c.dead||c.burning||toughCar(c))return; /* 내 부가티는',' if(c.cash&&!c.dead){cashBurst(c);return;}\n if(c.dead||c.burning||toughCar(c))return; /* 내 부가티는')
+    R('for(const c of cars){if(c.dead||c.burning||c.kind==="amb"||','for(const c of cars){if(c.dead||c.burning||c.cash||c.kind==="amb"||')
+    R('function enterCar(c){\n','function enterCar(c){\n if(c.cash)return;\n')
+    R('function updateGuard(e,d,t,dt,finish){\n','function updateGuard(e,d,t,dt,finish){\n if(e._cg){cashGuard(e,t,dt,finish);return;}\n')
+    R('function guardHit(e,src,by){\n','function guardHit(e,src,by){\n if(e._cg){if(!isThrall(e)&&e.hp>0){if(by||src===player||isThrall(src))e._foe=player;else if(!e._foe&&src&&!src.dead&&enemies.includes(src))e._foe=src;}return;}\n')
+    R('function guardDown(e,mine){','function guardDown(e,mine){if(e._cg)return;')
+    R('const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&','const guardsNear=m=>enemies.some(e=>e.sub==="guard"&&!e._cg&&')
+    R('f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);}});});','f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);if(c.cash){drawCashCrew(c);drawCashBar(c);}}});});\n if(!inInterior&&!inStation)cashBags.forEach(b=>{if(inView(b.x,b.y,40))drawables.push({y:b.y,f:()=>drawCashBag(b)});});')
+    R('if(q.owned&&!q.dead&&q!==player.inCar)mapDot(c,X(q.x),Y(q.y),5,"#2f9e55");});','if(q.owned&&!q.dead&&q!==player.inCar)mapDot(c,X(q.x),Y(q.y),5,"#2f9e55");});mapCash(c,X,Y,5,true);')
+    R(' /* 내 것 */\n',' mapCash(c,X,Y,4.4*u);\n /* 내 것 */\n')
+    R('function startNewGame(){','function startNewGame(){cashBags=[];cashT=rand(100,200);')
+    R(' if(player.jailed&&(player.prison?prisonAlarm>0:jbT>0&&jhOn()))return[.5,0,false]; /* 감옥 안 사이렌 */\n','')
+    R('function sirenTick(quiet){\n',open('jsir.js').read()+'function sirenTick(quiet){jSirTick(quiet);\n')
+    # ===== 재판: 혐의·증거·변호사, 큰 법정 =====
+    R('function releaseFromJail(){',open('court.js').read()+'function releaseFromJail(){')
+    R('  qs:shuffleArr(TRIAL_QS.map((q,i)=>i)).slice(0,3).map(i=>({i,o:shuffleArr([0,1,2])})),openT:1.6};','  max:0,cut:0,openT:1.6};trial.qs=trialMake(trial.charges);')
+    R(' pro:{icon:"👔",name:"변호사 선임"',' gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 나라에서 붙여 준다 · 증거를 가끔 막아 준다"},\n pro:{icon:"👔",name:"변호사 선임"')
+    R('ds:"나쁜 답을 하나 알려준다 · 판결에 조금 유리"','ds:"증거를 자주 막아 준다 · 판결에 조금 유리"')
+    R('ds:"가장 좋은 답을 알려준다 · 판결에 많이 유리"','ds:"증거를 거의 다 막고 좋은 답도 알려준다"')
+    R('t.lawyer=t.lawyer||"none";t.step=3;finishTrial();','t.lawyer=t.lawyer||"none";t.step=t.qs.length;finishTrial();')
+    R('t.lawyer="none";t.step=3;t.plea=true;','t.lawyer="none";t.step=t.qs.length;t.plea=true;')
+    R('data-nk="5" id="trRig"><b>5</b>','data-nk="8" id="trRig"><b>8</b>')
+    a=s.index(' if(t.step>=3){finishTrial();return;}');b=s.index('function finishTrial(){',a);s=s[:a]+' if(t.step>=t.qs.length){finishTrial();return;}\n trialAsk(t);}\n'+s[b:]
+    R('v=t.score+LAWYERS[t.lawyer].bonus','v=trialSc(t)+LAWYERS[t.lawyer].bonus')
+    R('Math.round(t.base*(1-clamp(v,0,3)*0.12))','Math.round(t.base*(1-clamp(v,0,3)*0.12-(t.cut||0)))')
+    R('const cut=clamp(v,0,3)*0.12;','const cut=clamp(v,0,3)*0.12+(t.cut||0);')
+    R('Array.isArray(t.qs)||t.qs.length!==3||!Array.isArray(t.charges))return;','Array.isArray(t.charges))return;')if 0 else R('!Array.isArray(t.qs)||t.qs.length!==3||!Array.isArray(t.charges))return;','!Array.isArray(t.charges))return;')
+    R(' if(!t.qs.every(q=>q&&TRIAL_QS[q.i]&&Array.isArray(q.o)&&[0,1,2].every(x=>q.o.includes(x))))return;\n','')
+    R('step:clamp(t.step|0,0,3),score:clamp(t.score|0,0,6),last:"",qs:t.qs,openT:1};}','step:0,score:0,max:0,cut:0,last:"",openT:1};\n if(!trial.charges.length)trial.charges=[["소란",1]];\n if(Array.isArray(t.qs)&&t.qs.length>2&&t.qs.length<16&&t.qs.every(q=>trialQOk(trial,q))){trial.qs=t.qs;trial.step=clamp(t.step|0,0,t.qs.length);trial.max=clamp(t.max|0,0,32);trial.score=clamp(t.score|0,0,trial.max);trial.cut=clamp(+t.cut||0,0,.3);}\n else trial.qs=trialMake(trial.charges);}')
+    R('function trialPanel(html){','function trialPanel(html,n){')
+    R('aria-label="닫기">✕</button><h2>⚖️ 재판</h2>\'+html);\n $("uiPanel").classList.add("trialField");','aria-label="닫기">✕</button>\'+(n?\'<i class="ctNo">⚖️ \'+n+"</i>":"")+html);\n $("uiPanel").classList.add("trialField");$("uiCard").scrollTop=0;')
+    R("trialPanel('<div class=\"sk\">🕴 검사: “피고인을 ","t.who=\"검사\";trialPanel('<div class=\"sk\">🕴 검사: “피고인을 ")
+    R(" trialPanel('<div class=\"taskBox\"><b>🧑‍⚖️ 판결: '+title"," t.who=\"판사\";trialPanel('<div class=\"taskBox\"><b>🧑‍⚖️ 판결: '+title")
+    R(" const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n"," const c=id===\"lawyer\"&&t.lawyer===\"gov\"?govLaw():citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;\n")
+    R(' const on=courtOpen();if(on!==courtZ){',' const on=courtOpen();if(!on&&citizens.some(c=>c._law0))citizens=citizens.filter(c=>!c._law0);\n if(on!==courtZ){')
+    # 화면: 크게 보이고 말하는 사람을 따라간다
+    a=s.index(' if(window.courtZ)PIX=');b=s.index('\n',a);s=s[:a]+' if(window.courtZ)PIX=Math.max(1.5,Math.round((VW<640?1.35:VH<520?1.3:clamp(Math.min(VW/640,VH*.72/290),1.3,2.2))*DPR*BLOCK*2)/2); /* 법정은 크게, 말하는 사람을 따라간다 */'+s[b:]
+    a=s.index('   if(!_cc||timeNow-_ccT>.2){_ccT=timeNow;const q=$("uiCard")');b=s.index('   return _cc;}',a)
+    s=s[:a]+'''   if(!_cc||timeNow-_ccT>.2){_ccT=timeNow;const q=$("uiCard").getBoundingClientRect(),w=$("wrap").getBoundingClientRect(),top=Math.max(80,(q.top-w.top)*VH/w.height)/ZOOM,W0=trial&&CT_WHO[trial.who]||CT_WHO["판사"],M=8;
+     _cc={x:hw*2>=COURT.w+M*2?cX(750):clamp(cX(W0[0]),COURT.x-M+hw,COURT.x+COURT.w+M-hw),y:(top>=COURT.h+M*2?cY(490)-top/2:clamp(cY(W0[1])-top*.52,COURT.y-M,COURT.y+COURT.h+M-top))+hh};}
+'''+s[b:]
+    R('#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-start}','#uiPanel.trialField{pointer-events:none;background:none;align-items:flex-end;padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}')
+    R('#uiPanel.trialField #uiCard{pointer-events:auto;width:min(560px,94vw);max-height:48dvh;margin-left:auto}','''#uiPanel.trialField #uiCard{pointer-events:auto;width:min(900px,100%);max-height:46dvh;margin:0 auto;padding:9px 12px;background:rgba(18,14,12,.86);box-sizing:border-box}
+#uiPanel.trialField .panelX{float:right;margin:-3px -4px 0 8px;width:30px;height:30px;min-width:0;min-height:0;font-size:14px;padding:0}.ctNo{float:right;font-style:normal;font-size:12px;opacity:.75;margin:4px 0 0 8px}
+.ctLine{font-size:15px;line-height:1.45;margin:0 0 7px}.ctLine>small{display:block;opacity:.75;font-size:12px}.ctEvi{display:inline-block;margin:0 7px 2px 0;padding:1px 8px;background:#f3e3b5;color:#3a2812;border:2px solid #b98a3d;font-weight:bold;font-size:13px}
+#uiPanel.trialField .ctAns{display:grid;gap:5px;clear:both}#uiPanel.trialField .dBtn{margin:0 0 5px;padding:8px 10px;font-size:14px;min-height:0}#uiPanel.trialField .ctAns .dBtn{margin:0}#uiPanel.trialField .sk{margin:0 0 7px;font-size:13.5px}
+@media(min-width:641px){#uiPanel.trialField .ctAns{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-height:520px){#uiPanel.trialField #uiCard{padding:7px 10px;max-height:56dvh}#uiPanel.trialField .dBtn{padding:6px 8px;font-size:12.5px;line-height:1.3}#uiPanel.trialField .dBtn small{font-size:11px}.ctLine{font-size:14px;margin-bottom:5px}#uiPanel.trialField .sk{font-size:12.5px;line-height:1.35;margin-bottom:5px}}
+#wrap.incourt:has(#uiPanel.trialField) :is(#touch,#stickZone,#objective,#objectiveMini,#skillBar,#prompt,#hud,#minimap,#btnHome,#btnMenu,#topBtns,#saveTag,#sentence,#btnGm){visibility:hidden!important}''')
+    R('@media(orientation:landscape) and (max-width:1100px){#uiPanel.trialField #uiCard{width:min(430px,50vw)}}\n','')
+    R('@media(min-width:1101px){#uiPanel.trialField #uiCard{width:min(520px,42vw)}}\n','')
+    R('변호사를 선임할지 고르고 질문 3개에 답하면','변호사를 고르고(국선 변호사는 무료) 검사가 묻는 혐의와 증거에 답하면')
+    R("누구와 함께 재판을 받을까?</div>'+rigBtn()+","누구와 함께 재판을 받을까?</div><div class=\"ctAns\">'+rigBtn()+")
+    R("    courtBtns(t));bindCourtBtns();\n   $(\"trPlea\")","    courtBtns(t)+'</div>');bindCourtBtns();\n   $(\"trPlea\")")
     return s
