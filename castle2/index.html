@@ -18381,7 +18381,7 @@ function setFlame(e,k,gen){
  if(!e||!canBurn(e))return false;const f=e.flame;
  if(f&&f.k==="lucifer"&&f.t>0&&k!=="lucifer")return false; /* 검은 불 위에는 다른 불이 붙지 않는다 */
  const fresh=!f||f.t<=0||f.k!==k;
- e.flame={k,t:k==="lucifer"?LUC_FIRE:SAT_FIRE,gen:fresh?gen||0:Math.min(f.gen,gen||0),mh:Math.max(e.maxhp||0,e.hp,1),tk:fresh?0:f.tk,sp:.7};
+ e.flame={k,b:fresh?timeNow:f.b,s:fresh?Math.floor(rand(0,99)):f.s,t:k==="lucifer"?LUC_FIRE:SAT_FIRE,gen:fresh?gen||0:Math.min(f.gen,gen||0),mh:Math.max(e.maxhp||0,e.hp,1),tk:fresh?0:f.tk,sp:.7};
  if(e.panic!==undefined&&fresh)e.panic=Math.max(e.panic||0,5);return fresh;}
 function groundFlame(x,y,k,gen){
  if(inInterior||inStation)return;if(groundFire.length>=FIRE_CAP)groundFire.shift();
@@ -18410,17 +18410,38 @@ function tickFlames(dt){
    let b=null,bd=115;L.forEach(([l])=>l.forEach(o=>{if(o===e||o.flame||!canBurn(o))return;const q=dist(o,e);if(q<bd){bd=q;b=o;}}));
    if(b&&burn.length<30&&setFlame(b,"satan",f.gen+1)){burst(b.x,b.y-20,"#ff8a1f",10,150);
     if(kd!=="in"&&f.gen<2)groundFlame((e.x+b.x)/2,(e.y+b.y)/2,"satan",f.gen+2);}}
-  if((inInterior||inStation)&&Math.random()<dt*14)particles.push({x:e.x+rand(-12,12),y:e.y-rand(0,30),vx:rand(-10,10),vy:rand(-70,-34),t:0,life:rand(.3,.6),col:pick(FIRE_PAL[f.k].slice(1,4)),size:rand(4,7)});}}
+  if((inInterior||inStation)&&!(f.k==="lucifer"&&lfOk())&&Math.random()<dt*14)particles.push({x:e.x+rand(-12,12),y:e.y-rand(0,30),vx:rand(-10,10),vy:rand(-70,-34),t:0,life:rand(.3,.6),col:pick(FIRE_PAL[f.k].slice(1,4)),size:rand(4,7)});}}
 let _gfT=0;const _newFire=[];
 function drawFlame(x,y,k,s,z,w,al){const bed=fireBed(k),u=BLOCK*.8*w,f=Math.floor(timeNow*13+s*3)%8,a0=ctx.globalAlpha,sm=ctx.imageSmoothingEnabled;
  ctx.imageSmoothingEnabled=false;ctx.globalAlpha=a0*al;ctx.drawImage(bed,f*FBW,z*FBH,FBW,FBH,snapB(x)-FBW*u/2,snapB(y)-(FBH-3)*u,FBW*u,FBH*u);ctx.globalAlpha=a0;ctx.imageSmoothingEnabled=sm;}
 function drawGroundFire(){
  if(inInterior||inStation||!groundFire.length)return;
- groundFire.slice().sort((a,b)=>a.y-b.y).forEach(g=>{if(!inView(g.x,g.y,80))return;const l=g.life-g.t,z=g.t<.25?3:l<1.6?Math.min(5,Math.floor((1.6-l)/1.6*6)):g.s%2;
+ groundFire.slice().sort((a,b)=>a.y-b.y).forEach(g=>{if(!inView(g.x,g.y,80))return;const l=g.life-g.t;if(g.k==="lucifer"&&lfOk()){lfDraw(g.x,g.y,g.t,l,g.s,0,.9,.8);return;}const z=g.t<.25?3:l<1.6?Math.min(5,Math.floor((1.6-l)/1.6*6)):g.s%2;
   ctx.globalAlpha=.2*Math.min(1,l);pxEllipse(ctx,g.x,g.y+1,24,8,FIRE_PAL[g.k][3],3);ctx.globalAlpha=1;drawFlame(g.x,g.y,g.k,g.s,z,1,Math.min(1,l+.25));});}
+const LF=new Image();LF.src="../castle/assets/fire-lucifer-v1.webp";const LF_N=48;let lfC=null,lfN=0;
+const lfOk=()=>LF.complete&&LF.naturalWidth>0,lfMix=u=>[Math.min(1,2-2*u),Math.min(1,2*u)];
+function lfBake(){ /* 큰 불 세 장을 서로 겹쳐 가며 줄마다 옆으로 흔든다. 한 번에 두 장씩 구워 버벅이지 않는다 */
+ if(!lfC){lfC=document.createElement("canvas");lfC.width=187*8;lfC.height=255*6;}
+ const g=lfC.getContext("2d"),S=[2,3,4,3];
+ for(let q=0;q<2&&lfN<LF_N;q++,lfN++){const p=lfN/LF_N,m=p*4,i=m|0,u=m-i,X=lfN%8*187,Y=(lfN>>3)*255,T=Math.PI*2;
+  g.save();g.beginPath();g.rect(X,Y,187,255);g.clip();lfMix(u*u*(3-2*u)).forEach((al,j)=>{if(al<=0)return;g.globalAlpha=al;const f=S[(i+j)%4];
+   for(let y=0;y<255;y++){const h=clamp((222-y)/222,0,1),d=(Math.sin(T*(2*p+y*.011))*7+Math.sin(T*(3*p+y*.024)+1)*3)*Math.pow(h,1.25);g.drawImage(LF,f*187,y,187,1,X+d,Y+y,187,1);}});g.restore();}
+ if(lfN<LF_N)setTimeout(lfBake,30);}
+LF.onload=()=>setTimeout(lfBake,600);
+/* 칸: 0·1 붙는 중, 5·6·7 꺼지는 중, 9 활활, -1 없음 */
+function lfStage(t,l){let S,p;if(l<1.3){S=[9,5,6,7,-1];p=(1.3-l)/1.3*4;}else if(t<.45){S=[0,1,9];p=t/.45*2;}else return[[9,1]];
+ const i=Math.min(S.length-2,p|0),m=lfMix(clamp(p-i,0,1));return[[S[i],m[0]],[S[i+1],m[1]]].filter(q=>q[0]>=0&&q[1]>.01);}
+/* part 0 전부, 1 몸 뒤(위쪽), 2 발 앞(아래쪽). s마다 박자·크기가 다르다 */
+function lfDraw(x,y,t,l,s,part,al,z){const k=.4*(z||1),W=187,c=186,y0=part===2?c:0,h=part===1?c+2:255-y0,a0=ctx.globalAlpha,sm=ctx.imageSmoothingEnabled,
+  n=Math.floor((timeNow*(21+s%5)+s*7)%LF_N),v=1+Math.sin(timeNow*5.3+s)*.035+Math.sin(timeNow*8.9+s*2.3)*.025;
+ ctx.imageSmoothingEnabled=true;ctx.save();ctx.translate(x,y);ctx.scale(s&1?-k:k,k);if(part!==2){ctx.translate(0,c-207);ctx.scale(1,v);ctx.translate(0,207-c);}
+ for(const [f,a] of lfStage(t,l)){ctx.globalAlpha=a0*al*a;if(f===9&&lfN>=LF_N)ctx.drawImage(lfC,n%8*W,(n>>3)*255+y0,W,h,-W/2,y0-207,W,h);else ctx.drawImage(LF,(f===9?3:f)*W,y0,W,h,-W/2,y0-207,W,h);}
+ ctx.restore();ctx.globalAlpha=a0;ctx.imageSmoothingEnabled=sm;}
+function lfBodies(D){if(!lfOk())return;flameLists().forEach(([l])=>l.forEach(e=>{const q=e.flame;if(!q||q.k!=="lucifer"||e.dead||q.t<=0||!inView(e.x,e.y,90))return;
+ const s=q.s,t=timeNow-(q.b||0),y=e.y+1;D.push({y:e.y-.4,f:()=>lfDraw(e.x,y,t,q.t,s,1,.95)});D.push({y:e.y+.4,f:()=>lfDraw(e.x,y,t,q.t,s,2,.95)});}));}
 function drawBodyFire(){ /* 몸에 붙은 불은 발치에만 얹어 얼굴을 가리지 않는다 */
  if(inInterior||inStation)return;
- [enemies,citizens,police].forEach(l=>l.forEach(e=>{const f=e.flame;if(!f||e.dead||f.t<=0||!inView(e.x,e.y,80))return;
+ [enemies,citizens,police].forEach(l=>l.forEach(e=>{const f=e.flame;if(!f||e.dead||f.t<=0||!inView(e.x,e.y,80)||f.k==="lucifer"&&lfOk())return;
   drawFlame(e.x,e.y+4,f.k,Math.round((e.x*7)%50),f.t<1.2?4:2,1,.9);}));}
 /* 내 게임: 레미엘과 루시퍼(계약한 악마) 가운데 한 명을 골라 데리고 다닌다. 레미엘을 데려가도 악마와의 계약은 그대로다 */
 const angelOn=()=>followers.length>0&&followers[0].d===REMIEL.d;
@@ -21675,7 +21696,7 @@ function render(){
    if(player.arrest>0){ctx.fillStyle="rgba(0,0,0,.7)";ctx.fillRect(player.x-26,player.y-94,52,9);
      ctx.fillStyle="#38bdf8";ctx.fillRect(player.x-25,player.y-93,50*player.arrest,7);}
  }});
- drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+ lfBodies(drawables);drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
  if(!inInterior&&!inStation){drawStallRuin();drawKnownNames();drawStoryMarks();}
  render._snapIdx=0; /* 스냅 풀 다음 프레임 재사용 */
  /* 가구 뒤에 가려진 플레이어·악마: 반투명 실루엣 + 발밑 고리로 위치 표시.
@@ -31885,7 +31906,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p280";
+const BUILD="20261231-p281";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
