@@ -18,7 +18,7 @@ const f=await hitB();await w(500);say('동맹 전 맞음',[f,await B.evaluate(()
 
 await A.evaluate(()=>{closePanel();player.money=1e10;turfSet(2,'my');turfSet(4,'my')});await w(2500);await adm('zones/z2/t',Date.now()-700000);await adm('zones/z4/t',Date.now()-700000);await w(600);
 say('보호 전',await B.evaluate(()=>[hgOf().o[2],ON.zBtn(2).replace(/<[^>]+>/g,'')]));
-await A.evaluate(()=>{openTurf();document.querySelector('#shB').click()});await A.evaluate(()=>{document.querySelector('#shB').click()});await w(2500);
+await A.evaluate(()=>{shDesk();document.querySelector('#shBuy').click();openTurf();document.querySelector('#shB').click()});await w(2500);
 say('보호 중',[await adm('shield/'+ua)>Date.now()+28e6,await B.evaluate(()=>[ON.zBtn(2).replace(/<[^>]+>/g,''),(ON.raidGo(2),!!ON.raid)])]);
 await B.evaluate(()=>{closePanel();openTurf();const e=[...document.querySelectorAll('.dcell')][2];e.scrollIntoView({block:'center'})});await w(300);await B.screenshot({path:'shots/on-sh.png'});
 // B 구역을 A가 공격하면 보호가 풀림
