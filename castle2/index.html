@@ -10266,7 +10266,7 @@ function courtFlee(){
  if(!courtOpen()||!player.jailed||player.dead||player.pose||player.y<cY(948))return;
  closePanel();clearCourtField();trial=null;[player.x,player.y]=POLICE_FRONT;player.vx=player.vy=0;cam.x=player.x;cam.y=player.y;followers.forEach((fo,i)=>{fo.x=player.x-40-i*36;fo.y=player.y+30;fo.trail=null;});player.jailed=false;sentenceT=0;extraSentence+=60;
  reportCrime(12,"탈옥",{auto:true});while(wanted<4)raiseStar("탈옥");
- toast("🏃 <b>법정 문을 박차고 달아났다!</b> 경찰이 쫓아온다<br>다음에 잡히면 구형 +25초",5200);
+ toast("🏃 <b>법정 문을 박차고 달아났다!</b> 경찰이 쫓아온다<br>다음에 잡히면 구형 +1분",5200);
  news("속보: 서울중앙지법 법정에서 피고인이 재판 도중 달아났습니다.");saveGame(true);}
 function seatCourtNpc(t,id){
  const c=id==="lawyer"&&t.lawyer==="gov"?govLaw():citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
@@ -10307,7 +10307,7 @@ function openCourtBind(){
    player.mp-=rlMp(SKILL_META.soulbind.mp);skill5Cool=skill5CoolMax=SKILL_META.soulbind.cd*rlCut("cd");
    bindThrall(c);
    if(id==="prosecutor"){t.pros=true;t.base=Math.max(5,Math.round(t.base/2));sentenceT=sentenceTotal=t.base;
-     t.last="👑 검사가 멍한 눈으로 말했다. “구형을… 절반으로… 낮추겠습니다….” 징역 "+t.base+"초로 줄었다";}
+     t.last="👑 검사가 멍한 눈으로 말했다. “구형을… 절반으로… 낮추겠습니다….” 징역 "+koT(t.base)+"로 줄었다";}
    else if(id==="lawyer"){t.lawyer="mine";t.last="👑 변호사의 눈이 금빛으로 빛났다. “주인님을 위해 전력을 다하겠습니다”";}
    else t.last="👑 판사의 망치가 멈췄다. “…명령만 내려주십시오, 주인님”";
    saveGame(false);openTrial();});}
@@ -10424,7 +10424,7 @@ function arrestPlayer(indoor){
  if(st<4&&!(extraSentence>0)&&!Object.keys(crimeLog).some(isBigCrime)){settleAtStation(indoor,pts);return;}
  player.arrest=0;player.jailed=true;player.jailT=0;
  /* 구형: 범죄 심각도에 비례 (경범죄 짧게, 경찰 살해·건물 파괴 길게) + 탈옥·집행유예 추가분 */
- sentenceTotal=sentenceT=Math.round(Math.min(480,Math.round(clamp(60+pts*4,90,300))+extraSentence)*rlCut("jail"));
+ sentenceTotal=sentenceT=Math.round(Math.min(JAIL_MAX,(JAIL_STAR[st]||Math.round(clamp(60+pts*4,60,150)))+extraSentence)*rlCut("jail"));
  const pros=!!thrallIn("prosecutor");if(pros)sentenceTotal=sentenceT=Math.max(5,Math.round(sentenceT/2)); /* 검사 수하는 구형을 절반만 한다 */
  const seized=Math.min(player.money,200000,Math.max(500,Math.floor(player.money*0.08)));
  player.money-=seized;
@@ -10447,8 +10447,8 @@ function openTrial(){
  const t=trial;if(!t||!player.jailed)return;t.openT=0;
  if(!t.lawyer){
    t.who="검사";trialPanel('<div class="sk">🕴 검사: “피고인을 <b>'+t.charges.map(c=>escHtml(c[0])+(c[1]>1?" "+c[1]+"건":"")).join(", ")+
-    '</b> 혐의로 기소합니다. 징역 <b>'+t.base+'초</b>를 구형합니다.”<br>수배 '+t.stars+'단계 사건 · 💰 '+player.money.toLocaleString()+'원<br>'+(t.last?"<b>"+escHtml(t.last)+"</b><br>":"")+'누구와 함께 재판을 받을까?</div><div class="ctAns">'+rigBtn()+
-    '<button class="dBtn" data-nk="7" id="trPlea"><b>7</b> 🔒 재판 필요 없다, 그냥 감옥 가겠다 <small>죄를 인정해 10% 줄어든 '+Math.round(t.base*.9)+'초</small></button>'+
+    '</b> 혐의로 기소합니다. 징역 <b>'+koT(t.base)+'</b>'+(t.base%60?'를':'을')+' 구형합니다.”<br>수배 '+t.stars+'단계 사건 · 💰 '+player.money.toLocaleString()+'원<br>'+(t.last?"<b>"+escHtml(t.last)+"</b><br>":"")+'누구와 함께 재판을 받을까?</div><div class="ctAns">'+rigBtn()+
+    '<button class="dBtn" data-nk="7" id="trPlea"><b>7</b> 🔒 재판 필요 없다, 그냥 감옥 가겠다 <small>죄를 인정해 10% 줄어든 '+koT(Math.round(t.base*.9))+'</small></button>'+
     Object.keys(LAWYERS).map((k,i)=>{const l=LAWYERS[k],fee=Math.round(l.fee(t.stars)*rlCut("law")),no=player.money<fee;
      if(k==="mine"&&!thrallIn("lawyer"))return"";
      return'<button class="dBtn'+(i?" gold":"")+'" data-nk="'+(i+1)+'" data-lw="'+k+'" '+(no?"disabled":"")+'><b>'+(i+1)+'</b> '+l.icon+" "+l.name+
@@ -10469,14 +10469,14 @@ function finishTrial(){
    const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12-(t.cut||0))));
    trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: 💸 벌금형</b><br>벌금 '+fine.toLocaleString()+'원을 내면 바로 풀려난다. 내지 않으면 감옥에서 형을 산다.</div>'+
     '<button class="dBtn gold" data-nk="1" id="tfPay"><b>1</b> 💸 벌금 '+fine.toLocaleString()+'원 내기 <small>바로 풀려난다</small></button>'+
-    '<button class="dBtn" data-nk="2" id="tfJail"><b>2</b> 🔒 돈 아깝다, 그냥 감옥 가겠다 <small>징역 '+jt+'초</small></button>');
+    '<button class="dBtn" data-nk="2" id="tfJail"><b>2</b> 🔒 돈 아깝다, 그냥 감옥 가겠다 <small>징역 '+koT(jt)+'</small></button>');
    const say=k=>()=>{if(trial!==t)return;t.fineSay=k;finishTrial();};
    $("tfPay").onclick=say("pay");$("tfJail").onclick=say("jail");return;}
  let title,body;
  if(t.rigged){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
    body="판사가 멍한 눈으로 망치를 두드렸다. “피고인은… 무죄… 주인님….” 방청석이 술렁였지만 아무도 이유를 몰랐다. 압수된 "+t.seized.toLocaleString()+"원도 돌려받았다.";}
  else if(t.plea){sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*.9));extraSentence=0;trial=null;enterPrison();
-   title="⛓ 징역 "+sentenceT+"초";body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다.";}
+   title="⛓ 징역 "+koT(sentenceT);body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다.";}
  else if(v>=6){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
    body="혐의를 인정할 증거가 부족하다. 압수됐던 "+t.seized.toLocaleString()+"원을 돌려받고 풀려났다.";}
  else if(v>=5){title="📄 집행유예";extraSentence=40;releaseFromJail();
@@ -10484,8 +10484,8 @@ function finishTrial(){
  else if(v>=3&&t.stars<5&&player.money>=fine&&t.fineSay!=="jail"){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
    body="벌금 "+fine.toLocaleString()+"원을 내고 풀려났다.";}
  else{const cut=clamp(v,0,3)*0.12+(t.cut||0);sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;enterPrison();
-   title="⛓ 징역 "+sentenceT+"초";
-   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+t.base+"초에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
+   title="⛓ 징역 "+koT(sentenceT);
+   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+koT(t.base)+"에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 얌전히 형기를 채우거나, 탈옥할 방법을 찾아야 한다.";}
  t.who="판사";trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
  $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
@@ -10494,7 +10494,7 @@ function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간
  crimeLog={};trial=null;
  if(d.crimeLog&&typeof d.crimeLog==="object")Object.entries(d.crimeLog).slice(0,40).forEach(([k,v])=>{if(v>0)crimeLog[k]=v|0;});
  const t=d.trial;if(!t||!player.jailed||!Array.isArray(t.charges))return;
- trial={stars:clamp(t.stars|0,0,7),base:clamp(+t.base||6,5,480),seized:clamp(+t.seized||0,0,300000000),
+ trial={stars:clamp(t.stars|0,0,7),base:clamp(+t.base||6,5,JAIL_MAX),seized:clamp(+t.seized||0,0,300000000),
   charges:t.charges.filter(c=>Array.isArray(c)).slice(0,4).map(c=>[String(c[0]),c[1]|0]),
   pros:!!t.pros,topLaw:!!t.topLaw,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:0,score:0,max:0,cut:0,last:"",openT:1};
  if(!trial.charges.length)trial.charges=[["소란",1]];
@@ -10596,7 +10596,7 @@ function jailBreakTick(dt){
  if(wanted>0){wanted=0;crimePoints=0;crimeLog={};standDownAll();jailMore(10);}
  jbW-=dt;if(jbW<=0&&jbN<16){const a=police.filter(q=>q.prisonGuard&&!q.dead).length,k=Math.min(jbN?2:3,5-a,16-jbN);if(k>0){jbW=4.5;jbN+=k;for(let i=0;i<k;i++)police.push(guardUp(makePolice(jx(1690-i*50),jy(640+i%2*50)),"경찰"));}}
  if(!w.dead&&(jbT-=dt)<=0){clearPrisonGuards();fixJailWall();jailMore(15);toast("🔕 경찰이 철창을 고치고 돌아갔다. 형량이 <b>15초</b> 늘었다",3600);}}
-function jailMore(n){if(trial)trial.base=Math.min(480,trial.base+n);else addSentence(n);}
+function jailMore(n){if(trial)trial.base=Math.min(JAIL_MAX,trial.base+n);else addSentence(n);}
 function guardUp(g,role){g.prisonGuard=true;g.role=role;g.hp=g.maxhp=Math.round(Math.max(180+player.level*28,player.maxhp*1.1));g._hitT=1;g._path=null;g._pathT=rand(0,.4);return g;}
 /* ===== 순찰 · 사이렌 · 수색 (교도소 안) =====
    감방에 있을 시간에 밖에서 눈에 띄면 사이렌이 울린다. 교도관은 마지막으로 나를 본 곳부터 찾아다니고,
@@ -10661,7 +10661,8 @@ function prisonCalm(){ /* 문을 고치고 처음 상태로 */
  prisonGates().forEach(d=>{d.maxhp=4500+player.level*300;d.hp=d.maxhp;d.dead=false;d._bell=false;d.shake=0;});
  if(cd){cd.maxhp=900+player.level*110;cd.hp=cd.maxhp;cd.dead=false;cd.open=false;cd.shake=0;}
  clearPrisonGuards();prisonFolk.forEach(n=>{n._ko=0;n.hp=undefined;});prSus=0;prisonAlarm=0;_prWave=0;_prAdd=0;prisonFree=false;prisonPhaseT=PRISON_LOCK;}
-function addSentence(n){sentenceT=Math.min(600,sentenceT+n);sentenceTotal=Math.max(sentenceTotal,Math.ceil(sentenceT));updateHUD();}
+const JAIL_STAR={4:180,5:300,6:600,7:1200},JAIL_MAX=1500,koT=n=>{n=Math.ceil(n);const m=Math.floor(n/60),q=n%60;return m?m+"분"+(q?" "+q+"초":""):q+"초";};
+function addSentence(n){sentenceT=Math.min(JAIL_MAX,sentenceT+n);sentenceTotal=Math.max(sentenceTotal,Math.ceil(sentenceT));updateHUD();}
 function inCell(){return player.x>prX(412)&&player.x<prX(518)&&player.y<prY(246);}
 function toCell(){player.prisonSleep=false;clickGo=null;player.x=prX(466);player.y=prY(207);player.vx=player.vy=0;player.face=Math.PI/2;cam.x=player.x;cam.y=player.y;
  followers.forEach((fo,i)=>{fo.x=player.x-34-i*30;fo.y=player.y+8;fo.trail=null;});}
@@ -10773,7 +10774,7 @@ function prisonInteract(){
      if(prisonKit.dig>=100)toast("🕳 <b>땅굴이 뚫렸다!</b> 다시 E를 누르면 빠져나간다",4200);saveGame(false);});}
  if(near(897,625,90)||near(897,715,60)){const bail=3000000+Math.ceil(sentenceT)*50000,wait=Math.ceil(sentenceT-sentenceTotal*0.6);
    if(wait>0)return at(897,640,"⚖️ 보석 심사 — 형을 "+wait+"초 더 살아야 신청할 수 있다",()=>toast("👮 형량의 40%를 살아야 보석을 신청할 수 있다",3000));
-   return at(897,640,"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",()=>{
+   return at(897,640,"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+koT(sentenceT)+")",()=>{
      if(player.money<bail){toast("돈이 부족하다. 청소를 하면 형량이 줄어든다");return;}
      player.money-=bail;extraSentence=0;releaseFromJail();leavePrison();toast("💸 보석금을 내고 풀려났다",4000);updateHUD();saveGame(true);});}
  if(near(446,186,34))return at(431,170,"E 침대에서 자기 (시간이 2배 빨리 간다)",()=>{player.prisonSleep=true;player.vx=player.vy=0;clickGo=null;player.x=prX(431.5);player.y=prY(177);_prZ=0.4;});
@@ -17810,7 +17811,7 @@ function nearestAct0(){
    return{label:"E ⚖️ 재판 받기",x:player.x,y:player.y-20,fn:openTrial};
  if(player.jailed){const wall=jailWall();
    if(wall&&!wall.dead){const bail=1000000+Math.ceil(sentenceT)*50000;
-     return{label:"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+Math.ceil(sentenceT)+"초)",x:wall.x+55,y:wall.y,fn:()=>{
+     return{label:"E 보석금 "+bail.toLocaleString()+"원 내고 나가기 (남은 형량 "+koT(sentenceT)+")",x:wall.x+55,y:wall.y,fn:()=>{
      if(player.money>=bail){player.money-=bail;player.jailed=false;sentenceT=0;extraSentence=0;
        [player.x,player.y]=POLICE_FRONT;cam.x=player.x;cam.y=player.y;
        toast("💸 보석금을 내고 풀려났다");updateHUD();saveGame(true);}
@@ -21984,7 +21985,7 @@ function updateHUD(){
  $("expTxt").textContent=player.level>=LV_MAX?"최고":Math.floor(clamp(player.exp/(player.level*60)*100,0,100))+"%"+(story.rb>0?" ×1.5":"");$("expBar").setAttribute("aria-label","경험치 "+Math.floor(player.exp)+" / "+player.level*60);
  const sEl=$("sentence");
  if(player.jailed&&sentenceT>0){sEl.style.display="block";
-   const sN=Math.ceil(sentenceT)+"초",kit=player.prison?(prisonKit.spoon?" 🥄":"")+(prisonKit.key?" 🗝":"")+(prisonKit.dig>0?" 🕳"+Math.floor(prisonKit.dig)+"%":""):"";
+   const sN=koT(sentenceT),kit=player.prison?(prisonKit.spoon?" 🥄":"")+(prisonKit.key?" 🗝":"")+(prisonKit.dig>0?" 🕳"+Math.floor(prisonKit.dig)+"%":""):"";
    const sTxt=trial?"⚖️ <b>재판 중</b>":"⛓ <b>"+sN+"</b>"+(!player.prison?" 남음":prisonAlarm>0?" · <b style='color:#ff8a8a'>🚨 사이렌</b>":(prisonFree?" · 🔔 자유 ":" · 🔒 감방 ")+Math.ceil(prisonPhaseT)+"초")+kit;
    if(sEl._last!==sTxt){sEl._last=sTxt;sEl.innerHTML=sTxt;}}
  else sEl.style.display="none";
@@ -31650,7 +31651,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p264";
+const BUILD="20261231-p265";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
