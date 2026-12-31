@@ -378,6 +378,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #uiCard{position:relative;width:min(880px,98vw);max-height:90dvh;overflow-y:auto;background:linear-gradient(180deg,rgba(31,27,25,.97),rgba(14,12,11,.98));border:2px solid #d2ab68;box-shadow:0 0 0 2px #0a0908,0 14px 44px rgba(0,0,0,.62);padding:20px 20px 14px;text-align:left;border-radius:4px}
 /* 닫기는 우상단 X 하나만 — 하단 사기 버튼과 위치가 겹치지 않게 분리 */
 .panelX{position:sticky;top:0;float:right;margin:-8px -8px 4px 10px;z-index:40;width:52px;height:52px;background:rgba(90,30,40,.95);color:#fff;border:2px solid #d2ab68;border-radius:4px;font-size:22px;font-weight:bold;line-height:1}
+.ltHs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.ltHs>.dBtn{flex:0 0 auto;width:auto;margin:0;padding:6px 10px;text-align:center}.ltHs small{display:block;opacity:.8}
 #codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}
 .panelX:active{transform:translateY(2px)}
 #uiCard h2{padding-right:60px}
@@ -25818,7 +25819,7 @@ loanN:["돈을 빌려주면 사람을 잃는 법이네.","내 돈 빌리면 이�
 loan2:["오늘은 이미 줬네.","하루에 한 번이다.","오늘은 그만하게.","오늘 줬잖아.","아까 줬잖아.","또? 내일 와."],
 fightY:["피할 생각은 없네. {at}{로} 오게.","좋다. {at}{로} 와라. 도망가지 말고.","시장에게 싸움을 거는 건가. {at}에 있네.","내 시간 비싼데. {at}{로} 와.","좋아. {at}{로} 와. 거기서 끝내자.","진짜? {at}{로} 와! 기다릴게."],
 fightNow:["","","","후회하지 마.","덤벼 봐.","좋아, 지금!"],
-hit:["먼저 손을 대면 그다음은 나도 못 말리네.","먼저 치면 네 구역부터 없어진다.","시장을 치면 온 경찰이 자네를 찾을 걸세.","치료비에 이자까지 받을 거야.","때려 봐. 두 배로 갚아 준다.","때리면 나도 때릴 거야! 진짜로!"],
+hitF:["먼저 손을 대면 그다음은 나도 못 말리네.","먼저 치면 네 구역부터 없어진다.","시장을 치면 온 경찰이 자네를 찾을 걸세.","치료비에 이자까지 받을 거야.","때려 봐. 두 배로 갚아 준다.","때리면 나도 때릴 거야! 진짜로!"],
 fightN:["주먹은 마지막에 쓰는 걸세. 오늘은 아니네.","오늘은 기분이 아니다.","품위를 지키게.","싸워서 돈이 나와? 됐어.","지금은 바빠. 나중에.","오늘은 쉴래. 다음에 꼭."],
 meet:["{at}에 있네. 차나 한잔하세.","{at}{로} 와라. 혼자.","{at}{로} 오게. 잠깐은 볼 수 있네.","{at}. 늦으면 간다.","{at}에 있어. 와.","{at}{로} 와! 기다릴게."],
 hit:["우리는 그런 식으로 일하지 않네. 다른 데를 알아보게.","증거 있니. 없으면 조용히 해라.","시장에게 할 소리가 아니군.","내가 왜? 돈 안 되는 일은 안 해.","몰라. 네가 원한 산 데가 한둘이야?","아니야! 난 직접 가지, 사람 안 시켜."],
@@ -25870,7 +25871,7 @@ function phRead(i,text){
  const S=rvS(),raw=text.trim(),t=phNorm(raw),f=S.f[i],g=S.g[i],mad=g>=2.5&&f<4,fr=f>=4,P=phP[i]&&Date.now()<phP[i].x?phP[i]:null,say=(k,o,p)=>{phP[i]=p?{...p,x:Date.now()+9e5}:null;return phSay(i,k,o);},keep=(k,o)=>phSay(i,k,o),has=r=>r.test(t);
  const yes=/^(응|어(?![제디떻때머차린른서느두쩌쩐깨])|ㅇㅇ|ㅇㅋ|웅|그래|좋아|좋다|좋지|콜|ok|오케이|네|넵|예|살게|살래|산다|사겠|할게|팔게|판다|팔래|보낼게|보낸다|낼게|줄게|알겠|알았|받아)/.test(t)&&t.length<14,no=/^(아니|아냐|싫|안해|안사|안팔|안보|됐어|됐다|노|ㄴㄴ|필요없|그만|다음에|나중에)/.test(t);
  {const r=phRude(t);if(r)return phInsult(i,r,raw);}
- if(has(/^(내가|만약|혹시)?(먼저|너를?|널|당신을?|내가)*(때리|때려|덤비|패|건드리|쏘|치)(면|도)/))return say("hit");
+ if(has(/^(내가|만약|혹시)?(먼저|너를?|널|당신을?|내가)*(때리|때려|덤비|패|건드리|쏘|치)(면|도)/))return say("hitF");
  if(/^[ㄱ-ㅎㅏ-ㅣ]{3,}$/.test(t)&&!/^[ㅋㅎㅠㅜㅇㄴ]+$|^ㄱㅅ|^ㅂㅂ|^ㅈㅅ/.test(t)||/^[a-z]{5,}$/.test(t)&&!/hello|thank|sorry|please/.test(t)||/^(.)\1{4,}$/.test(t)&&!/^[ㅋㅎㅠㅜ]/.test(t))return phHuh(i,"gib");
  if(P){
   if(P.k==="go"&&yes){phP[i]=null;setTimeout(()=>phGo(i),400);return keep("yes");}
@@ -31170,7 +31171,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p243";
+const BUILD="20261231-p244";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -31430,13 +31431,14 @@ function raceQuit(){if(!race||race.done)return;
 const LOTTO_T=300,LOTTO_PRICE=5000,LOTTO_MAX=20;
 const LOTTO_WIN=[0,5000000000,1500000000,100000000,10000,5000];
 const LOTTO_P=[0,100/8145060,600/8145060,22800/8145060,.05,.2];
-const lottoNew=()=>({no:1,t:LOTTO_T,tk:[],last:null});
+const lottoNew=()=>({no:1,t:LOTTO_T,tk:[],last:null,hist:[]}),LOTTO_KEEP=10; /* hist=번호를 산 회차 결과. 새것부터 10개 */
 let lotto=lottoNew(),lottoPick=[],lottoShow=0;
 const lottoOk=a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(n=>Number.isInteger(n)&&n>=1&&n<=45);
 function lottoLoad(d){lotto=lottoNew();lottoPick=[];if(!d||typeof d!=="object")return;
  lotto.no=Math.max(1,d.no|0);lotto.t=clamp(+d.t||LOTTO_T,1,LOTTO_T);
  const tk=a=>(Array.isArray(a)?a:[]).filter(t=>t&&lottoOk(t.n)).slice(0,LOTTO_MAX).map(t=>({n:t.n,a:t.a?1:0,r:clamp(t.r|0,0,5)}));lotto.tk=tk(d.tk);
- const l=d.last;if(l&&lottoOk(l.w)&&l.b>=1&&l.b<=45)lotto.last={no:l.no|0,w:l.w,b:l.b|0,tk:tk(l.tk),sum:Math.max(0,+l.sum||0)};}
+ const rd=l=>l&&lottoOk(l.w)&&l.b>=1&&l.b<=45?{no:l.no|0,w:l.w,b:l.b|0,tk:tk(l.tk),sum:Math.max(0,+l.sum||0)}:null;lotto.last=rd(d.last);
+ lotto.hist=(Array.isArray(d.hist)?d.hist:lotto.last?[lotto.last]:[]).map(rd).filter(l=>l&&l.tk.length).slice(0,LOTTO_KEEP);}
 function lottoSome(n,no){const p=[];for(let i=1;i<=45;i++)if(!no||!no.includes(i))p.push(i);const o=[];while(o.length<n)o.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);return o;}
 const lottoSort=a=>[...a].sort((x,y)=>x-y);
 function lottoRank(n,w,b){const h=n.filter(v=>w.includes(v)).length;const x=n.includes(b);return h===4?1:h===3?x?2:3:h===2?x?4:5:0;}
@@ -31452,7 +31454,7 @@ const lottoLeft=()=>Math.floor(lotto.t/60)+":"+String(Math.floor(lotto.t%60)).pa
 function lottoDraw(){
  const tk=lotto.tk,{w,b}=lottoRoll(tk);let sum=0;const c=[0,0,0,0,0,0];
  tk.forEach(t=>{t.r=lottoRank(t.n,w,b);c[t.r]++;sum+=LOTTO_WIN[t.r];});
- const no=lotto.no;lotto={no:no+1,t:LOTTO_T,tk:[],last:{no,w,b,tk,sum}};
+ const no=lotto.no,rd={no,w,b,tk,sum};lotto={no:no+1,t:LOTTO_T,tk:[],last:rd,hist:tk.length?[rd,...lotto.hist].slice(0,LOTTO_KEEP):lotto.hist};if(tk.length)lottoSel=0;
  const open=!!document.getElementById("ltRoot")&&$("uiPanel").style.display==="flex";
  if(tk.length){const best=[1,2,3,4,5].find(r=>c[r]);player.money+=sum;
   if(!open)toast('<i class="ui" style="--i:26"></i> <b>로또 '+no+'회 추첨</b><br>'+w.map(n=>lottoBall(n)).join("")+' + '+lottoBall(b)+'<br>'+(best?[1,2,3,4,5].filter(r=>c[r]).map(r=>"<b>"+r+"등</b> "+c[r]+"장").join(" · ")+" · +"+wonKo(sum):"아쉽게 다 빗나갔다"),7500);
@@ -31462,6 +31464,7 @@ function lottoDraw(){
  if(open){lottoShow=tk.length?1:0;openLotto();if(sum)setTimeout(sCoin,2300);}}
 function lottoTick(dt){if(race)return; /* 경주 중에는 추첨을 미룬다 */
  lotto.t-=dt;if(lotto.t<=0)lottoDraw();const e=document.getElementById("ltLeft");if(e){const s=lottoLeft();if(e._s!==s){e._s=s;e.textContent=s;}}}
+let lottoSel=0; /* 보고 있는 지난 회차 */
 let lottoHold=null; /* 자동으로 뽑아 두고 아직 사지 않은 번호 */
 const lottoAuto=n=>Array.from({length:n},()=>({n:lottoSort(lottoSome(4)),a:1,r:0}));
 function lottoBuy(list){
@@ -31473,11 +31476,13 @@ function openLotto(){
  if(!document.getElementById("ltRoot"))lottoHold=null; /* 창을 새로 열면 사지 않은 번호는 지운다 */
  const L=lotto.last,room=LOTTO_MAX-lotto.tk.length,row=(t,i,w,b)=>'<div class="ltRow'+(t.r?" win":"")+'"><b>'+(i+1)+'</b><span>'+t.n.map(n=>lottoBall(n,w&&!w.includes(n)&&!((t.r===2||t.r===4)&&n===b)?"off":"")).join("")+'</span><small>'+(w?t.r?t.r+"등":"꽝":t.a?"자동":"직접")+'</small></div>';
  if(lottoHold){lottoHold=lottoHold.slice(0,room);if(!lottoHold.length)lottoHold=null;}
- const hold=lottoHold,win=L?[...L.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
+ const hold=lottoHold,H=lotto.hist,S=H[lottoSel]||H[lottoSel=0],win=S?[...S.tk].sort((a,b)=>(a.r||9)-(b.r||9)):[];
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="ltRoot"></div><h2><i class="ui" style="--z:24px;--i:26"></i> 로또</h2>'+
   '<div class="raceMoney"><b>'+lotto.no+'회 추첨까지 <span id="ltLeft">'+lottoLeft()+'</span></b><span>한 장 '+LOTTO_PRICE.toLocaleString()+'원 · 보유 '+wonKo(player.money)+'</span></div>'+
   (L?'<div class="ltLast"><div class="sk">'+L.no+'회 당첨번호</div><div class="ltBalls">'+L.w.map((n,i)=>lottoBall(n,show?"pop":"",show?i:undefined)).join("")+'<em>+</em>'+lottoBall(L.b,show?"pop":"",show?4:undefined)+'<small>보너스</small></div>'+
     (L.tk.length?'<div class="sk ltSum'+(show?" pop":"")+'">'+(L.sum?'🎉 <b>당첨금 +'+wonKo(L.sum)+'</b>':"내 번호는 모두 빗나갔다")+'</div>':"")+'</div>':"")+
+  (H.length?'<div class="gradeTitle" style="color:#e2bd78">내 당첨 확인 <span class="sk">최근 '+LOTTO_KEEP+'회차</span></div><div class="ltHs">'+H.map((l,i)=>{const r=Math.min(...l.tk.map(t=>t.r||9));return'<button class="dBtn'+(i===lottoSel?" gold":"")+'" data-lh="'+i+'" aria-pressed="'+(i===lottoSel)+'">'+l.no+'회<small>'+(r<9?r+"등":"꽝")+'</small></button>';}).join("")+'</div>'+
+    '<div class="ltLast"><div class="sk">'+S.no+'회 당첨번호</div><div class="ltBalls">'+S.w.map(n=>lottoBall(n)).join("")+'<em>+</em>'+lottoBall(S.b)+'<small>보너스</small></div><div class="sk ltSum">'+(S.sum?'🎉 '+[1,2,3,4,5].map(r=>[r,S.tk.filter(t=>t.r===r).length]).filter(a=>a[1]).map(a=>a[0]+"등 "+a[1]+"장").join(" · ")+'<br><b>당첨금 +'+wonKo(S.sum)+' 받았다</b>':"내 번호는 모두 빗나갔다")+'</div></div>'+win.map((t,i)=>row(t,i,S.w,S.b)).join(""):"")+
   '<div class="gradeTitle" style="color:#e2bd78">번호 고르기 <span class="sk" id="ltN">'+lottoPick.length+'/4</span></div>'+
   '<div class="ltGrid">'+Array.from({length:45},(_,i)=>'<button data-ln="'+(i+1)+'" class="'+(lottoPick.includes(i+1)?"on":"")+'">'+(i+1)+'</button>').join("")+'</div>'+
   '<div class="ltIn"><input id="ltIn" type="text" inputmode="text" autocomplete="off" maxlength="20" placeholder="직접 입력: 3 11 27 45" value="'+lottoPick.join(" ")+'"><button class="dBtn" id="ltClear">지우기</button></div>'+
@@ -31487,7 +31492,6 @@ function openLotto(){
     '<button class="dBtn gold" id="ltHoldBuy" '+(player.money>=hold.length*LOTTO_PRICE?"":"disabled")+'>'+hold.length+'장 사기 · '+wonKo(hold.length*LOTTO_PRICE)+'</button>'+
     '<div class="ltBtns"><button class="dBtn" id="ltHoldRe">다시 뽑기</button><button class="dBtn" id="ltHoldNo">취소</button></div>'+hold.map((t,i)=>row({n:t.n,a:1},i)).join("")+'</div>':"")+
   '<div class="gradeTitle" style="color:#e2bd78">이번 회차 내 번호 <span class="sk">'+lotto.tk.length+'/'+LOTTO_MAX+'</span></div>'+(lotto.tk.length?lotto.tk.map((t,i)=>row({n:t.n,a:t.a},i)).join(""):'<div class="sk">아직 산 번호가 없다.</div>')+
-  (win.length?'<div class="gradeTitle" style="color:#e2bd78">'+L.no+'회 내 결과</div>'+win.map((t,i)=>row(t,i,L.w,L.b)).join(""):"")+
   '<div class="gradeTitle" style="color:#e2bd78">당첨 안내</div><div class="ltHelp">'+[["1등","4개 모두","1/"+Math.round(1/LOTTO_P[1]).toLocaleString()],["2등","3개 + 보너스","1/"+Math.round(1/LOTTO_P[2]).toLocaleString()],["3등","3개","1/"+Math.round(1/LOTTO_P[3])],["4등","2개 + 보너스","약 1/20"],["5등","2개","약 1/5"]].map((r,i)=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span><i>'+wonKo(LOTTO_WIN[i+1])+'</i><small>'+r[2]+'</small></div>').join("")+'</div>'+
   '<div class="sk">1·2·3등은 진짜 로또보다 <b>100배</b> 잘 된다. 4·5등 확률은 한 장만 샀을 때이고, 많이 사면 한 장당 확률은 낮아진다. 당첨금은 추첨할 때 바로 들어온다.</div>');
  $("uiClose").onclick=closePanel;card.scrollTop=show?0:was;
@@ -31501,6 +31505,7 @@ function openLotto(){
  $("ltClear").onclick=()=>{lottoPick=[];openLotto();};
  $("ltFill").onclick=()=>{lottoPick=lottoPick.length===4?lottoSort(lottoSome(4)):lottoSort([...lottoPick,...lottoSome(4-lottoPick.length,lottoPick)]);openLotto();};
  $("ltBuy").onclick=()=>{if(lottoPick.length!==4)return;const n=lottoPick;lottoPick=[];lottoBuy([{n,a:0,r:0}]);};
+ card.querySelectorAll("[data-lh]").forEach(b=>b.onclick=()=>{lottoSel=+b.dataset.lh;openLotto();});
  card.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>{lottoHold=lottoAuto(+b.dataset.la);openLotto();lottoSee();});
  if(hold){$("ltHoldBuy").onclick=()=>{const h=lottoHold;lottoHold=null;if(h)lottoBuy(h);};
   $("ltHoldRe").onclick=()=>{lottoHold=lottoAuto(hold.length);openLotto();lottoSee();};$("ltHoldNo").onclick=()=>{lottoHold=null;openLotto();};}}
