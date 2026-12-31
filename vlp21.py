@@ -746,7 +746,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('.panelX:active{transform','#codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}\n.panelX:active{transform')
     R('pl.push("📰 의심 "+','pl.push("📰 기자 의심 "+')
     R('const CHANGELOG=[\n','''const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -801,7 +801,7 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R(' lisa:{on:1,one:1,n:"블라인드 리사",',' sua:{wait:1,one:1,gx:1.2,n:"블라인드 수아",gr:"SSS급",gun:1,fee:5e9,pay:1.5e7,hp:8.2,dm:9.8,sp:1.6,w:13,s:"m-sua",d:"블라인드 진의 쌍둥이 여동생. 검은 긴 머리에 흰 정장, 샴페인빛 리볼버를 든다"}, /* 아직 얻는 방법이 없다 */\n lisa:{on:1,one:1,n:"블라인드 리사",')
     R('m.k==="jin"&&!MY_GAME||','TM[m.k].wait&&!(m.k==="jin"&&MY_GAME)||')
     # 감옥에서 나가는 길: 재판 전에도 나갈 수 있고, 교도소 아래쪽 문도 진짜 문이다. 감방을 나오면 바닥에 길이 보인다
-    R('player.jailed&&!trial&&w&&w.dead&&e.x>jx(1690)){player.jailed=false;','player.jailed&&w&&w.dead&&e.x>jx(1690)){player.jailed=false;if(trial){trial=null;clearCourtField();}')
+    R('player.jailed&&!trial&&w&&w.dead&&e.x>jx(1690)){player.jailed=false;','player.jailed&&w&&w.dead&&jbO>=8&&e.x>jx(1690)){jbO=0;player.jailed=false;if(trial){trial=null;clearCourtField();}')
     R('[800,1260,1000,1344]','[800,1276,857,1344],[936,1276,1000,1344]')
     R('const prisonDoor=()=>PROPS.find(p=>p.prison&&!p.cell);','const prisonDoor=()=>PROPS.find(p=>p.prison&&!p.cell),prisonGates=()=>PROPS.filter(p=>p.prison&&!p.cell); /* 위쪽 정문과 아래쪽 뒷문 */')
     R(' const d=prisonDoor();if(d&&!d.dead)pushOut(e,r,d);\n',' const [d,d2]=prisonGates();for(const g of[d,d2])if(g&&!g.dead)pushOut(e,r,g);\n')
@@ -817,4 +817,55 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('if(w&&w.dead)jailBroken(JAIL.x,JAIL.y,JAIL.k);}','if(w&&w.dead){jailBroken(JAIL.x,JAIL.y,JAIL.k);if(player.jailed)wayOut((player.y>jy(745)?[[jx(893),jy(735)]]:[]).concat([[jx(player.y>jy(745)?960:Math.min(1650,(player.x-JAIL.x)/JAIL.k+60)),jy(655)],[jx(1735),jy(655)]]));}}')
     R('toast(p.prison?"🧱 문이 부서졌다! 밖으로 나가라":"⛓ <b>철창문이 부서졌다!</b> 오른쪽 <b>사무실</b> 쪽 문으로 달아나라")','toast(p.cell?"🧱 <b>감방문이 부서졌다!</b> 바닥의 화살표를 따라 바깥문으로 가라":p.prison?"🧱 <b>바깥문이 부서졌다!</b> 그대로 뛰어나가라":"⛓ <b>철창문이 부서졌다!</b> 바닥의 화살표를 따라 달아나라")')
     R('_prisonSolids.concat([prisonDoor(),prisonCellDoor()].filter(','_prisonSolids.concat(prisonGates().concat(prisonCellDoor()).filter(')
+    # 탈옥을 어렵게: 문은 아무리 세도 버티고, 유치장에도 경찰이 몰려온다
+    R('function clearPrisonGuards(){','/* 두꺼운 문: 아무리 세게 때려도 한꺼번에 부서지지 않는다. rate는 1초에 닳을 수 있는 몫 */\nfunction toughDoor(p,rate){let h=p.hp,b=.06,t=0;Object.defineProperty(p,"hp",{enumerable:true,configurable:true,get:()=>h,set:v=>{if(!(v<h)){h=v;return;}b=Math.min(.06,b+Math.max(0,timeNow-t)*rate);t=timeNow;const l=Math.min(h-v,b*p.maxhp);b-=l/p.maxhp;h-=l;}});}\n'
+      'PROPS.forEach(p=>{if(p.type==="jailwall"&&!p.prison)toughDoor(p,.08);});\n'
+      'let _keyN=0,_keyT=0;const turnKey=fn=>{if(timeNow-_keyT<1.3&&timeNow>=_keyT)return;if(timeNow-_keyT>5||timeNow<_keyT)_keyN=0;_keyT=timeNow;if(++_keyN<4){beep(300+_keyN*60,.06,"square",.04);floater(player.x,player.y-92,"🗝 "+_keyN+" / 4","#ffd60a");if(prisonCopNear(260)&&Math.random()<.5){_keyN=0;prisonBell("문 여는 소리를 들켰다.");}return;}_keyN=0;fn();};\n'
+      '/* 유치장: 철창을 건드리면 사무실 쪽에서 경찰이 몰려온다 */\nlet jbT=0,jbW=0,jbN=0,jbL=0,jbO=0;\nfunction jailBreakTick(dt){\n const on=jhOn(),w=PROPS.find(p=>p.type==="jailwall"&&!p.prison);if(!on||!w){if(jbT>0||jbN)jbT=jbN=0;if(!player.prison&&police.some(q=>q.prisonGuard))clearPrisonGuards();return;}\n'
+      ' if(w.dead||w.hp<w.maxhp*.8&&w.hp<jbL){if(!(jbT>0)){jbW=0;jbN=0;toast("🚨 <b>경찰이 눈치챘다!</b> 사무실에서 달려온다",3600);beep(880,.2,"square",.05);}jbT=12;}jbL=w.hp;\n'
+      ' /* 사무실 문은 잠겨 있다: 문 앞에서 8초를 버텨야 열린다 */\n if(w.dead&&player.x>jx(1640)&&!player.dead){const o=jbO;jbO+=dt;if(!o)toast("🔒 <b>문이 잠겨 있다!</b> 열릴 때까지 문 앞에서 버텨라",3000);if(Math.floor(jbO)>Math.floor(o)&&jbO<8){floater(player.x,player.y-92,"🔓 "+Math.floor(jbO/8*100)+"%","#ffd60a");beep(260+jbO*20,.05,"square",.03);}}else jbO=0;\n if(!(jbT>0))return;\n if(wanted>0){wanted=0;crimePoints=0;crimeLog={};standDownAll();jailMore(10);}\n'
+      ' jbW-=dt;if(jbW<=0&&jbN<16){const a=police.filter(q=>q.prisonGuard&&!q.dead).length,k=Math.min(jbN?2:3,5-a,16-jbN);if(k>0){jbW=4.5;jbN+=k;for(let i=0;i<k;i++)police.push(guardUp(makePolice(jx(1690-i*50),jy(640+i%2*50)),"경찰"));}}\n'
+      ' if(!w.dead&&(jbT-=dt)<=0){clearPrisonGuards();fixJailWall();jailMore(15);toast("🔕 경찰이 철창을 고치고 돌아갔다. 형량이 <b>15초</b> 늘었다",3600);}}\n'
+      'function jailMore(n){if(trial)trial.base=Math.min(480,trial.base+n);else addSentence(n);}\n'
+      'function guardUp(g,role){g.prisonGuard=true;g.role=role;g.hp=g.maxhp=Math.round(Math.max(180+player.level*28,player.maxhp*1.1));g._hitT=1;g._path=null;g._pathT=rand(0,.4);return g;}\n'
+      'function clearPrisonGuards(){')
+    R('g.prisonGuard=true;g.role="교도관";g.hp=g.maxhp=110+player.level*17;g._hitT=1;g._path=null;g._pathT=rand(0,.4);police.push(g);','police.push(guardUp(g,"교도관"));')
+    R('const dmg=7+player.level*0.7;','const dmg=Math.max(11+player.level,player.maxhp*.075);')
+    R('p.walk+=dt*Math.abs(v)*WALK_RATE;collidePrison(p,14);','p.walk+=dt*Math.abs(v)*WALK_RATE;(player.prison?collidePrison:collideJail)(p,14);')
+    R('if(p.prisonGuard&&player.prison&&!isThrall(p)){','if(p.prisonGuard&&(player.prison||jhOn())&&!isThrall(p)){')
+    R('function prisonSubdue(){','function prisonSubdue(){if(!player.prison){clearPrisonGuards();jbT=jbN=0;fixJailWall();jailPut();cam.x=player.x;cam.y=player.y;player.hp=Math.max(player.hp,player.maxhp*.4);jailMore(40);toast("👮 <b>경찰에게 제압당했다!</b><br>철창 안으로 끌려왔다 · 형량 +40초",5200);beep(150,.3,"square",.07);saveGame(true);return;}')
+    R('player.jailed=false;if(trial){trial=null;clearCourtField();}','player.jailed=false;clearPrisonGuards();if(trial){trial=null;clearCourtField();}')
+    R(' if(player.prison&&!player.jailed)leavePrison();\n if(!player.prison)return;',' if(player.prison&&!player.jailed)leavePrison();\n jailBreakTick(dt);if(!player.prison)return;')
+    R('if(_prWave<=0&&_prSent<7){_prWave=18;const k=Math.max(0,Math.min(3,4-alive,7-_prSent));_prSent+=k;spawnPrisonGuards(k);} /* 한 번에 모두 7명까지 */','if(_prWave<=0&&_prSent<14){_prWave=9;const k=Math.max(0,Math.min(3,6-alive,14-_prSent));_prSent+=k;spawnPrisonGuards(k);} /* 한 번에 여섯, 모두 14명까지 */')
+    R('   if(Math.random()<0.7){prisonKit.key=true;','   if(Math.random()<0.4){prisonKit.key=true;')
+    R('"E 🗝 열쇠로 정문 열기",()=>{const loud=prisonAlarm>0||Math.random()<(prisonFree?0.6:0.2);prisonEscape("열쇠로 정문을 열고",loud);}','"E 🗝 열쇠로 정문 열기",()=>turnKey(()=>{const loud=prisonAlarm>0||Math.random()<(prisonFree?0.85:0.5);prisonEscape("열쇠로 정문을 열고",loud);})')
+    R('"E 🗝 열쇠로 뒷문 열기",()=>{const loud=prisonAlarm>0||Math.random()<(prisonFree?0.6:0.2);prisonEscape("열쇠로 뒷문을 열고",loud);}','"E 🗝 열쇠로 뒷문 열기",()=>turnKey(()=>{const loud=prisonAlarm>0||Math.random()<(prisonFree?0.85:0.5);prisonEscape("열쇠로 뒷문을 열고",loud);})')
+    R('if(prisonCopNear(230)&&Math.random()<0.6){prisonKit.spoon=false;','if(prisonCopNear(230)&&Math.random()<0.8){prisonKit.spoon=false;')
+    R('prisonKit.dig=Math.min(100,prisonKit.dig+10);','prisonKit.dig=Math.min(100,prisonKit.dig+4);')
+    R('if(p._openT>5){','if(p._openT>10){')
+    R('const caught=prisonAlarm>0||Math.random()<0.5,','const caught=prisonAlarm>0||Math.random()<0.75,')
+    R('/* ---- 유치장 간수: 지배하면','prisonGates().forEach(p=>toughDoor(p,.033));toughDoor(prisonCellDoor(),.1);\n/* ---- 유치장 간수: 지배하면')
+    # 교도소 순찰·사이렌·수색과 붉은 경광등
+    R('function clearPrisonGuards(){police=',open('prs.js').read()+'function clearPrisonGuards(){police=')
+    R('p._path=clickPath(player.x,player.y,p);}\n let g=p._path&&p._path[0];','const T=prTarget(p);p._path=clickPath(T.x,T.y,p);}\n let g=p._path&&p._path[0];')
+    R(' if(!g){p.vx=p.vy=0;p.face=Math.atan2(player.y-p.y,player.x-p.x);return;}\n const a=Math.atan2(g.y-p.y,g.x-p.x),v=(p.fearT>0?-70:128)',' if(!g){p.vx=p.vy=0;if(p._sp&&player.prison){p.face+=dt*2;p._spT=Math.min(p._spT,timeNow+1.2);}else p.face=Math.atan2(player.y-p.y,player.x-p.x);return;}\n const a=Math.atan2(g.y-p.y,g.x-p.x),v=(p.fearT>0?-70:p._sp&&player.prison?105:138)')
+    R(' wakePrison();_prWave=0;_prSent=0;_prAdd=0;',' wakePrison();_prWave=0;_prSent=0;_prAdd=0;prSaw();')
+    R('🚨 <b>비상벨이 울렸다!</b> "+why+"<br>교도관들이 달려온다. 잡히기 전에 나가라"','🚨 <b>사이렌이 울린다!</b> "+why+"<br>교도관들이 찾아다닌다. 숨거나 빠져나가라"')
+    R('if(!inCell())prisonAlarm=12;','if(!inCell())prisonAlarm=timeNow-prSeen.t>PR_HIDE?0:12;')
+    R('if(prisonAlarm<=0){prisonCalm();addSentence(15);','if(prisonAlarm<=0&&!inCell()){prisonCalm();toast("🔕 <b>사이렌이 멎었다.</b> 교도관들이 나를 놓치고 순찰로 돌아갔다",3800);}\n   else if(prisonAlarm<=0){prisonCalm();addSentence(15);')
+    R('for(const g of prisonGates())if(!g.dead&&g.hp<g.maxhp){','for(const g of prisonGates())if(!g.dead&&g.hp<g.maxhp){if(g._lh!==g.hp){g._lh=g.hp;prSaw();}')
+    R(' if(prisonFree)cd.keyed=false;\n',' prWatch(dt);\n if(prisonFree)cd.keyed=false;\n')
+    R(' clearPrisonGuards();prisonAlarm=0;_prWave=0;_prAdd=0;prisonFree=false;prisonPhaseT=PRISON_LOCK;}',' clearPrisonGuards();prisonFolk.forEach(n=>{n._ko=0;n.hp=undefined;});prSus=0;prisonAlarm=0;_prWave=0;_prAdd=0;prisonFree=false;prisonPhaseT=PRISON_LOCK;}')
+    R('return prisonFolk.some(n=>n.f.cop&&dist(n,player)<r);','return prisonFolk.some(n=>n.f.cop&&!n._ko&&dist(n,player)<r);')
+    R(' prisonFolk.forEach(n=>{\n   const behind=',' prisonFolk.forEach(n=>{if(n._ko)return;\n   const behind=')
+    R('const n=prisonFolk.filter(q=>dist(q,player)<66)','const n=prisonFolk.filter(q=>!q._ko&&dist(q,player)<66)')
+    R('drawables.push({y:n.y,f:()=>{drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,0,0);','drawables.push({y:n.y,f:()=>{if(n._ko){koPose(n,()=>drawHuman(n,n.x,n.y,Math.PI/2,0,false,0,0));return;}drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,0,n.hurtT||0);')
+    R('function koAttack(){\n','function koAttack(){\n if(player.prison&&player.jailed&&mode==="play"){prKo();return;}\n')
+    R('   const polHits=police.filter(p=>!p.dead&&inArc(p));\n','   const polHits=police.filter(p=>!p.dead&&inArc(p));\n   if(player.prison)prCops().filter(inArc).forEach(n=>prHurt(n,dmg));\n')
+    R(' if(!opts.enemiesOnly)skillDamageCars(cx,cy,radius,dmg,opts.power);',' if(!opts.enemiesOnly){skillDamageCars(cx,cy,radius,dmg,opts.power);prArea(cx,cy,radius,dmg);}')
+    R(' const inside=!!(inInterior||inStation),o=inInterior?interiorReturn:inStation?surfaceReturn:player;let v=0,pan=0;',' if(player.jailed&&(player.prison?prisonAlarm>0:jbT>0&&jhOn()))return[.5,0,false]; /* 감옥 안 사이렌 */\n const inside=!!(inInterior||inStation),o=inInterior?interiorReturn:inStation?surfaceReturn:player;let v=0,pan=0;')
+    R(' if(!inStation&&(!inInterior||zOut)&&!player.prison&&!courtZ&&!jhOn()&&weather==="rain"){',' prSiren();\n if(!inStation&&(!inInterior||zOut)&&!player.prison&&!courtZ&&!jhOn()&&weather==="rain"){')
+    R("🚨 비상벨</b>","🚨 사이렌</b>")
+    R('허리춤 열쇠가 보여. 앞에서는 절대 안 돼."','허리춤 열쇠가 보여. 뒤에서 기절시켜도 되고. 앞에서는 절대 안 돼."')
+    R('순찰 교도관 뒤에서 열쇠 훔치기,','순찰 교도관 뒤에서 열쇠를 훔치거나 <b>기절</b>시켜 빼앗기,')
     return s
