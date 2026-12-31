@@ -10188,9 +10188,9 @@ function addWanted(n,why){addCrime(n*2,why);} /* 구 호출 호환 */
 let trial=null,crimeLog={};
 const LAWYERS={
  none:{icon:"🙋",name:"변호사 없이 혼자",bonus:0,fee:()=>0,ds:"무료 · 도움 없음"},
- gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 증거를 가끔 막아 준다 · 가끔 A급, 아주 드물게 S급이 온다"},
- pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>500000*Math.max(1,st),ds:"문지호부터 진 적 없는 권무혁까지 고른다"},
- top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>5000000*Math.max(1,st),ds:"증거를 거의 다 막고 좋은 답도 알려준다"},
+ gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 조금 도와준다 · 가끔 A급, 아주 드물게 S급이 온다"},
+ pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>500000*Math.max(1,st),ds:"문지호부터 진 적 없는 권무혁까지"},
+ top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>5000000*Math.max(1,st),ds:"거의 다 막고 좋은 답도 알려준다"},
  mine:{icon:"👑",name:"내 수하 변호사",bonus:2,fee:()=>0,ds:"무료 · 최고 로펌만큼 열심히 변호한다"}};
 /* 판사나 변호사를 영혼 종속으로 수하로 삼으면 내 재판을 조종할 수 있다 */
 function thrallIn(id){return thralls.find(s=>!s.t.dead&&(s.t.npcId===id||(id==="lawyer"&&/^lawyer\d/.test(s.t.npcId||""))))||null;}
@@ -10214,7 +10214,7 @@ function judgePower(){
  const why=judgeWhy();if(!judgeIn()||why){if(why)toast("⚖️ "+why);return false;}
  story.jh=JUDGE_HOT;
  if(player.jailed){const pr=player.prison;extraSentence=0;releaseFromJail();if(pr)leavePrison();
-   toast("⚖️ <b>판사가 석방 명령서를 보냈다!</b><br>“주인님을 풀어 드려라.” 형이 모두 사라졌다",4600);}
+   toast("⚖️ <b>판사가 석방 명령서를 보냈다!</b><br>“증거가 부족하다. 피고인을 풀어 주어라.” 형이 모두 사라졌다",4600);}
  else{wanted=0;crimePoints=0;crimeLog={};unseenT=0;standDownAll();clearProbe();
    toast("⚖️ <b>판사가 사건을 덮었다!</b><br>수배와 체포영장, 의심이 모두 사라졌다",4600);}
  beep(180,.12,"square",.07);setTimeout(()=>beep(523,.2,"triangle",.06),180);updateHUD();saveGame(true);return true;}
@@ -10289,7 +10289,7 @@ function courtFlee(){
  news("속보: 서울중앙지법 법정에서 피고인이 재판 도중 달아났습니다.");saveGame(true);}
 function seatCourtNpc(t,id){
  const c=citizens.find(q=>q.npcId===courtNpc(t,id)&&!q.dead);if(!c)return;
- const q=COURT_FIELD[id];if(isThrall(c)&&c.x>W)return;if(!c._ct)c._ct={x:c.x,y:c.y};if(c._ctP)return;c.x=cX(q[0]);c.y=cY(q[1]);c.vx=c.vy=0;c.face=q[2];c._dir=undefined;
+ const q=COURT_FIELD[id];if(c.courtSit&&c.x>W&&c.charmedT>0)return;if(!c._ct)c._ct={x:c.x,y:c.y};if(c._ctP)return;c.x=cX(q[0]);c.y=cY(q[1]);c.vx=c.vy=0;c.face=q[2];c._dir=undefined;
  c.act=null;c.chatWith=null;c.path=null;c.needPath=false;c.wait=999;
  c.courtSit={face:q[2],up:id==="lawyer"&&!!c.fk};c.sit=c.courtSit.up?null:{face:q[2]};if(!c.sit)c.y-=14;} /* 국선 변호사는 서 있다 */
 function stageCourtField(t){
@@ -10302,7 +10302,7 @@ function stageCourtField(t){
    courtTick();}}
 function clearCourtField(){
  if(player.pose&&player.pose.court)player.pose=null; /* 앉은 채로 감옥이나 거리로 옮겨지지 않게 */
- citizens.forEach(c=>{if(c._ct&&!isThrall(c))courtHome(c);else if(c.x>W+1000&&c.y>7600||c._ct){c.x=2060+rand(-20,60);c.y=1870;c._ct=c._ctP=c.courtSit=c.sit=null;}});
+ citizens.forEach(c=>{if(c._ct&&(!isThrall(c)||!c.thrallFollow))courtHome(c);else if(c.x>W+1000&&c.y>7600||c._ct){c.x=2060+rand(-20,60);c.y=1870;c._ct=c._ctP=c.courtSit=c.sit=null;}});
  [police,enemies].forEach(L=>L.forEach(e=>{if(e.x>W+1000&&e.y>7600){e.x=2060+rand(-30,90);e.y=1880;}}));}
 function courtBtns(t){ /* 재판 화면마다 아래에 붙는 악마의 선택 */
  let h="";
@@ -10326,9 +10326,9 @@ function openCourtBind(){
    player.mp-=rlMp(SKILL_META.soulbind.mp);skill5Cool=skill5CoolMax=SKILL_META.soulbind.cd*rlCut("cd");
    bindThrall(c);
    if(id==="prosecutor"){t.pros=true;t.base=Math.max(5,Math.round(t.base/2));sentenceT=sentenceTotal=t.base;
-     t.last="👑 검사가 멍한 눈으로 말했다. “구형을… 절반으로… 낮추겠습니다….” 징역 "+koT(t.base)+"로 줄었다";}
-   else if(id==="lawyer"){t.lawyer="mine";t.last="👑 변호사의 눈이 금빛으로 빛났다. “주인님을 위해 전력을 다하겠습니다”";}
-   else t.last="👑 판사의 망치가 멈췄다. “…명령만 내려주십시오, 주인님”";
+     t.last="🕴 검사가 서류를 다시 넘겨 보았다. “구형을 절반으로 낮추겠습니다.” 징역 "+koT(t.base)+"로 줄었다";}
+   else if(id==="lawyer"){t.lawyer="mine";t.last="👔 변호사가 서류를 고쳐 들었다. “제가 맡겠습니다. 걱정 마십시오”";}
+   else t.last="🧑‍⚖️ 판사가 안경을 고쳐 쓰고 고개를 끄덕였다. “계속합시다”";
    saveGame(false);openTrial();});}
 function rigBtn(){return judgeIn()?'<button class="dBtn gold" data-nk="8" id="trRig"><b>8</b> 👑 판사에게 무죄를 명령한다 <small>바로 풀려나고 압수된 돈도 돌려받는다</small></button>':"";}
 function rigTrial(){ /* 판사 수하에게 무죄를 명령한다 */
@@ -10381,26 +10381,49 @@ const PRO_LAW={jiho:{npc:"lawyer03",n:"문지호",def:.6,b:-1,fee:.5,ds:"다정�
  doyun:{npc:"lawyer04",n:"한도윤",def:.78,b:0,fee:2,tip:1,ds:"침착한 논리파 · 좋은 답도 알려준다",say:[" 이상이 첫째, 둘째는 필요도 없겠군요."," 감정이 아니라 기록으로 말씀드리는 겁니다."],y:"👓 한도윤이 안경을 밀어 올리며 자료를 덮었다",x:"👓 한도윤이 조용히 다음 자료를 폈다"},
  seorin:{npc:"lawyer05",n:"백서린",def:.86,b:1,fee:5,tip:1,ds:"거의 지지 않는다 · 좋은 답도 알려준다",say:[" 검사님, 준비가 그것뿐인가요?"," 더 하실 말씀 있으세요? 없으시겠죠."],y:"💄 백서린이 여유롭게 웃으며 머리를 넘겼다",x:"💄 백서린이 “흥, 하나쯤은 드리죠” 하고 웃었다"},
  muhyeok:{npc:"lawyer06",n:"권무혁",def:.97,b:2,fee:15,tip:1,ds:"진 적 없는 전설 · 좋은 답도 알려준다",say:[" 재판장님도 이미 아시리라 믿습니다."," 젊은 검사님, 이건 내가 가르친 내용일 텐데."],y:"🥂 권무혁이 눈짓 한 번으로 법정을 조용하게 만들었다",x:"🥂 권무혁이 미소를 거두고 소매를 매만졌다"}};
+/* 변호사마다 [말실수나 실패를 수습하는 횟수, 판결 때 줄여 주는 형] */
+const CT_LAW={gov:[1,.05],inh:[2,.12],ace:[4,.35],top:[4,.35],mine:[4,.35],jiho:[2,.1],yun:[2,.15],doyun:[3,.2],seorin:[4,.3],muhyeok:[9,.5]};
+const lwKeyOf=t=>t.lawyer==="gov"?t.ace===2?"inh":t.ace?"ace":"gov":t.lawyer==="pro"?PRO_LAW[t.pr]?t.pr:"yun":t.lawyer,lwS=t=>CT_LAW[lwKeyOf(t)]||[0,0],lwNm=t=>({gov:"김병구",inh:"강인혜",ace:"나태호"})[lwKeyOf(t)]||(proOf(t)?proOf(t).n:"변호사");
+const lwSave=t=>{if((t.rs||0)>=lwS(t)[0])return false;t.rs=(t.rs||0)+1;return true;},ctLeft=(t,v)=>(1-clamp(v,0,3)*.12-(t.cut||0))*(1-lwS(t)[1]);
+const LW_SAY={adm:"말만으로는 죄가 되지 않습니다. 증거부터 하나씩 따져 보겠습니다!",1:"피고인은 달아난 것이 아니라 놀라서 자리를 피한 것입니다!",2:"피고인은 이미 피해를 갚을 준비를 마쳤습니다!",6:"소문은 증거가 아닙니다. 기록에서 빼 주십시오!",7:"피고인은 깊이 뉘우치고 있습니다. 다시 시작할 기회를 주십시오!"};
 const proOf=t=>t&&t.lawyer==="pro"?PRO_LAW[t.pr]||PRO_LAW.yun:null;
 const stut=s=>{let n=0;return s.replace(/(^|[ “])([가-힣])(?=[가-힣])/g,(m,a,b)=>n++%3?m:a+b+", "+b);};
 function trialAsk(t){
  const q=t.qs[t.step],Q=trialQ(t,q),L=t.ace===2?"inh":t.ace?"ace":t.lawyer,n=t.qs.length,step=t.step,P=proOf(t),best=q.o.find(x=>Q[2][x][1]===2),worst=q.o.find(x=>Q[2][x][1]===0),good=L==="top"||L==="mine"||L==="ace"||!!(P&&P.tip),e=Q[3];
- const def=(q.k==="evi"||q.k==="wit")&&(P?P.def:CT_DEF[L]);t.who=Q[0].split(" ")[1].slice(0,2);
+ const ask=q.k==="evi"||q.k==="wit",def=P?P.def:CT_DEF[L];t.who=Q[0].split(" ")[1].slice(0,2);
  trialPanel('<div class="ctLine">'+(t.last?"<small>"+escHtml(t.last)+"</small>":"")+(e?'<span class="ctEvi">'+e[0]+" 증거 · "+e[1]+"</span>":"")+"<b>"+Q[0]+"</b> “"+Q[1]+"”</div>"+
-  '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def?"":good&&x===best?L==="ace"?" 💡 “그냥 이걸로 해요”":" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
-   return'<button class="dBtn'+(tip&&good?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> '+Q[2][x][0]+(tip?"<small>"+tip+"</small>":"")+(q.k==="adm"&&x===0?"<small> 형이 10% 줄어든다</small>":"")+"</button>";}).join("")+
-  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 '+(L==="gov"?"김병구":L==="ace"?"나태호":L==="inh"?"강인혜":P?P.n:"변호사")+'에게 맡긴다<small> 막아 낼 확률 '+Math.round(def*100)+"%</small></button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
+  '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def&&ask?"":good&&x===best?L==="ace"?" 💡 “그냥 이걸로 해요”":" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
+   return'<button class="dBtn'+(tip&&good?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> '+Q[2][x][0]+(tip?"<small>"+tip+"</small>":"")+(q.k==="adm"&&x===0?"<small> 증거 없이 넘어간다</small>":"")+"</button>";}).join("")+
+  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 '+(lwNm(t)==="변호사"?"":lwNm(t)+" ")+"변호사에게 맡긴다</button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
  const go=(v,say)=>{t.score+=v;t.max+=2;t.step++;t.last=say;beep(v===2?988:v===1?660:220,.14,v?"triangle":"square",.05);saveGame(false);};
  $("uiCard").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{
   if(trial!==t||t.step!==step)return;const x=b.dataset.an|0,v=Q[2][x][1];
   if(q.k==="adm"&&x===0){t.cut=Math.min(.3,(t.cut||0)+.1);go(1,"➖ 검사가 고개를 끄덕였다. 인정했으니 증거는 내지 않는다");while(t.qs[t.step]&&t.qs[t.step].k==="evi"&&t.qs[t.step].c===q.c)t.qs.splice(t.step,1);saveGame(false);openTrial();return;}
+  if(!v&&lwSave(t)){t.who="변호";go(1,"👔 "+lwNm(t)+" 변호사가 얼른 일어나 말실수를 수습했다");openTrial();return;}
   go(v,v===2?"✅ 판사가 고개를 끄덕였다":v===1?"➖ 판사의 표정은 그대로다":"❌ 판사가 얼굴을 찌푸렸다");openTrial();});
- if($("trDef"))$("trDef").onclick=()=>{
-  if(trial!==t||t.step!==step)return;const ok=q.r<def;t.who="변호";
-  trialPanel('<div class="ctLine"><b>👔 변호사</b> '+(L==="gov"?"김병구 ":L==="ace"?"나태호 ":L==="inh"?"강인혜 ":P?P.n+" ":"")+'“'+(x=>L==="gov"?stut(x):L==="ace"?"하아… "+x+" 이거 이십 년 전에도 본 겁니다. 빨리 끝냅시다.":L==="inh"?"잠깐만요, 잠깐만요! "+x+" "+pick(["방금 저 좀 멋있지 않았어요?","어젯밤 꿈에서 연습한 그대로예요!","아, 서류를 거꾸로 들고 있었네요. 그래도 맞아요!","이거 끝나면 떡볶이 먹으러 가요!"]):P?x+pick(P.say):x)("이의 있습니다! "+(e?e[3]:"증인은 그날 술을 마셨습니다. 똑똑히 봤다는 말은 믿기 어렵습니다!"))+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 판사를 바라본다</button></div>',(step+1)+" / "+n);
-  beep(523,.16,"square",.05);
-  $("trNext").onclick=()=>{if(trial!==t||t.step!==step)return;t.who="판사";go(ok?2:0,L==="gov"?ok?"✅ 김병구가 안경을 고쳐 쓰며 작게 웃었다":"📄 김병구가 서류를 와르르 떨어뜨렸다":L==="ace"?ok?"😪 나태호가 하품을 하며 자리에 앉았다":"😪 나태호가 “에이, 귀찮게…” 하고 중얼거렸다":L==="inh"?ok?"🌼 강인혜가 신나서 손을 번쩍 들었다가 얼른 내렸다":"🌼 강인혜가 “어라, 이게 아닌데?” 하고 고개를 갸웃했다":P?ok?P.y:P.x:"");
-   trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+(ok?e?"이의를 받아들입니다. 이 증거는 빼겠습니다.":"이의를 받아들입니다. 증인은 내려가 주십시오.":"이의를 기각합니다. 계속하세요.")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 계속</button></div>',(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};};};}
+ if($("trDef"))$("trDef").onclick=()=>{if(trial===t&&t.step===step)trialDuel(t,q,e,ask,def,L,P);};}
+/* 공방: 변호사가 나서면 검사가 반박하고 변호사가 다시 받아친다. [검사 말, 변호사 말] */
+const CT_DUEL={evi:[["우연이라기엔 시간도 장소도 너무 잘 맞습니다.","맞아 보인다는 것과 증명됐다는 것은 다릅니다. 직접 본 사람이 한 명이라도 있습니까?"],["변호인은 말을 돌리고 있습니다. 증거는 여기 그대로 있습니다.","그 증거가 무엇을 증명하는지 검사님은 아직 말씀하지 못했습니다!"],["그렇다면 피고인은 왜 바로 설명하지 않았습니까?","말하지 않을 권리가 있기 때문입니다. 그것을 죄로 몰아서는 안 됩니다!"],["이런 일이 한두 번이 아닙니다.","오늘 재판은 이 사건만 다룹니다. 다른 이야기는 기록에서 빼 주십시오!"]],
+ wit:[["증인은 거짓말할 이유가 없습니다.","거짓말이 아니라 착각입니다. 아주 짧은 순간이었습니다!"],["증인은 옷차림까지 기억하고 있습니다.","그날 그 거리에 비슷한 옷을 입은 사람이 몇 명이었는지도 기억합니까?"],["증인은 두 번 물어도 똑같이 답했습니다.","똑같이 답했다고 해서 똑바로 본 것은 아닙니다!"]],
+ adm:[["증거라면 얼마든지 있습니다.","그럼 보여 주십시오. 하나도 그냥 넘기지 않겠습니다!"],["피고인은 뻔뻔하게 부인하고 있습니다.","부인하는 것은 잘못이 아니라 권리입니다!"],["시간 끌기일 뿐입니다.","사람의 앞날이 걸린 일입니다. 서두를 이유가 없습니다!"]],
+ 1:[["떳떳하다면 달아날 이유가 없습니다.","갑자기 큰일이 벌어지면 누구나 몸부터 움직입니다!"],["경찰이 부르는데도 멈추지 않았습니다.","그 소란 속에서 들렸다고 어떻게 장담하십니까?"]],
+ 2:[["피해자는 아직도 밤잠을 설칩니다.","그래서 피고인이 먼저 갚겠다고 나선 것입니다!"],["돈으로 끝낼 일이 아닙니다.","돈만이 아닙니다. 직접 찾아가 고개를 숙이겠다고 했습니다!"]],
+ 6:[["본 사람이 한둘이 아닙니다.","그럼 그분들을 이 자리에 모셔 오십시오. 왜 아무도 없습니까?"],["설명할 수 없는 일이 너무 많습니다.","설명하지 못한다고 피고인 탓으로 돌릴 수는 없습니다!"]],
+ 7:[["말로는 누구나 뉘우칩니다.","그래서 행동으로 보일 기회를 달라는 것입니다!"],["같은 일이 또 일어나면 누가 책임집니까?","피고인 스스로 책임지겠다고 이 자리에서 약속했습니다!"]]};
+function trialDuel(t,q,e,ask,def,L,P){
+ const step=t.step,n=t.qs.length,ok=(q.r===undefined?q.r=Math.random():q.r)<def,D=shuffleArr((CT_DUEL[q.k==="etc"?q.i:q.k]||CT_DUEL[7]).slice()),nm=lwNm(t),rank=lwS(t)[0];
+ const K=Math.min(D.length,ok?ask?irand(2,3):2:rank>=4?3:rank>=2?2:1),live=()=>trial===t&&t.step===step; /* 질 때도 잘하는 변호사일수록 오래 버틴다 */
+ const say=(x,first,last)=>L==="gov"?stut(x):L==="ace"?first?"하아… "+x+" 이거 이십 년 전에도 본 겁니다.":x:L==="inh"?first?"잠깐만요, 잠깐만요! "+x:last?x+" "+pick(["방금 저 좀 멋있지 않았어요?","어젯밤 꿈에서 연습한 그대로예요!","이거 끝나면 떡볶이 먹으러 가요!"]):x:P&&last?x+pick(P.say):x;
+ const S=[["변호",say(ask?"이의 있습니다! "+(e?e[3]:"증인은 그날 술을 마셨습니다. 똑똑히 봤다는 말은 믿기 어렵습니다!"):"재판장님! "+(LW_SAY[q.k==="adm"?"adm":q.i]||LW_SAY[7]),true,false)]];
+ for(let i=0;i<K;i++){S.push(["검사",D[i][0]]);if(ok||i<K-1)S.push(["변호",say(D[i][1],false,i===K-1)]);}
+ if(ok)S.push(["검사","……이상입니다."]);
+ const sv=!ok&&lwSave(t);if(!ok)S.push(["변호",sv?say("한 가지만 더 말씀드리겠습니다. 의심스러운 점이 남아 있는 한, 쉽게 정하실 일이 아닙니다!",false,true):"……그 부분은 다시 확인해 보겠습니다."]);
+ const end=()=>{if(!live())return;t.who="판사";const v=ok?2:sv?1:0;t.score+=v;t.max+=2;t.step++;beep(v===2?988:v?660:220,.14,v?"triangle":"square",.05);
+  t.last=ok?L==="gov"?"✅ 김병구가 안경을 고쳐 쓰며 작게 웃었다":L==="ace"?"😪 나태호가 하품을 하며 자리에 앉았다":L==="inh"?"🌼 강인혜가 신나서 손을 번쩍 들었다가 얼른 내렸다":P?P.y:"":sv?"👔 "+nm+" 변호사가 물러서지 않고 한 번 더 따졌다":L==="gov"?"📄 김병구가 서류를 와르르 떨어뜨렸다":L==="ace"?"😪 나태호가 “에이, 귀찮게…” 하고 중얼거렸다":L==="inh"?"🌼 강인혜가 “어라, 이게 아닌데?” 하고 고개를 갸웃했다":P?P.x:"";saveGame(false);
+  trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+(ok?e?"양쪽 말을 잘 들었습니다. 이 증거는 빼겠습니다.":ask?"양쪽 말을 잘 들었습니다. 증인은 내려가 주십시오.":"변호인의 말에 일리가 있습니다. 기록에 남기겠습니다.":sv?"다 받아들이기는 어렵지만, 마지막에 한 말은 참고하겠습니다.":ask?"이의를 기각합니다. 계속하세요.":"그 말만으로는 부족합니다. 계속하세요.")+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> 계속</button></div>',(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};};
+ let i=0;const show=()=>{if(!live())return;if(i>=S.length)return end();const[w,x]=S[i++];t.who=w;
+  trialPanel('<div class="ctLine"><b>'+(w==="검사"?"🕴 검사":"👔 "+nm+(nm==="변호사"?"":" 변호사"))+'</b> “'+x+'”</div><div class="ctAns"><button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> '+(i<S.length?"듣는다":"판사를 바라본다")+'</button>'+(i<S.length?'<button class="dBtn" data-nk="2" id="trSkip"><b>2</b> 판사의 말로 넘어간다</button>':"")+'</div>',(step+1)+" / "+n);
+  beep(w==="검사"?392:523,.12,"square",.045);$("trNext").onclick=show;if($("trSkip"))$("trSkip").onclick=end;};show();}
 function releaseFromJail(){
  clearCourtField();
  player.jailed=false;sentenceT=0;trial=null;
@@ -10472,7 +10495,7 @@ function trialPanel(html,n){
  $("uiClose").onclick=closePanel;}
 function proPick(t){const K=Object.keys(PRO_LAW),F=p=>Math.round(LAWYERS.pro.fee(t.stars)*p.fee*rlCut("law"));if(trial!==t||t.lawyer)return;
  trialPanel('<div class="sk">👔 어느 변호사를 부를까? · 💰 '+player.money.toLocaleString()+'원</div><div class="ctAns">'+K.map((k,i)=>{const p=PRO_LAW[k],f=F(p),no=player.money<f;
-  return'<button class="dBtn gold" data-nk="'+(i+1)+'" data-pl="'+k+'"'+(no?" disabled":"")+'><b>'+(i+1)+'</b> '+p.n+' <small>'+f.toLocaleString()+'원 · 방어 '+Math.round(p.def*100)+'% · '+(no?"돈이 부족하다":p.ds)+'</small></button>';}).join("")+
+  return'<button class="dBtn gold" data-nk="'+(i+1)+'" data-pl="'+k+'"'+(no?" disabled":"")+'><b>'+(i+1)+'</b> '+p.n+' <small>'+f.toLocaleString()+'원 · '+(no?"돈이 부족하다":p.ds)+'</small></button>';}).join("")+
   '<button class="dBtn" data-nk="6" id="plBk"><b>6</b> ← 다시 고르기</button></div>');$("plBk").onclick=openTrial;
  $("uiCard").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const k=b.dataset.pl,f=F(PRO_LAW[k]);if(trial!==t||t.lawyer||player.money<f)return;
   player.money-=f;t.lawyer="pro";t.pr=k;t.topLaw=false;t.last="👔 "+PRO_LAW[k].n+" 변호사가 옆자리에 섰다";beep(660,.12,"triangle",.05);updateHUD();saveGame(false);openTrial();});}
@@ -10499,7 +10522,7 @@ function finishTrial(){
  const heavy=t.stars>=7?3:t.stars>=5?2:t.stars>=3?1:0,v=trialSc(t)+LAWYERS[t.lawyer].bonus+(t.ace===2?1:t.ace?2:0)+(proOf(t)?proOf(t).b:0)+(t.pros?2:0)-heavy;
  const fine=Math.round((300000+t.base*10000)*(1+t.stars*0.5)*rlCut("fine")/10000)*10000;
  if(!t.rigged&&!t.plea&&!t.fineSay&&v>=3&&v<5&&t.stars<5&&player.money>=fine){ /* 벌금형: 돈을 낼지 감옥에 갈지 고른다 */
-   const jt=Math.max(5,Math.round(t.base*(1-clamp(v,0,3)*0.12-(t.cut||0))));
+   const jt=Math.max(5,Math.round(t.base*ctLeft(t,v)));
    trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: 💸 벌금형</b><br>벌금 '+fine.toLocaleString()+'원을 내면 바로 풀려난다. 내지 않으면 감옥에서 형을 산다.</div>'+
     '<button class="dBtn gold" data-nk="1" id="tfPay"><b>1</b> 💸 벌금 '+fine.toLocaleString()+'원 내기 <small>바로 풀려난다</small></button>'+
     '<button class="dBtn" data-nk="2" id="tfJail"><b>2</b> 🔒 돈 아깝다, 그냥 감옥 가겠다 <small>징역 '+koT(jt)+'</small></button>');
@@ -10507,7 +10530,7 @@ function finishTrial(){
    $("tfPay").onclick=say("pay");$("tfJail").onclick=say("jail");return;}
  let title,body;
  if(t.rigged){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
-   body="판사가 멍한 눈으로 망치를 두드렸다. “피고인은… 무죄… 주인님….” 방청석이 술렁였지만 아무도 이유를 몰랐다. 압수된 "+t.seized.toLocaleString()+"원도 돌려받았다.";}
+   body="판사가 담담하게 망치를 두드렸다. “증거가 부족합니다. 피고인은 무죄.” 방청석이 술렁였지만 아무도 이유를 몰랐다. 압수된 "+t.seized.toLocaleString()+"원도 돌려받았다.";}
  else if(t.plea){sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*.9));extraSentence=0;trial=null;recAdd();enterPrison();
    title="⛓ 징역 "+koT(sentenceT);body="“재판 필요 없습니다. 그냥 감옥 가겠습니다.” 판사가 잠깐 할 말을 잃었다. 죄를 인정한 점을 보아 형을 10% 줄였다. <b>"+recTx(recN())+"</b>이 됐다.";}
  else if(v>=6){title="🕊 무죄";player.money+=t.seized;extraSentence=0;releaseFromJail();
@@ -10516,9 +10539,9 @@ function finishTrial(){
    body="반성하는 태도를 보아 풀어준다. 다음에 또 잡히면 구형이 40초 늘어난다.";}
  else if(v>=3&&t.stars<5&&player.money>=fine&&t.fineSay!=="jail"){title="💸 벌금형";player.money-=fine;extraSentence=0;releaseFromJail();
    body="벌금 "+fine.toLocaleString()+"원을 내고 풀려났다.";}
- else{const cut=clamp(v,0,3)*0.12+(t.cut||0);sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*(1-cut)));extraSentence=0;trial=null;recAdd();enterPrison();
+ else{const cut=clamp(v,0,3)*0.12+(t.cut||0),lc=lwS(t)[1],lt=lc?"<b>👔 "+lwNm(t)+" 변호사의 마지막 변론으로 형이 더 줄었다.</b> ":"";sentenceTotal=sentenceT=Math.max(5,Math.round(t.base*ctLeft(t,v)));extraSentence=0;trial=null;recAdd();enterPrison();
    title="⛓ 징역 "+koT(sentenceT);
-   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut?"구형 "+koT(t.base)+"에서 조금 줄었다. ":"구형대로 형을 산다. ")+"큰 감옥으로 옮겨진다. 일을 해서 형을 줄이거나, 탈옥할 방법을 찾아야 한다. <b>"+recTx(recN())+"</b>이 됐다.";}
+   body=(t.fineSay==="jail"?"벌금 대신 감옥을 골랐다. 방청석에서 누가 웃었다. ":v>=3?(t.stars>=5?"죄가 무거워 벌금으로 끝낼 수 없다. ":"벌금을 낼 돈이 없어 형을 산다. "):"")+(cut||lc?"구형 "+koT(t.base)+"에서 줄었다. ":"구형대로 형을 산다. ")+lt+"큰 감옥으로 옮겨진다. 일을 해서 형을 줄이거나, 탈옥할 방법을 찾아야 한다. <b>"+recTx(recN())+"</b>이 됐다.";}
  t.who="판사";trialPanel('<div class="taskBox"><b>🧑‍⚖️ 판결: '+title+'</b><br>'+body+'</div><button class="dBtn gold" data-nk="1" id="trOk"><b>1</b> 확인</button>');
  $("trOk").onclick=()=>{clearCourtField();closePanel();};
  beep(180,.12,"square",.07);setTimeout(()=>beep(150,.16,"square",.07),180);
@@ -10531,7 +10554,7 @@ function restoreTrial(d){ /* 저장된 재판: 형태가 맞을 때만 이어간
   charges:t.charges.filter(c=>Array.isArray(c)).slice(0,4).map(c=>[String(c[0]),c[1]|0]),
   pros:!!t.pros,topLaw:!!t.topLaw,lawyer:Object.prototype.hasOwnProperty.call(LAWYERS,t.lawyer)?t.lawyer:null,step:0,score:0,max:0,cut:0,last:"",openT:.05};
  trial.pr=Object.prototype.hasOwnProperty.call(PRO_LAW,t.pr)?t.pr:null;trial.ace=trial.lawyer==="gov"?t.ace===2?2:t.ace?1:0:0;if(!trial.charges.length)trial.charges=[["소란",1]];
- if(Array.isArray(t.qs)&&t.qs.length>2&&t.qs.length<16&&t.qs.every(q=>trialQOk(trial,q))){trial.qs=t.qs;trial.step=clamp(t.step|0,0,t.qs.length);trial.max=clamp(t.max|0,0,32);trial.score=clamp(t.score|0,0,trial.max);trial.cut=clamp(+t.cut||0,0,.3);}
+ if(Array.isArray(t.qs)&&t.qs.length>2&&t.qs.length<16&&t.qs.every(q=>trialQOk(trial,q))){trial.qs=t.qs;trial.step=clamp(t.step|0,0,t.qs.length);trial.max=clamp(t.max|0,0,32);trial.score=clamp(t.score|0,0,trial.max);trial.cut=clamp(+t.cut||0,0,.3);trial.rs=clamp(t.rs|0,0,9);}
  else trial.qs=trialMake(trial.charges);}
 function standDownAll(){ /* 수배 종료: 추격조·경찰차·헬기 전부 철수, 수색 기억도 지운다 */
  police.forEach(q=>{q.chase=false;q.swat=false;q.soldierSF=false;q.searchPt=null;});
@@ -10965,7 +10988,7 @@ function updateJailGuard(p,dt){ /* 경찰 갱신 대신 쓴다. true면 처리�
  p.x+=p.vx*dt;p.y+=p.vy*dt;p.walk+=dt*Math.hypot(p.vx,p.vy)*WALK_RATE;
  if(!go){p._openT=0;return true;}
  if(!isThrall(p))p.charmedT=Math.max(p.charmedT,2); /* 문을 여는 동안은 풀리지 않는다 */
- if(!p._openT){p._openT=0.01;floater(p.x,p.y-92,"🧠 …네, 주인님. 문을 열겠습니다","#f5d76e");}
+ if(!p._openT){p._openT=0.01;floater(p.x,p.y-92,"…나가셔도 됩니다","#fff");}
  if(d<=8){p._openT+=dt;
    if(p._openT>10){
      const caught=prisonAlarm>0||Math.random()<0.75,big=player.prison;
@@ -16317,7 +16340,7 @@ function startThrallJob(kind,item){
  if(kind==="errand"){if(!item)return false;player.money-=item[1];}
  thrallJob={kind,t:0,phase:"go",repeat:false,done:0,item:item?item[0]:null,price:item?item[1]:0};
  const d=THRALL_JOBS[kind];
- if(!thrallStowed)floater(thrall.x,thrall.y-132,"👑 다녀오겠습니다","#f5d76e");
+ if(!thrallStowed)floater(thrall.x,thrall.y-88,"잠깐 다녀올게요","#fff");
  if(!startThrallJob.quiet)toast(d.icon+" 수하에게 <b>"+(item?item[0]+" 심부름":d.name)+"</b>"+(item?"을":"를")+" 시켰다 (약 "+d.sec+"초)<br>일하는 동안에는 나를 지키지 못한다",3800);
  beep(784,.12,"triangle",.05);updateHUD();saveGame(false);return true;}
 function recallThrall(){
@@ -16355,7 +16378,10 @@ function thrallWalkOff(e,dt){
  e.x+=e.vx*dt;e.y+=e.vy*dt;e.walk=(e.walk||0)+dt*Math.hypot(e.vx,e.vy)*WALK_RATE;collide(e,14);return true;}
 /* 알아서 다니기: 자리 근처 보도를 천천히 돌아다닌다.
    맞고 있을 때는 false를 돌려줘 원래 행동(반격)을 하게 둔다 */
+/* 시키지 않은 시민 수하는 보통 시민처럼 지낸다 */
+const thFree=e=>{const s=thrallSlot(e);return!!s&&s.kind==="citizen"&&!e.thrallFollow&&!s.job;};
 function thrallRoam(e,dt){
+ if(thFree(e))return false;
  if(e.thrallFollow||e.stunT>0||e.poisonT>0||timeNow-(e._lastHitT||-99)<4)return false;
  e.hurtT=Math.max(0,(e.hurtT||0)-dt);e.attackT=Math.max(0,(e.attackT||0)-dt);
  e.act=null;e.path=null;e.investigate=null;
@@ -16475,7 +16501,7 @@ function thrallSpeed(e,base,fight){if(!isThrall(e))return base;
  if(fight)return 235;const d=dist(e,player);return(d>240?320:d>120?240:150)*rlUp("come");}
 /* 수하가 많을수록 한 명이 덜 말한다 (말풍선이 화면을 덮지 않게) */
 const thrallChat=(e,k)=>thralls.length>1&&isThrall(e)?k/(thralls.length*thralls.length)*1.6:k;
-function thrallTalk(e,txt){return isThrall(e)?pick(["👑 끝까지 따르겠습니다","👑 명령만 내려주십시오","👑 곁을 지키겠습니다"]):txt;}
+function thrallTalk(e,txt){return isThrall(e)?pick(["천천히 가요","어디로 갈까요?","오늘은 사람이 많네요","같이 갈게요"]):txt;}
 function thrallCandidate(x,y,r){ /* 동그라미 중심에서 가장 가까운 한 명. 악마 계약자는 제외 */
  let best=null,bd=r;
  [citizens,police,enemies].forEach(list=>list.forEach(e=>{
@@ -16544,6 +16570,8 @@ function clearThrall(){ /* 고른 수하를 자유로 돌려보낸다 */
  if(kind==="citizen"){t.maxhp=40;t.hp=Math.min(t.hp,40);t.needPath=true;}}
 function thrallPlace(){ /* 플레이어 옆 거리로 다시 세운다 */
  const t=thrall;thrallStowed=false;
+ if(!t.thrallFollow&&t.x>0&&t.x<W&&t.y>0&&t.y<H){ /* 따라오라고 하지 않았으면 있던 자리로 */
+   const L=thrallKind==="police"?police:thrallKind==="enemy"?enemies:citizens;t.vx=t.vy=0;t.path=null;t.needPath=true;collide(t,14);if(!L.includes(t))L.push(t);return;}
  const at=inInterior?interiorReturn:inStation?surfaceReturn:player; /* 실내에 있을 때는 건물 앞 거리 */
  const i=Math.max(0,thralls.indexOf(thrallCur)),a=2.6+i*1.9,q=i<4?54:92; /* 여럿이면 둘레에 나누어 선다 */
  t.x=at.x+Math.cos(a)*q;t.y=at.y+18+Math.sin(a)*q*.6;t.vx=t.vy=0;t.path=null;collide(t,14);
@@ -16584,7 +16612,7 @@ function tickThrallOne(dt){
    if(!thrallAv||!list.includes(thrallAv)){
      thrallAv={kind:t.kind,sub:t.sub,bird:t.bird,host:t.host,mtype:t.mtype,variant:t.variant,seed:t.seed,revealed:t.revealed,demon:t.demon,
        flyH:0,flyT:0,diveT:0,peckT:0,lungeT:0,fleeT:0,x:player.x-50+(thralls.indexOf(thrallCur)%4)*32,y:player.y+20+Math.floor(thralls.indexOf(thrallCur)/4)*14,vx:0,vy:0,face:player.face,walk:0,blink:3,wait:0,tx:0,ty:0,
-       role:"내 수하",aiState:"calm",hostileKind:null,hp:t.hp,maxhp:t.maxhp,dead:false,hurtT:0,attackT:0,cool:0,panic:0,
+       role:"일행",aiState:"calm",hostileKind:null,hp:t.hp,maxhp:t.maxhp,dead:false,hurtT:0,attackT:0,cool:0,panic:0,
        sprite:t.sprite,spriteH:t.spriteH,look:t.look,acc:t.acc,accCol:t.accCol,pal:t.pal};
      list.push(thrallAv);}
    thrallAv.charmedT=9999;thrallAv.panic=0;thrallAv._enemyOfPlayer=false;
@@ -16617,16 +16645,17 @@ function thrallLoadOne(d){
  else if(o.kind==="possessed"&&o.mtype)t=makePossessed(player.x,player.y);
  else if(o.kind==="lesser"&&LESSER_TYPES[o.variant]){t=makeEnemy("lesser",player.x,player.y);t.mtype=LESSER_TYPES[o.variant];}
  else return;
- Object.assign(t,o,{dead:false,stunT:0,poisonT:0,orderState:null,chatWith:null,act:null,path:null,_lastHitT:-99,_defCd:0,_threatNowT:-99});
+ const x0=t.x,y0=t.y;Object.assign(t,o,{dead:false,stunT:0,poisonT:0,orderState:null,chatWith:null,act:null,path:null,_lastHitT:-99,_defCd:0,_threatNowT:-99});
  citizens=citizens.filter(c=>c!==t);
  if(isThrall(t))return;
- thrallCur=thrallBlank();thralls.push(thrallCur);thrall=t;thrallKind=d.k;thrallStowed=true; /* 다음 프레임에 플레이어 옆에 선다 */
+ thrallCur=thrallBlank();thralls.push(thrallCur);thrall=t;thrallKind=d.k;thrallStowed=!!(t.thrallFollow||d.j);if(!t.thrallFollow&&(d.k==="citizen"&&o.npcId||!(o.x>0&&o.x<W&&o.y>0&&o.y<H))){t.x=x0;t.y=y0;} /* 다음 프레임에 플레이어 옆에 선다 */
  const j=d.j;
  if(j&&Object.prototype.hasOwnProperty.call(THRALL_JOBS,j.kind)&&(j.kind!=="errand"||ORDER_ITEMS.some(i=>i[0]===j.item&&i[1]===j.price)))
    thrallJob={kind:j.kind,t:clamp(+j.t||0,0,THRALL_JOBS[j.kind].sec),phase:"work",repeat:!!j.repeat,done:j.done|0,item:j.item||null,price:j.price|0};
 }
 function thrallNear(){let b=null,bd=58;for(const s of thralls){const d=dist(s.t,player);if(!s.stowed&&d<bd){bd=d;b=s.t;}}return b;}
-function drawThrallMark(e,indoor){ /* 금색 고리 + 왕관 이름표 + 체력 */
+function drawThrallMark(e,indoor){ /* 겉으로는 티가 나지 않는다. 다쳤을 때만 체력이 보인다 */
+ if(e.hp<e.maxhp*.97&&!indoor)hpBar(e.x,e.y-(e.spriteH&&e.sprite?95:(e.mtype&&e.mtype.h||60)+27),e.hp/e.maxhp,44,"#ff5c5c");return;
  ctx.globalAlpha=thralls.length>3?0.55:0.9;ctx.strokeStyle="#f5d76e";ctx.lineWidth=thralls.length>3?1.75:3;
  ctx.beginPath();ctx.ellipse(e.x,e.y+3,26,10,0,0,7);ctx.stroke();ctx.globalAlpha=1;
  if(indoor)return;
@@ -19523,7 +19552,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        if(t&&list.includes(t)){steer(n,t.x,t.y,thrallSpeed(n,122,true),dt);n._defCd=(n._defCd||0)-dt;
          if(dist(n,t)<52&&n._defCd<=0){n._defCd=rand(0.85,1.1);n.attackT=0.26;
            damageEntity(t,16,Math.atan2(t.y-player.y,t.x-player.x),kindOfEnt(t),false,n);
-           if(Math.random()<thrallChat(n,0.4))floater(n.x,n.y-88,"🧠 주인님을 건드리지 마!","#f5d76e");}}
+           if(Math.random()<thrallChat(n,0.4))floater(n.x,n.y-88,"그 사람 건드리지 마!","#fff");}}
        else if(isThrall(n)&&thralls.length>1){ /* 여럿이면 둘레 자기 자리로 */
          const q=thrallSlot(n).t,ca=q._charmA||0,cr=q._charmR||1,tx=player.x+Math.cos(ca)*68*cr,ty=player.y+Math.sin(ca)*44*cr+8;
          if(Math.hypot(tx-n.x,ty-n.y)>20)steer(n,tx,ty,thrallSpeed(n,92),dt);else{n.vx*=0.7;n.vy*=0.7;n.face=angLerp(n.face,Math.atan2(player.y-n.y,player.x-n.x),dt*5);}}
@@ -19667,7 +19696,8 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      if(c.fightT<=0){c.fightWith=null;c.needPath=true;c.wait=rand(1,3);
        floater(c.x,c.y-88,"어… 내가 왜 이러지?","#fff");}
      c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);return;}
-   if(c.charmedT>0){ /* 매혹·정신지배: 따라오다가, 나를 잡으려는 경찰·군인이나
+   if(c.courtSit&&c.charmedT>0&&courtOpen()&&c.panic<=0){c.vx=c.vy=0;c.face=c.courtSit.face;c.sit=c.courtSit.up?null:{face:c.courtSit.face};return;} /* 수하여도 재판 동안에는 제자리에 앉아 있는다 */
+   if(c.charmedT>0&&(!thFree(c)||timeNow-(c._lastHitT||-99)<4&&defendTarget(c))){ /* 매혹·정신지배: 따라오다가, 나를 잡으려는 경찰·군인이나
         공격자가 나타나면 가만있지 않고 달려들어 막고 반격해 나를 지킨다 */
      const gt=defendTarget(c); /* 옛 위협이 멀리 있어도 쫓아가 공격한다 */
      if(gt){c.charmedT-=dt;c.panic=0;c.act=null;c.path=null;
@@ -19679,7 +19709,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
          /* 플레이어 반대쪽으로 밀어내 체포·공격을 끊는다 */
          damageEntity(gt,13,Math.atan2(gt.y-player.y,gt.x-player.x),kindOfEnt(gt),false,c);
          if(Math.random()<thrallChat(c,0.45))floater(c.x,c.y-88,
-           pick(["🧠 주인님을 건드리지 마!","🧠 비켜! 주인님 곁에 오지 마!","🧠 내가 막겠다!"]),"#f5d76e");}
+           pick(["그 사람 건드리지 마!","비켜요! 저리 가요!","그만하라니까!"]),"#fff");}
        c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;
        collide(c,13);return;}
      if(c.orderState){updateCharmOrder(c,dt);return;} /* 명령 수행 중 */
@@ -19693,7 +19723,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        else{c.vx*=0.8;c.vy*=0.8;
          c.face=angLerp(c.face,Math.atan2(player.y-c.y,player.x-c.x),dt*5);}
        if(Math.random()<dt*thrallChat(c,0.22))
-         floater(c.x,c.y-(isThrall(c)?132:88),thrallTalk(c,pick(["💗 좋아해요!","💗 멋져요!","💗 따라갈래요","💗 사랑해요"])),"#ff8fab");
+         floater(c.x,c.y-88,thrallTalk(c,pick(["💗 좋아해요!","💗 멋져요!","💗 따라갈래요","💗 사랑해요"])),"#ff8fab");
        c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;
        collide(c,13);return;}}
    if(c.counterT>0&&c.counterTarget&&!c.counterTarget.dead){ /* 시민 반격 */
@@ -19710,7 +19740,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
    if(c.courtSit&&trial&&c.panic<=0&&c.fearT<=0){c.vx=c.vy=0;c.face=c.courtSit.face;c.sit=c.courtSit.up?null:{face:c.courtSit.face};return;}
    if(c._ct){c.courtSit=null;c.sit=null;courtRun(c,dt);return;}
    if(courtZ&&pd>1180){c.vx=c.vy=0;return;} /* 재판 동안 거리의 시민은 그 자리에서 기다린다 */
-   if(pd>1500&&c.panic<=0&&!c.npcId&&!c._enemyOfPlayer){ /* 먼 시민은 쉬고, 화면 밖 가까운 곳으로 옮겨 밀도 유지. 단 적으로 기억된 시민은 그 자리 그대로 둔다 */
+   if(pd>1500&&c.panic<=0&&!c.npcId&&!c._enemyOfPlayer&&!isThrall(c)){ /* 먼 시민은 쉬고, 화면 밖 가까운 곳으로 옮겨 밀도 유지. 단 적으로 기억된 시민은 그 자리 그대로 둔다 */
      c._farT=(c._farT||0)+dt;c.vx=c.vy=0;
      if(c._farT>2.2){c._farT=0;
        for(let tr=0;tr<14;tr++){const a=rand(0,6.28),d=rand(720,1180);
@@ -19855,7 +19885,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        steer(p,t.x,t.y,thrallSpeed(p,124,true),dt);p._defCd=(p._defCd||0)-dt;
        if(dist(p,t)<54&&p._defCd<=0){p._defCd=rand(0.85,1.1);p.attackT=0.26;
          damageEntity(t,20,Math.atan2(t.y-player.y,t.x-player.x),kindOfEnt(t),false,p);}
-       if(Math.random()<dt*thrallChat(p,0.3))floater(p.x,p.y-(isThrall(p)?132:92),"🧠 주인님을 건드리지 마라!","#f5d76e");
+       if(Math.random()<dt*thrallChat(p,0.3))floater(p.x,p.y-92,"그 사람은 건드리지 마십시오!","#fff");
        p.x+=p.vx*dt;p.y+=p.vy*dt;p.walk+=dt*Math.hypot(p.vx,p.vy)*WALK_RATE;
        collide(p,14);return;}
      else{
@@ -31855,7 +31885,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p278";
+const BUILD="20261231-p279";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
