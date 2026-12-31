@@ -3,7 +3,7 @@
 cd "$(dirname "$0")"; B=srcbak
 if [ ! -d $B/.git ]; then mkdir -p $B; git -C $B init -q -b source-backup; git -C $B remote add origin "$(git -C st remote get-url origin)"; for k in user.name user.email; do git -C $B config $k "$(git -C st config $k)"; done; fi
 find $B -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-mkdir -p $B/wk $B/on
+mkdir -p $B/wk $B/on $B/hold; cp hold/*.webp $B/hold/ 2>/dev/null
 cp turn.html *.py *.js *.css *.cjs *.json *.sh $B/ 2>/dev/null; cp wk/pre_vl.html wk/*.json $B/wk/ 2>/dev/null
 cp on/*.py on/*.js on/*.json on/*.cjs $B/on/ 2>/dev/null
 mkdir -p $B/app; cp -r app/src app/res app/AndroidManifest.xml app/mk.sh $B/app/ # 서명 열쇠(app/key)는 절대 넣지 않는다
