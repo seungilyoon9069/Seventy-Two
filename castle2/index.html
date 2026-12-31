@@ -26746,6 +26746,7 @@ function hkHtml(){const q=story.hk;if(!q)return"";const E=hkEv();
    시민과 똑같이 생겼고 이름표도 예고도 없다. 한 번에 한 사건만 나온다. 저장하지 않는다 */
 const SLY_PAY=3000000,SLY_NM={pick:"소매치기",car:"차량 절도",call:"전화 사기",staff:"변장 절도"};
 let sly={t:rand(110,170)};
+const slyCallAt=()=>{try{const v=+localStorage.getItem("castle-call")||0;return v>Date.now()+36e5?0:v;}catch(e){return slyCallAt.m||0;}},slyCallSet=()=>{const v=Date.now()+rand(30,50)*6e4;slyCallAt.m=v;try{localStorage.setItem("castle-call",v);}catch(e){}};let slyWho=-1;
 const slyReset=(a,b)=>{citizens.forEach(c=>{c._sly=null;c._slyC=null;});interiorNPCs.forEach(n=>{n._sly=null;});cars.forEach(c=>{c._slyC=null;});sly={t:rand(a||260,b||420),last:sly.k||sly.last};updateHUD();};
 const slyOk=c=>!c.dead&&!c.npcId&&!c.fix&&!c.press&&!c.courtSit&&!c._run&&!c._brw&&!c._cuf&&!c._deal&&!isThrall(c)&&!(c.charmedT>0)&&!(c.panic>0)&&!c._enemyOfPlayer;
 const slyFree=()=>hkCalm()&&!ride&&!war&&!hkTail()&&!knRunner()&&!enemies.some(e=>!e.dead&&(e.aggro||e._hk)&&dist(e,player)<520);
@@ -26757,7 +26758,7 @@ function slyStart(k){ /* 준비가 안 되면 false */
  if(k==="car"){if(inInterior||inStation||player.inCar)return false;
   const v=myCars().filter(c=>!c.dead&&!c.burning&&!c.driver&&!c.towT&&!isRudolph(c)&&dist(c,player)>190&&dist(c,player)<950).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(!v)return false;
   const a=near(0,420,v)[0];if(!a)return false;sly={k,s:0,a:slyMe(a,"car"),v,q:0,end:70};return true;}
- if(k==="call"){if(player.inCar||player.money+bank.dep<3000000)return false;sly={k,s:0};slyRing();return true;}
+ if(k==="call"){if(player.inCar||inInterior||inStation||Date.now()<slyCallAt()||player.money+bank.dep<3000000)return false;sly={k,s:0};slyRing();return true;}
  if(k==="staff"){if(!inInterior||!["shop","conv","food"].includes(inInterior.kind)||foodHall()||(inInterior.floor||1)>1)return false;
   const n=interiorNPCs.filter(n=>!n.dead&&!n.clerk&&n.role==="손님"&&!n.sit)[0];if(!n)return false;n.role="직원";n._sly="staff";n.stay=true;sly={k,s:0,n,at:inInterior.name};return true;}
  return false;}
@@ -26819,7 +26820,7 @@ const SLY_CALL=[ /* 진짜와 사기가 똑같은 말로 걸려 온다. 물어�
   a:b=>{const d=bank.loan;return b?"남은 대출은 <b>"+wonKo(slyNear(d))+"</b>으로 나옵니다.":d>=1e4?"남은 대출은 <b>"+wonKo(Math.floor(d/1e4)*1e4)+"</b>으로 나옵니다.":"남은 대출은 <b>없으십니다</b>.";}}];
 SLY_CALL[1].a=b=>{const n=myCars().length,k=b?(n?n+pick([1,2,n>1?-1:3]):irand(1,2)):n;return k?"등록된 차는 <b>"+k+"대</b>로 나옵니다. 맞으시죠?":"등록된 차는 <b>없는 것</b>으로 나옵니다. 맞으시죠?";};
 const slyNear=d=>d>=1e4?Math.max(1e4,Math.round(d*pick([.6,.7,1.3,1.5])/1e4)*1e4+(d<5e4?5e4:0)):pick([120,350,780,1500])*1e4;
-function slyRing(i,b){const C=SLY_CALL[i===undefined?irand(0,2):i],bad=b===undefined?Math.random()<.55:!!b;beep(880,.09,"square",.03);setTimeout(()=>beep(880,.09,"square",.03),190);
+function slyRing(i,b){slyCallSet();if(i===undefined){i=pick([0,1,2].filter(n=>n!==slyWho));slyWho=i;}const C=SLY_CALL[i],bad=b===undefined?Math.random()<.55:!!b;beep(880,.09,"square",.03);setTimeout(()=>beep(880,.09,"square",.03),190);
  const amt=Math.max(100000,Math.round(Math.min((player.money+bank.dep)*.02,3e7)/1e4)*1e4),end=f=>()=>{closePanel();f();};sly.bad=bad;
  const show=(l,asked)=>storyDlg({sprite:C.n==="한강은행"?"bteller":"cop0",name:C.n,sub:"📱 전화 · "+C.s,lines:l,btns:[
   {t:"📱 진행해 달라고 한다",fn:end(()=>{if(!bad){const g=irand(5,30)*100000;player.money+=g;sCoin();toast("📱 <b>"+C.n+"</b>에서 "+C.g+" <b>"+wonKo(g)+"</b>이 들어왔다",4200);slyReset();return;}
@@ -31287,7 +31288,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p253";
+const BUILD="20261231-p254";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
