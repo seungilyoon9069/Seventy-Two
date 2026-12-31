@@ -624,7 +624,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #bossFill{height:100%;width:100%;background:linear-gradient(#ff5a5a 50%,#c2182b 50%)}
 @media(max-width:760px){#bossBar{top:calc(214px + env(safe-area-inset-top,0px));width:56vw;left:7px;transform:none;font-size:11.5px}}
 .vdIn{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;margin:4px 0;background:#f4ecd8;color:#1a1424;border:2px solid #1a1424;border-radius:4px;font:inherit;font-size:16px}
-#btnInfo{position:absolute;left:50%;transform:translateX(-50%);z-index:9;display:none;padding:8px 14px;font:inherit;font-size:13.5px;white-space:nowrap;cursor:pointer;background:linear-gradient(#3a3128,#1d1815);color:#f3dfae;border:1px solid #cfa55f;box-shadow:0 0 0 2px #0a0908,0 4px 8px rgba(0,0,0,.5)}
+#btnInfo{position:absolute;z-index:7;display:none;width:22px;height:22px;padding:0;border-radius:50%;font:bold 13px/20px sans-serif;text-align:center;cursor:pointer;opacity:.72;background:#1d1815;color:#f3dfae;border:1px solid #cfa55f}#btnInfo:hover{opacity:1}#btnInfo::before{content:"";position:absolute;inset:-6px -8px -12px -16px}
 #wrap.driving #btnInfo{display:none!important}
 .phI{background:url(assets/phone-v1.webp) 50%/contain no-repeat!important}
 .phNew{position:relative}.phNew::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#ff3b4a;border:2px solid #17121f}
@@ -1322,7 +1322,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button type="button" class="hs hsPc" id="hsPc3"><span class="hsIn"></span><span class="hsKey">4</span></button>
   <button type="button" class="hs hsPc" id="hsPc4"><span class="hsIn"></span><span class="hsKey">5</span></button>
 </div>
-<button id="prompt" type="button" aria-label="상호작용"></button><button id="btnInfo" type="button">ℹ️ 가게 정보</button><canvas id="vaultDial" width="128" height="150" aria-label="금고 다이얼"></canvas>
+<button id="prompt" type="button" aria-label="상호작용"></button><button id="btnInfo" type="button" aria-label="가게 정보" title="가게 정보 (N)">i</button><canvas id="vaultDial" width="128" height="150" aria-label="금고 다이얼"></canvas>
 <div id="toast" class="panel"></div>
 <div id="doorBell" role="alertdialog" aria-label="현관문 초인종">
   <div id="doorBellTitle">🔔 딩동! 현관문 초인종</div>
@@ -25583,8 +25583,11 @@ function openShopInfo(o){
   (b?'<button class="dBtn gold" id="siIn">🚪 들어가기</button>':"")+(z?'<button class="dBtn'+(mine?" gold":"")+'" id="siBuy">'+(mine?"👑 운영하기 · 팔기":bizNo(z)?"🤝 주인이 나에게 팔지 않는다":"🤝 사기 "+wonKo(ask))+'</button>':"")+'<button class="dBtn" id="siRich">🏙 서울 부자 순위</button>');
  $("uiClose").onclick=closePanel;const a=$("siIn");if(a)a.onclick=()=>{closePanel();enterBuilding(b);};if($("siBuy"))$("siBuy").onclick=()=>openBizOne(z);$("siRich").onclick=()=>openRich();}
 /* 가게 앞에 서면 들어가기와 함께 뜨는 단추 */
-let _siS="";function siBtn(){const o=siNear(),b=$("btnInfo"),on=o&&$("uiPanel").style.display!=="flex"&&mode==="play",p=$("prompt"),pc=!isTouch(),s=on?(pc?"p"+p.offsetTop+"|"+VW+"|"+VH:"t"+VW+"x"+VH):"";if(s===_siS)return;_siS=s;if(!on){b.style.display="none";return;}
- b.textContent=pc?"ℹ️ 가게 정보 (N)":"ℹ️ 가게 정보";b.style.display="block";b.style.bottom=pc?Math.round(b.offsetParent.clientHeight-p.offsetTop+8)+"px":getComputedStyle(p).bottom;}
+let _siS="",_siX=0,_siY=0,_siT=0;function siBtn(){ /* 가게 정보: 가운데를 가리지 않게 휴대폰 단추 바로 아래에 작은 동그라미로만 둔다 */
+ /* 지나갈 때는 안 뜬다. 가게 앞에 멈춰 서서 0.8초가 지나야 뜬다 */
+ const now=performance.now();if(Math.hypot(player.x-_siX,player.y-_siY)>3){_siX=player.x;_siY=player.y;_siT=now;}
+ const b=$("btnInfo"),ph=$("btnPh"),on=siNear()&&now-_siT>800&&mode==="play"&&$("uiPanel").style.display!=="flex"&&ph.style.display==="block",s=on?ph.style.top+"|"+ph.style.right:"";if(s===_siS)return;_siS=s;
+ b.style.display=on?"block":"none";if(on){b.style.top=parseFloat(ph.style.top)+45+"px";b.style.right=Math.max(2,parseFloat(ph.style.right)-1)+"px";}}
 /* 서울 부자 순위 */
 const bvW=v=>wonKo(Math.round(v/1e4)*1e4);
 const bvMe=()=>player.money+(bank.dep||0)+(stocks?stockValue():0)+bizMine().reduce((a,z)=>a+bizSell(z),0)+PROPERTIES.filter(h=>ownedHomes.has(h.id)).reduce((a,h)=>a+homeSell(h),0);
@@ -30955,7 +30958,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-257";
+const BUILD="20261231-258";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
