@@ -53,7 +53,7 @@ R('name:KILLERS[3].name,until:Infinity','name:KILLERS[3].name+" "+KILLERS[3].who
 R('enemies.find(e=>e._hk&&!e.dead)||F(q.s===4?HK_PATH[0]:HK_END)','(hkVl()?F(VL_FRONT):enemies.find(e=>e._hk&&!e.dead)||F(q.s===4?HK_PATH[0]:HK_END))')
 R('if(q.s===4){if(!p.flag)','if(q.s===4&&!q.c){if(!p.flag)')
 R('["","단서가 나온 곳","노점상","노점상","","남산공원"]','["","단서가 나온 곳","노점상","노점상","반포 대저택","남산공원"]')
-assert s.count('20261230-229')>=1;s=s.replace('20261230-229','20261231-287') # BUILD-230
+assert s.count('20261230-229')>=1;s=s.replace('20261230-229','20261231-288') # BUILD-230
 import vlp2,vlp3,vlp4,vlp5,vlp6,vlp7,vlp8,vlp9,vlp10,vlp11,vlp12,vlp13,vlp14,vlp15,vlp16,vlp17,vlp18,vlp19,vlp20,vlp21
 for m in(vlp2,vlp3,vlp4,vlp5,vlp6,vlp7,vlp8,vlp9,vlp10,vlp11,vlp12,vlp13,vlp14,vlp15,vlp16,vlp17,vlp18,vlp19,vlp20,vlp21):s=m.go(s)
 open(F,'w',encoding='utf8').write(s)

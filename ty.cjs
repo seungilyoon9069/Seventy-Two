@@ -1,0 +1,10 @@
+/* 글자판을 흉내 낸다: visualViewport 높이를 줄인다. a=폰 세움 b=폰 눕힘 r=글자판이 화면 자체를 줄이는 앱 */
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([['a',390,780,440],['b',780,390,190],['r',360,740,330]].map(async([n,w,h,k])=>{const c=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+await p.addInitScript(()=>{localStorage.setItem('castle-dir','land');if(window===top){const V=new EventTarget();V.k=0;Object.defineProperties(V,{height:{get(){return V.k||innerHeight}},offsetTop:{get(){return 0}},width:{get(){return innerWidth}}});Object.defineProperty(window,'visualViewport',{get(){return V}})}});
+await p.goto('http://localhost:8123/demon/turn.html');await p.waitForSelector('#castleHost');await p.waitForTimeout(3500);const f=p.frames().find(f=>f!==p.mainFrame());
+await f.evaluate(()=>{startNewGame();mode='play';closePanel()});await p.waitForTimeout(1000);
+await f.evaluate(()=>{closePanel();const S=rvS();S.ph[0].o=1;openChat(0);const L=$('phLog');L.insertAdjacentHTML('beforeend','<div class="phM"><span>무슨 일이지?</span></div>');$('phIn').focus()});
+if(n==='r')await p.setViewportSize({width:w,height:k});else await p.evaluate(k=>{visualViewport.k=k;visualViewport.dispatchEvent(new Event('resize'))},k);await p.waitForTimeout(500);
+const q=()=>f.evaluate(()=>{const r=$('phIn').getBoundingClientRect(),c=$('uiCard').getBoundingClientRect();return innerWidth+'x'+innerHeight+' 입력칸 '+[r.left,r.top,r.right,r.bottom].map(Math.round)+' 창 '+[c.left,c.top,c.right,c.bottom].map(Math.round)});
+console.log(n,await q(),await p.evaluate(()=>castleHost.style.transform));await p.screenshot({path:'shots/ty_'+n+'.jpg',type:'jpeg',quality:80});
+await f.evaluate(()=>{$('phIn').blur()});if(n==='r')await p.setViewportSize({width:w,height:h});else await p.evaluate(()=>{visualViewport.k=0;visualViewport.dispatchEvent(new Event('resize'))});await p.waitForTimeout(700);console.log(n,'다 쓰고',await f.evaluate(()=>innerWidth+'x'+innerHeight),er.join()||'오류 없음')}));await b.close()})()
