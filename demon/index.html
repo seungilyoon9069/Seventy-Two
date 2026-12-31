@@ -3012,7 +3012,7 @@ const LESSER_TYPES=[
    제압(처치)해도 범죄가 아니며 신고·수배가 뜨지 않는다 (정당방위).
    전부 플레이어와 같은 네모 점(BLOCK) 크기로 그린다. */
 const CITY_TYPES={
- rat:   {name:"하수구 쥐",  h:34,hp:26, speed:104,dmg:4, aggro:235,cool:0.9,exp:12,money:[300,900],   col:"#aeb6bf"},
+ rat:   {name:"하수구 쥐",  h:18,hp:26, speed:104,dmg:4, aggro:235,cool:0.9,exp:12,money:[300,900],   col:"#aeb6bf"},
  pigeon:{name:"광장 비둘기",h:42,hp:30, speed:96, dmg:5, aggro:265,cool:1.7,exp:14,money:[400,1100],  col:"#a8c8ec"},
  robber:{name:"강도",       h:72,hp:115,speed:97, dmg:11,aggro:345,cool:1.35,exp:42,money:[9000,22000],col:"#ff8a8a"},
  drunk: {name:"취객",       h:72,hp:98, speed:47, dmg:8, aggro:255,cool:2.6,exp:34,money:[3000,9000], col:"#ffd166"},
@@ -3123,7 +3123,7 @@ function makePossessed(x,y){
  const t=host==="human"
    ?{name:"빙의된 시민",h:72,hp:105,speed:92,dmg:12,aggro:260,cool:1.1,exp:44,money:[2600,5200],col:"#e879f9"}
    :host==="rat"
-   ?{name:"빙의된 쥐",h:34,hp:48,speed:122,dmg:8,aggro:240,cool:0.9,exp:26,money:[1200,2600],col:"#e879f9"}
+   ?{name:"빙의된 쥐",h:18,hp:48,speed:122,dmg:8,aggro:240,cool:0.9,exp:26,money:[1200,2600],col:"#e879f9"}
    :{name:"빙의된 비둘기",h:42,hp:52,speed:112,dmg:9,aggro:250,cool:1.0,exp:28,money:[1400,3000],col:"#e879f9"};
  return{kind:"possessed",host,sub:host==="human"?null:host,x,y,homeX:x,homeY:y,
   vx:0,vy:0,angle:rand(0,6.28),face:rand(0,6.28),walk:rand(0,6),
@@ -4320,10 +4320,9 @@ function pxMap(c,x,y,flip,rows,pal){
    if(ch==="."||!pal[ch])continue;
    const bx=flip?(w-1-i):i;
    px(c,x+(bx-w/2)*BLOCK,y+j*BLOCK,BLOCK,BLOCK,pal[ch]);}});}
-/* 쥐: 컨펌한 들쥐 이미지(작고 어두운 회색·긴 분홍 꼬리)를 그대로 잘라 만든 시트.
-   0~7 뛰기(다리 교차·꼬리 흔들림·몸 들썩임), 8~11 가만히(꼬리 살랑·숨쉬기·킁킁).
-   원본이 왼쪽을 보므로 오른쪽으로 갈 때만 뒤집는다. 1점=1블록 네모 픽셀. */
-const RAT_IMG=new Image();RAT_IMG.src="assets/rat-sheet.png";
+/* 쥐: 새 그림(rat-v2). 한 칸 176×96, 오른쪽을 본다. 0 서기 1 앞발 들기 2 몸 모으기 3·4 뻗기 5 딛기.
+   키는 사람 발목쯤이라 작다. RAT_Q = 그림 1점이 게임에서 차지하는 크기 */
+const RAT_IMG=new Image(),RAT_Q=.212,RAT_RUN=[2,3,4,5];RAT_IMG.src="assets/rat-v2.webp";
 RAT_IMG.onload=()=>{const t=document.createElement("canvas");
  t.width=RAT_IMG.naturalWidth;t.height=RAT_IMG.naturalHeight;
  const tc=t.getContext("2d");tc.drawImage(RAT_IMG,0,0);
@@ -4333,21 +4332,16 @@ function drawRat(c,e){
  const moving=Math.hypot(e.vx,e.vy)>8;
  if(Math.abs(Math.cos(e.face))>0.25)e._ratFx=Math.cos(e.face)<0?-1:1;
  const fx=e._ratFx||1;
- pxEllipse(c,e.x+2,e.y+2,17,4.5,"rgba(16,20,14,.30)",3);
  if(!RAT_IMG.complete||!RAT_IMG.naturalWidth)return; /* 로딩 중엔 다른 그림체로 대체하지 않는다 */
- let frame;
- if(moving){const ph=((e.walk%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-  frame=Math.floor(ph/(Math.PI*2)*8)%8;}
- else frame=8+(Math.floor(timeNow*1.7+e.seed)%4);
- const lunge=e.attackT>0?Math.sin((1-e.attackT/0.26)*Math.PI)*7:0;
- c.save();
- c.translate(snapB(e.x+fx*lunge),snapB(e.y+1));
- c.scale(fx>0?-1:1,1); /* 원본은 왼쪽을 본다 */
- c.imageSmoothingEnabled=false; /* 네모 픽셀 그대로 */
- c.drawImage(RAT_IMG,frame*56,0,56,21,-19*BLOCK,-18*BLOCK,56*BLOCK,21*BLOCK);
- if(e.hurtT>0&&RAT_IMG._tint){c.globalAlpha=Math.min(.6,e.hurtT*2.2);
-  c.drawImage(RAT_IMG._tint,frame*56,0,56,21,-19*BLOCK,-18*BLOCK,56*BLOCK,21*BLOCK);
-  c.globalAlpha=1;}
+ const at=e.attackT>0,T=Math.PI*2,ph=((e.walk%T)+T)%T/T,idle=(timeNow*.45+(e.seed||0))%1;
+ const frame=at?e.attackT>.13?3:1:moving?RAT_RUN[Math.floor(ph*4)%4]:idle>.72&&Math.sin(timeNow*9)>-.2?1:0;
+ const hop=moving&&!at?Math.max(0,Math.sin(ph*T-.6))*1.6:0,lunge=at?Math.sin((1-e.attackT/0.26)*Math.PI)*5:0,br=moving||at?1:1+Math.sin(timeNow*4+(e.seed||0))*.018;
+ c.save();c.fillStyle="rgba(16,20,14,.32)";c.beginPath();c.ellipse(e.x+fx*lunge,e.y+.6,9-hop,2.3,0,0,T);c.fill();
+ c.translate(e.x+fx*lunge,e.y+1-hop);
+ c.scale(fx,br);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+ const dr=m=>c.drawImage(m,frame*176,0,176,96,-100*RAT_Q,-78*RAT_Q,176*RAT_Q,96*RAT_Q);
+ dr(RAT_IMG);
+ if(e.hurtT>0&&RAT_IMG._tint){c.globalAlpha=Math.min(.6,e.hurtT*2.2);dr(RAT_IMG._tint);}
  c.restore();
 }
 /* ===== 거리의 새 =====
@@ -4510,8 +4504,8 @@ function drawPossessed(c,e){
  const t=e.mtype,sign=e.revealed||e.signOn>0;
  const twitch=sign?Math.round(Math.sin(timeNow*23+e.seed)*1.6)*BLOCK*0.5:0;
  if(sign){ /* 길게 늘어진 악마 그림자 */
-   pxEllipse(c,e.x+16,e.y+5,e.host==="human"?44:30,9,"rgba(40,8,60,.42)",3);
-   pxEllipse(c,e.x+30,e.y+3,e.host==="human"?30:20,6,"rgba(40,8,60,.30)",3);}
+   pxEllipse(c,e.x+(e.host==="rat"?7:16),e.y+(e.host==="rat"?2:5),e.host==="human"?44:e.host==="rat"?15:30,e.host==="rat"?4:9,"rgba(40,8,60,.42)",3);
+   if(e.host!=="rat")pxEllipse(c,e.x+30,e.y+3,e.host==="human"?30:20,6,"rgba(40,8,60,.30)",3);}
  if(e.revealed){ /* 오로라 + 뒤에 선 악마 그림자 */
    const pulse=0.6+Math.sin(timeNow*4+e.seed)*0.2;
    for(let r=3;r>=1;r--){c.globalAlpha=0.05*pulse*r;
@@ -4523,7 +4517,8 @@ function drawPossessed(c,e){
  if(e.host==="rat")drawRat(c,e);
  else if(e.host==="pigeon")drawPigeon(c,e);
  else{drawHuman(e,e.x+twitch,e.y,e.face,e.walk,Math.hypot(e.vx,e.vy)>8,e.attackT,e.hurtT);}
- if(sign){ /* 붉게 빛나는 눈 */
+ if(sign&&e.host==="rat"){const ex=e.x+(e._ratFx||1)*7,ey=e.y-9;c.globalAlpha=.4;px(c,ex-3,ey-2,6,4.5,"#ff2244");c.globalAlpha=1;px(c,ex-1,ey-1,2.2,2.2,"#ff5a72");}
+ else if(sign){ /* 붉게 빛나는 눈 */
    const ey=e.host==="human"?e.y-66:e.y-t.h+8;
    const ex=e.x+Math.cos(e.face)*7;
    c.globalAlpha=0.35;px(c,ex-11,ey-4,26,12,"#ff2244");c.globalAlpha=1;
@@ -4546,7 +4541,7 @@ function drawCityEnemy(c,e){
  const topY=e.y-(e.sub==="pigeon"?e.flyH:0)-t.h-(e.npcId==="hg-sera"?20:0);
  const near=dist(e,player)<(e.sub==="gang"||e.sub==="guard"?300:460);
  if((e.sub==="killer"||e.vil==="fire"||e.vil==="twin")&&!e.outed)return; /* 정체를 들키기 전에는 이름표도 없다 */
- if(birdCalm(e)&&!isThrall(e)&&!(e.hp<e.maxhp))return;
+ if((birdCalm(e)||e.sub==="rat")&&!isThrall(e)&&!(e.hp<e.maxhp))return;
  if(e._sn&&(e._foe||e._ck<.6))return; /* 숨은 저격수는 이름표도 없다 */
  if(isCrew(e)&&e._mm){if(e.hp<e.maxhp*.98)labelQueue.push(()=>hpBar(e.x,Math.min(topY-7,e.y-HUMAN_H*(e.sprite==="m-jin"?JIN_H:1)-14),e.hp/e.maxhp,30,t.col));return;} /* 우리 팀은 이름표가 없다. 다쳤을 때 체력만 보인다 */
  if(near||e.aggro||e.provoked||e.hp<e.maxhp)labelQueue.push(()=>{
@@ -19549,7 +19544,7 @@ function updateCityEnemy(e,d,t,dt){
        const a=Math.atan2(player.y-e.y,player.x-e.x);
        steer(e,player.x+Math.cos(a+Math.PI/2)*wob*0.4,player.y+Math.sin(a+Math.PI/2)*wob*0.4,e.speed,dt);
        if(d<42&&e.cool<=0){e.cool=t.cool*rand(0.8,1.2);e.attackT=0.26;hurtPlayer(t.dmg,e.face,e);
-         if(Math.random()<0.4)floater(e.x,e.y-40,"찍!","#e8e0d0");}}
+         if(Math.random()<0.4)floater(e.x,e.y-24,"찍!","#e8e0d0");}}
    }else if(((d<150&&stealthT<=0)||e.scaredT>0)&&!player.jailed&&!player.dead){
      /* 가까이 가면 흩어져 도망간다 (각자 다른 방향으로) */
      const a=Math.atan2(e.y-player.y,e.x-player.x)+Math.sin(e.seed*7)*0.7;
@@ -30960,7 +30955,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-256";
+const BUILD="20261231-257";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
