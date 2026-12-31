@@ -7982,6 +7982,7 @@ function drawExpansion(vx,vy,vw,vh){
  EXP_LABELS.forEach(([x,y,t,c])=>{if(inView(x,y,340))districtLabel(x,y,t,c);});
 }
 function drawDistricts(vx,vy,vw,vh){
+ texFill(5480,0,2120,4620,"pave");texFill(0,4540,7600,1240,"paveWarm"); /* 동쪽·남쪽 땅. 길과 물이 그 위에 그려지게 맨 먼저 깐다 */
  /* 지역별 바닥 톤 — 어디를 봐도 빈 공간이 없게 */
  texFill(2400,440,5200,760,"pave");      /* 종로 북쪽·대학로 */
  texFill(2400,2560,5200,470,"paveWarm"); /* 청계천 남쪽·동대문 */
@@ -8005,10 +8006,7 @@ function drawDistricts(vx,vy,vw,vh){
  districtLabel(2900,1128,"인사동","#ffb3c8");
  /* 탑골공원 */
  lawnRect(3620,1240,480,428,TEX.grassDark,6,14,40);px(ctx,3620,1240,480,12,"#a89d84");px(ctx,3620,1656,480,12,"#a89d84");
- px(ctx,3820,1330,80,240,"#8a8f9a"); /* 팔각정 기단 */
- for(let t=0;t<3;t++){const rw=150-t*34;px(ctx,3860-rw/2,1300-t*38,rw,26,"#4a5a52");px(ctx,3860-rw/2,1300-t*38,rw,6,"#67806f");}
- px(ctx,3846,1330,28,180,"#c9b18c");
- districtLabel(3860,1212,"탑골공원","#a8dc8a");
+ districtLabel(3860,1284,"탑골공원","#a8dc8a");
  /* 청계천 */
  texFill(2300,2200,5100,360,"slate");
  texFill(2300,2310,5100,140,"stream");
@@ -8026,10 +8024,6 @@ function drawDistricts(vx,vy,vw,vh){
  districtLabel(3800,2168,"청 계 천","#7fd0ff");
  /* 남대문시장 */
  texFill(2020,3060,1020,980,"dirt");
- if(vy<4040&&vy+vh>3060)for(let i=0;i<26;i++){const hx=hash2(i*7,3),hy=hash2(i*3,9);
-  const sx=2080+hx*900,sy=3120+hy*860;if(!inView(sx,sy,80))continue;
-  px(ctx,sx,sy,54,34,["#c22f3d","#2e6da8","#e8a13c","#4d8a5c"][i%4]);
-  px(ctx,sx+4,sy+22,46,12,"#e8dcc0");}
  districtLabel(2530,3028,"남대문시장","#ffb020");
  /* 명동 */
  texFill(3460,3000,4140,1620,"plaza");
@@ -8041,10 +8035,6 @@ function drawDistricts(vx,vy,vw,vh){
    for(let i=0;i<3;i++)ctx.fillRect(rx+14+i*42,cy-29,26,58);}));
  [3364,3800].forEach(ry=>[3700,4200,4700,5200].forEach(cx=>{
    for(let i=0;i<2;i++)ctx.fillRect(cx-29,ry+14+i*42,58,26);}));
- if(vy<4620&&vy+vh>3000&&vx<7600&&vx+vw>3460)for(let i=0;i<40;i++){const hx=hash2(i*11,6),hy=hash2(i*5,12);
-  const sx=3520+hx*3900,sy=3060+hy*1420;if(!inView(sx,sy,70))continue;
-  px(ctx,sx,sy,10,44,"#3a3f4a");px(ctx,sx-16,sy-30,42,32,["#e87a96","#e8c84a","#6fc48a","#5aa8d8","#b08fd8"][i%5]);
-  px(ctx,sx-11,sy-22,32,5,"rgba(255,255,255,.85)");px(ctx,sx-11,sy-13,22,5,"rgba(255,255,255,.7)");}
  districtLabel(4460,2972,"명 동","#ff8fab");
  /* 덕수궁 돌담길 */
  lawnRect(120,3060,700,1300,TEX.grassDark);
@@ -8055,19 +8045,12 @@ function drawDistricts(vx,vy,vw,vh){
  roadV(940,3040,720,2760);
  districtLabel(1300,4480,"서울역 방향","#7fd0ff");
  /* ===== 새 지역: 대학로·창경궁·동대문·을지로·서울역·남산·한남·한강 ===== */
- texFill(5480,0,2120,4620,"pave");              /* 동쪽 땅 */
- texFill(0,4540,7600,1240,"paveWarm");          /* 남쪽 땅 */
  lawnStrip(2400,7600,30,300,TEX.grassDark,1,1);         /* 창경궁·북쪽 녹지 */
  lawnRect(5560,30,280,1690,TEX.grassDark,6,14,30);         /* 창경궁 */
  lawnRect(5620,60,160,1630,TEX.grass,6,14,40);
  for(let i=0;i<8;i++)px(ctx,5560,120+i*210,280,10,"#a89d84");
  districtLabel(5700,250,"창경궁","#a8dc8a");
  /* 동대문 (흥인지문) */
- texFill(5520,1500,280,190,"slate");
- px(ctx,5520,1500,280,16,"#9d9684");
- px(ctx,5580,1540,160,96,"#c9b18c");
- for(let t=0;t<2;t++){const rw=210-t*44;px(ctx,5660-rw/2,1512-t*30,rw,24,"#3d4048");px(ctx,5660-rw/2,1512-t*30,rw,6,"#565d68");}
- px(ctx,5628,1596,64,62,"#3a3428");
  districtLabel(5660,1458,"동대문","#ffd60a");
  /* 새 대로 */
  roadV(5830,300,150,5480);roadV(6730,300,150,5480);
@@ -8084,11 +8067,6 @@ function drawDistricts(vx,vy,vw,vh){
  districtLabel(6350,448,"대 학 로","#ffb3c8");
  districtLabel(6350,1646,"동 대 문","#ffd60a");
  districtLabel(6350,2972,"을 지 로","#f2a541");
- /* 동대문시장 좌판 */
- if(vy<3040&&vy+vh>2560&&vx+vw>5480)for(let i=0;i<22;i++){const hx=hash2(i*7,21),hy=hash2(i*3,27);
-  const sx=5560+hx*1900,sy=2880+hy*110;if(!inView(sx,sy,80))continue;
-  px(ctx,sx,sy,54,34,["#b84a52","#4a7aa8","#d89a4c","#5c9470"][i%4]);
-  px(ctx,sx+4,sy+22,46,12,"#e8dcc0");}
  /* 남산공원 */
  lawnRect(2300,4782,2100,938,TEX.grassDark,14,26,120);
  drawTrails(TRAILS.filter(T=>T.p[0][1]===5640&&T.p[0][0]<4400));
@@ -15050,7 +15028,14 @@ KN.forEach(k=>{NAMED_NPCS.push({id:k.id,name:k.n,role:k.t,sprite:k.s,x:k.x,y:k.y
 function knDress(c,k){Object.assign(c,{fix:k,title:k.t,age:k.a,look:k.l,acc:null,umbrella:false,zone:{x0:k.x-10,x1:k.x+10,y0:k.y-10,y1:k.y+10},face:Math.PI/2});}
 /* 얼굴 그림도 거리에서 입은 옷 색 그대로 보여 준다 */
 const _knFace={};
-function knFace(c,el){const id=c.sprite+"|"+(c.look||0);if(_knFace[id]){el.style.cssText+=";background-image:url("+_knFace[id]+");background-size:100% 100%;background-position:0 0";return;}
+/* 거리에서 보이는 그림 그대로 앞모습만 잘라 대화창 얼굴로 쓴다 */
+const _fkFace={};
+function fkFace(c,el,n){if(!el)return false;fkOf(c);let k=c.fk&&c._fs===c.sprite?c.fk:null,F=k&&FOLK8[k];if(!F)return false;if(!_fkFace[k]){
+  if(!F.ok){if((n||0)<40)setTimeout(()=>{if(el.isConnected)fkFace(c,el,(n||0)+1);},80);el.style.backgroundImage="none";return true;}
+  try{const y=(F.one?0:F.rows?Math.max(0,F.rows.indexOf("front")):FOLK_ROW.front||0)*F.h,q=document.createElement("canvas");q.width=F.w;q.height=F.h;const g=q.getContext("2d",{willReadFrequently:true});g.drawImage(F.im,0,y,F.w,F.h,0,0,F.w,F.h);const d=g.getImageData(0,0,F.w,F.h).data;let x0=F.w,x1=0,y0=F.h,y1=0;for(let Y=0;Y<F.h;Y++)for(let X=0;X<F.w;X++)if(d[(Y*F.w+X)*4+3]>40){if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}
+   if(x1<=x0)return false;const o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(q,-x0,-y0);_fkFace[k]=o.toDataURL();}catch(_){return false;}}
+ el.style.cssText+=";background-image:url("+_fkFace[k]+");background-size:auto 94%;background-position:50% 60%;background-repeat:no-repeat";return true;}
+function knFace(c,el){if(fkFace(c,el))return;const id=c.sprite+"|"+(c.look||0);if(_knFace[id]){el.style.cssText+=";background-image:url("+_knFace[id]+");background-size:100% 100%;background-position:0 0";return;}
  if(!/^cit/.test(c.sprite)||!c.look)return;const im=new Image();im.onload=()=>{try{const w=im.naturalWidth/13,h=im.naturalHeight,q=document.createElement("canvas");q.width=Math.round(w);q.height=h;q.getContext("2d").drawImage(im,Math.round(w*8),0,Math.round(w),h,0,0,q.width,h);hueVariant(q,LOOK_HUES[c.look],"assets/npc27-"+c.sprite);_knFace[id]=q.toDataURL();if(el.isConnected)knFace(c,el);}catch(_){}};im.src=npcArt(c.sprite);}
 function knDlg(c,o){const B=o.btns.filter(Boolean);c.act=null;c.chatWith=null;c.vx=c.vy=0;c.face=Math.atan2(player.y-c.y,player.x-c.x);
  openPanel('<div class="dlg"><div class="dlgPortrait" id="knF" style="background-image:url('+npcArt(c.sprite||"cit0")+');background-size:1300% 100%;background-position:66.666% 0"></div><div class="dlgBody"><span class="dlgName">'+escHtml(showName(c))+'</span>'+(o.sub?'<div class="dlgSub">'+o.sub+'</div>':"")+'<div class="dlgText">'+o.t+'</div>'+B.map((b,i)=>'<button class="dBtn'+(b.g?" gold":"")+'" data-kb="'+i+'"'+(b.off?" disabled":"")+'>'+b.t+'</button>').join("")+'</div></div>');
@@ -16821,7 +16806,7 @@ function openTalkPanel(c){
  const greet=named?named.flavor:talkLines(c,"daily");
  floater(c.x,c.y-92,"👋 안녕하세요!","#fff");
  const render=(line)=>{
-   openPanel('<div class="dlg"><div class="dlgPortrait" style="background-image:url('+npcArt(c.sprite||"cit0")+');background-size:1300% 100%;background-position:66.666% 0"></div>'+
+   openPanel('<div class="dlg"><div class="dlgPortrait" id="knF" style="background-image:url('+npcArt(c.sprite||"cit0")+');background-size:1300% 100%;background-position:66.666% 0"></div>'+
     '<div class="dlgBody"><span class="dlgName">'+showName(c)+'</span>'+
     (named?'<div class="dlgSub">'+named.role+'</div>':'')+
     '<div class="dlgText">'+line+'</div>'+
@@ -16832,7 +16817,7 @@ function openTalkPanel(c){
     '<button class="dBtn" data-talk="place">🧭 길·가게 정보</button>'+
     '<button class="dBtn" id="uiClose">대화 끝내기</button>'+
     '<div class="dlgNext">선택지를 눌러 계속 ≫</div></div></div>');
-   $("uiClose").onclick=closePanel;if($("talkQ"))$("talkQ").onclick=()=>openSidePanel(c,sideFor(c));
+   knFace(c,$("knF"));$("uiClose").onclick=closePanel;if($("talkQ"))$("talkQ").onclick=()=>openSidePanel(c,sideFor(c));
    document.querySelectorAll("[data-talk]").forEach(b=>b.onclick=()=>{
      c.nodT=1;c.waveT=0.8;
      const tk=b.dataset.talk;if(tk==="pay"){player.money-=5000;updateHUD();}
@@ -22368,7 +22353,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"로또 지난 회차 확인",items:["로또 창 맨 위 <b>내 당첨 확인</b>에서 내가 산 <b>최근 10회차</b>의 당첨번호와 등수를 볼 수 있다"]},
+ {date:"2026-12-31",title:"로또 지난 회차 확인",items:["로또 창 맨 위 <b>내 당첨 확인</b>에서 내가 산 <b>최근 10회차</b>의 당첨번호와 등수를 볼 수 있다","시민과 이야기할 때 <b>거리에서 본 그 사람</b> 얼굴이 나온다","탑골공원, 동대문, 남대문시장, 명동 바닥에 남아 있던 옛 그림을 정리했다","끊겨 보이던 <b>종로 찻길과 청계천</b>이 동대문까지 이어진다"]},
  {date:"2026-12-31",title:"카지노 개장",items:["강남에 <b>카지노</b>가 문을 열었다. 하루 종일 연다","<b>텍사스 홀덤, 블랙잭, 바카라, 룰렛, 크랩스, 식보, 쓰리카드 포커, 빅식스, 키노, 슬롯머신</b>을 실제 규칙과 배당으로 즐긴다","큰돈을 걸고 싶으면 <b>VIP 바카라</b>로 가자. <b>환전소</b>에서 내 기록을 볼 수 있다"]},
  {date:"2026-12-31",title:"용병 · 도감 · 거리 · 횡단보도",items:["따라오는 용병이 건물과 담을 돌아서 길을 찾아온다","<b>도감</b>에서 용병도 볼 수 있다. 목록을 내려도 닫기 단추가 늘 보인다","서로 겹쳐 있던 의자와 쓰레기통, 거리 물건을 정리했다","루시퍼 Q <b>검은 불꽃 폭발</b>이 보라색 지옥불로 새로 바뀌었다","가게나 건물 앞 안내창이 사라졌다. <b>F</b>나 행동 단추를 누르면 바로 들어간다","용병에게 <b>말로</b> 고용하겠다고 하면 알아듣는다","횡단보도가 크게 늘었다. 시민들은 신호와 오는 차를 보고 건넌다","차에 치이면 속도만큼 다치고 피가 난다","루시퍼 <b>정신지배</b>가 이어지는 시간이 줄었다"]},
  {date:"2026-12-31",title:"동맹 신청",items:["메뉴 <b>세력</b>에서 누구에게나 <b>동맹</b>을 신청할 수 있다. 상대가 받아들이면 동맹이 된다.","동맹끼리는 <b>서로 공격할 수 없다</b>.","<b>구역 보호권</b>을 쓰면 8시간 동안 내 구역을 빼앗기지 않는다. <b>서울시청</b> 1층 안내원에게 사서 메뉴 <b>세력</b>에서 쓴다.","4시간 넘게 쉬었다 오면 한동안 경험치를 <b>1.5배</b> 받는다."]},
@@ -31641,7 +31626,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-273";
+const BUILD="20261231-274";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
