@@ -1,0 +1,27 @@
+(Reference image: futsal_characters/5192_all_directions.png in this branch. Make 5192 first. For another character, use its image and replace futsal-5192 in the upload line.)
+
+The attached image shows one character in 8 directions.
+Top row: SOUTH, SW, WEST, NW. Bottom row: NORTH, NE, EAST, SE.
+Use it as the exact reference and create a futsal SLIDING TACKLE animation for this same character.
+
+CHARACTER: Keep the face, hair, outfit, colors, line style and body proportions identical to the reference in every frame. Do not change the head size. Do not lengthen or shorten the arms or legs.
+
+FRAMES: 6 frames per direction. The right leg is the tackling leg in every direction.
+1. Start: running lean, body dropping low, knees bent
+2. Drop: hips going down toward the ground, right leg starting to reach forward
+3. Slide: hip and left thigh on the ground, left leg folded under, right leg stretched forward
+4. Full reach: lowest pose, right leg fully straight with the foot just above the ground, one hand on the ground behind for support
+5. End of slide: right leg pulling back, upper body rising, one hand pushing off the ground
+6. Get up: half-standing on one knee, about to stand
+
+DIRECTIONS: all 8 directions. The right foot always reaches toward the facing direction. For SOUTH the foot comes toward the viewer, for NORTH it goes away from the viewer. Draw each direction separately, do not mirror.
+
+CANVAS: each frame is a separate 560x560 PNG with transparent background. Draw the character at the same scale as the reference (standing height about 400px). Do not enlarge the character in the low poses. The lowest body part touching the ground is at y=518. Hips centered at x=280. Nothing cropped.
+
+DO NOT draw: ball, opponent, shadow, ground, grass, dust, motion lines, effects, text, blood.
+
+FILES: tackle/{DIRECTION}/tackle_01.png to tackle_06.png (48 images total).
+Upload them to a new GitHub branch art/futsal-5192-tackle, in the folder art/futsal-5192/tackle/. Do not touch any other branch.
+
+Work in small batches. Now make only SOUTH and NORTH (12 images), upload them, then stop and wait for me.
+Next batches: EAST and WEST / SE and SW / NE and NW. Same style, size and proportions.

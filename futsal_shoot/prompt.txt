@@ -1,0 +1,24 @@
+(Reference image: futsal_characters/5192_all_directions.png in this branch. Make 5192 first. For another character, use its image and replace futsal-5192 in the upload line.)
+
+The attached image shows one character in 8 directions.
+Top row: SOUTH, SW, WEST, NW. Bottom row: NORTH, NE, EAST, SE.
+Use it as the exact reference and create a futsal SHOOTING (power kick) animation for this same character.
+
+CHARACTER: Keep the face, hair, outfit, colors, line style and body proportions identical to the reference in every frame. Do not change the head size. Do not lengthen or shorten the arms or legs.
+
+FRAMES: 6 frames per direction. The right foot kicks in every direction.
+1. Left foot steps down beside the ball position, body leaning slightly forward
+2. Right leg swung far back, knee bent, left arm forward for balance
+3. Right leg coming down fast, hips turning
+4. Impact: right leg straight, foot in front at ground level
+5. Follow-through: right leg raised forward to about waist height
+6. Right foot returns to the ground, ready stance
+
+DIRECTIONS: all 8 directions. The kick goes toward the facing direction. Draw each direction separately, do not mirror.
+
+CANVAS: each frame is a separate 560x560 PNG with transparent background. Same character size as the reference (standing height about 400px). Standing foot at y=518, body centered at x=280. Nothing cropped.
+
+DO NOT draw: ball, shadow, ground, motion lines, effects, text.
+
+FILES: shoot/{DIRECTION}/shoot_01.png to shoot_06.png (48 images total).
+Upload them to the GitHub branch art/futsal-5192, in the folder art/futsal-5192/shoot/.

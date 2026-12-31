@@ -1,0 +1,18 @@
+(Reference images: the 8 idle images from prompt_1, in branch art/officer, folder art/officer/idle/, and aim_pose_reference.png in this folder)
+
+Draw the security guard in the attached 8-direction images AIMING his pistol, one image per direction.
+aim_pose_reference.png shows only the POSE. Do not copy that woman's face, hair, clothes, shoes or revolver.
+
+CHARACTER: Keep the guard's face, cap, uniform, vest, black pistol, colors, line style and proportions identical to his idle images. Do not change the head size. Do not lengthen the arms.
+
+POSE: right arm straight, pistol level at shoulder height, pointing exactly toward the facing direction. Left arm relaxed at the side. Feet in a steady stance. Eyes on the target.
+For SOUTH the pistol points toward the viewer. For NORTH it points away from the viewer.
+
+DIRECTIONS: SOUTH, SW, WEST, NW, NORTH, NE, EAST, SE. Draw each direction separately, do not mirror. The pistol is always in the right hand.
+
+CANVAS: each image is a separate 560x560 PNG with transparent background. Same scale as the idle images. Feet at y=518, body centered at x=280. The pistol must not be cropped.
+
+DO NOT draw: muzzle flash, bullets, smoke, target, shadow, ground, text, blood.
+
+FILES: aim/AIM_{DIRECTION}.png (8 images).
+Upload them to the GitHub branch art/officer, in the folder art/officer/aim/.

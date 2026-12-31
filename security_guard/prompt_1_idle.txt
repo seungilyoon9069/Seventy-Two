@@ -1,0 +1,16 @@
+(Reference image: officer_character.png in this folder)
+
+Use the attached character as the exact reference. Draw this same character standing in 8 directions.
+
+CHARACTER: Keep the face, cap, hair, navy uniform, black vest, radio, badges, belt, boots, colors and line style identical. Keep the big head and the body proportions exactly as in the reference. Do not lengthen or shorten the arms or legs.
+
+ONE CHANGE: take the left hand out of the pocket. The left arm hangs relaxed at the side with an open hand. The left hand has a watch and no glove. The right hand wears the black fingerless glove and holds the black pistol pointing down.
+
+DIRECTIONS: SOUTH, SW, WEST, NW, NORTH, NE, EAST, SE. Draw each direction separately, do not mirror. The pistol is always in the right hand.
+
+CANVAS: each image is a separate 560x560 PNG with transparent background. Standing height 400px including the cap, feet at y=518, body centered at x=280. Nothing cropped.
+
+DO NOT draw: shadow, ground, text, effects.
+
+FILES: idle/IDLE_{DIRECTION}.png (8 images).
+Upload them to a new GitHub branch art/officer, in the folder art/officer/. Do not touch any other branch.
