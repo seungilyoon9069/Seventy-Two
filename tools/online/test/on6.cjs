@@ -1,0 +1,24 @@
+const{chromium}=require('playwright');const U='http://127.0.0.1:8123/online/',S=Date.now().toString(36).slice(-5);
+(async()=>{const b=await chromium.launch(),E=[];
+const mk=async(n,ph)=>{const c=await b.newContext(ph?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1200,height:760}}),p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>E.push(n+' '+e.message.slice(0,200)));p.on('console',m=>/온라인/.test(m.text())&&E.push(n+' '+m.text().slice(0,200)));await p.goto(U,{waitUntil:'load'});await p.waitForSelector('#onId',{timeout:20000});return p;};
+const say=(k,v)=>console.log(k,JSON.stringify(v)),w=ms=>new Promise(r=>setTimeout(r,ms));
+const up=async(p,id,nm,ch)=>{await p.fill('#onId',id);await p.fill('#onPw','pass12');await p.click('#onUp');await p.waitForSelector('#onOut',{timeout:20000});await p.fill('#nameInput',nm);await p.evaluate(c=>{selChar=c},ch);await p.click('#startBtn');await p.waitForFunction(()=>mode==='play');await p.evaluate(()=>{closePanel();const i=document.querySelector('#introScr');});};
+const [A,B]=await Promise.all([mk('A'),mk('B',1)]);await A.screenshot({path:'shots/on-t1.png'});
+const a='aa'+S,z='bb'+S;await Promise.all([up(A,a,'민수<b>',1),up(B,z,'영희',8)]);
+await Promise.all([A,B].map(p=>p.evaluate(()=>{window.__q=setInterval(()=>{const o=$("uiPanel").style.display==="flex";if(o&&!$("onPan")&&!$("onWon"))closePanel();player.hp=player.maxhp},300)})));
+await B.evaluate(()=>{player.x=1390;player.y=1450});await A.evaluate(()=>{player.x=1310;player.y=1450});await w(2500);
+
+await Promise.all([A,B].map(p=>p.evaluate(()=>{ON.safe=1;player.level=20;enemies.length=0;wanted=0;crimePoints=0})));
+const shop=p=>p.evaluate(()=>{const s=BUILDINGS.find(b=>/편의점/.test(b.name));player.x=s.x+s.w/2;player.y=s.y+s.h+30;enterInterior(s,"shop");return s.name});
+say('가게',[await shop(A).catch(e=>e.message.slice(0,200)),await shop(B).catch(e=>e.message.slice(0,200))]);await w(3000);
+say('안에 있나',await Promise.all([A,B].map(p=>p.evaluate(()=>{closePanel();return[inInterior&&inInterior.kind+'|'+inInterior.name,Math.round(player.x),Math.round(player.y),[...ON.R.values()].map(q=>[q.n,Math.round(q.x),Math.round(q.y)])]}))));
+await B.evaluate(()=>{clearInterval(__q)});
+const at=await A.evaluate(()=>({x:player.x,y:player.y}));await B.evaluate(a=>{player.x=a.x+45;player.y=a.y},at);await w(1800);
+const full=()=>B.evaluate(()=>{ON.safe=1;player.hp=player.maxhp;player.dashT=0;player.invT=0}),hp=()=>B.evaluate(()=>[Math.round(player.hp),player.maxhp]);
+const law=p=>p.evaluate(()=>({w:wanted,pts:+crimePoints.toFixed(1),sus:+(story.sus||0).toFixed(1),tips:tips.length}));
+await full();const F=await A.evaluate(()=>{ON.safe=1;player.face=0;interiorNPCs.length=0;player.attackT=0;player.combo=0;playerAttack('punch');return ON.fight()});await w(900);say('주먹',[await hp(),await law(A),await law(B)]);
+await w(1500);await full();await w(300);say('범위 스킬',[await A.evaluate(()=>skillDamageEnemies(player.x,player.y,200,30,{})),(await w(900),await hp()),await law(A),await law(B)]);
+say('맞은 쪽 싸움 중',await B.evaluate(()=>[ON.fight(),pvOn()]));await A.screenshot({path:'shots/on6.png'});
+await full();await A.evaluate(()=>{const n=interiorNPCs;n.push(Object.assign(makeCitizen(),{x:player.x+20,y:player.y,name:'손님',hp:240,maxhp:240,kind:'citizen'}))});
+await A.evaluate(()=>skillDamageEnemies(player.x,player.y,200,5000,{}));await w(900);say('손님이 죽음',[await A.evaluate(()=>interiorNPCs.map(n=>!!n.dead)),await law(A),await law(B)]);
+say('오류',E);await b.close();})().catch(e=>{console.log('실패',e.message.slice(0,500));process.exit(1)});

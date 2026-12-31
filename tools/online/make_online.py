@@ -26,6 +26,8 @@ r('player.money-=P.v;S.w[i]+=P.v;setTimeout(()=>rlGet(P.id),1200);','player.mone
 # 사람끼리 싸우기 · 구역 전쟁. "pl" = 다른 플레이어가 가진 구역
 r(' if(inStation||inInterior){ /* 건물 안에서도 공격할 수 있다 */',' if(typeof ON!=="undefined"&&ON.strike(inArc,dmg))return;\n if(inStation||inInterior){ /* 건물 안에서도 공격할 수 있다 */')
 r('   if(p.friendly){let hit=false;\n','   if(p.friendly){let hit=false;if(typeof ON!=="undefined"&&ON.shot(p)&&!p.pierce)return false;\n')
+r('const pvOn=()=>enemies.some(','const pvOn=()=>typeof ON!=="undefined"&&ON.fight()||enemies.some(')
+r(' opts=opts||{};let hit=0;dmg*=rlUp("skill");\n',' opts=opts||{};let hit=0;dmg*=rlUp("skill");if(!opts.enemiesOnly&&!angelAtk&&typeof ON!=="undefined")hit+=ON.aoe(cx,cy,radius,dmg);\n')
 r(' const e=nearestEnemy(560);\n',' const e=nearestEnemy(560)||(typeof ON!=="undefined"?ON.foe(560):null);\n')
 r('my:{n:"나",ic:"⭐",col:"#4ade80",hq:-1}};','my:{n:"나",ic:"⭐",col:"#4ade80",hq:-1},pl:{n:"다른 플레이어",ic:"🔷",col:"#38bdf8",hq:-1}};')
 r('n:{hg:14,mayor:10,ic:6,my:0},team','n:{hg:14,mayor:10,ic:6,my:0,pl:10},team')

@@ -99,6 +99,8 @@ function hit(u,q,d){const now=performance.now();q.foe=now+20000;if(now-(q.hz||0)
 const canHit=(u,q)=>!allies[u]&&!q.car&&q.hp>0;
 function strike(inArc,dmg){swing=swing%999+1;if(!ready||dead||!linked)return false;let n=0;for(const[u,q]of R)if(canHit(u,q)&&inArc(q)){hit(u,q,dmg*rand(.9,1.15));n++;}return n>0;}
 function shot(p){if(!R.size||!ready||dead||!linked)return false;for(const[u,q]of R)if(canHit(u,q)&&!(p._on&&p._on[u])&&Math.hypot(q.x-p.x,q.y-26-p.y)<32){(p._on=p._on||{})[u]=1;hit(u,q,p.dmg);return true;}return false;}
+function aoe(x,y,r,d){if(!R.size||!ready||dead||!linked)return 0;let n=0;for(const[u,q]of R){const D=Math.hypot(q.x-x,q.y-y);if(canHit(u,q)&&D<r){hit(u,q,d*skillFalloff(D,r)*rand(.9,1.12));n++;}}if(n)swing=swing%999+1;return n;}
+const fight=()=>{const now=performance.now();for(const q of R.values())if(q.foe>now)return true;return false;};
 function foe(m){const now=performance.now();let b=null,bd=m;for(const[u,q]of R)if(q.foe>now&&canHit(u,q)){const d=Math.hypot(q.x-player.x,q.y-player.y);if(d<bd){bd=d;b=q;}}return b;}
 function struck(u,h){const q=R.get(u);if(!q||allies[u]||dead||mode!=="play"||player.dead||player.inCar||player.jailed||player.prison||race||performance.now()<safeT)return; /* 곁에 없는 사람의 공격은 받지 않는다 */
  if(Math.hypot(q.tx-player.x,q.ty-player.y)>1500)return;q.foe=performance.now()+20000;hurtPlayer(Math.min(N(h.d,1,1e5),player.maxhp*.15),Math.atan2(player.y-q.y,player.x-q.x),null);
@@ -222,5 +224,5 @@ if(!CFG)form("온라인은 아직 열리지 않았다");else{fb=window.FB(CFG,EM
 setInterval(()=>{try{send();if(!ready||dead||mode!=="play")return;if(!safeT||player.dead)safeT=performance.now()+20000;if(performance.now()-zT>900){zT=performance.now();zoneTick();ownTick();}const p=me()+"|"+(player.level|0)+"|"+selChar;if(p!==pubSent&&linked){pubSent=p;fb.set("pub/"+uid,{n:me(),l:Math.max(1,player.level|0),c:selChar}).catch(()=>{pubSent="";});}
  if(linked&&ONS.o.length&&!fl)flush();if(Date.now()-cloudAt>CLOUD&&linked&&!cloudBusy){cloudAt=Date.now()-CLOUD+20000;cloud();}}catch(e){console.warn("온라인",e);}},SEND);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cloud();}});addEventListener("pagehide",()=>{cloud();});
-return{id:"",shield,shU,tk,rt,pay(k,v){paid["r_"+k]=v;},draw,mine,R,strike,shot,foe,zn,zl,zBtn,zBind,raidGo,ask,get raid(){return raid;},set safe(v){safeT=v;},get st(){return{own,held,allies,areq,zones,uid,ready,dead,linked,cell,friends,freq,gifts,chat,pub,on,subs:Object.keys(subs)};},cloud,panel,give,take,back,flush};
+return{id:"",shield,shU,tk,rt,pay(k,v){paid["r_"+k]=v;},draw,mine,R,strike,aoe,fight,shot,foe,zn,zl,zBtn,zBind,raidGo,ask,get raid(){return raid;},set safe(v){safeT=v;},get st(){return{own,held,allies,areq,zones,uid,ready,dead,linked,cell,friends,freq,gifts,chat,pub,on,subs:Object.keys(subs)};},cloud,panel,give,take,back,flush};
 })();
