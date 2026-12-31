@@ -1,0 +1,173 @@
+{
+  "character": "교도관 3 (젊은 현장형)",
+  "frame_size": [
+    560,
+    560
+  ],
+  "idle_height": 400,
+  "foot_y": 518,
+  "run_fps_suggested": 10,
+  "run_frames_per_dir": 6,
+  "directions": {
+    "SOUTH": {
+      "idle": "idle/IDLE_SOUTH.png",
+      "run_frames": 6,
+      "run_heights": [
+        401,
+        398,
+        398,
+        400,
+        398,
+        398
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "SW": {
+      "idle": "idle/IDLE_SW.png",
+      "run_frames": 6,
+      "run_heights": [
+        401,
+        386,
+        392,
+        399,
+        389,
+        393
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "WEST": {
+      "idle": "idle/IDLE_WEST.png",
+      "run_frames": 6,
+      "run_heights": [
+        395,
+        401,
+        392,
+        395,
+        401,
+        394
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NW": {
+      "idle": "idle/IDLE_NW.png",
+      "run_frames": 6,
+      "run_heights": [
+        398,
+        401,
+        394,
+        398,
+        400,
+        399
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NORTH": {
+      "idle": "idle/IDLE_NORTH.png",
+      "run_frames": 6,
+      "run_heights": [
+        393,
+        401,
+        401,
+        394,
+        401,
+        400
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NE": {
+      "idle": "idle/IDLE_NE.png",
+      "run_frames": 6,
+      "run_heights": [
+        385,
+        391,
+        400,
+        385,
+        391,
+        401
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "EAST": {
+      "idle": "idle/IDLE_EAST.png",
+      "run_frames": 6,
+      "run_heights": [
+        398,
+        401,
+        397,
+        399,
+        401,
+        398
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "SE": {
+      "idle": "idle/IDLE_SE.png",
+      "run_frames": 6,
+      "run_heights": [
+        397,
+        400,
+        390,
+        397,
+        401,
+        390
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    }
+  }
+}
