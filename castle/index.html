@@ -17,7 +17,7 @@
 <title>캐슬 Castle</title>
 <script>
 /* 화면 방향을 고정했으면 게임을 돌려 주는 페이지로 간다 */
-try{if(window===top&&matchMedia("(pointer:coarse)").matches&&/^(land|port)$/.test(localStorage.getItem("castle-dir")||""))location.replace("turn.html");}catch(e){}
+try{if(window===top&&!/ CastleApp\//.test(navigator.userAgent)&&matchMedia("(pointer:coarse)").matches&&/^(land|port)$/.test(localStorage.getItem("castle-dir")||""))location.replace("turn.html");}catch(e){}
 </script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -22321,7 +22321,9 @@ $("btnHelp").onclick=()=>toast(isTouch()
 $("btnView").onclick=()=>{viewSize=(viewSize+1)%3;try{localStorage.setItem("castle-view",viewSize);}catch(e){}resize();toast("🔍 화면 크기: <b>"+VIEW_N[viewSize]+"</b>"+(player.inCar?"<br>차에서 내리면 바뀐다":""),2000);};
 /* 화면 방향 고르기: 자동 · 세로 · 가로 */
 const dirNow=()=>{try{const v=localStorage.getItem("castle-dir");return v==="land"||v==="port"?v:"auto";}catch(e){return"auto";}},dirHost=()=>{try{return parent!==window&&parent.__dir?parent:null;}catch(e){return null;}};
+const IN_APP=/ CastleApp\//.test(navigator.userAgent),appDir=v=>{try{localStorage.setItem("castle-dir",v);}catch(e){}location.href="castleapp://dir/"+v;};
 function setDir(v){const H=dirHost(),N={auto:"휴대폰을 따라간다",port:"세로로 고정했다",land:"가로로 고정했다"};
+ if(IN_APP){closePanel();appDir(v);toast("📱 화면 방향: <b>"+N[v]+"</b>",2200);return;}
  if(H){closePanel();H.__dir(v);toast("📱 화면 방향: <b>"+N[v]+"</b>",2200);return;}
  if(v==="auto"){try{localStorage.setItem("castle-dir",v);}catch(e){}closePanel();toast("📱 화면 방향: <b>"+N[v]+"</b>",2200);return;}
  if(mode==="play"){if(jobShift||race||dgame||heist||player.dead||elevatorRide){toast("📱 지금 하는 일을 끝낸 뒤에 바꿀 수 있다",2600);return;}
@@ -22331,8 +22333,13 @@ function openDir(){const n=dirNow(),L=[["auto","자동","휴대폰을 돌리는 
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📱 화면 방향</h2>'+L.map(q=>'<button class="dBtn'+(q[0]===n?" gold":"")+'" data-dir="'+q[0]+'"><b>'+q[1]+(q[0]===n?" ✓":"")+'</b><br><small style="opacity:.8">'+q[2]+'</small></button>').join(""));
  $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>b.dataset.dir===n?closePanel():setDir(b.dataset.dir));}
 $("btnLand").onclick=()=>{openDir();$("topBtns").classList.remove("open");};
-{const T=$("dirTitle"),P=()=>T.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.d===dirNow()));T.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.d!==dirNow()){const H=dirHost(),v=b.dataset.d;if(H)H.__dir(v);else{try{localStorage.setItem("castle-dir",v);}catch(e){}if(v!=="auto")location.reload();}}P();});P();}
+{const T=$("dirTitle"),P=()=>T.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.d===dirNow()));T.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.d!==dirNow()){const H=dirHost(),v=b.dataset.d;if(IN_APP)appDir(v);else if(H)H.__dir(v);else{try{localStorage.setItem("castle-dir",v);}catch(e){}if(v!=="auto")location.reload();}}P();});P();}
 {const tx=e=>e&&e.matches&&e.matches('input:not([type]),input[type=text],input[type=search],input[type=password],input[type=email],textarea'),H=dirHost();if(H&&H.__typ){addEventListener("focusin",e=>{if(tx(e.target))H.__typ(true);});addEventListener("focusout",e=>{if(tx(e.target))H.__typ(false);});}}
+/* 안드로이드 앱: 방향은 앱이 진짜로 돌리고, 뒤로 단추는 열린 창부터 닫는다 */
+if(IN_APP){for(const id of["btnFull","btnInstall","installBtn","installNote"]){const b=$(id);if(b)b.style.setProperty("display","none","important");}
+ window.appBack=()=>{const on=e=>e&&getComputedStyle(e).display!=="none";if(cancelAim())return 1;const f=document.activeElement;if(f&&f.matches&&f.matches("input,textarea"))f.blur();
+  if($("topBtns").classList.contains("open")){$("topBtns").classList.remove("open");return 1;}if(on($("codex"))){closeCodex();return 1;}if(on($("mapOverlay"))){if(mapMode)closeMapPick();else $("mapOverlay").style.display="none";return 1;}
+  if(on($("uiPanel"))){const x=$("uiClose");if(x)x.click();else closePanel();return 1;}if(race){raceQuit();return 1;}return 0;};}
 $("btnFull").onclick=()=>{const H=dirHost(),D=H?H.document:document,el=H?D.documentElement:document.getElementById("wrap");
  if(D.fullscreenElement)D.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
@@ -31419,7 +31426,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p259";
+const BUILD="20261231-p260";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
