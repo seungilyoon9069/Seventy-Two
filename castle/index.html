@@ -31886,7 +31886,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p279";
+const BUILD="20261231-p280";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -31948,7 +31948,7 @@ const fsL=y=>(325-(y/FS_K-360)*.207)*FS_K,fsR=y=>(1468+(y/FS_K-360)*.2055)*FS_K,
 /* 자리: 자기 골대에서 앞으로 간 정도, 위아래 */
 const FS_POS=[[.02,.5],[.24,.5],[.46,.2],[.46,.8],[.66,.5]],FS_US=["f0721","f5192","f4408","f3147"],FS_THEM=["f2084","g1","g2","g3","f0918"];
 /* 동작 그림: FS_MO.shoot.f5192 = 여덟 방향 × 여섯 장. 그림이 있는 선수만 그 동작을 한다 */
-const FS_MO={"shoot":{"f5192":[[[0,0,101,221,23.4,12.5],[103,0,118,220,13.5,13.1],[223,0,134,221,12.4,12.5],[359,0,135,216,8.0,17.5],[496,0,158,220,-3.5,13.1],[656,0,108,217,25.1,15.8]],[[766,0,115,224,-2.4,8.7],[883,0,154,221,-5.2,12.5],[1039,0,148,222,-17.8,10.9],[1189,0,155,218,-19.5,15.3],[1346,0,157,219,-21.1,14.7],[0,226,125,220,-2.4,13.1]],[[127,226,131,220,11.7,13.6],[260,226,172,220,-4.2,13.1],[434,226,141,219,-2.6,14.2],[577,226,146,213,-4.2,19.7],[725,226,183,223,-67.5,10.9],[910,226,102,221,15.0,13.1]],[[1014,226,118,216,16.8,18.0],[1134,226,169,219,-9.0,13.6],[1305,226,139,223,-0.8,10.3],[0,451,163,218,-25.0,15.3],[165,451,171,221,-33.2,12.5],[338,451,82,228,16.8,4.8]],[[422,451,106,219,14.8,13.6],[530,451,103,219,9.9,13.6],[635,451,122,219,9.9,14.2],[759,451,137,220,9.9,13.6],[898,451,133,220,3.3,13.1],[1033,451,86,220,23.6,13.1]],[[1121,451,99,214,15.6,19.1],[1222,451,144,218,-6.9,15.8],[1368,451,141,214,4.6,19.7],[0,681,156,223,15.1,10.3],[158,681,158,224,12.3,8.7],[318,681,120,224,26.6,8.7]],[[440,681,76,219,29.6,13.6],[518,681,144,219,-6.7,14.2],[664,681,112,217,33.4,16.4],[778,681,130,220,33.4,13.1],[910,681,157,221,12.0,12.5],[1069,681,65,222,39.5,12.0]],[[1136,681,121,220,7.8,13.1],[1259,681,148,220,-17.0,13.6],[1409,681,134,220,4.5,13.6],[0,907,167,224,6.1,9.2],[169,907,163,223,7.8,9.8],[334,907,110,217,18.2,15.8]]]}},FS_ST=[.07,.14,.2,.27,.42,.54],FS_HIT=.2;for(const m in FS_MO)for(const k in FS_MO[m])FS_MO[m][k]={im:null,w:140,h:240,at:FS_MO[m][k],src:"assets/futsal-"+m+"-"+k+"-v1.webp"};
+const FS_MO={"shoot":{"f5192":[[[0,0,101,221,23.4,12.5],[103,0,118,220,13.5,13.1],[223,0,134,221,12.4,12.5],[359,0,135,216,8.0,17.5],[496,0,158,220,-3.5,13.1],[656,0,108,217,25.1,15.8]],[[766,0,115,224,-2.4,8.7],[883,0,154,221,-5.2,12.5],[1039,0,148,222,-17.8,10.9],[1189,0,155,218,-19.5,15.3],[1346,0,157,219,-21.1,14.7],[0,226,125,220,-2.4,13.1]],[[127,226,131,220,11.7,13.6],[260,226,172,220,-4.2,13.1],[434,226,141,219,-2.6,14.2],[577,226,146,213,-4.2,19.7],[725,226,183,223,-67.5,10.9],[910,226,102,221,15.0,13.1]],[[1014,226,118,216,16.8,18.0],[1134,226,169,219,-9.0,13.6],[1305,226,139,223,-0.8,10.3],[0,451,163,218,-25.0,15.3],[165,451,171,221,-33.2,12.5],[338,451,82,228,16.8,4.8]],[[422,451,106,219,14.8,13.6],[530,451,103,219,9.9,13.6],[635,451,122,219,9.9,14.2],[759,451,137,220,9.9,13.6],[898,451,133,220,3.3,13.1],[1033,451,86,220,23.6,13.1]],[[1121,451,99,214,15.6,19.1],[1222,451,144,218,-6.9,15.8],[1368,451,141,214,4.6,19.7],[0,681,156,223,15.1,10.3],[158,681,158,224,12.3,8.7],[318,681,120,224,26.6,8.7]],[[440,681,76,219,29.6,13.6],[518,681,144,219,-6.7,14.2],[664,681,112,217,33.4,16.4],[778,681,130,220,33.4,13.1],[910,681,157,221,12.0,12.5],[1069,681,65,222,39.5,12.0]],[[1136,681,121,220,7.8,13.1],[1259,681,148,220,-17.0,13.6],[1409,681,134,220,4.5,13.6],[0,907,167,224,6.1,9.2],[169,907,163,223,7.8,9.8],[334,907,110,217,18.2,15.8]]]},"pass":{"f5192":[[[0,0,79,222,33.0,11.4],[81,0,80,222,32.5,11.4],[163,0,84,222,28.1,11.4],[249,0,79,222,32.5,11.4]],[[330,0,86,222,30.7,11.4],[418,0,81,222,31.8,11.4],[501,0,104,222,1.5,11.4],[607,0,119,222,-12.8,11.4]],[[728,0,87,222,21.0,11.4],[817,0,95,222,21.5,11.4],[914,0,99,222,-5.4,11.4],[1015,0,108,222,-16.4,11.4]],[[1125,0,79,222,30.7,11.4],[1206,0,85,222,30.7,11.4],[1293,0,101,222,9.8,11.4],[1396,0,108,222,10.3,11.4]],[[1506,0,77,222,31.4,11.4],[0,224,77,222,31.4,11.4],[79,224,78,222,32.0,11.4],[159,224,77,222,32.5,11.4]],[[238,224,94,222,27.6,11.4],[334,224,102,222,17.7,11.4],[438,224,114,222,30.9,11.4],[554,224,116,222,41.4,11.4]],[[672,224,80,222,33.1,11.4],[754,224,74,222,32.6,11.4],[830,224,94,222,43.0,11.4],[926,224,102,222,41.4,11.4]],[[1030,224,79,222,30.3,11.4],[1111,224,78,222,30.3,11.4],[1191,224,114,222,29.7,11.4],[1307,224,116,222,29.7,11.4]]]}},FS_ST={shoot:[.07,.14,.2,.27,.42,.54],pass:[.06,.13,.21,.36]},FS_HIT={shoot:.2,pass:.13};for(const m in FS_MO)for(const k in FS_MO[m])FS_MO[m][k]={im:null,w:140,h:240,at:FS_MO[m][k],src:"assets/futsal-"+m+"-"+k+"-v1.webp"};
 const fsMo=(p,m)=>{const F=p.fk&&FS_MO[m]&&FS_MO[m][p.fk];return F&&F.im&&F.im.complete&&F.im.naturalWidth?F:null;};
 let fs=null,fsIm=null,fsBl=null,fsWait=0;
 function fsNow(){try{return!!fs;}catch(e){return false;}}
@@ -31978,12 +31978,14 @@ function fsWh(n){beep(2300,.13,"square",.025);if(n>1)setTimeout(()=>beep(2300,.3
 const fsD=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function fsShot(p,tx,ty,v,vz){const b=fs.b,a=Math.atan2(ty-p.y,tx-p.x);p.face=a;p.kick=.24;b.own=null;b.lt=p.t;b.lp=p;b.no=p;b.nt=.38;b.x=p.x+Math.cos(a)*24;b.y=p.y+Math.sin(a)*24;b.z=3;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;b.vz=vz||0;b.sv=0;beep(150,.06,"square",.045);beep(90,.09,"triangle",.05);}
 function fsGoalShot(p,pw,ay,go){ /* pw 0~1 힘, ay -1~1 위아래. 슛 그림이 있으면 다리를 뒤로 뺐다가 찬다 */
- const g=fsGoal(1-p.t);if(!go&&fsMo(p,'shoot')){if(p.sh<0||p.sh>=FS_HIT){p.sh=0;p.shT=[pw,ay];p.face=Math.atan2(g.y-p.y,g.x-p.x);}return;}
+ const g=fsGoal(1-p.t);if(!go&&fsMo(p,'shoot')){if(p.sh<0||p.mo!=='shoot'||p.sh>=FS_HIT.shoot){p.sh=0;p.mo='shoot';p.shT=[pw,ay];p.face=Math.atan2(g.y-p.y,g.x-p.x);}return;}
  const g_=g,d=fsD(p,g),e=(p.me?.05:.085-(p.t?fs.hard*.004:0))*(.45+d/620);let ty=g.y+ay*(FS_G1-FS_G0)*.4;const a=Math.atan2(ty-p.y,g.x-p.x)+rand(-e,e),L=Math.hypot(g.x-p.x,ty-p.y);
  fsShot(p,p.x+Math.cos(a)*L,p.y+Math.sin(a)*L,560+pw*300,60+pw*190);if(pw>.75)shake=2;}
 function fsOpen(p,q){ /* 패스 길이 트였는가: 상대가 길에서 떨어진 거리 */
  let m=260;const dx=q.x-p.x,dy=q.y-p.y,l2=dx*dx+dy*dy||1;fs.all.forEach(o=>{if(o.t===p.t)return;const u=clamp(((o.x-p.x)*dx+(o.y-p.y)*dy)/l2,.08,1);m=Math.min(m,Math.hypot(p.x+dx*u-o.x,p.y+dy*u-o.y));});return m;}
-function fsPassTo(p,q){const d=fsD(p,q),v=clamp(250+d*.95,330,760),t=d/v,x=q.x+q.vx*t*.8,y=q.y+q.vy*t*.8;fsShot(p,x,y,v,d>420?110:0);fs.b.to=q;}
+function fsPassTo(p,q,go){ /* 패스 그림이 있으면 발을 뺐다가 찬다 */
+ if(!go&&p.shT)return;if(!go&&fsMo(p,'pass')){p.sh=0;p.mo='pass';p.shT=q;p.face=Math.atan2(q.y-p.y,q.x-p.x);return;}
+ const d=fsD(p,q),v=clamp(250+d*.95,330,760),t=d/v,x=q.x+q.vx*t*.8,y=q.y+q.vy*t*.8;fsShot(p,x,y,v,d>420?110:0);fs.b.to=q;}
 function fsBest(p,face){let b=null,bs=-1e9;const dir=p.t?-1:1;fs.all.forEach(q=>{if(q===p||q.t!==p.t||q.gk&&!p.gk&&face===undefined)return;const d=fsD(p,q);if(d<70||d>900)return;let s=Math.min(fsOpen(p,q),130)*1.6-Math.abs(d-300)*.18+(q.x-p.x)*dir*.22+(q.me?26:0);if(face!==undefined)s=Math.min(fsOpen(p,q),90)*.6+Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-face)*330-d*.12-(q.gk?60:0);if(s>bs){bs=s;b=q;}});return b?{q:b,s:bs}:null;}
 function fsTake(p){const b=fs.b;b.own=p;b.lt=p.t;b.to=null;b.z=0;b.vx=b.vy=b.vz=0;p.th=p.gk?.75:rand(.12,.3);if(p.gk)p.hold=.75;if(p.me){beep(420,.04,"triangle",.03);}}
 function fsLose(p,q){p.stun=.5;p.cd=1;fsTake(q);q.th=.35;q.safe=.7;beep(200,.07,"square",.04);burst(p.x,p.y-6,"#c9d38a",6,70);}
@@ -32038,7 +32040,7 @@ function fsUpdate(dt){
  const still=H.dead>0&&!H.goal;
  H.all.forEach(p=>{
   p.cd-=dt;p.stun-=dt;p.kick-=dt;p.dive-=dt;p.safe=(p.safe||0)-dt;const was=p.lun;p.lun-=dt;
-  if(p.sh>=0){p.sh+=dt;if(p.shT&&p.sh>=FS_HIT){const q=p.shT;p.shT=null;if(b.own===p&&!H.goal&&!H.end)fsGoalShot(p,q[0],q[1],1);else p.sh=-1;}if(p.sh>=FS_ST[5]||p.stun>0){p.sh=-1;p.shT=null;}}
+  if(p.sh>=0){p.sh+=dt;if(p.shT&&p.sh>=FS_HIT[p.mo]){const q=p.shT;p.shT=null;if(b.own===p&&!H.goal&&!H.end)p.mo==='pass'?fsPassTo(p,q,1):fsGoalShot(p,q[0],q[1],1);else p.sh=-1;}if(p.sh>=FS_ST[p.mo||'shoot'].at(-1)||p.stun>0){p.sh=-1;p.shT=null;}}
   if(still||H.end){p.vx*=.8;p.vy*=.8;}
   else if(p.sh>=0){const k=Math.exp(-7*dt);p.vx*=k;p.vy*=k;}
   else if(H.goal){if(p.t===H.gt&&!p.gk){fsGo(p,b.lp&&b.lp.t===p.t?b.lp.x+Math.cos(p.seed*7)*56:p.x,b.lp&&b.lp.t===p.t?b.lp.y+Math.sin(p.seed*7)*44:p.y,150,dt,16);}else{p.vx*=.9;p.vy*=.9;}}
@@ -32087,7 +32089,7 @@ function fsMoDraw(F,p,f){const s=(HUMAN_H+4)/220;pxEllipse(ctx,p.x+3,p.y+2,23,8,
 function fsDraw(p){const x=p.x,y=p.y,mv=p.mv&&p.stun<=0;ctx.save();
  ctx.strokeStyle=p.me?"rgba(255,224,102,.95)":p.t?"rgba(255,92,92,.75)":"rgba(120,200,255,.8)";ctx.lineWidth=p.me?3:2.2;ctx.beginPath();ctx.ellipse(x,y+1,21,8.5,0,0,7);ctx.stroke();
  if(p.me){const S=[player._dir,player.walkAmp,player._run,player.moving,player.pose];player._dir=dirFromFace(p.face);player.walkAmp=1;player._run=Math.hypot(p.vx,p.vy)>200;player.moving=mv;player.pose=null;try{drawPlayerSprite(x,y,p.face,p.walk,mv,0,0);}finally{[player._dir,player.walkAmp,player._run,player.moving,player.pose]=S;}}
- else if(p.sh>=0&&fsMo(p,'shoot'))fsMoDraw(fsMo(p,'shoot'),p,Math.max(0,FS_ST.findIndex(v=>p.sh<v)));
+ else if(p.sh>=0&&fsMo(p,p.mo))fsMoDraw(fsMo(p,p.mo),p,Math.max(0,FS_ST[p.mo].findIndex(v=>p.sh<v)));
  else drawFolk8(p,x,y,p.face,p.walk,mv,0,0);ctx.restore();}
 function fsRender(){
  const H=fs;if(!H)return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle="#3c4a34";ctx.fillRect(0,0,VW,VH);const sh=shake?rand(-shake,shake):0;
