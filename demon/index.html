@@ -15,6 +15,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="icon" href="data:,">
 <title>캐슬 Castle</title>
+<script>
+/* 화면 방향을 고정했으면 게임을 돌려 주는 페이지로 간다 */
+try{if(window===top&&matchMedia("(pointer:coarse)").matches&&/^(land|port)$/.test(localStorage.getItem("castle-dir")||""))location.replace("turn.html");}catch(e){}
+</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1169,6 +1173,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
  #uiCard #cs .csPk{zoom:.74;height:calc((100dvh - 98px)/.74)}#uiCard #cs .csPk .s0{bottom:0}#uiCard #cs .csRou #rlW{width:112px;height:112px}#uiCard #cs .csRou .csHis{max-width:112px;overflow:hidden}#uiCard #cs .csWh{width:184px;height:184px}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:520px) and (max-width:760px){#uiCard #cs{grid-template-columns:minmax(0,1fr) 196px}#uiCard #cs .csCh{display:grid;grid-template-columns:repeat(4,1fr)}#uiCard #cs .csCh button{min-width:0;padding:2px}}
 @media(hover:hover) and (pointer:fine){#topBtns #btnLand{display:none!important}}#btnLand .ui{rotate:90deg}
+#dirTitle{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px auto 0;font-size:15px}#dirTitle button{min-width:62px;min-height:44px;background:#2a2119;color:#fff;border:2px solid #6e5433;font:inherit}#dirTitle button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#f0d9a4}@media(hover:hover) and (pointer:fine){#dirTitle{display:none}}
 /* 가방 */
 .bgT{display:flex;gap:4px;overflow-x:auto;margin:8px 0;scrollbar-width:none}.bgT button{flex:1 0 auto;min-height:44px;padding:0 10px;font-size:14px;background:#1c1714;color:var(--sub);border:1px solid #6e5433;white-space:nowrap}.bgT button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#fff3cf}
 .bgC{position:relative;box-sizing:border-box;width:100%;aspect-ratio:1;min-width:0;padding:3px;display:flex;align-items:center;justify-content:center;background:#15110f;border:1.5px solid #6e5433;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
@@ -1328,7 +1333,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnBiz"><i class="ui" style="--i:27"></i><span>내 사업</span></button>
   <button id="btnMerc"><i class="ui" style="background:url(assets/face-m-ls-v4.png) 50% 0/170% auto no-repeat"></i><span>용병</span></button>
   <button id="btnTurf"><i class="ui" style="--i:28"></i><span>세력</span></button>
-  <button id="btnLand"><i class="ui" style="--i:17"></i><span>가로 화면</span></button>
+  <button id="btnLand"><i class="ui" style="--i:17"></i><span>화면 방향</span></button>
   <button id="btnInstall"><i class="ui" style="--i:17"></i><span>홈 화면</span></button>
   <button id="btnMove"><i class="ui" style="--i:0"></i><span>저장 옮기기</span></button>
 </div>
@@ -1413,6 +1418,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     ⚠️ <b>저장된 게임을 지우고 새로 시작할까?</b><br><span id="confirmInfo"></span><br>지우면 되돌릴 수 없다.
     <div><button id="confirmYes">지우고 새로 시작</button><button id="confirmNo">취소</button></div>
   </div>
+  <div id="dirTitle" role="group" aria-label="화면 방향"><span>📱 화면</span><button type="button" data-d="auto">자동</button><button type="button" data-d="port">세로</button><button type="button" data-d="land">가로</button></div>
   <button id="btnMoveTitle" type="button" style="display:block;margin:12px auto 0;background:#2a2119;color:#fff;border:3px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.3);padding:10px 18px;font-size:15px;min-height:48px">💾 저장 옮기기</button>
   <button id="titleMoreBtn" type="button" aria-expanded="false" aria-controls="titleMore">설명·사진 펼치기 ▼</button>
   <div id="titleMore">
@@ -22301,12 +22307,22 @@ $("btnHelp").onclick=()=>toast(isTouch()
  ?"<b>이동</b> 왼쪽 아래 아무 데나 눌러 스틱 (누른 자리가 중심) · <b>주먹</b> 주먹 버튼 (자동 조준) · <b>악마 스킬1·2</b> 이름이 적힌 스킬 버튼 (누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 · 톡 누르면 가까운 대상 자동 · 매혹은 시민·경찰도 범위 안이면 전부 걸린다)<br><b>상호작용</b> 대상에 가까이 가면 뜨는 큰 노란 버튼이나 말풍선 터치 (계약·차 훔치기·집/가게 들어가기)<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>악마 현현</b> 버튼으로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br><b>운전</b> 차에 타면 캐릭터 움직이는 것처럼 왼쪽 스틱 하나로만 운전한다 — 민 방향으로 바로 가고, 멀리 밀수록 빠르며, 놓으면 멈춘다 (악셀·브레이크 버튼 없음) · <b>탱크</b>는 포탑이 자동 조준하고 💥 포격 버튼으로 발사한다<br><b>가방</b> ☰ 메뉴 → 🎒 가방에서 음식 먹기 · <b>💾 자동 저장</b> 나가도 이어서 하기<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다."
  :"<b>이동</b> 마우스 오른쪽 클릭한 곳으로 걷기 (누르고 있으면 따라간다) · 방향키 · <b>조준</b> 마우스 커서 · <b>주먹</b> 클릭/J (커서 방향) · <b>발</b> 휠 클릭/A (한강희) · <b>기절</b> V · <b>스킬</b> Q W E R · <b>물약</b> 1~5 · <b>상호작용</b> F (계약·차 훔치기·집/가게 들어가기)<br><b>운전</b> WASD · <b>가방</b> I · <b>도감</b> Tab · <b>💾 자동 저장</b> 나가도 이어서 하기<br><b>🖤 마기·악마 현현</b> 죽이면 조금, 악마를 잡으면 더 많이 마기가 찬다. 가득 차면 <b>T</b>로 내 모습 자체가 악마 본체로 변신해 본연의 힘으로 싸운다 (마기 소모·약 33초, 다시 누르면 인간으로)<br>악마·몬스터 처치는 범죄가 아니고, 몬스터를 노린 공격은 옆 시민·경찰에게 닿지 않는다. 차 절도·사람 치기는 범죄다.",7200);
 $("btnView").onclick=()=>{viewSize=(viewSize+1)%3;try{localStorage.setItem("castle-view",viewSize);}catch(e){}resize();toast("🔍 화면 크기: <b>"+VIEW_N[viewSize]+"</b>"+(player.inCar?"<br>차에서 내리면 바뀐다":""),2000);};
-/* 가로 화면: 되는 휴대폰은 바로 눕히고, 안 되는 휴대폰은 방법을 알려 준다 */
-$("btnLand").onclick=async()=>{const o=screen.orientation,el=document.getElementById("wrap"),tip=()=>toast("📱 휴대폰의 <b>화면 회전 잠금</b>을 풀고 옆으로 눕히면 가로 화면이 된다",4600);
- if(innerWidth>innerHeight){try{o.unlock();}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else toast("📱 휴대폰을 세우면 세로 화면이 된다",2600);return;}
- try{if(!o||!o.lock||!el.requestFullscreen)return tip();if(!document.fullscreenElement)await el.requestFullscreen();await o.lock("landscape");}catch(e){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});tip();}};
-$("btnFull").onclick=()=>{const el=document.getElementById("wrap");
- if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+/* 화면 방향 고르기: 자동 · 세로 · 가로 */
+const dirNow=()=>{try{const v=localStorage.getItem("castle-dir");return v==="land"||v==="port"?v:"auto";}catch(e){return"auto";}},dirHost=()=>{try{return parent!==window&&parent.__dir?parent:null;}catch(e){return null;}};
+function setDir(v){const H=dirHost(),N={auto:"휴대폰을 따라간다",port:"세로로 고정했다",land:"가로로 고정했다"};
+ if(H){closePanel();H.__dir(v);toast("📱 화면 방향: <b>"+N[v]+"</b>",2200);return;}
+ if(v==="auto"){try{localStorage.setItem("castle-dir",v);}catch(e){}closePanel();toast("📱 화면 방향: <b>"+N[v]+"</b>",2200);return;}
+ if(mode==="play"){if(jobShift||race||dgame||heist||player.dead||elevatorRide){toast("📱 지금 하는 일을 끝낸 뒤에 바꿀 수 있다",2600);return;}
+  if(!saveGame(true)){toast("지금은 저장할 수 없다. 잠시 뒤에 다시 눌러 줘",2600);return;}try{sessionStorage.setItem("castle-resume",String(Date.now()));sessionStorage.setItem("castle-turn","1");}catch(e){return;}}
+ try{localStorage.setItem("castle-dir",v);}catch(e){return;}location.reload();}
+function openDir(){const n=dirNow(),L=[["auto","자동","휴대폰을 돌리는 대로 따라간다"],["port","세로","휴대폰을 눕혀도 세로 그대로"],["land","가로","회전 잠금이 켜져 있어도 가로로 나온다"]];
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📱 화면 방향</h2>'+L.map(q=>'<button class="dBtn'+(q[0]===n?" gold":"")+'" data-dir="'+q[0]+'"><b>'+q[1]+(q[0]===n?" ✓":"")+'</b><br><small style="opacity:.8">'+q[2]+'</small></button>').join(""));
+ $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>b.dataset.dir===n?closePanel():setDir(b.dataset.dir));}
+$("btnLand").onclick=()=>{openDir();$("topBtns").classList.remove("open");};
+{const T=$("dirTitle"),P=()=>T.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.d===dirNow()));T.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.d!==dirNow()){const H=dirHost(),v=b.dataset.d;if(H)H.__dir(v);else{try{localStorage.setItem("castle-dir",v);}catch(e){}if(v!=="auto")location.reload();}}P();});P();}
+{const tx=e=>e&&e.matches&&e.matches('input:not([type]),input[type=text],input[type=search],input[type=password],input[type=email],textarea'),H=dirHost();if(H&&H.__typ){addEventListener("focusin",e=>{if(tx(e.target))H.__typ(true);});addEventListener("focusout",e=>{if(tx(e.target))H.__typ(false);});}}
+$("btnFull").onclick=()=>{const H=dirHost(),D=H?H.document:document,el=H?D.documentElement:document.getElementById("wrap");
+ if(D.fullscreenElement)D.exitFullscreen().catch(()=>{});
  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("이 화면에서는 전체화면을 쓸 수 없다"));
  else toast("이 화면에서는 전체화면을 쓸 수 없다");};
 /* 오른쪽 클릭은 이동이다 (pointerdown에서 처리). 브라우저 메뉴만 막는다 */
@@ -22434,7 +22450,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -30723,7 +30739,10 @@ function updateFireTruck(c,dt){
    집은 BUILDINGS에 없어서 불이 붙지 않았다. 집마다 건물과 같은 칸을 하나씩 두고 화재만 함께 계산한다.
    불타는 동안에는 집에 못 들어간다. 불이 꺼지면 바로 들어갈 수 있다 */
 const homeFB=(()=>{let L=null;return()=>{if(!L)L=PROPERTIES.filter(h=>!h.vl).map(h=>{const g=h.id==="home8",B=g?{x:h.x-GOLD_W*.4,y:h.y+98-GOLD_H,w:GOLD_W*.8,h:GOLD_H-98}:homeBox(h)||{x:h.x-60,y:h.y-90,w:120,h:100};return initBuildingState({name:h.name,home:h.id,x:B.x,y:B.y,w:B.w,h:B.h});});return L;};})();
-const fireB=()=>BUILDINGS.concat(homeFB()),homeFire=id=>{const b=id==="villa"?vlB():homeFB().find(b=>b.home===id);return b&&b.fire>0?b:null;};
+/* 건물 목록은 한 번 만든 것을 다시 쓴다. fireLive는 불났거나 다친 건물만 (0.2초마다 새로 고른다) */
+let _fbA=null,_fbS=null,_fbN=0,_flL=[],_flT=-9;
+const fireB=()=>{if(!_fbA||_fbS!==BUILDINGS||_fbN!==BUILDINGS.length){_fbS=BUILDINGS;_fbN=BUILDINGS.length;_fbA=BUILDINGS.concat(homeFB());}return _fbA;},
+ fireLive=()=>{if(!(Math.abs(timeNow-_flT)<.2)){_flT=timeNow;_flL=[];for(const b of fireB()){if(b.maxhp===undefined)initBuildingState(b);if(b.fire>0||b.hp<b.maxhp||b.repairT>0)_flL.push(b);}}return _flL;},homeFire=id=>{const b=id==="villa"?vlB():homeFB().find(b=>b.home===id);return b&&b.fire>0?b:null;};
 function homeShut(id){const b=homeFire(id);if(!b)return false;toast("🔥 <b>"+b.name+"</b>이(가) 불타고 있다! 들어갈 수 없다<br>불을 끄거나 꺼질 때까지 기다려야 한다",4200);beep(150,.25,"sawtooth",.05);return true;}
 /* ===== 불 끄기 =====
    끄지 않으면 10초에 2%씩 커진다 · 30% 전: 작은 불 · 30%: 잘 안 꺼진다 · 50%: 대형 화재 · 70%: 소방차가 와야 꺼진다 · 100%: 다 탄다(내 집이면 전 재산의 5%를 잃는다)
@@ -30791,7 +30810,7 @@ function homeFlames(b){ /* 집 그림 위로 창문마다 불길이 새어 나�
  for(let r=0;r<3;r++)for(let i=0;i<4;i++){if(hash2(i+r*4,b.x)*70>b.fire+14)continue;const x=b.x+b.w*(.17+i*.2+hash2(r,i)*.06),y=b.y+b.h*(.36+r*.24),H=(16+b.fire*.4)*(.8+hash2(i+r*5,3)*.4+Math.sin(timeNow*7+i*2+r)*.12);flame(x,y,14+b.fire*.12,H,i+r*4);}}
 /* 내가 건물 안이나 지하철역에 있는 동안에도 불은 커진다. 소방차가 움직일 수 없으니 69%에서 멈춘다 */
 const rlBurn=b=>rlB("burn")&&(b.home?ownedHomes.has(b.home):vlIs(b.name)&&vlMine()||biz.own[bizKey(b.x,b.y)])?rlCut("burn"):1;
-function fireAway(dt){for(const b of fireB()){if(!(b.fire>0)||b._luc>0||!(b.hp>0))continue;hgdFire(b,dt);if(!(b.fire>0))continue;if(b.fire<69)b.fire=Math.min(69,b.fire+dt*FIRE_GROW*rlBurn(b));b.hp=Math.min(b.hp,b.maxhp*(1-b.fire/104));const lv=fireLv(b),id=b.home||(vlIs(b.name)?"villa":"");if(lv>(b._lv||0)&&ownedHomes.has(id))toast("🔥 <b>내 집 "+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>불이 계속 커지고 있다!",4600);b._lv=Math.max(lv,b._lv||0);}}
+function fireAway(dt){for(const b of fireLive()){if(!(b.fire>0)||b._luc>0||!(b.hp>0))continue;hgdFire(b,dt);if(!(b.fire>0))continue;if(b.fire<69)b.fire=Math.min(69,b.fire+dt*FIRE_GROW*rlBurn(b));b.hp=Math.min(b.hp,b.maxhp*(1-b.fire/104));const lv=fireLv(b),id=b.home||(vlIs(b.name)?"villa":"");if(lv>(b._lv||0)&&ownedHomes.has(id))toast("🔥 <b>내 집 "+b.name+" 화재 "+Math.round(b.fire)+"%</b><br>불이 계속 커지고 있다!",4600);b._lv=Math.max(lv,b._lv||0);}}
 
 /* 소방관 아홉 사람(8번은 50대, 9번은 60대라 키가 작다): 달려갈 때는 노즐을 들고, 자리를 잡으면 두 손으로 물을 뿌린다. 물줄기는 노즐에서 불길까지 휘어 간다
    그림 순서: 왼쪽 보기, 오른쪽 보기, 준비, 뿌리기 세 장(여자는 네 장). nz=노즐 끝 [발 가운데에서 옆, 바닥에서 위] */
@@ -30822,7 +30841,7 @@ function crewGuard(m,id){const h=hgOf();if(!h.team.includes(m)||m.j||m.r>0)retur
  tfMenT=0;saveGame(true);}
 let hgdT=0;
 function hgdTick(dt){if((hgdT-=dt)>0)return;hgdT=.6;const h=hgOf();for(const m of h.team)if(m.g&&!ownedHomes.has(m.g))m.g=0;
- if(inInterior||inStation||player.dead||sera.s===2)return;for(const b of fireB())if(b.fire>0)fireHelpTick(b);const out=tfMen("my");
+ if(inInterior||inStation||player.dead||sera.s===2)return;for(const b of fireLive())if(b.fire>0)fireHelpTick(b);const out=tfMen("my");
  for(const H of hgdHomes()){const L=homeGuards(H.id);if(!L.length)continue;const D=Math.hypot(H.x-player.x,H.y-player.y);
   L.slice(0,3).forEach((m,i)=>{let e=out.find(e=>e._mm===m);const X=H.x+[-78,78,0][i],Y=H.y+[74,74,104][i];
    if(e&&e._ms)return;
@@ -30879,7 +30898,7 @@ function onFireOut(b,who){
  stockShock("호텔",0.012,"화재 진압");stockShock("유통",0.01,"화재 진압");
  saveGame(true);}
 function updateBuildingsFire(dt){fireTick(dt);
- fireB().forEach(b=>{initBuildingState(b);
+ fireLive().forEach(b=>{
   if(b.fire>0){fireSpotTick(b,dt);if(!(b.fire>0))return;
    if(b._luc>0){ /* 루시퍼의 불: 30초 동안 비로도 물로도 꺼지지 않는다 */
     b._luc-=dt;b._wet=0;b.hp=Math.max(0,b.hp-dt*b.maxhp*LUC_BURN);
@@ -30971,7 +30990,7 @@ function drawBuildingDamage(b){
  }}
 function nearestBurningBuilding(maxD){
  let best=null,bd=maxD||220;
- fireB().forEach(b=>{initBuildingState(b);if(b.fire<=0)return;
+ fireLive().forEach(b=>{if(!(b.fire>0))return;
   const nx=clamp(player.x,b.x,b.x+b.w),ny=clamp(player.y,b.y,b.y+b.h);
   const d=Math.hypot(player.x-nx,player.y-ny);
   if(d<bd){bd=d;best=b;}});
@@ -31061,6 +31080,8 @@ function showSaveTag(){
  const el=$("saveTag");el.style.opacity="1";
  clearTimeout(saveTagT);saveTagT=setTimeout(()=>el.style.opacity="0",1150);
 }
+/* 방금 쓴 저장은 다시 풀지 않고 레벨과 시각만 기억해 둔다 */
+const svMemo=new Map(),svPeek=raw=>{let m=svMemo.get(raw);if(m===undefined){const d=parseSaveRaw(raw);m=d?{savedAt:d.savedAt,player:{level:d.player.level}}:null;svNote(raw,m);}return m;},svNote=(raw,m)=>{svMemo.set(raw,m);while(svMemo.size>3)svMemo.delete(svMemo.keys().next().value);};
 function saveGame(show){
  if(crimeBatchDepth>0)return false; /* 폭발 처리 중 연달아 저장하지 않는다 (끝나면 한 번 저장) */
  if(window._noSave)return false; /* 테스트 장면은 저장을 건드리지 않는다 */
@@ -31102,7 +31123,7 @@ function saveGame(show){
  };
  try{
    const prevRaw=localStorage.getItem(SAVE_KEY);
-   const prev=prevRaw?parseSaveRaw(prevRaw):null;
+   const prev=prevRaw?svPeek(prevRaw):null;
    /* 실수로 새 게임이 고레벨 저장을 덮는 사고 방지:
       명시적으로 새로 시작한 경우(_saveOverwriteOk)가 아니면 덮지 않는다 */
    if(prev&&prev.player.level>player.level+2&&!window._saveOverwriteOk){
@@ -31112,15 +31133,16 @@ function saveGame(show){
    /* 덮어쓰기 전에 직전 저장을 백업 슬롯에 복사 (1분 간격 또는 레벨 차이 시) */
    if(prevRaw&&prev){
      const bakRaw=localStorage.getItem(SAVE_BACKUP_KEY);
-     const bak=bakRaw?parseSaveRaw(bakRaw):null;
+     const bak=bakRaw?svPeek(bakRaw):null;
      if(!bak||(prev.savedAt||0)-(bak.savedAt||0)>60000||prev.player.level!==bak.player.level)
        localStorage.setItem(SAVE_BACKUP_KEY,prevRaw);}
-   localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+   const nowRaw=JSON.stringify(data);localStorage.setItem(SAVE_KEY,nowRaw);svNote(nowRaw,{savedAt:data.savedAt,player:{level:data.player.level}});svKeep(nowRaw,!prev||prev.player.level!==data.player.level);if(localStorage.getItem(SAVE_KEY+"-gone"))localStorage.removeItem(SAVE_KEY+"-gone");
    if(!localStorage.getItem(SAVE_BACKUP_KEY))
      localStorage.setItem(SAVE_BACKUP_KEY,JSON.stringify(data));
  }
  catch(e){
    /* 용량 초과 등: 백업 슬롯을 비우고 본 저장만 한 번 더 시도한다 */
+   svKeep(JSON.stringify(data),true);
    try{localStorage.removeItem(SAVE_BACKUP_KEY);localStorage.setItem(SAVE_KEY,JSON.stringify(data));
      if(show)showSaveTag();return true;}catch(e2){}
    if(!saveFailToasted){saveFailToasted=true;
@@ -31148,7 +31170,26 @@ function loadSaveData(){
    return null;
  }catch(e){return null;}
 }
-function deleteSave(){try{localStorage.removeItem(SAVE_KEY);
+/* 저장 여러 겹: 기본 저장이 지워지거나 깨져도 되살릴 수 있게 다른 창고(IndexedDB)에 최근 것과 날짜별로 따로 둔다 */
+let svDB=null,svAt=0,svOff=false;
+const svOpen=()=>svDB||(svDB=new Promise((ok,no)=>{const r=indexedDB.open(SAVE_KEY+"-vault",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(0);}).catch(e=>{svDB=null;throw e;}));
+const svDo=(m,f)=>svOpen().then(d=>new Promise((ok,no)=>{const t=d.transaction("s",m),q=f(t.objectStore("s"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error);}));
+const svDay=t=>{const d=new Date(t);return"d"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");};
+/* 한 칸 = {raw, at, lv}. now 최근 · d날짜 하루의 마지막(7일) · x 새로 시작하거나 바꾸기 직전 */
+async function svPut(key,raw){const d=parseSaveRaw(raw);if(!d)return false;const o={raw,at:d.savedAt||Date.now(),lv:+d.player.level||1};await svDo("readwrite",s=>s.put(o,key));return true;}
+async function svKeep(raw,force){if(svOff||!window.indexedDB||(!force&&Date.now()-svAt<60000))return;svAt=Date.now();
+ try{if(!await svPut("now",raw))return;await svPut(svDay(Date.now()),raw);
+  const K=(await svDo("readonly",s=>s.getAllKeys())).filter(k=>k[0]==="d").sort();for(const k of K.slice(0,-7))await svDo("readwrite",s=>s.delete(k));}catch(e){}}
+async function svList(){const K=await svDo("readonly",s=>s.getAllKeys()),V=await svDo("readonly",s=>s.getAll());return K.map((k,i)=>({k,...V[i]})).sort((a,b)=>b.at-a.at);}
+/* 켤 때: 기본 저장이 사라졌으면 창고에서 되살린다. 스스로 지운 것은 되살리지 않는다 */
+async function svRescue(){try{let gone=false;try{gone=localStorage.getItem(SAVE_KEY+"-gone")==="1";}catch(e){}if(gone||loadSaveData())return;const L=await svList();
+  for(const o of L){if(o.k==="x")continue;if(mode!=="title"||loadSaveData())return;if(!parseSaveRaw(o.raw))continue;localStorage.setItem(SAVE_KEY,o.raw);refreshSaveBox();toast("💾 <b>저장을 되살렸다</b> · Lv."+o.lv,4200);return;}}catch(e){}}
+async function openVault(){let L=[];try{L=await svList();}catch(e){}const seen={},R=L.filter(o=>parseSaveRaw(o.raw)&&!seen[o.at]&&(seen[o.at]=1));
+ openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>🕘 저장 되돌리기</h2><div class="sk">고르면 그때의 저장으로 돌아간다. 지금 저장도 따로 남겨 둔다.</div>'+(R.length?R.map((o,i)=>'<button class="dBtn" data-v="'+i+'"><b>'+new Date(o.at).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+'</b>'+(o.k==="x"?' · 바꾸기 전 저장':'')+'<br><small style="opacity:.8">'+saveSummary(parseSaveRaw(o.raw))+'</small></button>').join(""):'<div class="sk">아직 남겨 둔 저장이 없다.</div>'));
+ $("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-v]").forEach(b=>b.onclick=async()=>{const o=R[+b.dataset.v];if(!b._y){b._y=1;b.classList.add("gold");b.querySelector("small").textContent="한 번 더 누르면 이 저장으로 돌아간다";return;}
+  if(mode==="play")saveGame(false);const cur=localStorage.getItem(SAVE_KEY);try{if(cur)await svPut("x",cur);localStorage.setItem(SAVE_KEY,o.raw);if(localStorage.getItem(SAVE_KEY)!==o.raw)throw 0;}catch(e){toast("되돌리지 못했다. 지금 저장은 그대로다",3200);return;}
+  window._noSave=true;svOff=true;location.reload();});}
+function deleteSave(){try{const o=localStorage.getItem(SAVE_KEY);if(o)svPut("x",o).catch(()=>{});localStorage.setItem(SAVE_KEY+"-gone","1");}catch(e){}try{localStorage.removeItem(SAVE_KEY);
  localStorage.removeItem(SAVE_BACKUP_KEY);}catch(e){}}
 /* ---------- 저장 옮기기: 카톡 ↔ 크롬 ↔ 다른 기기 ----------
    저장은 앱마다 따로라서, 저장을 글자 코드로 바꿔 복사하고 붙여넣어 옮긴다.
@@ -31182,7 +31223,7 @@ async function openMove(){
  const M=await moveCode().catch(()=>null),ta='style="display:block;box-sizing:border-box;width:100%;height:64px;margin:8px 0;padding:8px;font-size:16px;line-height:1.3;background:#100a09;color:#f3e6c8;border:2px solid #6b4a2f;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text"';
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>💾 저장 옮기기</h2><div class="sk">카톡, 크롬, 다른 휴대폰은 저장이 따로다.</div>'+
   '<div class="gradeTitle" style="color:#e2bd78;margin:12px auto 6px">하던 곳에서</div>'+(M?'<div class="sk">'+saveSummary(M.d)+'</div><button class="dBtn gold" id="mvCopy" style="text-align:center">📋 저장 복사하기</button><textarea id="mvOut" readonly aria-label="저장 코드" '+ta.replace('display:block','display:none')+'></textarea>':'<div class="sk">여기에는 아직 저장이 없다.</div>')+
-  '<div class="gradeTitle" style="color:#e2bd78;margin:14px auto 6px">옮길 곳에서</div><textarea id="mvIn" aria-label="저장 코드 붙여넣기" placeholder="복사한 것을 여기에 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false" '+ta+'></textarea><div id="mvMsg" role="status" class="sk" style="display:none"></div><button class="dBtn gold" id="mvGo" style="text-align:center;display:none">✅ 이 저장으로 바꾸기</button>');
+  '<div class="gradeTitle" style="color:#e2bd78;margin:14px auto 6px">옮길 곳에서</div><textarea id="mvIn" aria-label="저장 코드 붙여넣기" placeholder="복사한 것을 여기에 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false" '+ta+'></textarea><div id="mvMsg" role="status" class="sk" style="display:none"></div><button class="dBtn gold" id="mvGo" style="text-align:center;display:none">✅ 이 저장으로 바꾸기</button><button class="dBtn" id="mvVault" style="text-align:center;margin-top:14px">🕘 예전 저장으로 되돌리기</button>');
  $("uiClose").onclick=closePanel;
  if(M)$("mvCopy").onclick=async()=>{const ok=await moveCopy(M.code);if(!$("mvCopy"))return;
   if(ok)$("mvCopy").textContent="✅ 복사했다. 옮길 곳에 붙여넣기";
@@ -31192,8 +31233,8 @@ async function openMove(){
   const R=await moveRead(v);if(n!==seq||!$("mvMsg"))return;m.style.display="block";
   if(R.err){m.innerHTML='<b style="color:#ff8fa3">'+R.err+'</b>';return;}
   got=R.d;const old=loadSaveData();m.innerHTML='<b style="color:#4ade80">가져올 저장</b><br>'+saveSummary(got)+(old?'<br><b style="color:#ff8fa3">지금 여기 있는 Lv.'+(+old.player.level||1)+' 저장은 지워진다.</b>':"");g.style.display="block";m.scrollIntoView({block:"nearest"});g.scrollIntoView({block:"nearest"});};
- $("mvGo").onclick=()=>{if(!got)return;const raw=JSON.stringify(got);
-  try{localStorage.removeItem(SAVE_BACKUP_KEY);localStorage.setItem(SAVE_KEY,raw);if(localStorage.getItem(SAVE_KEY)!==raw)throw 0;}catch(e){$("mvMsg").innerHTML='<b style="color:#ff8fa3">이 앱에서는 저장이 막혀 있어 옮길 수 없다</b>';return;}
+ $("mvVault").onclick=openVault;$("mvGo").onclick=async()=>{if(!got)return;const raw=JSON.stringify(got);
+  try{const o=localStorage.getItem(SAVE_KEY);if(o)await svPut("x",o).catch(()=>{});localStorage.setItem(SAVE_KEY,raw);if(localStorage.getItem(SAVE_KEY)!==raw)throw 0;localStorage.setItem(SAVE_BACKUP_KEY,raw);}catch(e){$("mvMsg").innerHTML='<b style="color:#ff8fa3">이 앱에서는 저장이 막혀 있어 옮길 수 없다</b>';return;}
   window._noSave=true;$("mvGo").textContent="옮기는 중…";location.reload();};}
 const num=(v,lo,hi,def)=>{v=+v;return isFinite(v)?clamp(v,lo,hi):def;};
 /* 옛 저장의 캐릭터 번호를 새 6명 중 닮은 쪽으로 이어준다
@@ -31834,7 +31875,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-286";
+const BUILD="20261231-287";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -31856,8 +31897,8 @@ $("newBuild").onclick=()=>{
 {let at=0;try{at=+sessionStorage.getItem("castle-resume")||0;sessionStorage.removeItem("castle-resume");}catch(e){}
  if(at&&Date.now()-at<120000&&mode==="title"&&loadSaveData())setTimeout(()=>{
    if(mode!=="title")return;
-   $("continueBtn").click();toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(NOTICE.title),5200);},0);}
-checkNewBuild();setInterval(checkNewBuild,60000);
+   $("continueBtn").click();let q=0;try{q=sessionStorage.getItem("castle-turn");sessionStorage.removeItem("castle-turn");}catch(e){}if(q)toast("📱 <b>화면 방향을 바꿨다</b> · 하던 자리에서 이어진다",2800);else toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(NOTICE.title),5200);},0);}
+svRescue();checkNewBuild();setInterval(checkNewBuild,60000);
 document.addEventListener("visibilitychange",checkNewBuild);
 if("serviceWorker" in navigator){
  navigator.serviceWorker.register("sw.js").catch(()=>{});
