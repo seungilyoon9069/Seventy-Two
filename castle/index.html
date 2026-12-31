@@ -5033,14 +5033,14 @@ const NPC_SHEETS={};
  .forEach(n=>NPC_SHEETS[n]=loadSheetSet((/^(cit|pol|con)/.test(n)?"npc27-":"npc-")+n,/^(cit|pol|con)/.test(n)?ART_R:"",/^(cit|pol|con)/.test(n))); /* 사람 NPC도 대각선 3/4 시트 사용 */
 ["cit0","cit1","cit2","cit3","cit4","cit5","cit6","cit7","pol0","pol1","pol2","pol3","con0","con1"].forEach(n=>NPC_SHEETS[n].partWalk=true); /* 여덟 방향 모두 주인공과 같은 걸음 (예전 시트는 치마·가방이 잘려 보였다) */
 /* 법정 사람들: 대각선 걷기도 시트에 다 그려져 있어 다리·팔을 따로 움직이지 않는다 (가방·의사봉이 잘리지 않게) */
-["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","info","mu-demon","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc27-"+(n==="ic-boss"?"ic-boss2":n),ART_R,true);NPC_SHEETS[n].ownWalk=true;});
+["judge","prosecutor","lawyer","lawyer2","barista","cop-chief","cop-detective","cop-captain","swat","reporter","cameraman","paparazzi","killer1","killer2","bguard","bmanager","bteller","hg-boss","hg-shadow","hg-ace","hg-red","hg-gold","hg-pink","hg-blue","hg-m1","hg-m2","hg-m3","hg-m4","hg-n1","hg-n2","hg-n3","mg-1","mg-2","mg-mayor","ic-boss","ic-1","ic-2","info","mu-demon","army-sf","army-maj","army-cmd"].forEach(n=>{NPC_SHEETS[n]=loadSheetSet("npc27-"+(n==="ic-boss"?"ic-boss3":n==="ic-1"?"ic-1b":n),ART_R,true);NPC_SHEETS[n].ownWalk=true;});
 NPC_SHEETS.killer3=NPC_SHEETS.killer1; /* 새 그림이 내려오기 전에만 보인다 */
 /* 한강희: 아직 앞모습 한 장뿐이라 한강물산 안에 서 있기만 한다 */
 NPC_SHEETS["hg-sera"]=heroSheetSet(7);NPC_SHEETS["hg-sera"].ownWalk=true;NPC_SHEETS["hg-sera"].tall=1.035; /* 굽 높은 신발: 다른 사람보다 키가 크다 */
 /* 반전하면 POLICE 글자가 거꾸로 보이는 쪽은 글자만 바로 둔 그림을 쓴다 */
 NPC_SHEETS["cop-captain"].altL=loadSprite("assets/npc27-cop-captain-frontSW-sheet.png"+ART_R);NPC_SHEETS.swat.altR=loadSprite("assets/npc27-swat-frontSE-sheet.png"+ART_R);
 Object.keys(NPC_SHEETS).forEach(n=>{const s=NPC_SHEETS[n];["front","back","side","frontR","backR","altL","altR"].forEach(k=>{if(s[k]){if(s.ownWalk)s[k]._nine=true;else if(s.partWalk)s[k]._one=true;}});});
-const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v4":/^m-(crow|falcon|owl|heron|swallow|eagle)$/.test(n)?"-v2":n==="m-jin"?"-v4":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc27-"+(n==="ic-boss"?"ic-boss2":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
+const npcArt=n=>/^m-/.test(n)?"assets/face-"+n+(n==="m-ls"?"-v4":/^m-(crow|falcon|owl|heron|swallow|eagle)$/.test(n)?"-v2":n==="m-jin"?"-v4":"-v1")+".png":n==="hg-sera"?"assets/hero8-front-sheet-"+HERO_VER[7]+".png"+ART_R:"assets/npc27-"+(n==="ic-boss"?"ic-boss3":n==="ic-1"?"ic-1b":n)+"-sheet.png"+ART_R; /* 대화창 얼굴 그림 */
 const CIT_HEIGHTS=[84,84,84,84,84,84,84,84]; /* 루시퍼·플레이어와 같은 비율 */
 /* 확정 악마 이미지: 원본 픽셀을 그대로 6마리씩 시트에 붙였다
    (demon-orig-sheet-0~11 / demon-hi-sheet-0~11). 파일은 144개에서 24개로
@@ -6874,7 +6874,7 @@ function drawWalkParts(c,img,offX,top,unit,walk,amp,dir,reuse){
  for(let y=hip,yE=img._lg?hip:h;y<yE;y++){ /* 다리 옆 머리카락·가방 */
    const a=P.e0[y]>=0?P.e0[y]:P.x0,b=(P.e1[y]>=0?P.e1[y]:P.x1)+1;
    put(0,y,a,1,sway,bob);put(b,y,w-b,1,sway,bob);}
- put(0,0,w,hip,sway,bob);if(img._held)g.drawImage(img._held,sway+pad,bob+pad-8);
+ put(0,0,w,hip,sway,bob);if(img._held)g.drawImage(img._held,sway+pad,bob+pad-8);if(img._heldB){g.globalCompositeOperation="destination-over";g.drawImage(img._heldB,sway+pad,bob+pad-8);g.globalCompositeOperation="source-over";}
  c.drawImage(_walkCv,0,0,w+pad*2,h+pad,offX-pad*unit,top-(pad-8)*unit,(w+pad*2)*unit,(h+pad)*unit);
  if(ckey){const cp=document.createElement("canvas");cp._ox=img._full?0:Math.max(0,Math.min(P.x0-26,P.ax0-4)+pad);cp.width=img._full?w+pad*2:Math.min(w+pad*2,Math.max(P.x1+27,P.ax1+5)+pad)-cp._ox;cp.height=h+pad;const cg=cp.getContext("2d");
    if(cg){cg.drawImage(_walkCv,-cp._ox,0);_walkCache.set(ckey,cp);trimWalkCache(isTouch()?420:700);}}
@@ -10947,7 +10947,7 @@ const GUARDS={
  "hg-sera":{solo:1,name:"한강희",age:23,title:"한강파 보스의 딸",tier:2,hello:"아빠 만나러 왔어? 난 아니고. 그냥 심심해서 앉아 있는 거야.",nm:"한강희. 강희라고 불러도 돼.",say:["아빠는 내가 이 건물 오는 거 싫어해. 그래서 매일 와.","문신? 이레즈미야. 한쪽 다리 전부. 아빠한테는 아직 비밀이고.","인천 쪽 사람들이 요즘 나를 따라다녀. 기분 탓이겠지?","경호 필요 없다고 했는데 도진 오빠가 자꾸 따라와.","나 싸움 못한다고 생각하지? 굽이 10센티야. 맞으면 아파."]},
  "info":{solo:1,name:"구민재",age:29,title:"정보상",tier:1,hello:"쉿, 목소리 낮춰. 뭐가 궁금해? 공짜는 없어.",nm:"구민재. 어디 가서 말하지 마. 그것도 정보니까.",say:["나는 누구 편도 아니야. 돈 내는 사람 편이지.","이 골목에서 삼 년이야. 서울에서 일어나는 일은 다 여기를 지나가.","선글라스? 내가 누구를 보는지 들키면 장사가 안 되거든.","인천 흑조파는 요즘 사람을 데려가서 돈을 뜯어. 조심해."]},
  "ic-boss":{solo:1,name:"장천",age:41,title:"흑조파 보스",tier:6,hello:"…뭘 보니. 돈 빌리러 왔니, 갚으러 왔니.",nm:"장천이다. 다른 사람이랑 헷갈리지 마라.",say:["어디서 많이 봤다고? 사람 잘못 봤다. 나 장천이다.","인천 항구에 들어오는 배는 전부 내 허락을 받는다.","빌린 돈은 바다 밑까지 쫓아가서 받는다. 그게 흑조파다.","한강철이? 점잖은 척하는 늙은이지. 서울도 곧 내 거다.","서울역은 참 좋다. 도망가는 놈들이 다 여기로 오거든."]},
- "ic-1":{solo:1,name:"왕두칠",age:28,title:"흑조파 행동대원",tier:6,hello:"뭐야, 형님한테 볼일 있어?",nm:"왕두칠. 외워 둬.",say:["형님 보고 누구 닮았다고 하지 마라. 진짜 화내신다.","이 추리닝 금줄 보이지? 인천에 딱 한 벌이다.","돈 안 갚은 놈 찾으러 왔다. 너는 아니지?"]},
+ "ic-1":{solo:1,name:"유성락",age:36,title:"흑조파 오른팔",tier:6,hello:"…용건만 말해.",nm:"유성락.",say:["형님 말씀이 곧 법이다. 두 번 묻지 않는다.","떠드는 놈치고 오래 버티는 놈 못 봤다.","돈을 빌렸으면 갚아. 안 갚으면 내가 간다.","무기는 안 쓴다. 필요 없으니까."]},
  "ic-2":{solo:1,name:"피용구",age:26,title:"흑조파 행동대원",tier:5,hello:"어… 길 막지 말아 줄래요?",nm:"피용구요. 형님들은 그냥 용구라고 불러요.",say:["서울은 차가 너무 많아. 항구가 편한데.","형님 뒤에 서 있는 게 제 일입니다. 다리 아파요.","한강파 애들은 정장 입고 안 더운가?"]}};
 /* ===== 한강희 구출: 흑조파가 데려간 보스의 딸을 구하면 8번 캐릭터가 열린다 ===== */
 const SERA_AT={x:520,y:8520},SERA_WHO=["ic-boss","ic-1","ic-2"];
@@ -12171,7 +12171,7 @@ function guardHit(e,src,by){
  if(foe&&e._foe!==foe&&e._foe!==player){if(isIc(e))icRage(e,foe);else guardRage(foe);}}
 function guardDown(e,mine){if(e._st){stDown(e,mine);return;}if(e._tf){if(!e.gone){if(isCrew(e)){if(e._mm)crewDown(e._mm);}else if(e._rv)e._rv.r=420;else tfMenN(e._tf,-1);}return;}if(e._tw){turfDown(e,mine);if(!e.npcId)return;}hgOf().ko[e.npcId]=koAt(e);if(isIc(e)&&sera.s===2&&!sera.k.includes(e.npcId))sera.k.push(e.npcId);if(!mine)return;if(e.npcId==="ic-boss")rvDown(1);
  if(isIc(e)&&sera.s===2){const n=seraLeft();toast(n?"⚔ <b>"+e.title+"을(를) 쓰러뜨렸다!</b> 남은 흑조파 "+n+"명":"🚨 <b>흑조파를 모두 쓰러뜨렸다!</b><br>한강희의 밧줄을 풀어 주자",4200);updateHUD();return;}
- if(isIc(e)&&e.npcId!=="ic-boss"){toast("⚔ <b>흑조파 행동대원을 쓰러뜨렸다!</b> (전투등급 "+e.tier+"단계)<br>"+koMin(e)+"분 뒤 다시 나타난다",4200);return;}
+ if(isIc(e)&&e.npcId!=="ic-boss"){toast("⚔ <b>"+e.title+"을 쓰러뜨렸다!</b> (전투등급 "+e.tier+"단계)<br>"+koMin(e)+"분 뒤 다시 나타난다",4200);return;}
  if(e.npcId==="ic-boss"){news("속보: 인천 항구 조직의 보스가 서울역에서 쓰러졌습니다.");toast("⚓ <b>인천 흑조파 보스를 쓰러뜨렸다!</b> (전투등급 6단계)<br>“…인천에서 보자.” "+koMin(e)+"분 뒤 다시 나타난다",5200);turfBeat("ic",e);return;}
  news("속보: 서울시장 경호원이 "+placeName()+"에서 쓰러졌습니다.");
  toast("🕶 <b>시장 경호원을 쓰러뜨렸다!</b> (전투등급 7단계)<br>"+(["mg-1","mg-2"].some(guardOut)?"아직 한 명이 남았다":"시장 곁이 비었다. 30분 뒤 돌아온다"),5000);}
@@ -14183,7 +14183,7 @@ const SFOLK={
  "st-m1":{title:"얼굴 없는 자",sprite:"con1",tier:4},"st-m2":{title:"얼굴 없는 자",sprite:"con0",tier:4},"st-m3":{title:"얼굴 없는 자",sprite:"con1",tier:5},
  "st-shop":{title:"이름 장수",sprite:"cit4",tier:5},"st-mute":{title:"침묵의 파수꾼",sprite:"con0",tier:6},"st-sleep":{title:"잠을 먹는 자",sprite:"con1",tier:6},
  "st-clerk":{title:"명단 관리인",sprite:"cit1",tier:6},"st-bell":{title:"종지기",sprite:"con0",tier:7},"st-eraser":{title:"지우개꾼 대장",sprite:"cit6",tier:7},
- "st-c1":{title:"흑조파 행동대원",sprite:"ic-1",tier:4},"st-c2":{title:"흑조파 행동대원",sprite:"ic-2",tier:3},"st-cb":{name:"장천",age:41,title:"흑조파 보스",sprite:"ic-boss",tier:6},
+ "st-c1":{title:"흑조파 오른팔",sprite:"ic-1",tier:4},"st-c2":{title:"흑조파 행동대원",sprite:"ic-2",tier:3},"st-cb":{name:"장천",age:41,title:"흑조파 보스",sprite:"ic-boss",tier:6},
  "st-t1":{title:"배신한 조원",sprite:"hg-n1",tier:3},"st-t2":{title:"배신한 조원",sprite:"hg-n2",tier:3},"st-t3":{title:"배신한 조원",sprite:"hg-m1",tier:4},"st-t4":{title:"배신한 조원",sprite:"hg-m3",tier:4},
  "st-mu":{name:"차무영",age:33,title:"한강파 부보스",sprite:"hg-shadow",tier:6},"st-mud":{name:"차무영",age:33,title:"악마가 된 차무영",sprite:"mu-demon",tier:7,hpx:2},
  "st-hr":{title:"동대문의 계약자",name:"최하린",age:27,id:"r2",sprite:"cit3",tier:4,line:"빚은 갚는다고 했잖아."}};
@@ -24685,12 +24685,12 @@ const FW_FLIP={left:1,frontR:1,backL:1};
 const _folkQ=[];let _folkT=0;
 function folkWarm(){_folkT=0;const q=_folkQ.shift();if(!q)return;try{folkFrame(q[0],q[1]);}catch(e){}folkNext();}
 function folkNext(){if(!_folkT&&_folkQ.length)_folkT=setTimeout(()=>{if(typeof requestIdleCallback==="function")requestIdleCallback(folkWarm,{timeout:1500});else folkWarm();},90);}
-function folkFrame(F,row){const M=F._wf||(F._wf={});if(M[row])return M[row];if(!F._wq&&F.rows){F._wq=1;F.rows.forEach((d,i)=>{if(i!==row)_folkQ.push([F,i]);});folkNext();}const q=F.at?F.at[row][0]:null,k=Math.min(1,206/F.h),w=Math.round(F.w*k),h=Math.round(F.h*k),c=document.createElement("canvas");c.width=w;c.height=h;
+function folkFrame(F,row){const M=F._wf||(F._wf={});if(M[row])return M[row];if(!F._wq&&F.rows){F._wq=1;F.rows.forEach((d,i)=>{if(i!==row)_folkQ.push([F,i]);});folkNext();}const q=F.at?F.at[row][F.wf||0]:null,k=Math.min(1,(F.ax?264:206)/F.h),w=Math.round(F.w*k),h=Math.round(F.h*k),c=document.createElement("canvas");c.width=w;c.height=h;
  const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";if(FW_FLIP[F.rows[row]]){g.translate(w,0);g.scale(-1,1);}
  if(q)g.drawImage(F.im,q[0],q[1],q[2],q[3],q[4]*k,q[5]*k,q[2]*k,q[3]*k);else g.drawImage(F.im,0,row*F.h,F.w,F.h,0,0,w,h);
  /* 그림이 있는 데까지만 남긴다. 총·칼·긴 머리도 잘리지 않는다 */
  const D=g.getImageData(0,0,w,h).data;let hw=8;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(D[(y*w+x)*4+3]>8)hw=Math.max(hw,Math.abs(x+.5-w/2));
- hw=Math.min(w>>1,Math.ceil(hw)+3);const d=document.createElement("canvas");d.width=hw*2;d.height=h;d.getContext("2d",{willReadFrequently:true}).drawImage(c,hw-w/2,0);c.width=0;d._k=k;d._full=1;if(!FW_NONE.includes(F._nm))folkHeld(d,(FW_HELD[F._nm]||{})[F.rows[row]],(FW_LEG[F._nm]||{})[F.rows[row]]);return M[row]=d;}
+ hw=F.wf?w>>1:Math.min(w>>1,Math.ceil(hw)+3);const d=document.createElement("canvas");d.width=hw*2;d.height=h;d.getContext("2d",{willReadFrequently:true}).drawImage(c,hw-w/2,0);c.width=0;d._k=k;d._full=1;if(F.wf)folkAxe(F,row,d,k);if(!FW_NONE.includes(F._nm))folkHeld(d,(FW_HELD[F._nm]||{})[F.rows[row]],(FW_LEG[F._nm]||{})[F.rows[row]]);return M[row]=d;}
 /* 저절로 찾기 어려운 무기와 코트 자락은 자리를 적어 둔다 [가운데에서 옆, 바닥에서 위]. 뒤집어 둔 그림 기준, 높이 206칸 */
 const FW_HELD={"m-ls":{back:[[23.2,57.6,38.6,57.6,45.4,22.1,35.8,22.1,27.1,44.7]],left:[[7.7,57.6,11.6,57.6,16.4,31.8,16.4,22.1,6.8,22.1,5.8,40.4]],right:[[-2.9,57.6,9.7,57.6,10.6,40.4,13.5,21,2.9,21,1.9,39.3,-3.9,39.3]],frontR:[[-1.9,57.6,10.6,57.6,10.6,42.5,3.9,40.4,3.9,23.2,-5.8,21,-4.8,38.2]]},
  "m-b6":{right:[[-13,54,6,54,15,22,-4,18]]},"m-b5":{frontR:[[-28,54,-15,54,1,40,-1,36,-12,40],[-53,54,-29,54,-46,37,-53,37]],frontL:[[0,36,-1,42,15,54,25,54,11,40]]},
@@ -24768,8 +24768,24 @@ FOLK8["n-drunk2"]={im:null,w:210,h:200,tall:182,base:6,n:2,sway:1,rows:FK_ROWS,a
 const CIT_FK=[["office-f",5,5],["mom",3,3],["jog",0,3],["cafe",7,2],["granny",2,3],["grandpa",4,3],["market",2,2],["store",6,2],["parcel",1,2],["rider-f",7,2],["taxi",1,2],["cook",6,1],["nurse",0,1],["doctor",1,1],["bankm",1,2],["bankw",3,2],["bankboss",1,1],["guard",1,1],["station",6,1],["fire",6,1],["mech",1,1],["farmer",4,1]];
 const COP_FK=[["polv",0,8],["polv2",0,5],["polv3",0,5],["polm",0,1],["polm2",0,1],["polm3",0,1],["polf",0,1]];
 function fkPick(L){let r=Math.random()*L.reduce((a,q)=>a+q[2],0);for(const q of L)if((r-=q[2])<0)return q;return L[0];}
+/* ===== 장천 · 유성락: 여덟 방향 새 그림 =====
+   한 줄에 여섯 장: 0 서기 1 도끼를 뺀 몸(걸을 때 다리만 움직인다) 2 도끼 3 내려치기 4 들어 올리기 5 거두기 */
+FOLK8["n-jang"]={im:null,w:170,h:290,tall:266,base:9,n:6,a8:0,wf:1,ax:2,rows:FK_ROWS,at:[[[0,0,126,264,24.7,18.0],[128,0,103,264,48.1,18.0],[233,0,41,48,24.7,209.8],[276,0,205,264,-53.6,18.0],[483,0,125,272,25.6,10.0],[610,0,156,264,-4.7,18.0]],[[768,0,126,264,24.8,18.0],[896,0,103,264,48.2,18.0],[1001,0,41,48,24.8,209.8],[1044,0,205,264,-53.6,18.0],[1251,0,125,272,25.6,10.0],[0,274,156,264,-4.7,18.0]],[[158,274,126,265,31.4,17.7],[286,274,103,265,54.3,17.7],[391,274,43,45,31.4,209.5],[436,274,202,265,-44.5,17.7],[640,274,123,272,34.7,10.5],[765,274,153,265,4.4,17.7]],[[920,274,102,264,41.3,18.5],[1024,274,102,264,41.3,18.5],[1128,274,20,43,83.5,209.8],[1150,274,207,264,-56.5,18.0],[0,548,144,265,7.2,17.2],[146,548,159,264,-7.7,18.0]],[[307,548,103,261,33.1,21.6],[412,548,89,261,33.1,21.6],[503,548,26,46,109.9,209.8],[531,548,183,261,33.1,21.6],[716,548,117,272,33.1,10.3],[835,548,187,261,33.1,21.6]],[[1024,548,121,264,19.3,18.0],[1147,548,100,264,19.3,18.0],[1249,548,39,46,101.3,209.5],[0,822,207,264,19.3,18.0],[209,822,144,265,19.3,17.2],[355,822,159,264,19.3,18.0]],[[516,822,102,264,22.9,18.5],[620,822,102,264,22.9,18.5],[724,822,51,45,67.9,209.8],[777,822,202,265,12.9,17.7],[981,822,123,272,12.9,10.5],[1106,822,153,265,12.9,17.7]],[[1261,822,126,264,19.2,18.0],[0,1096,103,264,19.2,18.0],[105,1096,41,48,104.5,209.8],[148,1096,205,264,19.2,18.0],[355,1096,125,272,19.2,10.0],[482,1096,156,264,19.2,18.0]]],cig:[[-22,168],[-22,168],[-28,169],[-40,169],[-39,171],[30,171],[37,171],[22,168]]};
+FOLK8["n-seong"]={im:null,w:140,h:290,tall:268,base:9,n:6,a8:0,ax:1,rows:FK_ROWS,at:[[[0,0,89,275,27.3,7.2],[0,0,89,275,27.3,7.2],[0,0,89,275,27.3,7.2],[91,0,153,276,-36.2,6.7],[246,0,101,276,15.7,6.7],[349,0,129,276,-12.3,6.7]],[[480,0,90,276,27.1,6.7],[480,0,90,276,27.1,6.7],[480,0,90,276,27.1,6.7],[572,0,153,276,-36.2,6.7],[727,0,101,276,15.7,6.7],[830,0,129,276,-12.3,6.7]],[[961,0,81,277,34.8,5.9],[961,0,81,277,34.8,5.9],[961,0,81,277,34.8,5.9],[1044,0,109,277,6.5,5.9],[1155,0,111,277,34.8,5.9],[1268,0,85,277,30.4,5.9]],[[0,279,89,275,29.8,7.2],[0,279,89,275,29.8,7.2],[0,279,89,275,29.8,7.2],[91,279,156,276,-37.2,6.7],[249,279,88,276,30.7,6.7],[339,279,137,276,-17.9,6.7]],[[478,279,92,276,24.2,6.9],[478,279,92,276,24.2,6.9],[478,279,92,276,24.2,6.9],[572,279,157,276,24.2,6.9],[731,279,119,276,24.2,6.9],[852,279,156,276,24.2,6.9]],[[1010,279,89,276,21.4,6.7],[1010,279,89,276,21.4,6.7],[1010,279,89,276,21.4,6.7],[1101,279,156,276,21.4,6.7],[1259,279,88,276,21.4,6.7],[0,557,137,276,21.4,6.7]],[[139,557,80,277,24.4,5.6],[139,557,80,277,24.4,5.6],[139,557,80,277,24.4,5.6],[221,557,109,277,24.7,5.9],[332,557,111,277,-5.8,5.9],[445,557,85,277,24.7,5.9]],[[532,557,90,276,23.2,6.7],[532,557,90,276,23.2,6.7],[532,557,90,276,23.2,6.7],[624,557,153,276,23.2,6.7],[779,557,101,276,23.2,6.7],[882,557,129,276,23.2,6.7]]]};
+FW_NONE.push("n-jang","n-seong");
+const IC_FK={"ic-boss":"n-jang","ic-1":"n-seong"};
+/* 걸을 때 도끼는 다리와 따로 둔다 */
+function folkAxe(F,row,d,k){const q=F.at[row][2],c=document.createElement("canvas"),g=c.getContext("2d"),o=(d.width-F.w*k)/2;c.width=d.width;c.height=d.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";if(FW_FLIP[F.rows[row]]){g.translate(c.width,0);g.scale(-1,1);}
+ g.drawImage(F.im,q[0],q[1],q[2],q[3],o+q[4]*k,q[5]*k,q[2]*k,q[3]*k);d[F.rows[row]==="backL"?"_heldB":"_held"]=c;}
+/* 공격: 장천은 도끼를 들어 올렸다가 내려치고, 유성락은 주먹을 당겼다가 뻗는다 */
+function axeAt(e,F,at){if(at>(e._xL||0)+.02)e._xS=timeNow;e._xL=at;const q=timeNow-(e._xS===undefined?-9:e._xS),K=F.ax===2?[.13,.33,.46]:[.07,.24,.34];return q<0||q>=K[2]?-1:q<K[0]?4:q<K[1]?3:5;}
+function icFx(e,F,row,x,y,s,f,moving){
+ if(F.ax===2&&f===3){const q=(timeNow-e._xS-.13)/.16;if(q>=0&&q<1){const c=Math.cos(e.face),h=c<-.05||c<.3&&row<2?-1:1,sx=x+h*9,sy=y-49;ctx.save(); /* 도끼가 지나간 자리 */
+   for(let i=0;i<15;i++){const a=-1.45+i*.105,al=(i/15)*(1-q)*.8;if(al<.04)continue;ctx.globalAlpha=al;for(const[R,z,l]of[[43,4,i>10?"#ffffff":"#e6ebf2"],[38,3,"#aeb7c6"]])px(ctx,snapB(sx+h*Math.cos(a)*R),snapB(sy+Math.sin(a)*R),z,z,l);}ctx.restore();}}
+ if(F.cig&&f<3){const p=F.cig[row],X=x+p[0]*s,Y=y+2-p[1]*s,d=row===6||row===5||row===7?1:-1;ctx.save();if(row===4)ctx.globalAlpha=.8;px(ctx,X-1,Y-1,2,2,Math.sin(timeNow*2.3)>.2?"#ff8a3a":"#c8502a"); /* 담배 불씨와 연기 */
+  for(let i=0;i<5;i++){const t=((timeNow*.42+i/5+(e.seed||0))%1),r=.9+t*2.6;ctx.globalAlpha=Math.sin(t*Math.PI)*.26;ctx.fillStyle="#eef1f5";ctx.beginPath();ctx.arc(X+d*(3+t*9+Math.sin(t*7+i)*1.6),Y-2-t*21,r,0,7);ctx.fill();}ctx.restore();}}
 function fkSet(e,k){e.fk="n-"+k;e._fs=e.sprite;return e;}
-function fkOf(e){if(KILLER_FK[e.sprite]){e.fk=KILLER_FK[e.sprite];e._fs=e.sprite;}if(!e.fk||e._fs!==e.sprite)return null;let k=e.fk;if(/^n-pol/.test(k)){if(e.soldierSF)return null;if(e.soldier)k="n-soldier";else if(e.swat)k="n-swat2";}
+function fkOf(e){const z=KILLER_FK[e.sprite]||IC_FK[e.sprite];if(z){e.fk=z;e._fs=e.sprite;}if(!e.fk||e._fs!==e.sprite)return null;let k=e.fk;if(/^n-pol/.test(k)){if(e.soldierSF)return null;if(e.soldier)k="n-soldier";else if(e.swat)k="n-swat2";}
  const F=FOLK8[k];if(!F)return null;if(!F.im)folkLoad(F,k);return F.ok?k:null;}
 function killerSlash(e,x,y){ /* 덮칠 때만 칼이 번뜩인다 */
  const q=1-clamp(e.attackT/.26,0,1),f=Math.cos(e.face)<0?-1:1,X=snapB(x+f*(20+Math.sin(q*Math.PI)*16)),Y=snapB(y-40);
@@ -25585,7 +25601,7 @@ const phMood=i=>{const S=rvS(),v=S.f[i]-S.g[i]*1.1;return v<=-1.5?-1:v>=4?1:0;};
    story.mq = [{i 보스, k 심부름꾼, q 말, t 남은 초}] : 보스에게 가고 있는 말.
    열쇠  g:조직 사람 · c:용병:번호 · s:건물:순번 · t:(저장하지 않는 신입)
    성격  0 충직 1 소심 2 다정 3 계산 4 욱함 5 능글 6 무뚝뚝 */
-const MN_P={"hg-shadow":0,"hg-ace":6,"hg-red":4,"hg-gold":3,"hg-pink":5,"hg-blue":1,"hg-m1":2,"hg-m2":4,"hg-m3":6,"hg-m4":5,"hg-n1":0,"hg-n2":0,"hg-n3":1,"mg-1":0,"mg-2":6,"hg-sera":5,"ic-1":4,"ic-2":1,
+const MN_P={"hg-shadow":0,"hg-ace":6,"hg-red":4,"hg-gold":3,"hg-pink":5,"hg-blue":1,"hg-m1":2,"hg-m2":4,"hg-m3":6,"hg-m4":5,"hg-n1":0,"hg-n2":0,"hg-n3":1,"mg-1":0,"mg-2":6,"hg-sera":5,"ic-1":6,"ic-2":1,
  staff:2,guard:0,merc:0,swallow:2,owl:6,falcon:4,heron:2,crow:6,kite:5,peacock:2,eagle:6,hawk:6,turna:6,sahin:6,sniper:6,jin:6,lisa:5,c4:6,c5:5,c6:6,c7:6,c1:6,c2:4,c3:6,b6:4,b4:4,b5:2,b2:6,b3:3,b1:6,gu1:0,gu2:0,gu3:2,gu4:1,gu5:0,gu6:1,gu7:3,gu8:0,gu9:2,h1:6,h2:2,h3:5,h4:6,h5:4,hit:6,jiwoo:2,dohyun:1,youngsoo:2,harin:2,minjun:2,yuna:2};
 const MT={
 hi:["무슨 일이십니까.|말씀하십시오.","아, 네! 저요?|네, 네. 무슨 일이세요?","안녕하세요! 잘 지내셨어요?|어, 반가워요.","네, 용건이 있으세요?|안녕하세요. 좋은 이야기인가요?","어, 왜.|뭔데, 말해.","오, 왔어?|나 보고 싶었구나?","…용건.|왜."],
@@ -26222,6 +26238,7 @@ function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
  let row=r,fl=0;
  if(F.hit){if(attackT>(e._aL8||0)+.02)e._aS8=timeNow;e._aL8=attackT;const q=timeNow-(e._aS8===undefined?-9:e._aS8);if(q>=0&&q<.42){f=q<.1?3:q<.28?4:5;row=0;fl=Math.cos(face)<0?1:0;b=0;}} /* 공격 세 장 */
+ if(F.ax){const z=axeAt(e,F,attackT);if(z>0){f=z;b=0;const m=(z===3?F.ax===2?3:2.4:z===4?-1.4:.8)*BLOCK;x+=Math.cos(face)*m;y+=Math.sin(face)*m*.6;}else if(f>2)f=0;}
  if(F.a8){if(!e.gun){if(attackT>(e._aL8||0)+.02)e._aS8=timeNow;e._aL8=attackT;}const q=timeNow-((e.gun?e._shotT:e._aS8)===undefined?-9:e.gun?e._shotT:e._aS8);if(q>=0&&q<(e.gun?.24:.34)){f=3;b=q<.08?1:0;
   if(F.w3){ /* 당기고, 치고, 거둔다 */ const K=q<.07?0:q<.23?1:2,c=F.w3===1&&(r===1||r===7);b=0;f=K===1?3:c?K?5:4:0;const m=(K===1?1.8:K?.6:-1.2)*BLOCK;x+=Math.cos(face)*m;y+=Math.sin(face)*m*.6;}}} /* 여덟 방향 공격 */
  if(F.gun){const q=timeNow-(e._shotT===undefined?-9:e._shotT);if(q>=0&&q<.5){ /* 총 쏘는 그림: 겨눈 높이에 맞춰 고른다 */
@@ -26239,7 +26256,7 @@ function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  const WK=(e._mm&&e._wa!==undefined?e._wm&&e._wa>.04:moving)&&F.rows&&F.a8!==undefined&&!fl&&!F.still&&f<3&&row<8&&!kx&&!ky;if(WK)b=0; /* 걷는 중 */
  x+=kx;y+=ky;
  const s=(HUMAN_H+4)/F.tall,w=F.w*s,h=F.h*s,Q=Math.cos(face);if(F.one&&Math.abs(Q)>.2)e.fs=Q>0?1:-1;const sx=hurt>0?snapB(Math.sin(timeNow*70)*2.5):0;
- pxEllipse(ctx,x+3-kx,y+2-ky,23,8,"rgba(16,20,14,.32)",3);if(LKT>=0){ /* 발이 지나간 자리 */ const S=e._kS;for(let i=0;i<13;i++){const A=1.35-i*.135,al=(i/13)*(1-LKT)*.75;if(al<.05)continue;ctx.globalAlpha=al;const R=43;px(ctx,snapB(x+S*Math.cos(A)*R),snapB(y-38+Math.sin(A)*R),4,4,i>9?"#ffffff":"#dfe8ff");px(ctx,snapB(x+S*Math.cos(A)*(R-5)),snapB(y-38+Math.sin(A)*(R-5)),3,3,"#aebfe6");}ctx.globalAlpha=1;LKT=-1;}ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(snapB(x)+sx,snapB(y)-h+2+(F.base||0)*s+b*BLOCK);if(F.sway&&moving){ctx.translate(0,h);ctx.rotate(Math.sin(walk*1.1)*.09);ctx.translate(0,-h);}if(F.one&&(e.fs||F.one)!==F.one||fl)ctx.scale(-1,1);if(ARM&&ARM.i===3)drawArm(F,s);if(WK)folkWalk(F,e,row,s,walk);else cell8(F,f,row,-w/2,0,w,h);if(ARM&&ARM.i!==3)drawArm(F,s);ARM=null;ctx.restore();
+ pxEllipse(ctx,x+3-kx,y+2-ky,23,8,"rgba(16,20,14,.32)",3);if(LKT>=0){ /* 발이 지나간 자리 */ const S=e._kS;for(let i=0;i<13;i++){const A=1.35-i*.135,al=(i/13)*(1-LKT)*.75;if(al<.05)continue;ctx.globalAlpha=al;const R=43;px(ctx,snapB(x+S*Math.cos(A)*R),snapB(y-38+Math.sin(A)*R),4,4,i>9?"#ffffff":"#dfe8ff");px(ctx,snapB(x+S*Math.cos(A)*(R-5)),snapB(y-38+Math.sin(A)*(R-5)),3,3,"#aebfe6");}ctx.globalAlpha=1;LKT=-1;}ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(snapB(x)+sx,snapB(y)-h+2+(F.base||0)*s+b*BLOCK);if(F.sway&&moving){ctx.translate(0,h);ctx.rotate(Math.sin(walk*1.1)*.09);ctx.translate(0,-h);}if(F.one&&(e.fs||F.one)!==F.one||fl)ctx.scale(-1,1);if(ARM&&ARM.i===3)drawArm(F,s);if(WK)folkWalk(F,e,row,s,walk);else cell8(F,f,row,-w/2,0,w,h);if(ARM&&ARM.i!==3)drawArm(F,s);ARM=null;ctx.restore();if(F.ax)icFx(e,F,row,x,y,s,f,moving);
  if(F.lv){const q=timeNow-(e._shotT===undefined?-9:e._shotT);if(q>=0&&q<.45){const S=Math.cos(face)<0?1:-1,X=snapB(x+S*(6+q*62)),Y=snapB(y-58-Math.sin(Math.min(1,q/.45)*2.5)*20+q*70);px(ctx,X,Y,4,2,"#ffcf4a");px(ctx,X,Y,2,2,"#fff2b8");}} /* 튀어나온 탄피 */
  if(F.tip&&e.shot>.38&&e.shot<=.55){const X=snapB(x+(Math.cos(face)<0?-1:1)*F.tip[0]*s),Y=snapB(y-F.tip[1]*s),c=e.gk===1?["#ffffff","#dfe6ee"]:["#fff6c8","#ffb84a"];px(ctx,X-7,Y-3,14,6,c[1]);px(ctx,X-3,Y-7,6,14,c[1]);px(ctx,X-4,Y-4,8,8,c[0]);}}
 /* ===== 사파리 버스와 지프 ===== */
@@ -30493,7 +30510,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p229";
+const BUILD="20261231-p230";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
