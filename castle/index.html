@@ -8325,7 +8325,7 @@ function drawBuilding(b){
  if(b.zoo){drawZooGate(b);return;}
  const nf=nightFactor(),rm=Math.max(52,b.w*.13+12),bm=Math.max(46,b.w*.2+16);
  if(b.x-20>cam.x+VW/ZOOM/2+8||b.x+b.w+rm<cam.x-VW/ZOOM/2-8||b.y-(b.oh||60)>cam.y+VH/ZOOM/2+8||b.y+b.h+bm<cam.y-VH/ZOOM/2-8)return;
- const sig=SCALE+"|"+(nf>.32?2:nf>.3?1:0)+"|"+isTouch()+"|"+b.name+"|"+b.price+"|"+b.heal+"|"+b.c+"|"+b.roof+(b.art?"|"+(bldArt(b)?1:0):"");
+ const sig=SCALE+"|"+(nf>.32?2:nf>.3?1:0)+"|"+isTouch()+"|"+b.name+"|"+b.price+"|"+b.heal+"|"+b.c+"|"+b.roof+(b.art?"|"+(bldArt(b)?1:0):"")+"|"+ruSig(b);
  let e=_bldCache.get(b);
  if(e&&e.sig!==sig){dropBuildingCache(b);e=null;}
  if(!e){
@@ -8339,7 +8339,7 @@ function drawBuilding(b){
    const cv2=document.createElement("canvas");cv2.width=cw;cv2.height=ch;const g=cv2.getContext("2d"),main=ctx;
    if(!g){paintBuilding(b);return;}
    g.imageSmoothingEnabled=false;g.setTransform(SCALE,0,0,SCALE,-Math.round(ox*SCALE),-Math.round(oy*SCALE));
-   try{ctx=g;_bake=true;paintBuilding(b);}finally{ctx=main;_bake=false;}
+   try{ctx=g;_bake=true;paintBuilding(b);ruLux(b,g,cv2,ox,oy);}finally{ctx=main;_bake=false;}
    e={cv:cv2,ox,oy,bytes,sig,at:0};_bldBytes+=bytes;}
  else _bldCache.delete(b);
  e.at=_bldFrame;_bldCache.set(b,e);
@@ -8351,12 +8351,134 @@ function drawBuilding(b){
  if(b.police&&!b.pic){const f=Math.floor(timeNow*6)%2,signY=b.y+b.h*0.16+5;
    px(ctx,b.x+16,signY-9,16,9,f?"#ff4455":"#7d1020");px(ctx,b.x+b.w-32,signY-9,16,9,f?"#3388ff":"#123a8a");}}
 const BLD_ART={};
+function ruCracks(b){ /* 벽 안에서만 갈라지는 금 */
+ const L=[],sd=b._s,A=b.ruin;let n=0;const R=()=>hash2(sd+n*.73,++n*1.31),on=(x,y)=>{const e=A.at(y/b.H);return x>e[0]*b.w+2&&x<e[1]*b.w-2&&y<b.h-3;};
+ for(let i=0;i<8;i++){const ty=A.top+(.06+((i*.61+R()*.2)%1)*.7)*(b.h/b.H-A.top),e=A.at(ty),cx=(e[0]+(e[1]-e[0])*(((i*.382+R()*.16+.12)%1)*.86+.07))*b.w,cy=ty*b.H,P=[],a0=R()*6.28,arms=3+(R()*3|0);
+  for(let k=0;k<arms;k++){let a=a0+k*6.28/arms+(R()-.5)*.8,x=cx,y=cy;const S=[[x,y]],m=3+(R()*4|0);
+   for(let j=0;j<m;j++){a+=(R()-.5)*1.15;const l=5+R()*9,X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;if(!on(X,Y))break;x=X;y=Y;S.push([x,y]);if(j&&R()<.4){const q=a+(R()<.5?-1:1)*(.6+R()*.5),z=4+R()*7,p=x+Math.cos(q)*z,r=y+Math.sin(q)*z;if(on(p,r))P.push([[x,y],[p,r]]);}}
+   if(S.length>1)P.push(S);}
+  L.push(P);}
+ return L;}
+/* ===== 부서진 건물 4단계 =====
+   건물 그림은 그대로 두고, 부서진 그림에서 떼어 낸 깨진 유리·뜯긴 벽·철근·잔해를 창문과 간판 자리에 맞춰 입힌다.
+   1 금이 감 / 2 창문이 깨지고 벽이 뜯김 / 3 크게 뚫리고 간판이 기움 / 4 위쪽이 무너져 내림 */
+const RU_P={"c":[0,0,620,480],"t":[622,0,360,221],"f0":[0,482,78,192],"p4":[80,482,150,168],"p6":[232,482,150,157],"p2":[384,482,150,155],"s2":[536,482,148,154],"f1":[686,482,86,152],"w4":[774,482,75,147],"w3":[851,482,65,145],"l":[0,676,288,140],"r":[290,676,287,140],"s0":[579,676,150,139],"f2":[731,676,110,137],"w0":[843,676,150,133],"f4":[0,818,110,128],"p0":[112,818,150,127],"p3":[264,818,150,127],"p5":[416,818,150,127],"p1":[568,818,150,125],"f5":[720,818,81,114],"s1":[803,818,125,108],"w2":[930,818,64,107],"w1":[0,948,150,106],"f6":[152,948,110,105],"p7":[264,948,150,102],"f7":[416,948,110,92],"p8":[528,948,150,85],"f3":[680,948,110,67]},RU_W={"bld-ak":"4,19,21,65,2,4,.95,.76;25,19,37,65,2,4,.95,.76;39,19,61,65,3,4,.95,.76;63,19,76,65,2,4,.95,.76;79,19,97,65,2,4,.95,.76;4,82,21,97,2,1;25,81,38,97;41,81,58,97,2,1;62,81,75,97;79,82,97,97,2,1|33,1,68,14","bld-army":"10,38,29,50,3,1,.8,1;10,62,29,75,3,1,.8,1;61,38,88,50,4,1,.8,1;76,62,88,75,2,1,.8,1;43,65,57,86,2,1|39,34,60,46","bld-art":"11,28,29,42,3,1,.7,1;11,53,21,80;24,53,32,80;71,28,89,42,3,1,.7,1;69,53,78,80;82,53,90,80;41,64,59,84,2,1|40,25,61,38","bld-bank":"10,36,19,54;22,36,78,54,6,1,.9,1;81,36,90,54;22,66,38,92,2,1;40,66,59,92,3,1;61,66,77,92,2,1|21,18,79,34","bld-black":"18,0,72,24,3,1;18,28,72,46,2,1;22,62,36,92;64,62,78,92|34,48,66,56","bld-book":"13,43,37,79,2,1;40,50,61,90,2,1;65,43,87,75,2,1|22,16,78,36","bld-burger":"12,53,30,80,2,1;40,60,59,90,2,1;70,53,88,80,2,1|16,6,84,31","bld-cable":"16,56,40,96,2,1;42,72,58,97,2,1;60,56,85,96,2,1;5,56,13,78;87,56,95,78|11,39,89,50","bld-cafe":"12,15,33,37,2,1;37,17,63,37,2,1;67,15,88,37,2,1;12,57,30,87,2,1;31,57,49,87,2,1;53,58,64,93;68,57,88,87,2,1|31,1,69,15","bld-car":"14,45,40,78,2,1;45,42,67,88,2,1;71,42,93,88,2,1|5,9,86,30","bld-cath":"18,65,27,84;73,65,81,84;43,51,58,62;44,34,47,45;50,34,53,45;44,80,56,95|0","bld-chick":"18,50,30,82;32,50,44,82;47,56,58,92;60,50,71,82;73,50,85,82|19,1,82,28","bld-city":"14,17,87,69,6,4,.94,.93;11,75,27,92;27,77,38,95;58,77,69,95;72,75,87,92|27,2,72,13","bld-gov":"14,17,87,69,6,4,.94,.93;11,75,27,92;27,77,38,95;58,77,69,95;72,75,87,92|27,2,72,13","bld-office":"14,17,87,69,6,4,.94,.93;11,75,27,92;27,77,38,95;58,77,69,95;72,75,87,92|27,2,72,13","bld-post":"14,17,87,69,6,4,.94,.93;11,75,27,92;27,77,38,95;58,77,69,95;72,75,87,92|27,2,72,13","bld-kyobo":"14,17,87,69,6,4,.94,.93;11,75,27,92;27,77,38,95;58,77,69,95;72,75,87,92|27,2,72,13","bld-cloth":"14,52,56,86,3,1;62,62,72,82;76,52,87,84|26,12,77,30","bld-conv":"10,38,35,88,2,1;37,50,62,94,2,1;65,38,88,88,2,1|14,10,86,31","bld-ddp":"6,66,24,98,4,1;26,78,42,98,3,1;44,80,60,98,3,1;78,74,94,98,4,1|0","bld-duksu":"20,44,28,62;31,44,38,62;43,44,58,62,2,1;62,44,69,62;73,44,81,62;43,76,57,97|44,33,57,39","bld-farm":"19,54,33,77,2,1;67,54,81,77,2,1;41,54,58,88,2,1|44,42,56,51","bld-fire":"38,12,64,24,4,1;11,37,41,48,4,1,.8,1;58,37,90,48,4,1,.8,1;39,69,62,90,3,1;12,73,33,92,3,1;67,73,88,92,3,1|32,50,68,64","bld-fix":"33,42,52,72,3,1;55,50,64,92;67,42,90,72,3,1;12,36,29,92|31,16,76,35","bld-flower":"14,52,53,83,3,1;60,56,71,77|27,20,72,36","bld-galleria":"6,25,36,41,3,1,.72,1;6,48,36,62,3,1,.72,1;42,22,58,55,3,1;64,25,95,41,3,1,.72,1;64,48,95,62,3,1,.72,1;5,74,37,96,3,1,.8,1;42,68,58,97,3,1;64,74,96,96,3,1,.8,1|33,6,68,18","bld-gogi":"15,53,32,77,2,1;34,53,49,77,2,1;53,58,64,87;67,53,84,76,2,1|25,27,75,47","bld-green":"14,58,34,90;37,57,63,96,2,1;68,58,86,90;36,10,60,38,2,1|42,43,59,51","bld-hall":"20,48,35,70,2,1;45,55,62,82,2,1;68,48,83,70,2,1|36,33,65,46","bld-hosp":"11,18,28,28,2,1;32,18,50,28,2,1;54,18,68,28,2,1;72,18,90,28,2,1;11,36,28,46,2,1;32,36,50,45,2,1;54,36,68,45,2,1;72,36,90,46,2,1;11,54,28,64,2,1;72,54,90,64,2,1;17,73,30,90;35,73,64,92,4,1;69,73,82,90|37,47,64,61","bld-hotel":"7,12,30,73,2,6,.78,.72;38,12,62,73,2,6,.9,.72;72,12,95,73,2,6,.78,.72;7,82,28,96,2,1;37,82,62,97,3,1;74,82,95,96,2,1|35,1,65,12","bld-hyundai":"6,20,16,71,1,5,1,.8;18,20,28,71,1,5,.95,.8;33,20,43,71,1,5,.9,.8;45,20,56,71,1,5,1,.8;60,20,68,71,1,5,.95,.8;73,20,82,71,1,5,.95,.8;87,20,96,71,1,5,1,.8;7,80,17,93;22,80,31,93;36,78,68,96,4,1;74,80,82,93;84,80,95,93|33,8,67,16","bld-jch":"4,29,27,43,3,1;30,28,70,37,5,1;74,29,97,43,3,1;10,60,15,90;19,60,28,90,2,1;33,60,68,92,5,1;72,60,82,90,2,1;86,60,92,90|30,37,71,53","bld-jss":"25,62,75,69,8,1;12,69,34,76,4,1;66,69,90,76,4,1;12,84,34,97,4,1,.75,1;39,84,62,97,4,1;66,84,90,97,4,1,.75,1|37,67,63,76","bld-jst":"42,14,58,34,2,3;34,36,66,56,3,3;30,58,70,81,4,3;12,88,30,98,2,1;40,90,62,99,2,1;70,88,88,98,2,1|31,83,69,89","bld-lotte":"5,30,17,79,1,6,1,.68;19,30,32,79,1,6,1,.68;35,30,48,79,1,6,1,.68;50,30,64,79,1,6,1,.68;66,30,80,79,1,6,1,.68;83,30,95,79,1,6,1,.68;5,85,17,97;20,85,28,97;32,85,69,98,5,1;74,85,80,97;83,85,95,97|26,14,74,27","bld-market":"18,58,38,88,2,1;44,54,56,91,2,1;66,58,87,88,2,1|38,32,61,46","bld-mart":"13,45,38,92,3,1;40,47,60,96,2,1;63,45,88,92,3,1|13,2,88,27","bld-mill":"11,44,37,90,2,1;44,60,51,89;59,51,77,77,2,1|45,30,75,49","bld-museum":"8,57,14,81;17,57,23,81;78,57,83,81;86,57,92,81;43,64,57,87,2,1;33,53,37,72;39,53,42,72;57,53,61,72;63,53,67,72|38,33,63,42","bld-nc":"4,22,17,79,1,5,1,.72;18,22,28,79,1,5,1,.72;34,19,68,74,4,4,.95,.85;73,22,83,79,1,5,1,.72;85,22,97,79,1,5,1,.72;5,86,16,96;18,86,29,96;36,82,64,98,5,1;72,86,82,96;84,86,96,96|32,7,67,17","bld-pharm":"15,43,38,83,2,1;40,48,61,92,2,1;63,43,85,83,2,1|11,13,87,36","bld-police":"14,19,87,30,4,1,.86,1;14,40,87,51,4,1,.86,1;16,63,31,79;35,65,62,89,4,1;66,63,78,80|33,0,67,16","bld-prison":"12,38,17,45;80,38,85,45;12,52,17,58;80,52,85,58;22,46,40,52,3,1,.6,1;63,46,80,52,3,1,.6,1;14,69,36,74,3,1,.5,1;65,69,90,74,3,1,.5,1;43,65,57,90,3,1|42,30,58,46","bld-shinsegae":"10,30,26,75,2,5,.92,.72;31,30,40,73,1,5,1,.72;45,30,56,70,1,5,1,.72;61,30,70,73,1,5,1,.72;74,30,92,75,2,5,.92,.72;12,82,22,94;38,83,62,97,4,1;79,82,90,94|28,15,72,25","bld-snack":"14,46,25,75;26,46,42,81,2,1;45,54,59,90;61,46,74,81;76,46,88,77|9,12,92,34","bld-soup":"9,44,29,83,2,1;43,45,60,91,2,1;64,45,88,83,2,1|3,18,97,37","bld-station":"8,56,29,68,3,1,.62,1;35,56,65,70,3,1,.75,1;71,56,93,68,3,1,.62,1;8,81,29,93,3,1,.62,1;36,81,65,97,3,1,.8,1;71,81,93,93,3,1,.62,1;45,46,56,52|0","bld-theater":"11,30,20,52;22,28,37,52,2,1;40,28,62,52,3,1;65,28,79,52,2,1;81,30,90,52;11,64,20,84;30,64,39,88;40,68,62,88,3,1;64,64,72,88;82,64,91,84|32,8,68,23","bld-tower":"31,22,69,26,4,1;33,31,68,36,4,1;10,86,28,97,3,1;38,88,62,97,2,1;73,86,92,97,3,1|0","bld-villa":"20,36,26,52;32,36,45,86,2,1;52,34,71,54,3,1;75,26,88,50,2,1;19,62,28,82;52,62,75,85,3,1;33,62,38,85|0","dealer-aston":"9,35,33,87,3,1;42,50,60,90,2,1;67,35,91,87,3,1|24,12,75,26","dealer-audi":"8,37,36,88,4,1;40,57,61,94,3,1;66,37,93,88,4,1|40,3,60,29","dealer-bentley":"7,30,33,62,4,1;7,69,33,97,4,1;40,30,60,57,3,1;41,68,60,96,3,1;66,30,93,62,4,1;66,69,93,97,4,1|26,5,74,22","dealer-benz":"7,36,28,51,2,1;7,54,26,93,2,1;35,58,65,95,4,1;72,36,92,51,2,1;74,54,92,93,2,1|31,3,68,30","dealer-bmw":"12,35,37,86,3,1;42,52,62,90,4,1;66,35,88,86,3,1|31,3,66,22","dealer-bugatti":"12,38,34,91,3,1;41,59,57,93,2,1;64,38,88,91,3,1|33,4,67,29","dealer-chevrolet":"5,29,35,60,4,1;5,66,35,97,4,1;40,29,61,58,3,1;40,70,61,97,3,1;65,29,95,60,4,1;65,66,95,97,4,1|22,5,77,22","dealer-ferrari":"7,45,34,69,4,1;7,73,34,97,4,1;40,45,60,67,3,1;40,74,60,97,2,1;66,45,94,69,4,1;66,73,94,97,4,1|25,26,75,38","dealer-hyundai":"7,45,34,69,4,1;7,73,34,97,4,1;40,45,60,67,3,1;40,74,60,97,2,1;66,45,94,69,4,1;66,73,94,97,4,1|29,28,70,41","dealer-kia":"13,41,36,63,4,1;13,68,36,91,4,1;41,41,60,61,3,1;43,70,57,91,2,1;64,41,87,63,4,1;64,68,87,91,4,1|38,22,62,35","dealer-lambo":"7,40,34,64,4,1;7,70,34,97,4,1;40,40,61,64,3,1;42,72,59,97,3,1;66,40,94,64,4,1;66,70,94,97,4,1|25,20,75,35","dealer-porsche2":"7,43,34,67,4,1;7,73,34,97,4,1;40,43,60,65,3,1;42,74,58,96,2,1;66,43,94,67,4,1;66,73,94,97,4,1|25,23,75,38","porsche-front":"7,43,34,67,4,1;7,73,34,97,4,1;40,43,60,65,3,1;43,75,56,97,2,1;66,43,94,67,4,1;66,73,94,97,4,1|25,24,75,38","dealer-fiat":"9,34,37,87,3,1;40,48,58,90,2,1;62,34,90,87,3,1|35,2,64,24","dealer-genesis":"7,33,35,60,4,1;7,68,35,96,4,1;40,33,60,60,3,1;42,72,60,96,3,1;66,33,94,60,4,1;66,68,94,96,4,1|37,3,63,25","dealer-honda":"9,36,32,54,2,1;9,56,33,90,2,1;34,36,66,54,3,1;34,56,53,91,2,1;55,56,78,90,2,1;67,36,79,54|10,5,70,24","dealer-jaguar":"7,42,37,67,4,1;7,75,36,97,4,1;41,42,61,65,3,1;42,75,59,97,3,1;64,42,93,67,4,1;66,75,93,97,4,1|27,29,68,40","dealer-koenigsegg":"16,38,36,91,3,1;43,62,57,93,2,1;64,38,84,91,3,1|26,9,75,24","dealer-maserati":"7,42,36,64,4,1;7,71,34,97,4,1;41,42,60,60,3,1;42,71,59,97,3,1;65,42,93,64,4,1;66,71,93,97,4,1|33,28,67,38","dealer-mclaren":"8,29,39,58,4,1;8,65,38,97,4,1;40,29,61,55,3,1;43,72,57,97,2,1;64,29,93,58,4,1;64,65,93,97,4,1|30,4,70,20","dealer-pagani":"8,33,33,88,3,1;41,57,60,90,2,1;68,33,93,88,3,1|29,3,71,28","dealer-renault":"10,32,29,91,3,1;38,53,62,91,4,1;71,32,90,91,3,1|31,4,69,21","dealer-rimac":"6,41,34,95,4,1;39,54,61,95,3,1;66,41,94,95,4,1|36,24,63,36","dealer-tesla":"6,43,34,67,4,1;6,73,34,99,4,1;40,43,60,68,3,1;43,78,57,99,2,1;66,43,94,67,4,1;66,73,94,99,4,1|32,28,68,40","dealer-toyota":"17,35,46,54,3,1;17,56,46,90,3,1;48,35,80,54,3,1;48,58,66,91,2,1;68,56,80,90;83,36,98,90,2,1|15,10,79,28","dealer-vw":"8,45,37,94,4,1;43,60,57,96,2,1;61,45,93,94,4,1|31,25,69,39","bld-golden":"31,36,69,74,5,8,.92,.86;36,22,64,34,4,3,.92,.86;34,80,66,96,5,1;22,82,32,96,2,1;68,82,78,96,2,1|0","bld-semi":"18,18,38,31,2,1;54,18,83,33,3,1;18,46,38,58,2,1;54,46,83,60,3,1;6,72,20,79;67,76,82,84;30,73,42,88|0","bld-one":"14,17,33,26,2,1;40,17,59,26,2,1;14,37,33,46,2,1;40,37,59,46,2,1;14,58,33,67,2,1;40,58,59,67,2,1;77,17,91,26,2,1;77,37,91,46,2,1;77,58,91,67,2,1;11,80,33,91,2,1;40,80,59,95,2,1;77,80,91,91,2,1|34,1,65,11","bld-two":"21,15,43,26,2,1;62,15,79,26,2,1;21,35,43,46,2,1;62,35,79,46,2,1;21,55,43,66,2,1;62,55,79,66,2,1;14,76,25,86;33,76,42,86;75,76,87,86;50,77,62,96|0","bld-three":"13,16,27,25,2,1;37,18,47,26;56,18,66,26;75,17,87,26;13,33,27,42,2,1;37,35,47,43;56,34,66,42;75,33,87,42;13,49,27,58,2,1;37,50,47,58;75,49,87,57;13,65,27,73,2,1;37,65,47,73;57,64,87,73,3,1;11,80,28,89,2,1;76,81,88,89|0","bld-jamsil":"24,12,30,72,1,9,1,.9;42,12,58,70,3,9,.9,.86;70,12,75,72,1,9,1,.9;32,12,40,72,1,9,1,.6;60,12,68,72,1,9,1,.6;43,88,58,97,3,1;20,90,38,96,3,1;63,90,80,96,3,1|0","bld-cityhall":"38,14,44,74,1,9,1,.8;46,16,55,82,2,10,.95,.9;57,14,62,74,1,9,1,.8;26,18,36,74,1,8,1,.55;64,18,74,74,1,8,1,.55;19,78,42,82,4,1;58,78,82,82,4,1;40,89,60,97,4,1|0","bld-river":"31,18,36,72,1,8,1,.88;39,16,45,72,1,8,1,.6;47,14,52,72,1,8,1,.92;55,16,61,72,1,8,1,.6;63,18,68,72,1,8,1,.88;40,85,59,95,4,1;20,80,28,93;71,80,79,93|0","bld-myeong":"34,10,40,70,1,9,1,.9;41,9,61,71,3,9,.95,.6;69,9,75,71,1,9,1,.86;20,78,40,82,3,1;45,78,80,82,4,1;44,85,59,97,3,1;21,85,39,95,3,1;69,85,80,95,2,1|0"};
+RU_W.lux="10,30,44,41,2,1;49,30,83,41,2,1;8,80,42,97,2,1;72,80,94,97|5,17,95,28";
+const RU_IM=new Image();RU_IM.src="assets/ruin-v1.webp";
+const ruReady=()=>RU_IM.complete&&RU_IM.naturalWidth>0;
+const ruKey=art=>{const m=/([\w-]+)-v\d+\.webp/.exec(art||"");return m?m[1]:"";};
+const ruSt=d=>d<=.03?0:d<=.3?1:d<=.55?2:d<=.85?3:4,ruFs=f=>f>0?Math.min(5,Math.floor(f/20)+1):0; /* 불은 20%마다 한 단계 */
+function ruLook(b){ /* 지금 보여 줄 모습: 부서진 단계 st, 그을린 단계 c, 타는 단계 fs */
+ if(b.maxhp===undefined||!ruReady())return null;const d=1-b.hp/b.maxhp;if(d<=0&&!(b.fire>0)){b._bn=0;b._dm=0;b._bx=0;return null;}
+ if(b.fire>0){b._bn=1;b._bx=Math.max(b._bx||0,b.fire);} /* _bx=가장 크게 탔을 때(%) */if(!b._bn){const st=ruSt(d);return st?{st,c:0,fs:0}:null;}
+ const fs=ruFs(b.fire),c=Math.max(fs,d>.03?ruFs(Math.min(b._bx||0,d*103)):0);return{st:Math.max(ruSt(Math.min(b._dm||0,d)),[0,0,0,1,1,2][c]),c,fs};}
+const RU_ARCH=/^bld-(hyundai|art|cath|museum|station)$/,_ruA={};
+function ruCells(key){let L=RU_C[key];if(L)return L;L=[];for(const s of(RU_W[key]||"").split("|")[0].split(";")){if(!s)continue;const v=s.split(",").map(Number),nx=v[4]||1,ny=v[5]||1,fx=v[6]||.95,fy=v[7]||1,cw=(v[2]-v[0])/nx,ch=(v[3]-v[1])/ny;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)L.push([(v[0]+cw*i)/100,(v[1]+ch*j)/100,cw*fx/100,ch*fy/100]);}return RU_C[key]=L;}
+const RU_C={};
+function ruBurn(n,fs,sd){if(!fs||!n)return[];const L=[];for(let i=0;i<n;i++)L.push([hash2(i*1.7+sd,sd*3.1+i),i]);L.sort((a,b)=>a[0]-b[0]);return L.slice(0,Math.max(fs>1?2:1,Math.ceil(n*[0,0,.25,.7,1,.16][fs]))).map(q=>q[1]);}
+function ruArt(key,im){ /* 줄마다 벽이 어디서 시작하고 끝나는지, 벽 색은 무엇인지 */
+ let A=_ruA[key];if(A)return A;const w=180,h=Math.max(20,Math.round(w*im.height/im.width)),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,w,h);
+ const d=g.getImageData(0,0,w,h).data,L=[],R=[];let mx=0,r=0,gg=0,bb=0,n=0;
+ for(let y=0;y<h;y++){let a=-1,z=-1,cn=0;for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]>190){cn++;if(a<0)a=x;z=x;if(d[i]+d[i+1]+d[i+2]>190&&d[i+1]<Math.max(d[i],d[i+2])+14){r+=d[i];gg+=d[i+1];bb+=d[i+2];n++;}}}L.push(cn>w*.12?a/w:-1);R.push((z+1)/w);mx=Math.max(mx,cn);A=0;}
+ let top=0;const wide=[];for(let y=0;y<h;y++){const q=L[y]<0?0:R[y]-L[y];wide.push(q);}const big=Math.max(...wide);while(top<h&&wide[top]<big*.5)top++;let t0=0;while(t0<h&&L[t0]<0)t0++;
+ n=n||1;return _ruA[key]={L,R,h,top:top/h,t0:t0/h,on:(x,y)=>{const X=clamp(Math.round(x*w),0,w-1),Y=clamp(Math.round(y*h),0,h-1);return d[(Y*w+X)*4+3]>190;},col:[r/n,gg/n,bb/n],at(y){const i=clamp(Math.round(y*h),0,h-1);return[L[i]<0?.5:L[i],L[i]<0?.5:R[i]];}};}
+/* im 그림을 st단계로 부순 새 그림. W·H=화면에서의 크기(px), u=게임 1칸이 몇 px인지, gy=땅 높이(0~1) */
+function ruinArt(im,key,st,W,H,u,gy,sd,c,fs){ /* c=그을린 단계(0~5), fs=지금 타는 단계(0~5) */
+ const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c;};
+ const PX=Math.ceil(18*u),PB=Math.ceil(14*u),cv=mk(W+PX*2,H+PB),g=cv.getContext("2d");if(!g)return null;const A=ruArt(key,im),X=q=>PX+q*W,Y=q=>q*H;let sn=0;const R=()=>hash2(sd+(++sn)*.37,sn*1.13+sd*.5),S=(n,x,y,w,h)=>{const p=RU_P[n];g.drawImage(RU_IM,p[0],p[1],p[2],p[3],x,y,w,h);};
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(im,PX,0,W,H);
+ if(!st&&!c)return null;const spec=(RU_W[key]||"").split("|"),sg=spec[1]&&spec[1]!=="0"?spec[1].split(",").map(v=>v/100):null,tint=(c,a)=>{const q=c.getContext("2d"),k=mk(c.width,c.height);k.getContext("2d").drawImage(c,0,0);q.globalCompositeOperation="color";q.globalAlpha=a;q.fillStyle="rgb("+A.col.map(v=>Math.round(v*.55+(A.col[0]+A.col[1]+A.col[2])*.15)).join()+")";q.fillRect(0,0,c.width,c.height);
+  const lu=(A.col[0]*.3+A.col[1]*.6+A.col[2]*.1)/255;if(lu<.62){q.globalCompositeOperation="multiply";q.globalAlpha=1;const v=Math.round(255*clamp(.5+lu*.8,.55,1));q.fillStyle="rgb("+v+","+v+","+v+")";q.fillRect(0,0,c.width,c.height);}
+  q.globalCompositeOperation="destination-in";q.globalAlpha=1;q.drawImage(k,0,0);return c;};
+ const part=(n,w,h,a)=>{const c=mk(w,h),q=c.getContext("2d"),p=RU_P[n];q.imageSmoothingQuality="high";q.drawImage(RU_IM,p[0],p[1],p[2],p[3],0,0,c.width,c.height);return tint(c,a===undefined?.42:a);};
+ /* 벽 안쪽(콘크리트) 무늬 */
+ const texW=112*u,tex=part("t",texW,texW*RU_P.t[3]/RU_P.t[2],.34),pat=g.createPattern(tex,"repeat");
+ const blob=(cx,cy,rx,ry,k,n)=>{const P=[],a0=R()*6;n=n||11;const J=[];for(let i=0;i<n;i++)J.push(.72+R()*.5);for(let i=0;i<n;i++){const a=a0+i*6.283/n;P.push([cx+Math.cos(a)*rx*J[i],cy+Math.sin(a)*ry*J[i]]);}return{P,cx,cy};},path=(B,k)=>{g.beginPath();B.P.forEach((p,i)=>g[i?"lineTo":"moveTo"](B.cx+(p[0]-B.cx)*k,B.cy+(p[1]-B.cy)*k));g.closePath();};
+ const line=Math.max(1,.9*u),INK="rgba(34,24,30,.88)";
+ if(st>1){g.globalCompositeOperation="source-atop";g.fillStyle="rgba(34,34,44,"+[0,0,.08,.14,.2][st]+")";g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation="source-over";}
+ /* 간판: 3단계부터 한쪽이 떨어져 기운다. 4단계에는 잔해 위에 떨어져 있다 */
+ let sign=null;if(sg&&st>2){const w=(sg[2]-sg[0])*W,h=(sg[3]-sg[1])*H;sign=mk(w,h);sign.getContext("2d").drawImage(cv,X(sg[0]),Y(sg[1]),w,h,0,0,sign.width,sign.height);}
+ /* 창문 */
+ g.globalCompositeOperation="source-atop";const cells=ruCells(key),burn=new Set(ruBurn(cells.length,fs,sd)),arch=RU_ARCH.test(key),shape=(x,y,w,h)=>{g.beginPath();if(arch&&h>w*.8){g.moveTo(x,y+h);g.lineTo(x,y+w*.45);g.quadraticCurveTo(x+w*.05,y,x+w/2,y);g.quadraticCurveTo(x+w*.95,y,x+w,y+w*.45);g.lineTo(x+w,y+h);g.closePath();}else g.rect(x,y,w,h);};
+ const pB=c===5?.9:[0,0,.5,.8,.92][st],pW=c===5?.98:[0,.45,.75,.95,.98][st];
+ cells.forEach((c,i)=>{let r=i===0?0:R();const q=R(),x=X(c[0]),y=Y(c[1]),w=c[2]*W,h=c[3]*H,tall=h>w*1.45;
+  if(burn.has(i)){const G=g.createLinearGradient(0,y,0,y+h);G.addColorStop(0,"#6b1c12");G.addColorStop(.45,"#c2410f");G.addColorStop(1,"#ff9a2e");shape(x,y,w,h);g.fillStyle=G;g.globalAlpha=fs===3?.72:.88;g.fill();g.globalAlpha=1;g.strokeStyle="rgba(40,14,10,.8)";g.lineWidth=line;g.stroke();if(w>10*u){g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.stroke();}return;}
+  if(r<pB){const n=tall?["p0","p1","p2","p3","p4","p5","p6"][q*7|0]:w>h*1.5?["p7","p8","p7","p1","p2"][q*5|0]:"p"+(q*9|0),p=RU_P[n];let sx=p[0]+3,sy=p[1]+3,sw=p[2]-6,sh=p[3]-6;
+   if(tall){sw=sw/2-4;if(q*70%1<.5)sx+=sw+8;}
+   g.save();shape(x,y,w,h);g.clip();g.drawImage(RU_IM,sx,sy,sw,sh,x,y,w,h);g.restore();shape(x,y,w,h);g.strokeStyle="rgba(24,24,34,.55)";g.lineWidth=line*.7;g.stroke();}
+  else if(r<pW){const n=tall?["w2","w3","w4"][q*3|0]:"w"+(q*2|0);g.save();shape(x,y,w,h);g.clip();const big=Math.max(1,34*u/Math.max(w,h));g.globalAlpha=.92;S(n,x-(big-1)*w*.5,y-(big-1)*h*.4,w*big,h*big);g.restore();}});
+ /* 벽이 떨어져 나간 자리 */
+ const chip=(cx,cy,rx,ry)=>{const B=blob(cx,cy,rx,ry);path(B,1.12);g.fillStyle="rgba(240,236,230,.5)";g.fill();path(B,1);g.fillStyle=pat;g.fill();g.strokeStyle=INK;g.lineWidth=line;g.stroke();};
+ for(let i=0,n=[0,3,4,5,2][st];i<n;i++){const y=A.top+(.1+R()*.72)*(gy-A.top),e=A.at(y),s=i%2,r=(3.5+R()*4+st*1.2)*u;chip(X(s?e[1]-.012-R()*.05:e[0]+.012+R()*.05),Y(y),r,r*(.7+R()*.6));}
+ /* 금 */
+ {const q=u,P=ruCracks({x:0,y:0,w:W/u,h:H/u*gy,art:"",_s:sd,ruin:A,H:H/u}),n=Math.max(1,[0,3,5,7,5][st]-(W/u<200?2:0));for(const[o,w,c]of[[.8,.9,"rgba(255,255,255,.3)"],[0,1.25,"rgba(24,20,26,.82)"]]){g.strokeStyle=c;g.lineWidth=w*q;g.lineJoin="round";g.beginPath();for(let i=0;i<n;i++)for(const s of P[i])s.forEach((p,j)=>g[j?"lineTo":"moveTo"](PX+(p[0]+o)*q,(p[1]+o)*q));g.stroke();}}
+ g.globalCompositeOperation="source-over";
+ /* 모서리가 뜯겨 나감: 바깥은 비우고 안쪽 테두리에 콘크리트와 철근 */
+ const rebar=(x,y,dx,n)=>{for(let i=0;i<n;i++){const l=(5+R()*7)*u,a=(dx?(dx>0?0:Math.PI):-Math.PI/2)+(R()-.5)*1.3,xx=x+(R()-.5)*9*u,yy=y+(R()-.5)*9*u;g.beginPath();g.moveTo(xx,yy);g.quadraticCurveTo(xx+Math.cos(a)*l*.6,yy+Math.sin(a)*l*.6,xx+Math.cos(a+.5)*l,yy+Math.sin(a+.5)*l);g.strokeStyle="#3a1f1c";g.lineWidth=line*1.1;g.stroke();}};
+ const bite=(cx,cy,rx,ry,dx)=>{const B=blob(cx,cy,rx,ry,null,13);g.globalCompositeOperation="source-atop";path(B,1.44);g.fillStyle=pat;g.fill();g.strokeStyle=INK;g.lineWidth=line;g.stroke();path(B,1.14);g.fillStyle="rgba(26,26,38,.55)";g.fill();g.globalCompositeOperation="destination-out";path(B,1);g.fill();g.globalCompositeOperation="source-atop";path(B,1);g.strokeStyle=INK;g.lineWidth=line*2.4;g.stroke();g.globalCompositeOperation="source-over";rebar(cx+(dx?-dx*rx*.7:0),cy+(dx?0:ry*.7),dx,2);};
+ const hole=(cx,cy,rx,ry)=>{const B=blob(cx,cy,rx,ry,null,13);g.globalCompositeOperation="source-atop";path(B,1.5);g.fillStyle=pat;g.fill();g.strokeStyle=INK;g.lineWidth=line;g.stroke();path(B,1);const G=g.createLinearGradient(0,cy-ry,0,cy+ry);G.addColorStop(0,"#191a26");G.addColorStop(1,"#343748");g.fillStyle=G;g.fill();g.lineWidth=line*1.4;g.stroke();g.save();path(B,1);g.clip();rebar(cx,cy-ry*.8,0,0);g.restore();g.globalCompositeOperation="source-over";};
+ const wH=(gy-A.top)*H/u; /* 벽 높이(게임 칸) */
+ if(st===2||st===3){const n=st===2?3:5,r0=clamp(wH*(st===2?.055:.085),6,st===2?12:17);
+  for(let i=0;i<n;i++){const y=A.top+(i<2?.03+R()*.12:.22+R()*.45)*(gy-A.top),e=A.at(y),s=(i+(sd*7|0))%2,r=r0*(.8+R()*.5)*u;if(e[1]-e[0]>.1&&A.on(e[s]+(s?-.03:.03),y))bite(X(e[s]),Y(y),r,r*(1+R()*.5),s?1:-1);}
+  {const x=.28+R()*.44;let y=A.top*.85;while(y<gy&&!(A.on(x,y)&&A.on(x,y+.04)))y+=.01;const r=r0*u;if(!(sg&&sg[1]<A.top+.12&&x>sg[0]-.05&&x<sg[2]+.05))bite(X(x),Y(y),r*1.3,r*.8,0);}
+  if(st===3&&wH>70){const n=wH>170?3:wH>110?2:1,rx=r0*u*1.05/W,ry=r0*u*.8/H;for(let i=0;i<n;i++)for(let t=0;t<8;t++){const y=A.top+(.3+((i*.37+R()*.3)%1)*.42)*(gy-A.top),e=A.at(y),x=e[0]+(e[1]-e[0])*(.14+(i+.15+R()*.7)/n*.72);if(sg&&x>sg[0]-rx*1.6&&x<sg[2]+rx*1.6&&y>sg[1]-ry*1.7&&y<sg[3]+ry*2.4||!A.on(x,y))continue;hole(X(x),Y(y),r0*u*1.05,r0*u*.8);break;}}}
+ if(st===3&&sign){const x=X(sg[0]),y=Y(sg[1]),w=sign.width,h=sign.height;g.globalCompositeOperation="source-atop";g.fillStyle=pat;g.fillRect(x,y,w,h);g.fillStyle="rgba(24,24,34,.5)";g.fillRect(x,y,w,h);g.globalCompositeOperation="source-over";const dir=R()<.5?-1:1,a=Math.min(.075,14*u/w)*dir;g.save();g.translate(dir>0?x:x+w,y);g.rotate(a);g.drawImage(sign,dir>0?0:-w,1.5*u);g.restore();}
+ /* 4단계: 윗부분이 비스듬히 무너져 잔해가 얹힌다 */
+ if(st===4){const top=A.top,sp=gy-top,flip=R()<.5,low=wH>150?.6:.5,cy=top+sp*low,yc=y=>A.at(y),e=yc(Math.min(.98,cy+.01)),ew=yc(top+sp*.75),x0=Math.max(e[0],wH>260?e[0]:Math.min(e[0],ew[0]+.02)),x1=e[1];
+  const J=[];for(let i=0;i<=14;i++)J.push([i/14,cy+(R()-.5)*.035]);g.globalCompositeOperation="destination-out";g.beginPath();g.moveTo(0,-9);J.forEach(p=>g.lineTo(p[0]*cv.width,Y(p[1])));g.lineTo(cv.width,-9);g.fill();g.globalCompositeOperation="source-over";
+  const cw=(x1-x0)*W+8*u,hMax=(cy-Math.max(0,A.t0)+.03)*H,hh=Math.min(hMax*.86,cw*.95,150*u+hMax*.25),n=cw/hh>1.9?2:1,one=n>1?cw*.56:cw,cap=part("c",one,hh+7*u);
+  for(let i=0;i<n;i++){const fl=n>1?i===1:flip,xx=X(x0)-4*u+(i?cw-one:0);g.save();if(fl){g.translate(xx+one,0);g.scale(-1,1);}else g.translate(xx,0);g.drawImage(cap,0,Y(cy)-hh+3*u);g.restore();}
+  if(sign){const k=Math.min(.8,cw*.66/sign.width),w=sign.width*k,h=sign.height*k;g.save();g.translate(X((x0+x1)/2)+(R()-.5)*cw*.12,Y(cy)-h*.35);g.rotate((flip?-1:1)*(.1+R()*.08));g.drawImage(sign,-w/2,-h/2,w,h);g.globalCompositeOperation="source-atop";g.restore();}}
+ /* 발밑 잔해: 문 앞은 비워 둔다 */
+ if(st>1){const e=A.at(gy-.03),ww=(e[1]-e[0])*W/u,k=[0,0,.2,.27,.33][st],w=clamp(ww*k,24,[0,0,52,84,112][st])*u,by=Y(gy)+7*u;for(const s of[0,1]){const n=s?"r":"l",p=RU_P[n],h=w*p[3]/p[2],c=part(n,w,h,.36);g.drawImage(c,s?Math.min(X(e[1])-w+13*u,cv.width-w):Math.max(X(e[0])-13*u,0),by-h);}}
+ {const n=[0,5,10,14,18][st];for(let i=0;i<n;i++){const e=A.at(gy-.03),x=X(e[0]+(e[1]-e[0])*R()),y=Y(gy)+(2+R()*8)*u,r=(1.2+R()*1.9)*u;g.beginPath();g.moveTo(x-r,y);g.lineTo(x-r*.3,y-r*.8);g.lineTo(x+r*.8,y-r*.5);g.lineTo(x+r,y+r*.2);g.closePath();g.fillStyle=i%4===0&&st>1?"#9cc3d6":i%2?"#b5aaa4":"#8d8584";g.fill();g.strokeStyle="rgba(34,24,30,.7)";g.lineWidth=Math.max(.7,.5*u);g.stroke();}}
+ /* 그을음: 창문 위로 번지고, 마지막에는 새까맣게 탄다 */
+ if(c>1){const soot=c===5?cells.map((_,i)=>i):[...ruBurn(cells.length,c,sd)];g.globalCompositeOperation="source-atop";for(const i of soot){const q=cells[i],w=q[2]*W,x=X(q[0])+w/2,y=Y(q[1]),r=clamp(w*.62,7*u,26*u);g.save();g.translate(x,y);g.scale(1,1.15);const G=g.createRadialGradient(0,0,0,0,0,r);G.addColorStop(0,"rgba(18,14,14,"+[0,0,.5,.42,.62,.5][c]+")");G.addColorStop(1,"rgba(18,14,14,0)");g.fillStyle=G;g.fillRect(-r,-r,r*2,r*1.35);g.restore();}
+  if(c===5){const k=mk(cv.width,cv.height);k.getContext("2d").drawImage(cv,0,0);g.globalCompositeOperation="color";g.globalAlpha=.78;g.fillStyle="#5e5450";g.fillRect(0,0,cv.width,cv.height);g.globalAlpha=1;g.globalCompositeOperation="multiply";g.fillStyle="#6a5f5d";g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation="destination-in";g.drawImage(k,0,0);g.globalCompositeOperation="source-atop";
+   for(let i=0;i<16;i++){const x=X(R()),y=Y(R()*gy),r=(12+R()*24)*u,G=g.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,"rgba(8,6,8,.55)");G.addColorStop(1,"rgba(8,6,8,0)");g.fillStyle=G;g.fillRect(x-r,y-r,r*2,r*2);}
+   for(const i of burn){const q=cells[i],x=X(q[0]),y=Y(q[1]),w=q[2]*W,h=q[3]*H,G=g.createLinearGradient(0,y,0,y+h);G.addColorStop(0,"rgba(160,40,14,.15)");G.addColorStop(1,"rgba(255,120,30,.8)");shape(x,y,w,h);g.fillStyle=G;g.fill();}}
+  else{g.fillStyle="rgba(30,22,20,"+[0,0,.06,.14,.3][c]+")";g.fillRect(0,0,cv.width,cv.height);}
+  g.globalCompositeOperation="source-over";}
+ return{cv,px:PX,pb:PB};}
+/* 타는 불: 그림에서 떼어 낸 불꽃을 가로로 나눠 위로 갈수록 크게 흔든다 */
+let RU_FV=null;const RU_FL=["f0","f1","f2","f3","f4","f5","f6","f7"];
+function ruPurple(){ /* 루시퍼의 불은 보라색 */
+ if(RU_FV)return RU_FV;const c=document.createElement("canvas");c.width=RU_IM.width;c.height=RU_IM.height;const g=c.getContext("2d");g.drawImage(RU_IM,0,0);g.globalCompositeOperation="color";g.fillStyle="#8a2be2";g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="destination-in";g.drawImage(RU_IM,0,0);return RU_FV=c;}
+function ruFlame(x,y,w,h,i,pur){
+ const im=pur?ruPurple():RU_IM,t=timeNow*(1.5+hash2(i,7)*.6)+i*.37,k=Math.floor(t),f=t-k,wide=w>h*.95;
+ for(let q=0;q<2;q++){const n=RU_FL[wide?[3,7,6,2][(k+q+i)%4]:[0,1,2,4,5][(k+q+i)%5]],p=RU_P[n],a=q?f:1-f,H=h*(.86+.16*Math.sin(timeNow*6.3+i*2.1+q*1.9)),N=h>16?6:3,fl=(k+q+i)%2;ctx.globalAlpha=Math.min(1,a*1.7);
+  for(let s=0;s<N;s++){const v=s/N,sway=Math.sin(timeNow*7+i*1.3-(1-v)*3.2)*(1-v)*(1-v)*w*.13;if(fl){ctx.save();ctx.translate(x+sway,0);ctx.scale(-1,1);ctx.drawImage(im,p[0],p[1]+p[3]*v,p[2],p[3]/N,-w/2,y-H+H*v,w,H/N+.6);ctx.restore();}else ctx.drawImage(im,p[0],p[1]+p[3]*v,p[2],p[3]/N,x-w/2+sway,y-H+H*v,w,H/N+.6);}}
+ ctx.globalAlpha=1;}
+function ruSmoke(x,y,s,i,al,rise){const t=(timeNow*(.13+hash2(i,3)*.05)+i*.31)%1,p=RU_P["s"+(i%3)],w=s*(.55+t*1.25),h=w*p[3]/p[2];ctx.globalAlpha=al*Math.min(1,t*5)*(1-t)*1.25;ctx.drawImage(RU_IM,p[0],p[1],p[2],p[3],x-w/2+Math.sin(t*4+i)*s*.12+t*s*.4,y-h*.8-t*rise,w,h);ctx.globalAlpha=1;}
+function ruBox(b){ /* 건물 그림이 화면에서 차지하는 자리 */
+ if(b.home){const h=PROPERTIES.find(h=>h.id===b.home);if(!h)return null;if(h.id==="home8"){const im=bldArt({art:"assets/bld-golden-v1.webp"});return im?{im,key:"bld-golden",x:h.x-GOLD_W/2,y:h.y+58-GOLD_H,w:GOLD_W,h:GOLD_H,gy:.965}:null;}
+  const B=homeBox(h),art="assets/bld-"+(h.pic||h.room)+"-v1.webp",im=B&&bldArt({art});return im?{im,key:ruKey(art),x:B.x,y:B.y,w:B.w,h:B.h,gy:.97}:null;}
+ const im=b.art&&bldArt(b);if(im){const k=b.w/im.naturalWidth,h=im.naturalHeight*k,ab=(b.ab||709)*k;return{im,key:ruKey(b.art),x:b.x,y:b.y+b.h-ab,w:b.w,h,gy:Math.min(1,ab/h)};}
+ return b.cloth&&!b.zoo?{im:null,key:"lux",x:b.x,y:b.y,w:b.w,h:b.h,gy:.985}:null;}
+const ruSeed=b=>b.x*.013+b.y*.021,ruSig=b=>{const V=ruLook(b);return V?V.st+"."+V.c+"."+V.fs:"";};
+function ruMake(b,im,B,V,sc){return ruinArt(im,B.key,V.st,B.w*sc,B.h*sc,sc,B.gy,ruSeed(b),V.c,V.fs);}
+const _ruH=new Map(); /* 집: 부서진 모습은 바뀔 때만 새로 만든다 */
+function ruHome(id,x,y,w,h,im){const b=homeFB().find(q=>q.home===id),V=b&&ruLook(b);if(!V||!(V.st||V.c)){_ruH.delete(id);return false;}
+ const sg=SCALE+"|"+V.st+"."+V.c+"."+V.fs;let e=_ruH.get(id);if(!e||e.sg!==sg){const B=ruBox(b),r=B&&ruMake(b,im,B,V,SCALE);if(!r)return false;e={sg,r};_ruH.delete(id);_ruH.set(id,e);if(_ruH.size>3)_ruH.delete(_ruH.keys().next().value);}
+ ctx.drawImage(e.r.cv,x-e.r.px/SCALE,y,e.r.cv.width/SCALE,e.r.cv.height/SCALE);return true;}
+function ruFire(b,B,V){ /* 창문과 지붕에서 솟는 불길과 연기 */
+ const sd=ruSeed(b),L=ruCells(B.key),fs=V.fs,pur=b._fk==="lucifer",A=B.im?ruArt(B.key,B.im):_ruA[B.key],at=y=>A?A.at(y):[.05,.95],top=A?A.top:.05,big=isTouch()?12:20;
+ let I=ruBurn(L.length,fs,sd);const step=Math.max(1,I.length/big);let n=0;
+ for(let q=0;q<I.length;q+=step){const i=I[Math.floor(q)],c=L[i],w=c[2]*B.w,h=c[3]*B.h,k=[0,.78,.98,.9,1.25,.5][fs]*(.8+hash2(i,sd)*.4),x=B.x+(c[0]+c[2]/2)*B.w,y=B.y+(c[1]+c[3])*B.h+1,H=clamp(h*k,11,Math.max(58,Math.min(96,h*.8))),W=clamp(w*1.08,8,H*1.5);
+  ruFlame(x,y,W,H,i,pur);if(w>W*1.7){ruFlame(x-w*.3,y,W*.9,H*.8,i+31,pur);ruFlame(x+w*.3,y,W*.9,H*.86,i+57,pur);}
+  if(n++<(fs>3?6:4))ruSmoke(x,B.y+c[1]*B.h+4,clamp(w*1.1,14,44),i,[0,.4,.5,.6,.85,.6][fs],26);}
+ const R=[0,0,0,2,4,1][fs],rf=(j,n)=>{const x=at(top+.02),f=(j+.5)/n+(hash2(j,sd)-.5)*.5/n,q=x[0]+(x[1]-x[0])*clamp(f,.08,.92);let y=top*.6;if(A)while(y<.9&&!A.on(q,y+.012))y+=.01;return[B.x+q*B.w,B.y+y*B.h];};
+ for(let j=0;j<R;j++){const p=rf(j,R),z=clamp(B.w*[0,0,0,.13,.17,.09][fs],18,64)*(.8+hash2(sd,j)*.4);ruFlame(p[0],p[1]+5,z*1.15,z,80+j,pur);}
+ const S=[0,1,3,5,8,6][fs];for(let j=0;j<S;j++){const p=rf(j%4,Math.min(4,S));ruSmoke(p[0],p[1]+2,clamp(B.w*[0,.1,.16,.24,.34,.22][fs],22,120),j*5+1,[0,.3,.5,.75,1,.55][fs],[0,40,60,80,110,80][fs]);}}
+function ruLux(b,g,cv2,ox,oy){ /* 그림 없이 그린 가게: 그려 둔 모습을 그대로 떼어 부순다 */
+ if(b.art||b.zoo||!b.cloth)return;const V=ruLook(b);if(!V||!(V.st||V.c))return;const s=SCALE,x=Math.round((b.x-ox)*s),y=Math.round((b.y-oy)*s),w=Math.round(b.w*s),h=Math.round((b.h+8)*s),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(cv2,x,y,w,h,0,0,w,h);
+ delete _ruA.lux;const r=ruinArt(c,"lux",V.st,w,h,s,(b.h)/(b.h+8),ruSeed(b),V.c,V.fs);if(!r)return;g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(x,y,w,h);g.drawImage(r.cv,x-r.px,y);g.restore();}
 function bldArt(b){let im=BLD_ART[b.art];if(!im){im=BLD_ART[b.art]=new Image();im.src=b.art;}return im.complete&&im.naturalWidth?im:null;}
 function paintArtBuilding(b,im){ /* 정면 그림 한 장짜리 건물. 그림 ab줄이 벽 끝, 그 아래는 계단과 화분 */
  const ey=b.y+b.h,k=b.w/im.naturalWidth,h=im.naturalHeight*k;
  if(b.pic!=="villa")pxShadow(ctx,b.x+b.w/2,ey+8,b.w*.52);else pxEllipse(ctx,b.x+b.w/2,ey+4,b.w*.5,16,"rgba(18,22,16,.22)",3);
  px(ctx,b.x+b.w,ey-b.h*.7,22,b.h*.7,"rgba(22,26,20,.16)");px(ctx,b.x+14,ey,b.w,12,"rgba(22,26,20,.18)");
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,b.x,ey-(b.ab||709)*k,b.w,h);ctx.imageSmoothingEnabled=false;}
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";{const V=_bake&&ruLook(b),r=V&&(V.st||V.c)&&ruMake(b,im,ruBox(b),V,SCALE);if(r)ctx.drawImage(r.cv,b.x-r.px/SCALE,ey-(b.ab||709)*k,r.cv.width/SCALE,r.cv.height/SCALE);else ctx.drawImage(im,b.x,ey-(b.ab||709)*k,b.w,h);}ctx.imageSmoothingEnabled=false;}
 function paintBuilding(b){
  if(b.art){const im=bldArt(b);if(im){paintArtBuilding(b,im);return;}}
  const top=b.y+b.h*0.16,ey=b.y+b.h,seed=b.x*0.013+b.y*0.007;
@@ -26930,7 +27052,7 @@ const GOLD_W=430,GOLD_H=GOLD_W*1321/880;
 function drawGoldenPic(h,owned,im){
  const cx=h.x,by=h.y+58,x=cx-GOLD_W/2,y=by-GOLD_H,back=player.y<h.y-40&&player.y>y-20&&Math.abs(player.x-cx)<(player.y>h.y-190?150:120);
  pxShadow(ctx,cx,by-6,GOLD_W*.46);
- ctx.globalAlpha=back?.38:1;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,x,y,GOLD_W,GOLD_H);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=1;
+ ctx.globalAlpha=back?.38:1;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";if(!ruHome("home8",x,y,GOLD_W,GOLD_H,im))ctx.drawImage(im,x,y,GOLD_W,GOLD_H);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=1;
  const label="🏰 골든캐슬 · "+(owned?"내 집":"매물 "+wonKo(homePrice(h)));ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
  const tw=ctx.measureText(label).width,ly=by-152;px(ctx,cx-tw/2-9,ly,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,ly,tw+18,3.4,owned?"#4ade80":"#e8c84a");ctx.fillStyle="#fff";ctx.fillText(label,cx,ly+19);}
 function drawCheongdamTower(h,owned){
@@ -27050,7 +27172,7 @@ function homeBox(h){const q=h.pw&&HOME_PIC[h.pic||h.room];return q?{x:h.x-h.pw*q
 function drawHomePic(h,B,im){const owned=ownedHomes.has(h.id);
  pxShadow(ctx,B.x+B.w/2,h.y+2,B.w*.5);px(ctx,B.x+B.w,B.y+B.h*.3,16,B.h*.7-6,"rgba(22,26,20,.16)");
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";if(player.y<h.y-20&&player.y>B.y&&player.x>B.x+B.w*.1&&player.x<B.x+B.w*.9)ctx.globalAlpha=.4; /* 높은 집 뒤로 지나가면 비친다 */
- ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
+ if(!ruHome(h.id,B.x,B.y,B.w,B.h,im))ctx.drawImage(im,B.x,B.y,B.w,B.h);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
  const label=owned?"🏠 내 집":homeTag(h),cx=B.x+B.w/2;ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
  const tw=ctx.measureText(label).width;px(ctx,cx-tw/2-9,B.y-30,tw+18,27,"rgba(10,14,30,.85)");px(ctx,cx-tw/2-9,B.y-30,tw+18,3.4,owned?"#4ade80":"#e8c84a");
  ctx.fillStyle="#fff";ctx.fillText(label,cx,B.y-11);ctx.font="bold 11.5px Galmuri11,sans-serif";ctx.fillStyle="#cfd3ff";ctx.fillText(h.name,h.x,h.y+24);}
@@ -29364,7 +29486,7 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
   if(d>radius)return;
   const hit=dmg*(1-d/(radius+60));
   if(hit<4)return;
-  b.hp=Math.max(0,b.hp-hit);b._hitT=timeNow;
+  b.hp=Math.max(0,b.hp-hit);b._hitT=timeNow;b._dm=Math.min(1,(b._dm||0)+hit/b.maxhp);
   burst(nx,ny,"#c9a86a",10,220);
   if(ignite&&b.fire<=0&&Math.random()<0.75)startBuildingFire(b,byPlayer);
   else if(b.hp<=0&&b.fire<=0)startBuildingFire(b,byPlayer);
@@ -29483,7 +29605,7 @@ function ffSpray(b,t,dt){ /* 소방차 한 대가 서 있는 동안 */ if(!t._ff
  if(!n&&(t._ffR=(t._ffR||0)-dt)<=0){ffDrop(b,t);toast("🚒 다른 소방관들이 도착했다",2600);}
  return(n+(bs&&!bs.dead?2:0))*FF_ONE;}
 function fireTruckAt(t,b){ /* 멀면 가까운 소방서에서 출발한 것으로 친다 */ t._goT=0;if(Math.hypot(t.x-b.x,t.y-b.y)<2300)return;for(let i=0;i<24;i++){const a=rand(0,6.28),R=rand(1300,1900),p=nearestRoadPoint(clamp(b.x+Math.cos(a)*R,200,W-200),clamp(b.y+Math.sin(a)*R,200,H-200));if(p&&!inView(p.x,p.y,160)&&Math.hypot(p.x-b.x,p.y-b.y)<2200){t.x=p.x;t.y=p.y;t.speed=60;return;}}}
-function flame(x,y,w,h,i){ /* 아래는 넓고 위로 갈수록 흔들리며 가늘어지는 불꽃 */
+function flame(x,y,w,h,i){if(ruReady()){const s=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ruFlame(x,y+2,w*1.25,h*1.1,Math.round(i)||0,false);ctx.imageSmoothingEnabled=s;return;} /* 아래는 넓고 위로 갈수록 흔들리며 가늘어지는 불꽃 */
  const n=Math.max(5,Math.min(12,h/6|0)),e=h/n;for(let L=0;L<3;L++){const H=h*[1,.72,.42][L],W=w*[1,.66,.36][L];ctx.fillStyle=["#e8401f","#ff8a2e","#ffe08a"][L];ctx.beginPath();for(let k=0;k<n;k++){const q=k*e;if(q>=H)break;const u=q/H,ww=W*(u<.25?.8+u*.8:1-Math.pow((u-.25)/.75,1.3)*.92),sx=Math.sin(timeNow*8+i*1.7+u*4)*u*w*.22;ctx.rect(x-ww/2+sx,y-q-e-.4,ww,e+.8);}ctx.fill();}}
 function fireMark(b){const P=fireSpot(b);if(Math.hypot(player.x-P.x,player.y-P.y)>620)return;const k=.5+.5*Math.sin(timeNow*7);
  if(b._fw){ctx.globalAlpha=.25+.25*k;pxEllipse(ctx,P.x,P.y,FIRE_HOT[fireLv(b)],FIRE_HOT[fireLv(b)]*.8,"#ff3b2e",4);ctx.globalAlpha=1;}
@@ -29594,12 +29716,12 @@ function updateBuildingsFire(dt){fireTick(dt);
    if(b.hp>0){b.fire=Math.min(100,b.fire+dt*FIRE_GROW);b.hp=b.fire>=100?0:Math.min(b.hp,b.maxhp*(1-b.fire/104));}}
    if(inView(b.x+b.w/2,b.y+b.h/2,620)){
     const n=isTouch()?2:4;
-    for(let i=0;i<n;i++)if(Math.random()<dt*(14+b.fire*0.5))
+    for(let i=0;i<n;i++)if(Math.random()<dt*(6+b.fire*0.25))
      particles.push({x:b.x+rand(10,b.w-10),y:b.y+rand(0,b.h*0.7),
       vx:rand(-16,16),vy:rand(-120,-60),t:0,life:rand(.5,1.1),
-      col:Math.random()<0.6?pick(b._fk==="lucifer"?FIRE_PAL.lucifer.slice(1,4):["#ff7b3c","#ffb347","#ff4d2e"]):"rgba(60,60,68,.9)",
-      size:rand(6,13),smoke:true});
-    if(Math.random()<dt*0.5)floater(b.x+b.w/2,b.y-26,"🔥 "+b.name+" 화재 "+Math.round(b.fire)+"%","#ffb347");}
+      col:pick(b._fk==="lucifer"?FIRE_PAL.lucifer.slice(1,4):["#ff9a3c","#ffc65a","#ff6a2e"]),
+      size:rand(1.6,3.6),smoke:true}); /* 작은 불씨 */
+    if(!ruReady()&&Math.random()<dt*0.5)floater(b.x+b.w/2,b.y-26,"🔥 "+b.name+" 화재 "+Math.round(b.fire)+"%","#ffb347");}
    /* 옆 건물로 번질 수 있다 */
    if(b._fk==="satan"&&(b._fgen||0)<2&&b.fire>32&&weather!=="rain"&&Math.random()<dt*.16){ /* 사탄의 불은 옆 건물로 빨리 번진다 (두 번까지) */
     const o=fireB().filter(o=>o!==b&&o.fire<=0&&o.hp>0&&!(o.repairT>0)&&Math.hypot((o.x+o.w/2)-(b.x+b.w/2),(o.y+o.h/2)-(b.y+b.h/2))<620).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
@@ -29644,15 +29766,16 @@ function drawCracks(b,dmg){
  ctx.restore();}
 function drawBuildingDamage(b){
  initBuildingState(b);
- const dmg=1-b.hp/b.maxhp;
- if(dmg>0.03&&!b.home){
+ const dmg=1-b.hp/b.maxhp,RV=ruLook(b),RB=RV&&ruBox(b);
+ if(dmg>0.03&&!b.home&&!RB){
   /* 그을음·균열 */
   const K=wallBox(b);if(dmg>.3){const o=Math.min(.5,(dmg-.3)*.8);if(K.sil){ctx.save();ctx.globalAlpha*=o;ctx.drawImage(K.sil,b.x,K.iy,b.w,K.ih);ctx.restore();}else{ctx.fillStyle="rgba(18,16,14,"+o+")";ctx.fillRect(b.x,b.y,b.w,b.h);}}
   drawCracks(b,dmg);
   if(dmg>0.55){ /* 무너진 지붕·잔해 */
    if(!K.sil){px(ctx,b.x+8,b.y-38,b.w*0.4,20,"#3a3632");px(ctx,b.x+b.w*0.55,b.y-30,b.w*0.36,16,"#2e2a26");}
    for(let i=0;i<14;i++){const h=hash2(b.x,i*3.1),z=4+hash2(i*1.7,b.y)*6,x=snapB(K.x0+8+(K.x1-K.x0-20)*((i+h*.8)/14)),y=snapB(b.y+b.h+3+hash2(i,b.x)*9);px(ctx,x,y,z,z*.65,i%3?"#6f675d":"#544d46");px(ctx,x,y,z*.6,1.8,"#a0968a");}}}
- if(b.fire>0){fireMark(b);if(b.home)homeFlames(b);
+ if(b.fire>0&&RB){ctx.imageSmoothingEnabled=true;ruFire(b,RB,RV);ctx.imageSmoothingEnabled=false;fireMark(b);const y=Math.min(b.y,RB.y+(RB.im?ruArt(RB.key,RB.im).top*RB.h:0))-(b.home?56:34);hpBar(b.x+b.w/2,y,b.fire/100,Math.min(180,b.w*.6),"#ff7b3c");ctx.fillStyle="#ffb347";ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle="rgba(20,12,10,.8)";const t="🔥 "+(b.hp>0?FIRE_NM[fireLv(b)]:"모두 탔다")+" "+Math.round(b.fire)+"%";ctx.strokeText(t,b.x+b.w/2,y-8);ctx.fillText(t,b.x+b.w/2,y-8);}
+ else if(b.fire>0){fireMark(b);if(b.home)homeFlames(b);
   else for(let i=0,K=wallBox(b);i<9;i++){const fx=K.x0+8+hash2(b.x,i)*(K.x1-K.x0-30);
    const fh=(26+b.fire*0.9)*(0.7+hash2(i,b.y+Math.floor(timeNow*6))*0.6);
    if(b._fk!=="lucifer"){flame(fx+6,b.y+20,20,26+b.fire*.8*(.8+Math.sin(timeNow*7+i*2)*.12),i);continue;}
@@ -29711,7 +29834,7 @@ function jobsStocksSaveData(){
    day:stocks.day,minute:stocks.minute,orderSeq:stocks.orderSeq,log:stocks.log},
   bestHomeGranted:bestHomeGranted,
   buildings:fireB().map((b,i)=>{initBuildingState(b);
-   return(b.hp<b.maxhp||b.fire>0||b.repairT>0)?{i:b.home?"h:"+b.home:i,hp:Math.round(b.hp),fire:Math.round(b.fire),repairT:Math.round(b.repairT),...(b._ash?{a:1}:{})}:null;})
+   return(b.hp<b.maxhp||b.fire>0||b.repairT>0)?{i:b.home?"h:"+b.home:i,hp:Math.round(b.hp),fire:Math.round(b.fire),repairT:Math.round(b.repairT),...(b._ash?{a:1}:{}),...(b._bn?{b:Math.round(b._bx||1)}:{}),...(b._dm>.01?{d:+b._dm.toFixed(2)}:{})}:null;})
    .filter(Boolean)};}
 function restoreJobsStocks(d){
  jobStats=(d.jobs&&d.jobs.stats)||{};
@@ -29740,7 +29863,7 @@ function restoreJobsStocks(d){
  fireB().forEach(b=>{initBuildingState(b);b.hp=b.maxhp;b.fire=0;b.repairT=0;});
  (d.buildings||[]).forEach(s=>{const b=/^h:/.test(s.i)?homeFB().find(b=>"h:"+b.home===s.i):BUILDINGS[s.i];if(!b)return;
   initBuildingState(b);b.hp=clamp(+s.hp||b.maxhp,0,b.maxhp);
-  b.fire=clamp(+s.fire||0,0,100);b._ash=s.a?1:0;b._ff=null;b._lv=fireLv(b);b._rep=b.fire>0?1:0;b._cT=3;b.repairT=Math.max(0,+s.repairT||0);
+  b.fire=clamp(+s.fire||0,0,100);b._ash=s.a?1:0;b._bn=s.b||s.a?1:0;b._bx=s.a?100:clamp(+s.b||0,0,100);b._dm=clamp(+s.d||0,0,1);b._ff=null;b._lv=fireLv(b);b._rep=b.fire>0?1:0;b._cT=3;b.repairT=Math.max(0,+s.repairT||0);
   });}
 function resetJobsStocks(){
  jobStats={};jobFatigue=0;jobShift=null;clearInterval(jobTimer);
@@ -30535,7 +30658,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p232";
+const BUILD="20261231-p233";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
