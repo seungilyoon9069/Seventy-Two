@@ -1,0 +1,173 @@
+{
+  "character": "수용자 4408",
+  "frame_size": [
+    560,
+    560
+  ],
+  "idle_height": 400,
+  "foot_y": 518,
+  "run_fps_suggested": 10,
+  "run_frames_per_dir": 6,
+  "directions": {
+    "SOUTH": {
+      "idle": "idle/IDLE_SOUTH.png",
+      "run_frames": 6,
+      "run_heights": [
+        400,
+        400,
+        388,
+        400,
+        401,
+        387
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "SW": {
+      "idle": "idle/IDLE_SW.png",
+      "run_frames": 6,
+      "run_heights": [
+        401,
+        399,
+        394,
+        401,
+        400,
+        395
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "WEST": {
+      "idle": "idle/IDLE_WEST.png",
+      "run_frames": 6,
+      "run_heights": [
+        398,
+        401,
+        396,
+        398,
+        400,
+        398
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NW": {
+      "idle": "idle/IDLE_NW.png",
+      "run_frames": 6,
+      "run_heights": [
+        400,
+        394,
+        401,
+        399,
+        396,
+        401
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NORTH": {
+      "idle": "idle/IDLE_NORTH.png",
+      "run_frames": 6,
+      "run_heights": [
+        383,
+        393,
+        401,
+        384,
+        390,
+        399
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "NE": {
+      "idle": "idle/IDLE_NE.png",
+      "run_frames": 6,
+      "run_heights": [
+        385,
+        395,
+        401,
+        385,
+        395,
+        400
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "EAST": {
+      "idle": "idle/IDLE_EAST.png",
+      "run_frames": 6,
+      "run_heights": [
+        397,
+        400,
+        393,
+        396,
+        401,
+        394
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    },
+    "SE": {
+      "idle": "idle/IDLE_SE.png",
+      "run_frames": 6,
+      "run_heights": [
+        399,
+        401,
+        390,
+        399,
+        401,
+        394
+      ],
+      "run_foot_y": [
+        518,
+        518,
+        506,
+        518,
+        518,
+        506
+      ]
+    }
+  }
+}
