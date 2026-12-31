@@ -1,4 +1,4 @@
-const{chromium}=require('playwright');const G=process.argv[2],[N,ID,SH,M]=process.argv[3]==='y'?['n-seong','ic-1','y',4]:['n-jang','ic-boss','j',3];(async()=>{const b=await chromium.launch(),er=[];const p=await b.newPage({viewport:{width:1500,height:1000}});p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/'+G+'/');await p.waitForFunction(()=>typeof startNewGame==='function');
+const{chromium}=require('playwright');const G=process.argv[2],[N,ID,SH,M]=process.argv[3]==='d'?['n-yang','ic-2','d',4]:process.argv[3]==='y'?['n-seong','ic-1','y',4]:['n-jang','ic-boss','j',3];(async()=>{const b=await chromium.launch(),er=[];const p=await b.newPage({viewport:{width:1500,height:1000}});p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/'+G+'/');await p.waitForFunction(()=>typeof startNewGame==='function');
 await p.evaluate(N=>{startNewGame();mode='play';closePanel();loop.x=1;folkLoad(FOLK8[N],N);},N);
 console.log(G,'싸우기 전 공격 그림 받음?',await p.evaluate(N=>!!AK[N].im,N));
 await p.evaluate(N=>{akOn({aggro:1},FOLK8[N])},N);await p.waitForFunction(N=>AK[N].ok&&FOLK8[N].ok,N);

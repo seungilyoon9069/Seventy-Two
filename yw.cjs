@@ -1,0 +1,6 @@
+/* 양대: 이름·성격·대화창·걷기, 옛 저장에서도 이름이 바뀌는지 */
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),er=[];const p=await b.newPage({viewport:{width:900,height:420}});p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8123/demon/');await p.waitForFunction(()=>typeof startNewGame==='function');
+console.log(await p.evaluate(()=>{startNewGame();mode='play';closePanel();const P=gangSpot(IC_POST.x,IC_POST.y,0,420)||IC_POST;enemies.length=0;citizens.length=0;const L=["ic-boss","ic-1","ic-2"].map((id,i)=>{const e=makeGuard(id,P.x-70+i*70,P.y);e.face=Math.PI/2;enemies.push(e);return e});player.x=P.x;player.y=P.y+110;cam.x=P.x;cam.y=P.y;window.LL=L;loop.x=1;return L.map(e=>e.name+' '+e.title+' '+e.tier+'단계 체력'+e.maxhp+' 성격'+MN_P[e.npcId]).join(' | ')}));
+await p.waitForTimeout(1500);await p.evaluate(()=>{LL.forEach(e=>{e.vx=60;e.walk=1.3;e._mm=0});render()});await p.waitForTimeout(700);await p.evaluate(()=>render());await p.screenshot({path:'shots/yw1.png'});
+await p.evaluate(()=>{const e=LL[2];openGuardPanel(e);window._t='';});await p.waitForTimeout(600);console.log(await p.evaluate(()=>_t+' '+document.getElementById('uiPanel').innerText.slice(0,160).replace(/\n/g,' / ')));await p.screenshot({path:'shots/yw2.png'});
+console.log(er.join()||'오류 없음');await b.close()})()
