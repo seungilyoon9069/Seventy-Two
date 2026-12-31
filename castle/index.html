@@ -1303,7 +1303,6 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <button id="btnBiz"><i class="ui" style="--i:27"></i><span>내 사업</span></button>
   <button id="btnMerc"><i class="ui" style="background:url(assets/face-m-ls-v4.png) 50% 0/170% auto no-repeat"></i><span>용병</span></button>
   <button id="btnTurf"><i class="ui" style="--i:28"></i><span>세력</span></button>
-  <button id="btnPhone"><i class="ui phI"></i><span>휴대폰</span></button>
   <button id="btnInstall"><i class="ui" style="--i:17"></i><span>홈 화면</span></button>
   <button id="btnMove"><i class="ui" style="--i:0"></i><span>저장 옮기기</span></button>
 </div>
@@ -25333,7 +25332,7 @@ function bvAskNo(i){ /* 줄지 말지는 그 사람 마음 */
 /* ===== 휴대폰 화면 ===== */
 const phUn=()=>story.rv?rvS().ph.reduce((a,p)=>a+(p.o?p.u:0),0):0,phTime=t=>{const d=new Date(t+(9+timeOffsetH)*36e5);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
 const phFace=(i,z)=>'<div style="flex:0 0 '+z+'px;height:'+z+'px;border-radius:50%;background-color:#2a2230;background-image:url('+npcArt(AUC_WHO[i][0])+');background-size:1300% auto;background-position:66.666% 0;background-repeat:no-repeat"></div>';
-function phBadge(){const b=$("btnPhone"),n=phUn();if(b&&b._n!==n){const up=n>(b._n||0);b._n=n;b.querySelector("span").textContent=n?"휴대폰 "+n:"휴대폰";b.classList.toggle("phNew",n>0);const m=$("btnPh");if(m){m.classList.toggle("phNew",n>0);m.querySelector("b").textContent=n>9?"9+":n||"";m.setAttribute("aria-label",n?"휴대폰 열기, 새 문자 "+n+"개":"휴대폰 열기");if(up){m.classList.remove("phRing");void m.offsetWidth;m.classList.add("phRing");}else m.classList.remove("phRing");}}}
+function phBadge(){const m=$("btnPh"),n=phUn();if(m&&m._n!==n){const up=n>(m._n||0);m._n=n;{m.classList.toggle("phNew",n>0);m.querySelector("b").textContent=n>9?"9+":n||"";m.setAttribute("aria-label",n?"휴대폰 열기, 새 문자 "+n+"개":"휴대폰 열기");if(up){m.classList.remove("phRing");void m.offsetWidth;m.classList.add("phRing");}else m.classList.remove("phRing");}}}
 function openPhone(){
  if(player.jailed||player.prison){toast("📱 갇혀 있는 동안에는 휴대폰을 쓸 수 없다",2400);return;}
  const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o).sort((a,b)=>{const q=i=>{const m=S.ph[i].m;return m.length?m[m.length-1][2]:0;};return q(b)-q(a);});phLive=null;
@@ -30173,7 +30172,7 @@ new MutationObserver(menuAria).observe($("topBtns"),{attributes:true,attributeFi
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
-$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnPh").onclick=e=>{e.stopPropagation();if(mode==="play")openPhone();};["pointerdown","mousedown","touchstart"].forEach(t=>$("btnPh").addEventListener(t,e=>e.stopPropagation(),{passive:true}));$("btnPhone").onclick=()=>{openPhone();$("topBtns").classList.remove("open");};$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
+$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnPh").onclick=e=>{e.stopPropagation();if(mode==="play")openPhone();};["pointerdown","mousedown","touchstart"].forEach(t=>$("btnPh").addEventListener(t,e=>e.stopPropagation(),{passive:true}));$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
 /* 악셀: 스틱과 함께 눌러야 해서 손가락 번호로 따로 기억한다. 손가락이 조금 미끄러져도 풀리지 않는다 */
 {const g=$("rcGas"),off=e=>{if(e&&e.pointerId!==raceGas)return;raceGas=null;g.classList.remove("on");};
 g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();raceGas=e.pointerId;g.classList.add("on");try{g.setPointerCapture(e.pointerId);}catch(_){}});
@@ -30249,7 +30248,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p224";
+const BUILD="20261231-p225";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
