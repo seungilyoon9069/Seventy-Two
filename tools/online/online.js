@@ -51,6 +51,7 @@ async function open(user){
  fb.on("areq/"+uid,async v=>{const n=Object.keys(v||{}).filter(k=>!areq[k]);areq=v||{};for(const k of n)if(!pub[k])pub[k]=await fb.get("pub/"+k).catch(()=>null);if(n.length)ping("🤝 <b>"+nick(pub[n[0]])+"</b>이(가) 동맹을 신청했다");redraw();});
  fb.on("zones",v=>{if(v||zones===null)zones=v||{};});fb.on("own",v=>{own=v||{};});fb.on("shield",v=>{shs=v||{};});
  fb.on("hits/"+uid,v=>{v=v||{};const f=!hitSeen;hitSeen=hitSeen||{};for(const u in v){const t=v[u].t;if(hitSeen[u]===t)continue;hitSeen[u]=t;if(!f)struck(u,v[u]);}});
+ fb.on("cops/"+uid,v=>{v=v||{};const f=!cSeen.on;cSeen.on=1;for(const u in v){const t=v[u].t;if(cSeen[u]===t)continue;cSeen[u]=t;if(!f)copMsg(u,v[u]);}});
  fb.on("alert/"+uid,v=>{v=v||{};const f=!alSeen;alSeen=alSeen||{};for(const u in v){const q=v[u];if(alSeen[u]===q.t)continue;alSeen[u]=q.t;if(f)continue;fb.get("pub/"+u).then(p=>{if(mode!=="play")return;if(q.k===2)toast("🏆 <b>"+nick(p)+"</b>을(를) 쓰러뜨렸다!",2600);else if(GANG_ZONES[q.z]){toast("⚔ <b>"+nick(p)+"</b>이(가) 내 <b>"+GANG_ZONES[q.z][0]+"</b> 구역을 공격하고 있다!<br>가서 막자",4200);beep(110,.3,"sawtooth",.05);}}).catch(()=>{});}});
  fb.on("freq/"+uid,async v=>{const n=Object.keys(v||{}).filter(k=>!freq[k]);freq=v||{};for(const k of n)if(!pub[k])pub[k]=await fb.get("pub/"+k).catch(()=>null);if(n.length)ping("👋 <b>"+nick(pub[n[0]])+"</b>이(가) 친구가 되고 싶어 한다");redraw();});
  fb.on("gifts/"+uid,async v=>{const n=Object.keys(v||{}).filter(k=>!gifts[k]&&!ONS.c.includes(k));gifts=v||{};for(const k of n){const u=gifts[k]&&gifts[k].u;if(u&&!pub[u])pub[u]=await fb.get("pub/"+u).catch(()=>null);}if(n.length)ping("🎁 <b>"+nick(pub[(gifts[n[0]]||{}).u])+"</b>이(가) 선물을 보냈다");redraw();});
@@ -66,6 +67,7 @@ function where(){if(inStation||player.jailed||player.prison||player.dead||ride)r
  return Math.floor(player.x/CELL)+"_"+Math.floor(player.y/CELL);}
 function leave(){if(cell&&fb){fb.bye("pos/"+cell+"/"+uid).cancel();fb.del("pos/"+cell+"/"+uid).catch(()=>{});}cell="";for(const k in subs){subs[k]();delete subs[k];}R.clear();}
 function move(c){
+ if(/_/.test(cell)&&!/_/.test(c)&&R.size)police=police.filter(p=>!(myCop(p)&&near(p,1100)));
  if(cell){fb.bye("pos/"+cell+"/"+uid).cancel();fb.del("pos/"+cell+"/"+uid).catch(()=>{});}
  cell=c;last="";const want=[];if(c){fb.bye("pos/"+c+"/"+uid).remove();if(c[0]==="i")want.push(c);else{const[a,b]=c.split("_").map(Number);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)want.push((a+i)+"_"+(b+j));}}
  for(const k in subs)if(!want.includes(k)){subs[k]();delete subs[k];for(const[u,q]of R)if(q.cell===k)R.delete(u);}
@@ -75,16 +77,16 @@ function seen(k,v){
  for(const[u,q]of R)if(q.cell===k&&!v[u])R.delete(u);
  for(const u in v){if(u===uid)continue;const p=v[u],x=N(p.x,0,W),y=N(p.y,0,H);let q=R.get(u);if(!q){q={x,y,walk:0,face:0};R.set(u,q);}
   if(Math.hypot(q.x-x,q.y-y)>700){q.x=x;q.y=y;}
-  q.cell=k;q.tx=x;q.ty=y;q.tf=N(p.f,-7,7);q.c=N(p.c,0,CHAR_SHEETS.length-1)|0;q.n=cut(p.n,12)||"누군가";q.l=N(p.l,1,9999)|0;q.at=performance.now();q.hp=p.h===undefined?100:N(p.h,0,100);if(p.a!==undefined&&p.a!==q.a){if(q.a!==undefined)q.atk=.3;q.a=p.a;}
+  q.cell=k;q.tx=x;q.ty=y;q.tf=N(p.f,-7,7);q.c=N(p.c,0,CHAR_SHEETS.length-1)|0;q.n=cut(p.n,12)||"누군가";q.l=N(p.l,1,9999)|0;q.at=performance.now();q.hp=p.h===undefined?100:N(p.h,0,100);q.w=N(p.w,0,7)|0;copsIn(u,q,p.k);if(p.a!==undefined&&p.a!==q.a){if(q.a!==undefined)q.atk=.3;q.a=p.a;}
   const g=p.v===undefined?null:N(p.v,-2,999)|0;if(g!==q.v){q.v=g;q.car=null;if(g!==null)try{q.car=garageCar(g,x,y,q.tf);q.car.owned=q.car.bought=false;}catch(e){q.car=null;}}
   const s=cut(p.s,60);if(s!==q.s){q.s=s;q.st=performance.now()+7000;}}}
 function send(){
  if(!ready||dead||mode!=="play"||!linked)return;const c=where();if(c!==cell)move(c);if(!c)return;
  const now=performance.now();if(say&&now>sayT)say="";const k=player.inCar,p={x:Math.round(k?k.x:player.x),y:Math.round(k?k.y:player.y),f:Math.round((k?k.angle:player.face)*100)/100,c:selChar,n:me(),l:player.level|0};
- if(player.hp<player.maxhp)p.h=Math.ceil(player.hp/player.maxhp*20)*5;if(swing)p.a=swing;if(k)p.v=k.gm!==undefined?k.gm:k.mi!=null&&isFinite(k.mi)?+k.mi:-1;if(say)p.s=say;
+ if(player.hp<player.maxhp)p.h=Math.ceil(player.hp/player.maxhp*20)*5;if(swing)p.a=swing;const st=starOf(),ks=copOutS();if(st)p.w=st;if(ks)p.k=ks;if(k)p.v=k.gm!==undefined?k.gm:k.mi!=null&&isFinite(k.mi)?+k.mi:-1;if(say)p.s=say;
  const s=JSON.stringify(p);if(s===last)return;if(now-lastAt<(R.size?SEND-20:1900))return;last=s;lastAt=now;fb.set("pos/"+c+"/"+uid,p).catch(()=>{last="";});}
 let dT=0;
-function draw(L){const now=performance.now(),dt=Math.min(.1,(now-dT)/1000);dT=now;if(!R.size)return;let n=0;
+function draw(L){const now=performance.now(),dt=Math.min(.1,(now-dT)/1000);dT=now;for(const c of ghCar.values()){const m=c.m,k=1-Math.exp(-dt*7);m.x+=(c.t[0]-m.x)*k;m.y+=(c.t[1]-m.y)*k;m.angle=angLerp(m.angle,c.t[2],Math.min(1,dt*8));if(inView(m.x,m.y,130))L.push({y:m.y+2,f:()=>drawCar(m)});}if(!R.size)return;let n=0;
  for(const[u,q]of R){const d=Math.hypot(q.tx-q.x,q.ty-q.y),k=1-Math.exp(-dt*7);q.x+=(q.tx-q.x)*k;q.y+=(q.ty-q.y)*k;q.mv=d>3;if(q.mv)q.walk+=dt*Math.min(16,7+d*.06);let a=q.tf-q.face;a=Math.atan2(Math.sin(a),Math.cos(a));q.face+=a*Math.min(1,dt*12);q.atk=Math.max(0,(q.atk||0)-dt);q.hurt=Math.max(0,(q.hurt||0)-dt);
   if(!inView(q.x,q.y,130)||n++>24)continue;
   L.push({y:q.y+2,f:()=>{if(q.car){q.car.x=q.x;q.car.y=q.y;q.car.angle=q.face;drawCar(q.car);}else{pxEllipse(ctx,q.x,q.y+2,18,6,"rgba(20,24,16,.3)",BLOCK);drawSheet(q,CHAR_SHEETS[q.c],q.x,q.y,q.face,q.walk,q.mv,q.atk,q.hurt,HUMAN_H,{noShadow:1,atkDur:.3});}
@@ -105,6 +107,72 @@ function foe(m){const now=performance.now();let b=null,bd=m;for(const[u,q]of R)i
 function struck(u,h){const q=R.get(u);if(!q||allies[u]||dead||mode!=="play"||player.dead||player.inCar||player.jailed||player.prison||race||performance.now()<safeT)return; /* 곁에 없는 사람의 공격은 받지 않는다 */
  if(Math.hypot(q.tx-player.x,q.ty-player.y)>1500)return;q.foe=performance.now()+20000;hurtPlayer(Math.min(N(h.d,1,1e5),player.maxhp*.15),Math.atan2(player.y-q.y,player.x-q.x),null);
  if(player.dead){fb.set("alert/"+u+"/"+uid,{k:2,t:fb.now()}).catch(()=>{});setTimeout(()=>toast("💥 <b>"+escHtml(q.n)+"</b>에게 쓰러졌다",2600),400);}}
+/* ---------- 경찰은 모두에게 같다: 경찰 한 명은 한 사람의 화면이 움직이고(주인), 곁의 사람들은 받아서 본다(_on). 때린 것·물린 것은 서로 알려 준다 ---------- */
+let copN=0,out={},gone={},ghCar=new Map(),cSeen={};
+const KD=["cop-detective","cop-captain","cop-swat","cop-chief"],sh6=u=>u.slice(0,7),street=()=>/_/.test(cell),FKN=COP_FK.map(q=>q[0]);
+const kOf=p=>p.boss?4+Math.max(0,KD.indexOf(p.npcId)):p.soldierSF?3:p.soldier?2:p.swat?1:0,bHp=k=>k>3?NAMED_COPS[KD[k-4]].hp:Math.round((k>1?300:k?320:150)*copLv());
+const starOf=()=>stealthT>0||player.dead||player.jailed?0:wanted|0,tell=(u,s)=>{const L=out[u]||(out[u]=[]);if(L.length<30)L.push(s);};
+const myCop=p=>!p.dead&&!p._on&&!p.tempGuard&&!p.prisonGuard&&!isThrall(p)&&!(p.charmedT>0),near=(p,m)=>{let b=null;for(const[u,q]of R){const d=Math.hypot(q.tx-p.x,q.ty-p.y);if(d<m&&/_/.test(q.cell)){m=d;b=u;}}return b;};
+/* 누구를 쫓나: 방금 때린 사람 → 별이 많은 사람 → 가까운 사람 */
+function pick1(p){const now=performance.now();if(p._by&&now-p._by.t<12000){if(p._by.u===uid)return dist(p,player)<900?uid:null;const q=R.get(p._by.u);if(q&&!q.car&&q.hp>0&&Math.hypot(q.x-p.x,q.y-p.y)<900)return p._by.u;}
+ let b=null,s=0;if(p.chase&&wanted>0&&stealthT<=0&&dist(p,player)<900){b=uid;s=wanted*1e4-dist(p,player);}
+ for(const[u,q]of R){const d=Math.hypot(q.x-p.x,q.y-p.y);if(!(q.w>0)||q.car||!(q.hp>0)||!/_/.test(q.cell)||d>(p.chase?800:420))continue;const v=q.w*1e4-d;if(v>s){s=v;b=u;}}return b;}
+function copGo(p,dt){if(!R.size||!linked||!street()||!myCop(p)||p._esc||p._car&&!p.chase)return false;const now=performance.now();if(!(p._pk>now)){p._pk=now+500;p._tg=pick1(p);}
+ const u=p._tg;if(!u||u===uid)return false;const q=R.get(u);if(!q){p._tg=null;return false;}
+ p.path=p.patrol=p.investigate=null;const d=Math.hypot(q.x-p.x,q.y-p.y),w=Math.max(1,q.w||0),fa=p._fa===undefined?p._fa=rand(0,6.28):p._fa,f=w>=3&&d>120&&!p.boss;
+ steer(p,q.x+(f?Math.cos(fa)*105:0),q.y+(f?Math.sin(fa)*70:0),Math.min(p.boss?176:p.soldierSF?172:p.swat?158:p.soldier?142:124,(p.boss?p.speed:p.soldierSF?165:p.swat?150:p.soldier?134:p.speed)+(w-1)*2),dt);
+ const pw=p.pw||(p.soldierSF?1.9:p.swat?1.6:p.soldier?1.35:1),B=p.boss?NAMED_COPS[p.npcId]:null;
+ if(d<54&&p.attackT<=0){p.attackT=B?B.cd:1.25;p.face=Math.atan2(q.y-p.y,q.x-p.x);tell(u,"b"+cid(p)+":"+Math.round(pw*100));}
+ else if(d>110&&d<(B?400:p.soldierSF?390:340)&&p.attackT<=0&&(p.soldier||p.swat||B)&&lineOfSight(p.x,p.y,q.x,q.y)){p.attackT=B?B.cd:p.soldierSF?1.3:p.swat?1.6:2;p.face=Math.atan2(q.y-p.y,q.x-p.x);shootGun(p,q,p.face,{sp:540,dmg:0,far:d+20});if(Math.random()<.55)tell(u,"b"+cid(p)+":"+Math.round(pw*70));}
+ if(Math.random()<dt*.22)floater(p.x,p.y-72,pick(["멈춰라!","체포하겠다!","손 들어!","도망 못 간다!"]),"#bfe0ff");
+ const s=p.slowT>0?.45:1;p.x+=p.vx*dt*s;p.y+=p.vy*dt*s;p.walk+=dt*Math.hypot(p.vx,p.vy)*s*WALK_RATE;collide(p,14);return true;}
+const cid=p=>p._i||(p._i=(++copN).toString(36));
+/* 내보낼 경찰: 곁에 사람이 있을 때만. 나에게서 멀고 그 사람에게 가까운 경찰은 그 사람에게 넘긴다 */
+function copOutS(){if(!R.size||!street())return"";const now=performance.now(),L=[];for(const p of police){if(!myCop(p))continue;const u=near(p,1100);if(u)L.push([p,u,Math.hypot(R.get(u).tx-p.x,R.get(u).ty-p.y)]);}
+ L.sort((a,b)=>a[2]-b[2]);const S=L.slice(0,16).map(([p,u,d])=>{let t=p._tg===undefined||p._tg===null?(p.chase&&wanted>0?uid:""):p._tg;if(dist(p,player)>1050&&d<800){p._gv=p._gv||now;t="!"+sh6(u);}else p._gv=0;
+  return[cid(p),Math.round(p.x),Math.round(p.y),Math.round(p.face*10),Math.max(1,Math.ceil(p.hp/p.maxhp*100)),kOf(p),Math.max(0,FKN.indexOf((p.fk||"").replace(/^n-/,""))),p.attackT>.8?1:0,t[0]==="!"?t:sh6(t),p.stunT>0?1:0].join(",");});
+ let c=0;for(const k of cars)if(c<3&&k.police&&k.chaseCar&&!k.dead&&near(k,1100)){c++;S.push(["C",k._ci||(k._ci=(++copN).toString(36)),Math.round(k.x),Math.round(k.y),Math.round((k.angle||0)*100)].join(","));}
+ police=police.filter(p=>!(p._gv&&now-p._gv>1500));return S.join(";");}
+function mkGhost(u,i,k,fk,x,y){const p=makePolice(x,y,k===1);if(k>3){const id=KD[k-4],d=NAMED_COPS[id];Object.assign(p,{boss:true,npcId:id,npcName:d.name,title:d.title,speed:d.speed,pw:d.pw,sprite:copSprite(id)});}
+ else{p.fk="n-"+(FKN[fk]||FKN[0]);if(k>1){p.soldier=true;p.soldierSF=k===3;p.look=5;p.acc="cap";p.accCol="#4a5d3a";}}
+ p._on=u;p._oi=i;p._k=k;p.maxhp=p.hp=bHp(k);p.tx=x;p.ty=y;police.push(p);return p;}
+function own1(p){gone[p._on+p._oi]=performance.now();p._on=null;p._i=null;p._lost=0;p.path=p.patrol=null;p.chase=!!p.chase&&wanted>0;}
+function copsIn(u,q,s){if(typeof s!=="string"||!street())s="";const now=performance.now(),me7=sh6(uid),seenI=new Set(),cr=new Map();
+ for(const e of s.slice(0,1500).split(";").slice(0,20)){const a=e.split(",");if(a[0]==="C"){if(a.length>4)cr.set(cut(a[1],6),[N(a[2],0,W),N(a[3],0,H),N(a[4],-1e3,1e3)/100]);continue;}if(a.length<10)continue;const i=cut(a[0],6),k=N(a[5],0,7)|0,x=N(a[1],0,W),y=N(a[2],0,H);seenI.add(i);if(gone[u+i]>now-6e4)continue;
+  let p=police.find(p=>p._on===u&&p._oi===i);if(p&&p._k!==k){police=police.filter(o=>o!==p);p=null;}
+  if(k>3){const o=police.find(o=>o!==p&&o.npcId===KD[k-4]&&!o.dead&&!isThrall(o));if(o){if(!o._on&&uid>u)police=police.filter(z=>z!==o);else continue;}}
+  if(!p)p=mkGhost(u,i,k,N(a[6],0,9)|0,x,y);if(Math.hypot(p.x-x,p.y-y)>500){p.x=x;p.y=y;}
+  p.tx=x;p.ty=y;p.tf=N(a[3],-90,90)/10;p._lost=0;if(!(now-(p._lh||-9e9)<1300))p.hp=p.maxhp*N(a[4],1,100)/100;if(a[7]==="1"&&!p._oa)p.attackT=.3;p._oa=a[7]==="1";p._tm=a[8]===me7;p.chase=p._tm&&wanted>0;p._os=a[9]==="1";
+  if(a[8]==="!"+me7)own1(p);}
+ police=police.filter(p=>!(p._on===u&&!seenI.has(p._oi)));
+ for(const[k,c]of ghCar)if(c.u===u&&!cr.has(c.i))ghCar.delete(k);
+ for(const[i,v]of cr){let c=ghCar.get(u+i);if(!c){const m=makeCar(0);Object.assign(m,{x:v[0],y:v[1],angle:v[2],police:true,color:"#2a4a7a",driver:true,parked:false});c={u,i,m};ghCar.set(u+i,c);}c.t=v;}}
+/* 받아서 보는 경찰의 한 걸음 */
+function ghost(p,dt){const now=performance.now(),k=1-Math.exp(-dt*7),dx=p.tx-p.x,dy=p.ty-p.y;p.x+=dx*k;p.y+=dy*k;p.vx=dx*k/Math.max(dt,.001);p.vy=dy*k/Math.max(dt,.001);const v=Math.hypot(p.vx,p.vy);if(v<9)p.vx=p.vy=0;p.walk+=dt*Math.min(180,v)*WALK_RATE;p.face=angLerp(p.face,p.tf||0,Math.min(1,dt*10));
+ p.hurtT=Math.max(0,p.hurtT-dt);p.attackT=Math.max(0,p.attackT-dt);p.blink-=dt;if(p.blink<-.14)p.blink=rand(2,5);p.fearT=p.slowT=0;p.path=p.patrol=p.investigate=null;
+ if(p.charmedT>0||isThrall(p)){const u=p._on,i=p._oi;own1(p);p.chase=false;tell(u,"c"+i);return false;} /* 내가 홀리면 내 편이 된다: 이제 내 화면이 움직인다 */
+ if(p.stunT>0&&!p._ts){p._ts=1;tell(p._on,"s"+p._oi+":"+Math.min(60,Math.round(p.stunT*10)));}else if(!(p.stunT>0))p._ts=0;p.stunT=Math.max(0,(p.stunT||0)-dt);
+ if(wanted>0&&stealthT<=0&&!inStation&&!inInterior&&dist(p,player)<390*detectRangeMul()&&lineOfSight(p.x,p.y,player.x,player.y)){policeAlert=true;lastKnown={x:player.x,y:player.y};unseenT=0;lastPoliceSeenT=timeNow;}
+ return true;}
+/* 내 화면을 움직이던 사람이 떠나면 남은 사람 가운데 한 명이 그 경찰을 이어받는다 */
+function copTick(){const now=performance.now(),st=street();if(police.some(p=>p._on))police=police.filter(p=>{if(!p._on)return true;if(!st)return false;if(R.has(p._on)){p._lost=0;return true;}if(!p._lost){p._lost=now;return true;}if(now-p._lost<1500)return true;
+   for(const[u,q]of R)if(u<uid&&Math.hypot(q.tx-p.x,q.ty-p.y)<1100)return false;if(dist(p,player)>1100)return false;own1(p);return true;});
+ for(const[k,c]of ghCar)if(!st||!R.has(c.u))ghCar.delete(k);for(const k in gone)if(now-gone[k]>6e4)delete gone[k];
+ if(linked)for(const u in out){const L=out[u];delete out[u];if(L.length)fb.set("cops/"+u+"/"+uid,{k:L.join(";").slice(0,480),t:fb.now()}).catch(()=>{});}}
+function copMsg(u,v){const q=R.get(u);if(dead||mode!=="play"||typeof v.k!=="string"||!street())return;const now=performance.now();
+ for(const e of v.k.slice(0,500).split(";")){const c=e[0],a=e.slice(1).split(":"),i=a[0];
+  if(c==="b"){if(!q||player.dead||player.jailed||performance.now()<safeT||!(wanted>0||now-(copsIn.hit||-9e9)<15000)||Math.hypot(q.tx-player.x,q.ty-player.y)>2300)continue;const p=police.find(p=>p._on===u&&p._oi===i);if(!p||dist(p,player)>560)continue;p.attackT=.3;hurtPlayer((5+Math.max(1,wanted)*1.2)*N(a[1],50,500)/100,Math.atan2(player.y-p.y,player.x-p.x),p);continue;}
+  const p=police.find(p=>!p._on&&p._i===i&&!p.dead);if(!p)continue;
+  if(c==="c"){police=police.filter(o=>o!==p);continue;}
+  if(c==="s"){p.stunT=Math.max(p.stunT||0,N(a[1],0,60)/10);continue;}
+  if(c==="h"){p._by={u,t:now};damageEntity(p,p.maxhp*N(a[1],1,9999)/1000,0,"police",false);}}}
+const dmg0=damageEntity,resp0=queueRespawn,spawn0=spawnPolice;let noQ=false;
+queueRespawn=k=>{if(!noQ)resp0(k);};
+damageEntity=function(e,d,ang,kind,by,src){if(!e||kind!=="police"&&!e._on)return dmg0(e,d,ang,kind,by,src);
+ const mineHit=by===undefined||by||src===player||src&&(isThrall(src)||isCrew(src));if(!e._on){dmg0(e,d,ang,kind,by,src);if(mineHit)e._by={u:uid,t:performance.now()};return;}
+ if(!mineHit||e.dead)return;const h=e.hp;noQ=true;try{dmg0(e,d,ang,kind,by,src);}finally{noQ=false;}copsIn.hit=e._lh=performance.now();
+ if(e.dead){tell(e._on,"h"+e._oi+":9999");gone[e._on+e._oi]=performance.now();e._on=null;}else if(h>e.hp)tell(e._on,"h"+e._oi+":"+Math.max(1,Math.round((h-e.hp)/e.maxhp*1000)));};
+spawnPolice=()=>{const g=police.filter(q=>q._on&&!q.boss);if(!g.length)return spawn0();police=police.filter(q=>!q._on||q.boss);try{spawn0();}finally{police.push(...g);}};
 /* ---------- 구역 전쟁: 구역 주인은 서버에 한 명씩. "pl"은 다른 플레이어의 구역이다 ---------- */
 const REST=600000,zo=i=>zones&&zones["z"+i],zMine=i=>({u:uid,n:me(),p:Math.min(20,crewOk(i).length),l:Math.max(1,player.level|0)});
 const zn=i=>{const q=zo(i);return q?cut(q.n,12)||"누군가":"다른 플레이어";},zl=i=>{const q=zo(i);return q?N(q.l,1,9999)|0:1;};
@@ -221,8 +289,8 @@ function pickGift(to){const M=crewAll().filter(m=>m.k!=="jin"&&!m.j),L=Object.ke
 document.head.append(el("div",'<style id="onHide"></style>'));titleUi();
 const btn=el("div",'<button id="btnOnline"><i class="ui" style="--i:17"></i><span>온라인</span></button>');$("topBtns").prepend(btn);btn.onclick=()=>{if(ready&&mode==="play"){if(Object.keys(gifts).some(k=>!ONS.c.includes(k)))tab="g";else if(Object.keys(areq).length)tab="a";else if(Object.keys(freq).length)tab="f";panel();}};
 if(!CFG)form("온라인은 아직 열리지 않았다");else{fb=window.FB(CFG,EMU);form("");$("onMsg").textContent="확인하는 중…";let first=true;fb.watch(async u=>{if(!first)return;first=false;if(!u){form("");return;}busy=true;try{await open(u);}catch(e){console.warn("온라인",e);ready=false;form(e&&e.ko||"접속하지 못했다. 다시 로그인해 줘");}busy=false;});}
-setInterval(()=>{try{send();if(!ready||dead||mode!=="play")return;if(!safeT||player.dead)safeT=performance.now()+20000;if(performance.now()-zT>900){zT=performance.now();zoneTick();ownTick();}const p=me()+"|"+(player.level|0)+"|"+selChar;if(p!==pubSent&&linked){pubSent=p;fb.set("pub/"+uid,{n:me(),l:Math.max(1,player.level|0),c:selChar}).catch(()=>{pubSent="";});}
+setInterval(()=>{try{send();copTick();if(!ready||dead||mode!=="play")return;if(!safeT||player.dead)safeT=performance.now()+20000;if(performance.now()-zT>900){zT=performance.now();zoneTick();ownTick();}const p=me()+"|"+(player.level|0)+"|"+selChar;if(p!==pubSent&&linked){pubSent=p;fb.set("pub/"+uid,{n:me(),l:Math.max(1,player.level|0),c:selChar}).catch(()=>{pubSent="";});}
  if(linked&&ONS.o.length&&!fl)flush();if(Date.now()-cloudAt>CLOUD&&linked&&!cloudBusy){cloudAt=Date.now()-CLOUD+20000;cloud();}}catch(e){console.warn("온라인",e);}},SEND);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cloud();}});addEventListener("pagehide",()=>{cloud();});
-return{id:"",shield,shU,tk,rt,pay(k,v){paid["r_"+k]=v;},draw,mine,R,strike,aoe,fight,shot,foe,zn,zl,zBtn,zBind,raidGo,ask,get raid(){return raid;},set safe(v){safeT=v;},get st(){return{own,held,allies,areq,zones,uid,ready,dead,linked,cell,friends,freq,gifts,chat,pub,on,subs:Object.keys(subs)};},cloud,panel,give,take,back,flush};
+return{id:"",shield,shU,tk,rt,pay(k,v){paid["r_"+k]=v;},draw,mine,R,strike,aoe,fight,ghost,copGo,shot,foe,zn,zl,zBtn,zBind,raidGo,ask,get raid(){return raid;},set safe(v){safeT=v;},get st(){return{own,held,allies,areq,zones,uid,ready,dead,linked,cell,friends,freq,gifts,chat,pub,on,subs:Object.keys(subs),pcars:ghCar.size};},cloud,panel,give,take,back,flush};
 })();

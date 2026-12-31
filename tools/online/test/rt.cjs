@@ -5,6 +5,7 @@ D.enableLogging(false);console.warn=()=>{};
 const adm=(p,v)=>fetch('http://127.0.0.1:9000/'+p+'.json?ns=demo-castle-default-rtdb',{method:'PUT',headers:{Authorization:'Bearer owner'},body:JSON.stringify(v)}),A0=p=>adm(p,null);
 (async()=>{const s=Date.now().toString(36).slice(-6),a=await mk('a','ra'+s),b=await mk('b','rb'+s),now=D.serverTimestamp(),L=[];
 const t=async(n,want,f)=>{let ok=true;try{await f()}catch(e){ok=false}L.push((ok===want?'통과 ':'실패!! ')+n)};
+await t('경찰 소식 보내기',true,()=>a.set('cops/'+b.u+'/'+a.u,{k:'b1:100',t:now}));await t('남의 이름으로 경찰 소식',false,()=>a.set('cops/'+a.u+'/'+b.u,{k:'b1:100',t:now}));await t('너무 긴 경찰 소식',false,()=>b.set('cops/'+a.u+'/'+b.u,{k:'x'.repeat(501),t:now}));await t('남의 경찰 소식 읽기',false,()=>a.get('cops/'+b.u));
 await t('내 아이디 등록',true,()=>a.set('ids/'+a.id,a.u));await t('남의 아이디 가로채기',false,()=>b.set('ids/zzzz'+s.slice(2),b.u));
 await t('내 저장',true,async()=>{await a.set('sess/'+a.u,'s1');await a.set('saves/'+a.u,{s:'s1',t:1,d:'x'})});
 await t('옛 기기 저장',false,()=>a.set('saves/'+a.u,{s:'s0',t:1,d:'x'}));await t('남의 저장 읽기',false,()=>b.get('saves/'+a.u));await t('남의 저장 쓰기',false,()=>b.set('saves/'+a.u,{s:'s1',t:1,d:'x'}));

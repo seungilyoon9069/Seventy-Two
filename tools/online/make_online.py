@@ -28,6 +28,9 @@ r(' if(inStation||inInterior){ /* 건물 안에서도 공격할 수 있다 */','
 r('   if(p.friendly){let hit=false;\n','   if(p.friendly){let hit=false;if(typeof ON!=="undefined"&&ON.shot(p)&&!p.pierce)return false;\n')
 r('const pvOn=()=>enemies.some(','const pvOn=()=>typeof ON!=="undefined"&&ON.fight()||enemies.some(')
 r(' opts=opts||{};let hit=0;dmg*=rlUp("skill");\n',' opts=opts||{};let hit=0;dmg*=rlUp("skill");if(!opts.enemiesOnly&&!angelAtk&&typeof ON!=="undefined")hit+=ON.aoe(cx,cy,radius,dmg);\n')
+# 경찰은 모두에게 같다: 한 사람이 움직이고 나머지는 받아서 본다
+r(' police.forEach(p=>{if(p.dead||updateJailGuard(p,dt)||thrallWalkOff(p,dt))return;\n',' police.forEach(p=>{if(p.dead||p._on&&ON.ghost(p,dt)||updateJailGuard(p,dt)||thrallWalkOff(p,dt))return;\n')
+r('   if(copLaw(p,dt))return; /*','   if(typeof ON!=="undefined"&&ON.copGo(p,dt))return;\n   if(copLaw(p,dt))return; /*')
 r(' const e=nearestEnemy(560);\n',' const e=nearestEnemy(560)||(typeof ON!=="undefined"?ON.foe(560):null);\n')
 r('my:{n:"나",ic:"⭐",col:"#4ade80",hq:-1}};','my:{n:"나",ic:"⭐",col:"#4ade80",hq:-1},pl:{n:"다른 플레이어",ic:"🔷",col:"#38bdf8",hq:-1}};')
 r('n:{hg:14,mayor:10,ic:6,my:0},team','n:{hg:14,mayor:10,ic:6,my:0,pl:10},team')
