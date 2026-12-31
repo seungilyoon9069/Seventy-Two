@@ -13558,6 +13558,7 @@ function drawHelicopter(){
  ctx.restore();
  if(!h.burning&&h.hp<h.maxhp)hpBar(h.x,h.y-124,Math.max(0,h.hp)/h.maxhp,76,"#ff4d2e");
 }
+const DIE_EXP=.05; /* 쓰러졌을 때 잃는 경험치 */
 function gainExp(n,own){ /* 따라다니는 용병이 있으면 경험치를 나눈다: 나 70%, 나머지 30%는 용병끼리 고르게 */
  let v=n*(1+(petB("exp")+rlB("exp"))/100);const F=own?[]:crewFol().filter(m=>!m.j);if(F.length){F.forEach(m=>crewExp(m,v*.3/F.length));v*=.7;}
  player.exp+=player.level>=LV_MAX?0:Math.max(1,Math.round(v));
@@ -13660,7 +13661,7 @@ function hurtPlayer(dmg,fromAngle,src){
    burst(player.x,player.y-34,"#e85d9e",50,300);
    toast("📜 <b>영혼 담보 발동!</b> "+fee.toLocaleString()+"원을 내고 되살아났다",4200);}
  if(player.hp<=0&&!player.dead)rlSave();
- if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;turfDeath();
+ if(player.hp<=0&&!player.dead){player.dead=true;player.hp=0;player.respawnT=1.8;player._xl=player.level>=LV_MAX?0:Math.min(player.exp,Math.ceil(player.level*60*DIE_EXP));player.exp-=player._xl;turfDeath();
    if(demonForm){demonForm=false;magi*=0.5;}
    news("속보: 광화문에서 쓰러진 계약자가 병원으로 이송됐습니다.");}
  updateHUD();}
@@ -18608,7 +18609,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      const fee=Math.min(player.money,300000,Math.max(5000,Math.floor(player.money*0.1)));
      player.money-=fee;wanted=0;crimePoints=0;standDownAll();player.inCar=null;player.jailed=false;sentenceT=0;
      cam.x=player.x;cam.y=player.y;$("minimap").style.display="block";
-     toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감");updateHUD();saveGame(true);}}
+     toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감"+(player._xl>=1?"<br>경험치 "+Math.round(player._xl/(player.level*60)*1000)/10+"% 잃음":""));player._xl=0;updateHUD();saveGame(true);}}
  player.attackT=Math.max(0,player.attackT-dt);k7Tick(dt);player.hurtT=Math.max(0,player.hurtT-dt);
  player.comboT-=dt;player.blink-=dt;if(player.blink<-0.14)player.blink=rand(2.2,4.6);
  player.mp=Math.min(player.maxmp,player.mp+dt*(demonForm?7:2.4));tickHeal(dt);
@@ -29363,7 +29364,7 @@ function damageBuildings(cx,cy,radius,dmg,ignite,byPlayer){
   if(d>radius)return;
   const hit=dmg*(1-d/(radius+60));
   if(hit<4)return;
-  b.hp=Math.max(0,b.hp-hit);
+  b.hp=Math.max(0,b.hp-hit);b._hitT=timeNow;
   burst(nx,ny,"#c9a86a",10,220);
   if(ignite&&b.fire<=0&&Math.random()<0.75)startBuildingFire(b,byPlayer);
   else if(b.hp<=0&&b.fire<=0)startBuildingFire(b,byPlayer);
@@ -29615,38 +29616,57 @@ function updateBuildingsFire(dt){fireTick(dt);
    if(b.repairT<=0){b.hp=b.maxhp;b.repairT=0;
     news("소식: "+b.name+" 복구가 완료돼 다시 문을 열었습니다.");
     toast("🏗 <b>"+b.name+" 복구 완료!</b>",3800);saveGame(true);}
-  }});}
+  }else if(b.hp<b.maxhp&&!(timeNow-(b._hitT===undefined?-99:b._hitT)<20))b.hp=Math.min(b.maxhp,b.hp+dt*b.maxhp/120); /* 불 없이 부서진 곳: 20초 뒤부터 조금씩 고쳐진다 */
+ });}
+/* 벽에 난 금: 맞은 자리에서 여러 갈래로 가늘게 갈라진다. 건물 밖으로는 나가지 않는다 */
+const WALL_M={};
+function wallBox(b){ /* 그림에서 진짜 벽이 있는 자리. 그림 가장자리의 빈 곳에는 아무것도 그리지 않는다 */
+ const D={x0:b.x,x1:b.x+b.w,y0:b.y,y1:b.y+b.h},im=b.art&&bldArt(b);if(!im)return D;let M=WALL_M[b.art];
+ if(!M){const w=160,h=Math.max(8,Math.round(im.naturalHeight/im.naturalWidth*w)),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0,w,h);M=WALL_M[b.art]={c,a:0,z:1,t:0};
+  try{const d=M.d=g.getImageData(0,0,w,h).data,gy=Math.min(h-1,Math.round((b.ab||709)/im.naturalWidth*w)),on=(x,y)=>d[(y*w+x)*4+3]>200,wide=y=>{let n=0;for(let x=0;x<w;x++)n+=on(x,y);return n;};
+   let mx=0;for(let y=0;y<gy;y++)mx=Math.max(mx,wide(y));let t=0;while(t<gy&&wide(t)<mx*.6)t++;const L=[],R=[];for(let y=Math.round(t+(gy-t)*.2);y<t+(gy-t)*.75;y++){let a=0,z=w-1;while(a<w&&!on(a,y))a++;while(z>a&&!on(z,y))z--;L.push(a);R.push(z);}
+   if(L.length){L.sort((p,q)=>q-p);R.sort((p,q)=>p-q);M.a=L[L.length>>2]/w;M.z=(R[R.length>>2]+1)/w;}M.t=t/h;}catch(e){}
+  g.globalCompositeOperation="source-in";g.fillStyle="#12100e";g.fillRect(0,0,w,h);}
+ const k=b.w/im.naturalWidth,ih=im.naturalHeight*k,iy=b.y+b.h-(b.ab||709)*k;return{x0:b.x+b.w*M.a,x1:b.x+b.w*M.z,y0:iy+ih*M.t,y1:b.y+b.h,sil:M.c,iy,ih,on:(x,y)=>!M.d||M.d[(clamp(Math.floor((y-iy)/ih*M.c.height),0,M.c.height-1)*160+clamp(Math.floor((x-b.x)/b.w*160),0,159))*4+3]>200};}
+function crackPaths(b){
+ if(b._crk&&(b._crkA||!b.art))return b._crk;const K=wallBox(b);b._crkA=K.sil?1:0;const KW=K.x1-K.x0,KH=K.y1-K.y0,L=[],sd=b.x*.013+b.y*.021,X0=K.x0+KW*.04,X1=K.x1-KW*.04,Y0=K.y0+KH*.1,Y1=K.y1-KH*.1;let n=0;const R=()=>hash2(sd+n*.73,++n*1.31);
+ for(let i=0;i<8;i++){const cx=X0+(X1-X0)*(((i*.382+R()*.16+.12)%1)*.86+.07),cy=Y0+(Y1-Y0)*(.08+((i*.61+R()*.2)%1)*.7),P=[],a0=R()*6.28,arms=3+(R()*3|0);
+  for(let k=0;k<arms;k++){let a=a0+k*6.28/arms+(R()-.5)*.8,x=cx,y=cy;const S=[[x,y]],m=3+(R()*4|0);
+   for(let j=0;j<m;j++){a+=(R()-.5)*1.15;const l=5+R()*9;x=clamp(x+Math.cos(a)*l,X0,X1);y=clamp(y+Math.sin(a)*l,Y0,Y1);S.push([x,y]);
+    if(j&&R()<.4){const q=a+(R()<.5?-1:1)*(.6+R()*.5),z=4+R()*7;P.push([[x,y],[clamp(x+Math.cos(q)*z,X0,X1),clamp(y+Math.sin(q)*z,Y0,Y1)]]);}}
+   P.push(S);}
+  L.push(K.on?P.map(S=>{const i=S.findIndex(q=>!K.on(q[0],q[1]));return i<0?S:S.slice(0,i);}).filter(S=>S.length>1):P);} /* 지붕 모양이 비스듬한 건물: 빈 곳에 닿으면 끊는다 */
+ return b._crk=L;}
+function drawCracks(b,dmg){
+ const L=crackPaths(b),n=Math.min(8,1+Math.floor(dmg*9));ctx.save();ctx.lineJoin="round";ctx.lineCap="round";
+ for(const[o,w,c]of[[.9,1,"rgba(255,255,255,.28)"],[0,1.5,"rgba(20,20,24,.78)"]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();
+  for(let i=0;i<n;i++)for(const S of L[i])S.forEach((p,j)=>ctx[j?"lineTo":"moveTo"](p[0]+o,p[1]+o));ctx.stroke();}
+ ctx.restore();}
 function drawBuildingDamage(b){
  initBuildingState(b);
  const dmg=1-b.hp/b.maxhp;
  if(dmg>0.03&&!b.home){
   /* 그을음·균열 */
-  ctx.fillStyle="rgba(18,16,14,"+Math.min(0.55,dmg*0.7)+")";
-  ctx.fillRect(b.x,b.y-30,b.w,b.h+30);
-  ctx.strokeStyle="rgba(10,10,12,.75)";ctx.lineWidth=3;ctx.beginPath();
-  const seed=b.x*0.01+b.y*0.02;
-  for(let i=0;i<5;i++){const sx=b.x+hash2(seed,i)*(b.w-30)+15,sy=b.y+hash2(i,seed)*b.h*0.6;
-   ctx.moveTo(sx,sy);ctx.lineTo(sx+(hash2(i,seed+2)-0.5)*46,sy+54+hash2(seed+3,i)*70);}
-  ctx.stroke();
+  const K=wallBox(b);if(dmg>.3){const o=Math.min(.5,(dmg-.3)*.8);if(K.sil){ctx.save();ctx.globalAlpha*=o;ctx.drawImage(K.sil,b.x,K.iy,b.w,K.ih);ctx.restore();}else{ctx.fillStyle="rgba(18,16,14,"+o+")";ctx.fillRect(b.x,b.y,b.w,b.h);}}
+  drawCracks(b,dmg);
   if(dmg>0.55){ /* 무너진 지붕·잔해 */
-   px(ctx,b.x+8,b.y-38,b.w*0.4,20,"#3a3632");px(ctx,b.x+b.w*0.55,b.y-30,b.w*0.36,16,"#2e2a26");
-   for(let i=0;i<8;i++)px(ctx,b.x+14+i*(b.w-28)/7,b.y+b.h+4,16,9,"#57504a");}}
+   if(!K.sil){px(ctx,b.x+8,b.y-38,b.w*0.4,20,"#3a3632");px(ctx,b.x+b.w*0.55,b.y-30,b.w*0.36,16,"#2e2a26");}
+   for(let i=0;i<14;i++){const h=hash2(b.x,i*3.1),z=4+hash2(i*1.7,b.y)*6,x=snapB(K.x0+8+(K.x1-K.x0-20)*((i+h*.8)/14)),y=snapB(b.y+b.h+3+hash2(i,b.x)*9);px(ctx,x,y,z,z*.65,i%3?"#6f675d":"#544d46");px(ctx,x,y,z*.6,1.8,"#a0968a");}}}
  if(b.fire>0){fireMark(b);if(b.home)homeFlames(b);
-  else for(let i=0;i<9;i++){const fx=b.x+16+hash2(b.x,i)*(b.w-32);
+  else for(let i=0,K=wallBox(b);i<9;i++){const fx=K.x0+8+hash2(b.x,i)*(K.x1-K.x0-30);
    const fh=(26+b.fire*0.9)*(0.7+hash2(i,b.y+Math.floor(timeNow*6))*0.6);
    if(b._fk!=="lucifer"){flame(fx+6,b.y+20,20,26+b.fire*.8*(.8+Math.sin(timeNow*7+i*2)*.12),i);continue;}
    px(ctx,fx,b.y+20-fh,13,fh,pick(b._fk==="lucifer"?["#9d3df2","#6a1fd0","#3f1289"]:["#ff7b3c","#ffb347","#ff4d2e"]));
    px(ctx,fx+3,b.y+20-fh*0.62,7,fh*0.62,b._fk==="lucifer"?"#cf8bff":"#ffe08a");}
-  ctx.fillStyle="rgba(50,50,58,.5)";
-  for(let i=0;i<4;i++)px(ctx,b.x+b.w*0.2+i*b.w*0.18,b.y-70-i*22-Math.sin(timeNow*2+i)*6,42,20,"rgba(50,50,58,.45)");
+  for(let i=0;i<10;i++){const t=(timeNow*.16+i*.1)%1,q=hash2(i,b.x);ctx.globalAlpha=Math.sin(t*Math.PI)*.34;ctx.fillStyle=i%3?"#33323a":"#4a4953";ctx.beginPath();ctx.arc(b.x+b.w*(.25+q*.5)+Math.sin(t*5+i)*9+t*16,b.y-6-t*105,9+t*19,0,7);ctx.fill();}ctx.globalAlpha=1; /* 연기 */
   hpBar(b.x+b.w/2,b.y-52,b.fire/100,Math.min(180,b.w*0.6),"#ff7b3c");
   ctx.fillStyle="#ffb347";ctx.font="bold 14px Galmuri11,sans-serif";ctx.textAlign="center";
   ctx.fillText("🔥 "+(b.hp>0?FIRE_NM[fireLv(b)]:"모두 탔다")+" "+Math.round(b.fire)+"%",b.x+b.w/2,b.y-60);
  }else if(b.repairT>0){
   /* 복구 비계 */
   ctx.strokeStyle="rgba(180,190,200,.85)";ctx.lineWidth=3;
-  for(let x=b.x+12;x<b.x+b.w;x+=54){ctx.beginPath();ctx.moveTo(x,b.y+b.h);ctx.lineTo(x,b.y-24);ctx.stroke();}
-  for(let y=b.y+10;y<b.y+b.h;y+=58){ctx.beginPath();ctx.moveTo(b.x,y);ctx.lineTo(b.x+b.w,y);ctx.stroke();}
+  const K=wallBox(b),m=Math.max(2,Math.round((K.x1-K.x0)/54));for(let i=0;i<=m;i++){const x=K.x0+(K.x1-K.x0)*i/m;ctx.beginPath();ctx.moveTo(x,K.y1);ctx.lineTo(x,K.y0-8);ctx.stroke();}
+  for(let y=K.y0+10;y<K.y1-14;y+=58){ctx.beginPath();ctx.moveTo(K.x0,y);ctx.lineTo(K.x1,y);ctx.stroke();}
   px(ctx,b.x+b.w/2-86,b.y+b.h+8,172,24,"rgba(20,24,32,.88)");
   ctx.fillStyle="#ffd60a";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";
   ctx.fillText("🏗 복구 중 "+Math.ceil(b.repairT/60)+"분",b.x+b.w/2,b.y+b.h+24);
@@ -30515,7 +30535,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p231";
+const BUILD="20261231-p232";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
