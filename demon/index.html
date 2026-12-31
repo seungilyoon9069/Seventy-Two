@@ -626,13 +626,28 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 .vdIn{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;margin:4px 0;background:#f4ecd8;color:#1a1424;border:2px solid #1a1424;border-radius:4px;font:inherit;font-size:16px}
 #btnInfo{position:absolute;left:50%;transform:translateX(-50%);z-index:9;display:none;padding:8px 14px;font:inherit;font-size:13.5px;white-space:nowrap;cursor:pointer;background:linear-gradient(#3a3128,#1d1815);color:#f3dfae;border:1px solid #cfa55f;box-shadow:0 0 0 2px #0a0908,0 4px 8px rgba(0,0,0,.5)}
 #wrap.driving #btnInfo{display:none!important}
-.phI{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='7' y='1.5' width='14' height='25' rx='3' fill='%2320242c' stroke='%23f3dfae' stroke-width='2'/%3E%3Crect x='9.5' y='5' width='9' height='15' fill='%232f6fb0'/%3E%3Ccircle cx='14' cy='23' r='1.4' fill='%23f3dfae'/%3E%3C/svg%3E") 50%/contain no-repeat!important}
-.phNew{position:relative}#btnMenu.phNew{position:absolute}.phNew::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#ff3b4a;border:2px solid #17121f}
+.phI{background:url(assets/phone-v1.webp) 50%/contain no-repeat!important}
+.phNew{position:relative}.phNew::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#ff3b4a;border:2px solid #17121f}
 .phDot{flex:0 0 auto;min-width:20px;height:20px;border-radius:10px;background:#ff3b4a;color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center}
 #phBox{max-width:560px;margin:0 auto}.phTop{display:flex;align-items:center;gap:10px;margin:0 34px 8px 0}.phTop b{display:block;color:#ffd98a;font-weight:normal;font-size:17px}.phTop small{opacity:.65}
 #phLog{height:min(42dvh,360px);overflow-y:auto;padding:10px;background:rgba(0,0,0,.4);border:1.5px solid #4c3f2c;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
 .phM{align-self:flex-start;max-width:82%;display:flex;align-items:flex-end;gap:6px}.phM.me{align-self:flex-end;flex-direction:row-reverse}.phM span{padding:8px 11px;border-radius:12px 12px 12px 3px;background:#352c3f;color:#fff;line-height:1.5;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}.phM.me span{background:#d2ab68;color:#1a120a;border-radius:12px 12px 3px 12px}.phM small{flex:0 0 auto;font-size:10.5px;opacity:.55}.phW{letter-spacing:2px}
 #phChip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#phChip button{width:auto;margin:0;padding:7px 11px;font-size:12.5px}
+#btnPh{position:absolute;z-index:7;display:none;width:36px;height:64px;padding:0;border:0;cursor:pointer;background:url(assets/phone-v1.webp) 50%/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#btnPh::before{content:"";position:absolute;inset:-4px -5px -6px}#btnPh.phNew{position:absolute}#btnPh.phNew::after{right:-4px;top:-4px;width:13px;height:13px}
+#btnPh svg{position:absolute;left:8px;top:21px;width:20px;height:20px;pointer-events:none}
+#uiPanel.phKb #uiCard{max-height:100%}#uiPanel.phKb #phLog{height:auto;max-height:26dvh}
+#uiCard.phone{isolation:isolate;overflow:hidden!important;display:flex;flex-direction:column;box-sizing:border-box;width:min(400px,96vw)!important;height:min(100%,730px);max-height:100%;padding:29px 30px 34px!important;background:none!important;border:0!important;box-shadow:none!important}
+#uiCard.phone::before{content:"";display:block!important;position:absolute;inset:0;z-index:-1;margin:0;border:60px solid transparent;border-image:url(assets/phone-v1.webp) 72 fill/60px stretch;background:none;pointer-events:none;opacity:1}#uiCard.phone::after{display:none!important}
+.phBar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:1px 10px 7px;color:#fff;font-size:12.5px}.phBar i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#3b5f8a 0 2px,#0b0f16 3px)}.phBar span{min-width:46px}.phBar span:last-child{text-align:right}
+.phone .phTop{flex:0 0 auto;margin:0;padding:3px 4px 9px}.phone .phTop>div:not([style]){flex:1;min-width:0}.phone .phTop b{color:#fff;font-size:18px}.phone .phTop small{color:#e6f3ff;opacity:.9}
+.phone .panelX{position:static!important;float:none;margin:0!important;width:40px!important;height:40px!important;flex:0 0 40px;border:0!important;border-radius:50%!important;background:rgba(4,20,50,.4)!important;color:#fff!important;font-size:17px}
+#phBk{flex:0 0 38px;width:38px;height:40px;border:0;background:none;color:#fff;font-size:34px;line-height:1;font-family:inherit;cursor:pointer;padding:0 0 5px}
+.phone #phBox{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;margin:0}.phone #phLog{flex:1;min-height:60px;height:auto!important;max-height:none!important;background:rgba(4,20,50,.3);border:0;border-radius:14px}
+.phone .phM span{background:#fff;color:#14202e}.phone .phM.me span{background:#ffe08a;color:#241a05}.phone .phM small{color:#fff;opacity:.85}
+.phone #phChip{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;margin:8px 0;scrollbar-width:none}.phone #phChip button{flex:0 0 auto;min-height:0;border:0!important;border-radius:16px!important;background:rgba(255,255,255,.92)!important;color:#0c3f86!important;padding:9px 13px}.phone #phChip .gold{background:#ffd34d!important;color:#241a05!important}.phone #phChip small{color:#fff}
+.phone #phForm{flex:0 0 auto;margin:0}.phone #phIn{border:0;border-radius:22px;background:#fff;color:#14202e;padding:8px 15px}.phone #phForm button{border:0!important;border-radius:22px!important;background:#ffd34d!important;color:#241a05!important;padding:8px 14px}
+#phList{flex:1;min-height:0;overflow-y:auto}#phList .sk{color:#fff;background:rgba(4,20,50,.3);border-radius:14px;padding:14px;line-height:1.65}.phone #phList .dBtn,.phone #phRich{border:0!important;border-radius:14px!important;background:rgba(255,255,255,.94)!important;color:#14202e!important;margin:0 0 8px;padding:9px 11px}.phone #phRich{flex:0 0 auto;margin:8px 0 0;text-align:center}
 #phForm{display:flex;gap:7px;margin-bottom:8px}#phForm button{width:auto;margin:0;flex:0 0 auto;padding:8px 16px}#phIn{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:8px 12px;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #d2ab68;font:inherit;font-size:16px}
 #stkQ{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;margin:4px 0;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #d2ab68;border-radius:8px;font:inherit;font-size:16px}
 .stkChips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
@@ -1056,7 +1071,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #toast,#wrap.doorbell-on #toast{background:linear-gradient(rgba(26,22,19,.94),rgba(12,10,9,.94));border:0;border-top:1px solid rgba(210,171,104,.4);border-bottom:1px solid var(--g2);color:var(--cr)}
 #sentence{padding:3px 8px!important}@media(max-width:760px){#sentence{top:calc(var(--ob,170px) + 6px)!important}#wrap:has(#sentence[style*="block"]) #toast{margin-top:70px!important}}
 #saveTag{background:#14110f;color:var(--g1);border:1px solid var(--g3);box-shadow:none}
-@media(max-width:760px){#saveTag{top:calc(var(--ib,130px) + 42px);right:calc(7px + env(safe-area-inset-right,0px));left:auto}
+@media(max-width:760px){#saveTag{top:calc(var(--ib,130px) + 42px);right:calc(60px + env(safe-area-inset-right,0px));left:auto}
  #weatherTxt{display:none}#objective,#objective.open,#objective.alert{max-width:calc(100vw - 142px)}}
 #prompt{background:linear-gradient(#f3dfae,#cfa55f);color:#1a120a;border:1px solid #fff3cf;box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--g3),0 4px 8px rgba(0,0,0,.5)}
 #newBuild{background:linear-gradient(#f3dfae,#cfa55f);border:1px solid #fff3cf;box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--g3)}
@@ -1142,7 +1157,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #wrap.playing #btnMenu{display:block}#wrap.playing #topBtns.shut:not(.open){display:none!important}
 @media(min-width:761px) and (min-height:521px){#btnHome{width:73px!important;right:86px!important}#btnMenu{width:73px!important;right:7px!important}
  #btnMenu::after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top:0;border-bottom:5px solid var(--g1)}#btnMenu[aria-expanded=false]::after{border-top:5px solid var(--g1);border-bottom:0}}
-#wrap.racing :is(#btnOut,#btnMate,#btnGm,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
+#wrap.racing :is(#btnPh,#btnOut,#btnMate,#btnGm,#hud,#objective,#objectiveMini,#minimap,#btnHome,#btnMenu,#topBtns,#demonTag,#skillBar,#prompt,#btns,#driveUI,#bossBar,#sentence,#saveTag,#rideUI,#doorBell,#newBuild,#ytBox,#btnDown,#toast){display:none!important}
 .rcBox{position:absolute;z-index:6;border:8px solid transparent;border-image:var(--lux) 8;background:var(--lac) padding-box;color:var(--cr);pointer-events:none;top:calc(6px + env(safe-area-inset-top,0px))}
 #rcL{left:calc(7px + env(safe-area-inset-left,0px));padding:2px 8px 4px;line-height:1.25;font-size:14px;min-width:92px}
 #rcPos{color:var(--g1)}#rcPos b{font-size:34px;font-weight:normal;line-height:36px}#rcLap b{font-size:20px;font-weight:normal;color:var(--g1)}#rcTime,#rcSpd{color:var(--sub);font-size:13px}
@@ -1250,7 +1265,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 <canvas id="minimap" width="192" height="150" role="button" aria-label="지도 크게 보기" title="눌러서 지도 크게 보기"></canvas>
 <div id="mapOverlay"><div id="mapCard"><div id="mapTitle">🗺 서울 지도 <span id="mapSub"></span></div><div id="mapFind"><input id="mapQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="20" placeholder="🔍 찾기: 매물, 정류장, 햄버거…" aria-label="지도에서 장소 찾기"><div id="mapChips"></div><div id="mapHits"></div></div><div id="mapBox"><canvas id="bigmap" width="1080" height="864" role="button" aria-label="지도에서 목적지 찍기"></canvas><div id="mapZoom"><button type="button" data-z="in" aria-label="크게">＋</button><button type="button" data-z="out" aria-label="작게">－</button><button type="button" data-z="me" aria-label="내 위치">◎</button></div></div><div id="mapLegend">🟡 나 · 보라 점 마법진 · 🟦 경찰 · 🟪 악마 계약자 · 👑 서울시장 · 🚇 지하철역 · 🚌 버스정류장 · 🏠 내 집<br>지도를 누르면 닫힌다</div><div id="mapBtns"><button id="mapConfirm" type="button">여기로 가기</button><button id="mapCancel" type="button">취소</button></div><button id="mapClose" type="button">닫기</button></div></div>
 <button id="newBuild" type="button">🔄 새 버전이 나왔다 — 눌러서 바로 바꾸기</button>
-<button id="btnHome" aria-label="내 집으로 이동"><i class="ui" style="--i:18"></i>집</button>
+<button id="btnPh" type="button" aria-label="휴대폰 열기"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4v-4H4z" fill="#fff"/><path d="M8 10h.1M12 10h.1M16 10h.1" stroke="#0a5fc8" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="btnHome" aria-label="내 집으로 이동"><i class="ui" style="--i:18"></i>집</button>
 <div id="btnGm"></div>
 <button id="btnOut" type="button" aria-label="건물 밖으로 나가기">나가기</button>
 <button id="btnMate" type="button" aria-label="악마 숨기기"><i class="ui" style="--i:7"></i></button>
@@ -19921,7 +19936,7 @@ function updateCityEnemy(e,d,t,dt){
        part.done=true;checkQuests();}});}
  /* 상호작용 프롬프트: 모바일에서는 큰 노란 터치 버튼 + 오른쪽 아래 버튼 강조 */
  const inter=nearestInteract();window._inter=inter;
- const pr=$("prompt"),actBtn=$("btnAct");setTimeout(siBtn,0);
+ const pr=$("prompt"),actBtn=$("btnAct");setTimeout(siBtn,0);if(!(update._ph>timeNow)||update._ph>timeNow+1){update._ph=timeNow+.25;phBtn();}
  if(arresting){
    pr.textContent="🚔 체포 중… 움직여서 빠져나가라! "+Math.round(player.arrest*100)+"%";
    pr.style.display="block";pr.style.pointerEvents="none";
@@ -22113,7 +22128,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  $("uiCard").innerHTML=html;$("uiPanel").style.display="flex";}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
- {date:"2026-12-31",title:"휴대폰 · 가게 정보 · AI봇",items:["메뉴에 <b>휴대폰</b>이 생겼다. AI봇을 만나 말을 걸고 번호를 물어보면 문자를 주고받을 수 있다. 번호를 줄지는 그 사람 마음이다","하고 싶은 말을 직접 쓰면 그때 형편에 맞게 답한다. 건물을 사고팔거나, 화해하거나, 돈을 보낼 수도 있다","가게 앞에 서면 <b>가게 정보</b> 단추가 나온다. 주인, 지금 시세, 무엇을 하는 곳인지 볼 수 있다","AI봇도 건물과 집, 주식, 차를 사고판다. AI봇의 건물은 그 사람에게 사야 한다","<b>서울 부자 순위</b>에서 누가 무엇을 가졌는지 볼 수 있다","악마 계약자가 무조건 먼저 덤비지 않는다. 덤빌지 말지는 스스로 정한다"]},
+ {date:"2026-12-31",title:"휴대폰 · 가게 정보 · AI봇",items:["화면에 <b>휴대폰</b> 단추가 생겼다. AI봇을 만나 말을 걸고 번호를 물어보면 문자를 주고받을 수 있다. 번호를 줄지는 그 사람 마음이다","하고 싶은 말을 직접 쓰면 그때 형편에 맞게 답한다. 건물을 사고팔거나, 화해하거나, 돈을 보낼 수도 있다","가게 앞에 서면 <b>가게 정보</b> 단추가 나온다. 주인, 지금 시세, 무엇을 하는 곳인지 볼 수 있다","AI봇도 건물과 집, 주식, 차를 사고판다. AI봇의 건물은 그 사람에게 사야 한다","<b>서울 부자 순위</b>에서 누가 무엇을 가졌는지 볼 수 있다","악마 계약자가 무조건 먼저 덤비지 않는다. 덤빌지 말지는 스스로 정한다"]},
  {date:"2026-12-30",title:"유물",items:["유물이 새로 생겼다. 유물마다 다른 능력이 있다","가방의 유물함에서 다섯 개까지 장착할 수 있다. 장착한 유물만 능력이 나온다"]},
  {date:"2026-12-31",title:"새 캐릭터 김강철",items:["10번 <b>김강철</b>을 고를 수 있다. 검은 봉 두 개로 싸운다","첫째 단추는 쌍봉, 둘째 단추는 돌려치기다. 이어서 세 번 누르면 큰 한 방이 나간다","하던 게임에서도 옷장이나 옷가게의 「캐릭터 바꾸기」에서 고를 수 있다"]},
  {date:"2026-12-30",title:"더 똑똑해진 경쟁자",items:["서울시장, 한강파 보스, 흑조파 보스와 악마 계약자들이 상황을 보고 스스로 판단한다","팀원을 모으고 힘을 기르고, 이길 만한 구역을 노리고, 한쪽이 너무 커지면 서로 손을 잡는다","싸울 때는 내 공격을 피하고, 밀리면 물러나 숨을 고른다","사람을 시켜 내 집에 불을 지르거나 집과 은행을 털고, 집에 쳐들어오기도 한다. 용병에게 집을 맡기면 막아 준다","시킨 일을 하던 사람을 잡으면 누가 시켰는지 알 수 있다. 그 사람을 쓰러뜨리면 빼앗긴 돈을 되찾는다"]},
@@ -22581,7 +22596,7 @@ function openChangelog(){
    e.items.map(t=>'<li>'+t+'</li>').join("")+'</ul></div>').join("")+
   '<button class="dBtn" id="uiClose2">닫기</button>');
  $("uiClose").onclick=closePanel;$("uiClose2").onclick=closePanel;}
-function closePanel(){$("uiPanel").style.display="none";$("uiPanel").classList.remove("trialField");window._clothAnim=(window._clothAnim||0)+1;
+function closePanel(){$("uiPanel").style.display="none";$("uiPanel").classList.remove("trialField");$("uiCard").classList.remove("phone");$("uiPanel").classList.remove("phKb");$("uiPanel").style.bottom="";window._clothAnim=(window._clothAnim||0)+1;
  /* 패널을 닫으면 안의 캔버스(아이템 착용 썸네일 수십~200장)·그림을 비운다.
     숨겨만 두면 시계 탭 기준 약 9MB가 게임 내내 메모리에 남아 튕김에 보탠다.
     패널은 열 때마다 새로 그리므로 비워도 잃는 내용이 없다 */
@@ -25758,21 +25773,29 @@ function bvTalk(i,e){
 function bvAskNo(i){ /* 줄지 말지는 그 사람 마음 */
  const S=rvS(),p=S.ph[i];if(p.q&&Date.now()-p.q<6e5&&Date.now()>p.q)return phSay(i,"numW");
  if(S.g[i]>=2.5){p.q=Date.now();return phSay(i,"numM");}
- if(Math.random()<[.4,.35,.3,.35,.4,.55][i]+S.f[i]*.12-S.g[i]*.15+(player.level>=20?.12:0)){p.o=1;p.q=0;if(i!==2)nameKnownIds.add(i<2?AUC_WHO[i][0]:"r"+(i-3));rvLike(i,.3);sCoin();toast("📱 <b>"+whoN(i)+"</b>의 번호를 받았다<br>메뉴의 <b>휴대폰</b>에서 문자를 보낼 수 있다",4800);saveGame(true);return phSay(i,"numY")+"<br><b>"+phNo(i)+"</b>";}
+ if(Math.random()<[.4,.35,.3,.35,.4,.55][i]+S.f[i]*.12-S.g[i]*.15+(player.level>=20?.12:0)){p.o=1;p.q=0;if(i!==2)nameKnownIds.add(i<2?AUC_WHO[i][0]:"r"+(i-3));rvLike(i,.3);sCoin();toast("📱 <b>"+whoN(i)+"</b>의 번호를 받았다<br>화면의 <b>휴대폰</b>에서 문자를 보낼 수 있다",4800);saveGame(true);return phSay(i,"numY")+"<br><b>"+phNo(i)+"</b>";}
  p.q=Date.now();rvLike(i,.15);return phSay(i,"numN");}
 /* ===== 휴대폰 화면 ===== */
 const phUn=()=>story.rv?rvS().ph.reduce((a,p)=>a+(p.o?p.u:0),0):0,phTime=t=>{const d=new Date(t+(9+timeOffsetH)*36e5);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
 const phFace=(i,z)=>'<div style="flex:0 0 '+z+'px;height:'+z+'px;border-radius:50%;background-color:#2a2230;background-image:url('+npcArt(AUC_WHO[i][0])+');background-size:1300% auto;background-position:66.666% 0;background-repeat:no-repeat"></div>';
-function phBadge(){const b=$("btnPhone"),n=phUn();if(b&&b._n!==n){b._n=n;b.querySelector("span").textContent=n?"휴대폰 "+n:"휴대폰";b.classList.toggle("phNew",n>0);const m=$("btnMenu");if(m)m.classList.toggle("phNew",n>0);}}
+function phBadge(){const b=$("btnPhone"),n=phUn();if(b&&b._n!==n){b._n=n;b.querySelector("span").textContent=n?"휴대폰 "+n:"휴대폰";b.classList.toggle("phNew",n>0);const m=$("btnPh");if(m)m.classList.toggle("phNew",n>0);}}
 function openPhone(){
  if(player.jailed||player.prison){toast("📱 갇혀 있는 동안에는 휴대폰을 쓸 수 없다",2400);return;}
  const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o).sort((a,b)=>{const q=i=>{const m=S.ph[i].m;return m.length?m[m.length-1][2]:0;};return q(b)-q(a);});phLive=null;
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>📱 휴대폰</h2>'+(L.length?'<div class="sk">번호를 아는 사람</div>'+L.map(i=>{const p=S.ph[i],m=p.m[p.m.length-1];return'<button class="dBtn" data-ph="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left">'+phFace(i,46)+'<span style="flex:1;min-width:0"><b>'+whoN(i)+'</b> <small style="opacity:.6">'+phNo(i)+'</small><br><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">'+(m?(m[0]?"":"나: ")+escHtml(m[1]):"아직 나눈 문자가 없다")+'</small></span>'+(p.u?'<i class="phDot">'+p.u+'</i>':"")+'</button>';}).join(""):'<div class="sk" style="line-height:1.6">아직 아는 번호가 없다.<br>한강파 보스, 흑조파 보스, 서울시장, 악마 계약자를 만나 <b>말 걸기</b>를 누르고 번호를 물어보자. 줄지 말지는 그 사람 마음이다.</div>')+'<button class="dBtn" id="phRich">🏙 서울 부자 순위</button>');
+ openPanel(phBar()+'<div class="phTop"><div><b>문자</b><small>번호를 아는 사람</small></div><button class="panelX" id="uiClose" aria-label="닫기">✕</button></div><div id="phList">'+(L.length?L.map(i=>{const p=S.ph[i],m=p.m[p.m.length-1];return'<button class="dBtn" data-ph="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left">'+phFace(i,46)+'<span style="flex:1;min-width:0"><b>'+whoN(i)+'</b> <small style="opacity:.6">'+phNo(i)+'</small><br><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">'+(m?(m[0]?"":"나: ")+escHtml(m[1]):"아직 나눈 문자가 없다")+'</small></span>'+(p.u?'<i class="phDot">'+p.u+'</i>':"")+'</button>';}).join(""):'<div class="sk" style="line-height:1.6">아직 아는 번호가 없다.<br>한강파 보스, 흑조파 보스, 서울시장, 악마 계약자를 만나 <b>말 걸기</b>를 누르고 번호를 물어보자. 줄지 말지는 그 사람 마음이다.</div>')+'</div><button class="dBtn" id="phRich">🏙 서울 부자 순위</button>');phSkin();
  $("uiClose").onclick=closePanel;$("phRich").onclick=()=>openRich();$("uiCard").querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>openChat(+b.dataset.ph));}
-let phTmp=[],phBusy=0;
+let phTmp=[],phBusy=0,_phS="";
+/* 휴대폰 그림(phone-v1)을 테두리로 쓰는 화면 */
+const phBar=()=>'<div class="phBar"><span>'+phTime(Date.now())+'</span><i></i><span><svg width="38" height="12" viewBox="0 0 38 12"><path d="M1 11V8M5 11V6M9 11V3.5M13 11V1" stroke="#fff" stroke-width="2.4"/><rect x="19" y="1.5" width="16" height="9" rx="2" fill="none" stroke="#fff"/><rect x="21" y="3.5" width="10" height="5" fill="#fff"/><path d="M37 4.5v3" stroke="#fff" stroke-width="1.6"/></svg></span></div>';
+const phSkin=()=>$("uiCard").classList.add("phone");
+function phFit(){const v=window.visualViewport,P=$("uiPanel"),on=v&&$("phIn")&&P.style.display==="flex",k=on?Math.round(innerHeight-v.height-v.offsetTop):0;P.style.bottom=k>120?k+"px":"";P.classList.toggle("phKb",k>120);const L=$("phLog");if(on&&L)L.scrollTop=L.scrollHeight;} /* 글자판이 올라오면 그 위로 올린다 */
+if(window.visualViewport)visualViewport.addEventListener("resize",phFit);
+function phBtn(){ /* 게임 화면에 늘 보이는 휴대폰 단추: 메뉴 아래, 메뉴가 펼쳐져 있으면 집 단추 왼쪽 */
+ const b=$("btnPh"),m=$("btnMenu"),h=$("btnHome"),T=$("topBtns");if(!b||!m)return;const hide=mode!=="play"||player.dead||player.jailed||player.prison||race||$("uiPanel").style.display==="flex",tr=T.getBoundingClientRect(),open=tr.height>0&&getComputedStyle(T).display!=="none",r=m.getBoundingClientRect(),q=h.getBoundingClientRect(),w=$("wrap").getBoundingClientRect(),g=$("btnGm")?$("btnGm").getBoundingClientRect():{height:0};
+ const s=hide||!r.height||open&&isTouch()?"":[Math.round(open?q.top-w.top:Math.max(r.bottom,g.height&&g.left<r.right&&g.right>r.right-46?g.bottom:0)-w.top+7),Math.round(w.right-(open?Math.min(q.left,tr.left)-9:r.right))].join();if(s===_phS)return;_phS=s;b.style.display=s?"block":"none";if(s){const a=s.split(",");b.style.top=a[0]+"px";b.style.right=a[1]+"px";}}
 function openChat(i,live){
  const S=rvS(),p=S.ph[i];phLive=live?i:null;if(live)phTmp=[];const M=()=>live?phTmp:p.m;p.u=live?p.u:0;phBadge();
- openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><div id="phBox"><div class="phTop">'+phFace(i,42)+'<div><b>'+whoN(i)+'</b><small>'+(live?"마주 보고 이야기하는 중":phNo(i))+'</small></div></div><div id="phLog" aria-live="polite"></div><div id="phChip"></div><form id="phForm"><input id="phIn" type="text" maxlength="120" enterkeyhint="send" autocomplete="off" placeholder="하고 싶은 말을 쓰기" aria-label="하고 싶은 말"><button class="dBtn gold" type="submit">'+(live?"말하기":"보내기")+'</button></form>'+(live?"":'<button class="dBtn" id="phBk">⬅ 휴대폰</button>')+'</div>');
+ openPanel((live?'<button class="panelX" id="uiClose" aria-label="닫기">✕</button>':phBar())+'<div id="phBox"><div class="phTop">'+(live?"":'<button id="phBk" type="button" aria-label="뒤로">‹</button>')+phFace(i,42)+'<div><b>'+whoN(i)+'</b><small>'+(live?"마주 보고 이야기하는 중":phNo(i))+'</small></div>'+(live?"":'<button class="panelX" id="uiClose" aria-label="닫기">✕</button>')+'</div><div id="phLog" aria-live="polite"></div><div id="phChip"></div><form id="phForm"><input id="phIn" type="text" maxlength="120" enterkeyhint="send" autocomplete="off" placeholder="하고 싶은 말을 쓰기" aria-label="하고 싶은 말"><button class="dBtn gold" type="submit">'+(live?"말하기":"보내기")+'</button></form></div>');if(!live)phSkin();
  const draw=w=>{const L=$("phLog");if(!L||L._i!==i)return;L.innerHTML=M().map(m=>'<div class="phM'+(m[0]?"":" me")+'"><span>'+escHtml(m[1])+'</span>'+(m[2]&&!live?'<small>'+phTime(m[2])+'</small>':"")+'</div>').join("")+(w?'<div class="phM"><span class="phW">· · ·</span></div>':"");L.scrollTop=L.scrollHeight;
   const P=phP[i]&&Date.now()<phP[i].x?phP[i]:null,C=P&&!w?P.k==="go"?["🧭 찾아가기","다음에"]:P.k==="gift"?[wonKo(P.v)+" 보내기","안 보낸다"]:P.k==="sell"?[wonKo(P.v)+"에 팔기","안 판다"]:P.k==="peace"?[wonKo(P.v)+" 주기","안 준다"]:[wonKo(P.v)+"에 사기","깎아 줘","안 산다"]:["뭐 해?","주식 추천해 줘","건물 있어?","우리 친하게 지내자"];
   $("phChip").innerHTML=C.map((c,k)=>'<button type="button" class="dBtn'+(P&&!k?" gold":"")+'">'+c+'</button>').join("");$("phChip").querySelectorAll("button").forEach((b,k)=>b.onclick=()=>send(P?k===C.length-1?"아니, 됐어":k?"깎아 줘":"그래, 좋아":C[k]));};
@@ -30395,7 +30418,7 @@ new MutationObserver(menuAria).observe($("topBtns"),{attributes:true,attributeFi
 $("btnSave").onclick=()=>{
  if(saveGame(true))toast("💾 <b>저장했다.</b> 나가도 이어서 할 수 있다");
  $("topBtns").classList.remove("open");};
-$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnPhone").onclick=()=>{openPhone();$("topBtns").classList.remove("open");};$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
+$("btnRace").onclick=()=>{openRace();$("topBtns").classList.remove("open");};$("btnPh").onclick=e=>{e.stopPropagation();if(mode==="play")openPhone();};["pointerdown","mousedown","touchstart"].forEach(t=>$("btnPh").addEventListener(t,e=>e.stopPropagation(),{passive:true}));$("btnPhone").onclick=()=>{openPhone();$("topBtns").classList.remove("open");};$("btnTurf").onclick=()=>{openTurf();$("topBtns").classList.remove("open");};$("btnMerc").onclick=()=>{openMerc();$("topBtns").classList.remove("open");};$("btnBiz").onclick=()=>{openBiz();$("topBtns").classList.remove("open");};$("btnLotto").onclick=()=>{openLotto();$("topBtns").classList.remove("open");};$("rcQuit").onclick=raceQuit;
 /* 악셀: 스틱과 함께 눌러야 해서 손가락 번호로 따로 기억한다. 손가락이 조금 미끄러져도 풀리지 않는다 */
 {const g=$("rcGas"),off=e=>{if(e&&e.pointerId!==raceGas)return;raceGas=null;g.classList.remove("on");};
 g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();raceGas=e.pointerId;g.classList.add("on");try{g.setPointerCapture(e.pointerId);}catch(_){}});
@@ -30471,7 +30494,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-250";
+const BUILD="20261231-251";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
