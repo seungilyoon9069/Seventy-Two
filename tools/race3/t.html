@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#000}</style><script type=module>
+import{start}from"./race3d.js";const q=new URLSearchParams(location.search),P=await(await fetch("pts.json")).json(),m=+(q.get("m")||0);
+const N=[["한강철","p","#c8202b"],["장천","x","#1a1c24"],["한태석","g","#e9e9ee"],["강유나","p","#ff5fa2"],["박건우","p","#1f6fe0"],["최하린","x","#8a4be0"],["신입 레이서","p","#ff8610"],["밤도깨비","s","#2fb36a"],["번개","p","#ffd914"]];
+window.G=start({root:document.body,pts:P[m],map:m,me:{name:"나",kind:q.get("k")||"p",color:q.get("c")||"#d00d10",top:300,acc:1.05,grip:1,plate:"캐슬 7272"},rivals:N.map(([name,kind,color],i)=>({name,kind,color,gt:i===4||i===6,top:300,acc:1,grip:1})),touch:q.has("t"),low:q.has("low"),auto:q.has("auto"),hard:1,onEnd:r=>{window.END=r}});
+if(!q.has("man")){let l=performance.now();const f=n=>{const d=Math.min(.05,(n-l)/1000);l=n;G.step(d);G.render(d);G.quality(d);requestAnimationFrame(f)};requestAnimationFrame(f)}window.OK=1;</script>
