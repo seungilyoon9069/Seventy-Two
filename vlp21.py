@@ -785,4 +785,16 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
     R('P.classList.toggle("phKb",k>120);','P.classList.toggle("phKb",k>120);P.classList.toggle("phTiny",!!on&&innerHeight-(k>120?k:0)<300);')
     R('if(window.visualViewport)visualViewport.addEventListener("resize",phFit);','if(window.visualViewport)visualViewport.addEventListener("resize",phFit);addEventListener("resize",phFit);')
     R('$("uiPanel").classList.remove("phKb");','$("uiPanel").classList.remove("phKb","phTiny");')
+    # 끊김 없애기: 화면 주사율에 맞춰 걸음을 고르게 하고, 움직임이 없는 장면은 다시 그리지 않는다
+    R(' let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;',""" const raw=(now-last)/1000;let dt=Math.max(0,Math.min(0.05,raw));last=now;
+ {const L=loop.iv||(loop.iv=[]);if(raw>.004&&raw<.045){L.push(raw);if(L.length>31)L.shift();if(L.length>12&&!(loop.ivN=((loop.ivN||0)+1)%15)){const m=[...L].sort((a,b)=>a-b)[L.length>>1];loop.hz=[1/120,1/60,1/30].find(q=>Math.abs(m-q)<q*.05)||0;}}
+  if(loop.hz&&dt<.05){const k=Math.round(dt/loop.hz);if(k)dt=Math.min(.05,k*loop.hz);}} /* 시계의 작은 떨림을 없앤다: 0걸음과 2걸음이 섞이면 뚝뚝 끊겨 보인다 */
+ let moved=true;""")
+    R('   while(acc>=STEP&&steps<4){','   while(acc>=STEP-1e-6&&steps<4){')
+    R('   if(acc>=STEP)acc=0;','   if(acc<0)acc=0;moved=steps>0;if(acc>=STEP)acc=0;')
+    R(' }else{timeNow+=dt;acc=0;}\n if(mode==="play"){',' }else{timeNow+=dt;acc=0;moved=now-(loop.rT||0)>30;} /* 창을 열어 멈춘 동안에는 뒤 배경을 천천히 그린다 */\n if(mode==="play"&&(moved||loop.rK!==_lastResizeKey)){loop.rT=now;loop.rK=_lastResizeKey;')
+    R('loop.slow=window._fps<27?(loop.slow||0)+1:0;if(loop.slow>12){','loop.slow=window._fps<35?(loop.slow||0)+1:0;if(loop.slow>9){')
+    R('function discFit(b,col,full,ring){','function discFit(b,col,full,ring){if(isTouch()&&!b.classList.contains("skillSlot"))return; /* 휴대폰 단추는 반투명한 동그라미라 그림이 필요 없다 */\n ')
+    R('(gndMoves()?30:75)','(gndMoves()?30:200)')
+    R(' const inter=nearestInteract();window._inter=inter;',' const _ik=(inInterior?1:0)+(inStation?2:0)+(player.inCar?4:0)+(ride?8:0)+(player.pose?16:0)+(player.jailed?32:0),inter=window._ik===_ik&&(window._iN=(window._iN||0)+1)%3?window._inter:(window._ik=_ik,window._iN=0,nearestInteract());window._inter=inter;')
     return s

@@ -1,0 +1,5 @@
+/* 매 장면 몇 걸음씩 계산되는지: 0,2가 섞이면 뚝뚝 끊겨 보인다. rAF를 60/90/120Hz로 흉내 낸다 */
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,serviceWorkers:'block'})).newPage();
+await p.addInitScript(()=>{window.__q=[];window.requestAnimationFrame=f=>{__q.push(f);return __q.length}});
+await p.goto('http://localhost:8123/demon/');await p.waitForFunction(()=>typeof startNewGame==='function');await p.evaluate(()=>{startNewGame();mode='play';closePanel()});await p.waitForTimeout(1000);
+for(const hz of[60,90,120,144,30])console.log(hz+'Hz',await p.evaluate(hz=>{closePanel();let u=0,r=0,t=window.__t||performance.now()+1000;const U=update,R=render;update=function(){u++;timeNow+=0};render=function(){r++};const H={};let R0=0;for(let i=0;i<hz*4;i++){t+=1000/hz+(Math.sin(i*7.3)*1.1-Math.sin((i-1)*7.3)*1.1);u=0;r=0;const q=__q;__q=[];q.forEach(f=>f(t));if(i<hz)continue;const k=r?u+'걸음':'쉼';H[k]=(H[k]||0)+1;R0+=r;}window.__t=t;update=U;render=R;return JSON.stringify(H)+' 그림 '+R0/3+'/초'},hz));await b.close()})()
