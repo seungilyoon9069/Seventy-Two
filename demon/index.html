@@ -22373,6 +22373,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-31",title:"루시퍼 Q 불꽃",items:["루시퍼 <b>Q</b> 지옥불이 새 모습으로 이글거린다. 끝날 때는 테두리부터 작아지며 사라진다"]},
  {date:"2026-12-31",title:"용병과 함께 타는 차",items:["따라다니는 용병이 <b>차와 택시에 함께 타고</b>, 내리면 같이 내린다","차에서 내릴 때도 <b>F</b>를 누른다. 탱크 포격은 클릭과 Space로 한다","카지노 <b>환전소와 바</b>로 가는 길이 막혀 있던 것을 고쳤다. 계단 옆에서도 환전할 수 있다"]},
  {date:"2026-12-31",title:"로또 지난 회차 확인",items:["로또 창 맨 위 <b>내 당첨 확인</b>에서 내가 산 <b>최근 10회차</b>의 당첨번호와 등수를 볼 수 있다","시민과 이야기할 때 <b>거리에서 본 그 사람</b> 얼굴이 나온다","탑골공원, 동대문, 남대문시장, 명동 바닥에 남아 있던 옛 그림을 정리했다","끊겨 보이던 <b>종로 찻길과 청계천</b>이 동대문까지 이어진다"]},
  {date:"2026-12-31",title:"카지노 개장",items:["강남에 <b>카지노</b>가 문을 열었다. 하루 종일 연다","<b>텍사스 홀덤, 블랙잭, 바카라, 룰렛, 크랩스, 식보, 쓰리카드 포커, 빅식스, 키노, 슬롯머신</b>을 실제 규칙과 배당으로 즐긴다","큰돈을 걸고 싶으면 <b>VIP 바카라</b>로 가자. <b>환전소</b>에서 내 기록을 볼 수 있다"]},
@@ -25923,20 +25924,23 @@ function carHurt(c,e,k){if(e._chT>timeNow)return 0;e._chT=timeNow+.7;const v=Mat
  bloodS.push({x:e.x+Math.cos(a)*16,y:e.y+4,t:timeNow,s:Math.random()*99|0,w:clamp(d*.24,10,30)});if(bloodS.length>40)bloodS.shift();const nx=e.x+Math.cos(a)*26,ny=e.y+Math.sin(a)*26;if(!rectInBuilding(nx-8,ny-8,16,16)){e.x=nx;e.y=ny;}return d;}
 function drawBlood(){if(inInterior||inStation||!bloodS.length)return;bloodS=bloodS.filter(b=>timeNow-b.t<45);for(const b of bloodS){if(!inView(b.x,b.y,60))continue;const g=Math.min(1,(timeNow-b.t)*2.5+.3);ctx.globalAlpha=.62*Math.min(1,(45-timeNow+b.t)/8);pxEllipse(ctx,b.x,b.y,b.w*g,b.w*.42*g,"#7d0a12",3);pxEllipse(ctx,b.x+(b.s%9)-4,b.y,b.w*.6*g,b.w*.24*g,"#a0121b",3);for(let i=0;i<4;i++)px(ctx,b.x+((b.s*(i+3)*7)%50-25)*g,b.y+((b.s*(i+5)*5)%18-9)*g,4,3,"#8a0d15");ctx.globalAlpha=1;}}
 /* ===== 루시퍼 Q: 보라색 지옥불 =====
-   한 칸 320, 위 두 줄은 전체, 아래 두 줄은 불꽃만(사람 앞을 가리는 데 쓴다) */
-const LQ=new Image();LQ.src="assets/luc-q-v1.webp";let lqL=[],_lqT=0;
-const LQ_BIG=4.5,lqHere=()=>inInterior||inStation||null;
-function lqAdd(x,y,r){lqL.push({x,y,r,t:0,in:lqHere(),life:lqHere()?LQ_BIG+1:LUC_FIRE});const on=lqL.filter(q=>q.t<q.life);if(on.length>6)on[0].t=on[0].life;}
-const lqF=q=>{const t=q.t;return t<.1?0:t<.22?1:t<.36?2:t<.6?3:t<LQ_BIG?[4,5,3,5][Math.floor(t*7)%4]:t<q.life?6:7;};
-function lqTick(dt){if(!lqL.length)return;const h=lqHere();lqL=lqL.filter(q=>{if(q.in!==h)return !q.in;q.t+=dt;return q.t<q.life+1.6;});
- if((_lqT-=dt)<=0){_lqT=.3;for(const q of lqL)if(q.in===h&&q.t>.2&&q.t<q.life)flameLists().forEach(([l])=>l.forEach(e=>{if(!e.dead&&!(e.flame&&e.flame.k==="lucifer")&&Math.hypot(e.x-q.x,(e.y-q.y)*2)<q.r)setFlame(e,"lucifer",1);}));}}
-function lqDraw(q,y0,y1,fl){const f=lqF(q),k=q.r/147,X=f%4*320,Y=(f>>2)*320+(fl?640:0),a=q.t<q.life?1:Math.max(0,1-(q.t-q.life)/1.6),up=f===7?(q.t-q.life)*9:0,x=q.x-160*k,y=q.y-230*k-up;ctx.globalAlpha=a;
- if(!fl)ctx.drawImage(LQ,X,Y,320,320,x,y,320*k,320*k);
- else for(let i=y0;i<y1;i+=8){const h=Math.min(8,y1-i),w=Math.sin(q.t*9+i*.11)*2.2+Math.sin(q.t*14-i*.07)*1.2;ctx.drawImage(LQ,X,Y+i,320,h,x+w*k,y+i*k,320*k,h*k+.6);}
- ctx.globalAlpha=1;}
-const lqSee=()=>{const h=lqHere();return LQ.complete&&LQ.naturalWidth?lqL.filter(q=>q.in===h&&inView(q.x,q.y-60,q.r*1.6)):[];};
-function lqGround(){if(!lqL.length)return;const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;for(const q of lqSee())lqDraw(q);ctx.imageSmoothingEnabled=sm;}
-function lqFlames(D){if(!lqL.length)return;for(const q of lqSee()){if(q.t>q.life)continue;const k=q.r/147,g=(a,b)=>()=>{const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;lqDraw(q,a,b,1);ctx.imageSmoothingEnabled=sm;};D.push({y:q.y-6*k,f:g(0,226)},{y:q.y+62*k,f:g(226,320)});}}
+   한 칸 320. 0 바닥 1 폭발 2 번짐 3·4 잦아듦 5 불씨 6 연기 7 빈 바닥, 8~23 타는 불꽃(바닥 없이, 사람 앞뒤로 나눠 그린다)
+   끝날 때는 테두리부터 안으로 오므라들며 사라진다 */
+const LQ=new Image();LQ.src="assets/luc-q-v2.webp";let lqL=[],_lqT=0;
+const LQ_IN=5.5,LQ_END=3.2,LQ_PRE=1.4,lqHere=()=>inInterior||inStation||null;
+function lqAdd(x,y,r){lqL.push({x,y,r,t:0,in:lqHere(),life:lqHere()?LQ_IN:LUC_FIRE});const on=lqL.filter(q=>q.t<q.life-LQ_PRE);if(on.length>6)on[0].t=on[0].life-LQ_PRE;}
+const lqU=q=>clamp((q.t-q.life+LQ_PRE)/LQ_END,0,1),lqS=q=>{const u=lqU(q);return 1-.94*u*u*(1.6-.6*u);},lqM=(a,b,t)=>clamp((t-a)/(b-a),0,1);
+function lqTick(dt){if(!lqL.length)return;const h=lqHere();lqL=lqL.filter(q=>{if(q.in!==h)return !q.in;q.t+=dt;return lqU(q)<1;});
+ if((_lqT-=dt)<=0){_lqT=.3;for(const q of lqL)if(q.in===h&&q.t>.2&&q.t<q.life)flameLists().forEach(([l])=>l.forEach(e=>{if(!e.dead&&!(e.flame&&e.flame.k==="lucifer")&&Math.hypot(e.x-q.x,(e.y-q.y)*1.65)<q.r*lqS(q))setFlame(e,"lucifer",1);}));}}
+function lqCell(q,f,a,y0,y1){if(a<=.01)return;y0=y0||0;y1=y1||320;const k=q.r*lqS(q)/147;ctx.globalAlpha=a;ctx.drawImage(LQ,f%4*320,(f>>2)*320+y0,320,y1-y0,q.x-160*k,q.y+(y0-208)*k,320*k,(y1-y0)*k);}
+function lqBase(q){const t=q.t,u=lqU(q);
+ if(t<.12)lqCell(q,0,lqM(0,.05,t));else if(t<.27)lqCell(q,1,1);else if(t<.45)lqCell(q,2,1);
+ else if(u<=0){lqCell(q,7,1);if(t<.8)lqCell(q,2,1-lqM(.45,.8,t));}
+ else{const F=[7,3,4,5,6],i=Math.min(3,Math.floor(u*4.6)),w=clamp(u*4.6-i,0,1),A=1-lqM(.86,1,u);lqCell(q,F[i],A);lqCell(q,F[i+1],A*w);}}
+const lqFire=(q,y0,y1)=>{const a=lqM(.4,.62,q.t)*(1-lqM(.3,.78,lqU(q)));lqCell(q,8+(Math.floor(q.t*12+q.x*.05)%16+16)%16,a,y0,y1);};
+const lqSee=()=>{const h=lqHere();return LQ.complete&&LQ.naturalWidth?lqL.filter(q=>q.in===h&&inView(q.x,q.y-60,q.r*1.6)):[];},lqOn=f=>{const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;f();ctx.globalAlpha=1;ctx.imageSmoothingEnabled=sm;};
+function lqGround(){if(lqL.length)lqOn(()=>lqSee().forEach(lqBase));}
+function lqFlames(D){if(lqL.length)for(const q of lqSee()){const k=q.r*lqS(q)/147;D.push({y:q.y-20*k,f:()=>lqOn(()=>lqFire(q,0,204))},{y:q.y+62*k,f:()=>lqOn(()=>lqFire(q,204,320))});}}
 /* 거리 물건이 서로 겹치지 않게: 실제로 그려지는 너비로 재서 옮기거나 치운다 */
 (function noOverlap(){
  const B=BUILDINGS.find(b=>b.name==="카지노");
@@ -31647,7 +31651,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-275";
+const BUILD="20261231-276";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
