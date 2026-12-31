@@ -2219,7 +2219,7 @@ function addDecor(x,y,type){DECOR.push({x:x,y:y,type:type,s:hash2(x*0.37,y*0.53)
 for(let y=470;y<1760;y+=138){addDecor(664,y,"bollard");addDecor(1936,y+64,"bollard");}
 for(let x=1010;x<1620;x+=122){addDecor(x,574,"shrub");addDecor(x+58,1488,"shrub");}
 for(let y=660;y<1460;y+=172){addDecor(990,y,"planter");addDecor(1610,y+82,"planter");}
-[730,1060,1390].forEach(y=>{const d=y===1390?44:0;addDecor(1214-d,y,"flag");addDecor(1386+d,y,"flag");}); /* 이순신 동상 북을 안 가리게 */
+[730,1060,1390].forEach(y=>{const d=y===1390?44:y===1060?16:0;addDecor(1214-d,y,"flag");addDecor(1386+d,y,"flag");}); /* 이순신 동상 북을 안 가리게 */
 [[1060,760],[1540,760],[1060,1300],[1540,1300],[1130,1660],[1470,1660]].forEach(q=>addDecor(q[0],q[1],"bike"));
 [[960,1620],[1620,1620],[960,500],[1620,500]].forEach(q=>addDecor(q[0],q[1],"crate"));
 for(let x=2140;x<7480;x+=186){addDecor(x,1656,"bollard");addDecor(x+92,2000,"planter");}
@@ -8221,6 +8221,13 @@ function pedestal(x,y,w,label){
  ctx.fillStyle="#e8cf8a";ctx.font="bold 13px Galmuri11,sans-serif";ctx.textAlign="center";
  ctx.fillText(label,x,y-32);
 }
+/* 새 그림: 가로 150, 바닥은 y+12. 아직 못 받았으면 예전 도트로 */
+const SJ_IM=new Image();SJ_IM.src="assets/statue-sejong-v1.webp";const SJ_W=150;let sjA=1;
+function drawSejongStatue(x,y){const im=SJ_IM;if(!im.complete||!im.naturalWidth){bakeObj(STAT_OBJ[0],[1190,860,1410,1130],"s",()=>drawSejong(x,y));return;}
+ const h=SJ_W*im.naturalHeight/im.naturalWidth,b=y+12,hide=player.y<y-6&&player.y>b-h&&Math.abs(player.x-x)<76;
+ sjA+=((hide?.4:1)-sjA)*.18;if(sjA<.985)ctx.globalAlpha=sjA; /* 뒤에 서면 비쳐 보인다 */
+ bakeObj(STAT_OBJ[0],[x-SJ_W/2-14,b-h-4,x+SJ_W/2+14,b+14],"sj",()=>{pxEllipse(ctx,x,b-9,SJ_W*.54,17,"rgba(18,22,16,.3)",3);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,x-SJ_W/2,b-h,SJ_W,h);ctx.imageSmoothingEnabled=false;});
+ ctx.globalAlpha=1;}
 function drawSejong(x,y){
  pedestal(x,y,104,"세종대왕");
  const B="#6e5c3a",BL="#8a764e",BD="#52452a";
@@ -9907,7 +9914,7 @@ function staticSolids(){
  if(_staticSolids)return _staticSolids;
  _staticSolids=[...YM_S,...BUILDINGS.map(walkBox),
    {x:1140,y:120,w:320,h:140},{x:420,y:190,w:700,h:60},{x:1480,y:190,w:700,h:60},
-   {x:1246,y:1000,w:108,h:62},{x:1252,y:1312,w:96,h:46},{x:1226,y:1324,w:148,h:24}, /* 이순신 장군 동상 둥근 바닥 */
+   {x:1230,y:1022,w:140,h:46},{x:1252,y:1312,w:96,h:46},{x:1226,y:1324,w:148,h:24}, /* 이순신 장군 동상 둥근 바닥 */
   
    {x:2300,y:2302,w:530,h:156},{x:2970,y:2302,w:760,h:156},
    {x:3870,y:2302,w:760,h:156},{x:4770,y:2302,w:1065,h:156},
@@ -21042,7 +21049,7 @@ function render(){
  DECOR.forEach(d=>{if(inView(d.x,d.y,150))drawables.push({y:d.y+6,f:()=>decorS(d)});});
  PROPS.forEach(p=>{if(!p.dead&&inView(p.x+p.w/2,p.y+p.h/2,140))drawables.push({y:p.y+p.h,f:()=>propS(p)});});
  FACILITIES.forEach(f=>{if(inView(f.x+f.w/2,f.y+f.h/2,300))drawables.push({y:f.y+f.h,f:()=>facS(f)});});
- if(inView(1300,1000,220))drawables.push({y:1064,f:()=>bakeObj(STAT_OBJ[0],[1190,860,1410,1130],"s",()=>drawSejong(1300,1062))});
+ if(inView(1300,1000,220))drawables.push({y:1064,f:()=>drawSejongStatue(1300,1062)});
  if(inView(1300,1230,260))drawables.push({y:1345,f:()=>drawYiStatue(1300,1328)});
  if(inView(1056,270,160))drawables.push({y:308,f:()=>bakeObj(STAT_OBJ[2],[980,190,1130,340],"h",()=>drawHaetae(1056,306))});
  cars.forEach(c=>{if(inView(c.x,c.y,170))drawables.push({y:c.y,f:()=>{drawCar(c);if(c.shineT>timeNow)carShine(c);}});});
@@ -30706,7 +30713,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p234";
+const BUILD="20261231-p235";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
