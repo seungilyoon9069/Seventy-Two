@@ -22,10 +22,17 @@
  if(window!==top||(dir!=="land"&&dir!=="port")){location.replace("./");return;}
  var s=d.createElement("div");s.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px)";b.appendChild(s);
  var f=d.createElement("iframe");f.id="castleHost";f.title="캐슬";f.allow="autoplay; fullscreen; screen-wake-lock; clipboard-write; clipboard-read; web-share; gamepad";f.setAttribute("allowfullscreen","");f.style.cssText="position:fixed;border:0;margin:0;background:#0b0e1a;transform-origin:0 0";f.src="./";b.appendChild(f);
- var typ=false,t=0,fit=function(){var r=s.getBoundingClientRect(),W=r.width,H=r.height,rot=!typ&&(dir==="land"&&H>W||dir==="port"&&W>H),y=f.style;y.left=r.left+"px";y.top=r.top+"px";y.width=(rot?H:W)+"px";y.height=(rot?W:H)+"px";y.transform=rot?"translateX("+W+"px) rotate(90deg)":"none";};
- window.__dir=function(v){dir=v;try{localStorage.setItem(K,v);}catch(e){}fit();};
- window.__typ=function(v){clearTimeout(t);if(v){typ=true;fit();}else t=setTimeout(function(){typ=false;fit();},420);}; /* 글을 쓰는 동안에는 글자판과 같은 방향으로 세운다 */
- addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,80);});f.onload=function(){f.contentWindow.focus();};fit();
+ var typ=false,t=0,rot=false,vv=window.visualViewport,fit=function(){var r=s.getBoundingClientRect(),W=r.width,H=r.height,T=r.top,y=f.style;
+  if(!typ)rot=dir==="land"&&H>W||dir==="port"&&W>H; /* 글을 쓰는 동안에는 방향을 바꾸지 않는다 */
+  else if(vv){T=Math.max(r.top,vv.offsetTop);H=Math.min(r.bottom,vv.offsetTop+vv.height)-T;} /* 글자판이 가리지 않는 데까지만 쓴다 */
+  y.left=r.left+"px";y.top=T+"px";y.width=(rot?H:W)+"px";y.height=(rot?W:H)+"px";y.transform=rot?"translateX("+W+"px) rotate(90deg)":"none";};
+ /* 휴대폰이 허락하면 화면 자체를 돌린다. 그러면 글자판도 같은 방향으로 나온다. 안 되면 위의 틀 돌리기를 쓴다 */
+ var tried=0,lock=function(){var o=screen.orientation,e=d.documentElement;if(tried||dir==="auto"||!o||!o.lock||!e.requestFullscreen)return;tried=1;
+  Promise.resolve(d.fullscreenElement?0:e.requestFullscreen()).then(function(){return o.lock(dir==="land"?"landscape":"portrait");}).then(fit,function(){if(d.fullscreenElement)d.exitFullscreen().catch(function(){});fit();});};
+ window.__dir=function(v){dir=v;tried=0;if(v==="auto"){try{screen.orientation.unlock();}catch(e){}if(d.fullscreenElement)d.exitFullscreen().catch(function(){});}else lock();try{localStorage.setItem(K,v);}catch(e){}fit();};
+ window.__typ=function(v){clearTimeout(t);if(v){typ=true;fit();}else t=setTimeout(function(){typ=false;scrollTo(0,0);fit();},420);};
+ if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);}
+ addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,80);});f.onload=function(){f.contentWindow.focus();f.contentWindow.addEventListener("pointerup",lock,true);};fit();
 })();
 </script>
 </body>
