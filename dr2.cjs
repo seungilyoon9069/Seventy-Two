@@ -1,7 +1,7 @@
 const{chromium}=require('playwright'),g=process.argv[2]||'demon';(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,300)));
 await p.goto('http://localhost:8123/'+g+'/');await p.waitForFunction(()=>typeof startNewGame==='function');await p.waitForTimeout(500);await p.screenshot({path:'shots/dr0.jpg',type:'jpeg',quality:75});
 await p.evaluate(()=>{startNewGame();mode='play';closePanel();player.money=123456789;saveGame(true);});await p.waitForTimeout(600);await p.evaluate(()=>{closePanel();openDir()});await p.waitForTimeout(200);await p.screenshot({path:'shots/dr1.jpg',type:'jpeg',quality:75});
-const nav=p.waitForNavigation();await p.evaluate(()=>{setTimeout(()=>document.querySelector('[data-dir=land]').click(),20)});await nav;await p.waitForTimeout(3500);
+await p.evaluate(()=>{setTimeout(()=>document.querySelector('[data-dir=land]').click(),20)});await p.waitForSelector('#castleHost',{timeout:8000});await p.waitForTimeout(5000);
 const F=()=>p.frames().find(f=>f!==p.mainFrame());let f=F();const st=()=>f.evaluate(()=>[mode,innerWidth+'x'+innerHeight,VW+'x'+VH,player.money,player.x|0,player.y|0].join());
 console.log('가로',await st());await p.screenshot({path:'shots/dr2.jpg',type:'jpeg',quality:75});
 await f.evaluate(()=>{closePanel();enemies=[];citizens=[];});

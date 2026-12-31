@@ -638,12 +638,21 @@ function csNoChip(){openPanel('<button class="panelX" id="uiClose" aria-label="�
 @media(hover:hover) and (pointer:fine){#topBtns #btnLand{display:none!important}}#btnLand .ui{rotate:90deg}
 /* 가방 */
 """)
-    R('  <button id="btnInstall">','  <button id="btnLand"><i class="ui" style="--i:17"></i><span>가로 화면</span></button>\n  <button id="btnInstall">')
-    R('$("btnFull").onclick=()=>{','''/* 가로 화면: 되는 휴대폰은 바로 눕히고, 안 되는 휴대폰은 방법을 알려 준다 */
-$("btnLand").onclick=async()=>{const o=screen.orientation,el=document.getElementById("wrap"),tip=()=>toast("📱 휴대폰의 <b>화면 회전 잠금</b>을 풀고 옆으로 눕히면 가로 화면이 된다",4600);
- if(innerWidth>innerHeight){try{o.unlock();}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else toast("📱 휴대폰을 세우면 세로 화면이 된다",2600);return;}
- try{if(!o||!o.lock||!el.requestFullscreen)return tip();if(!document.fullscreenElement)await el.requestFullscreen();await o.lock("landscape");}catch(e){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});tip();}};
-$("btnFull").onclick=()=>{''')
+    R('  <button id="btnInstall">','  <button id="btnLand"><i class="ui" style="--i:17"></i><span>화면 방향</span></button>\n  <button id="btnInstall">')
+    R('$("btnFull").onclick=()=>{const el=document.getElementById("wrap");\n if(document.fullscreenElement)document.exitFullscreen()',open('dir.js',encoding='utf8').read()+'$("btnFull").onclick=()=>{const H=dirHost(),D=H?H.document:document,el=H?D.documentElement:document.getElementById("wrap");\n if(D.fullscreenElement)D.exitFullscreen()')
+    R('<title>캐슬 Castle</title>\n','<title>캐슬 Castle</title>\n'+open('host.js',encoding='utf8').read())
+    R('  <button id="btnMoveTitle"','  <div id="dirTitle" role="group" aria-label="화면 방향"><span>📱 화면</span><button type="button" data-d="auto">자동</button><button type="button" data-d="port">세로</button><button type="button" data-d="land">가로</button></div>\n  <button id="btnMoveTitle"')
+    R('/* 가방 */\n','#dirTitle{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px auto 0;font-size:15px}#dirTitle button{min-width:62px;min-height:44px;background:#2a2119;color:#fff;border:2px solid #6e5433;font:inherit}#dirTitle button.on{background:linear-gradient(#f0d9a4,#c99d56);color:#1a120a;border-color:#f0d9a4}@media(hover:hover) and (pointer:fine){#dirTitle{display:none}}\n/* 가방 */\n')
+    R('$("continueBtn").click();toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(NOTICE.title),5200);','$("continueBtn").click();let q=0;try{q=sessionStorage.getItem("castle-turn");sessionStorage.removeItem("castle-turn");}catch(e){}if(q)toast("📱 <b>화면 방향을 바꿨다</b> · 하던 자리에서 이어진다",2800);else toast("✨ <b>새 버전으로 바뀌었다</b> — 하던 자리에서 이어진다<br>바뀐 점: "+escHtml(NOTICE.title),5200);')
+    # 저장 여러 겹
+    R('function deleteSave(){try{',open('idb.js',encoding='utf8').read()+'function deleteSave(){try{const o=localStorage.getItem(SAVE_KEY);if(o)svPut("x",o).catch(()=>{});localStorage.setItem(SAVE_KEY+"-gone","1");}catch(e){}try{')
+    R('   localStorage.setItem(SAVE_KEY,JSON.stringify(data));\n   if(!localStorage.getItem(SAVE_BACKUP_KEY))','   const nowRaw=JSON.stringify(data);localStorage.setItem(SAVE_KEY,nowRaw);svKeep(nowRaw,!prev||prev.player.level!==data.player.level);if(localStorage.getItem(SAVE_KEY+"-gone"))localStorage.removeItem(SAVE_KEY+"-gone");\n   if(!localStorage.getItem(SAVE_BACKUP_KEY))')
+    # 용량이 차도 백업부터 지우지 않는다: 창고에 먼저 남긴다
+    R('   try{localStorage.removeItem(SAVE_BACKUP_KEY);localStorage.setItem(SAVE_KEY,JSON.stringify(data));\n     if(show)','   svKeep(JSON.stringify(data),true);\n   try{localStorage.removeItem(SAVE_BACKUP_KEY);localStorage.setItem(SAVE_KEY,JSON.stringify(data));\n     if(show)')
+    R('try{localStorage.removeItem(SAVE_BACKUP_KEY);localStorage.setItem(SAVE_KEY,raw);if(localStorage.getItem(SAVE_KEY)!==raw)throw 0;}','try{const o=localStorage.getItem(SAVE_KEY);if(o)await svPut("x",o).catch(()=>{});localStorage.setItem(SAVE_KEY,raw);if(localStorage.getItem(SAVE_KEY)!==raw)throw 0;localStorage.setItem(SAVE_BACKUP_KEY,raw);}')
+    R(' $("mvGo").onclick=()=>{if(!got)return;',' $("mvVault").onclick=openVault;$("mvGo").onclick=async()=>{if(!got)return;')
+    R('text-align:center;display:none">✅ 이 저장으로 바꾸기</button>\'','text-align:center;display:none">✅ 이 저장으로 바꾸기</button><button class="dBtn" id="mvVault" style="text-align:center;margin-top:14px">🕘 예전 저장으로 되돌리기</button>\'')
+    R('checkNewBuild();setInterval(checkNewBuild,60000);','svRescue();checkNewBuild();setInterval(checkNewBuild,60000);')
     R('const cv=$("rlB"),V=innerWidth<720,w=Math.min(V?330:600,$("csT").clientWidth-(V?16:260)),h=V?560:Math.min(250,w*.42);cv.V=V;cv.D=Math.min(2,window.devicePixelRatio||1)||1;cv.width=w*cv.D;cv.height=h*cv.D;cv.style.width=w+"px";cv.style.height=h+"px";','const cv=$("rlB"),fit=()=>{const V=innerWidth<720&&innerHeight>innerWidth,S=!V&&innerHeight<=520,T=$("csT").clientWidth,q=T-(V?16:S?142:260),w=S&&q<340?T-18:Math.min(V?330:600,q),h=V?560:S?Math.max(170,Math.min(230,w*.5)):Math.min(250,w*.42);cv.V=V;cv.D=Math.min(2,window.devicePixelRatio||1)||1;cv.width=w*cv.D;cv.height=h*cv.D;cv.style.width=w+"px";cv.style.height=h+"px";};fit();const refit=()=>{if(!csUp(t)||!cv.isConnected){removeEventListener("resize",refit);return;}setTimeout(()=>{if(cv.isConnected){fit();rlBoard(cv,B);}},80);};addEventListener("resize",refit);')
     # 뜻 없는 입간판은 세우지 않는다
     R('function addDecor(x,y,type){','function addDecor(x,y,type){if(type==="signboard")return;')
@@ -737,7 +746,7 @@ $("btnFull").onclick=()=>{''')
     R('.panelX:active{transform','#codexX{margin:-10px 0 0 10px}#codex .petTabs{grid-template-columns:repeat(3,1fr)}\n.panelX:active{transform')
     R('pl.push("📰 의심 "+','pl.push("📰 기자 의심 "+')
     R('const CHANGELOG=[\n','''const CHANGELOG=[
- {date:"2026-12-31",title:"보이스피싱 조직",items:["자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -756,4 +765,14 @@ $("btnFull").onclick=()=>{''')
     # 새 부동산에 사는 사람 표시: 정보 창의 사기 단추
     R('''"🤝 사기 "+wonKo(ask))''','''bizNo(z)?"🤝 주인이 나에게 팔지 않는다":"🤝 사기 "+wonKo(ask))''')
     i=s.index(' {date:"2026-12-30",title:"유물",items:[');j=s.index('\n',i)+1;assert j-i<400;s=s[:i]+s[j:]
+    # 버벅거림 줄이기: 멀쩡한 건물은 매번 살피지 않고, 저장할 때 지난 저장을 다시 풀지 않는다
+    R('const fireB=()=>BUILDINGS.concat(homeFB()),','/* 건물 목록은 한 번 만든 것을 다시 쓴다. fireLive는 불났거나 다친 건물만 (0.2초마다 새로 고른다) */\nlet _fbA=null,_fbS=null,_fbN=0,_flL=[],_flT=-9;\nconst fireB=()=>{if(!_fbA||_fbS!==BUILDINGS||_fbN!==BUILDINGS.length){_fbS=BUILDINGS;_fbN=BUILDINGS.length;_fbA=BUILDINGS.concat(homeFB());}return _fbA;},\n fireLive=()=>{if(!(Math.abs(timeNow-_flT)<.2)){_flT=timeNow;_flL=[];for(const b of fireB()){if(b.maxhp===undefined)initBuildingState(b);if(b.fire>0||b.hp<b.maxhp||b.repairT>0)_flL.push(b);}}return _flL;},')
+    R('function updateBuildingsFire(dt){fireTick(dt);\n fireB().forEach(b=>{initBuildingState(b);','function updateBuildingsFire(dt){fireTick(dt);\n fireLive().forEach(b=>{')
+    R(' fireB().forEach(b=>{initBuildingState(b);if(b.fire<=0)return;',' fireLive().forEach(b=>{if(!(b.fire>0))return;')
+    R('function fireAway(dt){for(const b of fireB()){','function fireAway(dt){for(const b of fireLive()){')
+    R('for(const b of fireB())if(b.fire>0)fireHelpTick(b);','for(const b of fireLive())if(b.fire>0)fireHelpTick(b);')
+    R('function saveGame(show){','/* 방금 쓴 저장은 다시 풀지 않고 레벨과 시각만 기억해 둔다 */\nconst svMemo=new Map(),svPeek=raw=>{let m=svMemo.get(raw);if(m===undefined){const d=parseSaveRaw(raw);m=d?{savedAt:d.savedAt,player:{level:d.player.level}}:null;svNote(raw,m);}return m;},svNote=(raw,m)=>{svMemo.set(raw,m);while(svMemo.size>3)svMemo.delete(svMemo.keys().next().value);};\nfunction saveGame(show){')
+    R('const prev=prevRaw?parseSaveRaw(prevRaw):null;','const prev=prevRaw?svPeek(prevRaw):null;')
+    R('const bak=bakRaw?parseSaveRaw(bakRaw):null;\n     if(!bak||','const bak=bakRaw?svPeek(bakRaw):null;\n     if(!bak||')
+    R('const nowRaw=JSON.stringify(data);localStorage.setItem(SAVE_KEY,nowRaw);','const nowRaw=JSON.stringify(data);localStorage.setItem(SAVE_KEY,nowRaw);svNote(nowRaw,{savedAt:data.savedAt,player:{level:data.player.level}});')
     return s

@@ -1,14 +1,15 @@
-const {chromium,devices}=require('playwright');const W=process.argv[2];(async()=>{const b=await chromium.launch(),ph=W==='phone';const c=await b.newContext(ph?{...devices['iPhone 13'],defaultBrowserType:undefined,serviceWorkers:'block'}:{viewport:{width:1100,height:760},serviceWorkers:'block'}),p=await c.newPage();const er={};p.on('pageerror',e=>{const k=e.message+' '+(e.stack||'').split('\n').slice(1,3).join('');er[k]=(er[k]||0)+1});
-const U=W==='old'?'http://localhost:8124/demon/':'http://localhost:8123/demon/';
-if(W==='old'){ // 지금 올라가 있는 판으로 저장 → 새 판으로 불러오기
- for(const k of ['free','jail','prison','inside']){const q=await c.newPage();q.on('pageerror',e=>er['q '+e.message]=1);
-  await q.route('**/demon/',r=>r.fulfill({path:'wk/live.html',contentType:'text/html'}));await q.goto('http://localhost:8123/demon/');await q.waitForTimeout(1200);
-  await q.evaluate(k=>{startNewGame();mode='play';closePanel();player.x=1300;player.y=1400;if(k==='jail'){crimeLog={"폭행":2};crimePoints=5;wanted=1;arrestPlayer(false);closePanel();}if(k==='prison'){sentenceT=sentenceTotal=300;enterPrison();}if(k==='inside')enterInterior({kind:'police',name:'광화문 경찰서',floor:1,floors:4});saveGame(true);},k);await q.waitForTimeout(500);await q.unroute('**/demon/');await q.goto('http://localhost:8123/demon/');await q.waitForTimeout(1300);
-  const btn=await q.evaluate(()=>{const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&/이어/.test(x.textContent))[0];if(B)B.click();return B&&B.textContent.trim().slice(0,20)});await q.waitForTimeout(2500);
-  console.log(k,btn,await q.evaluate(()=>JSON.stringify({mode,x:Math.round(player.x),y:Math.round(player.y),갇힘:player.jailed,교도소:player.prison,방:inInterior&&roomMap()&&roomMap().shop,형량:Math.round(sentenceT)})));await q.close();}}
-else{await p.goto(U);await p.waitForTimeout(1500);await p.evaluate(()=>{startNewGame();mode='play';closePanel();stealthT=1e9;setInterval(()=>{if($('uiPanel').style.display==='flex'){[...document.querySelectorAll('#uiPanel button')].forEach(b=>/^확인$|^✕$/.test(b.textContent.trim())&&b.click());closePanel();}},100)});await p.waitForTimeout(2500);
- const fps=async n=>{const r=await p.evaluate(()=>new Promise(r=>{let U=0,D=0,n=0;const u0=update,d0=render;update=dt=>{const t=performance.now();u0(dt);U+=performance.now()-t;};render=(...a)=>{const t=performance.now();d0(...a);D+=performance.now()-t;n++;};setTimeout(()=>{update=u0;render=d0;r([n,(U/n).toFixed(1),(D/n).toFixed(1)]);},3500);}));console.log(n,'장',r[0],'계산',r[1]+'ms','그리기',r[2]+'ms');};
- await fps('거리');await p.screenshot({path:'wk/site/ph0.png'});await p.evaluate(()=>{const c=citizens.filter(c=>!c.npcId);c[0].x=player.x+60;c[1].x=player.x+110;c[0].y=c[1].y=player.y+60;brawlOn(c[0],c[1])});await fps('싸움');
- await p.evaluate(()=>{enterInterior({kind:'police',name:'광화문 경찰서',floor:1,floors:4});});await p.waitForTimeout(2500);await fps('경찰서');await p.screenshot({path:'wk/site/ph1.png'});await p.evaluate(()=>cellGo(1));await p.waitForTimeout(1500);await fps('유치장');await p.evaluate(()=>{exitInterior();});await p.waitForTimeout(500);await p.evaluate(()=>{sentenceT=300;enterPrison();});await p.waitForTimeout(2500);await fps('교도소');await p.screenshot({path:'wk/site/ph2.png'});
- await p.evaluate(()=>{prisonBell('시험');});await p.waitForTimeout(1500);await fps('비상벨');await p.screenshot({path:'wk/site/ph3.png'});}
-console.log(JSON.stringify(er));await b.close();})()
+const{chromium}=require('playwright'),g=process.argv[2]||'demon';(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,300)));
+const go=async()=>{await p.goto('http://localhost:8123/'+g+'/');await p.waitForFunction(()=>typeof startNewGame==='function');await p.waitForTimeout(900)};
+const info=()=>p.evaluate(()=>{const d=loadSaveData();return d?'Lv'+d.player.level+' '+d.player.money:'없음'});
+await go();await p.evaluate(()=>{startNewGame();mode='play';closePanel();player.level=7;player.money=777;saveGame(true)});await p.waitForTimeout(400);console.log('저장',await info());
+const wipe=f=>p.evaluate(f=>{window._noSave=true;(0,eval)(f)},f);
+await wipe("localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BACKUP_KEY)");await go();console.log('다 사라짐 →',await info());
+await wipe("localStorage.setItem(SAVE_KEY,'{깨짐');localStorage.setItem(SAVE_BACKUP_KEY,'{깨짐')");await go();console.log('깨짐 →',await info());
+await p.evaluate(()=>{$("continueBtn").click()});await p.waitForTimeout(400);console.log('이어하기',await p.evaluate(()=>player.level+' '+player.money));
+await p.evaluate(()=>{player.money=5;svAt=0;saveGame(true)});await p.waitForTimeout(300);
+await p.evaluate(()=>{deleteSave();window._noSave=true});await go();console.log('스스로 지움 →',await info());
+await p.evaluate(()=>openVault());await p.waitForTimeout(300);console.log('목록',await p.evaluate(()=>[...document.querySelectorAll('[data-v]')].map(b=>b.textContent).join(' / ')));await p.screenshot({path:'shots/sv.jpg',type:'jpeg',quality:75});
+await p.evaluate(()=>{const B=document.querySelector('[data-v]');B.click()});const n=p.waitForNavigation();await p.evaluate(()=>{setTimeout(()=>document.querySelector('[data-v]').click(),10)});await n;await p.waitForFunction(()=>typeof startNewGame==='function');await p.waitForTimeout(500);console.log('되돌림 →',await info());
+/* 용량이 꽉 찬 경우 */
+await p.evaluate(()=>{$("continueBtn").click()});console.log('꽉 참',await p.evaluate(async()=>{let n=1<<20;while(n>64){try{localStorage.setItem('fill'+Math.random(),'x'.repeat(n))}catch(e){n>>=1}}player.money=4242;svAt=0;const r=saveGame(true);await new Promise(r=>setTimeout(r,400));const L=await svList();return r+' 창고 '+JSON.parse(L.find(o=>o.k==='now').raw).player.money}));
+console.log(er.length?er:'오류 없음');await b.close()})()

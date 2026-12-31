@@ -4,7 +4,7 @@ cd "$(dirname "$0")"; B=srcbak
 if [ ! -d $B/.git ]; then mkdir -p $B; git -C $B init -q -b source-backup; git -C $B remote add origin "$(git -C st remote get-url origin)"; for k in user.name user.email; do git -C $B config $k "$(git -C st config $k)"; done; fi
 find $B -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 mkdir -p $B/wk $B/on
-cp *.py *.js *.css *.cjs *.json *.sh $B/ 2>/dev/null; cp wk/pre_vl.html wk/*.json $B/wk/ 2>/dev/null
+cp turn.html *.py *.js *.css *.cjs *.json *.sh $B/ 2>/dev/null; cp wk/pre_vl.html wk/*.json $B/wk/ 2>/dev/null
 cp on/*.py on/*.js on/*.json on/*.cjs $B/on/ 2>/dev/null
 cat > $B/README.md <<'R'
 # 캐슬 원본 보관

@@ -1,9 +1,8 @@
-// 렉: 느린 폰 흉내(4배 느리게)로 장면별 초당 그림 수와 가장 오래 걸리는 함수
-const {chromium}=require('playwright');const[u,only]=process.argv.slice(2);(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:411,height:765},deviceScaleFactor:2,serviceWorkers:'block'})).newPage();const c=await p.context().newCDPSession(p);await p.goto('http://localhost:8123/demon/'+u);await p.waitForTimeout(2500);
-await p.evaluate(()=>{startNewGame();mode='play';closePanel();gameHour=()=>13;player.hp=player.maxhp=1e9;});
-const S={도심:[1300,1416],명동:[4460,3560],강남:[11180,8980],한강:[3350,5190]};
-for(const k of only?[only]:Object.keys(S)){await p.evaluate(([x,y])=>{player.x=x;player.y=y;cam.x=x;cam.y=y;closePanel();},S[k]);await p.waitForTimeout(1800);await c.send('Profiler.enable');await c.send('Profiler.start');
-const r=await p.evaluate(()=>new Promise(res=>{let n=0,t0=performance.now(),l=t0,mx=0,L=[];const f=()=>{const t=performance.now();L.push(t-l);l=t;if(t-t0<4000)requestAnimationFrame(f);else{L.sort((a,b)=>a-b);res([(L.length/(t-t0)*1000).toFixed(0)+'fps','중간'+L[L.length>>1].toFixed(0),'느린5%'+L[Math.floor(L.length*.95)].toFixed(0),'최대'+L[L.length-1].toFixed(0),'사람'+citizens.length+' 차'+cars.length+' 적'+enemies.length].join(' '));}};requestAnimationFrame(f);}));
-const{profile:q}=await c.send('Profiler.stop');const self={},dt=q.timeDeltas,id={};q.nodes.forEach(n=>id[n.id]=n);let tot=0;q.samples.forEach((s,i)=>{const n=id[s].callFrame.functionName||'?';self[n]=(self[n]||0)+dt[i];tot+=dt[i];});
-console.log(u||'새것',k,r,'|',Object.entries(self).sort((a,b)=>b[1]-a[1]).slice(0,11).map(([n,t])=>n+' '+(t/tot*100).toFixed(1)).join(', '));}
-await b.close();})()
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),mob=process.argv[2]==='m',p=await(await b.newContext({viewport:mob?{width:390,height:780}:{width:1280,height:720},isMobile:mob,hasTouch:mob,serviceWorkers:'block'})).newPage(),er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,200)));
+await p.goto('http://localhost:8123/demon/');await p.waitForFunction(()=>typeof startNewGame==='function');await p.evaluate(()=>{startNewGame();mode='play';closePanel();player.money=1e9;setInterval(()=>{player.hp=player.maxhp;wanted=0},50);});await p.waitForTimeout(3500);
+const c=await p.context().newCDPSession(p);await c.send('Profiler.enable');await c.send('Profiler.setSamplingInterval',{interval:500});await c.send('Profiler.start');
+/* 광화문에서 걷기 → 서버 그리기 속도와 상관없이 한 장면 계산에 드는 시간만 잰다 */
+const R=await p.evaluate(async()=>{closePanel();const o=[];const run=async(n,prep)=>{prep&&prep();await new Promise(r=>setTimeout(r,500));const T=[];for(let i=0;i<120;i++){const t=performance.now();player.x+=3;try{update(1/60);render()}catch(e){return n+' '+e.message}T.push(performance.now()-t);if(i%20===0)await 0;}T.sort((a,b)=>a-b);o.push(n+' 보통 '+T[60].toFixed(1)+' 느린10% '+T[108].toFixed(1)+' 최고 '+T[119].toFixed(1)+'ms');};
+await run('광화문');await run('강남',()=>{player.x=11380;player.y=8440});const t=performance.now();for(let i=0;i<10;i++)saveGame(false);o.push('저장 한 번 '+((performance.now()-t)/10).toFixed(1)+'ms '+(localStorage.getItem(SAVE_KEY).length/1024|0)+'KB');return o});
+const{profile:P}=await c.send('Profiler.stop');const S={},N=new Map(P.nodes.map(n=>[n.id,n]));P.samples.forEach((s,i)=>{const f=N.get(s).callFrame,k=f.functionName+':'+f.lineNumber;S[k]=(S[k]||0)+P.timeDeltas[i]/1000});
+console.log(R.join('\n'));console.log(Object.entries(S).sort((a,b)=>b[1]-a[1]).slice(0,22).map(([k,v])=>k+' '+v.toFixed(0)).join(' | '));console.log(er);await b.close()})()
