@@ -1026,4 +1026,30 @@ function openTrial(){
     R('"인천 항구에 들어오는 배는 전부 내 허락을 받는다."','"사람은 거짓말을 한다. 장부는 안 하지.","성락이는 내 말을 듣고, 양대는 성락이 말을 듣는다. 가끔은 안 듣고.","인천 항구에 들어오는 배는 전부 내 허락을 받는다."')
     R('nm:"장천이다. 다른 사람이랑 헷갈리지 마라.",say:[','nm:"내가 누군지 모르고 말 걸었니? 장천이다. 이제 알았으니 됐다.",say:["돈 받으러 온 거 아니다. 돈은 어차피 받는다. 얼굴 보러 왔다.","전화 안 받는 놈이 제일 좋다. 직접 찾아갈 핑계가 생기잖니.",')
     R('"장천이다. 다른 사람이랑 헷갈리지 마라."','"내가 누군지 모르니? 장천이다."')
+    # 교도소 풋살 선수(수용자 5192): 서기 1 + 달리기 6
+    R('FW_NONE.push("n-jang","n-seong","n-yang");','FW_NONE.push("n-jang","n-seong","n-yang");\n/* 풋살 선수 아홉 명: 0 서기, 1~6 달리기. 여덟 방향 */\nObject.entries('+open('fz.json').read()+').forEach(([k,at])=>{FOLK8["n-"+k]={im:null,w:140,h:240,tall:220,base:8,n:7,a8:0,run:1,rows:FK_ROWS,at};FW_NONE.push("n-"+k);});')
+    R('b=k%2?1:0;if(F.still)f=0;','b=k%2?1:0;if(F.run){f=1+Math.floor(timeNow*10+(e.seed||0))%6;b=0;}else if(F.still)f=0;')
+    R('&&!fl&&!F.still&&f<3','&&!fl&&!F.still&&!F.run&&f<3')
+    R(' {s:"pol1",k:"polm",cop:true,p:[[1440,715],[1230,715],[1230,470]],say:"식당에서 소란 피우지 마라."}];',' {s:"pol1",k:"polm",cop:true,p:[[1440,715],[1230,715],[1230,470]],say:"식당에서 소란 피우지 마라."},\n {s:"cit6",k:"f5192",v:150,p:[[738,848],[738,990],[1052,990],[1052,848]],say:"5192번. 말 시킬 거면 뛰면서 해."},\n {s:"cit6",k:"f3147",v:138,p:[[1052,990],[1052,848],[738,848],[738,990]],say:"3147번. 뛰고 나면 잠이 잘 와."},\n {s:"cit6",k:"f0918",p:[[800,872]],say:"0918번이야. 풋살 한 판 할래? 지면 간식 내기다."},\n {s:"cit6",k:"f2084",p:[[990,872]],say:"2084번입니다. 상대가 어디로 찰지 미리 보면 쉽습니다."},\n {s:"cit6",k:"f4408",p:[[800,945]],say:"4408번. 공 잡으면 나한테 줘. 넣어 줄게."},\n {s:"cit6",k:"f0721",p:[[990,945]],say:"0721번. 골문은 내가 본다."},\n {s:"pol1",k:"g1",cop:true,p:[[895,1040]],say:"내가 여기서만 이십 년이다. 공은 차도 사고는 치지 마라."},\n {s:"pol1",k:"g2",cop:true,p:[[700,920]],say:"운동장은 자유시간에만 쓸 수 있습니다."},\n {s:"pol1",k:"g3",cop:true,p:[[1090,960]],say:"풋살 하면 나도 뛴다. 봐주는 거 없다."}];')
+    R('n.wait=n.f.cop?0.6:rand(1.2,4);return;}','n.wait=n.f.v?0:n.f.cop?0.6:rand(1.2,4);return;}')
+    R('const v=n.f.cop?62:44;n.vx','const v=n.f.v||(n.f.cop?62:44);n.vx')
+    # 교도소 풋살 5대5
+    i=s.index('#raceHud{display:none}#wrap.racing');s=s[:i]+open('futsal.css').read()+s[i:]
+    R('const RACE_DAY=5;',open('futsal.js').read()+'const RACE_DAY=5;')
+    R('+(raceNow()?"r":"")','+(raceNow()?"r":"")+(fsNow()?"f":"")')
+    R(' if(window.courtZ)PIX=',' if(fsNow())PIX=Math.max(1.5,Math.round((VW<640?.56:VH<520?.67:clamp(Math.min(VW/1350,VH/800),.67,1.5))*DPR*BLOCK*2)/2); /* 풋살: 경기장이 넓게 보이게 */\n if(window.courtZ)PIX=')
+    R('try{if(race)raceUpdate(STEP);','try{if(fs)fsUpdate(STEP);else if(race)raceUpdate(STEP);')
+    R('try{if(race)raceRender();','try{if(fs)fsRender();else if(race)raceRender();')
+    R('||player.inCar||race){keys[k]=true;','||player.inCar||race||fs){keys[k]=true;')
+    R('   else if(race)raceQuit();\n   return;}','   else if(fs)fsQuit();\n   else if(race)raceQuit();\n   return;}')
+    R(' if(mode!=="play"||race)return; /* 경주 중에는 방향키만 쓴다 */',' if(mode!=="play"||race)return; /* 경주 중에는 방향키만 쓴다 */\n if(fsKey(k,e))return;')
+    R(' meet:{x:896,y:1165,n:"☎️ 변호사',' futsal:{x:895,y:908,n:"⚽ 풋살 하기",go:1},\n meet:{x:896,y:1165,n:"☎️ 변호사')
+    R('D.ball?" (경험치)":" (형량 -"','D.go?" (5대5)":D.ball?" (경험치)":" (형량 -"')
+    R('   if(k==="meet")return pwMeet();','   if(k==="futsal")return fsStart();if(k==="meet")return pwMeet();')
+    R('/농구 하기/.test(label)?"농구":','/농구 하기/.test(label)?"농구":/풋살 하기/.test(label)?"풋살":')
+    R('초 동안 일·농구·식사를 할 수 있다','초 동안 일·농구·풋살·식사를 할 수 있다')
+    R('rec:clamp(d.rec|0,0,3),','rec:clamp(d.rec|0,0,3),fsw:clamp(d.fsw|0,0,99),')
+
+    R('title:"보이스피싱 조직",items:["','title:"보이스피싱 조직",items:["교도소 자유시간에 운동장에서 <b>풋살 5대5</b>를 할 수 있다. 수감자들과 한 팀이 되어 교도관 팀과 겨룬다. 이기면 경험치를 얻고 형이 줄어든다","')
+
     return s
