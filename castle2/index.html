@@ -25228,12 +25228,14 @@ function drumSound(p){if(msMute||!soundOn)return;try{AC=AC||new(window.AudioCont
  const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.05|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length); /* 북채가 가죽에 닿는 소리 */
  const l=AC.createBiquadFilter(),q=AC.createGain();l.type="lowpass";l.frequency.value=900;q.gain.value=.22;n.buffer=b;n.connect(l).connect(q).connect(E);n.start(t);}catch(e){}}
 /* ===== 세종대왕 동상에 말 걸기: 스무 번째에 훈민정음 해례본을 얻는다. 이미 누가 가졌거나 경매로 넘어간 것은 나오지 않는다 ===== */
-const SJ_N=20,SJ_SAY=["안녕하십니까, 전하","전하, 광화문에 또 왔습니다","오늘도 많은 사람이 지나갑니다","한글을 만들어 주셔서 고맙습니다","백성이 쉽게 배우라고 만드셨지요","덕분에 누구나 읽고 씁니다","스물여덟 글자였다고 들었습니다","밤늦도록 책을 읽으셨다지요","측우기 이야기도 들었습니다","전하, 이 도시를 지켜봐 주십시오"];let sjT=-9,sjI=0,sjWait=false;
+const SJ_N=10,SJ_SAY=["🧽 먼지를 털어 냈다","🧽 비둘기 똥을 닦았다","🧽 마른 잎을 치웠다","🧽 조금 반짝인다","🧽 얼룩을 문질렀다","🧽 빗물 자국을 닦았다","🧽 거미줄을 걷었다"];let sjT=-9,sjI=0,sjWait=false;
 const sjFree=()=>!rlHas("hunmin")&&!raOn("hunmin")&&!rlGone().hunmin&&!(auc&&auc.k==="hunmin");
-function sjTalk(){if(timeNow-sjT<1&&timeNow>=sjT||sjWait)return;sjT=timeNow;player.face=Math.atan2(1040-player.y,1300-player.x);player._dir=dirFromFace(player.face);floater(player.x,player.y-104,SJ_SAY[sjI++%SJ_SAY.length],"#ffe9a8");beep(392,.09,"triangle",.035);
+function stWipe(){let k=irand(0,SJ_SAY.length-1);if(k===sjI)k=(k+1)%SJ_SAY.length;sjI=k;if(Math.random()<.06){const m=irand(1,5)*100;player.money+=m;sCoin();updateHUD();floater(player.x,player.y-80,"🪙 틈에 낀 동전 "+m+"원","#ffd60a");return;}floater(player.x,player.y-80,SJ_SAY[k],"#cfd6e6");beep(520,.05,"triangle",.02);}
+function yiWipe(){if(timeNow-sjT<1&&timeNow>=sjT)return;sjT=timeNow;player.face=-Math.PI/2;player._dir=dirFromFace(player.face);stWipe();}
+function sjTalk(){if(timeNow-sjT<1&&timeNow>=sjT||sjWait)return;sjT=timeNow;player.face=Math.atan2(1040-player.y,1300-player.x);player._dir=dirFromFace(player.face);stWipe();
  if(player.dead||player.jailed||dgame||!sjFree()||story.sj>=SJ_N-1&&rlFull())return;story.sj=Math.min(SJ_N,(story.sj|0)+1);if(story.sj<SJ_N){if(story.sj%5===0)saveGame(false);return;}
  sjWait=true;let n=0;const go=()=>{if(!sjFree()||n++>120){sjWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}sjWait=false;story.sj=0;rlGet("hunmin");};burst(1300,960,"#ffd60a",50,260);setTimeout(go,900);}
-function sjAct(){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;const d=Math.hypot(Math.max(1230-player.x,0,player.x-1370),Math.max(1022-player.y,0,player.y-1068));return d<62?{label:"E 💬 세종대왕 동상에 말 걸기",x:1300,y:1040,fn:sjTalk}:null;}
+function sjAct(){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;const d=Math.hypot(Math.max(1230-player.x,0,player.x-1370),Math.max(1022-player.y,0,player.y-1068));return d<62?{label:"E 동상 닦기",x:1300,y:1040,fn:sjTalk}:null;}
 const drumFree=()=>!rlHas("sword")&&!raOn("sword")&&!rlGone().sword&&!(auc&&auc.k==="sword");
 function drumHit(D){if(timeNow-D.t<.22&&timeNow>=D.t)return;D.t=timeNow;drumSound(D.p);shake=Math.max(shake,1.5);
  if(player.dead||player.jailed||dgame||drWait||!drumFree())return;
@@ -25243,7 +25245,7 @@ function drumHit(D){if(timeNow-D.t<.22&&timeNow>=D.t)return;D.t=timeNow;drumSoun
  drWait=true;let n=0;const go=()=>{if(!drumFree()||n++>120){drWait=false;return;}if(mode!=="play"||player.dead||$("uiPanel").style.display==="flex"){setTimeout(go,1000);return;}drWait=false;story.dr=null;rlGet("sword");};
  burst(1300,1160,"#ffd60a",50,260);setTimeout(go,900);}
 function drumNear(r){if(inInterior||inStation||player.inCar||player.dead||player.pose)return null;let B=null,m=r;for(const D of DRUMS){const d=Math.hypot(D.x-player.x,D.y-player.y);if(d<m){m=d;B=D;}}return B;}
-function drumAct(){const D=drumNear(74);return D?{label:"E 북 치기",x:D.cx,y:D.cy,fn:()=>{player.face=Math.atan2(D.y-player.y,D.x-player.x);drumHit(D);}}:null;}
+function drumAct(){if(!inInterior&&!inStation&&!player.inCar&&!player.dead&&!player.pose&&Math.abs(player.x-1300)<27&&player.y>1290&&player.y<1410)return{label:"E 동상 닦기",x:1300,y:1330,fn:yiWipe};const D=drumNear(74);return D?{label:"E 북 치기",x:D.cx,y:D.cy,fn:()=>{player.face=Math.atan2(D.y-player.y,D.x-player.x);drumHit(D);}}:null;}
 function drumFx(im,h,b){const k=YI_W/im.naturalWidth;for(const D of DRUMS){const q=timeNow-D.t;if(q<0||q>.55)continue; /* 출렁임과 울림 */
   const s=1+.09*Math.exp(-q*9)*Math.cos(q*46),R=20,sx=(D.cx-R-(1300-YI_W/2))/k,sy=(D.cy-R-(b-h))/k,w=R*2/k;
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.beginPath();ctx.ellipse(D.cx,D.cy,R*s,(R-3)*s,0,0,7);ctx.clip();ctx.drawImage(im,sx,sy,w,w,D.cx-R*s,D.cy-R*s,R*2*s,R*2*s);ctx.restore();
@@ -31359,7 +31361,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p255";
+const BUILD="20261231-p256";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
