@@ -12923,7 +12923,7 @@ const newBank=()=>({dep:0,loan:0,t:0,late:0,shut:0,rob:0,bag:null}); /* bag: 아
 let bank=newBank(),heist=null;
 function bankLoad(d){bank=newBank();if(!d||typeof d!=="object")return;
  const n=(v,m)=>Number.isFinite(+v)?clamp(Math.floor(+v),0,m):0;
- bank={dep:n(d.dep,1e14),loan:n(d.loan,1e12),t:n(d.t,BANK_TICK),late:n(d.late,99),shut:n(d.shut,900),rob:n(d.rob,Date.now()),bag:d.bag&&typeof d.bag==="object"&&n(d.bag.v,2e8)>0?{v:n(d.bag.v,2e8),x:n(d.bag.x,W),y:n(d.bag.y,H)}:null};}
+ bank={dep:n(d.dep,1e14),loan:n(d.loan,1e12),t:n(d.t,BANK_TICK),late:n(d.late,99),shut:n(d.shut,900),rob:n(d.rob,Date.now()),bag:d.bag&&typeof d.bag==="object"&&n(d.bag.v,2e8)>0?{v:n(d.bag.v,2e8),x:n(d.bag.x,W),y:n(d.bag.y,H)}:null};bank.vl=clamp(+d.vl||0,0,1e9);if(d.sm&&Array.isArray(d.sm.m)){const g=d.sm.g;bank.sm={u:clamp(d.sm.u|0,0,12),g:g&&+g.d&&+g.v?{d:+g.d,v:clamp(+g.v,0,1e8)}:null,m:d.sm.m.filter(m=>m&&typeof m.t==="string").slice(-12).map(m=>({k:clamp(m.k|0,0,3),o:String(m.o||""),a:String(m.a||""),t:m.t,d:+m.d||0,v:clamp(+m.v||0,0,1e8),s:m.s?1:0,r:m.r?String(m.r):""}))};}}
 const loanMax=()=>Math.min(300000000,10000000*player.level);
 function bankSettle(){
  const got=Math.floor(Math.min(bank.dep,BANK_CAP)*.002);bank.dep+=got;let msg=got?"예금 이자 <b>+"+wonKo(got)+"</b>":"";
@@ -15127,11 +15127,11 @@ function knSpot(a,b,X,Y){X=X===undefined?player.x:X;Y=Y===undefined?player.y:Y;
   const q={x,y};collide(q,20);if(Math.hypot(q.x-x,q.y-y)<1&&![[0,60],[0,-60],[60,0],[-60,0]].every(s=>{const o={x:x+s[0],y:y+s[1]};collide(o,16);return Math.hypot(o.x-x-s[0],o.y-y-s[1])>1;}))return{x,y};}
  const o={x:player.x+60,y:player.y+20};collide(o,18);return{x:Math.round(o.x),y:Math.round(o.y)};}
 const knRunner=()=>citizens.find(c=>c._run&&!c.dead)||null;
-function knMark(){if(inInterior||inStation)return null;const r=knRunner();if(r)return r;if(sly.mk)return{x:sly.mk.x,y:sly.mk.y,flag:true};if(kn.mk)return kn.mk.e?(kn.mk.e.dead?null:kn.mk.e):{x:kn.mk.x,y:kn.mk.y,flag:true};return kn.st?{x:kn.st.x,y:kn.st.y,flag:true}:null;}
+function knMark(){if(inInterior||inStation)return null;const r=knRunner();if(r)return r;if(sly.mk)return{x:sly.mk.x,y:sly.mk.y,flag:true};if(sly.k==="vp"&&sly.s===2&&sly.a)return sly.a;if(kn.mk)return kn.mk.e?(kn.mk.e.dead?null:kn.mk.e):{x:kn.mk.x,y:kn.mk.y,flag:true};return kn.st?{x:kn.st.x,y:kn.st.y,flag:true}:null;}
 function knHud(){const r=knRunner(),nav="<button type='button' class='dgQuit' data-nav='kn'>길안내</button>",x=" <button type='button' class='dgQuit' data-nav='knx'>그만</button>";
- if(r)return"<br>🏃 <b>"+(r._run.sly?"달아나는 도둑":"돈 들고 튄 사람")+"</b> "+spotTxt(r)+"쫓아가서 잡기";const p=knMark();if(sly.mk)return"<br>📞 "+spotTxt(p)+"<b>전화한 사람</b> 찾기 "+nav+x;
+ if(r)return"<br>🏃 <b>"+(r._run.sly?"달아나는 도둑":"돈 들고 튄 사람")+"</b> "+spotTxt(r)+"쫓아가서 잡기";const p=knMark();if(sly.k==="vp"){const h=vpHud();if(h)return h;}
  if(kn.mk&&p)return"<br>💡 "+spotTxt(p)+kn.mk.n+" "+nav+x;return kn.st&&p?"<br>🧳 "+spotTxt(p)+"<b>숨겨 둔 가방</b> 찾기 "+nav+x:"";}
-function knNav(w){if(w==="knx"){if(sly.mk)slyReset();else if(kn.mk)kn.mk=null;else kn.st=null;updateHUD();return;}const p=knMark();if(p)startAutoNav({x:p.x,y:p.y+(p.flag?0:44),label:sly.mk?"전화가 걸려 온 곳":kn.mk?"들은 곳":"숨겨 둔 가방"});}
+function knNav(w){if(w==="knx"){if(sly.k==="vp")slyReset();else if(kn.mk)kn.mk=null;else kn.st=null;updateHUD();return;}const p=knMark();if(p)startAutoNav({x:p.x,y:p.y+(p.flag?0:44),label:sly.mk?sly.s===3?sly.H.name:"한강은행":kn.mk?"들은 곳":"숨겨 둔 가방"});}
 /* ---------- 정보 ---------- */
 const knWay=(x,y)=>{const w=devilWay(x,y);return w.endsWith("쪽")?w:w+"쪽";};
 function knBag(){if(kn.st)return null;const p=knSpot(520,1250);kn.st={x:p.x,y:p.y,v:Math.round(clamp(player.money*.02,4e5,1.2e7)*rand(.8,1.6)/1e4)*1e4,b:Math.random()<.3?1:0};kn.stT=kn.t+240;updateHUD();
@@ -15254,7 +15254,7 @@ function knTick(dt){if(player.dead||player.jailed||mode!=="play")return;kn.t+=dt
   const c=citizens.filter(c=>!c.dead&&!c.npcId&&!c.press&&!c.courtSit&&!isThrall(c)&&!(c.charmedT>0)&&c.panic<=0&&!c.act&&!c._enemyOfPlayer&&c.enc!==null&&dist(c,player)>80&&dist(c,player)<360).sort((a,b)=>dist(a,player)-dist(b,player))[0];
   if(c){kn.ap=rand(170,300);const r=Math.random();c.enc=side?(r<.4?"tip":r<.65?"sell":"scam"):r<.25?"tip":r<.42?"sell":r<.66?"scam":"hid";if(Math.random()<(bmWeekend()?.28:.13)*(bmKnown()?.4:1))c.enc="black";c._hey=20;c._heyF=0;}}}
 function knTouch(){const r=citizens.find(c=>c._run&&c._run.t>1.6&&!c.dead&&dist(c,player)<66);if(r)return{label:r._run.sly?"E 🖐 붙잡기":"E 🖐 사기꾼 붙잡기",x:r.x,y:r.y,fn:()=>{if(r._run)r._run.sly?slyCatch(r):knCatch(r);}};
- if(kn.st&&Math.hypot(kn.st.x-player.x,kn.st.y-player.y)<70)return{label:"E 🧳 숨겨 둔 가방 열기",x:kn.st.x,y:kn.st.y,fn:knOpen};return null;}
+ {const v=vpDoor();if(v)return v;}if(kn.st&&Math.hypot(kn.st.x-player.x,kn.st.y-player.y)<70)return{label:"E 🧳 숨겨 둔 가방 열기",x:kn.st.x,y:kn.st.y,fn:knOpen};return null;}
 function knOpen(){const s=kn.st;if(!s)return;kn.st=null;rlFind(.02);player.money+=s.v;sCoin();burst(s.x,s.y-10,"#ffd60a",44,260);floater(s.x,s.y-60,"🧳 +"+wonKo(s.v),"#ffd60a");
  if(s.b){for(let i=0;i<2;i++){const o={x:s.x+(i?90:-90),y:s.y+30};collide(o,16);const e=makeEnemy("city",o.x,o.y,"robber");e.aggro=true;enemies.push(e);floater(o.x,o.y-90,i?"그거 우리 거야!":"거기 서!","#ff8fa3");}toast("🧳 <b>+"+wonKo(s.v)+"</b> 가방 주인들이 나타났다!",3600);}else toast("🧳 <b>가방을 찾았다!</b> +"+wonKo(s.v),3200);updateHUD();saveGame(true);}
 /* 스토리 창의 인연 수첩 */
@@ -17958,7 +17958,7 @@ function openDevilPanel(){
    악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온 뒤 0부터 다시 찬다 ===== */
 const KARMA_MAX=100,KARMA={bad:{
  kill:["🩸","시민 해치기",.5],cop:["🚓","경찰·군인 해치기",.7],verdict:["🖋","이름을 적어 죽이기",1.5],car:["💥","차 터뜨리기",.3],prop:["🔨","길거리 시설 부수기",.08],
- fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3],beast:["🦁","맹수를 풀어 놓기",1.5]},good:{
+ fire:["🏢","건물에 불내기",.8],heli:["🚁","헬기 격추",2],steal:["🚗","달리는 차 빼앗기",.25],heist:["🏦","은행 털기",5],eat:["🖤","악마의 힘 삼키기",3],beast:["🦁","맹수를 풀어 놓기",1.5],scam:["💰","사기 친 돈 챙기기",2]},good:{
  help:["🤝","부탁 들어주기",4],robber:["👮","강도 제압",1],drunk:["🍾","취객 말리기",.6],killer:["🏅","위험한 범인 잡기",6],free:["✨","빙의 풀어 주기",1.5],lesser:["👹","하급 악마 물리치기",.4],
  loot:["🙏","빼앗긴 돈 돌려주기",1.5],revive:["🌅","죽은 사람 되살리기",3],name:["🕊","묶인 이름 풀어 주기",3],save:["💗","납치된 사람 구하기",12],zoo:["🐾","달아난 동물 돌려보내기",1],aid:["🩹","다친 사람 살리기",1]}};
 /* ===== 천사 (개발 중: 뼈대만 있고 게임에는 아직 나오지 않는다) =====
@@ -19300,7 +19300,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      if(c._poisonTick>0.5){c._poisonTick=0;
        damageEntity(c,(c.poisonDps||6)*0.5,0,"citizen",false);if(c.dead)return;}}
    if(c.stunT>0){c.vx*=0.8;c.vy*=0.8;c.x+=c.vx*dt;c.y+=c.vy*dt;collide(c,13);return;}
-   if(c.press&&tickPress(c,dt))return;if(c._run&&knRun(c,dt))return;if(c._sly&&slyMove(c,dt))return;if(c._slyP&&slyStand(c,dt))return;if(c._ffB){ffMove(c,dt);return;}
+   if(c.press&&tickPress(c,dt))return;if(c._run&&knRun(c,dt))return;if(c._sly&&slyMove(c,dt))return;if(c._ffB){ffMove(c,dt);return;}
    c.thanksT=Math.max(0,(c.thanksT||0)-dt);
    c.waveT=Math.max(0,(c.waveT||0)-dt);c.nodT=Math.max(0,(c.nodT||0)-dt);
    const pd=dist(c,player);
@@ -22434,6 +22434,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2026-12-31",title:"보이스피싱 조직",items:["자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
  {date:"2026-12-31",title:"홀덤 9인 테이블",items:["카지노 <b>화장실</b>에 걸어 들어갈 수 있다","마우스 표시가 <b>금테 두른 하얀 화살표</b>로 바뀌었다","홀덤은 실제처럼 카지노가 판마다 <b>팟의 5%</b>를 가져간다","텍사스 홀덤이 실제 카지노처럼 <b>9명까지</b> 앉는다. 보통 여섯 명쯤 있고, 사람들이 오가며 자리가 찬다"]},
  {date:"2026-12-31",title:"신호등과 도로, 카지노 칩",items:["<b>신호등</b>이 새 모습이다. 보행 신호에 남은 시간이 나온다","횡단보도와 정지선이 바뀌고 차선마다 <b>도로 화살표</b>가 생겼다","모든 길의 차가 오른쪽으로 다닌다","부서진 건물을 고치는 동안 <b>비계와 그물</b>이 쳐진다. 도시에 공사 중인 건물도 생겼다","카지노에서는 <b>환전소에서 칩으로 바꿔야</b> 게임을 할 수 있다. 딴 칩은 다시 돈으로 바꾼다","걸려 오는 <b>전화</b>가 진짜인지 가짜인지 말만으로는 알기 어렵다. 물어보고 맞는지 확인하자","휴대폰을 <b>가로로 눕혀서</b> 할 수 있다. 메뉴의 가로 화면을 누르면 된다","길에 서 있던 뜻 없는 입간판을 치웠다"]},
  {date:"2026-12-31",title:"새 레이싱",items:["레이싱이 <b>차 뒤에서 보는 3D 경주</b>로 바뀌었다. 내 차의 모양과 색, 튜닝이 그대로 나온다","<b>드리프트</b>로 게이지를 모아 <b>부스터</b>를 쓴다. 바닥 가속 발판과 출발 부스터도 있다","<b>가방</b>이 소모품·잡화·장비·유물·중요로 나뉜다. 물건을 끌어서 물약 칸에 넣거나 자리를 옮길 수 있다","카지노 환전소 안으로 걸어 들어갈 수 있다","말을 걸거나 쓸 수 있는 것의 바닥 표시가 깔끔한 노란 원으로 바뀌었다"]},
@@ -23674,7 +23675,7 @@ function fkInside(n){if(n.fk||n.npcId||n.sit||n.inJail||!n.sprite)return;const r
  if(/^pol[0-3]$/.test(n.sprite))k=q?q[1]:fkPick(COP_FK)[0];else if(FK_IN[n.sprite])k=q?q[1]:pick(FK_IN[n.sprite]);
  else{const m=/^cit([0-7])$/.exec(n.sprite);if(m){if(q)k=q[1]!=="fire"?q[1]:/^소방관$/.test(r)&&!interiorNPCs.some(o=>/소방구/.test(o.role||""))?(n.role="소방대장 소방구",n.hp=n.maxhp=400,"ff10"):"ff"+irand(1,9);else{const L=CIT_FK.filter(c=>c[1]===+m[1]);if(L.length)k=fkPick(L)[0];}}}
  if(k)fkSet(n,k);}
-function makeInteriorNPCs(kind,desc){makeInteriorNPCs0(kind,desc);interiorNPCs.forEach(fkInside);}
+function makeInteriorNPCs(kind,desc){makeInteriorNPCs0(kind,desc);interiorNPCs.forEach(fkInside);vpRoom(desc||inInterior);}
 function makeInteriorNPCs0(kind,desc){
  interiorNPCs=[];interiorAlertT=0;
  if(desc&&(desc.floor||1)===1)interiorCrimeT=-99;
@@ -24196,7 +24197,7 @@ function inTalkTo(){ /* 옆에 있는 사람. 직원은 계산대 너머에서�
  if(wanted>0||interiorAlertT>0||!inInterior||inInterior.kind==="home"||inInterior.kind==="zoo"||inInterior.kind==="bank"&&heist)return null;let b=null,bd=1e9;
  for(const n of interiorNPCs){if(n.dead||n.beast||n.entryDelay>0||n.panic>0||n.stunT>0||n.charmedT>0||isThrall(n)||n.rival||n.pursuit||n.aiState&&n.aiState!=="calm")continue;const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<(n.clerk||/가수|연주자|딜러/.test(n.role||"")?215:n.role?95:66)&&d<bd){bd=d;b=n;}}return b;}
 function inTalk(n){
- if(n._sly){slyStaff(n);return;}
+ if(n._vp){if(sly.k==="vp"&&sly.s===3)vpTalk(n);return;}if(n._sly){slyStaff(n);return;}
  if(n.hkA){storyDlg({sprite:"killer3",name:"유영칠",sub:"조사받는 중",lines:[pick(HK_ASKSAY)]});return;}
  const K=mnShop(n),KI=K&&mnI(K),nm=KI?KI.j+" "+KI.n:n.role||"손님",sv=interiorPoints().filter(p=>Math.hypot(p.x-n.x,p.y-n.y)<230&&(n.clerk||/안내|경찰|직원|소방|신부|딜러|환전원|바텐더/.test(nm))&&!/나가기|엘리베이터|앉기|숨기|계단|가기$|자판기|눕기|자기/.test(p.label)).sort((a,b)=>Math.hypot(a.x-n.x,a.y-n.y)-Math.hypot(b.x-n.x,b.y-n.y)).slice(0,2);
  if(!n.sit){n.face=Math.atan2(player.y-n.y,player.x-n.x);n.wait=Math.max(n.wait||0,4);n.vx=n.vy=0;}player.face=Math.atan2(n.y-player.y,n.x-player.x);player._dir=dirFromFace(player.face);
@@ -24206,6 +24207,7 @@ function inTalk(n){
  show(inSay(n));beep(587,.1,"triangle",.04);}
 function interiorInteract(){
  if(escRide)return null;
+ {const n=sly.k==="vp"&&sly.s===3&&interiorNPCs.filter(n=>n._vp&&!n.dead&&Math.hypot(n.x-player.x,n.y+30-player.y)<100).sort((a,b)=>(b._vb|0)-(a._vb|0)||dist(a,player)-dist(b,player))[0];if(n)return{label:"E 💬 "+n.role+"에게 말 걸기",x:n.x,y:n.y,fn:()=>vpTalk(n)};}
  {const n=wanted<=0&&interiorNPCs.find(n=>(GANG[n.npcId]||n.npcId==="hg-sera")&&!isThrall(n)&&!n.dead&&Math.hypot(n.x-player.x,n.y+20-player.y)<86);
   if(n)return{label:"E 💬 "+showName(n)+"에게 말 걸기",x:n.x,y:n.y,fn:()=>openGangPanel(n)};}
  {const n=wanted<=0&&interiorNPCs.find(n=>NAMED_COPS[n.npcId]&&!isThrall(n)&&!n.dead&&n.aiState==="calm"&&Math.hypot(n.x-player.x,n.y+40-player.y)<92);
@@ -26538,14 +26540,14 @@ function bvAskNo(i){ /* 줄지 말지는 그 사람 마음 */
  if(Math.random()<[.4,.35,.3,.35,.4,.55][i]+S.f[i]*.12-S.g[i]*.15+(player.level>=20?.12:0)){p.o=1;p.q=0;if(i!==2)nameKnownIds.add(i<2?AUC_WHO[i][0]:"r"+(i-3));rvLike(i,.3);sCoin();toast("📱 <b>"+whoN(i)+"</b>의 번호를 받았다<br>화면의 <b>휴대폰</b>에서 문자를 보낼 수 있다",4800);saveGame(true);return phSay(i,"numY")+"<br><b>"+phNo(i)+"</b>";}
  p.q=Date.now();rvLike(i,.15);return phSay(i,"numN");}
 /* ===== 휴대폰 화면 ===== */
-const phUn=()=>(story.rv?rvS().ph.reduce((a,p)=>a+(p.o?p.u:0),0):0)+mnUn(),phTime=t=>{const d=new Date(t+(9+timeOffsetH)*36e5);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
+const phUn=()=>(story.rv?rvS().ph.reduce((a,p)=>a+(p.o?p.u:0),0):0)+mnUn()+vpBox().u,phTime=t=>{const d=new Date(t+(9+timeOffsetH)*36e5);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
 const phFace=(i,z)=>'<div style="flex:0 0 '+z+'px;height:'+z+'px;border-radius:50%;background-color:#2a2230;background-image:url('+npcArt(AUC_WHO[i][0])+');background-size:1300% auto;background-position:66.666% 0;background-repeat:no-repeat"></div>';
 function phBadge(){const m=$("btnPh"),n=phUn();if(m&&m._n!==n){const up=n>(m._n||0);m._n=n;{m.classList.toggle("phNew",n>0);m.querySelector("b").textContent=n>9?"9+":n||"";m.setAttribute("aria-label",n?"휴대폰 열기, 새 문자 "+n+"개":"휴대폰 열기");if(up){m.classList.remove("phRing");void m.offsetWidth;m.classList.add("phRing");}else m.classList.remove("phRing");}}}
 function openPhone(){
  if(player.jailed||player.prison){toast("📱 갇혀 있는 동안에는 휴대폰을 쓸 수 없다",2400);return;}
- const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o).sort((a,b)=>{const q=i=>{const m=S.ph[i].m;return m.length?m[m.length-1][2]:0;};return q(b)-q(a);});phLive=null;const MNL=mnList();
+ const S=rvS(),L=[0,1,2,3,4,5].filter(i=>S.ph[i].o).sort((a,b)=>{const q=i=>{const m=S.ph[i].m;return m.length?m[m.length-1][2]:0;};return q(b)-q(a);});phLive=null;const MNL=vpRow()+mnList();
  openPanel(phBar()+'<div class="phTop"><div><b>문자</b><small>번호를 아는 사람</small></div><button class="panelX" id="uiClose" aria-label="닫기">✕</button></div><div id="phList">'+(L.length?L.map(i=>{const p=S.ph[i],m=p.m[p.m.length-1];return'<button class="dBtn" data-ph="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left">'+phFace(i,46)+'<span style="flex:1;min-width:0"><b>'+whoN(i)+'</b> <small style="opacity:.6">'+phNo(i)+'</small><br><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">'+(m?(m[0]?"":"나: ")+escHtml(m[1]):"아직 나눈 문자가 없다")+'</small></span>'+(p.u?'<i class="phDot">'+p.u+'</i>':"")+'</button>';}).join(""):MNL?"":'<div class="sk" style="line-height:1.6">아직 아는 번호가 없다.<br>조직 사람이나 서울시장, 악마 계약자, 가게 주인과 직원을 만나 <b>말 걸기</b>를 누르고 번호를 물어보자. 줄지 말지는 그 사람 마음이다.</div>')+MNL+'</div><button class="dBtn" id="phRich">🏙 서울 부자 순위</button>');phSkin();
- $("uiClose").onclick=closePanel;$("phRich").onclick=()=>openRich();$("uiCard").querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>openChat(+b.dataset.ph));$("uiCard").querySelectorAll("[data-mn]").forEach(b=>b.onclick=()=>openMan(b.dataset.mn));}
+ $("uiClose").onclick=closePanel;$("phRich").onclick=()=>openRich();{const v=$("uiCard").querySelector("[data-vp]");if(v)v.onclick=vpInbox;}$("uiCard").querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>openChat(+b.dataset.ph));$("uiCard").querySelectorAll("[data-mn]").forEach(b=>b.onclick=()=>openMan(b.dataset.mn));}
 let phTmp=[],phBusy=0,_phS="";
 /* 휴대폰 그림(phone-v1)을 테두리로 쓰는 화면 */
 const phBar=()=>'<div class="phBar"><span>'+phTime(Date.now())+'</span><i></i><span><svg width="38" height="12" viewBox="0 0 38 12"><path d="M1 11V8M5 11V6M9 11V3.5M13 11V1" stroke="#fff" stroke-width="2.4"/><rect x="19" y="1.5" width="16" height="9" rx="2" fill="none" stroke="#fff"/><rect x="21" y="3.5" width="10" height="5" fill="#fff"/><path d="M37 4.5v3" stroke="#fff" stroke-width="1.6"/></svg></span></div>';
@@ -27217,9 +27219,9 @@ function hkHtml(){const q=story.hk;if(!q)return"";const E=hkEv();
  return'<div class="gradeTitle" style="color:#ff8a94">🕯 히든 스토리 「주인 없는 물건」</div><div class="sk" style="text-align:left">'+(q.s>5?"🏅 칭호 <b>마지막 조각을 막은 자</b><br>✅ 조각 "+q.n+"개에서 범인을 잡았다. 범인은 교도소에 있다":hkT())+(q.s<6?"<br>"+hkLeft():"")+(hkVl()?"<br>"+["🪆 메모: “"+VL_Z[0][q.z>>2&1]+"”","🥅 연못 청소용 뜰채","📄 접힌 쪽지: “"+VL_Z[1][q.z>>1&1]+"”","🖼 수첩: “그 자리에는 잉어가 오지 않는다”"].map((t,i)=>q.v>>(i+3)&1?t:"▫ 실마리 ???").join("<br>"):"")+(hkVl()&&q.o?"<br><br>📋 살펴본 물건 <b>"+VL_IT.filter((a,i)=>q.o>>i&1).length+"/"+VL_IT.length+"</b><br>"+VL_IT.map((a,i)=>q.o>>i&1?"☑ "+a[3]+" · "+a[4]+(q.r>>i&1?" · 증거물 아님":" · 보고 안 함")+(i===7&&q.v&16?" · 챙겼다":""):"").filter(Boolean).join("<br>")+"<br>":"")+"<br>"+HK_CLUE[q.k][0]+" 첫 단서: "+HK_CLUE[q.k][1]+"<br>"+HK_EV.map((e,i)=>E[i]?"📁 "+e:"▫ ???").join("<br>")+"</div>"+(hkSpot()?'<button class="dBtn" id="hkGo">🕯 길안내</button>':"");}
 /* ===== 조용한 범죄자들: 소매치기단 · 차 도둑 · 전화 사기 · 변장 도둑 =====
    시민과 똑같이 생겼고 이름표도 예고도 없다. 한 번에 한 사건만 나온다. 저장하지 않는다 */
-const SLY_PAY=3000000,SLY_NM={pick:"소매치기",car:"차량 절도",call:"전화 사기",staff:"변장 절도"};
+const SLY_PAY=3000000,SLY_NM={pick:"소매치기",car:"차량 절도",vp:"전화 사기",staff:"변장 절도"};
 let sly={t:rand(110,170)};
-const slyCallAt=()=>{try{const v=+localStorage.getItem("castle-call")||0;return v>Date.now()+36e5?0:v;}catch(e){return slyCallAt.m||0;}},slyCallSet=()=>{const v=Date.now()+rand(30,50)*6e4;slyCallAt.m=v;try{localStorage.setItem("castle-call",v);}catch(e){}};let slyWho=-1;
+const slyCallAt=()=>{try{const v=+localStorage.getItem("castle-vp")||0;return v>Date.now()+36e5?0:v;}catch(e){return slyCallAt.m||0;}},slyCallSet=()=>{const v=Date.now()+rand(25,45)*6e4;slyCallAt.m=v;try{localStorage.setItem("castle-vp",v);}catch(e){}};
 const slyReset=(a,b)=>{citizens.forEach(c=>{c._sly=null;c._slyC=null;});interiorNPCs.forEach(n=>{n._sly=null;});cars.forEach(c=>{c._slyC=null;});sly={t:rand(a||260,b||420),last:sly.k||sly.last};updateHUD();};
 const slyOk=c=>!c.dead&&!c.npcId&&!c.fix&&!c.press&&!c.courtSit&&!c._run&&!c._brw&&!c._cuf&&!c._deal&&!isThrall(c)&&!(c.charmedT>0)&&!(c.panic>0)&&!c._enemyOfPlayer;
 const slyFree=()=>hkCalm()&&!ride&&!war&&!hkTail()&&!knRunner()&&!enemies.some(e=>!e.dead&&(e.aggro||e._hk)&&dist(e,player)<520);
@@ -27231,13 +27233,13 @@ function slyStart(k){ /* 준비가 안 되면 false */
  if(k==="car"){if(inInterior||inStation||player.inCar)return false;
   const v=myCars().filter(c=>!c.dead&&!c.burning&&!c.driver&&!c.towT&&!isRudolph(c)&&dist(c,player)>190&&dist(c,player)<950).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(!v)return false;
   const a=near(0,420,v)[0];if(!a)return false;sly={k,s:0,a:slyMe(a,"car"),v,q:0,end:70};return true;}
- if(k==="call"){if(player.inCar||inInterior||inStation||Date.now()<slyCallAt()||player.money+bank.dep<3000000)return false;sly={k,s:0};slyRing();return true;}
+ if(k==="vp"){if(inInterior||inStation||player.inCar||player.money<3000000||Date.now()<slyCallAt())return false;const c=near(90,430,player)[0];if(!c)return false;slyCallSet();sly={k,s:0,a:slyMe(c,"vp"),sayT:.5,end:75};return true;}
  if(k==="staff"){if(!inInterior||!["shop","conv","food"].includes(inInterior.kind)||foodHall()||(inInterior.floor||1)>1)return false;
   const n=interiorNPCs.filter(n=>!n.dead&&!n.clerk&&n.role==="손님"&&!n.sit)[0];if(!n)return false;n.role="직원";n._sly="staff";n.stay=true;sly={k,s:0,n,at:inInterior.name};return true;}
  return false;}
 const slyWalk=(c,x,y,sp,dt)=>{const d=Math.hypot(x-c.x,y-c.y);if(d>10)steer(c,x,y,sp,dt);else{c.vx*=.7;c.vy*=.7;}c.x+=c.vx*dt;c.y+=c.vy*dt;c.walk+=dt*Math.hypot(c.vx,c.vy)*WALK_RATE;collide(c,13);return d;};
 function slyMove(c,dt){ /* true면 이 시민의 걸음을 대신했다 */
- if(sly.a!==c&&sly.b!==c){c._sly=null;return false;}if(sly.s!==0)return false;c.act=null;c.chatWith=null;c.path=null;c.needPath=true;
+ if(sly.a!==c&&sly.b!==c){c._sly=null;return false;}if(sly.k==="vp")return vpMove(c,dt);if(sly.s!==0)return false;c.act=null;c.chatWith=null;c.path=null;c.needPath=true;
  if(sly.k==="pick"){const d=dist(c,player);
   if(c._sly==="talk"){if(d>74)slyWalk(c,player.x,player.y,112,dt);else{c.vx*=.6;c.vy*=.6;c.face=Math.atan2(player.y-c.y,player.x-c.x);if(!sly.q){sly.q=1;c.waveT=1.4;floater(c.x,c.y-92,pick(["저기요, 역이 어느 쪽이에요?","실례지만 지금 몇 시예요?","사진 한 장만 찍어 주실래요?"]),"#fff");}}return true;}
   const gx=player.x+(c.x<player.x?-34:34);if(sly.q)slyWalk(c,gx,player.y+4,118,dt);else if(d>210)slyWalk(c,player.x,player.y,92,dt);else{c.vx*=.7;c.vy*=.7;}
@@ -27263,9 +27265,9 @@ function slyCarBack(v,ram){ /* 도둑을 끌어내리거나 막아 세웠다 */
  toast(ram?"🚗 <b>차를 막아 세웠다!</b> 도둑이 차를 버리고 뛰어간다":"🚗 <b>내 차를 되찾았다!</b> 도둑이 뛰어간다",3800);carFind=v===player.inCar?null:v;saveGame(true);}
 function slyBolt(c,v,quiet){closePanel();c._sly=c._sly||"pick";c._run={v:v||0,t:0,a:Math.atan2(c.y-player.y,c.x-player.x),n:0,sly:sly.k};c.act=null;c.chatWith=null;c.path=null;sly.s=2;sly.a=c;sly.mk=null;
  if(!quiet)toast("🏃 <b>눈치채고 달아난다!</b> 쫓아가서 붙잡자",3000);updateHUD();}
-const slyBusT=()=>sly.k==="pick"&&sly.s===1&&sly.told||sly.k==="call"&&sly.s===2&&sly.ps;
+const slyBusT=()=>sly.k==="pick"&&sly.s===1&&sly.told;
 function slyTalk(c){ /* 시민에게 말을 걸었을 때. 물어볼 것이 있으면 먼저 묻는다 */
- if(c._free){c._free=0;return false;}if(!slyOk(c)||sly.s===2&&sly.k!=="call")return false;if(!slyBusT())return false;
+ if(c._free){c._free=0;return false;}if(sly.k==="vp"){if(sly.a!==c)return false;if(!sly.s){vpAsk(c);return true;}if(sly.s===2){slyBolt(c,0);return true;}return false;}if(!slyOk(c)||sly.s===2)return false;if(!slyBusT())return false;
  const call=sly.k==="call",bye={t:"지나간다",fn:closePanel},chat={t:"💬 그냥 이야기하기",fn:()=>{c._free=1;openTalkPanel(c);}},acc={t:call?"📞 “방금 전화한 사람, 당신이죠?”":"🖐 “주머니 좀 보여 주세요”",fn:()=>slyAccuse(c)};
  if(call){knDlg(c,{t:c===sly.a?pick(["…지금 통화 중이라서요. 나중에요.","고객… 아니, 친구랑 통화하던 중이었어요."]):pick(["안녕하세요. 무슨 일이세요?","전화요? 저는 여기서 친구 기다리는데요."]),btns:[acc,chat,bye]});return true;}
  const T=sly.a,way=T&&!T.dead?knWay(T.x,T.y):"저쪽";
@@ -27276,7 +27278,7 @@ function slyAccuse(c){
  slySorry(c,()=>knDlg(c,{t:pick(["뭐라고요? 사람을 뭘로 보고! 정말 기분 나쁘네요.","제가요? 지금 저를 <b>도둑으로 모는 거예요?</b>"])+"<br><br>사과하며 <b>"+wonKo(slyFine())+"</b>을 건넸다.",btns:[{t:"죄송합니다",g:1,fn:closePanel}]}));}
 const slyFine=()=>Math.round(clamp(player.money*.001,20000,500000)/1e4)*1e4;
 function slySorry(c,show){const f=Math.min(player.money,slyFine());show();player.money-=f;if(c&&c.enc!==undefined)c.enc=null;updateHUD();}
-function slyCatch(c){const R=c._run;if(!R)return;rlFind(.015);
+function slyCatch(c){const R=c._run;if(!R)return;rlFind(.015);if(R.sly==="vp"){vpCatch(c);return;}
  if(!R.re&&Math.random()<.35){R.re=1;R.t=0;R.n=0;c.waveT=0;floater(c.x,c.y-94,pick(["이거 놔!","비켜!"]),"#ffd9d9");player.vx-=Math.cos(R.a)*160;player.vy-=Math.sin(R.a)*160;shake=4;beep(170,.12,"square",.05);toast("💢 뿌리치고 다시 달아난다!",1800);return;}
  const v=R.v,why=SLY_NM[R.sly],nm=showName(c);c._run=null;c.vx=c.vy=0;burst(c.x,c.y-30,"#ffd60a",20,180);const back=m=>{const w=v+m;if(w){player.money+=w;sCoin();floater(player.x,player.y-92,"+"+wonKo(w),"#ffd60a");}};
  const got=v?"훔친 <b>"+wonKo(v)+"</b>을 돌려받았다.":"";let done=0;const fin=f=>()=>{if(done)return;done=1;closePanel();f();slyReset();saveGame(true);};
@@ -27284,28 +27286,101 @@ function slyCatch(c){const R=c._run;if(!R)return;rlFind(.015);
   btns:[{t:"🚔 경찰에 넘긴다 (사례금 "+wonKo(SLY_PAY)+")",g:1,fn:fin(()=>{back(SLY_PAY);addKarma("good","robber");c._sly=null;c._cuf={why};lawIn(c);toast("🚔 <b>"+why+"범을 경찰에 넘겼다</b><br>"+got+" 사례금 <b>+"+wonKo(SLY_PAY)+"</b>",4600);})},
    {t:"🙏 다시는 그러지 말라고 하고 보내 준다",fn:fin(()=>{back(0);addKarma("good","help");c.panic=0;c.needPath=true;toast("🙏 고개를 숙이고 돌아갔다. "+got,3200);})}]});}
 function slyGone(c){const R=c._run;c._run=null;c._sly=null;toast(R.v?"💨 놓쳤다. <b>"+wonKo(R.v)+"</b>이 그대로 사라졌다":"💨 사람들 사이로 사라졌다",3400);slyReset();saveGame(true);}
-/* ---------- 전화 ---------- */
-const SLY_CALL=[ /* 진짜와 사기가 똑같은 말로 걸려 온다. 물어본 것이 실제와 맞는지로 가린다 */
- {n:"한강은행",s:"고객센터",l:["안녕하세요, 한강은행입니다. 고객님 계좌에서 <b>평소와 다른 이체 신청</b>이 있어 잠시 멈춰 두었습니다.","본인이 하신 게 아니면 바로 취소해 드리겠습니다. 취소해 드릴까요?"],g:"취소된 이체 금액",q:"“제 예금이 얼마인데요?”",
-  a:b=>{const d=bank.dep;return b?"조회되는 예금은 <b>"+wonKo(slyNear(d))+"</b>입니다. 맞으시죠?":d>=1e4?"조회되는 예금은 <b>"+wonKo(Math.floor(d/1e4)*1e4)+"</b>입니다. 맞으시죠?":"지금 <b>남아 있는 예금은 없으십니다</b>. 맞으시죠?";}},
- {n:"종로경찰서",s:"민원실",l:["종로경찰서입니다. 전에 신고된 사건에서 <b>돌려드릴 돈</b>이 확인돼 연락드렸습니다.","전화로도 바로 접수됩니다. 지금 진행할까요?"],g:"돌려받은 돈",q:"“제 이름으로 된 차가 몇 대죠?”"},
- {n:"한강은행",s:"이용 확인 담당",l:["한강은행입니다. 고객님께 <b>돌려드릴 수수료</b>가 있어 연락드렸습니다.","오늘 안에 처리해 드리려고 합니다. 이 전화로 진행할까요?"],g:"돌려받은 수수료",q:"“제 대출은 얼마 남았죠?”",
-  a:b=>{const d=bank.loan;return b?"남은 대출은 <b>"+wonKo(slyNear(d))+"</b>으로 나옵니다.":d>=1e4?"남은 대출은 <b>"+wonKo(Math.floor(d/1e4)*1e4)+"</b>으로 나옵니다.":"남은 대출은 <b>없으십니다</b>.";}}];
-SLY_CALL[1].a=b=>{const n=myCars().length,k=b?(n?n+pick([1,2,n>1?-1:3]):irand(1,2)):n;return k?"등록된 차는 <b>"+k+"대</b>로 나옵니다. 맞으시죠?":"등록된 차는 <b>없는 것</b>으로 나옵니다. 맞으시죠?";};
-const slyNear=d=>d>=1e4?Math.max(1e4,Math.round(d*pick([.6,.7,1.3,1.5])/1e4)*1e4+(d<5e4?5e4:0)):pick([120,350,780,1500])*1e4;
-function slyRing(i,b){slyCallSet();if(i===undefined){i=pick([0,1,2].filter(n=>n!==slyWho));slyWho=i;}const C=SLY_CALL[i],bad=b===undefined?Math.random()<.55:!!b;beep(880,.09,"square",.03);setTimeout(()=>beep(880,.09,"square",.03),190);
- const amt=Math.max(100000,Math.round(Math.min((player.money+bank.dep)*.02,3e7)/1e4)*1e4),end=f=>()=>{closePanel();f();};sly.bad=bad;
- const show=(l,asked)=>storyDlg({sprite:C.n==="한강은행"?"bteller":"cop0",name:C.n,sub:"📱 전화 · "+C.s,lines:l,btns:[
-  {t:"📱 진행해 달라고 한다",fn:end(()=>{if(!bad){const g=irand(5,30)*100000;player.money+=g;sCoin();toast("📱 <b>"+C.n+"</b>에서 "+C.g+" <b>"+wonKo(g)+"</b>이 들어왔다",4200);slyReset();return;}
-   let r=amt;const a=Math.min(player.money,r);player.money-=a;r-=a;bank.dep=Math.max(0,bank.dep-r);sly.v=amt;sly.s=1;sly.w=rand(14,20);sly.lost=1;toast("📱 접수됐다는 문자가 왔다",2600);updateHUD();saveGame(true);})},
-  ...(asked?[]:[{t:"❓ "+C.q,fn:()=>show([C.a(bad)],1)}]),
-  {t:"📵 전화를 끊는다",fn:end(()=>{toast(bad?"📵 전화를 끊었다":"📵 전화를 끊었다. 잠시 뒤 <b>“받지 않으셔서 다음에 연락드리겠습니다”</b>라는 문자가 왔다",3800);slyReset();})},
-  {t:"🎧 말없이 주변 소리를 들어 본다",fn:end(()=>{if(!bad){toast("📱 “고객님? …바쁘신가 봐요. 다음에 연락드리겠습니다.” 진짜였다",3800);slyReset();return;}sly.v=0;slyTrace("📱 통화 너머로 <b>거리 소리</b>가 들린다. 멀지 않은 곳이다");})}]});show(C.l,0);}
-function slyTrace(m){const p=knSpot(520,1000);sly.s=2;sly.mk=p;sly.ps=null;sly.a=null;sly.end=420;toast(m+"<br>"+spotTxt(p)+"근처에서 전화하는 사람을 찾아보자",5600);updateHUD();}
-/* 사기범이 있는 곳: 셋 가운데 한 사람만 진짜로 통화를 이어 간다 */
-function slyPlace(){const p=sly.mk,L=[0,1,2].map(i=>{const c=Object.assign(makeCitizen(),{x:p.x+(i-1)*78,y:p.y+(i%2)*46,wait:999,speed:0,umbrella:false,enc:null,_slyP:1});collide(c,14);c.zone={x0:c.x-30,x1:c.x+30,y0:c.y-30,y1:c.y+30};citizens.push(c);return c;});
- sly.ps=L;sly.a=slyMe(L[irand(0,2)],"call");sly.sayT=1.5;}
-function slyStand(c,dt){if(!sly.ps||!sly.ps.includes(c)){c._slyP=0;c.speed=rand(26,44);c.wait=0;c.needPath=true;return false;}c.vx=c.vy=0;c.act=c.chatWith=null;if(dist(c,player)>130)c.face=Math.PI/2;return true;}
+/* ---------- 보이스피싱 조직 ----------
+   속은 시민(s0) → 은행 앞 수거책 찾기(s1) → 몰래 뒤쫓기(s2) → 사무실(s3) → 우두머리가 달아나면 잡기(s4)
+   bank.sm {m:[{k 0 진짜·1 가짜·2 고마운 시민·3 사기꾼의 인사, o 보낸 곳, a 주소, t 말, d 시각, v 금액, s 0 그대로·1 끝남}], u 안 읽은 수} · bank.vl 속아서 빼앗긴 내 돈 */
+const VP_ORG=[
+ {n:"한강은행",w:["한강은헹","힌강은행","한강은행-환급","한걍은행"],l:["받지 않으신 이자 {v}이 있습니다. 오늘까지 아래 주소에서 받아 주세요.","수수료 환급금 {v}이 남아 있습니다. 아래 주소에서 받으실 수 있습니다."]},
+ {n:"서울시청",w:["서을시청","서울시쳥","서울시청-환급","서울시첨"],l:["더 내신 세금 {v}을 돌려드립니다. 아래 주소에서 확인해 주세요.","취소된 주차 과태료 {v}을 돌려드립니다. 아래 주소에서 받아 주세요."]},
+ {n:"서울택배",w:["서울택베","서울텍배","서울택배-반송","서율택배"],l:["배송 중 물건이 상해 보상금 {v}이 나왔습니다. 아래 주소에서 받아 주세요.","늦은 배송에 대한 보상금 {v}이 있습니다. 아래 주소에서 받아 주세요."]}];
+const VP_T0=["어떡해… 돈이 다 나갔어…","은행이라고 했는데…","왜 전화를 안 받지…"],VP_TW=["네, 고객님. 한강은행입니다","안전 계좌로 옮기셔야 합니다","오늘까지 안 하시면 큰일 납니다","네, 어머님. 천천히 누르세요"];
+let vpSmsT=rand(420,780),vpRv=0;
+const vpBox=()=>bank.sm||(bank.sm={m:[],u:0}),vpV=(a,lo,hi)=>Math.round(clamp(player.money*a,lo,hi)/1e4)*1e4;
+function vpPush(o){const B=vpBox();B.m.push({s:0,d:Date.now(),...o});if(B.m.length>12)B.m.shift();B.u++;phBadge();saveGame(false);}
+function vpSms(bad){const i=irand(0,2),O=VP_ORG[i];if(bad===undefined)bad=Math.random()<.6;const v=vpV(.004,1e5,3e6);vpPush({k:bad?1:0,o:O.n,a:(bad?pick(O.w):O.n)+".kr",t:pick(O.l).replace("{v}",wonKo(v)),v});}
+function vpTick(dt){
+ if(player.dead||player.jailed||player.prison)return;
+ if((vpSmsT-=dt)<=0){vpSmsT=rand(1100,1900);if(vpBox().u<1&&player.money>=3e6)vpSms();}
+ const B=vpBox();if(B.g&&Date.now()>B.g.d){const v=B.g.v;B.g=null;vpPush({k:2,o:"도와주신 분께",a:"",t:"그때 돈을 되찾아 주셔서 정말 고맙습니다. 가게가 다시 문을 열었어요. 작은 마음이지만 "+wonKo(v)+"을 보냅니다.",v});}
+ if(vpRv>0&&(vpRv-=dt)<=0){if(inInterior||inStation||player.inCar||!slyFree()||wanted>0){vpRv=12;return;}vpRv=0;
+  for(let i=0;i<3;i++){const p=knSpot(300,430),e=makeEnemy("city",p.x,p.y,"robber");e.aggro=true;enemies.push(e);if(!i)floater(e.x,e.y-90,"우리 돈 들고 간 게 너지!","#ff8fa3");}
+  toast("💢 <b>전화 사기 조직이 돈을 찾으러 왔다</b>",3200);}}
+const vpRow=()=>{const B=vpBox(),m=B.m[B.m.length-1];return m?'<button class="dBtn" data-vp="1" style="display:flex;align-items:center;gap:11px;text-align:left"><span style="flex:0 0 46px;height:46px;border-radius:50%;background:#3b4a63;display:flex;align-items:center;justify-content:center;font-size:22px">✉</span><span style="flex:1;min-width:0"><b>알림 문자</b><br><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">['+escHtml(m.o)+'] '+escHtml(m.t)+'</small></span>'+(B.u?'<i class="phDot">'+B.u+'</i>':"")+'</button>':"";};
+function vpInbox(){const B=vpBox();B.u=0;phBadge();
+ openPanel(phBar()+'<div class="phTop"><button id="phBk" type="button" aria-label="뒤로">‹</button><div><b>알림 문자</b><small>모르는 주소는 잘 보고 누르기</small></div><button class="panelX" id="uiClose" aria-label="닫기">✕</button></div><div id="phList">'+
+  B.m.map((m,i)=>({m,i})).reverse().map(({m,i})=>'<div class="sk" style="margin-bottom:9px"><b>['+escHtml(m.o)+']</b> <small style="opacity:.7">'+phTime(m.d)+'</small><br>'+escHtml(m.t)+(m.a?'<br><b style="letter-spacing:.5px">'+escHtml(m.a)+'</b>':"")+
+   (m.s||m.k===3?(m.s&&m.r?'<br><small>'+escHtml(m.r)+'</small>':""):m.k===2?'<button class="dBtn gold" data-vo="'+i+'">받기</button>':'<button class="dBtn" data-vo="'+i+'">주소 열기</button><button class="dBtn" data-vr="'+i+'">🚔 사기로 신고하기</button>')+'</div>').join("")+'</div>');phSkin();
+ $("uiClose").onclick=closePanel;$("phBk").onclick=openPhone;const C=$("uiCard");
+ C.querySelectorAll("[data-vo]").forEach(b=>b.onclick=()=>vpOpen(B.m[+b.dataset.vo]));C.querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>vpReport(B.m[+b.dataset.vr]));}
+const vpEnd=(m,r)=>{m.s=1;m.r=r;},vpGet=v=>{player.money+=v;sCoin();updateHUD();saveGame(true);};
+function vpOpen(m){if(!m||m.s)return;
+ if(m.k===2){vpEnd(m,"받았다");vpGet(m.v);toast("💛 고마운 시민에게서 <b>+"+wonKo(m.v)+"</b>을 받았다",3200);vpInbox();return;}
+ openPanel(phBar()+'<div class="phTop"><button id="phBk" type="button" aria-label="뒤로">‹</button><div><b>'+escHtml(m.a)+'</b><small>'+escHtml(m.o)+'</small></div><button class="panelX" id="uiClose" aria-label="닫기">✕</button></div><div id="phList"><div class="sk">받으실 금액<br><b style="font-size:22px">'+wonKo(m.v)+'</b><br><br>'+(m.k?"돈을 받으려면 <b>확인 앱을 설치</b>하고 계좌 비밀번호를 눌러 주세요.":"본인 이름만 확인하면 바로 넣어 드립니다.")+'</div><button class="dBtn gold" id="vpGo">'+(m.k?"설치하고 비밀번호 누르기":"이름 확인하고 받기")+'</button><button class="dBtn" id="vpNo">그만두기</button></div>');phSkin();
+ $("uiClose").onclick=closePanel;$("phBk").onclick=$("vpNo").onclick=vpInbox;$("vpGo").onclick=()=>{if(m.s)return;if(!m.k){vpEnd(m,"진짜였다. 돈을 받았다");vpGet(m.v);toast("✅ 진짜였다. <b>+"+wonKo(m.v)+"</b>",3000);vpInbox();return;}vpHit(m);};}
+function vpHit(m){ /* 속았다: 돈은 바로 빠지고 화면은 천천히 보여 준다 */
+ const v=Math.min(Math.max(0,player.money),vpV(.05,1e5,5e7)),was=player.money;vpEnd(m,"가짜였다. "+wonKo(v)+"을 빼앗겼다");player.money-=v;bank.vl=(bank.vl||0)+v;updateHUD();saveGame(true);
+ openPanel(phBar()+'<div id="phList"><div class="sk" id="vpS" aria-live="polite"><b id="vpT">확인 앱을 설치하고 있습니다</b><div style="height:12px;border-radius:6px;background:rgba(0,0,0,.35);margin:12px 0;overflow:hidden"><div id="vpP" style="height:100%;width:0;background:#4ade80"></div></div><span id="vpN">가진 돈 '+wonKo(was)+'</span></div></div>');phSkin();
+ const P=$("vpP"),t0=Date.now(),step=()=>{if(!P.isConnected)return;const t=(Date.now()-t0)/1000;P.style.width=Math.min(99,t*45)+"%";
+  if(t>2.2){const k=Math.min(1,(t-2.2)/1.8);$("vpT").textContent=k<1?"…어? 돈이 빠져나가고 있다":"이체가 끝났습니다";P.style.background="#ff3b4a";$("vpN").innerHTML="가진 돈 "+wonKo(Math.round(was-v*k));if(Math.random()<.5)beep(300-k*140,.05,"square",.03);if(k>=1){fin();return;}}setTimeout(step,70);},
+ fin=()=>{shake=7;$("vpS").innerHTML='<b style="font-size:19px">🎣 보이스피싱에 당했다!</b><br><br><b>-'+wonKo(v)+'</b><br><br>주소를 다시 보니 <b>'+escHtml(m.a)+'</b>이었다. 진짜는 '+escHtml(m.o)+'.kr이다.<br><br>새 문자: “고객님 덕분에 오늘 점심은 소고기 먹습니다 ^^”';
+  const L=$("phList"),b=(t,g,f)=>{const e=document.createElement("button");e.className="dBtn"+(g?" gold":"");e.textContent=t;e.onclick=f;L.appendChild(e);};b("🔎 내 돈을 찾으러 간다",1,()=>{closePanel();vpBank("📱 경찰이 말했다. <b>수거책</b>이 곧 은행에서 돈을 뽑는다");});b("오늘은 잊는다",0,closePanel);};step();}
+function vpReport(m){if(!m||m.s)return;if(!m.k){vpEnd(m,"진짜 문자였다. 받을 돈을 놓쳤다");toast("🚔 확인해 보니 <b>진짜 문자</b>였다. 받을 돈을 놓쳤다",3400);saveGame(false);vpInbox();return;}
+ vpEnd(m,"가짜였다. 신고했다");vpGet(5e5);closePanel();vpBank("🚔 <b>가짜 문자를 알아봤다!</b> 신고 보상 +"+wonKo(5e5)+"<br><b>수거책</b>이 곧 은행에서 돈을 뽑는다고 한다");}
+/* ---- 사건 ---- */
+const VP_HQ=/오피스|빌딩|테크노|법조|무역|타워|학원가|프레스|교보/;
+const vpFront=b=>{const o={x:b.x+b.w/2,y:b.y+b.h+44};collide(o,16);return o;};
+function vpBank(msg){ /* 가까운 은행 앞으로 */
+ if(sly.k&&sly.k!=="vp"){toast(msg+"<br>지금 하던 일이 끝나면 다시 알아보자",4600);return;}
+ const near=(L,o)=>L.sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y)),K=near(BUILDINGS.filter(b=>/한강은행/.test(b.name)),player)[0];if(!K)return;
+ const H=pick(near(BUILDINGS.filter(b=>VP_HQ.test(b.name)&&buildingKind(b)==="lobby"&&!landKey(b.name)&&!(b.fire>0)&&buildingFloors({name:b.name,kind:"lobby"})>4),K).slice(0,3).filter((b,i)=>!i||Math.hypot(b.x-K.x,b.y-K.y)<2000));if(!H)return;
+ slyReset();const p=vpFront(K);sly={k:"vp",s:1,mk:p,H,f:irand(2,Math.min(7,buildingFloors({name:H.name,kind:"lobby"})-2)),m:vpV(.01,3e6,3e7),end:900};slyCallSet();toast(msg+"<br>"+spotTxt(p)+"은행 앞에서 돈을 뽑아 나오는 사람을 찾자",5600);updateHUD();}
+function vpAsk(c){const v=vpV(.01,3e6,3e7);knDlg(c,{t:"방금 은행이라는 전화를 받고… 시키는 대로 <b>"+wonKo(v)+"</b>을 보냈어요. 다시 거니까 없는 번호래요.<br><br>돈 뽑으러 온 사람만 잡아도 찾을 수 있다는데… 혹시 도와주실 수 있어요?",btns:[
+  {t:"🔎 제가 찾아볼게요",g:1,fn:()=>{closePanel();c._sly=null;c.waveT=1.2;sly.a=null;vpBank("🙏 “정말요? 고맙습니다. <b>한강은행</b>에서 뽑는다고 들었어요.”");}},
+  {t:"경찰에 먼저 신고하세요",fn:()=>{closePanel();floater(c.x,c.y-90,"네… 그럴게요","#fff");slyReset();}}]});}
+function vpMove(c,dt){ /* 사건에 나오는 사람의 걸음 */
+ if(sly.s===0){c.act=null;c.chatWith=null;c.path=null;c.vx*=.7;c.vy*=.7;if(dist(c,player)<200)c.face=Math.atan2(player.y-c.y,player.x-c.x);if((sly.sayT-=dt)<=0){sly.sayT=rand(6,9);if(inView(c.x,c.y,0))floater(c.x,c.y-90,pick(VP_T0),"#fff");}return true;}
+ if(sly.s===1&&sly.ps){c.vx=c.vy=0;c.face=Math.PI/2;return true;}
+ if(sly.s!==2)return false;c.act=null;c.chatWith=null;c.panic=0;
+ const g=sly.g;sly.t2=(sly.t2||0)+dt;if(!sly.P||!sly.P.length||(sly.pt-=dt)<=0){sly.pt=9;sly.P=clickPath(g.x,g.y,c);}
+ while(sly.P.length>1&&Math.hypot(sly.P[0].x-c.x,sly.P[0].y-c.y)<16)sly.P.shift();const w=sly.P[0]||g,ox=c.x,oy=c.y;slyWalk(c,w.x,w.y,104,dt);if(sly.P.length===1&&Math.hypot(w.x-c.x,w.y-c.y)<14)sly.P=[];
+ if(Math.hypot(c.x-ox,c.y-oy)<12*dt){if((sly.sk=(sly.sk||0)+dt)>1.5){sly.sk=0;sly.P=null;const o={x:c.x+rand(-60,60),y:c.y+rand(-60,60)};collide(o,14);c.x=o.x;c.y=o.y;}}else sly.sk=0;
+ const D=dist(c,player);if(Math.hypot(g.x-c.x,g.y-c.y)<46||sly.t2>95&&!inView(c.x,c.y,40)){citizens=citizens.filter(o=>o!==c);sly.a=null;vpHere("🏢 <b>"+sly.H.name+" "+sly.f+"층</b>으로 올라갔다");return true;}
+ if(D<125&&stealthT<=0&&sly.t2>6){if((sly.sus=(sly.sus||0)+dt)>1.6){slyBolt(c,0);return true;}if(!sly.w1&&sly.sus>.5){sly.w1=1;floater(c.x,c.y-90,"…누가 따라오나?","#ffd9d9");}}else sly.sus=Math.max(0,(sly.sus||0)-dt*.6);
+ if(D>980){if((sly.far=(sly.far||0)+dt)>6){slyReset();toast("💨 수거책을 놓쳤다"+(bank.vl?"<br>빼앗긴 돈은 다음에 다시 찾을 수 있다":""),3400);}}else sly.far=0;return true;}
+function vpHere(m){sly.s=3;sly.ps=null;sly.mk=vpFront(sly.H);sly.end=600;toast(m+"<br>"+spotTxt(sly.mk)+"건물 앞에서 따라 올라가자",5200);updateHUD();}
+function vpSpawn(){ /* 은행 앞 세 사람 가운데 한 사람만 수거책 */
+ const p=sly.mk;sly.ps=[0,1,2].map(i=>{const c=Object.assign(makeCitizen(),{x:p.x+(i-1)*84,y:p.y+(i%2)*30,umbrella:false,enc:null});collide(c,14);citizens.push(c);return c;});
+ sly.a=slyMe(sly.ps[irand(0,2)],"vp");sly.w=5;sly.sayT=1.2;}
+function vpStep(dt){ /* slyTick에서 부른다 */
+ if(sly.s===4){if((sly.end-=dt)<=0){slyReset();toast("💨 멀리 달아났다",2400);return;}if(!inInterior&&!inStation&&!sly.a){const c=Object.assign(makeCitizen(),{x:player.x+pick([-1,1])*130,y:player.y+50,sprite:sly.sp||"cit0",fk:sly.fk||null,_fs:sly.sp||"cit0",enc:null,_sly:"vp"});collide(c,14);citizens.push(c);slyBolt(c,0,1);toast("🏃 <b>저기 돈 가방을 들고 뛴다!</b>",2400);}return;}
+ if((sly.end-=dt)<=0){const s=sly.s;slyReset();if(s)toast("💨 전화 사기 조직이 자리를 옮겼다",3000);return;}
+ if(!sly.s){if(player.inCar||wanted>0)slyReset(60,120);return;}
+ if(sly.s===1&&!inInterior&&!inStation){const D=dist(sly.mk,player);if(!sly.ps){if(D<640&&!inView(sly.mk.x,sly.mk.y,60)||D<300)vpSpawn();return;}
+  if(D>560)return;if((sly.sayT-=dt)<=0){sly.sayT=2.1;const o=pick(sly.ps.filter(c=>c!==sly.a));if(o)floater(o.x,o.y-90,pick(["비밀번호가 뭐였더라","월급 들어왔다","응, 은행 앞이야"]),"#fff");}
+  if((sly.w-=dt)<=0){const c=sly.a;floater(c.x,c.y-92,pick(["네, 방금 다 뽑았어요. 지금 올라갈게요","실장님, 현금 찾았습니다. 갑니다"]),"#ffe08a");sly.ps.forEach(o=>{o.needPath=true;o.wait=rand(1,4);});sly.ps=null;sly.mk=null;sly.s=2;sly.g=vpFront(sly.H);sly.t2=0;sly.end=240;toast("👀 <b>저 사람이다.</b> 너무 가까이 가지 말고 뒤따라가자",3800);updateHUD();}}
+ else if(sly.s===3&&inInterior&&interiorNPCs.some(n=>n._vp)&&(sly.sayT=(sly.sayT||0)-dt)<=0){sly.sayT=rand(2.4,4);const n=pick(interiorNPCs.filter(n=>n._vp&&!n._vb&&!n.dead));if(n)floater(n.x,n.y-90,pick(VP_TW),"#fff");}}
+const vpDoor=()=>sly.k==="vp"&&sly.s===3&&sly.mk&&!player.inCar&&Math.hypot(sly.mk.x-player.x,sly.mk.y-player.y)<84?{label:"E 🏢 "+sly.f+"층으로 따라 올라가기",x:sly.mk.x,y:sly.mk.y,fn:()=>{const b=sly.H;if(b.fire>0){toast("🔥 건물에 불이 났다",2200);return;}interiorReturn={x:player.x,y:player.y};enterInterior({kind:"lobby",zoo:null,name:b.name,shopKey:b.name+"|"+b.x+"|"+b.y,price:0,heal:0,brand:null,floor:sly.f},true);toast("🏢 <b>"+b.name+" "+sly.f+"층</b><br>평범한 사무실 같은데, 모두 은행원처럼 통화하고 있다",4400);}}:null;
+function vpRoom(d){if(!d||sly.k!=="vp"||sly.s!==3||d.kind!=="lobby"||d.shopKey!==sly.H.name+"|"+sly.H.x+"|"+sly.H.y||(d.floor||1)!==sly.f)return;const L=interiorNPCs.filter(n=>!n.hostileKind);L.forEach(n=>{n._vp=1;n._sly="vp";n.stay=true;n.wait=999;fkSet(n,pick(["office-f","store"]));});const b=L.find(n=>/팀장|임원|대표/.test(n.role||""))||L[L.length-1];if(b){b._vb=1;b.role="실장";fkSet(b,"bankm");}}
+const vpSum=()=>Math.round(sly.m*3/1e4)*1e4;
+function vpTalk(n){player.face=Math.atan2(n.y-player.y,n.x-player.x);const P=(t,B)=>{openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>💬 '+(n._vb?"실장":"직원")+'</h2><div class="sk">“'+t+'”</div>'+B.map((b,i)=>'<button class="dBtn'+(b.g?" gold":"")+'" data-vb="'+i+'">'+b.t+'</button>').join(""));$("uiClose").onclick=closePanel;$("uiCard").querySelectorAll("[data-vb]").forEach(e=>e.onclick=()=>{const f=B[+e.dataset.vb].f;closePanel();f();});};
+ if(!n._vb){P(pick(["네, 고객님, 잠시만요… 어떻게 오셨어요? 여기는 <b>평범한 회사</b>인데요.","저는 시키는 대로 전화만 했어요. 돈은 전부 <b>실장님</b>이 갖고 있어요."]),[{t:"알겠어요",f:()=>{}}]);return;}
+ const V=vpSum(),own=bank.vl||0;P("…여기까지 어떻게 왔어요? 하, 좋아요. 금고에 <b>"+wonKo(V)+"</b> 있습니다. 어떻게 할까요?"+(own?"<br><br>아, 장부를 보니 당신이 보낸 <b>"+wonKo(own)+"</b>도 여기 있네요.":""),[
+  {t:"🚔 경찰에 모두 넘긴다 (사례금 "+wonKo(SLY_PAY*2)+")",g:1,f:()=>vpDo("cop",n)},{t:"🙏 속은 사람들에게 돈을 돌려준다",f:()=>vpDo("back",n)},{t:"💰 금고의 돈을 내가 챙긴다 (+"+wonKo(V)+")",f:()=>vpDo("take",n)},{t:"조금 더 둘러본다",f:()=>{}}]);}
+function vpDo(k,n){if(sly.k!=="vp"||sly.s!==3||!interiorNPCs.includes(n)||n.dead)return;sly.ch=k;
+ if(k!=="take"&&Math.random()<.45){sly.s=4;sly.mk=null;sly.a=null;sly.sp=n.sprite;sly.fk=n.fk;sly.end=45;interiorNPCs=interiorNPCs.filter(o=>o!==n);beep(300,.2,"sawtooth",.05);toast("🏃 <b>실장이 돈 가방을 들고 문으로 뛰었다!</b><br>밖으로 쫓아 나가자",4200);updateHUD();return;}vpWin();}
+function vpWin(){const k=sly.ch,V=vpSum(),own=bank.vl||0;bank.vl=0;player.money+=own;const mine=own?"<br>빼앗겼던 내 돈 <b>+"+wonKo(own)+"</b>도 되찾았다":"";interiorNPCs=interiorNPCs.filter(n=>!n._vp);
+ if(k==="take"){player.money+=V;addKarma("bad","scam");vpRv=rand(150,280);toast("💰 <b>+"+wonKo(V)+"</b>을 챙겼다. 조직이 가만있지 않을 것이다"+mine,5000);}
+ else if(k==="back"){addKarma("good","loot");vpBox().g={d:Date.now()+rand(6,14)*6e4,v:Math.round(V*.35/1e4)*1e4};toast("🙏 <b>속은 사람들이 돈을 돌려받았다</b>"+mine,5000);news("속보: 전화 사기로 빼앗긴 돈이 피해자들에게 돌아갔습니다. 도와준 사람은 이름을 밝히지 않았습니다.");}
+ else{player.money+=SLY_PAY*2;addKarma("good","robber");toast("🚔 <b>전화 사기 조직을 경찰에 넘겼다</b><br>사례금 <b>+"+wonKo(SLY_PAY*2)+"</b>"+mine,5000);news("속보: "+sly.H.name+"에 숨어 있던 전화 사기 조직이 붙잡혔습니다.");}
+ sCoin();slyReset();saveGame(true);}
+function vpCatch(c){c._run=null;c.vx=c.vy=0;burst(c.x,c.y-30,"#ffd60a",20,180);const cuf=()=>{c._sly=null;c._cuf={why:"전화 사기"};lawIn(c);};
+ if(sly.ch){knDlg(c,{sub:"🖐 붙잡았다 · 전화 사기 조직 실장",t:"헉… 헉… 알았어요. 돈 가방, 여기 있어요.",btns:[{t:sly.ch==="cop"?"🚔 경찰에 넘긴다":"🙏 돈을 돌려주러 간다",g:1,fn:()=>{closePanel();if(sly.k!=="vp"||!sly.ch)return;cuf();vpWin();}}]});return;}
+ let done=0;const one=f=>()=>{if(done)return;done=1;closePanel();f();};
+ knDlg(c,{sub:"🖐 붙잡았다 · 수거책",t:"저는 돈만 옮겼어요! 시키는 사람은 따로 있어요.",btns:[{t:"🏢 사무실이 어디인지 말하게 한다",g:1,fn:one(()=>{cuf();sly.a=null;vpHere("🏢 “<b>"+sly.H.name+" "+sly.f+"층</b>이에요. 진짜예요!”");})},
+  {t:"🚔 여기서 경찰에 넘기고 끝낸다 (사례금 "+wonKo(SLY_PAY)+")",fn:one(()=>{cuf();player.money+=SLY_PAY;addKarma("good","robber");toast("🚔 수거책을 넘겼다. 사례금 <b>+"+wonKo(SLY_PAY)+"</b>",3200);slyReset();saveGame(true);})}]});}
+function vpHud(){const g=" <button type='button' class='dgQuit' data-nav='kn'>길안내</button>",x=" <button type='button' class='dgQuit' data-nav='knx'>그만</button>";
+ if(sly.s===1&&sly.mk)return"<br>🏦 "+spotTxt(sly.mk)+"<b>돈 뽑는 사람</b> 찾기"+g+x;if(sly.s===2&&sly.a){const D=dist(sly.a,player),n=D<170,f=D>720;return"<br>👀 "+spotTxt(sly.a)+"<b>뒤쫓기</b> · <b style=\"color:"+(n||f?"#ff8fa3":"#4ade80")+"\">"+(n?"너무 가깝다":f?"너무 멀다":"거리 좋음")+"</b>"+x;}
+ if(sly.s===3)return"<br>🏢 "+(inInterior?"<b>실장</b>과 이야기하기":spotTxt(sly.mk)+"<b>"+sly.H.name+" "+sly.f+"층</b>"+g)+x;return"";}
 /* ---------- 가게 안: 직원인 척하는 사람 ---------- */
 function slyStaff(n){player.face=Math.atan2(n.y-player.y,n.x-player.x);
  const show=l=>{openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>💬 직원</h2>'+'<div class="sk">“'+l+'”</div><button class="dBtn" id="inMore">💬 더 이야기하기</button><button class="dBtn" id="slyId">🪪 명찰을 보여 달라고 한다</button>');
@@ -27314,9 +27389,9 @@ function slyStaff(n){player.face=Math.atan2(n.y-player.y,n.x-player.x);
 const SLY_SAY=["어, 어서 오세요. 계산대요? 음… <b>저쪽 어딘가</b>에 있을 거예요.","가격이요? 그게… 비싸요. 아마도요.","저도 여기 <b>오늘 처음</b>… 아니, 오래 일했어요.","사장님이요? 어… 키가 크신 분?","창고는 직원만… 아, 제가 직원이죠. 네."];
 function slyBadge(nm){const f=Math.min(player.money,50000);player.money-=f;updateHUD();openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button><h2>💬 '+nm+'</h2><div class="sk">“여기 명찰이요. 이 자리에서 <b>'+irand(2,9)+'년째</b> 일하고 있는데요.”<br><br>미안해서 음료수를 샀다. -'+wonKo(f)+'</div><button class="dBtn gold" id="slyOk">죄송합니다</button>');$("uiClose").onclick=$("slyOk").onclick=closePanel;}
 /* ---------- 매 순간 ---------- */
-function slyTick(dt){if(mode!=="play")return;const pn=$("uiPanel").style.display==="flex";
+function slyTick(dt){if(mode!=="play")return;vpTick(dt);const pn=$("uiPanel").style.display==="flex";
  if(!sly.k){if(pn||player.dead)return;const at=inInterior&&inInterior.name;if(at!==sly.at0){sly.at0=at;if(at&&sly.t<60&&slyFree()&&Math.random()<.4&&slyStart("staff"))return;} /* 변장 도둑은 가게에 막 들어섰을 때만 */
-  if((sly.t-=dt)>0)return;const keep=sly.last,K=["pick","car","call"].sort(()=>Math.random()-.5).sort((a,b)=>(a===keep)-(b===keep));if(slyFree())for(const k of K)if(slyStart(k)){sly.last=k;return;}sly.t=8;return;}
+  if((sly.t-=dt)>0)return;const keep=sly.last,K=["pick","car","vp"].sort(()=>Math.random()-.5).sort((a,b)=>(a===keep)-(b===keep));if(slyFree())for(const k of K)if(slyStart(k)){sly.last=k;return;}sly.t=8;return;}
  if(player.dead||player.jailed||player.prison){if(sly.v&&sly.v._slyC)slyCarLost(1);else slyReset();return;}
  const T=sly.a;if(T&&T.dead){const v=T._run?T._run.v:+sly.v||0;T._run=null;if(sly.k!=="car"&&v){player.money+=v;toast("💰 빼앗긴 <b>"+wonKo(v)+"</b>을 되찾았다",2600);}slyReset();return;}
  if(T&&(isThrall(T)||T.charmedT>0||!citizens.includes(T))||T&&!T._run&&dist(T,player)>1450&&!sly.mk){slyReset();return;}
@@ -27326,10 +27401,7 @@ function slyTick(dt){if(mode!=="play")return;const pn=$("uiPanel").style.display
  if(sly.k==="pick"){if(sly.s===1&&!sly.told&&(sly.w-=dt)<=0){sly.told=1;floater(player.x,player.y-92,"…?","#fff");toast("👛 지갑이 가벼워진 것 같다. 조금 전에 <b>누가 옆을 스쳐 갔지?</b>",5200);}}
  else if(sly.k==="car"){if(!sly.s){if(sly.v.dead||sly.v===player.inCar||!cars.includes(sly.v))slyReset(60,120);return;}
   if(sly.s===1){if(!sly.v._slyC){slyReset();return;}if(!sly.told&&(sly.w-=dt)<=0){sly.told=1;carFind=sly.v;toast("🚗 <b>어? 내 "+myCarName(sly.v)+"이(가) 움직이고 있다</b><br>"+spotTxt(sly.v)+"화살표를 따라 쫓아가자",5200);}}}
- else if(sly.k==="call"){if(sly.s===1&&(sly.w-=dt)<=0){if(!slyFree()||inInterior||inStation){sly.w=3;return;}slyTrace("📱 은행에 물어보니 <b>그런 직원은 없다</b>고 한다. 경찰이 전화 건 곳을 알려 줬다");}
-  else if(sly.s===2){if((sly.end-=dt)<=0){slyReset();toast("💨 전화 사기범이 자리를 옮겼다",3000);return;}
-   if(!sly.ps&&!inInterior&&!inStation&&dist(sly.mk,player)<620&&!inView(sly.mk.x,sly.mk.y,60))slyPlace();else if(!sly.ps&&!inInterior&&!inStation&&dist(sly.mk,player)<260)slyPlace();
-   if(sly.ps&&sly.a&&(sly.sayT-=dt)<=0){sly.sayT=rand(3.5,6);const o=Math.random()<.6?sly.a:pick(sly.ps);floater(o.x,o.y-90,o===sly.a?pick(["네, 고객님…","안전 계좌로 보내 주시면…","오늘까지 하셔야 해요"]):pick(["응, 거의 다 왔어?","📱 답장이 없네","배고프다"]),"#fff");}}}
+ else if(sly.k==="vp"){vpStep(dt);if(!sly.k)return;}
  else if(sly.k==="staff"){if(!sly.s){if(!inInterior||inInterior.name!==sly.at){const nm=sly.at;slyReset();if(Math.random()<.6)news("속보: "+nm+"에서 직원 옷을 입은 사람이 물건을 들고 사라졌습니다. 매장에는 그런 직원이 없었습니다.");}
    else if(sly.n&&(sly.n.dead||!interiorNPCs.includes(sly.n))&&!(inInterior.floor>1))slyReset();}
   else if(sly.s===1){if((sly.end-=dt)<=0){toast("💨 변장한 도둑이 멀리 달아났다",2800);slyReset();}
@@ -31763,7 +31835,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-283";
+const BUILD="20261231-284";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
