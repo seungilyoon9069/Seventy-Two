@@ -10176,8 +10176,8 @@ let trial=null,crimeLog={};
 const LAWYERS={
  none:{icon:"🙋",name:"변호사 없이 혼자",bonus:0,fee:()=>0,ds:"무료 · 도움 없음"},
  gov:{icon:"📘",name:"국선 변호사",bonus:0,fee:()=>0,ds:"무료 · 증거를 가끔 막아 준다 · 가끔 A급, 아주 드물게 S급이 온다"},
- pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>3000000*Math.max(1,st),ds:"문지호부터 진 적 없는 권무혁까지 고른다"},
- top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>30000000*Math.max(1,st),ds:"증거를 거의 다 막고 좋은 답도 알려준다"},
+ pro:{icon:"👔",name:"변호사 선임",bonus:1,fee:st=>500000*Math.max(1,st),ds:"문지호부터 진 적 없는 권무혁까지 고른다"},
+ top:{icon:"💼",name:"최고 로펌 선임",bonus:2,fee:st=>5000000*Math.max(1,st),ds:"증거를 거의 다 막고 좋은 답도 알려준다"},
  mine:{icon:"👑",name:"내 수하 변호사",bonus:2,fee:()=>0,ds:"무료 · 최고 로펌만큼 열심히 변호한다"}};
 /* 판사나 변호사를 영혼 종속으로 수하로 삼으면 내 재판을 조종할 수 있다 */
 function thrallIn(id){return thralls.find(s=>!s.t.dead&&(s.t.npcId===id||(id==="lawyer"&&/^lawyer\d/.test(s.t.npcId||""))))||null;}
@@ -10367,7 +10367,7 @@ const PRO_LAW={jiho:{npc:"lawyer03",n:"문지호",def:.6,b:-1,fee:.5,ds:"다정�
  yun:{npc:"lawyer",n:"윤세아",def:.7,b:0,fee:1,ds:"형사 전문 · 무난하게 잘한다",say:[""],y:"",x:""},
  doyun:{npc:"lawyer04",n:"한도윤",def:.78,b:0,fee:2,tip:1,ds:"침착한 논리파 · 좋은 답도 알려준다",say:[" 이상이 첫째, 둘째는 필요도 없겠군요."," 감정이 아니라 기록으로 말씀드리는 겁니다."],y:"👓 한도윤이 안경을 밀어 올리며 자료를 덮었다",x:"👓 한도윤이 조용히 다음 자료를 폈다"},
  seorin:{npc:"lawyer05",n:"백서린",def:.86,b:1,fee:5,tip:1,ds:"거의 지지 않는다 · 좋은 답도 알려준다",say:[" 검사님, 준비가 그것뿐인가요?"," 더 하실 말씀 있으세요? 없으시겠죠."],y:"💄 백서린이 여유롭게 웃으며 머리를 넘겼다",x:"💄 백서린이 “흥, 하나쯤은 드리죠” 하고 웃었다"},
- muhyeok:{npc:"lawyer06",n:"권무혁",def:.97,b:2,fee:20,tip:1,ds:"진 적 없는 전설 · 좋은 답도 알려준다",say:[" 재판장님도 이미 아시리라 믿습니다."," 젊은 검사님, 이건 내가 가르친 내용일 텐데."],y:"🥂 권무혁이 눈짓 한 번으로 법정을 조용하게 만들었다",x:"🥂 권무혁이 미소를 거두고 소매를 매만졌다"}};
+ muhyeok:{npc:"lawyer06",n:"권무혁",def:.97,b:2,fee:15,tip:1,ds:"진 적 없는 전설 · 좋은 답도 알려준다",say:[" 재판장님도 이미 아시리라 믿습니다."," 젊은 검사님, 이건 내가 가르친 내용일 텐데."],y:"🥂 권무혁이 눈짓 한 번으로 법정을 조용하게 만들었다",x:"🥂 권무혁이 미소를 거두고 소매를 매만졌다"}};
 const proOf=t=>t&&t.lawyer==="pro"?PRO_LAW[t.pr]||PRO_LAW.yun:null;
 const stut=s=>{let n=0;return s.replace(/(^|[ “])([가-힣])(?=[가-힣])/g,(m,a,b)=>n++%3?m:a+b+", "+b);};
 function trialAsk(t){
@@ -31790,7 +31790,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p267";
+const BUILD="20261231-p268";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
