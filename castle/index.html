@@ -12127,13 +12127,23 @@ function crewSoft(o){
  const g=crewMode(),k=kindOfEnt(o);if(g===3)return false;if(k==="citizen"||k==="police")return true;if(g!==1||koTough(o,"enemy"))return false;
  return crewDanger(o)<4.5&&player.hp>player.maxhp*.1&&crewHits.filter(q=>q.p&&timeNow-q.t<4&&!q.e.dead).length<3;}
 /* 죽이지 않고 재운다. 약한 사람은 한 번에, 경찰은 몇 번, 특공대장 같은 센 사람은 한참 버틴다 */
+/* 내 용병이 쓰러뜨렸거나 재운 상대를 퀘스트에 센다. 보상과 평판, 범죄는 바뀌지 않는다. 한 사람은 한 번만 센다 */
+function crewQuest(o,k){
+ if(timeNow-(o._cq===undefined?-99:o._cq)<60&&timeNow>=o._cq)return;o._cq=timeNow;
+ if(dgame&&dgame.tgt===o)dgameHit("target");
+ if(k==="lesser"||k==="possessed")kills.demon++;
+ else if(k==="city"){kills.city++;if(o.sub==="robber")kills.robber=(kills.robber||0)+1;storyHit(o.sub,o);if(!o._st&&!o._tf&&!o._cg){const b=o.npcId==="hg-boss"?"hgBoss":o.npcId==="ic-boss"?"icBoss":"";if(b){kills[b]=(kills[b]||0)+1;hgOf().lv[o.npcId]=Math.min(TF_MAX,tfLv(o.npcId)+1);}}}
+ else if(k==="contractor"){kills.contractor++;if(o.mayor)kills.mayor=(kills.mayor||0)+1;storyHit(o.rival?"rival":"contractor",o);}
+ else if(k==="police"){if(stealthT>0||!citizens.some(c=>!c.dead&&c!==o&&dist(c,o)<320&&lineOfSight(c.x,c.y,o.x,o.y))&&!police.some(q=>q!==o&&!q.dead&&dist(q,o)<380&&lineOfSight(q.x,q.y,o.x,o.y)))kills.copSecret=(kills.copSecret||0)+1;}
+ checkObjective();updateHUD();}
+const cqNew=o=>!(timeNow-o._cq<60&&timeNow>=o._cq); /* 용병이 재워서 이미 센 사람을 내가 마저 쓰러뜨려도 두 번 세지 않는다 */
 function crewKnock(c,o,dmg,ang){
  if(koOn(o))return;const k=kindOfEnt(o),need=k==="citizen"?1:(o.maxhp||60)*(o.swatBoss||o.boss?1.1:o.soldier||o.swat?.6:.3);
  if(timeNow-(o._kdT||-99)>6)o._kd=0;o._kdT=timeNow;o._kd=(o._kd||0)+dmg;o.hurtT=.25;inView(o.x,o.y,20)&&sHit();
  o.vx=(o.vx||0)+Math.cos(ang)*110;o.vy=(o.vy||0)+Math.sin(ang)*110;burst(o.x,o.y-46,"#ffd60a",7,120);
  if(o._kd<need){if(timeNow-(o._kdF||-9)>1){o._kdF=timeNow;floater(o.x,o.y-96,"버틴다!","#ffe9a8");}return;}
  const T=12;o._kd=0;o.stunT=Math.max(o.stunT||0,T);o._ko=timeNow+T;o.vx=o.vy=0;o.panic=0;if(o.sit){o.sit=null;o.wait=2;}if(k==="citizen"){o.act=null;o.counterT=0;o.counterTarget=null;}if(k==="police")o.chase=false;
- o.aggro=false;if(o._foe)o._foe=null;o._enemyOfPlayer=false;crewHits=crewHits.filter(q=>q.e!==o);floater(o.x,o.y-96,"기절 "+T+"초","#ffd60a");crewKill(c,o,.6);}
+ o.aggro=false;if(o._foe)o._foe=null;o._enemyOfPlayer=false;crewHits=crewHits.filter(q=>q.e!==o);floater(o.x,o.y-96,"기절 "+T+"초","#ffd60a");crewKill(c,o,.6);crewQuest(o,k==="enemy"?o.kind:k);}
 function crewThreat(e){
  const S=e._sn,R=S?1700:750,g=crewMode(),act=g>1||g===1&&crewAlarm,own=e._hb&&timeNow-e._hbT<8?e._hb:null,M=tfMen("my");
  if(e.hp<e.maxhp*.2)e._rst=1;else if(e.hp>e.maxhp*.5)e._rst=0;
@@ -14649,6 +14659,7 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
      citizens.forEach(c=>{if(c.counterTarget===player){c.counterTarget=null;c.counterT=0;}});
    }
  }
+ if(!byPlayer&&(isCrew(src)||crewSrc&&!src)&&!isCrew(e))crewQuest(e,kind==="enemy"?e.kind:kind);
  if(byPlayer&&dgame&&dgame.tgt===e)dgameHit("target");
  if(byPlayer){ /* 마기: 일반 처치는 조금, 악마 처치는 더 많이 */
    const mg=kind==="contractor"?26:kind==="lesser"?16:kind==="possessed"?14
@@ -14684,11 +14695,11 @@ if(calmId(e.npcId)&&!inInterior)return; /* 붙잡힌 강희와 정보상은 다�
     신고·수배·살인 뉴스가 절대 뜨지 않는다. */
  if(e.vil)vilDown(e,byPlayer);if(e.out){if(byPlayer||src&&isCrew(src))outlawDown(e);else outlawAt=timeNow+rand(80,140);}if(e.sub==="killer")killerDown(e,byPlayer);if(e.sub==="gang")gangDown(e,byPlayer);if(e.sub==="guard")guardDown(e,byPlayer);
  if(kind==="city"&&byPlayer){const t=e.mtype;
-   kills.city++;storyHit(e.sub,e);gainExp(t.exp);player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));
+   if(cqNew(e)){kills.city++;storyHit(e.sub,e);}gainExp(t.exp);player.money+=Math.round(irand(t.money[0],t.money[1])*(1+petB("coin")/100));
    if(e.sub==="robber"||e.sub==="drunk")dropOrbs(e.x,e.y,3);
    floater(e.x,e.y-92,(e.sub==="killer"?killerName(e):t.name)+(e.sub==="gang"||e.sub==="guard"?" 쓰러뜨림!":e.sub==="robber"||e.sub==="drunk"||e.sub==="killer"?" 제압! (정당방위)":" 처치!"),t.col);
    if(e.loot>0){const m=Math.round(e.loot*.3);e.loot=0;player.money+=m;addKarma("good","loot");toast("🙏 뺏긴 돈을 시민들에게 돌려줬다. 사례금 <b>+"+wonKo(m)+"</b>",3800);}
-   if(e.sub==="robber"){kills.robber=(kills.robber||0)+1;addKarma("good","robber");witnessThanks(e.x,e.y,kind);
+   if(e.sub==="robber"){if(cqNew(e))kills.robber=(kills.robber||0)+1;addKarma("good","robber");witnessThanks(e.x,e.y,kind);
      news("속보: "+placeName()+"에서 "+(e.vil==="twin"?"불량배 ":"강도 ")+trueName(e)+"이(가) 시민의 도움으로 제압됐습니다. 경찰이 감사 인사를 전했습니다.");
      setTimeout(()=>sns("📱 SNS: 강도 잡는 시민 영상이 화제다 #광화문 #정의구현"),7000);}
    else if(e.sub==="drunk"){addKarma("good","drunk");witnessThanks(e.x,e.y,kind);
@@ -32189,7 +32200,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p286";
+const BUILD="20261231-p287";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
