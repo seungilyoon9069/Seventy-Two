@@ -8343,6 +8343,7 @@ function drawCircle(cl){
  ctx.fillStyle=g.color;ctx.fillText(lb,lbx,topY-14);});
 }
 /* ---------- 광화문 ---------- */
+const PAL_W=[[420,210],[992,140],[1468,140],[1976,210]]; /* 담장: 찻길과 보도 자리는 비운다 */
 function tileRoof(x,y,w,h,tiers){
  for(let t=0;t<tiers;t++){
    const rx=x+t*w*0.09,ry=y-t*h*0.52,rw=w*(1-t*0.18),rh=h*0.62;
@@ -8358,7 +8359,7 @@ function tileRoof(x,y,w,h,tiers){
 }
 function drawGwanghwamun(){
  /* 궁궐 담장: 돌 하단 + 벽돌 + 기와 coping */
- [[420,720],[1480,700]].forEach(([wx,ww])=>{
+ PAL_W.forEach(([wx,ww])=>{
    px(ctx,wx,206,ww,52,"#8d7f68");
    for(let x=wx;x<wx+ww;x+=46){px(ctx,x,206,3,52,"rgba(60,50,36,.45)");}
    px(ctx,wx,230,ww,3,"rgba(60,50,36,.45)");
@@ -10121,7 +10122,7 @@ function walkBox(b){const s={x:b.x,y:b.y+b.h*.16,w:b.w,h:b.h*.84},N=70;
 function staticSolids(){
  if(_staticSolids)return _staticSolids;
  _staticSolids=[...YM_S,...BUILDINGS.map(walkBox),
-   {x:1140,y:120,w:320,h:140},{x:420,y:190,w:700,h:60},{x:1480,y:190,w:700,h:60},
+   {x:1118,y:-400,w:364,h:660},...PAL_W.map(q=>({x:q[0]-4,y:190,w:q[1]+8,h:66})), /* 성문은 지붕 자리까지 통째로 막는다 */
    {x:1230,y:1022,w:140,h:46},{x:1252,y:1312,w:96,h:46},{x:1226,y:1324,w:148,h:24}, /* 이순신 장군 동상 둥근 바닥 */
   
    {x:2300,y:2302,w:530,h:156},{x:2970,y:2302,w:760,h:156},
@@ -25630,7 +25631,7 @@ for(const l of LOTS)for(const[a,b]of[[.22,.36],[.78,.5],[.36,.92]])TREES.push({x
  const street=(i,x,y)=>{const h=hash2(x*.21,y*.33);return[h<.35?"ginkgo1":"ginkgo3","plane",h<.6?"cherry1":"ginkgo3",h<.3?"ginkgo1":"ginkgo3",h<.55?"pine1":"plane"][i%5];};
  for(let i=PROPS.length;i--;){const p=PROPS[i],x=p.x+p.w/2,y=p.y+p.h;if(p.type==="crate"&&(Math.abs(x-1300)<130&&y>1060&&y<1480||HB.some(B=>x>B.x-20&&x<B.x+B.w+20&&y>B.y+B.h*.3&&y<B.y+B.h+60)))PROPS.splice(i,1);}
  const old=TREES.filter(t=>t.ym||!ymIn(t.x,t.y));TREES.length=0;
- const plant=(x,y,k,m)=>{if(crowd(x,y,m)||!free(x,y))return false;const A=TREE_ART[k],t={x,y,r:22,k,f:/2$|3$|zelk|plane/.test(k)&&hash2(y,x)<.5?-1:1};TREES.push(t);add(t);return true;};
+ const plant=(x,y,k,m)=>{if(crowd(x,y,m)||!free(x,y)||y<264&&(x>1090&&x<1510||PAL_W.some(q=>x>q[0]-14&&x<q[0]+q[1]+14)))return false;const A=TREE_ART[k],t={x,y,r:22,k,f:/2$|3$|zelk|plane/.test(k)&&hash2(y,x)<.5?-1:1};TREES.push(t);add(t);return true;};
  ROADS.forEach((r,i)=>{const hz=r.w>r.h,len=hz?r.w:r.h;if(len<900)return; /* 가로수: 큰길 양쪽 보도에 줄 맞춰 */
   for(const s of [0,1])for(let d=170+s*130;d<len-90;d+=260)for(const e of [0,34,-34,68,-68]){
    const x=hz?r.x+d+e:s?r.x+r.w+27:r.x-27,y=hz?(s?r.y+r.h+31:r.y-24):r.y+d+e,z=expZoneAt(x,y);if(z!=="city"&&z!=="core"||isGrassAt(x,y))continue;
@@ -32621,7 +32622,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p313";
+const BUILD="20261231-p314";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
