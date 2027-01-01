@@ -1511,7 +1511,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
     <b>수색 구역</b> — 경찰은 마지막 목격 지점을 기억하고 미니맵에 <b>붉은 원</b>으로 수색 구역이 뜬다. 시야에서 벗어나도 <b>원 안에 있으면 별이 식지 않고</b> 경찰이 그 일대를 수색한다. 원 밖으로 나가 숨어 있어야 별이 깜빡이며 하나씩 풀리고, <b>풀리기 전에 원 안으로 다시 들어가면 추격이 재개된다.</b> 별이 내려가면 출동 규모도 줄어든다.<br>
     시민과 순찰 경찰은 횡단보도로만 길을 건너고 보행 신호를 지킨다. 추격 중일 때만 차도를 가로질러 쫓아온다.<br>
     <b>교통</b> — 주요 대로·고속도로는 <b>4차선(왕복 2+2)</b>으로 넓고 차도 조금 줄여 운전하기 쉽다. 일반차·택시·버스·<b>슈퍼카</b>는 차도로만 다니고, 경찰차·구급차도 차도를 따라 출동해 인도에 올라가지 않는다. 주차된 차는 차도 가장자리나 <b>P 주차칸</b>에만 서 있고, 나무·자판기는 보도에만 있다. 신호등이 바뀌면 빨간불에 멈추고 초록불에 출발한다. 보행 신호와 연동되니 횡단보도에서는 신호를 보고 건너라.<br>
-    잡히면 범죄 심각도만큼 형량을 살고 돈 일부가 압수된다. 감옥은 감방 시간과 자유시간이 번갈아 온다. <b>탈옥</b>은 문 부수기(비상벨·교도관 출동), 감방 바닥에 땅굴 파기, 졸고 있는 교도관의 열쇠를 빼거나 <b>기절</b>시켜 빼앗기, 정신지배로 할 수 있다. 실패하면 형량이 늘어난다.
+    잡히면 범죄 심각도만큼 형량을 살고 돈 일부가 압수된다. 감옥은 감방 시간과 자유시간이 번갈아 온다. <b>탈옥</b>은 문 부수기(비상벨·교도관 출동), 감방 바닥에 땅굴 파기, 걷는 교도관 뒤에 붙어 열쇠를 빼거나 <b>기절</b>시켜 빼앗기, 정신지배로 할 수 있다. 실패하면 형량이 늘어난다.
     병원에 실려가면 치료비가 차감된다. 시간은 한국 현실 시간, 날씨는 서울 현실 날씨 그대로다. 벤치·의자·소파에 앉으면 앉은 자세로 쉬며 회복되고, 샤워하면 청결·기력이 회복된다.<br>
     <b>💾 자동 저장</b> — 위치·레벨·돈·계약한 악마·퀘스트·수배·형량까지 자동으로 저장된다. 나가도 <b>이어서 하기</b>로 계속할 수 있다.<br>
     <b>🔮 계약은 한 마리만</b> — 다른 악마와 계약하려면 먼저 도감에서 <b>계약 파기</b>를 해야 한다. 투명화하면 경찰·시민·적 누구도 나를 감지하지 못한다.<br>
@@ -10650,7 +10650,7 @@ const PRISON_FOLK=[
  {s:"cit6",k:"cook",p:[[3771,3612],[4056,3612]],say:"샤워실 청소를 도우면 형량을 깎아 줘. 여기가 제일 쉬워."},
  {s:"cit4",k:"grandpa",p:[[2050,2450],[2250,2500]],say:"침대에서 자면 시간이 빨리 간다네. 땅 파는 소리는 교도관이 가까우면 들려."},
  {s:"cit5",k:"farmer",p:[[2350,600],[2750,600]],say:"정문은 맨 위 가운데야. 두꺼워. 건드리는 순간 사이렌이 울리고 교도관이 몰려올걸."},
- {s:"cit7",k:"jog",v:96,p:[[1940,2080],[3180,2080],[3180,2890],[1940,2890]],say:"졸고 있는 교도관 허리춤을 봐. 열쇠가 달려 있으면 그냥 빼면 돼. 뒤에서 기절시켜도 되고. 앞에서는 절대 안 돼."},
+ {s:"cit7",k:"jog",v:96,p:[[1940,2080],[3180,2080],[3180,2890],[1940,2890]],say:"낮에는 교도관도 안 졸아. 걷는 놈 뒤에 바짝 붙어 봐. 밤에는 졸기도 하는데 불빛을 조심하고. 졸고 있으면 허리춤을 봐. 열쇠가 달려 있으면 그냥 빼면 돼. 뒤에서 기절시켜도 되고. 앞에서는 절대 안 돼."},
  {s:"cit2",k:"taxi",p:[[2800,2850],[3100,2850]],say:"형을 어느 정도 살아야 가운데 관제실에서 보석을 받아 줘."},
  {s:"cit1",k:"parcel",p:[[4011,2450],[4101,2600],[3966,2638]],say:"농구나 하자고. 시간이 잘 가."},
  {s:"cit6",k:"market",p:[[4236,2428],[4348,2622]],say:"공 이리 줘!"},
@@ -10675,10 +10675,14 @@ const PRISON_FOLK=[
  {s:"pol1",k:"polm3",cop:true,p:[[1930,4020],[3200,4020],[3359,4020],[3200,4020]],say:"감방동은 밤에 더 조용하지."},
  {s:"pol0",k:"polf",cop:true,p:[[3359,3010],[3359,1905],[4750,1905],[3359,1905]],say:"작업장 쪽은 내가 맡는다."},
  {s:"pol1",k:"polm",cop:true,p:[[350,3190],[1740,3190]],say:"식당 앞에서 줄 서라."},
- {s:"pol0",k:"polm2",cop:true,p:[[2860,150]],say:"정문은 허락 없이 못 나간다."},
+ {s:"pol0",k:"polm2",cop:true,aw:1,p:[[2500,190],[1850,190]],say:"정문은 허락 없이 못 나간다."},
  {s:"pol1",k:"g1",cop:true,p:[[420,4835],[4700,4835]],say:"담장 옆은 얼씬도 하지 마라."},
  {s:"pol1",k:"g2",cop:true,p:[[4198,832],[4198,608]],say:"창고 물건 수는 매일 센다."},
- {s:"pol0",k:"polf",cop:true,p:[[3936,1498],[4536,1498]],say:"연장은 쓰고 나면 제자리에 둬라."}];
+ {s:"pol0",k:"polf",cop:true,p:[[3936,1498],[4536,1498]],say:"연장은 쓰고 나면 제자리에 둬라."},
+ {s:"pol1",k:"polm3",cop:true,aw:1,p:[[2620,190],[3270,190]],say:"여기는 자유시간에도 들어오면 안 된다. 돌아가라."},
+ {s:"pol0",k:"polf",cop:true,aw:1,p:[[2560,420],[2560,1000]],say:"정문 쪽으로는 가지 마라."}];
+/* 정문 앞 마당: 자유시간에도 눈에 띄면 걸린다. aw = 졸지 않는 정문 담당 */
+const prGZ=()=>{const x=player.x-PRISON.x,y=player.y-PRISON.y;return y<560&&y>0&&x>1640&&x<3440;};let _gzT=-99,_ngT=-999;
 let prisonFolk=[];
 function enterPrison(quiet){
  clearCourtField();
@@ -10693,7 +10697,7 @@ function enterPrison(quiet){
 function prFolk(){
  prisonFolk=PRISON_FOLK.map((f,i)=>({f,sprite:f.s,fk:f.k?"n-"+f.k:null,_fs:f.s,x:prX(f.p[0][0]),y:prY(f.p[0][1]),i:1%f.p.length,hm:f.cop?-1:i,face:Math.PI/2,walk:i,vx:0,vy:0,wait:i*0.7,hurtT:0}));
  jailed.slice(-5).forEach((q,i)=>{const P=[[2150,2600],[2600,2700],[2900,2450],[972,3492],[2450,860]][i];prisonFolk.push({f:{s:q.sprite,p:[P],say:q.why==="탈옥"?"여기? 이틀이면 나가.":pick(["그쪽도 잡혀 왔어?","억울해. 진짜야."])+" 난 "+q.why+" 때문에 들어왔어."},sprite:q.sprite,fk:q.fk,_fs:q._fs,x:prX(P[0]),y:prY(P[1]),i:0,hm:26-i,face:Math.PI/2,walk:i,vx:0,vy:0,wait:0,hurtT:0});});
- {const C=prisonFolk.filter(n=>n.f.cop&&ZZ_K.test(n.f.k)).sort(()=>Math.random()-.5);C.forEach((n,i)=>n.key=i<5?1:0);prLate=0;} /* 열쇠는 다섯 명만 가지고 있다 */
+ {const C=prisonFolk.filter(n=>n.f.cop&&!n.f.aw&&ZZ_K.test(n.f.k)).sort(()=>Math.random()-.5);C.forEach((n,i)=>n.key=i<3?1:0);prLate=0;} /* 열쇠는 세 명만 가지고 있다 */
  prisonFolk.forEach(n=>prHome(n,1));
 }
 function prisonVisit(){ /* 바깥에서 교도소 문을 두드리면 면회 */
@@ -10824,13 +10828,13 @@ function pzOut(){if(!player.prHid)return;player.prHid=null;if(player._pzB)[playe
 /* ===== 조는 교도관 ===== 열쇠는 몇 명만 가지고 있고, 졸 때 허리춤을 보면 안다 */
 const ZZ_K=/^(polm|polm2|polm3|g1|g2|g3)$/;
 function prZz(n,dt){ /* 졸고 있으면 true */
- if(!n.f.cop||!ZZ_K.test(n.f.k)||n._ko)return false;
+ if(!n.f.cop||n.f.aw||!ZZ_K.test(n.f.k)||n._ko)return false;
  if(n._zz>0){n._zz-=dt;n.vx=n.vy=0;if(prisonAlarm>0&&player.prison)n._zz=0;
   if((n._zf=(n._zf||0)-dt)<=0){n._zf=1.5;if(inView(n.x,n.y,60))floater(n.x+14,n.y-78,"💤","#cfe3ff");}
   if(n._zz<=0){n._zz=0;n._zn=timeNow+rand(45,95);n.wait=1.2;if(inView(n.x,n.y,60))floater(n.x,n.y-92,"…헉","#ffe27a");}
   return n._zz>0;}
  if(n._zn===undefined)n._zn=timeNow+rand(12,70);
- if(timeNow>n._zn&&!(prisonAlarm>0)&&(n.wait>0||n.f.p.length<2)&&!(player.prison&&prView(n,340)&&!prisonFree)){n._zz=rand(18,28);n._zl=Math.random()<.5;n._z0=timeNow;return true;}
+ if(timeNow>n._zn&&!(prisonAlarm>0)&&(n.wait>0||n.f.p.length<2)&&isNight()&&!(player.prison&&prView(n,340))){n._zz=rand(18,28);n._zl=Math.random()<.5;n._z0=timeNow;return true;}
  return false;}
 function zzDraw(n){pzLoad();if(!GSI.complete||!GSI.naturalWidth)return drawHuman(n,n.x,n.y,Math.PI/2,0,false,0,0);
  const h=80,w=h*195/300,b=1+Math.sin(timeNow*1.8)*.012;ctx.save();ctx.globalAlpha*=clamp((timeNow-n._z0)/.35,0,1);pxEllipse(ctx,n.x,n.y-3,24,8,"rgba(14,16,22,.32)",3);ctx.translate(n.x,n.y);if(n._zl)ctx.scale(-1,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
@@ -10838,8 +10842,15 @@ function zzDraw(n){pzLoad();if(!GSI.complete||!GSI.naturalWidth)return drawHuman
 function prSteal(n){
  const nokey=()=>{n._nk=1;floater(n.x,n.y-96,"열쇠가 없다","#cfd6de");toast("🗝 이 교도관은 <b>열쇠가 없다</b>. 다른 교도관을 찾아보자",2600);};
  if(n._zz>0){if(!n.key)return nokey();n.key=0;prKey(n);return;}
- if(Math.random()<.6)return prisonBell("열쇠에 손대다 들켰다.");
- if(!n.key)return nokey();n.key=0;prKey(n);}
+ if(!prTk||prTk.n!==n)prTk={n,t:0,s:0};}
+let prTk=null;const TK_T=2;
+function prTkTick(dt){const q=prTk;if(!q)return;const n=q.n,end=()=>{prTk=null;};
+ if(!player.prison||player.dead||player.prHid||prisonAlarm>0||n._ko||player.attackT>0||prisonKit.key)return end();
+ if(dist(n,player)>78){floater(player.x,player.y-96,"놓쳤다","#cfd6de");return end();}
+ if(!prisonBehind(n)&&!(n._zz>0)){end();prSaw();prisonBell("열쇠에 손대다 들켰다.");return;}
+ if(prCops().some(c=>c!==n&&prView(c,260))){end();prSaw();prisonBell("열쇠를 빼는 것을 다른 교도관이 봤다.");return;}
+ q.t+=dt;if(Math.floor(q.t*2)>q.s){q.s=Math.floor(q.t*2);if(q.t<TK_T)floater(n.x,n.y-96,"🗝 "+Math.floor(q.t/TK_T*100)+"%","#ffd60a");}
+ if(q.t>=TK_T){end();if(!n.key){n._nk=1;floater(n.x,n.y-96,"열쇠가 없다","#cfd6de");toast("🗝 이 교도관은 <b>열쇠가 없다</b>. 다른 교도관을 찾아보자",2600);}else{n.key=0;prKey(n);}}}
 /* 땅굴: 담장 바깥 잔디밭으로 나온다 */
 function prTunnel(){pzOut();player.x=prX(DIG_AT[0]);player.y=PRISON.y-130;clickGo=null;burst(player.x,player.y,"#8a6a4a",14,150);prisonEscape("땅굴을 기어서",false);}
 /* 자유시간이 끝나고 얼마 동안은 늦게 돌아온 것으로 봐준다 */
@@ -10847,18 +10858,19 @@ let prLate=0,prOutT=0;
 /* ===== 탐조등 ===== 감방에 있을 시간에 바깥 길을 비춘다. 빛에 걸리면 사이렌이 울린다
    [기둥 자리, 빛이 오가는 길] 그림 좌표 */
 const SLC=[[0, 0, 113, 337, 37, 75], [117, 0, 109, 336, 39, 75], [230, 0, 109, 336, 70, 75], [343, 0, 114, 336, 74, 75], [461, 0, 130, 269], [595, 0, 260, 105]],SL_R=78,SL_V=112;
-const SL_AT=[[[112,92,250],[[240,170],[2100,170]]],[[5008,92,250],[[4880,170],[3020,170]]],[[112,4968,250],[[240,4835],[1761,4835],[1761,4060]]],[[5008,4968,250],[[4880,4835],[3359,4835],[3359,4060]]],[[2200,430],[[2000,400],[3100,400],[3100,900],[2000,900]]],[[1840,1000],[[1761,250],[1761,1043],[2450,1043]]],[[3290,1000],[[3359,250],[3359,1043],[4800,1043]]],[[1690,1880],[[1761,1100],[1761,1903],[400,1903]]],[[2950,1840],[[2000,1903],[3359,1903],[3359,1150]]],[[2560,2500],[[1960,2110],[3160,2110],[3160,2850],[1960,2850]]],[[1690,3065],[[300,3010],[1761,3010],[1761,2050]]],[[3430,3065],[[4800,3010],[3359,3010],[3359,2050]]],[[1840,3160],[[1761,3180],[1761,4008],[300,4008]]],[[3290,3160],[[3359,3180],[3359,4008],[4800,4008]]],[[2560,3960],[[1900,4008],[3230,4008]]],[[2560,3150],[[1900,3185],[3230,3185]]],[[960,4800],[[1500,4835],[3300,4835]]]]
- .map(([b,p],i)=>{const P=p.map(q=>[prX(q[0]),prY(q[1])]);let L=0;const D=[0];for(let j=1;j<P.length;j++)D.push(L+=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));return{bx:prX(b[0]),by:prY(b[1]),up:b[2]||0,P,D,L,x:P[0][0],y:P[0][1],o:i*977};});
+const SL_AT=[[[112,92,250],[[240,170],[2480,170]]],[[5008,92,250],[[4880,170],[2640,170]]],[[112,4968,250],[[240,4835],[1761,4835],[1761,4060]]],[[5008,4968,250],[[4880,4835],[3359,4835],[3359,4060]]],[[2200,430],[[2000,400],[3100,400],[3100,900],[2000,900]]],[[1840,1000],[[1761,250],[1761,1043],[2450,1043]]],[[3290,1000],[[3359,250],[3359,1043],[4800,1043]]],[[1690,1880],[[1761,1100],[1761,1903],[400,1903]]],[[2950,1840],[[2000,1903],[3359,1903],[3359,1150]]],[[2560,2500],[[1960,2110],[3160,2110],[3160,2850],[1960,2850]]],[[1690,3065],[[300,3010],[1761,3010],[1761,2050]]],[[3430,3065],[[4800,3010],[3359,3010],[3359,2050]]],[[1840,3160],[[1761,3180],[1761,4008],[300,4008]]],[[3290,3160],[[3359,3180],[3359,4008],[4800,4008]]],[[2560,3960],[[1900,4008],[3230,4008]]],[[2560,3150],[[1900,3185],[3230,3185]]],[[960,4800],[[1500,4835],[3300,4835]]]]
+ .map(([b,p],i)=>{const P=p.map(q=>[prX(q[0]),prY(q[1])]);let L=0;const D=[0];for(let j=1;j<P.length;j++)D.push(L+=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));return{g:i<2||i===4,bx:prX(b[0]),by:prY(b[1]),up:b[2]||0,P,D,L,x:P[0][0],y:P[0][1],o:i*977};});
 SL_AT.forEach(l=>{if(l.up)return;const s={x:l.bx-15,y:l.by-16,w:30,h:14};_prisonSolids.push(s);prGridAdd(s);});
 /* 지붕 아래: 방과 복도 안은 빛이 닿지 않는다 */
 const PR_ROOF=PR_BLD.filter(b=>b.n!=="fut"&&b.n!=="bas").map(b=>[b.x+20,b.y,b.x+1330,b.y+(b.n==="ctrl"?596:b.n==="wash"?581:629)]);
 const prOpen=e=>{const x=(e.x-PRISON.x)/PRISON.k,y=(e.y-PRISON.y)/PRISON.k;return!PR_ROOF.some(q=>x>q[0]&&x<q[2]&&y>q[1]&&y<q[3]);};
-const slOn=()=>player.prison&&player.jailed&&(!prisonFree||prisonAlarm>0||!!player.prClimb);
-const slLit=e=>slOn()&&prOpen(e)&&SL_AT.some(l=>((e.x-l.x)/SL_R)**2+((e.y-l.y)/(SL_R*.5))**2<1);
+const slOn=()=>player.prison&&player.jailed,slAll=()=>!prisonFree||prisonAlarm>0||isNight();
+const slLit=e=>slOn()&&(player.prClimb?SL_AT.some(l=>(l.g||slAll())&&Math.abs(l.x-e.x)<SL_R&&l.y-player.prClimb.y<140):(slAll()||prGZ())&&prOpen(e)&&SL_AT.some(l=>(l.g||slAll())&&((e.x-l.x)/SL_R)**2+((e.y-l.y)/(SL_R*.5))**2<1));
 let slT=0,slI=null;
 function slTick(dt){
- slT+=dt;const chase=prisonAlarm>0&&timeNow-prSeen.t<9;
+ slT+=dt*(isNight()?1.3:1);const chase=prisonAlarm>0&&timeNow-prSeen.t<9;
  SL_AT.forEach(l=>{let d=(slT*SL_V+l.o)%(l.L*2);if(d>l.L)d=l.L*2-d;let j=1;while(j<l.D.length-1&&l.D[j]<d)j++;const u=(d-l.D[j-1])/Math.max(1,l.D[j]-l.D[j-1]),a=l.P[j-1],b=l.P[j];let tx=a[0]+(b[0]-a[0])*u,ty=a[1]+(b[1]-a[1])*u;
+  if(!slAll())ty=Math.min(ty,prY(520)); /* 자유시간에는 정문 앞만 비춘다 */
   if(chase&&Math.hypot(prSeen.x-l.bx,prSeen.y-l.by)<900){tx=prSeen.x;ty=prSeen.y;} /* 사이렌이 울리면 마지막으로 본 곳을 비춘다 */
   const e=Math.hypot(tx-l.x,ty-l.y),v=(chase?260:SL_V*1.5)*dt;if(e<=v||e>2400){l.x=tx;l.y=ty;}else{l.x+=(tx-l.x)/e*v;l.y+=(ty-l.y)/e*v;}});
  if(player.prHid||player.prisonSleep||player.dead||stealthT>0||inCell()||pwBusy()||!slLit(player)){player._lit=0;return;}
@@ -10869,14 +10881,14 @@ function slDraw(L){if(!prSee())return;if(!slI){slI=new Image();slI.src="assets/p
   const f=l.x<l.bx-90?0:l.x<l.bx?1:l.x<l.bx+90?2:3,c=SLC[f],k=.72;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const ax=f<2?c[4]+31:c[4]-31;ctx.drawImage(slI,c[0],c[1],c[2],c[3],l.bx-ax*k,l.by-l.up-c[3]*k+4,c[2]*k,c[3]*k);ctx.imageSmoothingEnabled=false;}});});}
 function slBeam(){ /* 빛줄기와 바닥 빛: 밤 어둠 위에 그린다 */
  if(!slOn()||!slI||!slI.naturalWidth||!prSee())return;ctx.save();ctx.translate(VW/2,VH/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-cam.x,-cam.y);ctx.imageSmoothingEnabled=true;ctx.globalCompositeOperation="screen";
- SL_AT.forEach(l=>{const lf=l.x<l.bx,f=l.x<l.bx-90?0:lf?1:l.x<l.bx+90?2:3,c=SLC[f],k=.72,hx=l.bx+(lf?-31:31)*k,hy=l.by-l.up-c[3]*k+4+c[5]*k;
+ SL_AT.forEach(l=>{if(!l.g&&!slAll())return;const lf=l.x<l.bx,f=l.x<l.bx-90?0:lf?1:l.x<l.bx+90?2:3,c=SLC[f],k=.72,hx=l.bx+(lf?-31:31)*k,hy=l.by-l.up-c[3]*k+4+c[5]*k;
   if(Math.min(hx,l.x)-90>cam.x+VW/ZOOM/2||Math.max(hx,l.x)+90<cam.x-VW/ZOOM/2||Math.min(hy,l.y)-50>cam.y+VH/ZOOM/2||Math.max(hy,l.y)+50<cam.y-VH/ZOOM/2)return;
   const B=SLC[4],G=SLC[5],D=Math.hypot(l.x-hx,l.y-hy),a=Math.atan2(l.y-hy,l.x-hx)-Math.PI/2;
-  ctx.save();ctx.globalAlpha=.34;ctx.translate(hx,hy);ctx.rotate(a);ctx.drawImage(slI,B[0],B[1],B[2],B[3],-SL_R*1.02,0,SL_R*2.04,D+8);ctx.restore();
-  ctx.globalAlpha=.62;ctx.drawImage(slI,G[0],G[1],G[2],G[3],l.x-SL_R*1.12,l.y-SL_R*.56,SL_R*2.24,SL_R*1.12);});
+  ctx.save();ctx.globalAlpha=isNight()?.34:.55;ctx.translate(hx,hy);ctx.rotate(a);ctx.drawImage(slI,B[0],B[1],B[2],B[3],-SL_R*1.02,0,SL_R*2.04,D+8);ctx.restore();
+  ctx.globalAlpha=.62;ctx.drawImage(slI,G[0],G[1],G[2],G[3],l.x-SL_R*1.12,l.y-SL_R*.56,SL_R*2.24,SL_R*1.12);if(!isNight()){ctx.globalAlpha=1;ctx.lineWidth=3;ctx.strokeStyle="rgba(255,226,120,.75)";ctx.beginPath();ctx.ellipse(l.x,l.y,SL_R,SL_R*.5,0,0,7);ctx.stroke();}});
  ctx.restore();ctx.imageSmoothingEnabled=false;}
 /* ===== 담 넘기 ===== 정문 양옆 담. 오르는 동안 들키면 끝이다 */
-const CLIMB=[[1760,62],[3360,62]],CLIMB_T=5;
+const CLIMB=[[1760,62],[3360,62]],CLIMB_T=9;
 function climbAct(){const q=CLIMB.find(q=>Math.hypot(prX(q[0])-player.x,prY(q[1])-player.y)<62);
  return q&&{label:"E 담 넘기",x:prX(q[0]),y:prY(q[1])-60,fn:()=>{
   if(prisonAlarm>0){toast("🚨 사이렌이 울리는 동안에는 담을 넘을 수 없다. 숨어서 따돌리자",2600);return;}
@@ -10884,7 +10896,7 @@ function climbAct(){const q=CLIMB.find(q=>Math.hypot(prX(q[0])-player.x,prY(q[1]
 function climbOff(){const c=player.prClimb;if(!c)return;player.prClimb=null;player.x=c.x;player.y=c.y+8;player.vx=player.vy=0;}
 function climbTick(dt){const c=player.prClimb;if(!c)return;
  if(player.dead||!player.prison||!player.jailed){player.prClimb=null;return;}
- if(prSeeMe(340)){climbOff();prSaw();prisonBell("담을 넘다 들켰다.");return;}
+ if(stealthT<=0&&prCops().some(q=>prView(q,560,{x:c.x,y:c.y}))){climbOff();prSaw();prisonBell("담을 넘다 들켰다.");return;}
  if(prisonAlarm>0||player.attackT>0){climbOff();return;}
  const o=c.t;c.t+=dt;player.vx=player.vy=0;clickGo=null;player.x=c.x;player.face=-Math.PI/2;const u=clamp(c.t/CLIMB_T,0,1);player.y=c.y-(c.y-PRISON.y+62)*u;player.walk=(player.walk||0)+dt*5;
  if(Math.floor(c.t*2)>Math.floor(o*2)){beep(170,.05,"square",.025);particles.push({x:c.x+rand(-12,12),y:player.y,vx:rand(-10,10),vy:rand(10,30),t:0,life:.5,col:"#9a948a",size:4});}
@@ -10892,7 +10904,7 @@ function climbTick(dt){const c=player.prClimb;if(!c)return;
 /* 두꺼운 문: 아무리 세게 때려도 한꺼번에 부서지지 않는다. rate는 1초에 닳을 수 있는 몫 */
 function toughDoor(p,rate){let h=p.hp,b=.06,t=0;Object.defineProperty(p,"hp",{enumerable:true,configurable:true,get:()=>h,set:v=>{if(!(v<h)){h=v;return;}b=Math.min(.06,b+Math.max(0,timeNow-t)*rate);t=timeNow;const l=Math.min(h-v,b*p.maxhp);b-=l/p.maxhp;h-=l;}});}
 PROPS.forEach(p=>{if(p.type==="jailwall"&&!p.prison)toughDoor(p,.08);});
-let _keyN=0,_keyT=0;const turnKey=fn=>{if(timeNow-_keyT<1.3&&timeNow>=_keyT)return;if(timeNow-_keyT>5||timeNow<_keyT)_keyN=0;_keyT=timeNow;if(++_keyN<4){beep(300+_keyN*60,.06,"square",.04);floater(player.x,player.y-92,"🗝 "+_keyN+" / 4","#ffd60a");if(prSeeMe(300)){_keyN=0;prSaw();prisonBell("문을 여는 것을 들켰다.");}return;}_keyN=0;fn();};
+let _keyN=0,_keyT=0;const turnKey=fn=>{if(timeNow-_keyT<1.3&&timeNow>=_keyT)return;if(timeNow-_keyT>40||timeNow<_keyT)_keyN=0;_keyT=timeNow;if(++_keyN<8){beep(300+_keyN*60,.06,"square",.04);floater(player.x,player.y-92,"🗝 "+_keyN+" / 8","#ffd60a");if(prSeeMe(300)){_keyN=0;prSaw();prisonBell("문을 여는 것을 들켰다.");}return;}_keyN=0;fn();};
 /* 유치장: 철창을 건드리면 사무실 쪽에서 경찰이 몰려온다 */
 let jbT=0,jbW=0,jbN=0,jbL=0,jbO=0;
 function jailBreakTick(dt){
@@ -10921,8 +10933,8 @@ function prLine(ax,ay,bx,by){
 function prView(n,r,o){const T=o||player,d=Math.hypot(T.x-n.x,T.y-n.y);if(n._zz>0||!o&&(stealthT>0||player.prisonSleep||player.prHid))return false;
  return d<r&&(d<70||Math.cos(Math.atan2(T.y-n.y,T.x-n.x)-n.face)>.3)&&prLine(n.x,n.y,T.x,T.y);}
 const prCops=()=>prisonFolk.filter(n=>n.f.cop&&!n._ko);
-function prKey(n){if(prisonKit.key)return;prisonKit.key=true;floater(n.x,n.y-104,"🗝 열쇠!","#ffd60a");beep(990,.1,"triangle",.05);toast("🗝 <b>열쇠를 얻었다!</b> 감방문과 바깥문을 열 수 있다",4200);saveGame(false);}
-function prDown(n){n._zz=0;n._ko=timeNow+40;n.vx=n.vy=0;n.hp=undefined;sHit();burst(n.x,n.y-50,"#ffd60a",8,110);floater(n.x,n.y-96,"제압","#ffd60a");if(n.key){n.key=0;prKey(n);}else if(!prisonKit.key)toast("🗝 이 교도관은 <b>열쇠가 없다</b>",2400);}
+function prKey(n){if(prisonKit.key)return;prisonKit.key=true;floater(n.x,n.y-104,"🗝 열쇠!","#ffd60a");beep(990,.1,"triangle",.05);toast("🗝 <b>열쇠를 얻었다!</b> 교도관이 곧 <b>없어진 것을 알아챈다</b>",4200);saveGame(false);}
+function prDown(n){n._zz=0;n._ko=timeNow+40;n.vx=n.vy=0;n.hp=undefined;sHit();burst(n.x,n.y-50,"#ffd60a",8,110);floater(n.x,n.y-96,"제압","#ffd60a");if(n.key){n.key=0;prKey(n);prisonKit.kt=15;}else if(!prisonKit.key)toast("🗝 이 교도관은 <b>열쇠가 없다</b>",2400);}
 /* 기절 단추: 등 뒤에서는 조용히, 앞에서는 들키기 쉽다 */
 function prKo(){
  if(koCool>0||atkCool>0||player.dead||player.prisonSleep)return;const n=prCops().filter(q=>dist(q,player)<KO_REACH).sort((a,b)=>dist(a,player)-dist(b,player))[0];
@@ -10949,10 +10961,10 @@ function prWatch(dt){ /* 0.25초마다 눈길을 살핀다 */
  if((prEye-=dt)>0)return;prEye=.25;const C=prCops();
  if(prisonAlarm>0){if(C.some(n=>prView(n,420)))prSaw();return;}
  const body=prisonFolk.find(n=>n._ko&&C.some(q=>prView(q,260,n)));if(body){prisonBell("쓰러진 교도관이 발견됐다.");return;}
- if(prisonFree||inCell()||pwBusy()||player.prHid){prSus=0;return;}
+ if(prisonFree&&!prGZ()||inCell()||pwBusy()||player.prHid){prSus=0;return;}
  const w=C.find(n=>prView(n,340));if(!w){prSus=Math.max(0,prSus-.1);return;}
  if(!prSus)floater(w.x,w.y-104,"?","#ffe27a");prSus+=dist(w,player)<150?.5:.25;
- if(prSus>=1){prSus=0;floater(w.x,w.y-104,"!","#ff8fa3");if(prLate>0){prLate=0;toCell();addSentence(10);toast("👮 늦게 돌아다니다 눈에 띄어 감방으로 끌려왔다 · 형량 +10초",3800);return;}prisonBell("감방 밖에 있는 것을 들켰다.");prSaw();}}
+ if(prSus>=1){prSus=0;floater(w.x,w.y-104,"!","#ff8fa3");if(prLate>0){prLate=0;toCell();addSentence(10);toast("👮 늦게 돌아다니다 눈에 띄어 감방으로 끌려왔다 · 형량 +10초",3800);return;}prisonBell(prisonFree?"정문 앞에 있는 것을 들켰다.":"감방 밖에 있는 것을 들켰다.");prSaw();}}
 /* 사이렌이 울리는 동안 안쪽에서만 붉은 경광등이 천천히 돈다 */
 const PR_LAMP=[[1761,980],[3359,980],[2320,30],[2800,30],[960,980],[4100,980],[1761,1840],[3359,1840],[960,1840],[2560,1840],[4100,1840],[2560,2480],[1761,3000],[3359,3000],[1761,3640],[3359,3640],[960,3960],[2560,3960],[4100,3960],[2560,3560],[1761,4500],[3359,4500],[960,4830],[2560,4830],[4100,4830]],JH_LAMP=[[560,640],[1060,640],[1560,640],[900,980]];
 function prSiren(){
@@ -11049,13 +11061,18 @@ function tickPrison(dt){towerTick(dt);
    if(prisonFree&&prisonPhaseT<20&&!cd._warn){cd._warn=true;if(!inCell()&&!pwBusy())toast("🔔 20초 뒤 자유시간이 끝난다. <b>감방으로 돌아가라</b>",3600);}
    if(prisonPhaseT<=0){
      prisonFree=!prisonFree;prisonPhaseT=prisonFree?PRISON_FREE:PRISON_LOCK;cd._warn=false;
-     if(prisonFree){if(!player.prisonSleep)toast("🔔 <b>자유시간</b> · 감방문이 열렸다. "+koT(PRISON_FREE)+" 동안 농구장·운동장·식당까지 마음대로 다닐 수 있다",3800);beep(660,.12,"triangle",.05);}
+     if(prisonFree){if(!player.prisonSleep)toast("🔔 <b>자유시간</b> · 감방문이 열렸다. "+koT(PRISON_FREE)+" 동안 "+(isNight()?"나갈 수 있다. <b>바깥에서는 탐조등을 피해라</b>":"농구장·운동장·식당까지 다닐 수 있다. 정문 앞은 안 된다"),3800);beep(660,.12,"triangle",.05);}
      else if(!inCell()&&!pwBusy()){prLate=20;toast("🔒 자유시간이 끝났다. <b>교도관 눈에 띄지만 않으면</b> 걸리지 않는다",3600);}}
    if(!cd.dead)cd.open=prisonFree||!!cd.keyed;
    if(cd.open)cd.hp=cd.maxhp;
    prLate=prisonFree?0:Math.max(0,prLate-dt);
  }
- prDoorTick();prWatch(dt);pwTick(dt);
+ if(prisonKit.key&&!prisonKit.nt&&!(prisonAlarm>0)){if(prisonKit.kt===undefined)prisonKit.kt=rand(50,75);
+  if((prisonKit.kt-=dt)<=0){prisonKit.nt=1;if(inCell()){prisonKit.key=false;addSentence(20);toast("👮 <b>감방을 뒤져 열쇠를 찾아냈다.</b> 형량 +20초",4200);beep(180,.2,"square",.06);}else prisonBell("열쇠가 없어진 것을 알아챘다.");}}
+ if(!prisonKit.key&&prisonKit.kt!==undefined){delete prisonKit.kt;delete prisonKit.nt;}
+ if(prisonFree&&!(prisonAlarm>0)&&prGZ()&&(timeNow-_gzT>60||timeNow<_gzT)){_gzT=timeNow;toast("⛔ <b>정문 앞은 출입 금지다.</b> 눈에 띄면 사이렌이 울린다",2800);}
+ if(prisonFree&&!(prisonAlarm>0)&&isNight()&&!inCell()&&!pwBusy()&&(timeNow-_ngT>300||timeNow<_ngT)){_ngT=timeNow;toast("🔦 <b>밤에는 탐조등이 마당을 모두 비춘다.</b> 바깥에서는 불빛을 피해라",3400);}
+ prDoorTick();prTkTick(dt);prWatch(dt);pwTick(dt);
  if(prisonFree)cd.keyed=false;
  if(player.prisonSleep){
    if(Math.hypot(player.vx,player.vy)>20||player.attackT>0)wakePrison();
@@ -11079,7 +11096,7 @@ function prisonInteract(){
  const near=(x,y,r)=>Math.hypot(prX(x)-player.x,prY(y)-player.y)<r,at=(x,y,label,fn)=>({label,x:prX(x),y:prY(y),fn});
  if(player.prHid)return pzAct();if(player.prClimb)return{label:"E 내려가기",x:player.x,y:player.y-90,fn:climbOff};if(PW)return pwAct();if(player.prisonSleep)return{label:"E 일어나기",x:player.x,y:player.y,fn:wakePrison};
  const n=prisonFolk.filter(q=>!q._ko&&dist(q,player)<66).sort((a,b)=>dist(a,player)-dist(b,player))[0];
- if(n&&n.f.cop&&!prisonKit.key&&!n._nk&&(n._zz>0||n.f.p.length>1&&prisonBehind(n)))return{label:n._zz>0?"E 🗝 조는 틈에 열쇠 빼기":"E 🗝 열쇠 슬쩍하기 (들킬 수 있다)",x:n.x,y:n.y,fn:()=>prSteal(n)};
+ if(n&&n.f.cop&&!prisonKit.key&&!n._nk&&(n._zz>0||n.f.p.length>1&&prisonBehind(n)))return{label:n._zz>0?"E 🗝 조는 틈에 열쇠 빼기":prTk&&prTk.n===n?"🗝 들키지 않게 뒤를 따라가라":"E 🗝 뒤에서 열쇠 빼기",x:n.x,y:n.y,fn:()=>prSteal(n)};
  {const w=pwAct();if(w)return w;}
  const dug=near(DIG_AT[0],DIG_AT[1],34);
  if(dug){
@@ -11102,7 +11119,7 @@ function prisonInteract(){
    if(prisonMealT>0)return;prisonMealT=30;player.hp=Math.min(player.maxhp,player.hp+player.maxhp*0.5);window._ate=true;floater(player.x,player.y-92,"🍲 체력 회복","#4ade80");beep(520,.1,"triangle",.05);updateHUD();});
  const cdr=prisonCellDoor(),[gate]=prisonGates();
  if(prisonKit.key&&inCell()&&near(PR_DOOR[0],PR_DOOR[1],46)&&!cdr.dead&&!cdr.open)return at(PR_DOOR[0],PR_DOOR[1]-20,"E 🗝 열쇠로 감방문 열기",()=>{cdr.keyed=true;cdr.open=true;beep(520,.08,"square",.04);toast("🗝 감방문을 열었다. 교도관 눈을 피해 정문으로 가라",3600);});
- if(prisonKit.key&&near(PR_GX,80,150)&&!gate.dead)return at(PR_GX,60,"E 🗝 열쇠로 정문 열기",()=>turnKey(()=>{gate._key=1;gate.dead=true;beep(330,.12,"square",.05);toast("🗝 <b>정문이 열렸다!</b> 그대로 걸어 나가면 바깥이다",3600);if(prSeeMe(420)){prSaw();prisonBell("문을 여는 것을 들켰다.");}}));
+ if(prisonKit.key&&near(PR_GX,80,150)&&!gate.dead)return at(PR_GX,60,prisonAlarm>0?"🔒 비상 잠금 — 사이렌이 멎어야 열린다":"E 🗝 열쇠로 정문 열기",()=>prisonAlarm>0?toast("🔒 <b>비상 잠금</b>이 걸렸다. 숨어서 사이렌이 멎기를 기다리자",2800):turnKey(()=>{gate._key=1;gate.dead=true;beep(330,.12,"square",.05);toast("🗝 <b>정문이 열렸다!</b> 그대로 걸어 나가면 바깥이다",3600);if(prSeeMe(420)){prSaw();prisonBell("문을 여는 것을 들켰다.");}}));
  if(!(n&&n._zz>0)){const h=pzAct()||climbAct();if(h)return h;}
  if(n&&!(n._zz>0))return{label:"E "+(n.f.cop?"교도관":"수감자")+"에게 말 걸기",x:n.x,y:n.y,fn:()=>toast((n.f.cop?"👮 교도관":"🧑 수감자")+": “"+n.f.say+"”",4200)};
  if(near(PR_DOOR[0],PR_DOOR[1],46)&&!inCell()&&!cdr.dead&&!cdr.open&&!(prisonAlarm>0))return at(PR_DOOR[0],PR_DOOR[1]-20,"E 감방으로 들어가기",()=>{player.x=prX(PR_DOOR[0]);player.y=prY(PR_DOOR[1]-26);player.vx=player.vy=0;clickGo=null;beep(300,.08,"square",.04);});
@@ -11134,7 +11151,7 @@ function drawPrison(){
  if(prisonKit.dig>0&&player.prison){const w=8+prisonKit.dig*.2,hx=prX(DIG_AT[0]),hy=prY(DIG_AT[1]); /* 바닥에 파 놓은 땅굴 */
    pxEllipse(ctx,hx,hy,w+5,(w+5)*.5,"#7a6048");pxEllipse(ctx,hx,hy,w,w*.46,"#2a1d14");pxEllipse(ctx,hx+1,hy+1.75,w*.7,w*.3,"#0d0806");
    [[-1.3,.2],[1.25,.3],[-.9,.55],[.8,-.5]].forEach((q,i)=>px(ctx,hx+q[0]*w,hy+q[1]*w*.6,5.25,3.5,i%2?"#94765a":"#6b5340"));}
- if(player.jailed&&player.prison&&!player.prisonSleep&&!inCell()){const g={x:prX(PR_GX),y:prY(92),z:prY(-40)};if(Math.abs(player.x-g.x)<120&&player.y<prY(230)){WO.t=-9;wayOut([[g.x,g.z]]);}else wayOut([[g.x,g.y],[g.x,g.z]],true);}}
+ if(player.jailed&&player.prison&&!player.prisonSleep&&!inCell()&&prisonDoor().dead){const g={x:prX(PR_GX),y:prY(92),z:prY(-40)};if(Math.abs(player.x-g.x)<120&&player.y<prY(230)){WO.t=-9;wayOut([[g.x,g.z]]);}else wayOut([[g.x,g.y],[g.x,g.z]],true);}}
 /* 사람보다 앞에 오는 것: 낮은 앞벽·창살·문짝·담·정문·망루 */
 function prFront(L){
  if(!prSee())return;const A=p3Img("front");if(!A)return;
@@ -23214,6 +23231,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2027-01-01",title:"교도소 경비 강화",items:["자유시간에도 <b>정문 앞은 출입 금지</b>다. 담당 교도관과 탐조등이 지키고, 눈에 띄면 사이렌이 울린다","낮에는 교도관이 졸지 않는다. 걷는 교도관 <b>뒤를 들키지 않고 따라가며</b> 열쇠를 빼야 하고, 훔치면 얼마 뒤 <b>없어진 것을 알아챈다</b>","밤에는 조는 교도관이 있어 열쇠를 빼기 쉽지만, <b>탐조등이 마당을 모두 비춘다</b>. 쉬는 시간에도 불빛에 걸리면 사이렌이 울린다","사이렌이 울리는 동안 정문은 열쇠로도 열리지 않는다"]},
  {date:"2027-01-01",title:"자동사냥",items:["지도 옆 작은 <b>자동</b> 단추를 켜고 처치 퀘스트의 <b>길안내</b>를 누르면, 목표를 찾아가 퀘스트가 끝날 때까지 알아서 잡는다","켜 두면 나를 공격하는 적에게도 알아서 반격한다. 시민과 경찰은 때리지 않는다","스틱을 움직이면 바로 멈추고, 손을 떼면 잠시 뒤 이어서 한다"]},
  {date:"2027-01-01",title:"또 다른 어둠",items:["시장을 쓰러뜨린 뒤의 이야기가 새로 이어진다. 시즌 2는 <b>시장 vs 한강파 vs 나</b>, 시즌 3은 서울을 삼키러 온 <b>흑조파 3인조</b>다","보스 차례가 정해졌다. <b>서울시장 → 한강파 보스 → 흑조파 보스</b> 순서로 더 강하고, 쓰러뜨려도 5분 뒤 더 강해져 다시 나타난다","교도소 <b>감시탑</b> 네 곳에 소총을 든 경비가 선다. 사이렌이 울리면 세 발씩 끊어 쏜다","풋살에 <b>선수 바꾸기, 스루패스, 띄우기, 압박, 태클, 골키퍼 나오기</b>가 생겼다"]},
  {date:"2026-12-31",title:"보이스피싱 조직",items:["<b>법정</b> 안이 새 그림으로 바뀌었고, 판사와 검사도 새 모습으로 자리에 앉는다","<b>교도소</b>가 서울 남쪽 멀리 외딴곳에 아주 크게 새로 지어졌다. 감방동 네 채, 식당, 작업장, 의무실, 관제실, 면회실, 샤워실, 창고, 풋살장, 농구장이 따로 서 있다. 서울 끝에서 들판 길로 이어진다. 정문을 나가면 화면이 바뀌지 않고 그대로 바깥이다. 자유시간은 <b>5분</b>으로 길어졌고, 곳곳에 <b>숨을 수 있는 물건</b>이 생겼다. 교도관은 가끔 졸고, 열쇠를 가진 교도관도 있고 없는 교도관도 있다","감방에 있을 시간에는 <b>탐조등</b>이 바깥 길을 비춘다. 불빛에 걸리면 사이렌이 울린다. 들키지 않고 정문 옆까지 가면 <b>담을 넘어</b> 탈옥할 수 있다","수하는 <b>따라오게 하기</b>를 시켰을 때만 따라온다. 시키지 않으면 원래 자리에서 평소처럼 지내고, 겉으로는 수하인지 티가 나지 않는다","<b>변호사</b>가 재판 내내 돕는다. 검사와 여러 번 공방을 벌이고, 말실수를 수습하고, 판결 때 형을 더 줄여 준다. 비싼 변호사일수록 많이 줄인다","체포되면 바로 <b>법원</b>에서 재판을 받고, 판결 뒤에 교도소로 간다","로또를 <b>매일 오후 8시</b>에 추첨한다. 하루 <b>100장</b>까지 살 수 있고, 꺼 둔 사이에 추첨했으면 다시 켤 때 결과가 나온다","교도소 자유시간에 운동장에서 <b>풋살 5대5</b>를 할 수 있다. 수감자들과 한 팀이 되어 교도관 팀과 겨룬다. 이기면 경험치를 얻고 형이 줄어든다","수배 별이 많을수록 형이 길다. 4개 <b>6분</b>, 5개 <b>10분</b>, 6개 <b>20분</b>, 7개 <b>40분</b>","감옥에 갈 때마다 <b>전과</b>가 쌓여 다음 형이 길어진다. 조용히 지내면 하나씩 지워진다","교도소에서 <b>주방·빨래·상자·의자 만들기</b>로 형을 줄이고, 농구, 반성문, 변호사 면회, 치료도 할 수 있다","흑조파 <b>장천 · 유성락</b>의 공격 동작이 새로워지고, 왼팔 <b>양대</b>가 새로 왔다","재판이 커졌다. 검사가 혐의를 하나씩 묻고 <b>증거</b>를 내밀면 변호사가 막아 준다. 무료 <b>국선 변호사</b>는 말을 더듬는 김병구가 오는데, 가끔 엉뚱하고 발랄한 A급 <b>강인혜</b>가, 아주 드물게 20년차 S급 <b>나태호</b>가 온다","돈을 내는 변호사는 <b>문지호 · 윤세아 · 한도윤 · 백서린 · 권무혁</b> 가운데 고른다. 비쌀수록 증거를 잘 막는다. 값도 크게 내렸다","변호사들은 법원 근처를 다니고, 직접 말을 걸거나 번호를 받아 문자할 수 있다","<b>현금 수송차</b>가 가끔 도로를 다닌다. 부수면 돈 가방이 쏟아진다. 큰 차일수록 단단하고 경비가 많고 돈도 많다","탈옥이 들키면 교도소에 <b>사이렌 소리</b>가 길게 울린다","용병 도감에 SSS급 <b>블라인드 수아</b>가 올라왔다. 아직 고용할 수는 없다","감옥에서 나가는 길이 바닥에 보인다. 교도소 아래쪽 문으로도 나갈 수 있다","탈옥이 훨씬 어려워졌다. 문이 두꺼워지고 경찰과 교도관이 더 많이 몰려온다","교도관을 제압하면 <b>열쇠</b>를 얻는다. 감방 밖에서 들키면 붉은 <b>사이렌</b>이 울리고 교도관들이 찾아다닌다","메뉴와 안내창이 작아지고, 휴대폰 조작 단추가 <b>반투명한 동그라미</b>로 바뀌었다","휴대폰에서 <b>세로 화면</b>과 <b>가로 화면</b>을 고를 수 있다. 메뉴의 <b>화면 방향</b>에 있다","저장을 날짜별로 여러 개 남겨 둔다. <b>저장 옮기기</b>에서 예전 저장으로 되돌릴 수 있다","자꾸 오던 전화를 없앴다. 대신 돈을 잃은 시민을 도와 <b>수거책</b>을 뒤쫓고 숨은 사무실을 찾아낼 수 있다","휴대폰에 <b>알림 문자</b>가 온다. 진짜도 있고 가짜도 있으니 잘 보고 누르자"]},
@@ -32762,7 +32780,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-317";
+const BUILD="20261231-318";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
