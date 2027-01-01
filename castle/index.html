@@ -10934,7 +10934,7 @@ function prView(n,r,o){const T=o||player,d=Math.hypot(T.x-n.x,T.y-n.y);if(n._zz>
  return d<r&&(d<70||Math.cos(Math.atan2(T.y-n.y,T.x-n.x)-n.face)>.3)&&prLine(n.x,n.y,T.x,T.y);}
 const prCops=()=>prisonFolk.filter(n=>n.f.cop&&!n._ko);
 function prKey(n){if(prisonKit.key)return;prisonKit.key=true;floater(n.x,n.y-104,"🗝 열쇠!","#ffd60a");beep(990,.1,"triangle",.05);toast("🗝 <b>열쇠를 얻었다!</b> 교도관이 곧 <b>없어진 것을 알아챈다</b>",4200);saveGame(false);}
-function prDown(n){n._zz=0;n._ko=timeNow+40;n.vx=n.vy=0;n.hp=undefined;sHit();burst(n.x,n.y-50,"#ffd60a",8,110);floater(n.x,n.y-96,"제압","#ffd60a");if(n.key){n.key=0;prKey(n);prisonKit.kt=15;}else if(!prisonKit.key)toast("🗝 이 교도관은 <b>열쇠가 없다</b>",2400);}
+function prDown(n){n._zz=0;n.flame=null;n._ko=timeNow+40;n.vx=n.vy=0;n.hp=undefined;sHit();burst(n.x,n.y-50,"#ffd60a",8,110);floater(n.x,n.y-96,"제압","#ffd60a");if(n.key){n.key=0;prKey(n);prisonKit.kt=15;}else if(!prisonKit.key)toast("🗝 이 교도관은 <b>열쇠가 없다</b>",2400);}
 /* 기절 단추: 등 뒤에서는 조용히, 앞에서는 들키기 쉽다 */
 function prKo(){
  if(koCool>0||atkCool>0||player.dead||player.prisonSleep)return;const n=prCops().filter(q=>dist(q,player)<KO_REACH).sort((a,b)=>dist(a,player)-dist(b,player))[0];
@@ -10944,7 +10944,8 @@ function prKo(){
  prDown(n);koRing={x:player.x,y:player.y,t:timeNow};
  if(prCops().some(q=>prView(q,330))){prisonBell("교도관을 쓰러뜨리는 것을 들켰다.");prSaw();}else if(!(prisonAlarm>0))floater(player.x,player.y-112,"아무도 못 봤다","#a7f3c9");}
 /* 대놓고 때리면 바로 사이렌이 울린다 */
-function prHurt(n,dmg){if(n._ko)return;if(n.hp===undefined)n.hp=Math.max(160+player.level*24,player.maxhp*.9);n.hp-=dmg*(prisonBehind(n)?1.5:1);n.hurtT=.2;floater(n.x,n.y-96,"-"+Math.round(dmg),"#ffb3b3");
+function prHp(n){if(n.hp===undefined)n.hp=n.maxhp=Math.max(160+player.level*24,player.maxhp*.9);}
+function prHurt(n,dmg){if(n._ko||angelAtk&&!isEvil(n))return;prHp(n);if(flameK)setFlame(n,flameK,0);n.hp-=dmg*(prisonBehind(n)?1.5:1);n.hurtT=.2;floater(n.x,n.y-96,"-"+Math.round(dmg),"#ffb3b3");
  prisonBell("교도관을 때렸다.");prSaw();if(n.hp<=0)prDown(n);}
 function prArea(x,y,r,dmg){if(player.prison&&player.jailed)prCops().forEach(n=>{if(Math.hypot(n.x-x,n.y-y)<r)prHurt(n,dmg);});}
 /* 추격하는 교도관이 갈 곳: 보이면 나에게, 놓치면 마지막 자리와 그 둘레를 뒤진다 */
@@ -17334,6 +17335,7 @@ function playerSkillDo(slot,aimOverride){
    toast("🪙 <b>황금 매수!</b> "+fee.toLocaleString()+"원을 뿌려 수배를 없앴다",4200);
  }else if(type==="slumber"){
    const tg=skillTargetsIn(type,pt.x,pt.y,radius).filter(e=>!isThrall(e));
+   if(player.prison&&player.jailed)prCops().forEach(n=>{if(Math.hypot(n.x-pt.x,n.y-pt.y)<radius){n._zz=0;n.vx=n.vy=0;n._ko=timeNow+8;tg.push(n);}});
    tg.forEach(e=>{e.stunT=Math.max(e.stunT||0,e.rival?3:8);e._asleep=true;e.panic=0;e.vx=e.vy=0; /* 계약자는 3초만 */
      floater(e.x,e.y-92,"💤","#d8b4fe");});
    rings.push({x:pt.x,y:pt.y,r:12,max:radius,t:0,col:"#c084fc"});burst(pt.x,pt.y-30,"#c084fc",40,220);
@@ -17390,12 +17392,13 @@ function playerSkillDo(slot,aimOverride){
    skillBreakProps(pt.x,pt.y,radius,power,hit>0);snd(80);snd(60,120);
  }else if(type==="storm"){
    const targets=[...enemies.map(e=>[e,e.kind]),
-       ...citizens.map(e=>[e,"citizen"]),...police.map(e=>[e,"police"])]
+       ...citizens.map(e=>[e,"citizen"]),...police.map(e=>[e,"police"]),...(player.prison&&player.jailed?prCops().map(e=>[e,"prison"]):[])]
      .filter(([e])=>!e.dead&&(!angelAtk||isEvil(e))&&Math.hypot(e.x-pt.x,e.y-pt.y)<radius)
      .sort((a,b)=>Math.hypot(a[0].x-pt.x,a[0].y-pt.y)-Math.hypot(b[0].x-pt.x,b[0].y-pt.y))
      .slice(0,2+Math.round(power*0.6)); /* 최대 기사 3명 · 왕 5명 */
    skillDamageCars(pt.x,pt.y,radius,14+6*power,power);
    if(targets.length)targets.forEach(([e,kind],i)=>{strikes.push({x:e.x,y:e.y,t:-i*0.09,col:"#ffe94d"});
+     if(kind==="prison"){prHurt(e,(14+6*power)*skillFalloff(Math.hypot(e.x-pt.x,e.y-pt.y),radius));return;}
      damageEntity(e,(14+6*power)*skillFalloff(Math.hypot(e.x-pt.x,e.y-pt.y),radius),
        Math.atan2(e.y-player.y,e.x-player.x),kind);e.stunT=Math.max(e.stunT||0,0.5);}); /* 기사 23 · 왕 44 */
    else{strikes.push({x:pt.x,y:pt.y,t:0,col:"#ffe94d"});skillDamageEnemies(pt.x,pt.y,radius,14+6*power,{stun:0.5,power:power});}
@@ -18769,7 +18772,8 @@ let angelAtk=false;
 const LUC_FIRE=30,LUC_BURN=.005,SAT_FIRE=9,SAT_BURN=.01,SAT_GEN=4,FIRE_CAP=48;
 let flameK=null,groundFire=[]; /* flameK: 지금 들어가는 공격에 붙은 불 */
 const canBurn=e=>!e.dead&&!isCrew(e)&&!isThrall(e)&&!(e._st&&e._st!=="foe")&&!calmId(e.npcId);
-const flameLists=()=>inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[enemies,null],[citizens,"citizen"],[police,"police"]];
+const prFl=()=>{if(!player.prison||!player.jailed)return[];const C=prCops();C.forEach(prHp);return[[C,"prison"]];};
+const flameLists=()=>inInterior?[[interiorNPCs,"in"]]:inStation?[[stationNPCs,"in"]]:[[enemies,null],[citizens,"citizen"],[police,"police"],...prFl()];
 function setFlame(e,k,gen){
  if(!e||!canBurn(e))return false;const f=e.flame;
  if(f&&f.k==="lucifer"&&f.t>0&&k!=="lucifer")return false; /* 검은 불 위에는 다른 불이 붙지 않는다 */
@@ -18797,8 +18801,8 @@ function tickFlames(dt){
  for(const [e,kd] of burn){const f=e.flame;f.t-=dt*(wet&&f.k!=="lucifer"?4:1);f.tk+=dt;
   if(f.tk>=1){f.tk-=1;let d=f.mh*(f.k==="lucifer"?LUC_BURN:SAT_BURN);if(e.mayor&&mayorWard())d*=.05;
    if(e.hp-d>0){e.hp-=d;if(e.shieldHp===undefined&&Math.round(f.t)%3===0)floater(e.x,e.y-78,"-"+(d<1?d.toFixed(1):Math.round(d)),f.k==="lucifer"?"#cf8bff":"#ff9a4a");}
-   else{const k0=flameK;flameK=null;if(kd==="in")damageInteriorNPC(e,d+1,0,true);else damageEntity(e,d+1,0,kd||e.kind,true);flameK=k0;}
-   if(e.dead)continue;}
+   else{const k0=flameK;flameK=null;if(kd==="in")damageInteriorNPC(e,d+1,0,true);else if(kd==="prison")prDown(e);else damageEntity(e,d+1,0,kd||e.kind,true);flameK=k0;}
+   if(e.dead||!e.flame)continue;}
   if(f.k==="satan"&&!wet&&f.gen<SAT_GEN&&(f.sp-=dt)<=0){f.sp=.7; /* 가장 가까운 사람에게 번진다 */
    let b=null,bd=115;L.forEach(([l])=>l.forEach(o=>{if(o===e||o.flame||!canBurn(o))return;const q=dist(o,e);if(q<bd){bd=q;b=o;}}));
    if(b&&burn.length<30&&setFlame(b,"satan",f.gen+1)){burst(b.x,b.y-20,"#ff8a1f",10,150);
@@ -18844,7 +18848,7 @@ function lfBodies(D){if(!lfOk()&&!lhOk())return;flameLists().forEach(([l])=>l.fo
  const s=q.s,t=timeNow-(q.b||0),y=e.y+1;D.push({y:e.y-.4,f:()=>lfDraw(e.x,y,t,q.t,s,1,.95)});D.push({y:e.y+.4,f:()=>lfDraw(e.x,y,t,q.t,s,2,.95)});}));}
 function drawBodyFire(){ /* 몸에 붙은 불은 발치에만 얹어 얼굴을 가리지 않는다 */
  if(inInterior||inStation)return;
- [enemies,citizens,police].forEach(l=>l.forEach(e=>{const f=e.flame;if(!f||e.dead||f.t<=0||!inView(e.x,e.y,80)||f.k==="lucifer"&&(lfOk()||lhOk()))return;
+ [enemies,citizens,police,...prFl().map(q=>q[0])].forEach(l=>l.forEach(e=>{const f=e.flame;if(!f||e.dead||f.t<=0||!inView(e.x,e.y,80)||f.k==="lucifer"&&(lfOk()||lhOk()))return;
   drawFlame(e.x,e.y+4,f.k,Math.round((e.x*7)%50),f.t<1.2?4:2,1,.9);}));}
 /* 내 게임: 레미엘과 루시퍼(계약한 악마) 가운데 한 명을 골라 데리고 다닌다. 레미엘을 데려가도 악마와의 계약은 그대로다 */
 const angelOn=()=>followers.length>0&&followers[0].d===REMIEL.d;
@@ -20984,6 +20988,7 @@ function updateCityEnemy(e,d,t,dt){
       .forEach(e=>{if((!hit||p.pierce)&&!(p._hit&&p._hit.has(e))&&Math.hypot(e.x-p.x,e.y-26-p.y)<32){
         (p._hit=p._hit||new Set()).add(e);
         damageEntity(e,p.dmg*rlUp("skill"),Math.atan2(p.vy,p.vx),kind||e.kind);hit=true;}}));
+     if(player.prison&&player.jailed)prCops().forEach(n=>{if((!hit||p.pierce)&&!(p._hit&&p._hit.has(n))&&Math.hypot(n.x-p.x,n.y-26-p.y)<32){(p._hit=p._hit||new Set()).add(n);prHurt(n,p.dmg*rlUp("skill"));hit=true;}});
      if((!hit||p.pierce)&&helicopter&&!helicopter.burning&&!(p._hit&&p._hit.has(helicopter))&&
         Math.hypot(helicopter.x-p.x,helicopter.y-p.y)<64){
        (p._hit=p._hit||new Set()).add(helicopter);
@@ -32338,7 +32343,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p295";
+const BUILD="20261231-p296";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
