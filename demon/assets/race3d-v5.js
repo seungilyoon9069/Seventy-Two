@@ -4051,8 +4051,8 @@ function photoUp(F,cam,dt,y,hl,slope){const m=F.ph,P=m.userData,u=P.u,cx=F.x-cam
   const E=Math.atan2(cam.position.y-y,Math.max(1,D-ext));u.q.value=_e(.5+.5*Math.sin(Math.max(0,e))/.47,.66,1.02);
   m.rotation.set(-Math.min(E,.6)*.92,Math.atan2(-cx,-cz),F.rl||0,"YXZ");
   const r=F.drift?-Math.sign(F.dr)*.05:-(F.st||0)*.03*Math.min(1,F.v/30);F.rl=(F.rl||0)+(r-(F.rl||0))*Math.min(1,dt*8);u.br.value+=((F.brk&&!P.red?1.6:0)-u.br.value)*Math.min(1,dt*14);}
-await Promise.all("city bg_sunset b1 b2 b3 b4 b5 b6 gate screen truck lounge pine tree2 flame smoke road runoff grass gravel tire concrete tunnel crowd pit club tower flood tree marshal".split(" ").map(async k=>{
-  try{const r=await fetch(new URL((globalThis.R3IMG||"race/")+k+".webp",import.meta.url));if(!r.ok)throw 0;const im=new Image();im.src=URL.createObjectURL(await r.blob());await im.decode();CIR_IMG[k]=im;}catch(e){console.warn("race img",k);}
+await Promise.all("city bg_sunset b1 b2 b3 b4 b5 b6 b7 kerb pit2 back roof wall fence portal gate screen truck lounge pine tree2 flame smoke road runoff grass gravel tire concrete tunnel crowd pit club tower flood tree marshal".split(" ").map(async k=>{
+  try{const r=await fetch(new URL((globalThis.R3IMG||"race/")+k+".webp?5",import.meta.url));if(!r.ok)throw 0;const im=new Image();im.src=URL.createObjectURL(await r.blob());await im.decode();CIR_IMG[k]=im;}catch(e){console.warn("race img",k);}
 }));
 const GLY=.61,GLX=[-.182,-.091,-.001,.088,.179];
 function circuit(scene,T,e){
@@ -4097,20 +4097,23 @@ function circuit(scene,T,e){
     const g=new de;g.setAttribute("position",new ne(P,3));g.setAttribute("uv",new ne(U,2));g.setIndex(I);g.computeVertexNormals();add(g,new ve(over({map:tx,roughness:.5})));}
   const white=new ve({color:V.line,roughness:.6,side:Ce,polygonOffset:true,polygonOffsetFactor:-3});
   const kerbT=Qe(128,32,(g,w,h)=>{g.fillStyle="#ececec";g.fillRect(0,0,w,h);g.fillStyle="#c9151e";g.fillRect(0,0,w/2,h);g.fillStyle="rgba(0,0,0,.12)";for(let i=0;i<w;i+=8)g.fillRect(i,0,2,h);});
-  const kerb=mat(kerbT,{roughness:.6}),run=mat(TX("runoff",1,1,"#999"),{color:V.run}),grav=mat(TX("gravel",1,1,"#a98"),{color:V.grav}),tire=mat(TX("tire",1,1,"#222"),{color:V.wall}),conc=mat(TX("concrete",1,1,"#aaa"),{color:V.wall});
+  const kerb=CIR_IMG.kerb?mat(TX("kerb"),{roughness:.7,color:V.city?"#b4b6bc":"#e4e0da"}):mat(kerbT,{roughness:.6}),run=mat(TX("runoff",1,1,"#999"),{color:V.run}),grav=mat(TX("gravel",1,1,"#a98"),{color:V.grav}),tire=mat(TX("tire",1,1,"#222"),{color:V.wall}),conc=mat(TX("concrete",1,1,"#aaa"),{color:V.wall});
   const adT=Qe(2048,128,(g,w,h)=>{const bg=["#0e2a8a","#b3141d","#f2f2f2","#101318","#0a6b4c","#e0a800"],fg=["#fff","#fff","#b3141d","#fff","#fff","#111"];Xg.forEach((x,j)=>{const q=j%6;g.fillStyle=bg[q];g.fillRect(j*256,0,256,h);g.fillStyle="rgba(255,255,255,.14)";g.fillRect(j*256,0,256,8);g.fillStyle=fg[q];g.font="italic 900 52px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(x,j*256+128,h/2+6,226);});});
   const ad=lit(adT,V.ad);
+  /* 콘크리트 벽과 광고판: 그림 두 장을 이어 붙이고 판마다 이름을 넣는다 */
+  const wallT=CIR_IMG.wall?Qe(low?2048:4096,low?256:512,(g,w,h)=>{const W=w/2,c=["#fff","#fff","#b3141d","#151515","#fff"];for(let q=0;q<2;q++)g.drawImage(CIR_IMG.wall,q*W,0,W,h);g.textAlign="center";g.textBaseline="middle";for(let i=0;i<20;i++){const x=(i%10+.5)*W*.1+(i/10|0)*W;g.fillStyle=c[i%5];g.font="italic 900 "+h*.155+"px sans-serif";g.fillText(Xg[i%Xg.length],x,h*.32,W*.088);}}):null;
+  if(wallT)wallT.anisotropy=low?4:12;const wallM=wallT&&lit(wallT,V.city?.34:.12,{roughness:.75,color:V.city?"#c4c8d2":"#efe9e0"}),WH=wallM?1.62:1.2;
   const fenT=Qe(128,128,(g,w,h)=>{g.strokeStyle="rgba(190,200,212,.5)";g.lineWidth=2;for(let i=0;i<=w;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.moveTo(0,i);g.lineTo(w,i);g.stroke();}g.fillStyle="rgba(120,128,140,1)";g.fillRect(0,0,7,h);g.fillRect(0,0,w,5);});
-  const fence=new Se({map:fenT,color:V.fence,transparent:true,depthWrite:false,side:Ce});
+  const fence=new Se({map:CIR_IMG.fence?TX("fence"):fenT,color:CIR_IMG.fence?(V.city?"#aeb6c2":"#f0f0f0"):V.fence,transparent:true,depthWrite:false,side:Ce});
   for(const b of[-1,1]){const z=S.map((_,i)=>zone(b)(i)),O=b*(ROAD+1.3),W=b*WALL;
     add(strip(0,N,[[b*(ROAD-.42),.016,0],[b*(ROAD-.2),.016,1]],4),white);
-    runs(corner,(a,c)=>add(strip(a,c,[[b*ROAD,.01,0],[O,.075,1]],3.2),kerb).receiveShadow=true);
+    runs(corner,(a,c)=>add(strip(a,c,[[b*ROAD,.01,0],[O,.075,1]],CIR_IMG.kerb?6.4:3.2),kerb).receiveShadow=true);
     runs(i=>!corner(i),(a,c)=>add(floor(a,c,b*ROAD,O,0,.01,4),run).receiveShadow=true);
     for(const[k,m,len]of[["a",run,4],["g",grav,2.6],["r",grass,5]])runs(i=>z[i]===k,(a,c)=>add(floor(a,c,O-b*.12,W+b*.1,.008,-.04,len),m).receiveShadow=true);
     /* 벽 */
     runs(i=>z[i]==="g",(a,c)=>{add(strip(a,c,[[W,-1.8,-.65],[W,1.35,1]],2.8),tire);add(strip(a,c,[[W,1.35,0],[b*(WALL+.8),1.35,1]],2),conc);});
-    runs(i=>z[i]!=="g",(a,c)=>{add(strip(a,c,[[W,-1.8,-.3],[W,.3,.3]],4),conc);add(strip(a,c,[[W,.3,0],[W,1.2,1]],57.6,b>0),ad);add(strip(a,c,[[W,1.2,0],[b*(WALL+.35),1.2,.1]],4),conc);});
-    runs(i=>!inTun(i),(a,c)=>add(strip(a,c,[[b*(WALL+.3),1.2,0],[b*(WALL+.3),4.1,1]],3),fence).renderOrder=3);
+    runs(i=>z[i]!=="g",(a,c)=>{if(wallM){add(strip(a,c,[[W,-1.8,-.3],[W,0,.1]],4),conc);add(strip(a,c,[[W,-.03,0],[W,WH,1]],26.4,b>0),wallM);}else{add(strip(a,c,[[W,-1.8,-.3],[W,.3,.3]],4),conc);add(strip(a,c,[[W,.3,0],[W,1.2,1]],57.6,b>0),ad);}add(strip(a,c,[[W,WH,0],[b*(WALL+.35),WH,.1]],4),conc);});
+    runs(i=>!inTun(i),(a,c)=>add(strip(a,c,[[b*(WALL+.3),1.2,0],[b*(WALL+.3),CIR_IMG.fence?4.9:4.1,1]],CIR_IMG.fence?7.4:3),fence).renderOrder=3);
     add(strip(0,N,[[b*(WALL+.35),1.2,0],[b*(WALL+9),-1.3,1.6]],5),grass);
   }
   const dark=new ve({color:V.steel,metalness:.5,roughness:.5,side:Ce}),panel=new ve({color:V.panel,roughness:.55,side:Ce});
@@ -4119,9 +4122,10 @@ function circuit(scene,T,e){
   const take=(a,c,b,dep)=>{for(let i=a;i<=c;i+=2){const p=at(i,b*(WALL+dep/2));used.push([p[0],p[2],(dep/2+7)**2]);}};
   const crowdT=TX("crowd",1,1,"#665"),crowd=lit(crowdT,V.crowd);
   const poles=[];
+  const backM=CIR_IMG.back&&lit(TX("back"),V.win+.1),roofM=CIR_IMG.roof&&new Se({map:TX("roof"),color:V.city?"#b9c2d0":"#a8a8a6",side:Ce});
   const stand=(a,c,b)=>{const y=2.2,w=WALL+2.5,g=10.5;take(a,c,b,15);
     add(strip(a,c,[[b*w,y,0],[b*(w+g),y+7,1.35]],14,b<0),crowd);
-    add(strip(a,c,[[b*w,-1.5,0],[b*w,y+.9,1]],6),panel);add(strip(a,c,[[b*(w+g+.4),-2,0],[b*(w+g+.4),y+13,1]],8),dark);
+    add(strip(a,c,[[b*w,-1.5,0],[b*w,y+.9,1]],6),panel);add(strip(a,c,[[b*(w+g+.4),-2,0],[b*(w+g+.4),y+13,1]],CIR_IMG.back?69:8),CIR_IMG.back?backM:dark);if(CIR_IMG.roof)add(strip(a,c,[[b*(w-.7),y+11.1,0],[b*(w+g+.3),y+13,1]],36),roofM);
     add(strip(a,c,[[b*(w-.8),y+11.2,0],[b*(w+g+.8),y+13.2,1]],8),panel);add(strip(a,c,[[b*(w-.8),y+10.5,0],[b*(w-.8),y+11.3,1]],57.6,b>0),ad);
     for(const i of[a,c]){const P=[w,w+g+.4].map(d=>at(i,b*d)),q=new de;q.setAttribute("position",new ne([P[0][0],P[0][1]-1.5,P[0][2],P[1][0],P[1][1]-1.5,P[1][2],P[1][0],P[1][1]+y+7,P[1][2],P[0][0],P[0][1]+y+.9,P[0][2]],3));q.setIndex([0,1,2,0,2,3]);q.computeVertexNormals();add(q,panel);}
     for(let i=a;i<=c;i+=7){const p=at(i,b*(w+g-.4));poles.push([p[0],p[1]+y+9.4,p[2],0,1,6.6,1]);}};
@@ -4131,7 +4135,7 @@ function circuit(scene,T,e){
   /* 출발선 피트 건물과 맞은편 관중석. 자리가 좁으면 길이를 줄인다 */
   const fit=(a,c,b,dep,min)=>{while(c-a>=min){if(free(a,c,b,dep))return[a,c];a+=2;c-=2;}return null;};
   let pit=null,pb=1;for(const len of[56,46,36,28,20,14]){for(const sh of[0,8,-8,16,-16,24,-24,32])for(const b of[1,-1])if(!pit&&free(sh-len/2,sh+len/2,b,21)){pit=[sh-len/2,sh+len/2];pb=b;}if(pit)break;}
-  if(pit)build(pit[0],pit[1],pb,TX("pit",1,1,"#ccc"),13,15,9,10);scene.userData.pit=[pit,pb];
+  if(pit)build(pit[0],pit[1],pb,TX(CIR_IMG.pit2?"pit2":"pit",1,1,"#ccc"),CIR_IMG.pit2?11.5:13,CIR_IMG.pit2?52.6:15,9,10);scene.userData.pit=[pit,pb];
   {let s=null;for(const sh of[0,10,-10,20,-20]){s=fit(sh-28,sh+28,-pb,16,20);if(s)break;}if(s)stand(s[0],s[1],-pb);}
   /* 관제탑 */
   const tower=(i,b)=>{for(let j=0;j<40;j+=2)if(free(i+j,i+j+4,b,24)){const p=at(i+j+2,b*(WALL+15)),t=lit(TX("tower",1,1,"#ccc"),V.win),m=new $t(new Ne(13,25,13),[t,t,panel,panel,t,t]);m.position.set(p[0],p[1]+12,p[2]);m.rotation.y=-p[3];scene.add(m);used.push([p[0],p[2],260]);const c=new $t(new Ne(14.6,.7,14.6),dark);c.position.set(p[0],p[1]+24.8,p[2]);c.rotation.y=-p[3];scene.add(c);return;}};
@@ -4142,8 +4146,8 @@ function circuit(scene,T,e){
   for(let i=60;i<N-50;i+=46){const b=i/46%2<1?1:-1;if(!corner(i)&&free(i-12,i+12,b,16))stand(i-12,i+12,b);}
   const O3=new Ue,inst=(g,m,L)=>{if(!L.length)return;const I=new Pr(g,m,L.length);L.forEach((p,i)=>{O3.position.set(p[0],p[1],p[2]);O3.rotation.set(0,p[3]||0,0);O3.scale.set(p[4]||1,p[5]||1,p[6]||1);O3.updateMatrix();I.setMatrixAt(i,O3.matrix);if(p[7])I.setColorAt(i,new Jt(p[7]));});I.frustumCulled=false;scene.add(I);return I;};
   /* 밤 서킷 둘레의 서울 건물 */
-  const towers=[];if(V.city){const B=[[21,44],[17,36],[24,16.5],[20,37],[17,46],[30,19.6]],roof=new ve({color:"#11151d",roughness:.9}),L=B.map(()=>[]);
-    for(let i=0;i<N;i+=low?9:6)for(const b of[-1,1])for(const[lo,hi]of[[36,60],[75,150]]){const p=at(i+rr(0,5)|0,b*(WALL+rr(lo,hi))),[d,j]=near(p[0],p[2]);if(d<WALL+19)continue;const k=rnd()*6|0,q=B[k],sc=rr(.95,1.35)*(lo>70?1.35:1),r=q[0]*sc*.75;
+  const towers=[];if(V.city){const B=[[21,44],[17,36],[24,16.5],[20,37],[17,46],[30,19.6],[17,23.4]],roof=new ve({color:"#11151d",roughness:.9}),L=B.map(()=>[]);
+    for(let i=0;i<N;i+=low?9:6)for(const b of[-1,1])for(const[lo,hi]of[[36,60],[75,150]]){const p=at(i+rr(0,5)|0,b*(WALL+rr(lo,hi))),[d,j]=near(p[0],p[2]);if(d<WALL+19)continue;const k=lo<70?[6,2,5,6,1,3,0,4][rnd()*8|0]:rnd()*7|0,q=B[k],sc=rr(.95,1.35)*(lo>70?1.35:1),r=q[0]*sc*.75;
       if(towers.some(u=>Math.hypot(u[0]-p[0],u[1]-p[2])<u[2]+r+2)||used.some(u=>(u[0]-p[0])**2+(u[1]-p[2])**2<u[2]+r*r))continue;towers.push([p[0],p[2],r]);L[k].push([p[0],gy(p[0],p[2])-1,p[2],-S[j].h+(rnd()<.5?0:Math.PI),q[0]*sc,q[1]*sc,q[0]*sc*.8]);}
     towers.forEach(u=>used.push([u[0],u[1],(u[2]+3)**2]));
     L.forEach((l,k)=>{const g=new Ne(1,1,1);g.translate(0,.5,0);const f=lit(TX("b"+(k+1),1,1,"#223"),.95,{color:"#8a90a0"});inst(g,[f,f,roof,roof,f,f],l);});}
@@ -4179,12 +4183,12 @@ function circuit(scene,T,e){
   {const t=Qe(64,256,g=>{for(let y=0;y<16;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?"#f4f4f4":"#101014";g.fillRect(x*16,y*16,16,16);}});const p=T.at(0),m=add(new He(3,2*ROAD),new ve({map:t,color:"#a4a8b0",roughness:.6,polygonOffset:true,polygonOffsetFactor:-4}));m.geometry.rotateX(-Math.PI/2);m.position.set(p.x,p.y+.03,p.z);m.rotation.y=-p.h;}
   {const L=[];for(let j=0;j<10;j++){const s=-(7+j*6.2)+2.9,d=j%2?3.4:-3.4,p=T.at(s);for(const[a,c,w,h]of[[0,0,.2,2.8],[-.9,-1.4,1.8,.16],[-.9,1.4,1.8,.16]]){const D=d+c;L.push([p.x+Math.cos(p.h)*a-Math.sin(p.h)*D,p.y+.025,p.z+Math.sin(p.h)*a+Math.cos(p.h)*D,-p.h,w,1,h]);}}const g=new He(1,1);g.rotateX(-Math.PI/2);inst(g,white,L);}
   /* 터널 */
-  for(const[a0,b0]of e.tunnels||[]){const a=Math.round(a0/ds),b=Math.round(b0/ds),X=14,pts=[];for(let q=0;q<=X;q++){const k=q/X*Math.PI;pts.push([-Math.cos(k)*(WALL-.1),Math.sin(k)*9.5-.2,q/X*5]);}
+  for(const[a0,b0]of e.tunnels||[]){const TH=CIR_IMG.portal?13:9.5,HU=TH-9.5,a=Math.round(a0/ds),b=Math.round(b0/ds),X=14,pts=[];for(let q=0;q<=X;q++){const k=q/X*Math.PI;pts.push([-Math.cos(k)*(WALL-.1),Math.sin(k)*TH-.2,q/X*5]);}
     add(strip(a,b,pts,7),lit(TX("tunnel",1,1,"#ccc"),.3,{color:V.tun,roughness:.6}));
-    for(const k of[.34,.66]){const t=k*Math.PI,L=[];for(let i=a+1;i<b;i+=3){const s=S[(i+N)%N],d=-Math.cos(t)*(WALL-.5);L.push([s.x-Math.sin(s.h)*d,s.y+Math.sin(t)*9.1-.25,s.z+Math.cos(s.h)*d,-s.h]);}inst(new Ne(4.6,.14,.8),new Se({color:"#fff4dc"}),L);}
-    for(const i of[a,b]){const s=S[(i+N)%N],F=new Fn;F.moveTo(-24,-2);F.lineTo(24,-2);F.lineTo(24,13);F.lineTo(-24,13);const H=new ts;H.moveTo(-(WALL-.2),-2);for(let q=0;q<=20;q++){const k=Math.PI-q/20*Math.PI;H.lineTo(Math.cos(k)*(WALL-.2),Math.sin(k)*9.3);}H.lineTo(WALL-.2,-2);F.holes.push(H);const t=TX("concrete",.12,.12,"#aaa"),m=new $t(new Or(F),mat(t,{color:V.wall}));m.position.set(s.x,s.y,s.z);m.rotation.y=-s.h-Math.PI/2;scene.add(m);}
+    for(const k of[.34,.66]){const t=k*Math.PI,L=[];for(let i=a+1;i<b;i+=3){const s=S[(i+N)%N],d=-Math.cos(t)*(WALL-.5);L.push([s.x-Math.sin(s.h)*d,s.y+Math.sin(t)*(TH-.4)-.25,s.z+Math.cos(s.h)*d,-s.h]);}inst(new Ne(4.6,.14,.8),new Se({color:"#fff4dc"}),L);}
+    for(const i of[a,b]){const s=S[(i+N)%N];if(CIR_IMG.portal){const g=new He(52.2,18.9),m=add(g,new Se({map:TX("portal"),alphaTest:.45,side:Ce,color:V.city?"#b8bec8":"#f4efe6"}));m.position.set(s.x,s.y+9.3,s.z);m.rotation.y=-s.h-Math.PI/2;continue;}const F=new Fn;F.moveTo(-24,-2);F.lineTo(24,-2);F.lineTo(24,13);F.lineTo(-24,13);const H=new ts;H.moveTo(-(WALL-.2),-2);for(let q=0;q<=20;q++){const k=Math.PI-q/20*Math.PI;H.lineTo(Math.cos(k)*(WALL-.2),Math.sin(k)*(TH-.2));}H.lineTo(WALL-.2,-2);F.holes.push(H);const t=TX("concrete",.12,.12,"#aaa"),m=new $t(new Or(F),mat(t,{color:V.wall}));m.position.set(s.x,s.y,s.z);m.rotation.y=-s.h-Math.PI/2;scene.add(m);}
     /* 터널 위 언덕 */
-    add(strip(a,b,[[-26,-1,0],[-17,10.5,2],[0,12.8,5],[17,10.5,8],[26,-1,10]],5),grass);}
+    add(strip(a,b,[[-26,-1,0],[-20,10.5+HU,2],[0,12.8+HU,5],[20,10.5+HU,8],[26,-1,10]],5),grass);}
   const bc=document.createElement("canvas");bc.width=768;bc.height=553;const bt=new ei(bc);bt.colorSpace=De;let bk="";
   const board=(A,lap)=>{const k=lap+A.map(x=>x.name).join();if(k===bk)return;bk=k;const g=bc.getContext("2d");g.clearRect(0,0,768,553);if(CIR_IMG.screen)g.drawImage(CIR_IMG.screen,0,0,768,553);else{g.fillStyle="#111";g.fillRect(0,0,768,270);}
     g.textBaseline="middle";g.font='bold 40px "Galmuri11",sans-serif';g.fillStyle="#ffd23d";g.textAlign="left";g.fillText("CASTLE GP",34,42);g.textAlign="right";g.fillStyle="#9fe8ff";g.fillText(lap,734,42);
