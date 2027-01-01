@@ -19521,8 +19521,10 @@ EXP_HY_S.forEach(hy=>ROADS.push({x:-200,y:hy-132,w:W+400,h:264}));
 EXP_HIGHWAYS.forEach(hw=>ROADS.push(hw.axis==="v"
  ?{x:hw.at-144,y:hw.from,w:288,h:hw.to-hw.from}
  :{x:hw.from,y:hw.at-140,w:hw.to-hw.from,h:280}));
-function onRoad(x,y,pad){pad=pad||0;
- return ROADS.some(r=>x>r.x-pad&&x<r.x+r.w+pad&&y>r.y-pad&&y<r.y+r.h+pad);}
+let _rdG=null,_rdN=0;const RD_C=400,RD_P=60; /* 칸마다 가까운 길만 적어 두고 본다 */
+function onRoad(x,y,pad){pad=pad||0;let L=ROADS;
+ if(pad<=RD_P){if(!_rdG||_rdN!==ROADS.length){_rdG=new Map();_rdN=ROADS.length;}const i=Math.floor(x/RD_C),j=Math.floor(y/RD_C),k=i*4096+j;L=_rdG.get(k);if(!L){const a=i*RD_C-RD_P,b=j*RD_C-RD_P,s=RD_C+2*RD_P;L=ROADS.filter(r=>r.x<a+s&&r.x+r.w>a&&r.y<b+s&&r.y+r.h>b);_rdG.set(k,L);}}
+ for(let i=0;i<L.length;i++){const r=L[i];if(x>r.x-pad&&x<r.x+r.w+pad&&y>r.y-pad&&y<r.y+r.h+pad)return true;}return false;}
 /* ===== 차도 정리: 나무·가로등·소품·자판기는 보도에만 =====
    무작위 배치와 대로 가로수(교차로에서 반대쪽 차도와 겹침) 때문에
    차도 위에 서 있던 것들을 전부 걷어내거나 보도 쪽으로 옮긴다.
@@ -32731,7 +32733,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p333";
+const BUILD="20261231-p334";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -33304,10 +33306,10 @@ function raceQuit(){if(!race||race.done)return;
  $("rcGo").onclick=closePanel;$("rcStop").onclick=()=>{closePanel();raceExit();};}
 
 /* ===== 3D 레이싱 =====
-   경기장과 차는 assets/race3d-v10.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
+   경기장과 차는 assets/race3d-v11.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
 let r3M=null,r3Bad=false,r3Busy=false;const R3_LAPS=[2,3];
 const r3Ok=(()=>{let v=null;return()=>{if(r3Bad)return false;if(v===null)try{const c=document.createElement("canvas"),g=c.getContext("webgl2");v=!!g;const x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){v=false;}return v;};})();
-const r3Load=()=>r3M||(r3M=import(new URL("../castle/assets/race3d-v10.js",location.href).href).catch(e=>{r3M=null;throw e;}));
+const r3Load=()=>r3M||(r3M=import(new URL("../castle/assets/race3d-v11.js",location.href).href).catch(e=>{r3M=null;throw e;}));
 const r3Laps=i=>r3Ok()?R3_LAPS[i]:RACE_MAPS[i].laps;
 const R3_FOES=[["한강철","부가티 볼리드","#3f74ff"],["장천","페라리 데이토나 SP3","#e0262e"],["한태석","메르세데스 AMG GT","#c9ced6"],["강유나","페라리 로마","#ff5fa2"],["박건우","맥라렌 P1","#ff8610"],["최하린","테슬라 로드스터","#8a4be0"],["신입 레이서","테슬라 모델3","#e9e9ee"],["밤도깨비","부가티 라 부아튀르 누아르","#2fb36a"],["번개","맥라렌 765LT","#5fe34a"]],R3_SUB=["맥라렌 720S","페라리 SF90"];
 const r3Foes=src=>{let k=0;const my=(SUPER_MODELS[carM(src)]||{}).name;return R3_FOES.map(([n,m,c])=>{if(m===my)m=R3_SUB[k++];return r3Car(garageCar(Math.max(0,SUPER_MODELS.findIndex(q=>q.name===m)),0,0,0),n,c);});};
