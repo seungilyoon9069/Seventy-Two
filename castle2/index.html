@@ -11299,8 +11299,32 @@ function prRoam(n,dt){ /* true면 여기서 움직였다. 밤이 되면 제 순�
   const L=PR_ROAM.filter(q=>{const d=Math.hypot(prX(q[0])-n.x,prY(q[1])-n.y);return d>260&&d<1500;}),q=day?pick(L.length?L:PR_ROAM):n.f.p[0];n._rt=(clickPath(prX(q[0]),prY(q[1]),n)||[]).slice();n._off=1;n._rw=n._rt.length?rand(.3,2.2):1;return true;}
  const g=n._rt[0],dx=g.x-n.x,dy=g.y-n.y,d=Math.hypot(dx,dy);if(d<5){n._rt.shift();return true;}
  const v=day?62:80;n.vx=dx/d*v;n.vy=dy/d*v;n.face=angLerp(n.face,Math.atan2(dy,dx),Math.min(1,dt*9));const m=Math.min(d,v*dt);n.x+=dx/d*m;n.y+=dy/d*m;n.walk+=dt*v*WALK_RATE;return true;}
+const YD_K=["f0918","f2084","f4408","f0721"],YD_B=[690,2325,1235,2640];let yd=null,ydIm=null;
+const ydMen=()=>prisonFolk.filter(n=>YD_K.includes(n.f.k)&&!n._ko&&!n.flame&&!(n._zz>0));
+function ydTick(dt){
+ if(!prisonFree||prisonAlarm>0||PW&&PW.id==="futsal"||Math.hypot(player.x-prX(963),player.y-prY(2470))>1500){yd=null;return;}
+ const P=ydMen();if(P.length<2){yd=null;return;}if(!ydIm){ydIm=new Image();ydIm.src="../castle/assets/futsal-ball-v1.webp";}
+ if(!yd){const o=pick(P);yd={x:o.x+14,y:o.y,vx:0,vy:0,a:0,own:o,to:null,t:rand(1,2)};}
+ const b=yd;if(b.own&&!P.includes(b.own))b.own=null;if(b.to&&!P.includes(b.to))b.to=null;
+ if(b.own){const o=b.own,hx=o.x+Math.cos(o.face)*19,hy=o.y+Math.sin(o.face)*11+2,k=Math.min(1,dt*13),px0=b.x;b.x+=(hx-b.x)*k;b.y+=(hy-b.y)*k;b.a+=(b.x-px0)*.13;b.t-=dt;
+  if(b.t<=0||dist(o,player)<62){const Q=P.filter(n=>n!==o&&dist(n,o)>90&&dist(n,player)>62),q=Q.length?pick(Q):null;if(!q){b.t=.6;return;}
+   const A=Math.atan2(q.y-o.y,q.x-o.x),L=dist(q,o),v=clamp(L*1.25+70,210,520);o.face=A;b.vx=Math.cos(A)*v;b.vy=Math.sin(A)*v;b.own=null;b.to=q;b.from=o;b.t=0;if(!fs&&inView(b.x,b.y,0))beep(150,.05,"triangle",.02);}
+  return;}
+ b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.vx*dt*.13;const f=Math.exp(-dt*.95);b.vx*=f;b.vy*=f;
+ if(b.x<prX(YD_B[0]-45)&&b.vx<0||b.x>prX(YD_B[2]+45)&&b.vx>0)b.vx*=-.5;if(b.y<prY(YD_B[1]-35)&&b.vy<0||b.y>prY(YD_B[3]+35)&&b.vy>0)b.vy*=-.5;
+ if(!b.to||b.t>3)b.to=P.slice().sort((a,c)=>dist(a,b)-dist(c,b))[0];
+ const g=P.find(n=>dist(n,b)<19&&(n!==b.from||b.t>.6));if(g){b.own=g;b.to=b.from=null;b.t=rand(1.1,2.8);g._yt=null;}}
+function ydMove(n,dt){ /* 이 경기장 안에서 뛰는 사람이면 참 */
+ if(!yd||!YD_K.includes(n.f.k)||n.flame)return false;
+ if(dist(n,player)>90)n._ys=Math.max(0,(n._ys||0)-dt*.5);else if(dist(n,player)<62&&(n._ys=(n._ys||0)+dt)<2.5){n.vx=n.vy=0;n.face=Math.atan2(player.y-n.y,player.x-n.x);return true;}
+ let g;if(yd.to===n)g=[yd.x+yd.vx*.22,yd.y+yd.vy*.22];
+ else{n._yw=(n._yw||0)-dt;if(!n._yt||n._yw<=0||Math.hypot(n._yt[0]-n.x,n._yt[1]-n.y)<8){let m=-1;for(let i=0;i<6;i++){const q=[prX(rand(YD_B[0],YD_B[2])),prY(rand(YD_B[1],YD_B[3]))],s=Math.min(260,...ydMen().filter(o=>o!==n).map(o=>Math.hypot(o.x-q[0],o.y-q[1])))-Math.hypot(n.x-q[0],n.y-q[1])*.15;if(s>m){m=s;n._yt=q;}}n._yt=n._yt||[n.x,n.y];n._yw=rand(1.6,3.6);}g=n._yt;}
+ const dx=g[0]-n.x,dy=g[1]-n.y,d=Math.hypot(dx,dy),v=d<3?0:Math.min(yd.to===n?175:yd.own===n?118:104,d*6),k=Math.min(1,dt*7);
+ n.vx+=(v&&dx/d*v-n.vx)*k;n.vy+=(v&&dy/d*v-n.vy)*k;n.x+=n.vx*dt;n.y+=n.vy*dt;const s=Math.hypot(n.vx,n.vy);if(s>14)n.face=Math.atan2(n.vy,n.vx);else n.face=Math.atan2(yd.y-n.y,yd.x-n.x);n.walk+=dt*s*WALK_RATE;return true;}
+function ydDraw(out){const b=yd;if(!b||!ydIm||!ydIm.naturalWidth||!inView(b.x,b.y,40))return;out.push({y:b.y+(b.own&&b.y>b.own.y?4:0),f:()=>{ctx.fillStyle="rgba(16,24,12,.3)";ctx.beginPath();ctx.ellipse(b.x+1.5,b.y+1,7.5,3.5,0,0,7);ctx.fill();ctx.save();ctx.translate(b.x,b.y-6);ctx.rotate(b.a);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(ydIm,-7.6,-7.6,15.2,15.2);ctx.restore();ctx.imageSmoothingEnabled=false;}});}
 function prWalk(dt){
- prisonFolk.forEach(n=>{if(n._ko||prZz(n,dt)||prHome(n)||prRoam(n,dt))return;
+ ydTick(dt);
+ prisonFolk.forEach(n=>{if(n._ko||prZz(n,dt)||prHome(n)||ydMove(n,dt)||prRoam(n,dt))return;
    const behind=n.f.cop&&n.f.p.length>1&&prisonBehind(n),near=dist(n,player)<70&&!behind;
    if(!(n.flame&&n.f.p.length>1)&&(n.wait>0||near||n.f.p.length<2)){n.wait-=dt;n.vx=n.vy=0;if(near)n.face=Math.atan2(player.y-n.y,player.x-n.x);else if(n.f.p.length<2)n.face=Math.PI/2;return;}
    const t=n.f.p[n.i],dx=prX(t[0])-n.x,dy=prY(t[1])-n.y,dd=Math.hypot(dx,dy);
@@ -22248,7 +22272,7 @@ function render(){
  CIRCLES.forEach(cl=>{if(!contracted.has(cl.d.no)&&inView(cl.x,cl.y,360))
    drawables.push({y:cl.y+6,f:()=>drawCircle(cl)});});
  if(jhOn()&&jailed.length)jailShow().forEach(n=>drawables.push({y:n.y,f:()=>drawHuman(n,n.x,n.y,n.face,0,false,0,0)}));
- if(!inInterior&&!inStation&&!courtZ){prFront(drawables);towerDraw(drawables);pzDraw(drawables);slDraw(drawables);if(prisonFolk.length&&prSee())prisonFolk.forEach(n=>inView(n.x,n.y,120)&&drawables.push({y:n.y,f:()=>{if(n._ko){koPose(n,()=>drawHuman(n,n.x,n.y,Math.PI/2,0,false,0,0));return;}if(n._zz>0){zzDraw(n);return;}drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,0,n.hurtT||0);
+ if(!inInterior&&!inStation&&!courtZ){prFront(drawables);towerDraw(drawables);pzDraw(drawables);slDraw(drawables);ydDraw(drawables);if(prisonFolk.length&&prSee())prisonFolk.forEach(n=>inView(n.x,n.y,120)&&drawables.push({y:n.y,f:()=>{if(n._ko){koPose(n,()=>drawHuman(n,n.x,n.y,Math.PI/2,0,false,0,0));return;}if(n._zz>0){zzDraw(n);return;}drawHuman(n,n.x,n.y,n.face,n.walk,Math.hypot(n.vx,n.vy)>8,0,n.hurtT||0);
    if(n.f.cop){ctx.font="bold 11px Galmuri11,sans-serif";ctx.textAlign="center";ctx.fillStyle="#bfe0ff";ctx.fillText("교도관",n.x,n.y-90);}}}));}
  citizens.filter(c=>!c.dead&&inView(c.x,c.y,190)).forEach(c=>drawables.push({y:c.y,f:()=>drawCitizenLife(c)}));
  police.filter(p=>!p.dead&&inView(p.x,p.y,170)).forEach(p=>drawables.push({y:p.y,f:()=>{
@@ -32579,7 +32603,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p306";
+const BUILD="20261231-p307";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
