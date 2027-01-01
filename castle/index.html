@@ -1612,7 +1612,7 @@ const SKILL_META={
  blackflame:{icon:"🖤",name:"검은 불꽃 폭발",mp:18,cd:3.2,desc:"검은 불꽃 기둥이 솟아 광역 대폭발. 불은 30초 동안 꺼지지 않는다"},
  mindcontrol:{icon:"🧠",name:"정신지배",mp:22,cd:10,desc:"넓은 범위 시민·경찰·적을 전부 지배해 내 편으로"},
  lucStealth:{icon:"🌑",name:"루시퍼의 은신",mp:16,cd:12,desc:"18초간 완전 은신 — 아무도 감지 못 함"},
- blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 9발을 짧은 사거리로 순차 난사. 맞으면 30초 동안 탄다"},
+ blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 10발을 짧은 사거리로 이리저리 갈기듯 포물선 난사. 맞으면 30초 동안 탄다"},
  /* 위대한 악마 고유 스킬 (sk5) */
  soulbind:{icon:"👑",name:"영혼 종속",mp:40,cd:60,desc:"한 명을 골라 죽을 때까지 내 수하로 삼는다 (3명까지, 시간 제한 없음)"},
  wrath:{icon:"😡",name:"지옥의 분노",mp:40,cd:150,desc:"15초간 주는 피해 1.6배 · 받는 피해 30% 감소. 쓰러뜨릴 때마다 2초 연장(최대 25초)"},
@@ -17650,16 +17650,20 @@ function playerSkillDo(slot,aimOverride){
    const hit=skillDamageEnemies(pt.x,pt.y,radius,24+10*power,{knock:320,power:power});
    skillBreakProps(pt.x,pt.y,radius,power,hit>0);
    floater(pt.x,pt.y-96,"🖤 검은 불꽃!","#c4b5fd");snd(110);snd(70,110);snd(196,200);
- }else if(type==="blackdragon"){ /* 검은 불꽃 난사: 한 번에 부채꼴이 아니라 양옆에서 번갈아 순차 난사, 사거리는 짧게 */
-   const n=9;
-   for(let i=0;i<n;i++){const a=aim.angle+(i-(n-1)/2)*0.07,side=i%2?1:-1;
-     projectiles.push({x:player.x-Math.sin(aim.angle)*side*16,y:player.y-32+Math.cos(aim.angle)*side*10,
-       vx:Math.cos(a)*620,vy:Math.sin(a)*620,delay:i*0.055,
-       t:0,maxT:0.62,dmg:13+6*power,col:i%2?"#3b2a5e":"#14101e",friendly:true,size:13,pierce:true,blackFlame:true});}
+ }else if(type==="blackdragon"){ /* 검은 불꽃 난사: 앞쪽으로 10발을 일정하게가 아니라 이리저리 갈기듯 불규칙하게, 직선이 아니라 포물선으로 솟았다 떨어지게. 사거리는 짧게 유지 */
+   let dl=0;
+   for(let i=0;i<10;i++){
+     if(i)dl+=Math.random()<0.3?rand(0.012,0.03):rand(0.035,0.09); /* 두두둑 몰아치다 살짝 쉬는 불규칙 간격 */
+     const a=aim.angle+rand(-0.30,0.30),side=Math.random()<0.5?-1:1,off=rand(6,22);
+     const spd=rand(500,700),dist=rand(240,384),ft=dist/spd,peak=rand(55,125);
+     projectiles.push({x:player.x-Math.sin(aim.angle)*side*off,y:player.y-32+Math.cos(aim.angle)*side*off*0.62,
+       vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,delay:dl,
+       t:0,maxT:ft,dmg:13+6*power,col:Math.random()<0.5?"#3b2a5e":"#14101e",friendly:true,size:13,pierce:true,blackFlame:true,
+       arc:true,z:0,vz:4*peak/ft,grav:8*peak/(ft*ft)}); /* z가 포물선 높이: 솟았다가 착탄 지점에 떨어진다 */
+     snd(rand(175,345),dl*1000);}
    shake=Math.max(shake,6);
    burst(player.x+Math.cos(aim.angle)*46,player.y-32+Math.sin(aim.angle)*30,"#3b2a5e",30,260);
    floater(player.x,player.y-104,"🐉 검은 불꽃 난사!","#c4b5fd");
-   snd(240);snd(180,80);snd(320,160);
  }else if(type==="soulbind"){bindThrall(bindT);
  }else if(type==="wrath"){
    wrathT=15;shake=Math.max(shake,9);burst(player.x,player.y-34,"#ff4d4d",56,300);
@@ -21346,7 +21350,7 @@ function updateCityEnemy(e,d,t,dt){
  });
  }
  /* ---- 투사체·파티클·영혼 ---- */
- projectiles=projectiles.filter(p=>{if(p.delay>0){p.delay-=dt;return true;}flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+ projectiles=projectiles.filter(p=>{if(p.delay>0){p.delay-=dt;return true;}flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.arc){p.vz-=p.grav*dt;p.z=Math.max(0,(p.z||0)+p.vz*dt);}
    if(!p.gun&&!p.blackFlame&&particles.length<900)particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
    if(p.shell){
      /* 포탄은 건물·차에 부딪혀도 그 자리에서 터진다 */
@@ -21362,7 +21366,8 @@ function updateCityEnemy(e,d,t,dt){
      if(!p.playerShell&&Math.hypot(player.x-p.x,player.y-26-p.y)<30)hitSolid=true;
      if(hitSolid){explodeShell(p);return false;}
      return true;}
-   if(p.t>(p.maxT||1.3))return false;
+   if(p.t>(p.maxT||1.3)){if(p.arc)burst(p.x,p.y,"#3b2a5e",10,170);return false;} /* 포물선 착탄: 땅에 떨어지며 튄다 */
+   if(p.arc&&(p.z||0)>58)return true; /* 높이 솟은 동안은 머리 위를 지나가고, 떨어질 때 맞는다 */
    if(p.friendly){let hit=false;
      if(inInterior||inStation){
        (inInterior?interiorNPCs:stationNPCs).filter(n=>!n.dead)
@@ -22528,7 +22533,8 @@ function render(){
  const hfOk=HF.complete&&HF.naturalWidth>0;
  projectiles.forEach(p=>{if(p.delay>0)return;
    if(p.blackFlame&&hfOk){const a0=ctx.globalAlpha,T=p.maxT||1.25,g=Math.min(1,.45+p.t/.16*.55),e=clamp((T-p.t)/.22,0,1),k=.46*g*(.7+.3*e),s=(p._hs=p._hs||1+Math.random()*9),m=p.t<.05?[[0,1]]:p.t<.1?[[1,1]]:(()=>{const q=(p.t*15+s)%6,i=q|0,u=q-i;return[[2+[0,1,2,3,4,5][i],1],[2+(i+1)%6,u]];})();
-    ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));
+    if(p.arc){ctx.globalAlpha=a0*0.35*Math.max(0.25,1-(p.z||0)/160);pxEllipse(ctx,p.x,p.y+6,20,7,"#14101e",3);ctx.globalAlpha=a0;}
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(p.x,p.y-(p.z||0));ctx.rotate(Math.atan2(p.vy-(p.vz||0),p.vx));
     ctx.globalCompositeOperation="lighter";ctx.globalAlpha=a0*.3*e;ctx.drawImage(hfGlow(),-62*k,-62*k,124*k,124*k);ctx.globalCompositeOperation="source-over";
     ctx.scale(k,k*(p.vx<0?-1:1)*(1+Math.sin(timeNow*23+s)*.05));for(const[f,al]of m){if(al<.02)continue;ctx.globalAlpha=a0*al*e;ctx.drawImage(HF,f*240,0,240,150,-178,-78,240,150);}ctx.restore();ctx.globalAlpha=a0;return;}
    if(p.bottle){const sp=Math.sin(p.t*14)>0;
