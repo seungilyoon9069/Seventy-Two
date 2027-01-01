@@ -1476,7 +1476,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
   <div id="installNote" style="font-size:12px;color:#cbbda3;margin-top:6px;text-align:center">브라우저로 연 페이지에서 홈 화면에 추가하면 아이콘으로 바로 실행된다</div>
   <div class="help">
     <b>이동</b> 마우스 오른쪽 클릭 / 방향키 / 왼쪽 아래 아무 데나 눌러 스틱 &nbsp; <b>달리기</b> Space · Shift &nbsp; <b>주먹</b> J · 클릭 · 주먹 버튼 (3연타 콤보) &nbsp; <b>조용히 기절</b> V · 기절 버튼 (20초) &nbsp; <b>발</b> A · 휠 클릭 · 발 버튼 (한강희)<br>
-    <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 정신지배 · E 은신 · R 검은 불꽃 난사 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 3명까지)<br>
+    <b>루시퍼 스킬</b> Q 검은 불꽃 폭발 · W 검은 불꽃 난사 · E 은신 · R 정신지배 &nbsp; <b>악마 소환</b> G &nbsp; <b>악마 현현</b> T &nbsp; <b>고유 스킬</b> Y 영혼 종속 (고른 사람을 죽을 때까지 수하로, 3명까지)<br>
     <b>⚖ 악업·선행</b> — 죽이거나 부수면 <b>악업</b>, 사람들을 도우면 <b>선행</b>이 쌓인다. 악업이 많을수록 악마를 만날 확률이 커지고, 가득 차면 초대장이 날아온다. 메뉴 <b>⚖ 악업·선행</b>에서 종류를 볼 수 있다.<br>
     <b>🖤 마기·악마 현현</b> — 죽이거나 악마를 잡으면 <b>마기</b>가 찬다 (일반 처치는 조금, 악마 처치는 더 많이). 마기가 <b>가득 차면</b> <b>T</b> 키나 <b>악마 현현</b> 버튼으로 따라다니는 악마가 아니라 <b>내 모습 자체가 악마 본체로 변신</b>한다. 현현 중에는 빌리는 스킬이 아닌 <b>본연의 힘</b>으로 스킬·공격이 훨씬 강해지고 빠르고 단단해지지만, <b>마기가 계속 소모</b>돼 약 33초 뒤 인간으로 돌아온다 (현현 중 처치하면 마기가 절반만 다시 찬다). 다시 누르면 언제든 인간 모습으로 돌아올 수 있다. &nbsp; <b>조준</b> 마우스 커서 방향 (커서를 움직이면 조준선이 보인다) &nbsp; <b>공격</b> 클릭도 커서 방향<br>
     스킬을 누르면 실제 적용 동그라미가 나오고, 움직여서 놓으면 그 자리에 나간다 (톡 누르면 가까운 대상 자동, 매혹은 시민·경찰도 걸린다. 정신지배·매혹된 시민·동물·경찰·군인·적은 나를 한 번이라도 위협하거나 공격한 상대(잡으러 오는 경찰·군인, 덤비는 동물·강도·취객, 때린 시민 누구든)를 적으로 기억해, 위협이 끝나고 멀리 도망쳐도 쫓아가 공격한다. 단 나와 다른 정신지배 대상은 공격하지 않는다. 지배되지 않은 시민도 맞으면 도망만 가지 않고 때린 상대를 반격한다). 악마마다 특징에 맞는 스킬 2개가 있다 (폭발·치유·은신·순간이동·소환·탐지 등). &nbsp; <b>상호작용</b> F &nbsp; <b>도감</b> Tab<br>
@@ -1612,7 +1612,7 @@ const SKILL_META={
  blackflame:{icon:"🖤",name:"검은 불꽃 폭발",mp:18,cd:3.2,desc:"검은 불꽃 기둥이 솟아 광역 대폭발. 불은 30초 동안 꺼지지 않는다"},
  mindcontrol:{icon:"🧠",name:"정신지배",mp:22,cd:10,desc:"넓은 범위 시민·경찰·적을 전부 지배해 내 편으로"},
  lucStealth:{icon:"🌑",name:"루시퍼의 은신",mp:16,cd:12,desc:"18초간 완전 은신 — 아무도 감지 못 함"},
- blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 9발을 부채꼴로 난사. 맞으면 30초 동안 탄다"},
+ blackdragon:{icon:"🐉",name:"검은 불꽃 난사",mp:20,cd:4.5,desc:"검은 불꽃탄 9발을 짧은 사거리로 순차 난사. 맞으면 30초 동안 탄다"},
  /* 위대한 악마 고유 스킬 (sk5) */
  soulbind:{icon:"👑",name:"영혼 종속",mp:40,cd:60,desc:"한 명을 골라 죽을 때까지 내 수하로 삼는다 (3명까지, 시간 제한 없음)"},
  wrath:{icon:"😡",name:"지옥의 분노",mp:40,cd:150,desc:"15초간 주는 피해 1.6배 · 받는 피해 30% 감소. 쓰러뜨릴 때마다 2초 연장(최대 25초)"},
@@ -1634,7 +1634,7 @@ function skillDesc(d,slot){const m=SKILL_META[demonSkillType(d,slot)];return m.i
 const GREATER_DEMONS=[
  {no:101,key:"lucifer",name:"루시퍼",sin:"교만",icon:"🌟",color:"#f5d76e",wing:"#2a2438",
   skill:"타락한 새벽별 · 정신지배·은신·검은 불꽃",desc:"72악마 위에 군림하는 새벽별. 검은 날개·금색 왕관·검은 정장, 발밑 검은 불꽃을 다룬다.",
-  sk1:"blackflame",sk2:"mindcontrol",sk3:"lucStealth",sk4:"blackdragon",sk5:"soulbind"},
+  sk1:"blackflame",sk2:"blackdragon",sk3:"lucStealth",sk4:"mindcontrol",sk5:"soulbind"},
  {no:102,key:"satan",name:"사탄",sin:"분노",icon:"🔥",color:"#ff4d4d",wing:"#3a1414",
   skill:"분노의 군주 · 지옥불",desc:"분노를 먹고 사는 지옥의 군주. 힘을 증명한 자에게만 다가온다.",
   sk1:"blast",sk2:"roar",sk3:"quake",sk4:"storm",sk5:"wrath"},
@@ -17512,7 +17512,8 @@ function skillCastRange(type,power){
  if(type==="teleport")return 300+power*36;
  if(["heal","shield","fortress","stealth","summon","detect","gold","time","lucStealth","wrath","swarm","bribe","pledge"].includes(type))return 0;
  if(type==="charm"||type==="mindcontrol"||type==="soulbind")return 400;
- if(type==="fan"||type==="snipe"||type==="drain"||type==="blackdragon")return 480;
+ if(type==="blackdragon")return 300; /* 난사 사거리를 많이 줄였다 */
+ if(type==="fan"||type==="snipe"||type==="drain")return 480;
  return 420;}
 /* 스킬 색은 등급 색(왕=노랑)이 아니라 스킬 자체 색으로 보여준다 */
 function skillAimColor(type,d){
@@ -17649,11 +17650,12 @@ function playerSkillDo(slot,aimOverride){
    const hit=skillDamageEnemies(pt.x,pt.y,radius,24+10*power,{knock:320,power:power});
    skillBreakProps(pt.x,pt.y,radius,power,hit>0);
    floater(pt.x,pt.y-96,"🖤 검은 불꽃!","#c4b5fd");snd(110);snd(70,110);snd(196,200);
- }else if(type==="blackdragon"){ /* 검은 불꽃 난사 */
+ }else if(type==="blackdragon"){ /* 검은 불꽃 난사: 한 번에 부채꼴이 아니라 양옆에서 번갈아 순차 난사, 사거리는 짧게 */
    const n=9;
-   for(let i=0;i<n;i++){const a=aim.angle+(i-(n-1)/2)*0.115;
-     projectiles.push({x:player.x,y:player.y-32,vx:Math.cos(a)*760,vy:Math.sin(a)*760,
-       t:0,maxT:1.25,dmg:13+6*power,col:i%2?"#3b2a5e":"#14101e",friendly:true,size:13,pierce:true,blackFlame:true});}
+   for(let i=0;i<n;i++){const a=aim.angle+(i-(n-1)/2)*0.07,side=i%2?1:-1;
+     projectiles.push({x:player.x-Math.sin(aim.angle)*side*16,y:player.y-32+Math.cos(aim.angle)*side*10,
+       vx:Math.cos(a)*620,vy:Math.sin(a)*620,delay:i*0.055,
+       t:0,maxT:0.62,dmg:13+6*power,col:i%2?"#3b2a5e":"#14101e",friendly:true,size:13,pierce:true,blackFlame:true});}
    shake=Math.max(shake,6);
    burst(player.x+Math.cos(aim.angle)*46,player.y-32+Math.sin(aim.angle)*30,"#3b2a5e",30,260);
    floater(player.x,player.y-104,"🐉 검은 불꽃 난사!","#c4b5fd");
@@ -21344,7 +21346,7 @@ function updateCityEnemy(e,d,t,dt){
  });
  }
  /* ---- 투사체·파티클·영혼 ---- */
- projectiles=projectiles.filter(p=>{flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+ projectiles=projectiles.filter(p=>{if(p.delay>0){p.delay-=dt;return true;}flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
    if(!p.gun&&!p.blackFlame&&particles.length<900)particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
    if(p.shell){
      /* 포탄은 건물·차에 부딪혀도 그 자리에서 터진다 */
@@ -22524,7 +22526,7 @@ function render(){
  drawSnipe();drawOps();
  /* 투사체 */
  const hfOk=HF.complete&&HF.naturalWidth>0;
- projectiles.forEach(p=>{
+ projectiles.forEach(p=>{if(p.delay>0)return;
    if(p.blackFlame&&hfOk){const a0=ctx.globalAlpha,T=p.maxT||1.25,g=Math.min(1,.45+p.t/.16*.55),e=clamp((T-p.t)/.22,0,1),k=.46*g*(.7+.3*e),s=(p._hs=p._hs||1+Math.random()*9),m=p.t<.05?[[0,1]]:p.t<.1?[[1,1]]:(()=>{const q=(p.t*15+s)%6,i=q|0,u=q-i;return[[2+[0,1,2,3,4,5][i],1],[2+(i+1)%6,u]];})();
     ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));
     ctx.globalCompositeOperation="lighter";ctx.globalAlpha=a0*.3*e;ctx.drawImage(hfGlow(),-62*k,-62*k,124*k,124*k);ctx.globalCompositeOperation="source-over";
