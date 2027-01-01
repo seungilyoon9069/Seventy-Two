@@ -1074,10 +1074,10 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #btnMate.off::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#e0584f;box-shadow:0 0 0 1px #14110f;transform:rotate(-45deg)}#btnMate:active{filter:brightness(1.4)}
 #btnGm{position:absolute;z-index:7;display:none;top:calc(45px + env(safe-area-inset-top,0px));right:calc(126px + env(safe-area-inset-right,0px));border:1px solid #6b4a2f;background:rgba(20,15,12,.9)}
 #btnGm button{position:relative;height:17px;margin:0;padding:0 4px;border:0;background:none;box-shadow:none;color:#cbbd9c;font:inherit;font-size:9.5px;line-height:17px;white-space:nowrap;cursor:pointer}#btnGm button::before{content:"";position:absolute;inset:-5px 0 -12px}
-#btnGm b{color:#e2bd78}#btnGm .cl{border-left:1px solid #4a3422;color:#ffe9a8;padding:0 6px}#btnGm .g1 b{color:#8fc0f0}#btnGm .g3 b{color:#ff7b84}#btnGm .g0{opacity:.65}
+#btnGm b{color:#e2bd78}#btnGm .ah+.fold{border-left:1px solid #4a3422}#btnGm .ah.on{background:#7a5a1e;color:#fff3cf}#btnGm .ah.on b{color:#ffe27a}#btnGm .cl{border-left:1px solid #4a3422;color:#ffe9a8;padding:0 6px}#btnGm .g1 b{color:#8fc0f0}#btnGm .g3 b{color:#ff7b84}#btnGm .g0{opacity:.65}
 #btnGm.open button{width:19px;height:21px;padding:0;font-size:11px;line-height:21px;text-align:center}#btnGm.open button+button{border-left:1px solid #4a3422}#btnGm.open button:last-child{font-size:9px}#btnGm.open button.on{background:#6b4a2f;color:#fff3cf}
 @media(min-width:761px) and (min-height:521px){#btnMate{right:164px}#btnGm{right:164px}}
-@media(max-width:425px){#btnGm:not(.open){flex-direction:column}#btnGm:not(.open) button{height:20px;line-height:20px;padding:0 2px;font-size:9px}#btnGm:not(.open) button::before{inset:0 -6px}#btnGm:not(.open) .cl{border-left:0;border-top:1px solid #4a3422}} /* 좁은 폰에서는 위아래로 쌓아 마나 숫자를 가리지 않는다 */
+@media(max-width:425px){#btnGm:not(.open){flex-direction:column}#btnGm:not(.open) button{height:20px;line-height:20px;padding:0 2px;font-size:9px}#btnGm:not(.open) button::before{inset:0 -6px}#btnGm:not(.open) .cl{border-left:0;border-top:1px solid #4a3422}#btnGm:has(.fold):not(.open){display:grid!important;grid-template-columns:1fr 1fr}#btnGm:not(.open) .fold{grid-row:2;grid-column:1/3;border-left:0!important;border-top:1px solid #4a3422}#btnGm:has(.fold):not(.open) .cl{grid-row:1;grid-column:2;border-top:0;border-left:1px solid #4a3422}} /* 좁은 폰에서는 위아래로 쌓아 마나 숫자를 가리지 않는다 */
 @media(pointer:coarse) and (max-height:520px){#btnMate{right:calc(247px + env(safe-area-inset-right,0px))}}
 /* 목표 */
 #objective,#demonTag,#sentence,#keyHint,#doorBell,#rideUI,#speedo{border:5px solid transparent!important;border-image:var(--luxp) 4!important;background:var(--lac) padding-box!important;box-shadow:none!important;color:var(--cr);border-radius:0!important}
@@ -12162,8 +12162,8 @@ function crewWatch(){ /* 1단계: 내 체력이 20% 이하가 되면 나서고, 
 /* 지도 옆 아주 작은 「안전모드 2」 단추. 누르면 그 자리에서 1 2 3 끔으로 펴지고, 고르면 다시 접힌다 */
 let gmKey="",gmOn=false;
 function gmBtn(){
- const b=$("btnGm");if(!b)return;const on=mode==="play"&&hgOf().team.length>0,g=crewMode(),k=(on?1:0)+"|"+g+"|"+(gmOn?1:0);if(k===gmKey)return;gmKey=k;b.style.display=on?"flex":"none";b.className=gmOn?"open":"";
- b.innerHTML=gmOn?[1,2,3,0].map(q=>'<button type="button" data-gm="'+q+'"'+(q===g?' class="on"':"")+' aria-label="안전모드 '+(q||"끔")+": "+GM_SUB[q]+'" title="'+GM_SUB[q]+'">'+(q||"끔")+"</button>").join(""):'<button type="button" class="fold g'+g+'" aria-label="용병 안전모드 '+(g||"끔")+'" title="'+GM_SUB[g]+'">안전모드 <b>'+(g||"끔")+'</b></button><button type="button" class="cl" data-cl="1" aria-label="용병을 내 곁으로 부르기" title="용병을 내 곁으로 부르기 (C)">부르기</button>';}
+ const b=$("btnGm");if(!b)return;const on=hgOf().team.length>0,g=crewMode(),k=(mode==="play"?1:0)+"|"+(on?1:0)+"|"+g+"|"+(gmOn?1:0)+"|"+(ahOn?1:0);if(k===gmKey)return;gmKey=k;b.style.display=mode==="play"?"flex":"none";b.className=gmOn?"open":"";
+ b.innerHTML=gmOn?[1,2,3,0].map(q=>'<button type="button" data-gm="'+q+'"'+(q===g?' class="on"':"")+' aria-label="안전모드 '+(q||"끔")+": "+GM_SUB[q]+'" title="'+GM_SUB[q]+'">'+(q||"끔")+"</button>").join(""):'<button type="button" class="ah'+(ahOn?" on":"")+'" data-ah="1" aria-pressed="'+ahOn+'" aria-label="자동사냥 '+(ahOn?"켜짐":"꺼짐")+'" title="자동사냥 (U)">자동 <b>'+(ahOn?"켬":"끔")+'</b></button>'+(!on?"":'<button type="button" class="fold g'+g+'" aria-label="용병 안전모드 '+(g||"끔")+'" title="'+GM_SUB[g]+'">안전모드 <b>'+(g||"끔")+'</b></button><button type="button" class="cl" data-cl="1" aria-label="용병을 내 곁으로 부르기" title="용병을 내 곁으로 부르기 (C)">부르기</button>');}
 function gmSet(g){const h=hgOf();if(g){h.pm=g;h.po=1;}else h.po=0;crewAlarm=false;tfMen("my").forEach(e=>{if(!e._ms){e._foe=null;e._ct=0;}});gmOn=false;gmBtn();beep(g?520+g*90:260,.08,"triangle",.05);
  toast(g?"🛡 안전모드 <b>"+g+"</b> · "+GM_SUB[g]:"🛡 안전모드 <b>끔</b>",2000);saveGame(true);}
 function crewJoin(k){ /* 이름 있는 팀원이 들어온다. 자리가 없으면 메뉴 세력에서 나중에 부른다 */
@@ -12351,7 +12351,7 @@ function msTarget(M){ /* 목표와 곁의 부하. 멀리 있어 아직 없으면
 /* 길찾기는 한 번에 하나씩, 화면이 끊기지 않게 나눠서 한다 */
 function msGo(e,x,y){const p=msFreePt(x,y);if(e._mp&&Math.hypot(e._mp.x-p.x,e._mp.y-p.y)<90&&(e._mp.w||e._mp.i<e._mp.p.length))return;e._mp={x:p.x,y:p.y,w:1,p:[],i:0};}
 function msNav(){
- if(autoNav&&autoNav.q){if(msQ)msQ=null;return;}
+ if(autoNav&&autoNav.q||ahP&&ahP.q){if(msQ)msQ=null;return;}
  if(msQ&&(msQ.q.gen!==nvGen&&!msQ.q.done||msQ.e.dead||msQ.e._mp!==msQ.mp))msQ=null;
  if(!msQ){const e=enemies.find(e=>e._ms&&!e.dead&&e._mp&&e._mp.w);if(!e)return;msQ={e,mp:e._mp,q:navSearch(e.x,e.y,e._mp.x,e._mp.y)};}
  if(navStep(msQ.q,4)){msQ.mp.p=msQ.q.path||[];msQ.mp.w=0;msQ.mp.i=0;msQ=null;}}
@@ -13260,6 +13260,7 @@ const NOTICE={id:"1230p",title:"사고 치면 누구든 잡혀간다",items:[
  ["📣 용병 부르기와 실내 동행","지도 옆 작은 <b>부르기</b> 단추(PC는 C)로 용병을 바로 곁에 부른다. 이제 가게, 집, 동물원, 지하철역에도 용병이 <b>함께 들어온다</b>."],
  ["⛓ 용병은 한 조직하고만","내 용병은 다른 조직이 못 데려간다. 다른 조직과 계약한 용병은 그쪽이 계약을 끝내야 고용할 수 있다. 다른 조직은 <b>D급 용병부터</b> 시작한다."],
  ["📈 용병 레벨, 최고 레벨 200","용병에게 <b>레벨</b>이 생겼다. 등급이 높을수록 높은 레벨에서 시작하고 200까지 오른다. 내가 얻는 경험치를 따라다니는 용병이 <b>나눠 받고</b>, 구역을 지켜 내도 경험치를 받는다. 나도 200까지 오른다."],
+ ["⚔ 자동사냥","지도 옆 작은 <b>자동</b> 단추로 켠다. 나를 공격하는 적에게 알아서 반격한다. 처치 퀘스트의 <b>길안내</b>를 누르면 목표를 찾아가 <b>퀘스트가 끝날 때까지</b> 잡는다. 체력이 40% 아래면 회복 칸의 물약을 먹는다. 시민과 경찰은 때리지 않는다. 스틱을 움직이면 바로 멈추고, 손을 떼면 이어서 한다."],
  ["🛡 용병 보호 모드","지도 옆 작은 <b>안전모드</b> 단추로 고른다. <b>1</b> 지켜보다가 내가 위험하면 나선다. <b>2</b> 시민과 경찰은 기절, 적은 사살. <b>3</b> 나를 공격한 사람은 모두 사살. 용병은 먼저 공격하지 않는다."],
  ["🧍 용병 대형","가장 강한 두 명이 내 양옆에 서고, 나머지는 겹치지 않게 뒤를 따른다."],
  ["📢 용병창에서 지시하기","메뉴 <b>용병</b>에서 따라오기, 기다리기, 목표 제거, 돌아오기를 바로 시킨다. <b>용병 도감</b>과 <b>용병 교체</b>도 생겼다. 함께 뛰는 용병은 20명까지다."],
@@ -16096,11 +16097,87 @@ function storyTick(dt){
  else if(show){$("bossFill").style.width=clamp(m.hp/m.maxhp*100,0,100)+"%";const t=md?(md.stId==="st-mud"?"🦇 ":"💀 ")+md.title+" · "+md.tier+"단계":(m._s2?"🔥 ":"")+"👑 서울시장 한태석 Lv."+m.rivalLv+(m.shieldHp>0?" 🛡"+Math.round(m.shieldHp):"");if(bb._t!==t){bb._t=t;$("bossName").textContent=t;}}}
 function spotTxt(s){return s?"["+devilWay(s.x,s.y)+" "+Math.round(Math.hypot(s.x-player.x,s.y-player.y)/10)+"m] ":"";}
 function chNo(){const l=storyList(),c=l[story.i].c,a=l.findIndex(q=>q.c===c);return(c+1)+"-"+(story.i-a+1);} /* 9장의 둘째 단계 = 9-2 */
+/* ===== 자동사냥 =====
+   지도 옆 작은 「자동」 단추로 켠다. 켜져 있으면 나를 공격하는 적에게 알아서 반격하고,
+   처치 퀘스트의 길안내를 누르면 목표를 찾아가 퀘스트가 끝날 때까지 잡는다.
+   시민과 경찰은 절대 먼저 때리지 않는다. 스틱을 움직이면 바로 멈추고, 손을 떼면 잠시 뒤 이어 한다 */
+let ahOn=false,ahG=null,ahT=null,ahP=null,ahMan=-99,ahSw=0,ahRun=false,ahCast=false,ahKeep=false,ahScan=0,ahSayT=-99,ahSk=0,ahPt=0,ahLn=null,ahStuck={x:0,y:0,t:0,n:0};
+try{ahOn=localStorage.getItem("castle-auto")==="1";}catch(e){}
+const AH_SIDE=["robber","drunk","rat","contractor"],AH_STORY=["demon","foe","rival","mayor","hold"];
+function dqPart(){const no=Object.keys(quests)[0],q=no&&quests[no];if(!q||questDone(q))return null;return(q.parts||[q]).find(p=>["kill","contractor","robber"].includes(p.type)&&!questDone(p))||null;}
+function ahKey(w){ /* 지금 이 길안내가 처치 퀘스트인가 */
+ if(w==="side")return side&&AH_SIDE.includes(side.k)?side:null;if(w==="dq")return dqPart();
+ const s=w==="story"?storyNow():null;return s&&AH_STORY.includes(s.k)?s:null;}
+function ahSet(on){
+ ahOn=on;try{localStorage.setItem("castle-auto",on?"1":"0");}catch(e){}ahT=null;ahP=null;if(!on)ahG=null;gmBtn();beep(on?660:260,.08,"triangle",.05);
+ if(on&&autoNav&&autoNav._w&&ahKey(autoNav._w)){const w=autoNav._w;if(!autoNav.car){autoNav=null;hideRideUI();}ahStart(w);return;}
+ toast(on?"⚔ 자동사냥 <b>켬</b><br>처치 퀘스트에서 <b>길안내</b>를 누르면 끝날 때까지 잡는다":"⚔ 자동사냥 <b>끔</b>",2200);}
+function ahStart(w){const k=ahKey(w);if(!k)return false;ahG={w,k};ahT=null;ahP=null;ahScan=0;ahMan=-99;ahSayT=-99;ahStuck.n=0;
+ if(inInterior||inStation)toast("⚔ 자동사냥 시작 · 밖으로 나가면 잡으러 간다",2200);else toast("⚔ 자동사냥 시작 · 스틱을 움직이면 멈춘다",1800);return true;}
+const ahOk=o=>o&&!o.dead&&!o.gone&&!isCrew(o)&&!isThrall(o)&&!(o.charmedT>0)&&!koOn(o)&&!(o._ahX>timeNow)&&alOf(o)<0&&!calmId(o.npcId)&&!o.caught&&enemies.includes(o);
+const ahMad=o=>ahOk(o)&&!birdCalm(o)&&!gangCalm(o)&&(crewNear(o)||o._tw&&war&&war.on&&dist(o,player)<700||crewHits.some(q=>q.e===o&&q.p&&timeNow-q.p<8&&dist(o,player)<560));
+const ahDemon=o=>(o.kind==="possessed"||o.kind==="lesser")&&!o.owner;
+function ahFind(){ /* 퀘스트가 잡으라는 상대 가운데 가장 가까운 것 */
+ const{w,k}=ahG,t=w==="dq"?k.type:w==="side"?k.k:k.k;
+ const near=(f,m)=>{let b=null,bd=m||1e9;for(const e of enemies){if(!ahOk(e)||!f(e)||!cqNew(e))continue;const d=dist(e,player);if(d<bd){bd=d;b=e;}}return b;};
+ if(w==="story"){if(t==="demon"){const b=near(ahDemon,2600)||demonPick();return ahOk(b)?b:null;}if(t==="foe"||t==="hold")return near(e=>e._st==="foe",1100);const e=storySpot();return e&&!e.flag&&ahOk(e)?e:null;}
+ if(t==="kill")return near(ahDemon);if(t==="contractor")return near(e=>e.kind==="contractor"&&!e.mayor);return near(e=>e.sub===t);}
+function ahPoint(){if(!ahG||ahG.w!=="story")return null;const p=storySpot();return p&&p.flag?p:null;}
+function ahPick(){ /* 나를 때리는 적이 먼저, 그다음 퀘스트 목표 */
+ let b=null,bd=560;for(const e of enemies){const d=dist(e,player);if(d<bd&&ahMad(e)){bd=d;b=e;}}
+ if(b){if(ahT&&ahT!==b&&ahMad(ahT)&&dist(ahT,player)<bd+60)return ahT;return b;}
+ if(!ahG||autoNav)return null;
+ if(ahT&&ahOk(ahT)&&cqNew(ahT)&&dist(ahT,player)<420&&ahT._ahG===ahG)return ahT;
+ b=ahFind();if(b)b._ahG=ahG;
+ else if(!ahPoint()&&timeNow-ahSayT>40){ahSayT=timeNow;floater(player.x,player.y-104,"근처에 없다. 나타나면 잡는다","#cfd8ff");}
+ return b;}
+function ahGo(tx,ty){ /* 가까우면 곧장, 멀거나 막히면 길을 찾아서 간다 */
+ const d=Math.hypot(tx-player.x,ty-player.y),go=(x,y)=>{const q=Math.hypot(x-player.x,y-player.y)||1;ahRun=d>110;return{x:(x-player.x)/q,y:(y-player.y)/q};};
+ if(Math.hypot(player.x-ahStuck.x,player.y-ahStuck.y)>14){ahStuck.x=player.x;ahStuck.y=player.y;ahStuck.t=timeNow;}
+ else if(timeNow-ahStuck.t>1.1||timeNow<ahStuck.t){ahStuck.t=timeNow;ahStuck.n++;ahLn=null;
+  const av=ahP&&ahP.av||new Set(),cx=player.x+Math.cos(player.face)*30,cy=player.y+Math.sin(player.face)*30;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)av.add((Math.round(cy/NV)+j)*NVX+Math.round(cx/NV)+i);
+  ahP={tx,ty,av,far:1,t:timeNow+6,q:navSearch(player.x,player.y,tx,ty,av),L:null,i:0};
+  if(ahStuck.n>5){ahStuck.n=0;ahP=null;if(ahT){ahT._ahX=timeNow+25;ahT=null;}else nvFix(player);return null;}}
+ if(d<320&&!(ahP&&ahP.far&&timeNow<ahP.t)){if(!ahLn||timeNow>ahLn.t||timeNow<ahLn.t-1)ahLn={t:timeNow+.2,ok:clickClear(player.x,player.y,player.x+(tx-player.x)*Math.max(0,1-46/Math.max(46,d)),player.y+(ty-player.y)*Math.max(0,1-46/Math.max(46,d)))};if(ahLn.ok){ahP=null;return go(tx,ty);}}
+ if(!ahP||Math.hypot(ahP.tx-tx,ahP.ty-ty)>Math.max(70,d*.2)||ahP.L&&ahP.i>=ahP.L.length||timeNow<ahP.t-60)ahP={tx,ty,t:timeNow+2,q:navSearch(player.x,player.y,tx,ty),L:null,i:0};
+ const P=ahP;if(P.q){if(P.q.gen!==nvGen&&!P.q.done){ahP=null;return null;}if(!navStep(P.q,7)){ahStuck.t=timeNow;return null;}P.L=P.q.path;P.q=null;P.i=0;}
+ while(P.i<P.L.length&&Math.hypot(P.L[P.i].x-player.x,P.L[P.i].y-player.y)<22)P.i++;
+ const w=P.L[P.i];return w?go(w.x,w.y):go(tx,ty);}
+function ahPotion(dt){if((ahPt-=dt)>0)return;ahPt=.5;if(healCd>0||player.hp>player.maxhp*.4)return;
+ const L=getSlots().filter(n=>n&&inv[n]>0&&itemDef(n).heal>0).sort((a,b)=>(MEDS[b]?1000:0)+itemDef(b).heal-(MEDS[a]?1000:0)-itemDef(a).heal);if(L.length)useItem(L[0],true);}
+const AH_LINE=["fan","snipe","blackdragon"],AH_ATK=["blast","quake","storm","frost","poison","drain","roar","blackflame","tidal",...AH_LINE];
+function ahSkill(T,d,dt){ /* 옆 사람이나 차가 다치지 않을 때만 악마 스킬을 쓴다 */
+ if((ahSk-=dt)>0||!followers.length||skillAim)return false;ahSk=.3;const D=followers[0].d,pw=skillPower(D),bad=e=>!e.dead&&!isThrall(e)&&!isCrew(e);
+ const see=citizens.some(c=>bad(c)&&dist(c,player)<300)||police.some(c=>bad(c)&&dist(c,player)<320),tough=T.kind==="contractor"||T.maxhp>260||player.hp<player.maxhp*.5;if(see&&!tough)return false;
+ for(let n=1;n<=(D.greater?4:2);n++){const ty=demonSkillType(D,n);if(!AH_ATK.includes(ty)||skillCoolOf(n)>0||player.mp<rlMp(SKILL_META[ty].mp*(demonForm?.5:1)))continue;
+  const R=skillCastRange(ty,pw),r=skillRadius(ty,pw)||60,ln=AH_LINE.includes(ty);if(d>Math.min(R*.85,360))continue;
+  const a=Math.atan2(T.y-player.y,T.x-player.x),hit=(o,m)=>{const x=o.x-player.x,y=o.y-player.y;if(!ln)return Math.hypot(o.x-T.x,o.y-T.y)<r+m;const u=x*Math.cos(a)+y*Math.sin(a),v=Math.abs(y*Math.cos(a)-x*Math.sin(a));return u>-20&&u<1000&&v<m+(ty==="snipe"?10:u*.5);};
+  if(citizens.some(o=>bad(o)&&hit(o,40))||police.some(o=>bad(o)&&hit(o,40))||cars.some(c=>!c.dead&&hit(c,70))||enemies.some(o=>o!==T&&bad(o)&&(gangCalm(o)&&o._st!=="ally"||birdCalm(o)||alOf(o)>=0)&&hit(o,30)))continue;
+  player.face=a;ahCast=true;try{playerSkill(n,{x:T.x,y:T.y});}finally{ahCast=false;}return true;}
+ return false;}
+function ahHit(a){player.face=a;player._dir=dirFromFace(a);ahSw=2;playerAttack("fist");}
+function ahDir(dt){ /* 걸어갈 방향을 돌려준다. 싸우는 중이면 그 자리에서 친다 */
+ ahRun=false;const stop=()=>{ahT=null;ahP=null;return null;};
+ if(!ahOn||mode!=="play"||player.dead||player.jailed||player.prison||trial||ride||player.pose||inInterior||inStation||fs||race||jobShift||skillAim||zooRide()||player.stunT>0||$("uiPanel").style.display==="flex")return stop();
+ if(timeNow-ahMan<1.2&&timeNow>=ahMan)return stop();
+ if(ahG&&ahKey(ahG.w)!==ahG.k){const s=ahG;ahG=null;ahT=null;floater(player.x,player.y-118,"자동사냥 완료","#ffd60a");if(s.w==="dq"&&dqPart())ahStart("dq");}
+ if(player.inCar){const c=player.inCar,t=ahG&&!autoNav&&Math.abs(c.speed)<90?ahFind()||ahPoint():null;if(t&&dist(t,player)<650){c.speed=0;exitCar();}return stop();}
+ ahPotion(dt);const was=ahT;
+ if((ahScan-=dt)<=0||ahT&&!ahOk(ahT)){ahScan=.25;const n=ahPick();if(n!==ahT){ahT=n;ahP=null;ahLn=null;ahStuck.t=timeNow;ahStuck.n=0;}}
+ if(!ahT){if(autoNav){if(was&&!autoNav.car&&!autoNav.q){autoNav.q=navSearch(player.x,player.y,autoNav.x,autoNav.y);autoNav.stuckT=0;}return null;}
+  const p=ahPoint();return p&&Math.hypot(p.x-player.x,p.y-player.y)>70?ahGo(p.x,p.y):null;}
+ const T=ahT,d=dist(T,player),a=Math.atan2(T.y-player.y,T.x-player.x);
+ if(d<360&&(ahMad(T)||ahG)&&lineOfSight(player.x,player.y,T.x,T.y)&&ahSkill(T,d,dt))return null;
+ if(d<66){ahStuck.t=timeNow;ahStuck.n=0;if(player.attackT<=0||atkCool<=0)ahHit(a);return null;}
+ if(player.attackT>0&&d<100)return null;
+ return ahGo(T.x,T.y);}
 function demonHunt(){ /* 빙의된 사람 찾기: 가장 가까운 상대에게 데려간다. 근처에 없으면 걸어갈 만한 곳에 나타난다 */
+ const b=demonPick();startAutoNav({x:b.x,y:b.y+44,who:b,label:b.kind==="lesser"?"하급 악마":b.host==="human"||!b.host?"빙의된 사람":"빙의된 동물"});}
+function demonPick(){
  const o=inInterior?interiorReturn:inStation?surfaceReturn:player;let b=null,bd=2600;
  enemies.forEach(e=>{if(e.dead||!(e.kind==="possessed"||e.kind==="lesser")||e.owner||isThrall(e))return;const d=Math.hypot(e.x-o.x,e.y-o.y);if(d<bd){bd=d;b=e;}});
  if(!b){let p=null;for(let i=0;i<12&&!p;i++)p=gangSpot(o.x,o.y,380+i*20,680+i*60);if(!p)p={x:clamp(o.x+420,110,W-110),y:o.y};b=makePossessed(p.x,p.y);nvFix(b);b.homeX=b.x;b.homeY=b.y;enemies.push(b);}
- startAutoNav({x:b.x,y:b.y+44,who:b,label:b.kind==="lesser"?"하급 악마":b.host==="human"||!b.host?"빙의된 사람":"빙의된 동물"});}
+ return b;}
 function storyHud(){
  const s=storyNow(),nav=(w,p)=>p?" <button type='button' class='dgQuit' data-nav='"+w+"'>길안내</button>":"";let out="";
  if(s){const p=storySpot();out=(s.ep!==undefined?"👹 "+(s.ep+1)+"편 ":"📖 "+chNo()+" ")+spotTxt(p)+(s.k==="dash"&&epR.s===s&&epR.left>0?"⏱"+Math.ceil(epR.left)+"초 ":"")+s.t+(s.k==="need"?" <b>(레벨 "+player.level+"/"+s.lv+(s.duke?" · 계약 "+(currentDemon()?currentDemon().g.name:"없음"):"")+")</b>":"")+(s.n?" <b>"+Math.min(s.n,Math.floor(story.cur))+"/"+s.n+(s.k==="chase"||s.k==="hold"||s.k==="tail"?"초":"")+"</b>":"")+
@@ -16110,6 +16187,10 @@ function storyHud(){
  if(side){const p=sideSpot();out+="<br>📜 "+(side.t!==undefined?"⏱"+Math.ceil(side.t)+"초 ":"")+spotTxt(p)+SIDE_KIND[side.k](side.c)+" <b>"+side.cur+"/"+side.c+"</b>"+nav("side",side.t===undefined?p:null)+" <button type='button' class='dgQuit' data-nav='quit'>그만두기</button>";}
  return out;}
 function storyNav(w){
+ if(ahOn&&!ride&&ahKey(w)){ahStart(w);if(!player.inCar){if(autoNav){autoNav=null;hideRideUI();}return;}ahKeep=true;}
+ try{storyNav0(w);}finally{ahKeep=false;}if(autoNav)autoNav._w=w;}
+function storyNav0(w){
+ if(w==="dq"){const k=dqPart();if(!k)return;let b=null,bd=1e9;enemies.forEach(e=>{if(!ahOk(e)||!(k.type==="kill"?ahDemon(e):k.type==="contractor"?e.kind==="contractor"&&!e.mayor:e.sub==="robber"))return;const d=dist(e,player);if(d<bd){bd=d;b=e;}});if(b)startAutoNav({x:b.x,y:b.y+44,who:b,label:"퀘스트 목표"});else toast("지금은 근처에 없다. 조금 뒤에 다시 눌러라",2200);return;}
  if(/^hr/.test(w)){hrNav(w);return;}
  if(w==="taxi"){epTaxi();return;}if(w==="call"){storyTalk();return;}if(w==="zoo"){const Z=zooOn(),g=Z&&zooGoal(Z);if(g)zooWalk(g.x,g.y+(g.zs?44:0),"목적지");return;}if(w==="s2"||w==="s3"){storySwitch(+w[1]);return;}
  if(w==="quit"){if(side)sideFail("그만뒀다");return;}
@@ -16461,7 +16542,7 @@ let quietHit=false; /* 1번과 한강희의 공격: 맞을 때 튀는 점과 화
 /* 화면을 눌러 때리면 누른 쪽을 본다. 단추나 글쇠로 때리면 바로 곁의 적을 보고, 없으면 보던 쪽 그대로 때린다 */
 let atkTap=0;
 function meleeAim(){if(atkTap)return aimTarget();let b=null,bd=100;if(inInterior||inStation)b=nearestEnemy(100);else enemies.forEach(e=>{if(e.dead||isCrew(e)||isThrall(e)||gangCalm(e)||birdCalm(e)||!contractorSeen(e)||(e.vil||e.sub==="killer")&&!e.outed||e.sub==="rat"&&!e.provoked||e.kind==="possessed"&&!e.revealed)return;const d=dist(e,player);if(d<bd){bd=d;b=e;}});return b?{angle:Math.atan2(b.y-player.y,b.x-player.x),enemy:b}:{angle:player.face,enemy:null};}
-function playerAttack(kind){quietHit=!selChar||selChar>=6;try{meleeAttack(kind);}finally{quietHit=false;}}
+function playerAttack(kind){ahSw=ahSw===2?1:0;quietHit=!selChar||selChar>=6;try{meleeAttack(kind);}finally{quietHit=false;}}
 function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 있는 1번·한강희만), 나머지는 주먹 */
  if(mode!=="play"||player.dead||player.inCar)return;
  const k7=k7On(),k7c=k7&&k7Chain(kind);if(k7&&player.attackT>.012&&!k7c){k7Want={k:kind,t:timeNow};return;} /* 차는 중에 누르면 이어서 찬다 */
@@ -16503,6 +16584,7 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
     몬스터가 없을 때 사람을 때리는 건 지금처럼 범죄다. */
  let enemyHits=enemies.filter(e=>!e.dead&&!isCrew(e)&&!(e.flyH>50)&&inArc(e));if(enemyHits.some(e=>!birdCalm(e)))enemyHits=enemyHits.filter(e=>!birdCalm(e));if(enemyHits.some(e=>!gangCalm(e)))enemyHits=enemyHits.filter(e=>!gangCalm(e)); /* 옆에 선 조직원은 같이 맞지 않는다 */
  const hitMonster=enemyHits.length>0,drum=!hitMonster&&DRUMS.find(D=>inArc(D)||inArc({x:D.cx,y:D.cy+8})); /* 북을 칠 때는 옆에 선 사람이 맞지 않는다 */
+ if(ahSw&&!hitMonster)return;
  if(drum){drumHit(drum);return;}
  if(enemyHits.length)petSetTarget(enemyHits[0]);
  else if(_aim.enemy)petSetTarget(_aim.enemy);
@@ -16517,6 +16599,7 @@ function meleeAttack(kind){ /* kind: "foot"면 발차기 (발차기 그림이 �
    polHits.forEach(p=>damageEntity(p,dmg*rand(.9,1.15),player.face,"police"));
    onHit(citHits.concat(polHits));
  }else onHit(enemyHits);
+ if(ahSw)return;
  damageBuildings(player.x+Math.cos(player.face)*60,player.y+Math.sin(player.face)*60,70,dmg*1.2,false,!hitMonster);
  let brokenProps=0,brokenMoney=0,brokenX=player.x,brokenY=player.y;
  PROPS.filter(p=>!p.dead).forEach(p=>{const cx=p.x+p.w/2,cy=p.y+p.h/2;
@@ -16988,7 +17071,7 @@ function skillDamageEnemies(cx,cy,radius,dmg,opts){
    damageEntity(e,_d,Math.atan2(e.y-cy,e.x-cx),kind||e.kind);});
  return hit;}
 function skillBreakProps(cx,cy,radius,power,hitMonster){
- if(inInterior||inStation||angelAtk)return; /* 실내에서는 바깥 시설이 부서지지 않는다 */
+ if(inInterior||inStation||angelAtk||ahCast)return; /* 실내에서는 바깥 시설이 부서지지 않는다 */
  let broken=0;
  PROPS.filter(pr=>!pr.dead&&Math.hypot(pr.x+pr.w/2-cx,pr.y+pr.h/2-cy)<radius).forEach(pr=>{
    pr.hp-=55*power;pr.shake=.3;
@@ -18091,6 +18174,7 @@ function nvFix(e){if(e.y>H-40)return; /* 갈 수 없는 좁은 틈에 낀 사람
  if(Math.hypot(x-e.x,y-e.y)>58||!nvFree(e.x,e.y,12)&&Math.hypot(x-e.x,y-e.y)>40){e.x=x;e.y=y;}}
 function navLeft(a){let l=0,x=player.x,y=player.y;for(let i=a.pathI;i<a.path.length;i++){l+=Math.hypot(a.path[i].x-x,a.path[i].y-y);x=a.path[i].x;y=a.path[i].y;}return l;}
 function startAutoNav(pick){
+ if(!ahKeep)ahG=null;
  if(ride){toast("이동 중에는 새 목적지를 정할 수 없다");return;}
  if(player.jailed){toast("⛓ 유치장에서는 갈 수 없다");return;}
  if(player.dead)return;
@@ -19611,8 +19695,9 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
    const jm=Math.hypot(joy.x,joy.y);
    if(jm>0.10){const sc=Math.min(1,(jm-0.10)/0.90)/jm;ix=joy.x*sc;iy=joy.y*sc;}
    else{ix=0;iy=0;}}
- if(Math.hypot(ix,iy)>0.08){clickGo=null;} /* 직접 조작이 먼저다 */
- else{const cg=clickGoDir(dt);if(cg){ix=cg.x;iy=cg.y;}}
+ let ahMv=false;
+ if(Math.hypot(ix,iy)>0.08){clickGo=null;ahMan=timeNow;ahT=null;ahP=null;ahRun=false;} /* 직접 조작이 먼저다 */
+ else{const cg=clickGoDir(dt);if(cg){ix=cg.x;iy=cg.y;ahMan=timeNow;ahT=null;ahRun=false;}else if(ahOn){const g=ahDir(dt);if(g){ix=g.x;iy=g.y;ahMv=true;}}else ahRun=false;}
  const il0=Math.hypot(ix,iy);
  if(player.pose&&updatePose(dt,il0)){ix=0;iy=0;}
  if(zooBus()){ix=0;iy=0;clickGo=null;}
@@ -19620,12 +19705,12 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
  if(il>0.08&&player.attackT>0&&player.attackT<atkP().rec){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
- const run=(keys.shift||keys[" "]||btnHeld.dash||outNav)&&player.st>1&&il>0.1;
- player.st=clamp(player.st+(run?-26*dt:20*dt),0,100);
- if(autoNav&&il>0.35)autoNav.jt=(autoNav.jt||0)+dt;else if(autoNav)autoNav.jt=0; /* 스치듯 닿은 것으로는 취소하지 않는다 */
+ const run=(ahMv&&ahRun||(keys.shift||keys[" "]||btnHeld.dash||outNav)&&player.st>1)&&il>0.1;
+ player.st=clamp(player.st+(run&&!ahMv?-26*dt:20*dt),0,100);
+ if(autoNav&&il>0.35&&!ahMv)autoNav.jt=(autoNav.jt||0)+dt;else if(autoNav)autoNav.jt=0; /* 스치듯 닿은 것으로는 취소하지 않는다 */
  if(autoNav&&(autoNav.jt>.22||clickGo))finishAutoNav(false,"직접 조작했다");
  if(ride){updateRide(dt);} /* 택시·버스·집 이동 중: 입력 잠금, 차량이 차도로 운전 */
- else if(autoNav){updateAutoNav(dt);} /* 지도 자동 이동: 도보/차량 길 따라 */
+ else if(autoNav&&!(ahT&&!autoNav.car)){updateAutoNav(dt);} /* 지도 자동 이동: 도보/차량 길 따라 */
  else if(player.inCar){updateDriving(dt,ix,iy);}
  else if(!player.dead&&!player.pose){
    const spdMul=(1+Math.min(0.15,(player.level-1)*0.01))*(1+(outfitStats().spd+petB("spd")+rlB("spd"))/100)*(demonForm?1.2:1)*(playerSlowT>0?0.55:1)*(zooRide()?1.6:1); /* 레벨+옷 속도 */
@@ -22424,7 +22509,7 @@ function updateHUD(){
  let objTxt=storyHud()+probeHud()+zooHud();
  const qNos=Object.keys(quests);
  if(qNos.length){const d=DEMONS[qNos[0]-1],q=quests[qNos[0]],pr=questProgress(q);
-   objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 마법진으로":"");}
+   objTxt+="<br>📜 "+d.name+" 퀘스트: "+pr.cur+"/"+pr.max+(questDone(q)?" 완료! 마법진으로":dqPart()&&!inInterior&&!inStation?" <button type='button' class='dgQuit' data-nav='dq'>길안내</button>":"");}
  {const n=invReady().length;if(n)objTxt+="<br>"+invIc(18)+" 악마의 초대장 "+n+"장 <button type='button' class='dgQuit' data-nav='invite'>펼치기</button>";}
  if(dgame)objTxt=dgameHud().slice(4)+probeHud()+(side?storyHud().slice(storyHud().indexOf("<br>📜")):""); /* 악마의 놀이 중에는 그것만 보여 준다 */
  if(wanted>0&&!player.jailed){const bars="▓".repeat(Math.round(detectLvl*5))+"░".repeat(5-Math.round(detectLvl*5));
@@ -22576,6 +22661,7 @@ addEventListener("keydown",e=>{
  if(k==="n"&&$("uiPanel").style.display!=="flex"){const o=siNear();if(o)openShopInfo(o);} /* 가게 정보 */
  if(k==="p"){if($("phBox"))closePanel();else if($("uiPanel").style.display!=="flex")openPhone();} /* 휴대폰 */
  if(k==="c")crewCall(); /* 용병 부르기 */
+ if(k==="u")ahSet(!ahOn); /* 자동사냥 */
  if(k==="g")summonDemon(true); /* 악마 소환: 평소엔 오라만, 소환하면 모습이 보인다 */
  if(/^[1-5]$/.test(k))useSlot(+k-1); /* 회복 칸 */
  if(k==="t"&&!player.inCar)toggleDemonForm(); /* 악마 현현: 마기 가득 차면 본체로 변신, 다시 누르면 인간으로 */
@@ -32141,7 +32227,7 @@ $("btnItems").onclick=()=>{openItemWindow();$("topBtns").classList.remove("open"
 $("btnName").onclick=()=>{openNamePanel();$("topBtns").classList.remove("open");};
 $("btnPet").onclick=()=>{openPetPanel("mine");$("topBtns").classList.remove("open");};
 $("btnAngel").onclick=()=>{$("topBtns").classList.remove("open");summonAngel();};
-$("btnGm").onclick=e=>{const q=e.target.closest("button");if(!q)return;e.stopPropagation();q.blur();if(q.dataset.cl)crewCall();else if(q.dataset.gm===undefined){gmOn=true;gmBtn();}else gmSet(+q.dataset.gm);};addEventListener("pointerdown",e=>{if(gmOn&&!$("btnGm").contains(e.target)){gmOn=false;gmBtn();}},true);
+$("btnGm").onclick=e=>{const q=e.target.closest("button");if(!q)return;e.stopPropagation();q.blur();if(q.dataset.ah)ahSet(!ahOn);else if(q.dataset.cl)crewCall();else if(q.dataset.gm===undefined){gmOn=true;gmBtn();}else gmSet(+q.dataset.gm);};addEventListener("pointerdown",e=>{if(gmOn&&!$("btnGm").contains(e.target)){gmOn=false;gmBtn();}},true);
 $("btnOut").onclick=e=>{e.stopPropagation();e.currentTarget.blur();outStart();};
 $("btnMate").onclick=e=>{setMate(!mateHide);e.currentTarget.blur();};
 $("btnSummon").onclick=()=>{summonDemon(true,true);$("topBtns").classList.remove("open");};
@@ -32200,7 +32286,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p287";
+const BUILD="20261231-p288";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
