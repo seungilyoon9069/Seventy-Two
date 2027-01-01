@@ -97,8 +97,8 @@ else: shutil.copytree(SRC / "assets", OUT / "assets")
 if not TWO:
     for q in [*(OUT / "assets").glob("jin-*"), *(OUT / "assets").glob("folk8-m-jin*"), OUT / "assets/car-droptail-v1.webp"]: q.unlink()
 if not TWO: # 드롭테일 경주 사진도 내 게임에만
-    r3 = OUT / "assets/race3d-v13.js"; q = r3.read_text(encoding="utf-8")
-    q, n = re.subn(r'"롤스로이스 라 로즈 누아르 드롭테일":\["(\w+)"[^\]]*\],?', lambda m: ((OUT / f"assets/race/c/{m[1]}.webp").unlink(), "")[1], q); assert n == 1
+    r3 = OUT / "assets/race3d-v14.js"; q = r3.read_text(encoding="utf-8")
+    q, n = re.subn(r'"롤스로이스 라 로즈 누아르 드롭테일":\["(\w+)"[^\]]*\],?', lambda m: ((OUT / f"assets/race/c/{m[1]}.webp").unlink(), (OUT / f"assets/race/t/{m[1]}.webp").unlink(), "")[2], q); assert n == 1
     r3.write_text(q, encoding="utf-8")
 (OUT / "index.html").write_text(t, encoding="utf-8")
 (OUT / "version.json").write_text('{"build": "%s"}\n' % BUILD)
