@@ -7703,9 +7703,17 @@ const CPP=new Image(),CPC=[[0, 175, 99], [179, 175, 99], [358, 185, 81], [547, 1
 /* i 그림 · x,y 발 자리(지도 좌표) · cut 보이는 만큼(앉은 사람은 무릎 위까지) */
 function courtMan(i,x,y,cut){if(!CPP.src)CPP.src="assets/court-people-v1.webp";if(!CPP.naturalWidth)return false;const q=CPC[i],k=86/400,h=400*cut,b=1+Math.sin(timeNow*1.7+i*2)*.006,X=x-q[2]*k,Y=y-86;
  ctx.save();if(cut<1){ctx.beginPath();ctx.rect(X-2,Y-4,q[1]*k+4,h*k-8);ctx.ellipse(x,Y+h*k-13,24,13,0,0,6.2832);ctx.clip();}ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(CPP,q[0],0,q[1],h,X,Y+h*k*(1-b),q[1]*k,h*k*b);ctx.restore();ctx.imageSmoothingEnabled=false;return true;}
+/* 서 있는 그림으로 앉은 모습: 윗몸은 의자에, 허벅지는 책상 쪽으로 눕힌다. 무릎 아래는 책상에 가린다 */
+let _clC=null;
+function courtLaw(c){const S=Math.min(4,ZOOM*DPR),W=150,H=132,FY=116,HP=25;if(!_clC)_clC=document.createElement("canvas");const w=Math.ceil(W*S),h=Math.ceil(H*S);if(_clC.width!==w||_clC.height!==h){_clC.width=w;_clC.height=h;}
+ const g=_clC.getContext("2d"),o=ctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(S,0,0,S,0,0);ctx=g;try{drawHuman(c,W/2,FY,Math.PI,0,false,0,c.hurtT);}finally{ctx=o;}
+ const hx=cX(1519),hy=cY(560)+Math.sin(timeNow*1.7)*.25,y0=FY-HP;ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.save();ctx.translate(hx+3,hy-5);ctx.rotate(Math.PI/2);ctx.drawImage(_clC,(W/2-9)*S,(y0+1)*S,18*S,15*S,-9+4,0,16,19);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(hx-60,hy-120,120,117);ctx.ellipse(hx+2,hy-4,12,5,0,0,7);ctx.clip();ctx.drawImage(_clC,0,0,w,(y0+4)*S,hx-W/2,hy-y0,W,y0+4);ctx.restore();ctx.restore();return true;}
 function drawCitizenLife(c){
  if(c.courtSit&&c.npcId==="judge"&&courtMan(0,c.x,c.y+35,1))return;
- if(c.courtSit&&c.npcId==="prosecutor"&&courtMan(2,c.x,c.y+30,.66))return;
+ if(c.courtSit&&c.npcId==="prosecutor"&&courtMan(trial&&trial.pk||2,c.x-2,c.y+30,.66))return;
+ if(c.courtSit&&c.courtSit.up&&courtOpen()&&courtLaw(c))return;
  const seated=(c.act&&c.act.type==="bench"&&c.act.phase==="do")||!!c.courtSit&&!c.courtSit.up;
  const nod=c.nodT>0?Math.abs(Math.sin(timeNow*7))*3:0;
  const dy=seated?0:nod;
@@ -10280,7 +10288,7 @@ function courtTargets(t){ /* 변호사는 데려왔을 때만 법정에 있다 *
 /* 법정: 사용자가 준 법원 그림 안을 실제로 걸어 다닌다. 감옥처럼 지도 바깥에 있다. 좌표는 그림(2000×1125) 기준 */
 const COURT={x:W+3000,y:8200,k:.4,w:800,h:450,src:"assets/courtroom-v2.webp"},cX=v=>COURT.x+v*COURT.k,cY=v=>COURT.y+v*COURT.k;
 /* 앉는 자리 [x, y, 보는 방향, 앉은 그림을 내리는 만큼] */
-const COURT_FIELD={judge:[997,250,Math.PI/2,0],prosecutor:[434,640,0,0],lawyer:[1532,530,Math.PI,0],player:[1616,742,Math.PI,0]};
+const COURT_FIELD={judge:[997,250,Math.PI/2,0],prosecutor:[434,640,0,0],lawyer:[1520,553,Math.PI,0],player:[1606,766,Math.PI,0]};
 const COURT_WALLS=[[527,0,1460,430],[796,430,1194,520],[888,520,1105,765],[500,520,662,610],[455,610,645,700],[415,700,622,790],[1324,520,1485,610],[1345,610,1530,700],[1372,700,1575,790],
  [378,880,912,1125],[318,950,400,1125],[262,1040,340,1125],[1080,880,1610,1125],[1590,950,1672,1125],[1650,1040,1728,1125],[456,416,500,440],[716,618,768,644]].map(q=>({x:cX(q[0]),y:cY(q[1]),w:(q[2]-q[0])*COURT.k,h:(q[3]-q[1])*COURT.k}));
 function courtOpen(){return !!(trial&&trial.fieldStaged);}
@@ -10296,7 +10304,10 @@ function courtDrawables(out){
  const cut=(by,P)=>out.push({y:cY(by),f:()=>{const c=pixelRoom(COURT.src);if(!c)return;const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,q=c.width/2000;
    ctx.save();ctx.beginPath();P.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](cX(p[0]),cY(p[1])));ctx.closePath();ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
    ctx.drawImage(c,x*q,y*q,w*q,h*q,cX(x),cY(y),w*COURT.k,h*COURT.k);ctx.restore();ctx.imageSmoothingEnabled=false;}});
- out.push({y:cY(250),f:()=>courtMan(1,cX(792),cY(250)+35,1)});out.push({y:cY(545),f:()=>courtMan(3,cX(478),cY(545)+30,.66)});out.push({y:cY(738),f:()=>courtMan(4,cX(384),cY(738)+30,.66)});[[5,478,436],[6,742,640]].forEach(([i,x,y])=>out.push({y:cY(y),f:()=>{pxEllipse(ctx,cX(x),cY(y)-2,22,7,"rgba(14,16,22,.3)",3);courtMan(i,cX(x),cY(y),1);}}));
+ out.push({y:cY(250),f:()=>courtMan(1,cX(792),cY(250)+35,1)});/* 가까운 쪽 팔걸이는 앉은 사람 앞에 온다 */
+ cut(656,[[398,627],[404,623],[458,624],[463,631],[456,636],[412,638],[412,660],[402,652]]);
+ cut(600,[[1491,541],[1497,537],[1540,537],[1546,543],[1544,572],[1535,572],[1534,550],[1496,549]]);
+ cut(772,[[1577,728],[1583,723],[1626,722],[1632,728],[1630,764],[1620,766],[1620,736],[1581,736]]);
  cut(416,[[640,258],[666,258],[672,270],[1316,270],[1322,258],[1338,258],[1360,318],[1350,416],[640,416],[627,318]]);
  cut(520,[[846,360],[942,360],[945,388],[1050,388],[1052,360],[1146,360],[1146,388],[1194,440],[1188,532],[806,532],[796,440],[808,388],[846,388]]);
  cut(762,[[960,500],[1040,500],[1050,528],[1094,528],[1105,655],[1100,768],[892,768],[887,655],[902,528],[952,528]]);
@@ -10340,7 +10351,7 @@ function seatCourtNpc(t,id){
  c.act=null;c.chatWith=null;c.path=null;c.needPath=false;c.wait=999;
  c.courtSit={face:q[2],up:id==="lawyer"&&!!c.fk};c.sit=c.courtSit.up?null:{face:q[2]};if(!c.sit)c.y-=14;} /* 국선 변호사는 서 있다 */
 function stageCourtField(t){
- seatCourtNpc(t,"judge");seatCourtNpc(t,"prosecutor");
+ if(!t.pk)t.pk=thrallIn("prosecutor")?2:2+Math.floor(Math.random()*5);seatCourtNpc(t,"judge");seatCourtNpc(t,"prosecutor");
  if(t.lawyer&&t.lawyer!=="none")seatCourtNpc(t,"lawyer");
  if(!t.fieldStaged){t.fieldStaged=true;
    const q=COURT_FIELD.player,x=cX(q[0]),y=cY(q[1]);player.x=x;player.y=y;player.vx=player.vy=0;player.pose=null;clickGo=null;
@@ -32877,7 +32888,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-332";
+const BUILD="20261231-333";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
