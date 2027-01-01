@@ -23616,6 +23616,7 @@ function openPanel(html){$("uiPanel").classList.remove("trialField");closePanel(
  if(!/panelX/.test(html)&&/id="uiClose"/.test(html)&&$("uiCard").scrollHeight>$("uiCard").clientHeight+4){const b=document.createElement("button");b.className="panelX";b.textContent="✕";b.setAttribute("aria-label","닫기");b.onclick=()=>{const c=$("uiClose");if(c)c.click();};$("uiCard").prepend(b);}}
 /* 변경 내역: 고칠 때마다 맨 위에 새 항목을 추가한다 (게임 안 ☰ 메뉴 · 타이틀에서 본다) */
 const CHANGELOG=[
+ {date:"2027-01-01",title:"새로 바뀐 레이싱",items:["레이싱이 <b>진짜 같은 서킷</b>으로 새로 태어났다. 서울 야경 속의 밤 서킷과 노을 서킷을 달린다","차가 <b>실제 사진 같은 모습</b>으로 달린다. 아직 옛 모습인 차도 차례로 바뀐다","<b>드리프트</b>가 쉬워졌다. 오래 미끄러질수록 순간 부스터가 세다","큰 전광판에 지금 순위가 나온다"]},
  {date:"2027-01-01",title:"악업과 선행의 계약",items:["길에 있던 <b>마법진</b>이 사라졌다. 악마와는 <b>초대장</b>의 미션을 해내고 계약한다","서울시장과 두 조직의 보스, 다른 계약자들도 <b>악업</b>이 쌓이면 악마와, <b>선행</b>이 쌓이면 천사와 계약한다","누가 누구와 계약했는지는 싸워 보거나 정보상에게 물어보면 안다","재판이 진짜처럼 바뀌었다. <b>판사</b>도 직접 묻고 말리며, 승패가 확실히 기울면 그 자리에서 선고한다. 선고 전에는 <b>최후 진술</b>을 한다"]},
  {date:"2027-01-01",title:"풋살 경기",items:["쥐는 시골 밭과 논, 골목 구석에 주로 산다. 도심에는 적고 사람을 보면 달아난다","교도소 형량이 2배로 길어졌다","경기가 <b>전반 5분, 후반 5분</b>으로 길어졌다. 후반에는 골대를 바꾼다","<b>골키퍼</b>가 몸을 날려 막고 공을 잡는 동작이 생겼다. 김강철의 <b>크로스</b>와 <b>공 뺏기</b>에도 전용 동작이 생겼다. 이제 김강철도 미끄러지는 <b>태클</b>과 <b>헛다리짚기</b>를 한다","풋살이 동점으로 끝나면 <b>승부차기</b>를 한다. 번갈아 다섯 번씩 차고, 그래도 같으면 한 번씩 더 찬다","풋살에 <b>반칙</b>이 생겼다. 뒤에서 태클하거나 공 대신 사람을 차면 <b>프리킥</b>, 페널티 구역 안이면 <b>페널티킥</b>이다","풋살에서 <b>우리 선수와 상대 선수의 실력</b>이 똑같아졌다","풋살에서 이기면 <b>경험치</b>와 <b>형량 감소</b> 가운데 하나를 고른다","<b>드리블</b>할 때 공이 발에 붙지 않고, 톡 차면 굴러갔다가 따라가서 다시 찬다","교도소 풋살장 안에서 <b>풋살 경기하기</b>를 누르면 경기장으로 넘어간다. 풋살장으로 가는 길에 바닥 표시가 생겼다","5192번이 <b>개인기</b>를 쓴다. 수비수가 바짝 붙으면 마르세유턴, 조금 떨어져 있으면 헛다리짚기가 나온다","PC 풋살 조작이 바뀌었다: <b>방향키</b> 이동 · <b>E</b> 빠르게 달리기 · <b>D</b> 슛 · <b>S</b> 패스 · <b>W</b> 스루패스 · <b>A</b> 크로스 · <b>Shift+방향키</b> 개인기. 수비 때는 <b>D</b> 뺏기·태클 · <b>S</b> 선수 바꾸기 · <b>Q</b> 압박 · <b>W</b> 골키퍼 나오기","패스를 <b>꾹</b> 누르면 게이지만큼 <b>빠른패스</b>가 나간다. 너무 세면 받는 선수가 놓칠 수 있다","머리 위로 넘기는 공은 작은 <b>크로스</b> 단추로 옮겼다","슛을 <b>살짝</b> 누르면 가볍고 정확하게, <b>꾹</b> 누르면 강하게 찬다","게이지가 빨간 칸까지 차면 가장 빠르지만 <b>골대 위로 날아갈 수 있다</b>","5192번의 스루패스와 크로스에 전용 동작이 생겼다"]},
  {date:"2027-01-01",title:"교도소 경비 강화",items:["낮에는 교도관이 정해진 길 없이 돌아다닌다. 밤에는 순찰이 늘고 걸음이 빨라지며 더 멀리 본다","<b>감시탑 소총 경비</b>가 항상 지켜본다. 갇힌 시간이나 밤에 탑 가까이 보이거나, 담장에 붙으면 사이렌이 울린다","자유시간에도 <b>정문 앞은 출입 금지</b>다. 담당 교도관과 탐조등이 지키고, 눈에 띄면 사이렌이 울린다","낮에는 교도관이 졸지 않는다. 걷는 교도관 <b>뒤를 들키지 않고 따라가며</b> 열쇠를 빼야 하고, 훔치면 얼마 뒤 <b>없어진 것을 알아챈다</b>","밤에는 조는 교도관이 있어 열쇠를 빼기 쉽지만, <b>탐조등이 마당을 모두 비춘다</b>. 쉬는 시간에도 불빛에 걸리면 사이렌이 울린다","사이렌이 울리는 동안 정문은 열쇠로도 열리지 않는다"]},
@@ -33211,7 +33212,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-355";
+const BUILD="20261231-356";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -33262,7 +33263,7 @@ const RACE_K=BLOCK*2,RACE_HALF=108; /* 그림 한 점 = 네모 픽셀 두 칸 */
 /* 맵: w·h=그림 크기, laps=바퀴 수, hard=상대 차 빠르기, prize=1~5등 상금 */
 const RACE_MAPS=[
  {name:"심야 서울 서킷",diff:"보통",col:"#8fd19e",img:"race-track-v1.webp",w:1920,h:1080,laps:3,hard:.835,prize:[30000000,15000000,7000000,2000000,2000000]},
- {name:"한강 야경 서킷",diff:"어려움",col:"#ff8fab",img:"race-track-v2.webp",w:1792,h:1344,laps:6,hard:.865,prize:[60000000,30000000,14000000,4000000,4000000]}];
+ {name:"한강 노을 서킷",diff:"어려움",col:"#ff8fab",img:"race-track-v2.webp",w:1792,h:1344,laps:6,hard:.865,prize:[60000000,30000000,14000000,4000000,4000000]}];
 let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* 하루(한국 시간) 5번까지. 출발하면 한 번으로 센다. 밤 12시에 다시 채워진다 */
 /* ===== 교도소 풋살 5대5 =====
@@ -33784,24 +33785,24 @@ function raceQuit(){if(!race||race.done)return;
  $("rcGo").onclick=closePanel;$("rcStop").onclick=()=>{closePanel();raceExit();};}
 
 /* ===== 3D 레이싱 =====
-   경기장과 차는 assets/race3d-v1.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
+   경기장과 차는 assets/race3d-v4.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
 let r3M=null,r3Bad=false,r3Busy=false;const R3_LAPS=[2,3];
 const r3Ok=(()=>{let v=null;return()=>{if(r3Bad)return false;if(v===null)try{const c=document.createElement("canvas"),g=c.getContext("webgl2");v=!!g;const x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){v=false;}return v;};})();
-const r3Load=()=>r3M||(r3M=import(new URL("assets/race3d-v1.js",location.href).href).catch(e=>{r3M=null;throw e;}));
+const r3Load=()=>r3M||(r3M=import(new URL("assets/race3d-v4.js",location.href).href).catch(e=>{r3M=null;throw e;}));
 const r3Laps=i=>r3Ok()?R3_LAPS[i]:RACE_MAPS[i].laps;
-const R3_FOES=[["한강철",5,"#c8202b"],["장천",2,"#1a1c24"],["한태석",1,"#e9e9ee"],["강유나",0,"#ff5fa2"],["박건우",4,"#1f6fe0"],["최하린",7,"#8a4be0"],["신입 레이서",6,"#ff8610"],["밤도깨비",3,"#2fb36a"],["번개",9,"#ffd914"]];
+const R3_FOES=[["한강철","부가티 볼리드","#3f74ff"],["장천","페라리 데이토나 SP3","#e0262e"],["한태석","메르세데스 AMG GT","#c9ced6"],["강유나","페라리 로마","#ff5fa2"],["박건우","맥라렌 P1","#ff8610"],["최하린","테슬라 로드스터","#8a4be0"],["신입 레이서","테슬라 모델3","#e9e9ee"],["밤도깨비","부가티 라 부아튀르 누아르","#2fb36a"],["번개","맥라렌 765LT","#5fe34a"]],R3_SUB=["맥라렌 720S","페라리 SF90"];
+const r3Foes=src=>{let k=0;const my=(SUPER_MODELS[carM(src)]||{}).name;return R3_FOES.map(([n,m,c])=>{if(m===my)m=R3_SUB[k++];return r3Car(garageCar(Math.max(0,SUPER_MODELS.findIndex(q=>q.name===m)),0,0,0),n,c);});};
 function r3Car(c,name,col){const m=c.leopard?2:carM(c),M=m!=null?SUPER_MODELS[m]:null,t=raceStat(c);
- return{name,kind:M?M.t:"s",color:col||(c.leopard?"#f1f2f4":c.paint||(M?M.color:sedanCol(c))),top:300*t[0]/606,acc:t[1],grip:t[2],car:M?M.name:raceName(c)};}
+ return{name,kind:M?M.t:"s",color:col||(c.leopard?"#f1f2f4":c.paint||(M?M.color:sedanCol(c))),top:300*t[0]/606,acc:t[1],grip:t[2],car:M?M.name:raceName(c),ph:M?M.name:c.leopard?"부가티 시론":raceName(c),pc:c.paint||(c.leopard?"#f1f2f4":""),wd:M&&M.wd||1.95};}
 function race3Off(){if(race&&race.g3){try{race.g3.destroy();}catch(e){}race.g3=null;}$("wrap").classList.remove("r3on");}
 function race3Go(src,fee){
  if(r3Busy)return;r3Busy=true;const mp=raceMap;$("uiCard").querySelectorAll("[data-rm],[data-rr],[data-rmap]").forEach(b=>{b.disabled=true;});
  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){}
  const slow=setTimeout(()=>toast("🏁 경주장으로 가는 중…",2500),500);
- r3Load().then(M=>{clearTimeout(slow);r3Busy=false;if(race||mp!==raceMap||mode!=="play"||raceBlock()||player.money<fee)return;race3Start(M,src,fee);})
+ let foes;r3Load().then(async M=>{await M.preload([r3Car(src,"나"),...(foes=r3Foes(src))],isTouch());clearTimeout(slow);r3Busy=false;if(race||mp!==raceMap||mode!=="play"||raceBlock()||player.money<fee)return;race3Start(M,src,fee,foes);})
   .catch(()=>{clearTimeout(slow);r3Busy=false;closePanel();toast("경주장을 불러오지 못했다. 인터넷을 확인하고 다시 해 보자",3200);});}
-function race3Start(M,src,fee){
- race3Off();clickHeld=false;clickGo=null;cancelAim();const mp=raceMap,used=new Set([carM(src)]);let G;
- const foes=R3_FOES.map(([n,m,c])=>{if(used.has(m))m=(m+5)%14;used.add(m);return r3Car(garageCar(m,0,0,0),n,c);});
+function race3Start(M,src,fee,foes){
+ race3Off();clickHeld=false;clickGo=null;cancelAim();const mp=raceMap;let G;foes=foes||r3Foes(src);
  const R={src,fee,me:{},ai:[],all:[],t:0,done:false,mouse:false,d3:1,p:false,at:performance.now()};
  try{G=M.start({root:$("wrap"),pts:RACE_PTS[mp],map:mp,laps:R3_LAPS[mp],me:Object.assign(r3Car(src,"나"),{plate:"캐슬 7272"}),rivals:foes,audio:AC,sound:()=>soundOn,touch:isTouch(),low:isTouch(),
   hard:(mp?.965:.94)+Math.min(6,raceRec.m[mp].win)*.01,onEnd:r=>race3End(r),onQuit:raceQuit});}
@@ -33822,7 +33823,7 @@ function race3End(r){
   '<div class="raceMoney"><b>'+(pz?"상금 +"+wonKo(pz):"상금은 5등까지 준다")+'</b>'+(r.retire?"":'<span>'+raceTime(r.time)+(rec?" · 내 최고 기록!":"")+'</span>')+'<span>'+(raceLeft()?raceLeftTxt():"오늘 5번을 다 달렸다. 밤 12시에 다시 채워진다")+'</span></div>'+rows+
   '<button class="dBtn gold" id="rcAgain">🏁 한 번 더 '+(R.fee?"(빌리기 "+wonKo(R.fee)+")":"")+'</button><button class="dBtn" id="rcOut">도시로 돌아가기</button>');
  $("uiClose").onclick=$("rcOut").onclick=()=>{closePanel();raceExit();};
- const ag=$("rcAgain");ag.disabled=player.money<R.fee||raceLeft()<1;ag.onclick=()=>{if(player.money<R.fee||raceLeft()<1)return;ag.disabled=true;r3Load().then(M=>race3Start(M,R.src,R.fee));};
+ const ag=$("rcAgain");ag.disabled=player.money<R.fee||raceLeft()<1;ag.onclick=()=>{if(player.money<R.fee||raceLeft()<1)return;ag.disabled=true;const fs=r3Foes(R.src);r3Load().then(M=>M.preload([r3Car(R.src,"나"),...fs],isTouch()).then(()=>race3Start(M,R.src,R.fee,fs)));};
  saveGame(false);}
 
 /* ===================== 로또 =====================

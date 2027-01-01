@@ -96,6 +96,10 @@ else: shutil.copytree(SRC / "assets", OUT / "assets")
 # 진은 내 게임에만 있다. 공개용에는 그림과 소리도 넣지 않는다 (도감 얼굴만 남긴다)
 if not TWO:
     for q in [*(OUT / "assets").glob("jin-*"), *(OUT / "assets").glob("folk8-m-jin*"), OUT / "assets/car-droptail-v1.webp"]: q.unlink()
+if not TWO: # 드롭테일 경주 사진도 내 게임에만
+    r3 = OUT / "assets/race3d-v4.js"; q = r3.read_text(encoding="utf-8")
+    q, n = re.subn(r'"롤스로이스 라 로즈 누아르 드롭테일":\["(\w+)"[^\]]*\],?', lambda m: ((OUT / f"assets/race/c/{m[1]}.webp").unlink(), "")[1], q); assert n == 1
+    r3.write_text(q, encoding="utf-8")
 (OUT / "index.html").write_text(t, encoding="utf-8")
 (OUT / "version.json").write_text('{"build": "%s"}\n' % BUILD)
 PRE = "castlethird-cache-" if TWO else "castlepublic-cache-"
