@@ -32752,7 +32752,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p337";
+const BUILD="20261231-p338";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32809,7 +32809,7 @@ let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* ===== 교도소 풋살 5대5 =====
    그림(prison-soccer) 좌표에 FS_K를 곱해 쓴다. 우리 편은 왼쪽에서 오른쪽으로 공격한다.
    경주처럼 시합 동안에는 바깥 세상이 멈추고 형량만 흐른다. t: 0 우리 편, 1 상대 편 */
-const FS_K=1.55,FS_IW=3072,FS_IH=2048,FS_W=FS_IW*FS_K,FS_H=FS_IH*FS_K,FS_T=439*FS_K,FS_B=1717*FS_K,FS_G0=910*FS_K,FS_G1=1154*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=300,FS_CX=1544*FS_K,FS_KY=1047*FS_K;
+const FS_K=1.3,FS_IW=3072,FS_IH=2048,FS_W=FS_IW*FS_K,FS_H=FS_IH*FS_K,FS_T=439*FS_K,FS_B=1717*FS_K,FS_G0=910*FS_K,FS_G1=1154*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=300,FS_CX=1544*FS_K,FS_KY=1047*FS_K;
 /* 골문 앞은 선보다 조금 안쪽: 그림 속 골대 기둥 사이를 지나면 골이다 */
 const fsIn2=y=>clamp(1-Math.max(FS_G0-y,y-FS_G1,0)/40,0,1),fsL=y=>(464-(y/FS_K-450)*.2935+44*fsIn2(y))*FS_K,fsR=y=>(2618+(y/FS_K-444)*.2912-38*fsIn2(y))*FS_K,fsSd=t=>fs&&fs.half===2?1-t:+t,fsGoal=t=>({x:fsSd(t)?fsR(FS_MY):fsL(FS_MY),y:FS_MY}); /* t팀 골대. 전반에는 우리가 왼쪽, 후반에는 바꾼다 */
 /* 자리: 자기 골대에서 앞으로 간 정도, 위아래 */
@@ -32892,13 +32892,13 @@ function fsFoul(p,o){const H=fs;if(H.fo||H.set||H.goal||H.end||H.pen||H.dead>0)r
 function fsWhistle(){ /* 반칙을 분다 */
  const H=fs,[p,o]=H.fo;H.fo=null;if(H.set||H.goal||H.end)return;const s=fsSd(p.t),pk=fsBox(s,o.x,o.y),t=o.t,g=fsGoal(p.t);
  p.tk=p.sl=-1;p.lun=0;p.stun=.5;p.vx=p.vy=0;o.sh=o.so=-1;o.shT=null;o.stun=.8;o.vx*=.3;o.vy*=.3;
- const y=pk?FS_MY:clamp(o.y,FS_T+12,FS_B-12),x=pk?g.x+(s?-418:418):clamp(o.x,fsL(y)+14,fsR(y)-14),C=H.all.filter(q=>q.t===t&&!q.gk),k=pk&&C.find(q=>t?q.i===4:q.av)||C.sort((a,c)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(c.x-x,c.y-y))[0];
+ const y=pk?FS_MY:clamp(o.y,FS_T+12,FS_B-12),x=pk?g.x+(s?-270:270)*FS_K:clamp(o.x,fsL(y)+14,fsR(y)-14),C=H.all.filter(q=>q.t===t&&!q.gk),k=pk&&C.find(q=>t?q.i===4:q.av)||C.sort((a,c)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(c.x-x,c.y-y))[0];
  if(!t)fsCtl(k);H.fc=H.fc||[0,0];H.fc[p.t]++;H.pow=H.pk=H.dk=-1;H.press=H.rush=0;
  H.b={x,y,z:0,vx:0,vy:0,vz:0,own:null,lt:t,no:null,nt:0,r:H.b.r,sv:0};H.set={p:k,x,y,t:0,k:pk?"pk":"fk",w:pk?2.4:1.5};fsSay(pk?"반칙! 페널티킥":"반칙! 프리킥",1.8);fsWh(pk?2:1);shake=2;}
 /* 승부차기. 두 팀 모두 오른쪽 골대에 찬다: half를 바꿔 골대를 맞춘다 */
 function fsSoStart(){const H=fs;fsVeil(1,1);setTimeout(()=>fsVeil(0),160);const r=Math.random()<.5?0:1;H.so={k:[0,0],g:[0,0],t:1-r,w:-1,wait:0,done:1,T:0,ord:[0,1].map(t=>H.all.filter(p=>p.t===t&&!p.gk).sort((a,c)=>(c.av?1:0)-(a.av?1:0)||c.i-a.i))};H.end=H.goal=H.dead=0;H.t=0;H.all.forEach(p=>{p.st=100;const q=fsSoPos(p);p.x=q[0];p.y=q[1];});particles=[];floaters=[];fsSoNext();fsWh(1);}
 function fsSoPos(p){const H=fs,S=H.so,R=fsR(FS_MY);if(p.gk)return p.t!==S.t?[R-16,FS_MY]:[R-330,FS_G0-300];return[FS_CX+40+p.i%2*26,FS_KY+(p.t?1:-1)*(44+p.i*52)];}
-function fsSoNext(){const H=fs,S=H.so,t=S.t=1-S.t,p=S.ord[t][S.k[t]%S.ord[t].length],x=fsR(FS_MY)-418;S.p=p;S.done=0;S.T=0;H.half=t?2:1;H.goal=H.end=H.dead=0;H.set=H.fo=null;H.pkT=0;H.pow=H.pk=H.dk=-1;
+function fsSoNext(){const H=fs,S=H.so,t=S.t=1-S.t,p=S.ord[t][S.k[t]%S.ord[t].length],x=fsR(FS_MY)-270*FS_K;S.p=p;S.done=0;S.T=0;H.half=t?2:1;H.goal=H.end=H.dead=0;H.set=H.fo=null;H.pkT=0;H.pow=H.pk=H.dk=-1;
  H.all.forEach(q=>{q.vx=q.vy=0;q.sh=q.sl=q.tk=q.so=-1;q.shT=null;q.stun=q.lun=0;q.dive=-9;if(q.gk||q===p){const z=q===p?[x-6,FS_MY]:fsSoPos(q);q.x=z[0];q.y=z[1];}});
  if(!t)fsCtl(p);H.b={x:x+17,y:FS_MY+2,z:0,vx:0,vy:0,vz:0,own:p,lt:t,no:null,nt:0,r:0,sv:0};p.face=0;H.pen={p,t:0};H.idle=0;fsSay((t?"상대 차례":"우리 차례")+" · "+(S.k[t]+1)+"번째",1.3);fsWh(1);fsHud();}
 function fsSoEnd(ok){const H=fs,S=H.so,t=S.t;if(S.done||H.end)return;S.done=1;S.wait=1.7;S.k[t]++;const b=H.b;if(ok){S.g[t]++;H.goal=1.6;H.gt=t;fsSay("골!",1.4);if(!t)[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.05),i*110));}else{if(!b.own){b.vx*=.35;b.vy*=.35;}fsSay(b.own&&b.own.gk||b.sv?(t?"막았다!":"막혔다"):"빗나갔다",1.4);}fsHud();}
@@ -32909,7 +32909,7 @@ function fsSoTick(dt){const H=fs,S=H.so,b=H.b;if(S.w>=0||H.end)return;
 function fsSoMan(p,dt){const H=fs,S=H.so;if(H.pen&&p===S.p)return fsPenMan(p,dt);if(p.gk&&p.t!==S.t&&!H.pen&&!S.done)return fsAi(p,dt);if(p===S.p||p.gk&&p.dive>-.3){p.vx*=.8;p.vy*=.8;return;}const[x,y]=fsSoPos(p);fsGo(p,x,y,p.sp,dt,5);}
 function fsPkPos(p){const H=fs,K=(H.pen||H.set).p,s=fsSd(1-K.t),d=s?-1:1;
  if(p.gk&&p.t!==K.t)return[(s?fsR:fsL)(FS_MY)+d*16,FS_MY];if(p.gk){const m=fsGoal(p.t);return[m.x+d*60*-1,FS_MY];}
- const y=FS_MY+(p.i-2.4)*190+(p.t?64:-30);return[fsBoxX(s,y)+d*(70+p.i%2*46),y];}
+ const y=FS_MY+(p.i-2.4)*122*FS_K+(p.t?64:-30);return[fsBoxX(s,y)+d*(70+p.i%2*46),y];}
 function fsPenMan(p,dt){const P=fs.pen;if(p===P.p){p.vx=p.vy=0;if(P.t<.05)p.face=Math.atan2(fsGoal(1-p.t).y-p.y,fsGoal(1-p.t).x-p.x);
   if(P.t>(p.me&&fs.idle<7?12:1.1)&&p.sh<0&&!(fs.pow>=0&&p.me))fsGoalShot(p,rand(.42,.72),pick([-.85,-.6,.6,.85]));return;}
  const[x,y]=fsPkPos(p);fsGo(p,x,y,p.gk?170:p.sp,dt,5);}
@@ -33063,7 +33063,7 @@ function fsBall(dt){
  if(b.own){b.tt=0;const o=b.own,q=o.gk?14:o.so>.06&&o.so<.45&&o.sm==="roulette"?13:23,gs=o.gk?(fsSd(o.t)?-1:1):0,bx=o.x+(gs?gs*q:Math.cos(o.face)*q),by=o.y+(gs?1:Math.sin(o.face)*q*.8+2);b.x+=(bx-b.x)*Math.min(1,dt*(o.so>=0?18:12));b.y+=(by-b.y)*Math.min(1,dt*(o.so>=0?18:12));b.z=o.gk?26:0;b.vx=o.vx;b.vy=o.vy;b.r+=Math.hypot(o.vx,o.vy)*dt*.09;
   if(!H.goal&&!H.end&&!o.gk){if(o.x<fsL(o.y)-2||o.x>fsR(o.y)+2||o.y<FS_T-6||o.y>FS_B+6)fsOut();}return;}
  const f=b.z>1?.25:.95,e=Math.exp(-f*dt);b.vx*=e;b.vy*=e;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vz-=520*dt;b.z+=b.vz*dt;if(b.z<=0){b.z=0;b.vz=b.vz<-70?-b.vz*.45:0;}b.r+=Math.hypot(b.vx,b.vy)*dt*.09;
- if(H.goal){const q=fsSd(H.gt),g=q?fsL:fsR,s=q?-1:1,lx=g(b.y);if((b.x-lx)*s>96){b.x=lx+s*96;b.vx*=-.12;}b.y=clamp(b.y,FS_G0+8,FS_G1-8);b.vx*=1-Math.min(1,dt*5);b.vy*=1-Math.min(1,dt*5);return;}
+ if(H.goal){const q=fsSd(H.gt),g=q?fsL:fsR,s=q?-1:1,lx=g(b.y);if((b.x-lx)*s>62*FS_K){b.x=lx+s*62*FS_K;b.vx*=-.12;}b.y=clamp(b.y,FS_G0+8,FS_G1-8);b.vx*=1-Math.min(1,dt*5);b.vy*=1-Math.min(1,dt*5);return;}
  if(H.end)return;
  const v=Math.hypot(b.vx,b.vy);
  for(const p of H.all){if(p===b.no&&b.nt>0||p.stun>0)continue;const dx=Math.abs(p.x-b.x),dy=Math.abs(p.y-b.y);
@@ -33329,10 +33329,10 @@ function raceQuit(){if(!race||race.done)return;
  $("rcGo").onclick=closePanel;$("rcStop").onclick=()=>{closePanel();raceExit();};}
 
 /* ===== 3D 레이싱 =====
-   경기장과 차는 assets/race3d-v14.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
+   경기장과 차는 assets/race3d-v15.js가 그린다. 참가 횟수, 상금, 기록은 여기서 다룬다. 3D가 안 되는 기기에서는 위의 옛 경주가 돈다 */
 let r3M=null,r3Bad=false,r3Busy=false;const R3_LAPS=[2,3];
 const r3Ok=(()=>{let v=null;return()=>{if(r3Bad)return false;if(v===null)try{const c=document.createElement("canvas"),g=c.getContext("webgl2");v=!!g;const x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){v=false;}return v;};})();
-const r3Load=()=>r3M||(r3M=import(new URL("../castle/assets/race3d-v14.js",location.href).href).catch(e=>{r3M=null;throw e;}));
+const r3Load=()=>r3M||(r3M=import(new URL("../castle/assets/race3d-v15.js",location.href).href).catch(e=>{r3M=null;throw e;}));
 const r3Laps=i=>r3Ok()?R3_LAPS[i]:RACE_MAPS[i].laps;
 const R3_FOES=[["한강철","부가티 볼리드","#3f74ff"],["장천","페라리 데이토나 SP3","#e0262e"],["한태석","메르세데스 AMG GT","#c9ced6"],["강유나","페라리 로마","#ff5fa2"],["박건우","맥라렌 P1","#ff8610"],["최하린","테슬라 로드스터","#8a4be0"],["신입 레이서","테슬라 모델3","#e9e9ee"],["밤도깨비","부가티 라 부아튀르 누아르","#2fb36a"],["번개","맥라렌 765LT","#5fe34a"]],R3_SUB=["맥라렌 720S","페라리 SF90"];
 const r3Foes=src=>{let k=0;const my=(SUPER_MODELS[carM(src)]||{}).name;return R3_FOES.map(([n,m,c])=>{if(m===my)m=R3_SUB[k++];return r3Car(garageCar(Math.max(0,SUPER_MODELS.findIndex(q=>q.name===m)),0,0,0),n,c);});};
