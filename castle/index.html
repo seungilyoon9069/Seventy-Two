@@ -32753,7 +32753,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p339";
+const BUILD="20261231-p340";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32847,7 +32847,7 @@ function fsStart(){
   fs.me=fsMan(0,4,null);fs.all=[...FS_US.map((k,i)=>fsMan(0,i,k)),fs.me,...FS_THEM.map((k,i)=>fsMan(1,i,k))];fs.all.forEach(p=>{if(p.t)p.sp*=.94+fs.hard*.012;});
   fsKick(0);fs.dead=1.8;fsSay("전반 시작",1.6);fs.cx=FS_CX;fs.cy=FS_KY;clickHeld=false;clickGo=null;cancelAim();joy.x=joy.y=0;$("toast").style.display="none";$("wrap").classList.add("futsal");resize();particles=[];floaters=[];shake=0;fsHud(1);fsWh(1);};
  if(fs||fsWait)return;fsWait=1;fsLoad();player.vx=player.vy=0;clickGo=null;$("fsV").firstChild.textContent="⚽ 풋살 경기장으로";fsVeil(1);beep(520,.08,"triangle",.04);
- const t0=performance.now(),chk=()=>{const ok=performance.now()-t0>420&&fsIm.complete&&fsIm.naturalWidth&&fsBl.complete&&fsBl.naturalWidth;if(ok&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();else toast("⚽ 지금은 경기를 시작할 수 없다",2200);setTimeout(()=>fsVeil(0),90);return;}
+ const t0=performance.now(),chk=()=>{const ok=performance.now()-t0>420&&fsIm.complete&&fsIm.naturalWidth&&fsBl.complete&&fsBl.naturalWidth;if(ok&&(!fsGi||fsGi.complete||performance.now()-t0>7000)&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();else toast("⚽ 지금은 경기를 시작할 수 없다",2200);setTimeout(()=>fsVeil(0),90);return;}
   if(performance.now()-t0>15000||fsIm.complete&&!fsIm.naturalWidth||fsBl.complete&&!fsBl.naturalWidth){fsWait=0;fsIm=null;fsVeil(0);toast("⚽ 경기장을 불러오지 못했다. 잠시 뒤 다시 해 보자",2600);return;}setTimeout(chk,80);};chk();}
 function fsExit(done){const H=fs;if(!H)return;fs=null;fsVeil(1,1);$("fsV").firstChild.textContent="";setTimeout(()=>fsVeil(0),140);$("wrap").classList.remove("futsal");keys.w=keys.a=keys.s=keys.d=false;for(const k in keys)keys[k]=false;joy.x=joy.y=0;shake=0;particles=[];floaters=[];resize();cam.x=player.x;cam.y=player.y;pwCd.futsal=timeNow+PW_CD;pwEx=timeNow+30;prisonPhaseT=Math.max(prisonPhaseT,35);
  if(done){const w=H.so?H.so.w===0:H.s[0]>H.s[1],d=!H.so&&H.s[0]===H.s[1],lv=player.level,e=Math.round((12+lv*9)*(w?1:d?.5:.25)+Math.min(3,H.my)*(2+lv*1.5)),c=0;if(w)story.fsw=Math.min(99,(story.fsw|0)+1);if(w){fsReward(H,e);return;}gainExp(e);
@@ -32886,6 +32886,10 @@ function fsSwap(){if(fs.so)return;const H=fs,b=H.b,C=H.all.filter(p=>!p.t&&!p.gk
 function fsAutoSwap(dt){const H=fs,b=H.b,me=H.me;if((H.swT-=dt)>0||H.goal||H.end||H.set||H.dk>=0||H.press||H.pen||H.so||me.tk>=0||me.lun>0)return;if(b.own?!b.own.t||b.own.gk:b.to&&!b.to.t)return;
  const d=fsD(me,b);if(d<190)return;let q=null,m=1e9;H.all.forEach(p=>{if(!p.t&&!p.gk&&!p.me&&!(p.stun>0)){const e=fsD(p,b);if(e<m){m=e;q=p;}}});if(q&&m<d*.55)fsCtl(q);}
 function fsNear(p){const b=fs.b,o=b.own&&b.own.t!==p.t?b.own:b;return fsD(p,o)<84;}
+function fsKeep(p,last){ /* 골키퍼가 줄 사람. 비어 있는 동료 중 가장 가까운 사람, 없으면 잠깐 기다렸다가 가장 덜 막힌 사람 */
+ let n=null,nd=1e9,b=null,bs=-1e9;fs.all.forEach(q=>{if(q===p||q.t!==p.t||q.gk||q.stun>0)return;const d=fsD(p,q);if(d<60)return;const t=d/clamp(250+d*.95,330,760),x=q.x+q.vx*t*.8,y=q.y+q.vy*t*.8;let r=400;
+  fs.all.forEach(o=>{if(o.t!==p.t)r=Math.min(r,fsD(o,q),Math.hypot(o.x+o.vx*t*.5-x,o.y+o.vy*t*.5-y));});
+  const w=fsOpen(p,{x,y});if(r>125&&w>60&&d<1000&&d<nd){nd=d;n=q;}const s=Math.min(r,160)+Math.min(w,90)*1.3-d*.06;if(s>bs){bs=s;b=q;}});return n||(last?b:null);}
 function fsBest(p,face){let b=null,bs=-1e9;const dir=fsSd(p.t)?-1:1;fs.all.forEach(q=>{if(q===p||q.t!==p.t||q.gk&&!p.gk&&face===undefined)return;const d=fsD(p,q);if(d<70||d>900)return;let s=Math.min(fsOpen(p,q),130)*1.6-Math.abs(d-300)*.18+(q.x-p.x)*dir*.22+(q.me?26:0);if(face!==undefined)s=Math.min(fsOpen(p,q),90)*.6+Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-face)*330-d*.12-(q.gk?60:0);if(s>bs){bs=s;b=q;}});return b?{q:b,s:bs}:null;}
 function fsTake(p){const b=fs.b;b.own=p;b.lt=p.t;b.to=null;b.z=0;b.vx=b.vy=b.vz=0;p.th=p.gk?.75:rand(.12,.3);if(p.gk){p.hold=.75;p.cT=timeNow;p.cD=p.dive>-.14;}if(!p.t&&!p.gk)fsCtl(p);if(p.me){beep(420,.04,"triangle",.03);}}
 function fsLose(p,q){p.stun=.5;p.cd=1;fsTake(q);q.th=.35;q.safe=.7;beep(200,.07,"square",.04);burst(p.x,p.y-6,"#c9d38a",6,70);}
@@ -32968,7 +32972,7 @@ function fsAi(p,dt){
  if(H.set){if(H.set.p===p){fsGo(p,H.set.x-dir*6,H.set.y,235,dt,4);return;}if(H.set.k==="pk"){const q=fsPkPos(p);fsGo(p,q[0],q[1],p.sp*1.5,dt,5);return;}const h=fsHome(p,b),D=H.set.k?270:130;let x=h.x,y=h.y;if(p.t!==H.set.p.t&&Math.hypot(x-b.x,y-b.y)<D)x-=dir*D;fsGo(p,x,y,p.sp*.8,dt);return;}
  if(o===p){ /* 공을 가졌다 */
   let nd=1e9,no=null;H.all.forEach(q=>{if(q.t!==p.t&&!(q.stun>0)){const d=fsD(p,q);if(d<nd){nd=d;no=q;}}});
-  if(p.gk){p.vx*=.8;p.vy*=.8;if((p.hold-=dt)<0){const q=fsBest(p);fsPassTo(p,q?q.q:H.all.find(z=>z.t===p.t&&z.i===1));}return;}
+  if(p.gk){p.vx*=.8;p.vy*=.8;if((p.hold-=dt)<0){const q=fsKeep(p,p.hold<-1.6);if(q)fsPassTo(p,q);else if(p.hold<-1.6)fsPassTo(p,H.all.find(z=>z.t===p.t&&z.i===1));}return;}
   const d=fsD(p,g),me=H.me;if((p.th-=dt)<0&&H.dead<=0){p.th=rand(.16,.3);if(no&&nd<92&&(no.x-p.x)*dir>0&&d>240&&Math.random()<.02){fsSkill(p);if(p.so>=0)return;}
    if(!p.t&&H.call>0&&fsOpen(p,me)>26&&fsD(p,me)>60){H.call=0;fsPassTo(p,me);return;}
    const ang=Math.abs(p.y-FS_MY)/Math.max(60,Math.abs(g.x-p.x));if(d<560&&ang<1.5&&(Math.random()<(d<330?.85:.36)+(p.t?H.hard*.015:0))&&fsOpen(p,{x:g.x-dir*70,y:g.y})>14){fsGoalShot(p,clamp(d/520,.3,.95),pick([-.85,-.6,.6,.85]));return;}
@@ -32990,8 +32994,8 @@ function fsAi(p,dt){
    if(Math.cos(Math.atan2(y-p.y,x-p.x)-Math.atan2(p.vy,p.vx))>.35&&Math.random()<dt*.6&&!(Math.hypot(o.vx,o.vy)>60&&Math.cos(Math.atan2(y-p.y,x-p.x)-Math.atan2(o.vy,o.vx))>.4)){fsSlide(p,Math.atan2(y-p.y,x-p.x));return;}}
   if(d<58&&p.cd<=0&&!(o.safe>0)&&H.dead<=0){p.cd=rand(1.1,1.9)-(p.t?H.hard*.04:0);p.lun=.26;p.sl=0;p.face=Math.atan2(o.y-p.y,o.x-p.x);}return;}
  const h=fsHome(p,b);if((p.wt-=dt)<0){p.wt=rand(.8,2);p.wx=rand(-70,70);p.wy=rand(-60,60);}
- let x=h.x+p.wx,y=h.y+p.wy;if(def&&o){let q=null,qd=230;H.all.forEach(z=>{if(z.t!==p.t&&!z.gk&&z!==o){const d=Math.hypot(z.x-h.x,z.y-h.y);if(d<qd){qd=d;q=z;}}});if(q){const og=fsGoal(p.t),a=Math.atan2(og.y-q.y,og.x-q.x);x=q.x+Math.cos(a)*52;y=q.y+Math.sin(a)*52;}}
- else if(!def)H.all.forEach(z=>{if(z.t!==p.t&&!z.gk){const d=fsD(z,p);if(d<95){x+=(p.x-z.x)/(d||1)*70;y+=(p.y-z.y)/(d||1)*70;}}});
+ let x=h.x+p.wx,y=h.y+p.wy;if(def&&o){let q=null,qd=230;H.all.forEach(z=>{if(z.t!==p.t&&!z.gk&&z!==o){const d=Math.hypot(z.x-h.x,z.y-h.y);if(d<qd){qd=d;q=z;}}});if(q){const og=fsGoal(p.t),a=Math.atan2(og.y-q.y,og.x-q.x);const k=o.gk?165:52;x=q.x+Math.cos(a)*k;y=q.y+Math.sin(a)*k;}}
+ else if(!def)H.all.forEach(z=>{if(z.t!==p.t&&!z.gk){const d=fsD(z,p),k=o&&o.gk?190:95;if(d<k){const s=k>95?130:70;x+=(p.x-z.x)/(d||1)*s;y+=(p.y-z.y)/(d||1)*s;}}});
  fsGo(p,x,y,p.sp*(Math.hypot(x-p.x,y-p.y)>160?1:.72),dt,14);}
 function fsUpdate(dt){
  const H=fs;if(!H)return;timeNow+=dt;shake=Math.max(0,shake-dt*22);H.mt-=dt;H.hint-=dt;if(H.call>0)H.call-=dt;particles=particles.filter(p=>{p.t+=dt;p.x+=(p.vx||0)*dt;p.y+=(p.vy||0)*dt;return p.t<p.life;});floaters=floaters.filter(f=>{f.t+=dt;f.y-=22*dt;return f.t<1;});
