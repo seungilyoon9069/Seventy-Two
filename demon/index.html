@@ -7765,7 +7765,7 @@ function gndPart(x,y,pw,ph){
   g.fillStyle="#8f8772";g.fillRect(x,y,pw,ph);g.setTransform(s,0,0,s,GND.ox-GND.cx*s,GND.oy-GND.cy*s);_gc=[(x-GND.ox)/s+GND.cx-6,(y-GND.oy)/s+GND.cy-6,(x+pw-GND.ox)/s+GND.cx+6,(y+ph-GND.oy)/s+GND.cy+6];drawMap();}
  catch(e){GND.s=0;throw e;}finally{_gc=null;g.restore();ctx=main;VW=vw0;VH=vh0;cam.x=cx0;cam.y=cy0;}}
 function drawGround(shx,shy){
- if(player.prison&&prIn()||courtZ||_bake||jhOn()){GND.t=-1e9;drawMap();return;}
+ const pi=player.prison&&prIn();if(courtZ||_bake||jhOn()){GND.t=-1e9;drawMap();return;}
  const s=ZOOM*DPR,cx=snapB(cam.x),cy=snapB(cam.y),m=Math.ceil(GND.M*s),w=Math.ceil(VW*DPR)+m*2,h=Math.ceil(VH*DPR)+m*2,now=performance.now();
  const g=GND.g,dx=Math.round((cx-GND.cx)*s),dy=Math.round((cy-GND.cy)*s);
  if(GND.s!==s||GND.w!==w||GND.h!==h||now<GND.t||now-GND.t>1500||!(Math.abs(dx)<w*.6&&Math.abs(dy)<h*.6)){ /* 처음·순간이동: 통째로 */
@@ -7777,11 +7777,11 @@ function drawGround(shx,shy){
   const ax=Math.abs(dx),ay=Math.abs(dy);
   if(ax)gndPart(dx>0?w-ax:0,0,ax,h);
   if(ay)gndPart(dx<0?ax:0,dy>0?h-ay:0,w-ax,ay);}
- else if(now-GND.bt>(gndMoves()?30:200)){ /* 물결·분수: 네 띠로 나눠 돌아가며 새로 그린다 */
+ else if(now-GND.bt>(pi?600:gndMoves()?30:200)){ /* 물결·분수: 네 띠로 나눠 돌아가며 새로 그린다 */
   const n=4,b=GND.band%n,y0=Math.floor(h*b/n),y1=Math.floor(h*(b+1)/n);GND.band=b+1;GND.bt=now;gndPart(0,y0,w,y1-y0);}
  GND.t=now;
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
- ctx.drawImage(GND.cv,0,0,w,h,Math.round(Math.round(VW/2*DPR)+shx*DPR-GND.ox+(GND.cx-cx)*s),Math.round(Math.round(VH/2*DPR)+shy*DPR-GND.oy+(GND.cy-cy)*s),w,h);ctx.restore();}
+ ctx.drawImage(GND.cv,0,0,w,h,Math.round(Math.round(VW/2*DPR)+shx*DPR-GND.ox+(GND.cx-cx)*s),Math.round(Math.round(VH/2*DPR)+shy*DPR-GND.oy+(GND.cy-cy)*s),w,h);ctx.restore();if(player.prison)prWay();}
 function drawMap(){
  if(jhOn()||courtZ){drawMap0();return;}if(prIn()){drawPrison();return;}drawMap0();if(cam.y+VH/ZOOM/2>H-600&&cam.x-VW/ZOOM/2<PR_EB+3000)prGround();}
 function drawMap0(){
@@ -10928,7 +10928,7 @@ function guardUp(g,role){g.prisonGuard=true;g.role=role;g.hp=g.maxhp=Math.round(
    감방에 있을 시간에 밖에서 눈에 띄면 사이렌이 울린다. 교도관은 마지막으로 나를 본 곳부터 찾아다니고,
    오래 들키지 않으면 사이렌이 멎는다. 열쇠는 훔치거나 교도관을 제압해서 얻는다 */
 let prSeen={x:0,y:0,t:-99},prSus=0,prEye=0;
-const PR_HIDE=45,prSpots=[];
+const PR_HIDE=20,prSpots=[];
 const prSaw=()=>{prSeen={x:player.x,y:player.y,t:timeNow};};
 /* 눈길: 긴 벽과 닫힌 문만 가린다. 의자나 화분 같은 작은 것은 넘어 보인다 */
 let prWalls=null;
@@ -10965,17 +10965,17 @@ function prTarget(p){
   const R=420+(timeNow-prSeen.t)*30,L=prSpots.filter(q=>Math.hypot(q.x-prSeen.x,q.y-prSeen.y)<R&&dist(q,p)>90);p._sp=pick(L.length?L:prSpots);p._spT=timeNow+16;}
  return p._sp;}
 function prWatch(dt){ /* 0.25초마다 눈길을 살핀다 */
- prisonFolk.forEach(n=>{n.hurtT=Math.max(0,(n.hurtT||0)-dt);if(n._ko&&n._ko<=timeNow){n._ko=0;if(n.f.cop)prisonBell("쓰러졌던 교도관이 깨어났다.");}});
+ prisonFolk.forEach(n=>{n.hurtT=Math.max(0,(n.hurtT||0)-dt);if(n._ko&&n._ko<=timeNow){const o=bellOld(n);n._ko=0;if(n.f.cop&&!o)prisonBell("쓰러졌던 교도관이 깨어났다.");}});
  police.forEach(q=>{if(q.prisonGuard&&q.dead&&!q._kd){q._kd=1;if(Math.random()<.35)prKey(q);}});
  if((prEye-=dt)>0)return;prEye=.25;const C=prCops();
  if(prisonAlarm>0){if(C.some(n=>prView(n,420)))prSaw();return;}
- const body=prisonFolk.find(n=>n._ko&&C.some(q=>prView(q,260,n)));if(body){prisonBell(body.f.cop?"쓰러진 교도관이 발견됐다.":"쓰러진 수감자가 발견됐다.");return;}
+ const body=prisonFolk.find(n=>n._ko&&!bellOld(n)&&C.some(q=>prView(q,260,n)));if(body){prisonBell(body.f.cop?"쓰러진 교도관이 발견됐다.":"쓰러진 수감자가 발견됐다.");return;}
  if(prisonFree&&!prGZ()||inCell()||pwBusy()||player.prHid){prSus=0;return;}
  const nr=isNight()?420:340,w=C.find(n=>prView(n,nr));if(!w){prSus=Math.max(0,prSus-.1);return;}
  if(!prSus)floater(w.x,w.y-104,"?","#ffe27a");prSus+=dist(w,player)<150?.5:.25;
  if(prSus>=1){prSus=0;floater(w.x,w.y-104,"!","#ff8fa3");if(prLate>0){prLate=0;toCell();addSentence(10);toast("👮 늦게 돌아다니다 눈에 띄어 감방으로 끌려왔다 · 형량 +10초",3800);return;}prisonBell(prisonFree?"정문 앞에 있는 것을 들켰다.":"감방 밖에 있는 것을 들켰다.");prSaw();}}
 /* 사이렌이 울리는 동안 안쪽에서만 붉은 경광등이 천천히 돈다 */
-const PR_LAMP=[[1761,980],[3359,980],[2320,30],[2800,30],[960,980],[4100,980],[1761,1840],[3359,1840],[960,1840],[2560,1840],[4100,1840],[2560,2480],[1761,3000],[3359,3000],[1761,3640],[3359,3640],[960,3960],[2560,3960],[4100,3960],[2560,3560],[1761,4500],[3359,4500],[960,4830],[2560,4830],[4100,4830]],JH_LAMP=[[560,640],[1060,640],[1560,640],[900,980]];
+const PR_LAMP=[[2560,2480]],JH_LAMP=[[1060,640]];
 let _srC=null,_slP=null;
 function srBeam(){ /* 서로 반대쪽으로 뻗는 두 빛줄기를 한 번만 구워 두고 돌린다 */
  if(_srC)return _srC;const N=384,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),D=g.createImageData(N,N),d=D.data;
@@ -10987,8 +10987,8 @@ function prSiren(){
  const big=player.prison;if(!player.jailed||courtZ||!(big?prisonAlarm>0:jhOn()&&jbT>0))return;const t=timeNow;
  ctx.save();ctx.fillStyle="rgba(190,0,0,"+(.07+.11*(.5+.5*Math.sin(t*4.6))).toFixed(3)+")";ctx.fillRect(0,0,VW,VH);
  ctx.globalCompositeOperation="lighter";
- (big?PR_LAMP:JH_LAMP).forEach((q,i)=>{const x=((big?prX(q[0]):jx(q[0]))-cam.x)*ZOOM+VW/2,y=((big?prY(q[1]):jy(q[1]))-cam.y)*ZOOM+VH/2,R=380*ZOOM;if(x<-R||x>VW+R||y<-R||y>VH+R)return;
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.globalAlpha=.6;ctx.translate(x,y);ctx.scale(1,.72);ctx.rotate(t*3.1+i*.9);ctx.drawImage(srBeam(),-R,-R,R*2,R*2);ctx.restore();});
+ (big?PR_LAMP:JH_LAMP).forEach((q,i)=>{const x=((big?prX(q[0]):jx(q[0]))-cam.x)*ZOOM+VW/2,y=((big?prY(q[1]):jy(q[1]))-cam.y)*ZOOM+VH/2,R=(big?1100:520)*ZOOM;if(x<-R||x>VW+R||y<-R||y>VH+R)return;
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="low";ctx.globalAlpha=.6;ctx.translate(x,y);ctx.scale(1,.72);ctx.rotate(t*3.1+i*.9);ctx.drawImage(srBeam(),-R,-R,R*2,R*2);ctx.restore();});
  ctx.restore();}
 function clearPrisonGuards(){police=police.filter(q=>!q.prisonGuard||isThrall(q));police.forEach(q=>{if(isThrall(q))q.prisonGuard=false;});}
 function prisonCalm(){ /* 문을 고치고 처음 상태로 */
@@ -11002,9 +11002,11 @@ const PR_CELL=[2302,3402,2556,3523],PR_IN=[2383,3478],PR_DOOR=[2432,3526];
 function inCell(){const x=player.x-PRISON.x,y=player.y-PRISON.y;return x>PR_CELL[0]&&x<PR_CELL[2]&&y>PR_CELL[1]&&y<PR_CELL[3];}
 function toCell(){player.prisonSleep=false;player.prHid=null;player.prClimb=null;clickGo=null;player.x=prX(PR_IN[0]);player.y=prY(PR_IN[1]);player.vx=player.vy=0;player.face=Math.PI/2;cam.x=player.x;cam.y=player.y;
  followers.forEach((fo,i)=>{fo.x=player.x-34-i*30;fo.y=player.y+8;fo.trail=null;});}
+let _bellT=-1e9;
+const bellOld=n=>_bellT>n._ko-41&&_bellT<=timeNow; /* 이미 그 일로 사이렌이 울렸으면 다시 울리지 않는다 */
 function prisonBell(why){
  if(!player.prison||!player.jailed)return;
- const first=!(prisonAlarm>0);prisonAlarm=12;if(!first)return;
+ const first=!(prisonAlarm>0);prisonAlarm=12;_bellT=timeNow;if(!first)return;
  wakePrison();_prWave=0;_prSent=0;_prAdd=0;prSaw();
  toast("🚨 <b>사이렌이 울린다!</b> "+why+"<br>교도관들이 찾아다닌다. 숨거나 빠져나가라",4600);
  beep(880,.2,"square",.05);setTimeout(()=>beep(660,.2,"square",.05),220);setTimeout(()=>beep(880,.2,"square",.05),440);}
@@ -11153,7 +11155,7 @@ function prisonInteract(){
  return null;}
 /* ===== 그리기 ===== */
 const P3I={};
-function p3Img(n){let m=P3I[n];if(!m){m=P3I[n]=new Image();m.onload=()=>{GND.t=-1e9;};m.src="assets/prison3-"+n+"-v1.webp";}return m.complete&&m.naturalWidth?m:null;}
+function p3Img(n){let m=P3I[n];if(!m){m=P3I[n]=new Image();m.onload=()=>{GND.t=-1e9;};m.src="assets/prison3-"+n+(n==="fut"?"-v2.webp":"-v1.webp");}return m.complete&&m.naturalWidth?m:null;}
 const p3In=(x,y,w,h)=>x<cam.x+VW/ZOOM/2+30&&x+w>cam.x-VW/ZOOM/2-30&&y<cam.y+VH/ZOOM/2+30&&y+h>cam.y-VH/ZOOM/2-30;
 function p3Pic(m,x,y,z){ /* 보이는 부분만 */
  const w=m.naturalWidth*z,h=m.naturalHeight*z,x0=clamp(cam.x-VW/ZOOM/2-60-x,0,w),y0=clamp(cam.y-VH/ZOOM/2-60-y,0,h),x1=clamp(cam.x+VW/ZOOM/2+60-x,0,w),y1=clamp(cam.y+VH/ZOOM/2+60-y,0,h);
@@ -11176,7 +11178,8 @@ function drawPrison(){
  if(prisonKit.dig>0&&player.prison){const w=8+prisonKit.dig*.2,hx=prX(DIG_AT[0]),hy=prY(DIG_AT[1]); /* 바닥에 파 놓은 땅굴 */
    pxEllipse(ctx,hx,hy,w+5,(w+5)*.5,"#7a6048");pxEllipse(ctx,hx,hy,w,w*.46,"#2a1d14");pxEllipse(ctx,hx+1,hy+1.75,w*.7,w*.3,"#0d0806");
    [[-1.3,.2],[1.25,.3],[-.9,.55],[.8,-.5]].forEach((q,i)=>px(ctx,hx+q[0]*w,hy+q[1]*w*.6,5.25,3.5,i%2?"#94765a":"#6b5340"));}
- if(player.jailed&&player.prison&&!player.prisonSleep&&!inCell()&&prisonDoor().dead){const g={x:prX(PR_GX),y:prY(92),z:prY(-40)};if(Math.abs(player.x-g.x)<120&&player.y<prY(230)){WO.t=-9;wayOut([[g.x,g.z]]);}else wayOut([[g.x,g.y],[g.x,g.z]],true);}}
+}
+function prWay(){if(player.jailed&&player.prison&&!player.prisonSleep&&!inCell()&&prisonDoor().dead){const g={x:prX(PR_GX),y:prY(92),z:prY(-40)};if(Math.abs(player.x-g.x)<120&&player.y<prY(230)){WO.t=-9;wayOut([[g.x,g.z]]);}else wayOut([[g.x,g.y],[g.x,g.z]],true);}}
 /* 사람보다 앞에 오는 것: 낮은 앞벽·창살·문짝·담·정문·망루 */
 function prFront(L){
  if(!prSee())return;const A=p3Img("front");if(!A)return;
@@ -18821,6 +18824,8 @@ function tickFlames(dt){
 let _gfT=0;const _newFire=[];
 function drawFlame(x,y,k,s,z,w,al){const bed=fireBed(k),u=BLOCK*.8*w,f=Math.floor(timeNow*13+s*3)%8,a0=ctx.globalAlpha,sm=ctx.imageSmoothingEnabled;
  ctx.imageSmoothingEnabled=false;ctx.globalAlpha=a0*al;ctx.drawImage(bed,f*FBW,z*FBH,FBW,FBH,snapB(x)-FBW*u/2,snapB(y)-(FBH-3)*u,FBW*u,FBH*u);ctx.globalAlpha=a0;ctx.imageSmoothingEnabled=sm;}
+const HF=new Image();HF.src="assets/hellfire-v1.webp";let _hfG=null;
+function hfGlow(){if(_hfG)return _hfG;const c=_hfG=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),q=g.createRadialGradient(64,64,2,64,64,64);q.addColorStop(0,"rgba(190,120,255,.9)");q.addColorStop(.45,"rgba(130,60,240,.35)");q.addColorStop(1,"rgba(110,40,220,0)");g.fillStyle=q;g.fillRect(0,0,128,128);return c;}
 function drawGroundFire(){
  if(inInterior||inStation||!groundFire.length)return;
  groundFire.slice().sort((a,b)=>a.y-b.y).forEach(g=>{if(!inView(g.x,g.y,80))return;const l=g.life-g.t;if(g.k==="lucifer"&&(lfOk()||lhOk())){lfDraw(g.x,g.y,g.t,l,g.s,0,.9,.8);return;}const z=g.t<.25?3:l<1.6?Math.min(5,Math.floor((1.6-l)/1.6*6)):g.s%2;
@@ -20980,7 +20985,7 @@ function updateCityEnemy(e,d,t,dt){
  }
  /* ---- 투사체·파티클·영혼 ---- */
  projectiles=projectiles.filter(p=>{flameK=p.blackFlame&&p.friendly?"lucifer":null;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-   if(!p.gun&&particles.length<900)particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
+   if(!p.gun&&!p.blackFlame&&particles.length<900)particles.push({x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),t:0,life:.28,col:p.col,size:4});
    if(p.shell){
      /* 포탄은 건물·차에 부딪혀도 그 자리에서 터진다 */
      let hitSolid=p.t>=(p.maxT||1.3);
@@ -22160,7 +22165,12 @@ function render(){
    px(ctx,o.x-2,o.y-2,4,4,"#fff");});
  drawSnipe();drawOps();
  /* 투사체 */
+ const hfOk=HF.complete&&HF.naturalWidth>0;
  projectiles.forEach(p=>{
+   if(p.blackFlame&&hfOk){const a0=ctx.globalAlpha,T=p.maxT||1.25,g=Math.min(1,.45+p.t/.16*.55),e=clamp((T-p.t)/.22,0,1),k=.46*g*(.7+.3*e),s=(p._hs=p._hs||1+Math.random()*9),m=p.t<.05?[[0,1]]:p.t<.1?[[1,1]]:(()=>{const q=(p.t*15+s)%6,i=q|0,u=q-i;return[[2+[0,1,2,3,4,5][i],1],[2+(i+1)%6,u]];})();
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));
+    ctx.globalCompositeOperation="lighter";ctx.globalAlpha=a0*.3*e;ctx.drawImage(hfGlow(),-62*k,-62*k,124*k,124*k);ctx.globalCompositeOperation="source-over";
+    ctx.scale(k,k*(p.vx<0?-1:1)*(1+Math.sin(timeNow*23+s)*.05));for(const[f,al]of m){if(al<.02)continue;ctx.globalAlpha=a0*al*e;ctx.drawImage(HF,f*240,0,240,150,-178,-78,240,150);}ctx.restore();ctx.globalAlpha=a0;return;}
    if(p.bottle){const sp=Math.sin(p.t*14)>0;
      if(sp){px(ctx,p.x-3.4,p.y-8,7,15,"#2e7a4a");px(ctx,p.x-1.8,p.y-13,3.6,6,"#2e7a4a");px(ctx,p.x-3.4,p.y-3,7,5,"#e8f2e4");}
      else{px(ctx,p.x-8,p.y-3.4,15,7,"#2e7a4a");px(ctx,p.x+7,p.y-1.8,6,3.6,"#2e7a4a");px(ctx,p.x-3,p.y-3.4,5,7,"#e8f2e4");}}
@@ -32838,7 +32848,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-326";
+const BUILD="20261231-327";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
