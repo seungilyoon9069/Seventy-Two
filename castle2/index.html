@@ -32731,7 +32731,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p318";
+const BUILD="20261231-p319";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32836,9 +32836,9 @@ const fsD=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function fsShot(p,tx,ty,v,vz){const b=fs.b,a=Math.atan2(ty-p.y,tx-p.x);p.face=a;p.kick=.24;const kp=b.own===p&&!p.gk&&Math.hypot(b.x-p.x,b.y-p.y)<62;b.own=null;b.lt=p.t;b.lp=p;b.no=p;b.nt=.38;if(!kp){b.x=p.x+Math.cos(a)*24;b.y=p.y+Math.sin(a)*24;}const A=Math.atan2(ty-b.y,tx-b.x),a2=Math.cos(A-a)>.8?A:a;b.z=3;b.vx=Math.cos(a2)*v;b.vy=Math.sin(a2)*v;b.vz=vz||0;b.sv=0;b.ov=b.od=b.fp=0;b.my=p.me;beep(150,.06,"square",.045);beep(90,.09,"triangle",.05);}
 function fsGoalShot(p,pw,ay,go){ /* pw 0~1 힘, ay -1~1 위아래. 슛 그림이 있으면 다리를 뒤로 뺐다가 찬다 */
  const g=fsGoal(1-p.t),mo=pw<FS_SOFT&&fsMo(p,'soft')?'soft':'shoot';if(!go&&fsMo(p,mo)){if(p.sh<0||p.mo!==mo||p.sh>=FS_HIT[mo]){p.sh=0;p.mo=mo;p.shT=[pw,ay];p.face=Math.atan2(g.y-p.y,g.x-p.x);}return;}
- const g_=g,d=fsD(p,g),e=(fsHm(p)?.05:.085-(p.t?fs.hard*.004:0))*(.45+d/620)*(pw<FS_SOFT?.5:1);let ty=g.y+ay*(FS_G1-FS_G0)*.4;const a=Math.atan2(ty-p.y,g.x-p.x)+rand(-e,e),L=Math.hypot(g.x-p.x,ty-p.y);
+ const g_=g,d=fsD(p,g),e=(.085-(p.t?fs.hard*.004:0))*(.45+d/620)*(pw<FS_SOFT?.5:1);let ty=g.y+ay*(FS_G1-FS_G0)*.4;const a=Math.atan2(ty-p.y,g.x-p.x)+rand(-e,e),L=Math.hypot(g.x-p.x,ty-p.y);
  const v=500+pw*380;let vz=pw<FS_SOFT?30+pw*120:60+Math.min(pw,FS_RED)*220,ov=0;
- if(pw>FS_RED&&Math.random()<(.15+.7*(pw-FS_RED)/(1-FS_RED))*(fsHm(p)?1:.4)){const T=-Math.log(Math.max(.2,1-.25*L/v))/.25;ov=1;vz=(rand(128,190)-3+260*T*T)/T;} /* 너무 세면 골대 위로 뜬다 */
+ if(pw>FS_RED&&Math.random()<(.15+.7*(pw-FS_RED)/(1-FS_RED))*.4){const T=-Math.log(Math.max(.2,1-.25*L/v))/.25;ov=1;vz=(rand(128,190)-3+260*T*T)/T;} /* 너무 세면 골대 위로 뜬다 */
  fsShot(p,p.x+Math.cos(a)*L,p.y+Math.sin(a)*L,v,vz);fs.b.ov=ov;if(pw>.7)shake=2;}
 function fsOpen(p,q){ /* 패스 길이 트였는가: 상대가 길에서 떨어진 거리 */
  let m=260;const dx=q.x-p.x,dy=q.y-p.y,l2=dx*dx+dy*dy||1;fs.all.forEach(o=>{if(o.t===p.t)return;const u=clamp(((o.x-p.x)*dx+(o.y-p.y)*dy)/l2,.08,1);m=Math.min(m,Math.hypot(p.x+dx*u-o.x,p.y+dy*u-o.y));});return m;}
@@ -32853,7 +32853,6 @@ function fsCtl(q){const H=fs,o=H.me;if(!q||q===o||q.t||q.gk)return;if(o)o.me=fal
 function fsSwap(){const H=fs,b=H.b,C=H.all.filter(p=>!p.t&&!p.gk&&!p.me).sort((a,c)=>fsD(a,b)-fsD(c,b));if(timeNow>(H.swU||0))H.swH=[];H.swH.push(H.me);H.swU=timeNow+1.4;let q=C.find(p=>!H.swH.includes(p));if(!q){H.swH=[H.me];q=C[0];}fsCtl(q);H.swT=2;beep(520,.04,"triangle",.03);}
 function fsAutoSwap(dt){const H=fs,b=H.b,me=H.me;if((H.swT-=dt)>0||H.goal||H.end||H.set||H.dk>=0||H.press||H.pen||me.tk>=0||me.lun>0)return;if(b.own?!b.own.t||b.own.gk:b.to&&!b.to.t)return;
  const d=fsD(me,b);if(d<190)return;let q=null,m=1e9;H.all.forEach(p=>{if(!p.t&&!p.gk&&!p.me&&!(p.stun>0)){const e=fsD(p,b);if(e<m){m=e;q=p;}}});if(q&&m<d*.55)fsCtl(q);}
-const fsHm=p=>p.me&&!(fs.idle>2.5);
 function fsNear(p){const b=fs.b,o=b.own&&b.own.t!==p.t?b.own:b;return fsD(p,o)<84;}
 function fsBest(p,face){let b=null,bs=-1e9;const dir=fsSd(p.t)?-1:1;fs.all.forEach(q=>{if(q===p||q.t!==p.t||q.gk&&!p.gk&&face===undefined)return;const d=fsD(p,q);if(d<70||d>900)return;let s=Math.min(fsOpen(p,q),130)*1.6-Math.abs(d-300)*.18+(q.x-p.x)*dir*.22+(q.me?26:0);if(face!==undefined)s=Math.min(fsOpen(p,q),90)*.6+Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-face)*330-d*.12-(q.gk?60:0);if(s>bs){bs=s;b=q;}});return b?{q:b,s:bs}:null;}
 function fsTake(p){const b=fs.b;b.own=p;b.lt=p.t;b.to=null;b.z=0;b.vx=b.vy=b.vz=0;p.th=p.gk?.75:rand(.12,.3);if(p.gk)p.hold=.75;if(!p.t&&!p.gk)fsCtl(p);if(p.me){beep(420,.04,"triangle",.03);}}
@@ -32877,7 +32876,7 @@ function fsPenMan(p,dt){const P=fs.pen;if(p===P.p){p.vx=p.vy=0;if(P.t<.05)p.face
 function fsPlace(t,x,y,txt){ /* 공이 나갔다: 가까운 선수가 가서 다시 찬다 */
  const H=fs,b=H.b,C=H.all.filter(p=>p.t===t&&(txt==="골킥"?p.gk:!p.gk)).sort((a,c)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(c.x-x,c.y-y));const p=C[0];if(!t&&!p.gk)fsCtl(p);
  H.b={x,y,z:0,vx:0,vy:0,vz:0,own:null,lt:t,no:null,nt:0,r:b.r,sv:0};H.set={p,x,y,t:0};fsSay(txt,1);fsWh(1);}
-function fsScore(t){const H=fs,b=H.b;H.s[t]++;if(!t){H.hard=Math.min(10,H.s[0]);H.all.forEach(p=>{if(p.t)p.sp=200*(1+H.hard*.011);});} /* 우리가 넣을수록 상대가 잘해진다 */const p=b.lp,own=p&&p.t!==t;const mine=p&&b.my&&!own&&!t;if(mine)H.my++;fsSay(own?"자책골":mine?"골! 내가 넣었다":t?"골을 내줬다":"골!",2);H.goal=2;H.gt=t;fsWh(2);if(!t){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.05),i*110+260));shake=4;}fsHud(1);}
+function fsScore(t){const H=fs,b=H.b;H.s[t]++;const p=b.lp,own=p&&p.t!==t;const mine=p&&b.my&&!own&&!t;if(mine)H.my++;fsSay(own?"자책골":mine?"골! 내가 넣었다":t?"골을 내줬다":"골!",2);H.goal=2;H.gt=t;fsWh(2);if(!t){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.05),i*110+260));shake=4;}fsHud(1);}
 function fsIn(){ /* 내 조작 */
  for(const k in keys)if(keys[k]&&keyReleased[k]&&performance.now()>=(keyHold[k]||0))keys[k]=false;
  let x=0,y=0;if(keys.arrowleft)x--;if(keys.arrowright)x++;if(keys.arrowup)y--;if(keys.arrowdown)y++;
@@ -32916,7 +32915,7 @@ function fsUp(k){const H=fs;if(!H)return;if(k==="q"){H.rush=0;return;}
 function fsSlide(p,a){p.face=a;p.tk=0;p.tv=300+Math.min(260,Math.hypot(p.vx,p.vy))*.5;p.tw=0;p.sl=-1;p.cd=rand(2.6,4.2);beep(190,.16,"triangle",.03);}
 function fsSlideTick(p,dt){const H=fs,b=H.b,t=p.tk+=dt,v=p.tv*(t<.17?1:Math.max(0,1-(t-.17)/.5)),c=Math.cos(p.face),s=Math.sin(p.face);p.vx=c*v;p.vy=s*v;
  if(t>.1&&t<.56&&!p.tw&&!H.goal&&!H.end){const f={x:p.x+c*24,y:p.y+s*24},o=b.own; /* 뻗은 발이 공에 닿으면 */
-  if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&Math.min(fsD(f,o),fsD(p,o))<(fsHm(p)?38:34)){p.tw=1;const bk=fsBack(p,o);if(bk&&Math.random()<.65)fsFoul(p,o);else if(Math.random()<(fsHm(p)?.78:fsHm(o)?.5+H.hard*.015:.58)){fsLose(o,p);p.th=.9;}else if(Math.random()<.55)fsFoul(p,o);else o.safe=.6;}
+  if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&Math.min(fsD(f,o),fsD(p,o))<36){p.tw=1;const bk=fsBack(p,o);if(bk&&Math.random()<.5)fsFoul(p,o);else if(Math.random()<.58){fsLose(o,p);p.th=.9;}else if(Math.random()<.35)fsFoul(p,o);else o.safe=.6;}
   else if(!o&&b.z<26&&Math.min(fsD(f,b),fsD(p,b))<32){p.tw=1;fsTake(p);p.th=.9;}}
  if(t>=FS_TK){p.tk=-1;if(b.own!==p)p.stun=.18;}}
 function fsGo(p,x,y,sp,dt,near){const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),v=d<(near||10)?0:Math.min(sp,d*5);const tx=d>.1?dx/d*v:0,ty=d>.1?dy/d*v:0,k=Math.min(1,dt*9);p.vx+=(tx-p.vx)*k;p.vy+=(ty-p.vy)*k;}
@@ -32934,7 +32933,7 @@ function fsAi(p,dt){
   if(p.y<FS_T+60&&ay<0||p.y>FS_B-60&&ay>0)ay*=-.4;fsGo(p,p.x+ax*200,p.y+ay*200,p.sp*.93,dt);return;}
  if(p.gk){ /* 골키퍼: 공과 골대 사이 */
   const m=fsGoal(p.t),ln=fsSd(p.t)?fsR:fsL,sh=!o&&b.vx*dir<-220&&Math.abs(b.x-m.x)<620;let y,x;
-  if(sh){const t=clamp((b.x-m.x)/-b.vx,0,2);y=clamp(b.y+b.vy*t*.97,FS_G0-6,FS_G1+6);x=ln(y)+dir*20;if(p.dive<=0&&t<.36&&Math.abs(y-p.y)>26&&!b.sv){p.dive=.62;p.dy=Math.sign(y-p.y);p.dv=clamp(Math.abs(y-p.y)/.3,120,p.t?270+H.hard*5:270);}}
+  if(sh){const t=clamp((b.x-m.x)/-b.vx,0,2);y=clamp(b.y+b.vy*t*.97,FS_G0-6,FS_G1+6);x=ln(y)+dir*20;if(p.dive<=0&&t<.36&&Math.abs(y-p.y)>26&&!b.sv){p.dive=.62;p.dy=Math.sign(y-p.y);p.dv=clamp(Math.abs(y-p.y)/.3,120,270);}}
   else if(!p.t&&H.rush&&!(o&&!o.t)&&Math.abs(b.x-m.x)<760&&H.dead<=0){const t=o?fsD(p,o)/420:clamp(fsD(p,b)/(215+Math.hypot(b.vx,b.vy)*.4),0,.7);fsGo(p,b.x+b.vx*t*.7,b.y+b.vy*t*.7,222,dt,2);
    if(o&&!(o.safe>0)&&fsD(p,o)<32){if(Math.random()<.62)fsLose(o,p);else{p.stun=.5;o.safe=.7;}}return;}
   else{const f=clamp((Math.abs(b.x-m.x))/900,.1,1);y=clamp(FS_MY+(b.y-FS_MY)*.42*(1.15-f*.6),FS_G0+22,FS_G1-22);x=ln(y)+dir*(24+f*46);if(!o&&fsD(b,m)<230&&Math.hypot(b.vx,b.vy)<230&&b.z<30){x=b.x;y=b.y;}}
@@ -32974,16 +32973,16 @@ function fsUpdate(dt){
   else if(H.goal){if(p.t===H.gt&&!p.gk){fsGo(p,b.lp&&b.lp.t===p.t?b.lp.x+Math.cos(p.seed*7)*56:p.x,b.lp&&b.lp.t===p.t?b.lp.y+Math.sin(p.seed*7)*44:p.y,150,dt,16);}else{p.vx*=.9;p.vy*=.9;}}
   else if(p.stun>0){p.vx*=.86;p.vy*=.86;}
   else if(p.lun>0){p.vx=Math.cos(p.face)*340;p.vy=Math.sin(p.face)*340;
-   const o=b.own;if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&fsD(p,o)<37){p.lun=0;if(Math.random()<(fsHm(p)?.82:fsHm(o)?.46+(H.hard*.015):.5))fsLose(o,p);else{p.stun=.45;o.safe=.5;if(Math.random()<(fsBack(p,o)?.45:.14))fsFoul(p,o);}}
+   const o=b.own;if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&fsD(p,o)<37){p.lun=0;if(Math.random()<.5)fsLose(o,p);else{p.stun=.45;o.safe=.5;if(Math.random()<(fsBack(p,o)?.25:.05))fsFoul(p,o);}}
    else if(!o&&fsD(p,b)<36&&b.z<30)fsTake(p);}
-  else if(was>0&&p.lun<=0&&b.own!==p)p.stun=fsHm(p)?.22:.4;
+  else if(was>0&&p.lun<=0&&b.own!==p)p.stun=.3;
   else if(p.me&&H.idle>2.5&&H.dead<=0&&!(H.set&&H.set.p===p))fsAi(p,dt);
   else if(p.me){
    if(H.set&&H.set.p===p)fsGo(p,H.set.x-(fsSd(0)?-6:6),H.set.y,235,dt,4);
    else go:{let[ix,iy]=fsIn(),il=Math.hypot(ix,iy);p.gr-=dt;const jo=H.dk>.26&&b.own&&b.own.t&&!b.own.gk?b.own:null;
     if(!b.own&&b.to===p){const s=Math.hypot(b.vx,b.vy),t=b.z>30?clamp((b.vz+Math.sqrt(b.vz*b.vz+1040*b.z))/520,0,1.3):clamp(fsD(p,b)/(p.sp+s*.4),0,.7),X=b.x+b.vx*t,Y=b.y+b.vy*t,w=Math.atan2(Y-p.y,X-p.x);if(p.gr>0||il<.1||Math.cos(w-Math.atan2(iy,ix))>.35){fsGo(p,X,Y,238,dt,2);if(p.mv)p.face=angLerp(p.face,w,Math.min(1,dt*12));break go;}}
     if(jo){const g=fsGoal(0),a=Math.atan2(g.y-jo.y,g.x-jo.x),far=fsD(p,jo);fsGo(p,jo.x+Math.cos(a)*40+ix*46,jo.y+Math.sin(a)*40+iy*46,far>120?236:204,dt,3);p.face=angLerp(p.face,Math.atan2(jo.y-p.y,jo.x-p.x),Math.min(1,dt*12));p.st=clamp(p.st-6*dt,0,100);break go;}
-    const run=(keys.e||H.dash)&&p.st>1&&il>.1;p.st=clamp(p.st+(run?-24:17)*dt,0,100);const v=(run?252:178)*(b.own===p?.93:1)*(H.pow>=0?.8:1)*(1+Math.min(.1,(player.level-1)*.004));
+    const run=(keys.e||H.dash)&&p.st>1&&il>.1;p.st=clamp(p.st+(run?-24:17)*dt,0,100);const v=(run?252:178)*(b.own===p?.93:1)*(H.pow>=0?.8:1)*1;
     const dx=ix*v-p.vx,dy=iy*v-p.vy,d=Math.hypot(dx,dy),s=Math.min(d,1500*dt);if(d>.01){p.vx+=dx/d*s;p.vy+=dy/d*s;}if(il>.1)p.face=Math.atan2(iy,ix);}}
   else{p.st=Math.min(100,p.st+14*dt);fsAi(p,dt);}
   if(b.own===p)p.dp=((p.dp||0)+dt*fsDv(p))%8;else p.dp=0;
