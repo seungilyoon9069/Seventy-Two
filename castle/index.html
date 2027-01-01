@@ -375,7 +375,7 @@ body.riding #touch,body.riding #prompt{visibility:hidden!important} /* 엘베 �
 #uiPanel.trialField{pointer-events:none;background:none;align-items:flex-end;padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}
 #uiPanel.trialField #uiCard{pointer-events:auto;width:min(900px,100%);max-height:46dvh;margin:0 auto;padding:9px 12px;background:rgba(18,14,12,.86);box-sizing:border-box}
 #uiPanel.trialField .panelX{float:right;margin:-3px -4px 0 8px;width:30px;height:30px;min-width:0;min-height:0;font-size:14px;padding:0}.ctNo{float:right;font-style:normal;font-size:12px;opacity:.75;margin:4px 0 0 8px}
-.ctLine{font-size:15px;line-height:1.45;margin:0 0 7px}.ctLine>small{display:block;opacity:.75;font-size:12px}.ctBal{margin-right:9px;font-style:normal;letter-spacing:-1px;font-size:11px}.ctBal i{color:#e0574a;font-style:normal}.ctBal b{color:#63c98a}#uiPanel .ctEvi.ctTy{background:#3a2a33;color:#ffd9c9;border-color:#a8584a}#uiPanel .ctEvi.ctMy{background:#d9f0dd;border-color:#4e9a63}.ctEvi{display:inline-block;margin:0 7px 2px 0;padding:1px 8px;background:#f3e3b5;color:#3a2812;border:2px solid #b98a3d;font-weight:bold;font-size:13px}
+.ctLine{font-size:15px;line-height:1.45;margin:0 0 7px}.ctLine>small{display:block;opacity:.75;font-size:12px}.ctPrev{opacity:.82;font-size:.93em;border-left:3px solid #4e9a63;padding-left:7px;margin-bottom:3px}.ctBal{margin-right:9px;font-style:normal;letter-spacing:-1px;font-size:11px}.ctBal i{color:#e0574a;font-style:normal}.ctBal b{color:#63c98a}#uiPanel .ctEvi.ctTy{background:#3a2a33;color:#ffd9c9;border-color:#a8584a}#uiPanel .ctEvi.ctMy{background:#d9f0dd;border-color:#4e9a63}.ctEvi{display:inline-block;margin:0 7px 2px 0;padding:1px 8px;background:#f3e3b5;color:#3a2812;border:2px solid #b98a3d;font-weight:bold;font-size:13px}
 #uiPanel.trialField .ctAns{display:grid;gap:5px;clear:both}#uiPanel.trialField .dBtn{margin:0 0 5px;padding:8px 10px;font-size:14px;min-height:0}#uiPanel.trialField .ctAns .dBtn{margin:0}#uiPanel.trialField .sk{margin:0 0 7px;font-size:13.5px}
 @media(min-width:641px){#uiPanel.trialField .ctAns{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media(max-height:520px){#uiPanel.trialField #uiCard{padding:7px 10px;max-height:56dvh}#uiPanel.trialField .dBtn{padding:6px 8px;font-size:12.5px;line-height:1.3}#uiPanel.trialField .dBtn small{font-size:11px}.ctLine{font-size:14px;margin-bottom:5px}#uiPanel.trialField .sk{font-size:12.5px;line-height:1.35;margin-bottom:5px}}
@@ -1711,7 +1711,7 @@ function resize(){VW=innerWidth;VH=innerHeight;const coarse=matchMedia("(pointer
  {const q=DPR>=1.5?4:2;PIX=Math.max(2,Math.min(8,Math.round(wantZoom*DPR*BLOCK*q)/q));} /* 원하는 줌에 가장 가까운 정수 픽셀 배율 */
  if(/mp$/.test(_rk))PIX=Math.max(1,DPR/1.5); /* 영화 볼 때: 스크린이 다 보이게 멀리 */
  if(raceNow())PIX=Math.max(1.5,Math.round((VW<640?.57:VH<520?.6:.86)*DPR*BLOCK*2)/2); /* 경주: 앞길이 보이게 멀리 */
- if(fsNow())PIX=Math.max(1.5,Math.round((VW<640?.56:VH<520?.67:clamp(Math.min(VW/1350,VH/800),.67,1.5))*DPR*BLOCK*2)/2); /* 풋살: 경기장이 넓게 보이게 */
+ if(fsNow())PIX=Math.max(1,Math.round((VW<640?.48:VH<520?.57:clamp(Math.min(VW/1600,VH/940),.57,1.3))*DPR*BLOCK*4)/4); /* 풋살: 경기장이 넓게 보이게 */
  if(window.courtZ)PIX=Math.max(1.5,Math.round((VW<640?1.35:VH<520?1.3:clamp(Math.min(VW/640,VH*.72/290),1.3,2.2))*DPR*BLOCK*2)/2); /* 법정은 크게, 말하는 사람을 따라간다 */
  SCALE=PIX/BLOCK;ZOOM=SCALE/DPR;
  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
@@ -10475,14 +10475,14 @@ function trialAsk(t){
  trialPanel('<div class="ctLine">'+(t.last?"<small>"+escHtml(t.last)+"</small>":"")+(e?'<span class="ctEvi">'+e[0]+" 증거 · "+e[1]+"</span>":"")+"<b>"+Q[0]+"</b> “"+Q[1]+"”</div>"+
   '<div class="ctAns">'+q.o.map((x,i)=>{const tip=def&&ask?"":good&&x===best?L==="ace"?" 💡 “그냥 이걸로 해요”":" 💡 변호사 추천":(L==="pro"||L==="gov")&&x===worst?" ⚠️ 변호사가 말린다":"";
    return'<button class="dBtn'+(tip&&good?" gold":"")+'" data-nk="'+(i+1)+'" data-an="'+x+'"><b>'+(i+1)+'</b> '+Q[2][x][0]+(tip?"<small>"+tip+"</small>":"")+(q.k==="adm"&&x===0?"<small> 증거 없이 넘어간다</small>":"")+"</button>";}).join("")+
-  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 '+(lwNm(t)==="변호사"?"":lwNm(t)+" ")+"변호사에게 맡긴다</button>":"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
+  (def?'<button class="dBtn gold" data-nk="4" id="trDef"><b>4</b> 👔 '+(lwNm(t)==="변호사"?"":lwNm(t)+" ")+"변호사에게 맡긴다<small> 저절로 진행된다</small></button>"+(ask||q.k==="etc"&&q.i!==7?'<button class="dBtn gold" data-nk="5" id="trHand"><b>5</b> ⚔️ 공방에서 자료를 직접 고른다</button>':""):"")+rigBtn()+courtBtns(t)+"</div>",(step+1)+" / "+n);bindCourtBtns();
  const go=(v,say)=>{t.score+=v;t.max+=2;t.step++;t.last=say;beep(v===2?988:v===1?660:220,.14,v?"triangle":"square",.05);saveGame(false);};
  $("uiCard").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{
   if(trial!==t||t.step!==step)return;const x=b.dataset.an|0,v=Q[2][x][1];
   if(q.k==="adm"&&x===0){t.cut=Math.min(.3,(t.cut||0)+.1);go(1,"➖ 검사가 고개를 끄덕였다. 인정했으니 증거는 내지 않는다");while(t.qs[t.step]&&t.qs[t.step].k==="evi"&&t.qs[t.step].c===q.c)t.qs.splice(t.step,1);saveGame(false);openTrial();return;}
   if(!v&&lwSave(t)){t.who="변호";go(1,"👔 "+lwNm(t)+" 변호사가 얼른 일어나 말실수를 수습했다");openTrial();return;}
   go(v,v===2?"✅ 판사가 고개를 끄덕였다":v===1?"➖ 판사의 표정은 그대로다":"❌ 판사가 얼굴을 찌푸렸다");openTrial();});
- if($("trDef"))$("trDef").onclick=()=>{if(trial===t&&t.step===step)trialDuel(t,q,e,ask,def,L,P);};}
+ if($("trDef")){const f=()=>{if(trial===t&&t.step===step)trialDuel(t,q,e,ask,def,L,P);};$("trDef").onclick=()=>{t.auto=1;f();};if($("trHand"))$("trHand").onclick=()=>{t.auto=0;f();};ctRun(t,f);}}
 /* 공방 대사. 한 재판에서 쓴 말은 t.us에 적어 두고 다시 쓰지 않는다 */
 const ctPick=(t,A)=>{const u=t.us||(t.us=[]),K=x=>Array.isArray(x)?x[0]:x;let B=A.filter(x=>!u.includes(K(x)));if(!B.length){A.forEach(x=>{const i=u.indexOf(K(x));if(i>=0)u.splice(i,1);});B=A;}const x=pick(B);u.push(K(x));return x;};
 /* 목격자마다 · 질문마다 [[변호사 첫 말], [검사, 변호사] 공방, [검사가 이길 때]] */
@@ -10557,6 +10557,53 @@ const CT_PS={2:["몰아붙이는 검사",2,.03],3:["꼼꼼한 검사",1,.05],4:[
 /* 변호사마다 사건 하나에 준비해 오는 자료 수 */
 const CT_DOC={gov:1,inh:3,ace:4,top:4,mine:4,jiho:2,yun:2,doyun:3,seorin:4,muhyeok:5};
 const ctInfo=k=>" · 📁 자료 "+CT_DOC[k]+"개 · 🛡 "+"★".repeat({gov:1,jiho:2,yun:2,inh:2,doyun:3,ace:4,top:4,mine:4,seorin:4,muhyeok:5}[k]);
+/* 더 밀어붙이는 말 [종류, 검사, 변호사]. 공방이 길어져도 같은 말이 나오지 않게 넉넉히 둔다 */
+const CT_PRESS=[
+["t","그날 피고인의 하루에는 설명되지 않는 두 시간이 있습니다.","누구에게나 혼자 있는 시간은 있습니다. 비어 있다고 죄로 채울 수는 없습니다!"],
+["t","왜 하필 그 시각, 그 자리였습니까?","매일 다니는 길입니다. 어제도 그제도 그 시각에 그 길을 걸었습니다!"],
+["t","사건 전날에도 같은 곳에 갔습니다. 미리 살펴본 것 아닙니까?","그곳에는 시장도 있고 정류장도 있습니다. 전날 간 사람이 피고인뿐입니까?"],
+["t","처음에는 집에 있었다고 하지 않았습니까?","날짜를 잘못 들은 것입니다. 바로 다음 날 스스로 고쳐 말했습니다!"],
+["t","현장까지 걸어서 겨우 3분 거리입니다.","그 3분 안에 사는 사람이 이천 명입니다!"],
+["t","사건이 끝나자마자 그 동네를 떠났습니다.","이사는 두 달 전에 정해진 일입니다. 계약서 날짜를 보십시오!"],
+["t","시각이 이렇게 딱 맞는 일은 드뭅니다.","드물다는 말은 있을 수 있다는 말입니다!"],
+["t","같은 요일, 같은 시간에 비슷한 일이 또 있었습니다.","그날 피고인은 다른 도시에 있었습니다. 그럼 범인은 따로 있는 것 아닙니까?"],
+["o","현장에서 나온 물건이 모두 피고인 쪽을 가리킵니다.","가리키지 않는 물건은 목록에서 빠졌습니다. 왜 빼셨습니까?"],
+["o","피고인의 집에서 비슷한 물건이 더 나왔습니다.","어느 집에나 있는 물건입니다. 검사님 댁에도 있을 겁니다!"],
+["o","물건에 닦아 낸 흔적이 있습니다.","닦은 사람이 누구인지, 언제 닦았는지 나온 것이 있습니까?"],
+["o","감정을 맡은 연구소는 이 나라에서 가장 믿을 만한 곳입니다.","연구소를 믿지 못하는 것이 아닙니다. 보낸 물건이 바뀌지 않았는지 묻는 것입니다!"],
+["o","증거 봉투에 날짜까지 정확히 적혀 있습니다.","봉투를 연 사람의 서명이 비어 있습니다. 중간에 누가 열었습니까?"],
+["o","이 정도 증거면 충분하지 않습니까?","열 개의 반쪽을 모아도 하나의 사실이 되지는 않습니다!"],
+["o","사라진 물건 하나가 아직 나오지 않았습니다. 피고인은 어디 있는지 압니다.","모르는 것을 어떻게 말합니까? 그 물음부터가 이미 죄를 정해 놓은 것입니다!"],
+["o","피고인의 신발 크기도 같습니다.","그 크기는 가장 많이 팔리는 크기입니다!"],
+["p","피고인을 안다는 사람 셋이 모두 고개를 저었습니다.","셋 가운데 둘은 피고인과 다툰 적이 있습니다. 그 말도 함께 적어 주십시오!"],
+["p","이웃은 피고인이 그날 몹시 급해 보였다고 합니다.","버스를 놓칠 뻔했으니 급했습니다. 급한 걸음이 죄입니까?"],
+["p","증언이 한 사람에게서만 나온 것이 아닙니다.","모두 같은 뉴스를 본 뒤에 한 말입니다. 처음 말과 비교해 보십시오!"],
+["p","증인은 겁이 나서 이름을 밝히지 못했습니다.","이름 없는 말에는 물어볼 수도 없습니다. 그런 말로 벌할 수는 없습니다!"],
+["p","피고인의 친구조차 편을 들지 않았습니다.","친구는 그날 그 자리에 없었습니다. 모른다고 정직하게 말한 것입니다!"],
+["p","경찰관의 말까지 거짓이라는 겁니까?","거짓이 아니라 서둘렀다는 말씀입니다. 하루 만에 수사가 끝났습니다!"],
+["p","현장에 있던 아이도 피고인을 가리켰습니다.","어른이 먼저 “저 사람이지?” 하고 물었습니다. 녹음에 그대로 있습니다!"],
+["p","피고인이 직접 “내가 그랬다”고 말했다는 사람이 있습니다.","농담으로 한 말입니다. 앞뒤 대화를 모두 읽어 주십시오!"],
+["h","피고인은 지금도 고개를 숙이지 않습니다.","고개를 숙이면 죄인이고, 들면 뻔뻔한 것입니까?"],
+["h","조사실에서 여섯 번이나 대답을 바꿨습니다.","열네 시간 동안 잠을 재우지 않았습니다. 누구라도 말이 꼬입니다!"],
+["h","피고인은 질문을 받을 때마다 손을 떱니다.","처음 법정에 선 사람입니다. 떨리지 않는 것이 더 이상합니다!"],
+["h","사건 뒤에도 아무렇지 않게 밥을 먹었습니다.","자기가 한 일이 아니니 밥을 먹은 것입니다!"],
+["h","진심으로 억울하다면 왜 화를 내지 않습니까?","화를 냈다면 검사님은 난폭하다고 하셨을 겁니다!"],
+["h","피고인은 피해자의 이름조차 모릅니다.","모르는 사람이기 때문입니다. 만난 적도 없다는 뜻입니다!"],
+["h","변호인이 아무리 말해도 피고인은 입을 다물고 있습니다.","제가 그렇게 부탁했습니다. 말하지 않을 권리도 지켜 주십시오!"],
+["h","가볍게 끝내면 시민들이 법을 우습게 봅니다.","엉뚱한 사람을 벌하면 시민들은 법을 무서워하게 됩니다!"],
+["t","경찰이 도착했을 때 피고인은 이미 없었습니다.","경찰은 20분 뒤에 왔습니다. 그동안 모두 집에 갔습니다!"],
+["o","그 물건을 산 기록이 지워져 있습니다.","가게 컴퓨터가 고장 난 날입니다. 다른 손님들 기록도 모두 없습니다!"],
+["p","가게 주인은 피고인이 자주 오던 손님이라고 합니다.","자주 오던 손님이 왜 얼굴이 다 알려진 곳에서 일을 벌입니까?"],
+["h","피고인은 웃으면서 경찰차에 탔습니다.","곧 풀려날 거라고 믿었기 때문입니다. 잘못이 없으니까요!"]];
+const CT_TALK={t:["그 시각에 그곳을 지난 사람이 피고인뿐이라고 누가 확인했습니까?","시간과 장소가 겹친다고 한 일까지 같아지지는 않습니다!","그 기록은 앞뒤가 잘려 있습니다. 전체를 보여 주십시오!","몇 시 몇 분입니까? ‘그쯤’이라는 말로는 부족합니다!","거리와 걷는 시간을 재 보셨습니까? 저희는 재 봤습니다. 맞지 않습니다!"],
+ o:["그 물건이 어떻게 거기 있었는지는 아무도 말하지 못했습니다!","누가, 언제, 어떻게 찾은 것인지 기록부터 보여 주십시오!","같은 물건을 가진 사람은 셀 수 없이 많습니다!","물건은 말을 하지 않습니다. 말을 붙인 것은 검사님입니다!","그것이 피고인의 것이라는 마지막 한 조각이 없습니다!"],
+ p:["그 말을 뒷받침할 다른 자료가 있습니까? 말뿐입니다!","그분은 직접 본 것과 들은 것을 섞어 말하고 있습니다!","그 이야기는 왜 처음 조사 때 나오지 않았습니까?","그분을 이 자리에 불러 주십시오. 직접 묻겠습니다!","사람의 말은 바뀝니다. 벌써 두 번이나 바뀌었습니다!"],
+ h:["태도가 마음에 들지 않는다고 죄가 되지는 않습니다!","그 행동에는 얼마든지 다른 까닭이 있을 수 있습니다!","그것은 사실이 아니라 검사님의 느낌입니다!","표정으로 재판하는 법은 없습니다!","피고인이 어떤 사람인지가 아니라 무엇을 했는지를 말씀해 주십시오!"]};
+const CT_PK=CT_PRESS.map(z=>[z[1],z[0],z[2]]);
+/* 공방 횟수: 구형이 클수록 길다. 가벼운 죄 다섯 번, 가장 무거운 죄 여덟 번 */
+let _ctA=0;
+const ctRun=(t,f)=>{const k=++_ctA;if(!t.auto)return;const x=$("uiCard").querySelector(".ctLine"),n=x?x.textContent.length:40;setTimeout(()=>{if(k===_ctA&&trial===t&&t.auto&&$("uiPanel").style.display==="flex"&&$("uiPanel").classList.contains("trialField"))f();},clamp(700+n*38,1500,4200));};
+const ctRounds=t=>t.base<180?5:t.base<420?6:t.base<900?7:8;
 /* 공방: 검사가 한 번 치고 들어올 때마다 변호사가 준비한 자료를 골라 막는다. 같은 그림(종류)의 자료가 잘 통한다 */
 function ctBag(t,q){ /* [쓸 수 있는 자료 칸, 검사 증거 칸, 이름표] */
  const c=q.k==="evi"||q.k==="adm"?CT_EVI.indexOf(ctEvi(t.charges[q.c][0])):-1,B=c>=0?CT_BAG[c]:q.k==="wit"?CT_BAGW:CT_BAGE,k=c>=0?"c"+c:q.k;
@@ -10566,34 +10613,36 @@ function trialDuel(t,q,e,ask,def,L,P){
  if(q.r===undefined)q.r=Math.random();
  const D=e?[[e[3]],e[4],[e[5]]]:q.k==="wit"?CT_WD[q.i]||CT_WD[0]:CT_WS[q.k==="adm"?"adm":q.i]||CT_WS[7],st=x=>L==="gov"?stut(x):x,join=(a,b)=>a&&b?a+" "+b:a||b,lw=nm==="변호사"?nm:nm+" 변호사";
  const TG=e?CT_TAG[CT_EVI.indexOf(ctEvi(t.charges[q.c][0]))].slice(q.e*2,q.e*2+2):q.k==="wit"?CT_TAGW.w[q.i]||"pop":CT_TAGW[q.k==="adm"?"adm":q.i]||"hhp";
- const R=ask?rank>=3?3:2:rank>=3?2:1;let m=0,rd=0,note="";
- const bal=()=>{const k=clamp(3+m,0,6);return'<span class="ctBal">🕴<i>'+"●".repeat(6-k)+"</i><b>"+"●".repeat(k)+"</b>👔</span>";};
- const panel=(who,body,btn)=>{t.who=who;trialPanel('<div class="ctLine">'+(note?"<small>"+note+"</small>":"")+body+'</div><div class="ctAns">'+btn+"</div>",bal()+(step+1)+" / "+n);note="";beep(who==="검사"?392:523,.12,"square",.045);};
- const LN=(w,x)=>"<b>"+(w==="검사"?"🕴 검사":"👔 "+lw)+"</b> “"+x+"”",go1=(tx,f)=>{$("trNext").onclick=()=>{if(live())f();};},NX='<button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> ';
+ const R=ask||[1,2,6].includes(q.i)&&q.k==="etc"?ctRounds(t):1;let m=0,rd=0,note="",prev="",ps=0;
+ const bal=()=>{const k=clamp(Math.round(3+m),0,6);return'<span class="ctBal">🕴<i>'+"●".repeat(6-k)+"</i><b>"+"●".repeat(k)+"</b>👔</span>";};
+ const panel=(who,body,btn)=>{t.who=who;trialPanel('<div class="ctLine">'+(prev?'<div class="ctPrev">'+prev+"</div>":"")+(note?"<small>"+note+"</small>":"")+body+'</div><div class="ctAns">'+btn+"</div>",bal()+(rd&&R>1?"공방 "+rd+"/"+R:(step+1)+" / "+n));note=prev="";beep(who==="검사"?392:523,.12,"square",.045);};
+ const LN=(w,x)=>"<b>"+(w==="검사"?"🕴 검사":"👔 "+lw)+"</b> “"+x+"”",go1=(tx,f)=>{$("trNext").onclick=()=>{if(live())f();};ctRun(t,()=>{if(live())f();});},NX='<button class="dBtn gold" data-nk="1" id="trNext"><b>1</b> ';
  /* 검사의 다음 공격: 밀리면 새 증거를 꺼내고, 아니면 하던 말을 밀어붙인다 */
- const attack=()=>{const used=t.pn||0;if(rd>0&&ask&&PU.length&&used<pr[1]*2&&(m>0||Math.random()<.5)){const x=B[0][PU.shift()];t.pn=used+1;return{ty:x[0],nm:x[1],say:x[2],re:null};}
-  const x=ctPick(t,D[1]),ty=TG[D[1].indexOf(x)]||"h";return{ty,say:x[0],re:x[1]};};
- const TALK={t:["그 시각에 그곳을 지난 사람이 피고인뿐이라고 누가 확인했습니까?","시간과 장소가 겹친다고 한 일까지 같아지지는 않습니다!","그 기록은 앞뒤가 잘려 있습니다. 전체를 보여 주십시오!"],o:["그 물건이 어떻게 거기 있었는지는 아무도 말하지 못했습니다!","누가, 언제, 어떻게 찾은 것인지 기록부터 보여 주십시오!","같은 물건을 가진 사람은 셀 수 없이 많습니다!"],p:["그 말을 뒷받침할 다른 자료가 있습니까? 말뿐입니다!","그분은 직접 본 것과 들은 것을 섞어 말하고 있습니다!","그 이야기는 왜 처음 조사 때 나오지 않았습니까?"],h:["태도가 마음에 들지 않는다고 죄가 되지는 않습니다!","그 행동에는 얼마든지 다른 까닭이 있을 수 있습니다!","그것은 사실이 아니라 검사님의 느낌입니다!"]};
+ const attack=()=>{const used=t.pn||0;if(rd>0&&R>1&&PU.length&&ps<pr[1]&&(m>0||Math.random()<.45)){ps++;const x=B[0][PU.shift()];t.pn=used+1;return{ty:x[0],nm:x[1],say:x[2],re:null};}
+  const left=D[1].filter(z=>!(t.us||[]).includes(z[0]));if(R===1||rd<2&&left.length||left.length&&Math.random()<.5){const x=ctPick(t,left.length?left:D[1]),ty=TG[D[1].indexOf(x)]||"h";return{ty,say:x[0],re:x[1]};}
+  const y=ctPick(t,CT_PK);return{ty:y[1],say:y[0],re:y[2]};};
  const hit=i=>{const d=B[1][i];return d;};
  const use=(a,i)=>{ /* i<0: 말로 받아친다 */
-  const last=rd>=R;if(i<0){const x=a.re||ctPick(t,TALK[a.ty]),w=rank>=3?Math.random()<.5?1:0:Math.random()<.2?1:0;m+=w;return[join(x,last?ctPick(t,V[1]):""),w?"🧑‍⚖️ 판사가 고개를 끄덕였다":"🧑‍⚖️ 판사는 말없이 듣고 있다",null];}
-  const d=hit(i);DK.splice(DK.indexOf(i),1);const ok=d[0]===a.ty;m+=ok?2:-1;return[d[2],ok?"✅ 딱 맞는 자료다! 검사가 말문이 막혔다":"❌ 지금 이야기와 맞지 않는 자료다",ctPick(t,ok?CT_HIT[d[0]]:CT_MISS[d[0]]),d];};
+  const add=v=>m=clamp(m+v,-3,3),last=rd>=R;if(i<0){const fit=(i===-1)===(a.ty==="t"||a.ty==="o"),x=a.re||ctPick(t,CT_TALK[a.ty]),z=Math.random(),w=fit?z<.3+rank*.06?1:0:z<.35?-1:0;add(w);return[join(x,last?ctPick(t,V[1]):""),w>0?"🧑‍⚖️ 판사가 고개를 끄덕였다":w<0?"🧑‍⚖️ 판사가 고개를 갸웃했다":"🧑‍⚖️ 판사는 말없이 듣고 있다",null];}
+  const d=hit(i);DK.splice(DK.indexOf(i),1);const ok=d[0]===a.ty;add(ok?2:-1);return[d[2],ok?"✅ 딱 맞는 자료다! 검사가 말문이 막혔다":"❌ 지금 이야기와 맞지 않는 자료다",ctPick(t,ok?CT_HIT[d[0]]:CT_MISS[d[0]]),d];};
  const best=a=>DK.find(i=>hit(i)[0]===a.ty);
- const turn=()=>{if(!live())return;if(rd>=R||m<=-3)return fin();const a=attack();rd++;
+ const turn=()=>{if(!live())return;if(rd>=R)return fin();const a=attack();rd++;show(a);};
+ const pickA=a=>{const b=best(a);return b!==undefined&&Math.random()<.2+rank*.05?b:Math.random()<.45+rank*.06===(a.ty==="t"||a.ty==="o")?-1:-2;};
+ const show=a=>{
   const b=best(a),O=DK.filter(i=>i!==b),S=shuffleArr((b===undefined?[]:[b]).concat(O.slice(0,b===undefined?2:1))),T=CT_TY[a.ty];
   panel("검사",(a.nm?'<span class="ctEvi">➕ 새 증거 · '+a.nm+"</span>":"")+'<span class="ctEvi ctTy">'+T[0]+" "+T[1]+"</span>"+LN("검사",a.say),
-   S.map((i,j)=>{const d=hit(i),c=CT_TY[d[0]];return'<button class="dBtn gold" data-nk="'+(j+1)+'" data-dk="'+i+'"><b>'+(j+1)+"</b> 📁 "+d[1]+" <small>"+c[0]+" "+c[1]+(rank>=3&&i===b?" · 💡 추천":"")+"</small></button>";}).join("")+
-   '<button class="dBtn" data-nk="'+(S.length+1)+'" data-dk="-1"><b>'+(S.length+1)+"</b> 💬 말로 받아친다 <small>자료를 아낀다 · 남은 자료 "+DK.length+'개</small></button><button class="dBtn" data-nk="'+(S.length+2)+'" id="trSkip"><b>'+(S.length+2)+"</b> ⏩ 끝까지 맡긴다</button>");
-  let done=false;$("uiCard").querySelectorAll("[data-dk]").forEach(z=>z.onclick=()=>{if(!live()||done)return;done=true;const r=use(a,z.dataset.dk|0);
-   note=r[1];panel("변호",(r[3]?'<span class="ctEvi ctMy">📁 '+r[3][1]+"</span>":"")+LN("변호",st(r[0])),NX+"듣는다</button>");if(r[2]){const s=r[2];note="🕴 검사 “"+s+"”";}go1("",turn);});
-  $("trSkip").onclick=()=>{if(!live()||done)return;done=true;auto(a);};};
- const auto=a=>{for(;;){const b=best(a);if(b!==undefined&&Math.random()<.2+rank*.05)use(a,b);else use(a,-1);if(rd>=R)break;a=attack();rd++;}note="";fin(true);};
+   t.auto?'<button class="dBtn gold" data-nk="1" id="trSkip"><b>1</b> ⏩ 바로 판사의 말로</button><button class="dBtn" data-nk="2" id="trMan"><b>2</b> ✋ 내가 직접 고른다</button>':S.map((i,j)=>{const d=hit(i),c=CT_TY[d[0]];return'<button class="dBtn gold" data-nk="'+(j+1)+'" data-dk="'+i+'"><b>'+(j+1)+"</b> 📁 "+d[1]+" <small>"+c[0]+" "+c[1]+(rank>=3&&i===b?" · 💡 추천":"")+"</small></button>";}).join("")+
+   [["🔍 차분히 따진다","🕒 🧷에 좋다",-1],["🔥 강하게 맞선다","🗣 💢에 좋다",-2]].map((z,j)=>'<button class="dBtn" data-nk="'+(S.length+1+j)+'" data-dk="'+z[2]+'"><b>'+(S.length+1+j)+"</b> "+z[0]+" <small>"+z[1]+"</small></button>").join("")+'<button class="dBtn" data-nk="'+(S.length+3)+'" id="trSkip"><b>'+(S.length+3)+"</b> 👔 변호사에게 맡긴다 <small>남은 자료 "+DK.length+"개</small></button>");
+  let done=false;const pv=LN("검사",a.say),play=i=>{if(!live()||done)return;done=true;const r=use(a,i);
+   prev=(r[3]?'<span class="ctEvi ctMy">📁 '+r[3][1]+"</span>":"")+LN("변호",st(r[0]));note=r[1]+(r[2]?" · 🕴 “"+r[2]+"”":"");turn();};$("uiCard").querySelectorAll("[data-dk]").forEach(z=>z.onclick=()=>play(z.dataset.dk|0));ctRun(t,()=>play(pickA(a)));if($("trMan"))$("trMan").onclick=()=>{if(!live()||done)return;done=true;t.auto=0;show(a);};
+  $("trSkip").onclick=()=>{if(!live()||done)return;if(t.auto){done=true;auto(a);}else{done=true;t.auto=1;show(a);}};};
+ const auto=a=>{for(;;){use(a,pickA(a));if(rd>=R)break;a=attack();rd++;}note=prev="";fin(true);};
  const fin=quick=>{const ok=q.r<clamp(def-.1-pr[2]+m*.11,.05,.985),sv=!ok&&lwSave(t);
   const end=()=>{if(!live())return;t.who="판사";const v=ok?2:sv?1:0;t.score+=v;t.max+=2;t.step++;beep(v===2?988:v?660:220,.14,v?"triangle":"square",.05);
    t.last=ok?ctPick(t,V[2]):sv?"👔 "+(nm==="변호사"?nm+"가":nm+" 변호사가")+" 물러서지 않고 한 번 더 따졌다":ctPick(t,V[4]);if(nm==="변호사")t.last=t.last.replace("윤세아","변호사");const J=ctPick(t,CT_JD[ok?e?"evi":ask?"wit":"etc":sv?"sv":ask?"no":"noe"]);saveGame(false);
-   trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+J+'”</div><div class="ctAns">'+NX+"계속</button></div>",(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};};
+   trialPanel('<div class="ctLine"><b>🧑‍⚖️ 판사</b> “'+J+'”</div><div class="ctAns">'+NX+"계속</button></div>",(step+1)+" / "+n);$("trNext").onclick=()=>{if(trial===t)openTrial();};ctRun(t,()=>{if(t.step===step+1)openTrial();});};
   if(quick)return end();
-  if(ok){panel("검사",LN("검사",ctPick(t,(CT_PC[t.pk]||CT_PC[2]).concat(CT_PCX))),NX+"판사를 바라본다</button>");go1("",end);return;}
+  if(ok){panel("검사",LN("검사",ctPick(t,(e?(CT_PC[t.pk]||CT_PC[2]).concat(CT_PCX):CT_PCX))),NX+"판사를 바라본다</button>");go1("",end);return;}
   panel("검사",'<span class="ctEvi">❗ 마지막 한 수</span>'+LN("검사",ctPick(t,D[2])),NX+"듣는다</button>");
   go1("",()=>{panel("변호",LN("변호",st(sv?ctPick(t,CT_SV):"……"+ctPick(t,V[3]))),NX+"판사를 바라본다</button>");go1("",end);});};
  panel("변호",LN("변호",st(join(ctPick(t,V[0]),ctPick(t,D[0])))),NX+"공방을 시작한다</button>");go1("",turn);}
@@ -32531,7 +32580,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p305";
+const BUILD="20261231-p306";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32588,8 +32637,9 @@ let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* ===== 교도소 풋살 5대5 =====
    그림(prison-soccer) 좌표에 FS_K를 곱해 쓴다. 우리 편은 왼쪽에서 오른쪽으로 공격한다.
    경주처럼 시합 동안에는 바깥 세상이 멈추고 형량만 흐른다. t: 0 우리 편, 1 상대 편 */
-const FS_K=1.5,FS_W=1792*FS_K,FS_H=1344*FS_K,FS_T=360*FS_K,FS_B=1027*FS_K,FS_G0=590*FS_K,FS_G1=746*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=120,FS_CX=895*FS_K;
-const fsL=y=>(325-(y/FS_K-360)*.207)*FS_K,fsR=y=>(1468+(y/FS_K-360)*.2055)*FS_K,fsGoal=t=>({x:t?fsR(FS_MY):fsL(FS_MY),y:FS_MY}); /* t번 골대: 0 왼쪽(우리 골대) */
+const FS_K=1.55,FS_IW=3072,FS_IH=2048,FS_W=FS_IW*FS_K,FS_H=FS_IH*FS_K,FS_T=439*FS_K,FS_B=1717*FS_K,FS_G0=910*FS_K,FS_G1=1154*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=180,FS_CX=1544*FS_K,FS_KY=1047*FS_K;
+/* 골문 앞은 선보다 조금 안쪽: 그림 속 골대 기둥 사이를 지나면 골이다 */
+const fsIn2=y=>clamp(1-Math.max(FS_G0-y,y-FS_G1,0)/40,0,1),fsL=y=>(464-(y/FS_K-450)*.2935+44*fsIn2(y))*FS_K,fsR=y=>(2618+(y/FS_K-444)*.2912-38*fsIn2(y))*FS_K,fsGoal=t=>({x:t?fsR(FS_MY):fsL(FS_MY),y:FS_MY}); /* t번 골대: 0 왼쪽(우리 골대) */
 /* 자리: 자기 골대에서 앞으로 간 정도, 위아래 */
 const FS_POS=[[.02,.5],[.24,.5],[.46,.2],[.46,.8],[.66,.5]],FS_US=["f0721","f5192","f4408","f3147"],FS_THEM=["f2084","g1","g2","g3","f0918"];
 /* 동작 그림: FS_MO.shoot.f5192 = 여덟 방향 × 여섯 장. 그림이 있는 선수만 그 동작을 한다 */
@@ -32597,22 +32647,22 @@ const FS_MO={"shoot":{"f5192":[[[0,0,101,221,23.4,12.5],[103,0,118,220,13.5,13.1
 const fsMo=(p,m)=>{const F=p.fk&&FS_MO[m]&&FS_MO[m][p.fk];return F&&F.im&&F.im.complete&&F.im.naturalWidth?F:null;};
 let fs=null,fsIm=null,fsBl=null,fsWait=0;
 function fsNow(){try{return!!fs;}catch(e){return false;}}
-function fsMan(t,i,k){return{t,i,fk:k,sh:-1,so:-1,shT:null,k:k?"n-"+k:null,sprite:k?"n-"+k:null,gk:i===0,me:!k,av:!k,gr:0,pk:0,x:0,y:0,vx:0,vy:0,face:t?Math.PI:0,walk:0,sp:k?rand(168,190):180,st:100,cd:rand(.3,1),stun:0,lun:0,kick:0,dive:0,th:rand(0,.3),wx:0,wy:0,wt:0,hold:0,no:0,seed:rand(0,9)};}
+function fsMan(t,i,k){return{t,i,fk:k,sh:-1,so:-1,shT:null,k:k?"n-"+k:null,sprite:k?"n-"+k:null,gk:i===0,me:!k,av:!k,gr:0,pk:0,x:0,y:0,vx:0,vy:0,face:t?Math.PI:0,walk:0,sp:k?rand(188,212):202,st:100,cd:rand(.3,1),stun:0,lun:0,kick:0,dive:0,th:rand(0,.3),wx:0,wy:0,wt:0,hold:0,no:0,seed:rand(0,9)};}
 function fsHome(p,b){ /* 공을 따라 줄 전체가 움직인다 */
  const q=FS_POS[p.i],H=fs,own=H.b.own,att=own?own.t===p.t:H.b.lt===p.t,by=clamp(b.y,FS_T,FS_B),d=p.t?-1:1,L=fsL(FS_MY)+60,R=fsR(FS_MY)-60,W=R-L,bx=clamp((b.x-L)/W,0,1),f=p.t?1-bx:bx;
  let a=clamp(q[0]+(f-.45)*.62+(att?.09:-.07),.05,.93),y=q[1]+((by-FS_T)/(FS_B-FS_T)-.5)*.34;
  return{x:p.t?R-a*W:L+a*W+0*d,y:FS_T+clamp(y,.08,.92)*(FS_B-FS_T)};}
 function fsKick(t){ /* 가운데에서 다시 시작 */
  const H=fs;H.all.forEach(p=>{const q=FS_POS[p.i],a=Math.min(q[0],.44),L=fsL(FS_MY)+60,W=fsR(FS_MY)-60-L;p.x=p.t?L+W-a*W:L+a*W;p.y=FS_T+q[1]*(FS_B-FS_T);p.vx=p.vy=0;p.stun=p.lun=p.dive=p.kick=0;p.sh=p.sl=p.tk=p.so=-1;p.shT=null;p.face=p.t?Math.PI:0;p.cd=rand(.4,1.1);});
- const s=H.all.find(p=>p.t===t&&p.i===4);if(!t)fsCtl(s);H.pk=H.dk=H.pow=-1;H.press=H.rush=0;s.x=FS_CX+(t?26:-26);s.y=670*FS_K;H.b={x:FS_CX,y:670*FS_K,z:0,vx:0,vy:0,vz:0,own:s,lt:t,no:null,nt:0,r:0};H.dead=1.1;H.set=null;}
-function fsLoad(){if(!fsIm){fsIm=new Image();fsIm.src="assets/prison-soccer-v1.webp";fsBl=new Image();fsBl.src="assets/futsal-ball-v1.webp";}
+ const s=H.all.find(p=>p.t===t&&p.i===4);if(!t)fsCtl(s);H.pk=H.dk=H.pow=-1;H.press=H.rush=0;s.x=FS_CX+(t?26:-26);s.y=FS_KY;H.b={x:FS_CX,y:FS_KY,z:0,vx:0,vy:0,vz:0,own:s,lt:t,no:null,nt:0,r:0};H.dead=1.1;H.set=null;}
+function fsLoad(){if(!fsIm){fsIm=new Image();fsIm.src="assets/prison-soccer-v2.webp";fsBl=new Image();fsBl.src="assets/futsal-ball-v1.webp";}
  [...FS_US,...FS_THEM].forEach(k=>{const F=FOLK8["n-"+k];if(!F.im)folkLoad(F,"n-"+k);});
  for(const m in FS_MO)for(const k in FS_MO[m]){const F=FS_MO[m][k];if(!F.im){F.im=new Image();F.im.src=F.src;}}} /* 못 받아도 시합은 된다 */
 function fsVeil(on,now){const v=$("fsV");if(!v)return;v.style.transition=now?"none":"opacity .3s";if(now)v.offsetWidth;v.style.opacity=on?1:0;v.style.pointerEvents=on?"auto":"none";}
 function fsStart(){
  const imp=()=>{fs={t:FS_TIME,s:[0,0],my:0,end:0,msg:"",mt:0,set:null,dead:0,call:0,pow:-1,pk:-1,dk:-1,press:0,swT:0,swH:[],all:[],hint:9,hard:Math.min(6,story.fsw|0)};
   fs.me=fsMan(0,4,null);fs.all=[...FS_US.map((k,i)=>fsMan(0,i,k)),fs.me,...FS_THEM.map((k,i)=>fsMan(1,i,k))];fs.all.forEach(p=>{if(p.t)p.sp*=.94+fs.hard*.012;});
-  fsKick(0);fs.dead=1.8;fsSay("시합 시작",1.6);fs.cx=FS_CX;fs.cy=670*FS_K;clickHeld=false;clickGo=null;cancelAim();joy.x=joy.y=0;$("toast").style.display="none";$("wrap").classList.add("futsal");resize();particles=[];floaters=[];shake=0;fsHud(1);fsWh(1);};
+  fsKick(0);fs.dead=1.8;fsSay("시합 시작",1.6);fs.cx=FS_CX;fs.cy=FS_KY;clickHeld=false;clickGo=null;cancelAim();joy.x=joy.y=0;$("toast").style.display="none";$("wrap").classList.add("futsal");resize();particles=[];floaters=[];shake=0;fsHud(1);fsWh(1);};
  if(fs||fsWait)return;fsWait=1;fsLoad();player.vx=player.vy=0;clickGo=null;$("fsV").firstChild.textContent="⚽ 풋살 경기장으로";fsVeil(1);beep(520,.08,"triangle",.04);
  const t0=performance.now(),chk=()=>{const ok=performance.now()-t0>420&&fsIm.complete&&fsIm.naturalWidth&&fsBl.complete&&fsBl.naturalWidth;if(ok&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();else toast("⚽ 지금은 경기를 시작할 수 없다",2200);setTimeout(()=>fsVeil(0),90);return;}
   if(performance.now()-t0>15000||fsIm.complete&&!fsIm.naturalWidth||fsBl.complete&&!fsBl.naturalWidth){fsWait=0;fsIm=null;fsVeil(0);toast("⚽ 경기장을 불러오지 못했다. 잠시 뒤 다시 해 보자",2600);return;}setTimeout(chk,80);};chk();}
@@ -32795,7 +32845,7 @@ function fsBall(dt){
  if(b.own){b.tt=0;const o=b.own,q=o.gk?14:o.so>.06&&o.so<.45&&o.sm==="roulette"?13:23,bx=o.x+Math.cos(o.face)*q,by=o.y+Math.sin(o.face)*q*.8+2;b.x+=(bx-b.x)*Math.min(1,dt*(o.so>=0?18:12));b.y+=(by-b.y)*Math.min(1,dt*(o.so>=0?18:12));b.z=o.gk?26:0;b.vx=o.vx;b.vy=o.vy;b.r+=Math.hypot(o.vx,o.vy)*dt*.09;
   if(!H.goal&&!H.end&&!o.gk){if(o.x<fsL(o.y)-2||o.x>fsR(o.y)+2||o.y<FS_T-6||o.y>FS_B+6)fsOut();}return;}
  const f=b.z>1?.25:.95,e=Math.exp(-f*dt);b.vx*=e;b.vy*=e;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vz-=520*dt;b.z+=b.vz*dt;if(b.z<=0){b.z=0;b.vz=b.vz<-70?-b.vz*.45:0;}b.r+=Math.hypot(b.vx,b.vy)*dt*.09;
- if(H.goal){const g=H.gt?fsL:fsR,s=H.gt?-1:1,lx=g(b.y);if((b.x-lx)*s>52){b.x=lx+s*52;b.vx*=-.12;}b.y=clamp(b.y,FS_G0+8,FS_G1-8);b.vx*=1-Math.min(1,dt*5);b.vy*=1-Math.min(1,dt*5);return;}
+ if(H.goal){const g=H.gt?fsL:fsR,s=H.gt?-1:1,lx=g(b.y);if((b.x-lx)*s>96){b.x=lx+s*96;b.vx*=-.12;}b.y=clamp(b.y,FS_G0+8,FS_G1-8);b.vx*=1-Math.min(1,dt*5);b.vy*=1-Math.min(1,dt*5);return;}
  if(H.end)return;
  const v=Math.hypot(b.vx,b.vy);
  for(const p of H.all){if(p===b.no&&b.nt>0||p.stun>0)continue;const dx=Math.abs(p.x-b.x),dy=Math.abs(p.y-b.y);
@@ -32833,7 +32883,7 @@ function fsDraw(p){const x=p.x,y=p.y,mv=p.mv&&p.stun<=0;ctx.save();
 function fsRender(){
  const H=fs;if(!H)return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle="#3c4a34";ctx.fillRect(0,0,VW,VH);const sh=shake?rand(-shake,shake):0;
  ctx.save();ctx.translate(VW/2+sh,VH/2+sh*.6);ctx.scale(ZOOM,ZOOM);cam.x=H.cx;cam.y=H.cy;ctx.translate(-Math.round(H.cx*ZOOM*DPR)/(ZOOM*DPR),-Math.round(H.cy*ZOOM*DPR)/(ZOOM*DPR));ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="medium";
- {const hw=VW/ZOOM/2+8,hh=VH/ZOOM/2+8,sx=Math.max(0,(H.cx-hw)/FS_K),sy=Math.max(0,(H.cy-hh)/FS_K),ex=Math.min(1792,(H.cx+hw)/FS_K),ey=Math.min(1344,(H.cy+hh)/FS_K);ctx.drawImage(fsIm,sx,sy,ex-sx,ey-sy,sx*FS_K,sy*FS_K,(ex-sx)*FS_K,(ey-sy)*FS_K);}
+ {const hw=VW/ZOOM/2+8,hh=VH/ZOOM/2+8,sx=Math.max(0,(H.cx-hw)/FS_K),sy=Math.max(0,(H.cy-hh)/FS_K),ex=Math.min(FS_IW,(H.cx+hw)/FS_K),ey=Math.min(FS_IH,(H.cy+hh)/FS_K);ctx.drawImage(fsIm,sx,sy,ex-sx,ey-sy,sx*FS_K,sy*FS_K,(ex-sx)*FS_K,(ey-sy)*FS_K);}
  const b=H.b,L=[...H.all].map(p=>({y:p.y,f:()=>fsDraw(p)}));L.push({y:b.y+(b.own&&b.y>b.own.y-3?6:0),f:()=>{
   ctx.fillStyle="rgba(16,24,12,.34)";ctx.beginPath();ctx.ellipse(b.x+2,b.y+1,8.5-Math.min(3,b.z*.03),4,0,0,7);ctx.fill();const y=b.y-6.5-b.z;ctx.save();ctx.translate(b.x,y);ctx.drawImage(fsBallPic(),-8.6,-8.6,17.2,17.2);ctx.restore();}});
  L.sort((a,c)=>a.y-c.y).forEach(d=>d.f());
@@ -32847,7 +32897,7 @@ function fsRender(){
  ctx.save();ctx.textAlign="center";if(H.mt>0){ctx.globalAlpha=Math.min(1,H.mt*3);ctx.font="bold "+(VH<520?22:30)+"px sans-serif";ctx.lineWidth=5;ctx.strokeStyle="rgba(10,14,8,.75)";ctx.strokeText(H.msg,VW/2,VH*.27);ctx.fillStyle="#fff";ctx.fillText(H.msg,VW/2,VH*.27);}
  else if(H.hint>0){ctx.globalAlpha=Math.min(1,H.hint);ctx.font="14px sans-serif";ctx.lineWidth=4;ctx.strokeStyle="rgba(10,14,8,.75)";const y0=isTouch()?VH*.2:VH-22,t=isTouch()?"슛·패스 길게: 세게 (빨간 칸은 위험) · 수비 때 교체 길게: 같이 압박, 태클 길게: 따라붙기":fs.b.own&&fs.b.own.t?"방향키 이동 · E 빠르게 · D 뺏기/태클 · S 선수 바꾸기 · Q 압박 · W 골키퍼 나오기":"방향키 이동 · E 빠르게 · D 슛 · S 패스 · W 스루패스 · A 크로스 · Shift+방향키 개인기";ctx.strokeText(t,VW/2,y0,VW-20);ctx.fillStyle="#fff";ctx.fillText(t,VW/2,y0,VW-20);}
  ctx.restore();}
-{const v=document.createElement("div");v.id="fsV";v.innerHTML="<b></b>";$("wrap").appendChild(v);const d=document.createElement("div");d.id="fsUI";d.innerHTML='<div id="fsBox"><i></i><b id="fsS">0 : 0</b><i class="r"></i><span id="fsT">2:00</span></div><button id="fsX" type="button" aria-label="시합 그만두기">✕</button><button id="fsA" class="fb" type="button">슛</button><button id="fsP" class="fb" type="button">패스</button><button id="fsQ" class="fb" type="button">스루</button><button id="fsC" class="fb" type="button">크로스</button><button id="fsK" class="fb" type="button">개인기</button><button id="fsR" class="fb" type="button">달리기</button>';$("wrap").appendChild(d);
+{const v=document.createElement("div");v.id="fsV";v.innerHTML="<b></b>";$("wrap").appendChild(v);const d=document.createElement("div");d.id="fsUI";d.innerHTML='<div id="fsBox"><i></i><b id="fsS">0 : 0</b><i class="r"></i><span id="fsT">3:00</span></div><button id="fsX" type="button" aria-label="시합 그만두기">✕</button><button id="fsA" class="fb" type="button">슛</button><button id="fsP" class="fb" type="button">패스</button><button id="fsQ" class="fb" type="button">스루</button><button id="fsC" class="fb" type="button">크로스</button><button id="fsK" class="fb" type="button">개인기</button><button id="fsR" class="fb" type="button">달리기</button>';$("wrap").appendChild(d);
  const hold=(id,dn,up)=>{const b=$(id);let pid=null;b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();pid=e.pointerId;try{b.setPointerCapture(pid);}catch(x){}b.classList.add("on");dn();});const u=e=>{if(e.pointerId!==pid)return;pid=null;b.classList.remove("on");up&&up();};b.addEventListener("pointerup",u);b.addEventListener("pointercancel",u);b.addEventListener("contextmenu",e=>e.preventDefault());};
  hold("fsA",()=>fsDown("s"),()=>fsUp("s"));hold("fsP",()=>fsDown("p"),()=>fsUp("p"));hold("fsQ",()=>fsDown("q"),()=>fsUp("q"));hold("fsC",()=>fsDown("c"));hold("fsK",()=>fsDown("t"));hold("fsR",()=>{if(fs)fs.dash=1;},()=>{if(fs)fs.dash=0;});
  let qt=0;$("fsX").addEventListener("click",e=>{e.stopPropagation();fsQuit();});window.fsQuit=()=>{if(!fs)return;if(performance.now()-qt<2500){qt=0;fsExit(false);}else{qt=performance.now();fsSay("한 번 더 누르면 그만둔다",2);}};
