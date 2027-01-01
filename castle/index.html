@@ -28423,12 +28423,13 @@ function tickLaw(dt){lawNewsT-=dt;if(inInterior||inStation||mode!=="play")return
 function drawCuff(e){if(e.out&&e._take&&!e._cuf){const f=Math.cos(e.face)<0?1:-1,x=snapB(e.x+f*15),y=snapB(e.y-30);px(ctx,x-9,y,19.25,17.5,"#4a3820");px(ctx,x-7.25,y+1.75,15.75,14,"#a8834a");px(ctx,x-3.75,y-3.5,8.75,3.5,"#4a3820");px(ctx,x-1.75,y+5.25,5.25,5.25,"#ffe08a");}if(!e._cuf)return;const x=snapB(e.x),y=snapB(e.y-31);px(ctx,x-7,y,5.25,5.25,"#e8edf4");px(ctx,x+3.5,y,5.25,5.25,"#e8edf4");px(ctx,x-1.75,y+1.75,5.25,1.75,"#9aa5b4");}
 /* 유치장: 최근에 잡힌 사람들이 안에 서 있다 */
 function jailShow(){return jailed.slice(-8).map((q,i)=>({sprite:q.sprite,fk:q.fk,_fs:q._fs,x:jx(JAIL_SPOTS[i][0]),y:jy(JAIL_SPOTS[i][1]),face:Math.PI/2,walk:0,vx:0,vy:0,why:q.why,name:q.name}));}
+function folkRun(e,x,y){const q=timeNow-(e._rt===undefined?-9:e._rt);if(q>0){const d=Math.hypot(x-e._rx,y-e._ry);if(q<.3&&d<60){e._rs=(e._rs===undefined?185:e._rs)+(d/q-(e._rs===undefined?185:e._rs))*Math.min(1,q*6);e._rp=((e._rp||0)+q*10*clamp(e._rs/185,.42,1.3))%6;}else e._rs=undefined;e._rt=timeNow;e._rx=x;e._ry=y;}return(e._rp||0)+(e.seed||0);}
 function drawFolk8(e,x,y,face,walk,moving,attackT,hurt){
  if(e.sprite==="m-jin"){drawJin(e,x,y,face,walk,moving,hurt);return;}
  const F=FOLK8[e.sprite];if(!F.im)folkLoad(F,e.sprite);if(!F.ok)return;
  const d=dirFromFace(face),r=F.one?0:F.tip&&e.shot>0?Math.cos(face)<0?8:9:F.rows?Math.max(0,F.rows.indexOf(d)):FOLK_ROW[d]||0,u=((walk/(Math.PI*2)%1)+1)%1;let f=0,b=0;
- if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.run){f=1+Math.floor(timeNow*10+(e.seed||0))%6;b=0;}else if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
- let row=r,fl=0;
+ if(e.shot>0)f=e.shot>.55?3:e.shot>.38?4:5;else if(e.wind>0)f=3;else if(attackT>0)f=4;else if(moving){const k=Math.floor(u*4);f=[1,0,2,0][k];b=k%2?1:0;if(F.run){f=1+Math.floor(fsNow()?timeNow*10+(e.seed||0):folkRun(e,x,y))%6;b=0;}else if(F.still)f=0;else if(F.one&&!f)f=2;}if(f>=F.n)f=0;
+ let row=r,fl=0;if(F.run&&r===7&&f>0&&e.sprite==="n-f4408"){row=1;fl=1;}
  if(F.hit){if(attackT>(e._aL8||0)+.02)e._aS8=timeNow;e._aL8=attackT;const q=timeNow-(e._aS8===undefined?-9:e._aS8);if(q>=0&&q<.42){f=q<.1?3:q<.28?4:5;row=0;fl=Math.cos(face)<0?1:0;b=0;}} /* 공격 세 장 */
  if(F.ax){const z=axeAt(e,F,attackT);if(z>0){f=z;b=0;const m=(z===3?F.ax===2?3:2.4:z===4?-1.4:.8)*BLOCK;x+=Math.cos(face)*m;y+=Math.sin(face)*m*.6;}else if(f>2)f=0;}
  if(F.a8){if(!e.gun){if(attackT>(e._aL8||0)+.02)e._aS8=timeNow;e._aL8=attackT;}const q=timeNow-((e.gun?e._shotT:e._aS8)===undefined?-9:e.gun?e._shotT:e._aS8);if(q>=0&&q<(e.gun?.24:.34)){f=3;b=q<.08?1:0;
@@ -32753,7 +32754,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p340";
+const BUILD="20261231-p341";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
@@ -32810,7 +32811,7 @@ let raceMap=0,RACE_W,RACE_H,RACE_LAPS,TRK; /* 지금 고른 맵 */
 /* ===== 교도소 풋살 5대5 =====
    그림(prison-soccer) 좌표에 FS_K를 곱해 쓴다. 우리 편은 왼쪽에서 오른쪽으로 공격한다.
    경주처럼 시합 동안에는 바깥 세상이 멈추고 형량만 흐른다. t: 0 우리 편, 1 상대 편 */
-const FS_K=1.3,FS_IW=3072,FS_IH=2048,FS_W=FS_IW*FS_K,FS_H=FS_IH*FS_K,FS_T=439*FS_K,FS_B=1717*FS_K,FS_G0=910*FS_K,FS_G1=1154*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=300,FS_CX=1544*FS_K,FS_KY=1047*FS_K;
+const FS_K=1.14,FS_IW=3072,FS_IH=2048,FS_W=FS_IW*FS_K,FS_H=FS_IH*FS_K,FS_T=439*FS_K,FS_B=1717*FS_K,FS_G0=910*FS_K,FS_G1=1154*FS_K,FS_MY=(FS_G0+FS_G1)/2,FS_TIME=300,FS_CX=1544*FS_K,FS_KY=1047*FS_K;
 /* 골문 앞은 선보다 조금 안쪽: 그림 속 골대 기둥 사이를 지나면 골이다 */
 const fsIn2=y=>clamp(1-Math.max(FS_G0-y,y-FS_G1,0)/40,0,1),fsL=y=>(464-(y/FS_K-450)*.2935+44*fsIn2(y))*FS_K,fsR=y=>(2618+(y/FS_K-444)*.2912-38*fsIn2(y))*FS_K,fsSd=t=>fs&&fs.half===2?1-t:+t,fsGoal=t=>({x:fsSd(t)?fsR(FS_MY):fsL(FS_MY),y:FS_MY}); /* t팀 골대. 전반에는 우리가 왼쪽, 후반에는 바꾼다 */
 /* 자리: 자기 골대에서 앞으로 간 정도, 위아래 */
@@ -32844,7 +32845,7 @@ function fsLoad(){if(!fsIm){fsIm=new Image();fsIm.src="assets/prison-soccer-v2.w
 function fsVeil(on,now){const v=$("fsV");if(!v)return;v.style.transition=now?"none":"opacity .3s";if(now)v.offsetWidth;v.style.opacity=on?1:0;v.style.pointerEvents=on?"auto":"none";}
 function fsStart(){
  const imp=()=>{fs={t:FS_TIME,half:1,s:[0,0],my:0,end:0,msg:"",mt:0,set:null,dead:0,call:0,pow:-1,pk:-1,dk:-1,press:0,swT:0,swH:[],all:[],hint:9,hard:0};
-  fs.me=fsMan(0,4,null);fs.all=[...FS_US.map((k,i)=>fsMan(0,i,k)),fs.me,...FS_THEM.map((k,i)=>fsMan(1,i,k))];fs.all.forEach(p=>{if(p.t)p.sp*=.94+fs.hard*.012;});
+  fs.me=fsMan(0,4,null);fs.all=[...FS_US.map((k,i)=>fsMan(0,i,k)),fs.me,...FS_THEM.map((k,i)=>fsMan(1,i,k))];fs.all.forEach(p=>{p.sp=190;});
   fsKick(0);fs.dead=1.8;fsSay("전반 시작",1.6);fs.cx=FS_CX;fs.cy=FS_KY;clickHeld=false;clickGo=null;cancelAim();joy.x=joy.y=0;$("toast").style.display="none";$("wrap").classList.add("futsal");resize();particles=[];floaters=[];shake=0;fsHud(1);fsWh(1);};
  if(fs||fsWait)return;fsWait=1;fsLoad();player.vx=player.vy=0;clickGo=null;$("fsV").firstChild.textContent="⚽ 풋살 경기장으로";fsVeil(1);beep(520,.08,"triangle",.04);
  const t0=performance.now(),chk=()=>{const ok=performance.now()-t0>420&&fsIm.complete&&fsIm.naturalWidth&&fsBl.complete&&fsBl.naturalWidth;if(ok&&(!fsGi||fsGi.complete||performance.now()-t0>7000)&&([...FS_US,...FS_THEM].every(k=>FOLK8["n-"+k].ok)||performance.now()-t0>7000)){fsWait=0;if(player.prison&&player.jailed&&!player.dead&&mode==="play"&&!(prisonAlarm>0)&&!PW&&!race)imp();else toast("⚽ 지금은 경기를 시작할 수 없다",2200);setTimeout(()=>fsVeil(0),90);return;}
@@ -32865,12 +32866,12 @@ function fsHalf(){ /* 골대를 바꿔 후반을 시작한다. 전반은 우리,
 function fsSay(t,s){fs.msg=t;fs.mt=s;}
 function fsWh(n){beep(2300,.13,"square",.025);if(n>1)setTimeout(()=>beep(2300,.3,"square",.025),190);}
 const fsD=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function fsShot(p,tx,ty,v,vz){const b=fs.b,a=Math.atan2(ty-p.y,tx-p.x);p.face=a;p.kick=.24;const kp=b.own===p&&!p.gk&&Math.hypot(b.x-p.x,b.y-p.y)<62;b.own=null;b.lt=p.t;b.lp=p;b.no=p;b.nt=.38;if(!kp){b.x=p.x+Math.cos(a)*24;b.y=p.y+Math.sin(a)*24;}const A=Math.atan2(ty-b.y,tx-b.x),a2=Math.cos(A-a)>.8?A:a;b.z=3;b.vx=Math.cos(a2)*v;b.vy=Math.sin(a2)*v;b.vz=vz||0;b.sv=0;b.ov=b.od=b.fp=0;b.my=p.me;beep(150,.06,"square",.045);beep(90,.09,"triangle",.05);}
+function fsShot(p,tx,ty,v,vz){const b=fs.b,a=Math.atan2(ty-p.y,tx-p.x);p.face=a;p.kick=.24;const kp=b.own===p&&!p.gk&&Math.hypot(b.x-p.x,b.y-p.y)<62;b.own=null;b.lt=p.t;b.lp=p;b.no=p;b.nt=.38;if(!kp){b.x=p.x+Math.cos(a)*24;b.y=p.y+Math.sin(a)*24;}const A=Math.atan2(ty-b.y,tx-b.x),a2=Math.cos(A-a)>.8?A:a;b.z=3;b.vx=Math.cos(a2)*v;b.vy=Math.sin(a2)*v;b.vz=vz||0;b.sv=0;b.ag=0;b.gd=null;b.ov=b.od=b.fp=0;b.my=p.me;beep(150,.06,"square",.045);beep(90,.09,"triangle",.05);}
 function fsGoalShot(p,pw,ay,go){ /* pw 0~1 힘, ay -1~1 위아래. 슛 그림이 있으면 다리를 뒤로 뺐다가 찬다 */
- const g=fsGoal(1-p.t),mo=pw<FS_SOFT&&fsMo(p,'soft')?'soft':'shoot';if(!go){if(p.sh<0||p.mo!==mo||p.sh>=FS_HIT[mo]){p.sh=0;p.mo=mo;p.shT=[pw,ay];p.face=Math.atan2(g.y-p.y,g.x-p.x);}return;}
- const g_=g,d=fsD(p,g),e=(.085-(p.t?fs.hard*.004:0))*(.45+d/620)*(pw<FS_SOFT?.5:1);let ty=g.y+ay*(FS_G1-FS_G0)*.4;const a=Math.atan2(ty-p.y,g.x-p.x)+rand(-e,e),L=Math.hypot(g.x-p.x,ty-p.y);
+ const g=fsGoal(1-p.t),mo=pw<FS_SOFT&&fsMo(p,'soft')?'soft':'shoot';if(!go){if(p.sh<0||p.mo!==mo||p.sh>=FS_HIT[mo]){p.sh=0;p.mo=mo;p.shT=[pw,ay];const a=Math.atan2(g.y-p.y,g.x-p.x),w=Math.atan2(Math.sin(p.face-a),Math.cos(p.face-a));let n=1e9,s=0;fs.all.forEach(q=>{if(q.t!==p.t&&!q.gk){const d=fsD(p,q);if(d<n){n=d;s=Math.sin(Math.atan2(q.y-p.y,q.x-p.x)-a);}}});p.se=fs.pen?0:clamp(Math.abs(w)*.55+Math.hypot(p.vx,p.vy)/252*.25+clamp(1-n/80,0,1)*.5,0,1)*(Math.abs(w)>.3?Math.sign(w):s>0?-1:1);p.face=a;}return;}
+ const g_=g,d=fsD(p,g),e=(.085-(p.t?fs.hard*.004:0))*(.45+d/620)*(pw<FS_SOFT?.5:1);let ty=g.y+ay*(FS_G1-FS_G0)*.4;const a=Math.atan2(ty-p.y,g.x-p.x)+e*(p.se||0),L=Math.hypot(g.x-p.x,ty-p.y);
  const v=500+pw*380;let vz=pw<FS_SOFT?30+pw*120:60+Math.min(pw,FS_RED)*220,ov=0;
- if(pw>FS_RED&&Math.random()<(.15+.7*(pw-FS_RED)/(1-FS_RED))*.4){const T=-Math.log(Math.max(.2,1-.25*L/v))/.25;ov=1;vz=(rand(128,190)-3+260*T*T)/T;} /* 너무 세면 골대 위로 뜬다 */
+ if(pw>FS_OVER){const T=-Math.log(Math.max(.2,1-.25*L/v))/.25;ov=1;vz=(128+62*(pw-FS_OVER)/(1-FS_OVER)-3+260*T*T)/T;} /* 너무 세면 골대 위로 뜬다 */
  fsShot(p,p.x+Math.cos(a)*L,p.y+Math.sin(a)*L,v,vz);fs.b.ov=ov;if(pw>.7)shake=2;}
 function fsOpen(p,q){ /* 패스 길이 트였는가: 상대가 길에서 떨어진 거리 */
  let m=260;const dx=q.x-p.x,dy=q.y-p.y,l2=dx*dx+dy*dy||1;fs.all.forEach(o=>{if(o.t===p.t)return;const u=clamp(((o.x-p.x)*dx+(o.y-p.y)*dy)/l2,.08,1);m=Math.min(m,Math.hypot(p.x+dx*u-o.x,p.y+dy*u-o.y));});return m;}
@@ -32929,6 +32930,7 @@ function fsIn(){ /* 내 조작 */
  for(const k in keys)if(keys[k]&&keyReleased[k]&&performance.now()>=(keyHold[k]||0))keys[k]=false;
  let x=0,y=0;if(keys.arrowleft)x--;if(keys.arrowright)x++;if(keys.arrowup)y--;if(keys.arrowdown)y++;
  if(joy.active){const m=Math.hypot(joy.x,joy.y);if(m>.1){const k=Math.min(1,(m-.1)/.8)/m;x=joy.x*k;y=joy.y*k;}else x=y=0;}const m=Math.hypot(x,y);return m>1?[x/m,y/m]:[x,y];}
+const FS_OVER=.84,FS_RT=.2; /* 골대 위로 뜨는 힘, 골키퍼가 반응하는 시간 */
 const FS_PK=.2,FS_PP=.6,fsPw=t=>clamp((t-FS_PK)/FS_PP,0,1); /* 패스 단추: 톡 누르면 패스, 꾹 누르면 게이지만큼 빠른패스. 크로스 단추: 머리 위로 띄운다. 세모 단추: 스루패스, 수비 때는 골키퍼 나오기 */
 function fsKickTo(me,kind){const H=fs;if(H.so||H.dead>0||me.sh>=0||me.tk>=0)return;const[ix,iy]=fsIn(),q=fsBest(me,Math.hypot(ix,iy)>.2?Math.atan2(iy,ix):me.face);if(q){me.pk=kind;fsPassTo(me,q.q);}}
 function fsCross(me){ /* 상대 골대 옆에서는 골대 앞 동료에게, 아니면 누른 쪽으로 */
@@ -32947,12 +32949,12 @@ function fsSkill(p,dx,dy){ /* 한쪽으로 속이고 반대쪽으로 빠진다 *
  if(sd)s=df>0?1:-1;else if(o)s=Math.sin(Math.atan2(o.y-p.y,o.x-p.x)-a)>0?-1:1;else s=p.y<FS_MY===Math.cos(a)>0?1:-1; /* 수비수 반대쪽, 없으면 안쪽 */
  const Y=p.y+Math.sin(a+s*.75)*130;if(Y<FS_T+15||Y>FS_B-15)s=-s;p.face=a;p.so=0;p.sd=s;p.sa=a;p.sw=0;p.sq=timeNow+(p.sm==="roulette"?1.05:.95);p.safe=Math.max(p.safe||0,.18);p.sn=timeNow-(p.sz||-9)<5?(p.sn||0)+1:0;p.sz=timeNow;H.pow=H.pk=-1;beep(430,.05,"triangle",.03);}
 function fsSkillTick(p,dt){const H=fs,t=p.so+=dt,T=p.sm==="roulette",out=t>(T?.45:.33),a=p.sa+(out?p.sd*(T?.5:.75):T?p.sd*.95*Math.min(1,t/.12):0),v=out?300:T?185:120,k=Math.min(1,dt*(out?16:10));p.vx+=(Math.cos(a)*v-p.vx)*k;p.vy+=(Math.sin(a)*v-p.vy)*k;if(out&&!T)p.face=angLerp(p.face,a,Math.min(1,dt*16));
- if(t>.14&&!p.sw){p.sw=1;p.safe=Math.max(p.safe||0,T?.5:.34);H.all.forEach(q=>{if(q.t===p.t||q.gk||q.stun>0)return;const d=fsD(p,q);if(d<(T?88:125)&&Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-p.sa)>-.35&&Math.random()<Math.max(.25,.86-p.sn*.22-(q.t?H.hard*.02:0))){ /* 자꾸 쓰면 덜 속는다 */
-   const f=p.sa-p.sd*1.5;q.lun=0;q.tk=-1;q.sl=-1;q.stun=.6;q.cd=Math.max(q.cd,.9);q.vx=Math.cos(f)*210;q.vy=Math.sin(f)*210;p.safe=.7;}});}
+ if(t>.14&&!p.sw){p.sw=1;p.safe=Math.max(p.safe||0,T?.5:.34);H.all.forEach(q=>{if(q.t===p.t||q.gk||q.stun>0)return;const d=fsD(p,q);if(d<(T?88:125)&&Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-p.sa)>-.35&&p.sn<2){ /* 자꾸 쓰면 덜 속는다 */
+   const f=p.sa-p.sd*1.5;q.lun=q.wu=0;q.tk=-1;q.sl=-1;q.stun=.6;q.cd=Math.max(q.cd,.9);q.vx=Math.cos(f)*210;q.vy=Math.sin(f)*210;p.safe=.7;}});}
  if(t>=(T?.6:.54)){p.so=-1;p.face=a;p.vx=Math.cos(a)*260;p.vy=Math.sin(a)*260;}}
 function fsTackle(){const H=fs,me=H.me,b=H.b;if(b.own===me||me.stun>0||me.lun>0||me.tk>=0||me.cd>0||H.set||H.pen||H.so||H.dead>0)return;const[ix,iy]=fsIn(),o=b.own&&b.own.t?b.own:b,d=fsD(me,o);let a=Math.hypot(ix,iy)>.2?Math.atan2(iy,ix):me.face;
  if(!fsNear(me)&&fsMo(me,'tackle')){if(d<230){const t=d/430,w=Math.atan2(o.y+(o.vy||0)*t-me.y,o.x+(o.vx||0)*t-me.x);if(Math.cos(w-a)>.3)a=w;}fsSlide(me,a);me.cd=1.2;return;} /* 떨어져 있으면 미끄러지는 태클 */
- if(d<130)a=Math.atan2(o.y-me.y,o.x-me.x);me.face=a;me.lun=.3;me.sl=0;me.cd=.85;beep(260,.05,"triangle",.03);}
+ if(d<130)a=b.own?fsAim(me,o,d/500):Math.atan2(o.y-me.y,o.x-me.x);me.face=a;me.lun=.3;me.sl=0;me.cd=.85;beep(260,.05,"triangle",.03);}
 function fsUp(k){const H=fs;if(!H)return;if(k==="q"){H.rush=0;return;}
  if(k==="p"){const t=H.pk,me=H.me;H.pk=-1;H.press=0;if(t<0||H.end)return;if(H.b.own===me){me.pp=fsPw(t);fsKickTo(me,t<FS_PK?0:3);}
   else if(t<.26&&!(H.b.to===me&&!H.b.own)&&!H.set)fsSwap();return;}
@@ -32960,10 +32962,13 @@ function fsUp(k){const H=fs;if(!H)return;if(k==="q"){H.rush=0;return;}
  if(H.pow<0)return;const pw=clamp(H.pow/FS_PT,.1,1),me=H.me;H.pow=-1;if(H.b.own!==me||H.dead>0&&!H.end)return;
  const[ix,iy]=fsIn(),g=fsGoal(1),a=Math.hypot(ix,iy)>.2?Math.atan2(iy,ix):me.face;if(Math.cos(a-Math.atan2(g.y-me.y,g.x-me.x))<-.1){fsShot(me,me.x+Math.cos(a)*200,me.y+Math.sin(a)*200,480+pw*260,80);return;}
  fsGoalShot(me,pw,Math.abs(iy)>.25?clamp(iy*1.2,-1,1):fs.all.find(p=>p.t&&p.gk).y>FS_MY?-.8:.8);}
+const fsHid=(p,o)=>{const b=fs.b;return Math.hypot(p.x-b.x,p.y-b.y)>fsD(p,o)+10;}; /* 공 가진 사람의 몸이 사이에 있으면 못 뺏는다 */
+function fsAim(p,o,t){const b=fs.b;return Math.atan2(b.y+o.vy*t-p.y,b.x+o.vx*t-p.x);}
+function fsPoke(p){p.lun=.26;p.sl=0;p.face=p.wa;p.wu=0;}
 function fsSlide(p,a){p.face=a;p.tk=0;p.tv=300+Math.min(260,Math.hypot(p.vx,p.vy))*.5;p.tw=0;p.sl=-1;p.cd=rand(2.6,4.2);beep(190,.16,"triangle",.03);}
 function fsSlideTick(p,dt){const H=fs,b=H.b,t=p.tk+=dt,v=p.tv*(t<.17?1:Math.max(0,1-(t-.17)/.5)),c=Math.cos(p.face),s=Math.sin(p.face);p.vx=c*v;p.vy=s*v;
  if(t>.1&&t<.56&&!p.tw&&!H.goal&&!H.end){const f={x:p.x+c*24,y:p.y+s*24},o=b.own; /* 뻗은 발이 공에 닿으면 */
-  if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&Math.min(fsD(f,o),fsD(p,o))<36){p.tw=1;const bk=fsBack(p,o);if(bk&&Math.random()<.5)fsFoul(p,o);else if(Math.random()<.58){fsLose(o,p);p.th=.9;}else if(Math.random()<.25)fsFoul(p,o);else o.safe=.6;}
+  if(o&&o.t!==p.t&&!o.gk){if(!(o.safe>0)&&!fsHid(p,o)&&fsD(f,b)<27){p.tw=1;fsLose(o,p);p.th=.9;}else if(Math.min(fsD(f,o)+12,fsD(p,o))<32){p.tw=1;if(o.safe>0||v<150)o.safe=.5;else fsFoul(p,o);}}
   else if(!o&&b.z<26&&Math.min(fsD(f,b),fsD(p,b))<32){p.tw=1;fsTake(p);p.th=.9;}}
  if(t>=FS_TK){p.tk=-1;if(b.own!==p)p.stun=.18;}}
 function fsGo(p,x,y,sp,dt,near){const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),v=d<(near||10)?0:Math.min(sp,d*5);const tx=d>.1?dx/d*v:0,ty=d>.1?dy/d*v:0,k=Math.min(1,dt*9);p.vx+=(tx-p.vx)*k;p.vy+=(ty-p.vy)*k;}
@@ -32975,24 +32980,24 @@ function fsAi(p,dt){
   if(p.gk){p.vx*=.8;p.vy*=.8;if((p.hold-=dt)<0){const q=fsKeep(p,p.hold<-1.6);if(q)fsPassTo(p,q);else if(p.hold<-1.6)fsPassTo(p,H.all.find(z=>z.t===p.t&&z.i===1));}return;}
   const d=fsD(p,g),me=H.me;if((p.th-=dt)<0&&H.dead<=0){p.th=rand(.16,.3);if(no&&nd<92&&(no.x-p.x)*dir>0&&d>240&&Math.random()<.02){fsSkill(p);if(p.so>=0)return;}
    if(!p.t&&H.call>0&&fsOpen(p,me)>26&&fsD(p,me)>60){H.call=0;fsPassTo(p,me);return;}
-   const ang=Math.abs(p.y-FS_MY)/Math.max(60,Math.abs(g.x-p.x));if(d<560&&ang<1.5&&(Math.random()<(d<330?.85:.36)+(p.t?H.hard*.015:0))&&fsOpen(p,{x:g.x-dir*70,y:g.y})>14){fsGoalShot(p,clamp(d/520,.3,.95),pick([-.85,-.6,.6,.85]));return;}
+   const ang=Math.abs(p.y-FS_MY)/Math.max(60,Math.abs(g.x-p.x));if(d<560&&ang<1.5&&(Math.random()<(d<330?.85:.36)+(p.t?H.hard*.015:0))&&fsOpen(p,{x:g.x-dir*70,y:g.y})>14){fsGoalShot(p,clamp(d/520,.3,.82),pick([-.85,-.6,.6,.85]));return;}
    const q=fsBest(p);if(q&&(nd<78&&Math.random()<.62||Math.random()<.14)&&fsOpen(p,q.q)>30){fsPassTo(p,q.q);return;}}
   let ax=g.x-p.x,ay=(g.y-p.y)*(d<520?1:.35)+(p.wy||0);const l=Math.hypot(ax,ay)||1;ax/=l;ay/=l;if(no&&nd<120&&(no.x-p.x)*dir>-20){const s=(no.y-p.y)*1>0?-1:1,w=(1-nd/120)*1.25;ay+=s*w;ax*=1-w*.3;}
   if(p.y<FS_T+60&&ay<0||p.y>FS_B-60&&ay>0)ay*=-.4;fsGo(p,p.x+ax*200,p.y+ay*200,p.sp*.93,dt);return;}
  if(p.gk){ /* 골키퍼: 공과 골대 사이 */
   const m=fsGoal(p.t),ln=fsSd(p.t)?fsR:fsL,sh=!o&&b.vx*dir<-220&&Math.abs(b.x-m.x)<620;let y,x;
-  if(sh){const t=clamp((b.x-m.x)/-b.vx,0,2);y=clamp(b.y+b.vy*t*.97,FS_G0-6,FS_G1+6);x=ln(y)+dir*20;if(p.dive<=0&&t<.36&&Math.abs(y-p.y)>26&&!b.sv){p.dive=.62;p.dy=Math.sign(y-p.y);p.dv=clamp(Math.abs(y-p.y)/.3,120,270);}}
+  if(sh){const t=clamp((b.x-m.x)/-b.vx,0,2);y=clamp(b.y+b.vy*t*.97,FS_G0-6,FS_G1+6);x=ln(y)+dir*20;if(H.pkT>timeNow){if(b.gd==null){b.gd=pick([-1,-1,0,1,1]);if(b.gd&&!b.sv){p.dive=.62;p.dy=b.gd;p.dv=220;}}y=p.y;x=p.x;}else if(b.ag<FS_RT){x=p.x;y=p.y;}else if(p.dive<=0&&t<.42&&Math.abs(y-p.y)>22&&!b.sv){p.dive=.62;p.dy=Math.sign(y-p.y);p.dv=clamp(Math.abs(y-p.y)/Math.max(t,.1),120,240);}}
   else if(!p.t&&H.rush&&!(o&&!o.t)&&Math.abs(b.x-m.x)<760&&H.dead<=0){const t=o?fsD(p,o)/420:clamp(fsD(p,b)/(215+Math.hypot(b.vx,b.vy)*.4),0,.7);fsGo(p,b.x+b.vx*t*.7,b.y+b.vy*t*.7,222,dt,2);
-   if(o&&!(o.safe>0)&&fsD(p,o)<32){if(Math.random()<.62)fsLose(o,p);else{p.stun=.5;o.safe=.7;}}return;}
+   if(o&&!(o.safe>0)){if(!fsHid(p,o)&&fsD(p,b)<28)fsLose(o,p);else if(fsD(p,o)<32){p.stun=.5;o.safe=.5;}}return;}
   else{const f=clamp((Math.abs(b.x-m.x))/900,.1,1);y=clamp(FS_MY+(b.y-FS_MY)*.42*(1.15-f*.6),FS_G0+22,FS_G1-22);x=ln(y)+dir*(24+f*46);if(!o&&fsD(b,m)<230&&Math.hypot(b.vx,b.vy)<230&&b.z<30){x=b.x;y=b.y;}}
   if(p.dive>.2){p.vx=0;p.vy=p.dy*p.dv;}else fsGo(p,x,y,sh?150:172,dt,3);return;}
  const def=!o||o.t!==p.t,bot=H.idle>2.5,free=H.all.filter(q=>q.t===p.t&&!q.gk&&(!q.me||bot)).sort((a,c)=>fsD(a,b)-fsD(c,b));
  if(!o&&(free[0]===p||b.to===p)){const s=Math.hypot(b.vx,b.vy),t=clamp(fsD(p,b)/(p.sp+s*.4),0,.7);if(!(b.to&&b.to!==p&&b.to.t===p.t&&s>200)){fsGo(p,b.x+b.vx*t,b.y+b.vy*t,p.sp*1.13,dt,2);return;}}
  if(o&&o.t!==p.t&&!o.gk&&(p.t?free[0]===p:H.press?free[0]===p||free[1]===p:free[0]===p&&(bot||fsD(H.me,o)>120))){ /* 붙어서 뺏는다 */
   const og=fsGoal(p.t),a=Math.atan2(og.y-o.y,og.x-o.x),d=fsD(p,o);fsGo(p,o.x+Math.cos(a)*(d>90?34:12),o.y+Math.sin(a)*(d>90?34:12),p.sp*(!p.t&&H.press?1.2:1.05),dt,3);
-  if(d>74&&d<165&&p.cd<=0&&!(o.safe>0)&&H.dead<=0&&!H.set&&Math.hypot(p.vx,p.vy)>110&&fsMo(p,'tackle')){const t=d/420,x=o.x+o.vx*t,y=o.y+o.vy*t;
+  if(d>74&&d<165&&p.cd<=0&&!(o.safe>0)&&H.dead<=0&&!H.set&&Math.hypot(p.vx,p.vy)>110&&!fsHid(p,o)&&fsMo(p,'tackle')){const t=d/420,x=b.x+o.vx*t,y=b.y+o.vy*t;
    if(Math.cos(Math.atan2(y-p.y,x-p.x)-Math.atan2(p.vy,p.vx))>.35&&Math.random()<dt*.6&&!(Math.hypot(o.vx,o.vy)>60&&Math.cos(Math.atan2(y-p.y,x-p.x)-Math.atan2(o.vy,o.vx))>.4)){fsSlide(p,Math.atan2(y-p.y,x-p.x));return;}}
-  if(d<58&&p.cd<=0&&!(o.safe>0)&&H.dead<=0){p.cd=rand(1.1,1.9)-(p.t?H.hard*.04:0);p.lun=.26;p.sl=0;p.face=Math.atan2(o.y-p.y,o.x-p.x);}return;}
+  if(d<62&&p.cd<=0&&!(o.safe>0)&&H.dead<=0&&!fsHid(p,o)){p.wu=.2;p.wa=fsAim(p,o,.2+d/500);}return;}
  const h=fsHome(p,b);if((p.wt-=dt)<0){p.wt=rand(.8,2);p.wx=rand(-70,70);p.wy=rand(-60,60);}
  let x=h.x+p.wx,y=h.y+p.wy;if(def&&o){let q=null,qd=230;H.all.forEach(z=>{if(z.t!==p.t&&!z.gk&&z!==o){const d=Math.hypot(z.x-h.x,z.y-h.y);if(d<qd){qd=d;q=z;}}});if(q){const og=fsGoal(p.t),a=Math.atan2(og.y-q.y,og.x-q.x);const k=o.gk?165:52;x=q.x+Math.cos(a)*k;y=q.y+Math.sin(a)*k;}}
  else if(!def)H.all.forEach(z=>{if(z.t!==p.t&&!z.gk){const d=fsD(z,p),k=o&&o.gk?190:95;if(d<k){const s=k>95?130:70;x+=(p.x-z.x)/(d||1)*s;y+=(p.y-z.y)/(d||1)*s;}}});
@@ -33009,7 +33014,7 @@ function fsUpdate(dt){
  if(H.dk>=0)H.dk=b.own===me?-1:H.dk+dt;fsAutoSwap(dt);me=H.me;{const[x,y]=fsIn();H.idle=x||y||H.pow>=0||H.pk>=0||H.dk>=0||H.dash||H.rush||H.qk?0:(H.idle||0)+dt;}
  const still=H.dead>0&&!H.goal;
  H.all.forEach(p=>{
-  p.cd-=dt;p.stun-=dt;p.kick-=dt;p.dive-=dt;p.safe=(p.safe||0)-dt;const was=p.lun;p.lun-=dt;
+  p.cd-=dt;p.stun-=dt;if(p.stun>0||H.goal||H.set)p.wu=0;p.kick-=dt;p.dive-=dt;p.safe=(p.safe||0)-dt;const was=p.lun;p.lun-=dt;
   if(p.sl>=0){p.sl+=dt;if(b.own===p&&p.sl<.27)p.sl=.27;if(p.sl>=.42)p.sl=-1;} /* 공 뺏기 그림: 뺏으면 바로 끌어오는 장면으로 */
   if(p.sh>=0){p.sh+=dt;if(p.shT&&p.sh>=FS_HIT[p.mo]){const q=p.shT;p.shT=null;if(b.own===p&&!H.goal&&!H.end)!Array.isArray(q)?fsPassTo(p,q,1):fsGoalShot(p,q[0],q[1],1);else p.sh=-1;}if(p.sh>=FS_ST[p.mo||'shoot'].at(-1)||p.stun>0){p.sh=-1;p.shT=null;}}
   if(p.tk>=0&&(still||p.stun>0))p.tk=-1;if(p.so>=0&&(still||p.stun>0||p.sh>=0||b.own!==p||H.goal||H.end))p.so=-1;
@@ -33022,9 +33027,10 @@ function fsUpdate(dt){
   else if(H.goal){if(p.t===H.gt&&!p.gk){fsGo(p,b.lp&&b.lp.t===p.t?b.lp.x+Math.cos(p.seed*7)*56:p.x,b.lp&&b.lp.t===p.t?b.lp.y+Math.sin(p.seed*7)*44:p.y,150,dt,16);}else{p.vx*=.9;p.vy*=.9;}}
   else if(p.stun>0){p.vx*=.86;p.vy*=.86;}
   else if(p.lun>0){p.vx=Math.cos(p.face)*340;p.vy=Math.sin(p.face)*340;
-   const o=b.own;if(o&&o.t!==p.t&&!o.gk&&!(o.safe>0)&&fsD(p,o)<37){p.lun=0;if(Math.random()<.5)fsLose(o,p);else{p.stun=.45;o.safe=.5;if(Math.random()<(fsBack(p,o)?.25:.05))fsFoul(p,o);}}
+   const o=b.own;if(o&&o.t!==p.t&&!o.gk){const c=Math.cos(p.face),s=Math.sin(p.face);if(!(o.safe>0)&&!fsHid(p,o)&&Math.hypot(p.x+c*18-b.x,p.y+s*18-b.y)<25){p.lun=0;fsLose(o,p);}else if(fsD(p,o)<32){p.lun=0;p.stun=.55;o.safe=Math.max(o.safe||0,.4);if(fsBack(p,o))fsFoul(p,o);}}
    else if(!o&&fsD(p,b)<36&&b.z<30)fsTake(p);}
-  else if(was>0&&p.lun<=0&&b.own!==p)p.stun=.3;
+  else if(was>0&&p.lun<=0&&b.own!==p)p.stun=.45; /* 헛발이면 잠깐 멈춘다 */
+  else if(p.wu>0){const k=Math.exp(-2.5*dt);p.vx*=k;p.vy*=k;if((p.wu-=dt)<=0){if(b.own&&b.own.t!==p.t&&!b.own.gk&&!fsHid(p,b.own))fsPoke(p);p.cd=rand(1.1,1.9);}}
   else if(p.me&&H.idle>2.5&&H.dead<=0&&!(H.set&&H.set.p===p))fsAi(p,dt);
   else if(p.me){
    if(H.set&&H.set.p===p)fsGo(p,H.set.x-(fsSd(0)?-6:6),H.set.y,235,dt,4);
@@ -33065,7 +33071,7 @@ function fsBallPic(){const n=clamp(Math.ceil(17.2*ZOOM*DPR),16,64);if(!fsTx){con
  if(fsBc.M===fsM)return fsBc;fsBc.M=fsM;const M=fsM,D=fsBc.d.data;for(let j=0,k=0;j<n;j++)for(let i=0;i<n;i++,k+=4){const x=(i+.5)/n*2-1,y=(j+.5)/n*2-1,r=x*x+y*y;if(r>1){D[k+3]=0;continue;}const z=Math.sqrt(1-r),u=M[0]*x+M[3]*y+M[6]*z,v=M[1]*x+M[4]*y+M[7]*z,p=((47.5+v*43|0)*96+(47.5+u*43|0))*4,q=Math.min(1.04,.66+.42*Math.max(0,-.3*x-.5*y+.81*z));
   D[k]=fsTx[p]*q;D[k+1]=fsTx[p+1]*q;D[k+2]=fsTx[p+2]*q;D[k+3]=255*Math.min(1,(1-Math.sqrt(r))*n/2);}fsBc.g.putImageData(fsBc.d,0,0);return fsBc;}
 function fsBall(dt){
- const H=fs,b=H.b;b.nt-=dt;
+ const H=fs,b=H.b;b.nt-=dt;b.ag=(b.ag||0)+dt;
  if(H.set){const S=H.set;S.t+=dt;if(S.k&&!S.p.gk)H.all.forEach(q=>{if(q.t===S.p.t||q.gk)return;const d=Math.hypot(q.x-S.x,q.y-S.y)||1;if(d<250){const k=Math.min(250-d,330*dt)/d;q.x+=(q.x-S.x)*k;q.y+=(q.y-S.y)*k;}});const lim=S.k==="pk"?7:S.k?4.5:3.5;if(Math.hypot(S.p.x-S.x,S.p.y-S.y)<26&&S.t>(S.w||0)&&(S.k!=="pk"||!H.all.some(q=>q!==S.p&&!q.gk&&fsBox(fsSd(1-S.p.t),q.x,q.y)))||S.t>lim){S.p.x=S.t>lim?S.x:S.p.x;S.p.y=S.t>lim?S.y:S.p.y;H.set=null;fsTake(S.p);S.p.stun=0;S.p.safe=S.k?1.6:1.2;if(S.k==="pk"){H.pen={p:S.p,t:0};H.idle=0;}S.p.face=fsSd(S.p.t)?Math.PI:0;}return;}
  if(b.own&&!b.own.gk&&Math.hypot(b.own.vx,b.own.vy)>40&&!(b.own.so>=0||b.own.sh>=0||b.own.tk>=0)&&!H.goal&&!H.end&&!(H.dead>0))return fsDrib(dt);
  if(b.own){b.tt=0;const o=b.own,q=o.gk?14:o.so>.06&&o.so<.45&&o.sm==="roulette"?13:23,gs=o.gk?(fsSd(o.t)?-1:1):0,bx=o.x+(gs?gs*q:Math.cos(o.face)*q),by=o.y+(gs?1:Math.sin(o.face)*q*.8+2);b.x+=(bx-b.x)*Math.min(1,dt*(o.so>=0?18:12));b.y+=(by-b.y)*Math.min(1,dt*(o.so>=0?18:12));b.z=o.gk?26:0;b.vx=o.vx;b.vy=o.vy;b.r+=Math.hypot(o.vx,o.vy)*dt*.09;
@@ -33075,10 +33081,10 @@ function fsBall(dt){
  if(H.end)return;
  const v=Math.hypot(b.vx,b.vy);
  for(const p of H.all){if(p===b.no&&b.nt>0||p.stun>0)continue;const dx=Math.abs(p.x-b.x),dy=Math.abs(p.y-b.y);
-  if(p.gk){const r=p.dive>.1?50:25;if(dx<24+v*dt&&dy<r&&b.z<96&&b.sv!==p){const own=p.t===b.lt;b.sv=p;const c=own?1:clamp((dy<14?.9:dy<26?.62:.42)-(v-520)*.0009-(b.z>62?.12:0)+(p.t?H.hard*.012:0),.12,.94)*(H.pkT>timeNow?.42:1);
-     if(Math.random()<c){if(v>640&&!own&&Math.random()<.5){b.vx*=-.28;b.vy=(b.y>FS_MY?1:-1)*rand(120,240);b.lt=p.t;b.lp=p;b.vz=90;b.no=p;b.nt=.3;beep(170,.08,"square",.05);}else{fsTake(p);if(!own){beep(230,.08,"triangle",.05);if(v>380)fsSay(p.t?"막혔다":"막았다!",.9);}}return;}}}
-  else if(dx<21&&dy<17&&b.z<34){if(v>600&&p.t!==b.lt){b.vx*=-.25;b.vy=b.vy*.4+rand(-90,90);b.lt=p.t;b.lp=p;b.no=p;b.nt=.22;return;}if(v>600&&p!==b.to&&p.t===b.lt)continue;
-   if(p===b.to&&b.fp>FS_RED&&Math.random()<.1+.45*(b.fp-FS_RED)/(1-FS_RED)){b.fp=0;b.to=null;b.vx*=.42;b.vy=b.vy*.42+rand(-130,130);b.lp=p;b.no=p;b.nt=.35;beep(170,.05,"square",.04);return;} /* 너무 세면 튕긴다 */fsTake(p);return;}}
+  if(p.gk){const r=p.dive>.1?50:25;if(dx<24+v*dt&&dy<r&&b.z<96&&b.sv!==p){const own=p.t===b.lt,R=own?r:(p.dive>.1?32:20)-Math.max(0,v-520)*.018-(b.z>62?5:0);
+     if(dy<R){b.sv=p;if(v>560&&!own&&dy>R*.5){b.vx*=-.28;b.vy=(b.y>p.y?1:-1)*180;b.lt=p.t;b.lp=p;b.vz=90;b.no=p;b.nt=.3;beep(170,.08,"square",.05);}else{fsTake(p);if(!own){beep(230,.08,"triangle",.05);if(v>380)fsSay(p.t?"막혔다":"막았다!",.9);}}return;}}}
+  else if(dx<21&&dy<17&&b.z<34){if(v>600&&p.t!==b.lt){b.vx*=-.25;b.vy=b.vy*.4+(b.y<p.y?-1:1)*80;b.lt=p.t;b.lp=p;b.no=p;b.nt=.22;return;}if(v>600&&p!==b.to&&p.t===b.lt)continue;
+   if(p===b.to&&b.fp>FS_OVER){b.fp=0;b.to=null;b.vx*=.42;b.vy=b.vy*.42+(b.y<p.y?-1:1)*90;b.lp=p;b.no=p;b.nt=.35;beep(170,.05,"square",.04);return;} /* 너무 세면 튕긴다 */fsTake(p);return;}}
  const L=fsL(b.y),R=fsR(b.y);
  if(b.x<L-4||b.x>R+4){const t=fsSd(b.x<L?1:0);if(b.y>FS_G0+4&&b.y<FS_G1-4&&b.z<104)return fsScore(t);
   if(b.ov&&b.z>=104){if((b.od=(b.od||0)+dt)<.5)return;fsOut();fsSay("골대를 넘겼다",1.3);return;}
