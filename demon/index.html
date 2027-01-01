@@ -7651,7 +7651,7 @@ function updatePose(dt,il){
    if(!p.leaving&&p.prog>=1){ /* 앉아 있는 동안 조금씩 회복 */
      if(p.healed<26){const h=Math.min(dt*1.9,26-p.healed);p.healed+=h;
        player.hp=Math.min(player.maxhp,player.hp+h);}
-     player.st=clamp(player.st+dt*10,0,100);
+     player.st=clamp(player.st+dt*10,0,stMax());
      player.mp=Math.min(player.maxmp,player.mp+dt*1.3);
      if((p.fxT=(p.fxT||0)+dt)>2.6){p.fxT=0;
        if(!player.pose.court)floater(player.x,player.y-84,"💤 휴식 중","#a7f3c9");}}
@@ -7665,7 +7665,7 @@ function updatePose(dt,il){
    else{player.x=p.fromX+(p.x-p.fromX)*e;player.y=p.fromY+(p.y-p.fromY)*e;}
    if(!p.leaving){
      player.clean=clamp(player.clean+dt*34,0,100);
-     player.st=clamp(player.st+dt*26,0,100);
+     player.st=clamp(player.st+dt*26,0,stMax());
      player.hp=Math.min(player.maxhp,player.hp+dt*4.5);
      if(p.t>3.4){p.leaving=true;showerCool=timeNow+30;
        floater(player.x,player.y-96,"🚿 개운하다! 청결 100","#bfe6f5");
@@ -7682,7 +7682,7 @@ function updatePose(dt,il){
      if(p.t>1.1&&il>0.3&&!p.applied){p.leaving=true;$("fade").classList.remove("on");
        toast("🌙 잠에서 깼다");return true;}
      if(p.t>3.0&&!p.applied){p.applied=true;$("fade").classList.add("on");
-       player.hp=player.maxhp;player.mp=player.maxmp;player.st=100;
+       player.hp=player.maxhp;player.mp=player.maxmp;player.st=stMax();
        player.clean=clamp(player.clean-8,0,100);
        let extra="";
        if(wanted>0){wanted=Math.max(0,wanted-1);crimePoints=wanted<=0?0:Math.min(crimePoints,wanted*8);
@@ -14710,12 +14710,13 @@ function drawHelicopter(){
  if(!h.burning&&h.hp<h.maxhp)hpBar(h.x,h.y-124,Math.max(0,h.hp)/h.maxhp,76,"#ff4d2e");
 }
 const DIE_EXP=.05; /* 쓰러졌을 때 잃는 경험치 */
+const stMax=()=>100+2*(Math.max(1,player.level|0)-1);
 function gainExp(n,own){ /* 따라다니는 용병이 있으면 경험치를 나눈다: 나 70%, 나머지 30%는 용병끼리 고르게 */
  let v=n*(1+(petB("exp")+rlB("exp"))/100)*(story.rb>0?1.5:1);const F=own?[]:crewFol().filter(m=>!m.j);if(F.length){F.forEach(m=>crewExp(m,v*.3/F.length));v*=.7;}
  player.exp+=player.level>=LV_MAX?0:Math.max(1,Math.round(v));
  let leveled=0;
  while(player.level<LV_MAX&&player.exp>=player.level*60){player.exp-=player.level*60;player.level++;leveled++;
-   player.maxhp+=14;player.maxmp+=8;
+   player.maxhp+=14;player.maxmp+=8;player.st=stMax();
    player.hp=Math.min(player.maxhp,player.hp+player.maxhp*0.6);player.mp=player.maxmp;}
  if(player.level>=LV_MAX)player.exp=0;
  if(leveled){
@@ -14724,7 +14725,7 @@ function gainExp(n,own){ /* 따라다니는 용병이 있으면 경험치를 나
      particles.push({x:player.x+Math.cos(a)*24,y:player.y+4+Math.sin(a)*9,
        vx:Math.cos(a)*90,vy:Math.sin(a)*36-70,t:0,life:.8,col:"#ffd60a",size:5});}
    floater(player.x,player.y-96,"⬆ LEVEL UP! Lv."+player.level,"#ffd60a");
-   toast("⬆ <b>레벨 "+player.level+"</b> 달성! 체력·공격력·이동속도가 올랐다",4200);rollInvite(leveled);
+   toast("⬆ <b>레벨 "+player.level+"</b> 달성! 체력·기력·공격력·이동속도가 올랐다",4200);rollInvite(leveled);
    sContract();saveGame(true);
  }
  updateHUD();}
@@ -16128,7 +16129,7 @@ function knPerk(c){const o=knP(c.npcId),id=c.npcId;let t;const it=(n,k)=>addItem
  if(id==="kn-valet"&&kn.st){knTalk(c,"아까 말한 <b>가방</b>부터 찾아요. 아직 그대로 있을 거예요.");return;}
  o.pt=kn.t+600;
  if(id==="kn-shoe")t="아까 손님이 전화로 그러더군. “"+knTip()+"”";
- else if(id==="kn-coffee"){it("커피",2);player.st=100;t="특제 커피 두 잔이요! 기력도 가득 채워 드릴게요. <b>커피 2개 · 기력 가득</b>";}
+ else if(id==="kn-coffee"){it("커피",2);player.st=stMax();t="특제 커피 두 잔이요! 기력도 가득 채워 드릴게요. <b>커피 2개 · 기력 가득</b>";}
  else if(id==="kn-soup"){player.hp=player.maxhp;it("국밥",1);t="얼른 앉아. 국물까지 다 마셔라. 하나는 싸 가고. <b>체력 가득 · 국밥 1개</b>";}
  else if(id==="kn-flower"){player.mp=player.maxmp;it("꽃다발",1);t="오늘 제일 예쁜 걸로 골랐어요. <b>마력 가득 · 꽃다발 1개</b>";}
  else if(id==="kn-book"){const e=80+player.level*14;gainExp(e);t="이 책은 당신한테만 보여 주는 겁니다. 다 읽었어요? <b>경험치 +"+e+"</b>";}
@@ -20027,7 +20028,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  if(il>0.08&&player.attackT>0&&player.attackT<atkP().rec){
   player.attackT=0;atkCool=Math.min(atkCool,0.06);} /* 회수 구간 이동 캔슬 (마지막 타격 후 바로) */
  const run=(ahMv&&ahRun||(keys.shift||keys[" "]||btnHeld.dash||outNav)&&player.st>1)&&il>0.1;
- player.st=clamp(player.st+(run&&!ahMv?-26*dt:20*dt),0,100);
+ player.st=clamp(player.st+(run&&!ahMv?-26*dt:stMax()/5*dt),0,stMax());
  if(autoNav&&il>0.35&&!ahMv)autoNav.jt=(autoNav.jt||0)+dt;else if(autoNav)autoNav.jt=0; /* 스치듯 닿은 것으로는 취소하지 않는다 */
  if(autoNav&&(autoNav.jt>.22||clickGo))finishAutoNav(false,"직접 조작했다");
  if(ride){updateRide(dt);} /* 택시·버스·집 이동 중: 입력 잠금, 차량이 차도로 운전 */
@@ -21543,7 +21544,7 @@ function goldenFloorPoints(f){
     window._goldenActCool=timeNow+20;
     if(th.hp)player.hp=Math.min(player.maxhp,player.hp+th.hp);
     if(th.mp)player.mp=Math.min(player.maxmp,player.mp+th.mp);
-    if(th.st)player.st=clamp(player.st+th.st,0,100);
+    if(th.st)player.st=clamp(player.st+th.st,0,stMax());
     if(th.clean)player.clean=clamp((player.clean||0)+th.clean,0,100);
     if(th.exp)gainExp(th.exp);
     floater(player.x,player.y-88,th.icon+" "+th.name,"#ffd60a");
@@ -21741,7 +21742,7 @@ function openLuxFridge(){
    luxFridgeCool[i]=timeNow+90;
    if(d.hp)player.hp=Math.min(player.maxhp,player.hp+d.hp);
    if(d.mp)player.mp=Math.min(player.maxmp,player.mp+d.mp);
-   if(d.st)player.st=clamp(player.st+d.st,0,100);
+   if(d.st)player.st=clamp(player.st+d.st,0,stMax());
    floater(player.x,player.y-92,d.icon+" "+d.name+" 맛있다!","#ffd60a");
    beep(880,.14,"triangle",.05);setTimeout(()=>beep(1174,.16,"triangle",.045),110);
    toast(d.icon+" <b>"+d.name+"</b>을(를) 먹었다 — "+d.desc,3600);
@@ -22812,7 +22813,7 @@ function updateHUD(){
      :ready?"마기 가득! 눌러서 본체로 변신"
      :"마기 "+Math.floor(magi)+"/"+MAGI_MAX+" — 죽이거나 악마를 잡아 채워라";
    fSlot.classList.toggle("ready",ready);fSlot.classList.toggle("on",demonForm);}}
- $("stFill").style.width=player.st+"%";$("stTxt").textContent="기력";
+ $("stFill").style.width=Math.min(100,player.st/stMax()*100)+"%";$("stTxt").textContent=Math.floor(player.st)+"/"+stMax();
  const wEl=$("wanted"),wPt=wanted<7?clamp(Math.ceil(starPoints),0,STAR_PT-1):0,wKey=wanted+"|"+(unseenT>0.8)+"|"+wPt;
  wEl.style.display=wanted>0||wPt>0?"block":"none"; /* 수배도 벌점도 없을 땐 별 줄 자체를 숨긴다 */
  if(wEl._k!==wKey){wEl._k=wKey;
@@ -23518,12 +23519,12 @@ function useItem(name,quick){
  const d=itemDef(name),med=!!MEDS[name];
  if(d.heal){
   if(healCd>0){toast("🩹 아직 먹을 수 없다 ("+Math.ceil(healCd)+"초)",1400);return;}
-  if(player.hp>=player.maxhp-.5&&!(d.mp&&player.mp<player.maxmp-1)&&!(d.st&&player.st<99)){toast("💚 체력이 이미 가득하다. 아껴 두자",1600);return;}}
+  if(player.hp>=player.maxhp-.5&&!(d.mp&&player.mp<player.maxmp-1)&&!(d.st&&player.st<stMax()-1)){toast("💚 체력이 이미 가득하다. 아껴 두자",1600);return;}}
  inv[name]--;if(inv[name]<=0){delete inv[name];items.delete(name);}
  if(d.heal){const h=healAmt(d.heal,med);healCd=healCdMax=med?10:5;
   if(med){player.hp=Math.min(player.maxhp,player.hp+h);burst(player.x,player.y-34,"#4ade80",26,190);}else healOver.push({amt:h,left:h,sec:healSec(name)});}
  if(d.mp)player.mp=Math.min(player.maxmp,player.mp+d.mp);
- if(d.st)player.st=clamp(player.st+d.st,0,100);
+ if(d.st)player.st=clamp(player.st+d.st,0,stMax());
  floater(player.x,player.y-92,(d.heal?(med?"💊 ":DRINKS[name]!==undefined?"🥤 ":"🍴 "):"🎒 ")+name+" · "+effectText(name),"#4ade80");
  beep(med?880:740,.12,"triangle",.05);window._ate=true;
  if(d.exp)gainExp(d.exp);
@@ -25560,7 +25561,7 @@ function theaterPoints(act){
  return[{x:R.door.x,y:R.door.y+18,r:66,label:"E 🚪 대기실로 나가기",fn:()=>goHall(false)},{x:800*K,y:1240*K,r:60,label:"E 🎟 영화 고르기",fn:openFilmPanel},
   ...R.seats.filter(q=>!interiorNPCs.some(n=>n.sit&&Math.hypot(n.x-q.x*K,n.y-q.y*K)<30)).map(q=>({x:q.x*K,y:q.at*K,r:34,label:"E 🎬 앉아서 영화 보기",fn:()=>{
     sitPose(q.x*K,q.y*K,-Math.PI/2,q.x*K,q.at*K,"소파에 앉았다");if(player.pose)player.pose.front=q.f;cineT=-1;
-    if(timeNow>=(window._goldenActCool||0)){window._goldenActCool=timeNow+20;player.mp=Math.min(player.maxmp,player.mp+40);player.st=clamp((player.st||0)+10,0,100);}
+    if(timeNow>=(window._goldenActCool||0)){window._goldenActCool=timeNow+20;player.mp=Math.min(player.maxmp,player.mp+40);player.st=clamp((player.st||0)+10,0,stMax());}
     updateHUD();saveGame(false);setTimeout(()=>{if(inInterior&&inInterior.hall&&player.pose&&!player.pose.leaving&&$("uiPanel").style.display!=="flex"){if(ytNext)ytPlay(ytNext);else openFilmPanel();}},900);}}))];}
 function drawFilm(){ /* 스크린: 앉으면 고른 영화가 도트로 움직인다 */
  const R=ROOMS.theater,K=CTK,on=filmOn();if(!on){cineT=-1;return;}if(cineT<0)cineT=timeNow;
@@ -29004,7 +29005,7 @@ const VL_FREE={"vl-bed":"🛏 <b>마스터 침실.</b> 넓은 침대와 벽난�
 const vlShow=a=>{const k=a[4];if(!vlDone())return!k.startsWith("vh-")&&(!k.startsWith("vl-o")||!!vlStory());if(k.startsWith("vh-"))return vlMine();return k.startsWith("vd-")||/^vl-(koi|piano|wine|book|art)$/.test(k)||k==="vl-bed"&&!vlMine();};
 let vlGymT=0;
 function vlHome(k){
- const P=(f,x,y)=>{const p=vlP(f,x,y);return[p[0]*SHOP_K,p[1]*SHOP_K];},up=(h,s,m)=>{player.hp=Math.min(player.maxhp,player.hp+h);player.st=clamp(player.st+s,0,100);player.mp=Math.min(player.maxmp,player.mp+m);updateHUD();saveGame(false);};
+ const P=(f,x,y)=>{const p=vlP(f,x,y);return[p[0]*SHOP_K,p[1]*SHOP_K];},up=(h,s,m)=>{player.hp=Math.min(player.maxhp,player.hp+h);player.st=clamp(player.st+s,0,stMax());player.mp=Math.min(player.maxmp,player.mp+m);updateHUD();saveGame(false);};
  if(k==="vh-koi"){vlFeed(false);beep(700,.06,"sine",.04);floater(player.x,player.y-92,"🐟 모여든다","#ffe9a8");return;}
  if(k==="vh-ref"){openLuxFridge();return;}
  if(k==="vh-cloth"){openClothingShop("wardrobe");return;}
@@ -29013,7 +29014,7 @@ function vlHome(k){
  if(k==="vh-wash"){player.clean=clamp((player.clean||0)+25,0,100);up(0,6,0);beep(700,.1,"sine",.04);toast("🚿 세수를 했다. 개운하다",2200);return;}
  if(k==="vh-tv"){up(0,10,8);beep(784,.12,"triangle",.05);toast("📺 "+pick(["뉴스: 용문산 단풍이 절정이다","예능 재방송이 한창이다","날씨: 서울은 오늘도 계약하기 좋은 날"]),3600);return;}
  if(k==="vh-wine"){up(0,8,12);beep(620,.12,"sine",.04);toast("🍷 <b>내 와인 창고에서 한 잔.</b> 향이 깊다",2800);return;}
- if(k==="vh-gym"){if(timeNow<vlGymT){toast("팔이 후들거린다. 조금 쉬자",2000);return;}vlGymT=timeNow+60;gainExp(12);player.st=clamp(player.st-8,0,100);updateHUD();beep(240,.12,"square",.04);toast("🏋 <b>운동을 했다.</b> 경험치 +12",2400);}}
+ if(k==="vh-gym"){if(timeNow<vlGymT){toast("팔이 후들거린다. 조금 쉬자",2000);return;}vlGymT=timeNow+60;gainExp(12);player.st=clamp(player.st-8,0,stMax());updateHUD();beep(240,.12,"square",.04);toast("🏋 <b>운동을 했다.</b> 경험치 +12",2400);}}
 const vlNm=d=>["","1층","2층","뒷마당"][d.vf||1];
 const vlStory=()=>{const q=story.hk;return q&&hkVl()&&q.on?q:null;};
 function vlAct(k,done){
@@ -30795,7 +30796,7 @@ function openJobs(){
    '<button data-job="'+id+'">'+(here?"근무 시작":"보기")+"</button></div>";}).join("");
  openPanel('<button class="panelX" id="uiClose" aria-label="닫기">✕</button>'+
   "<h2>💼 알바 · 직업</h2><div class=\"sk\">💰 보유 "+player.money.toLocaleString()+
-  "원 · 😫 피로도 "+Math.round(jobFatigue)+"/100 · 기력 "+Math.round(player.st)+
+  "원 · 😫 피로도 "+Math.round(jobFatigue)+"/100 · 기력 "+Math.round(player.st)+"/"+stMax()+
   "<br>업무 8개를 마치면 시급+팁+보너스를 받는다. 피로도가 높으면 팁이 줄고, 자거나 샤워하면 풀린다.</div>"+
   rows+'<button class="dBtn" id="uiStocks2">📈 주식 보기</button>');
  $("uiClose").onclick=closePanel;
@@ -31026,7 +31027,7 @@ function finishJobShift(complete){
  player.money+=pay;
  st.exp+=s.exp;st.shifts++;st.earned+=pay;st.best=Math.max(st.best,pay);
  jobFatigue=clamp(jobFatigue+d.fatigue*ratio,0,100);
- player.st=clamp(player.st-d.fatigue*0.7*ratio,0,100);
+ player.st=clamp(player.st-d.fatigue*0.7*ratio,0,stMax());
  const newRank=jobRank(s.id);
  sCoin();updateHUD();saveGame(true);
  if(s.id==="cafe")stockShock("food",0.012,"카페 매출 호조");
@@ -32470,7 +32471,7 @@ function applySave(d){
  player.maxmp=num(pl.maxmp,50,100000,50+(player.level-1)*8);
  player.hp=clamp(num(pl.hp,1,player.maxhp,player.maxhp),1,player.maxhp);
  player.mp=clamp(num(pl.mp,0,player.maxmp,player.maxmp),0,player.maxmp);
- player.st=clamp(num(pl.st,0,100,100),0,100);
+ player.st=clamp(num(pl.st,0,1e4,stMax()),0,stMax());
  player.clean=clamp(num(pl.clean,0,100,100),0,100);player.pose=null;
  timeOffsetH=0;_phaseCache=null;
  player.money=Math.max(0,Math.floor(num(pl.money,0,1e12,1000000000)));
@@ -32739,7 +32740,7 @@ function startPlay(msg){
  if(msg)toast(msg,5600);
 }
 /* 내 게임만: 레벨 1에서 다시 시험해 본다. 용병은 리사 한 명. 돈·집·차·악마·이야기는 그대로 둔다 */
-function lv1Test(){if(!MY_GAME)return;const L=player.level-1;player.level=1;player.exp=0;player.maxhp=Math.max(160,player.maxhp-14*L);player.maxmp=Math.max(50,player.maxmp-8*L);player.hp=player.maxhp;player.mp=player.maxmp;
+function lv1Test(){if(!MY_GAME)return;const L=player.level-1;player.level=1;player.exp=0;player.maxhp=Math.max(160,player.maxhp-14*L);player.maxmp=Math.max(50,player.maxmp-8*L);player.st=100;player.hp=player.maxhp;player.mp=player.maxmp;
  const h=hgOf();ops=[];h.jb=[];h.bn=[];h.team=[{k:"lisa",z:-1,r:0,u:1,f:1}];crewFix(h);tfMenT=0;updateHUD();}
 function startNewGame(){cashBags=[];cashT=rand(100,200);ops=[];msQ=null;if(!MY_GAME)noticeLoad(); /* 친구용은 새로 시작한 사람도 체험 공지를 한 번 본다 */
 
@@ -33085,7 +33086,7 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-340";
+const BUILD="20261231-341";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
