@@ -2510,7 +2510,7 @@ const keys={};let joy={x:0,y:0,active:false},btnHeld={};
    플레이어는 보이는 보폭에 맞춰 걷기 78px · 달리기 94px/사이클로 돌린다.
    사이클이 이보다 길면 딛은 발이 땅에서 뒤로 미끄러져 걷는 모습이 어색해진다. */
 const WALK_RATE=Math.PI*2/84, RUN_RATE=Math.PI*2/100;
-const PLAYER_WALK=138, PLAYER_RUN=224;
+const PLAYER_WALK=138, PLAYER_RUN=196; /* 바깥 달리기만 줄였다 (풋살 속도 sp=190은 별도, 그대로) */
 const PLAYER_WALK_RATE=Math.PI*2/78, PLAYER_RUN_RATE=Math.PI*2/94;
 /* 시민 외형: 기본 8종에 옷·머리 색상 변형 8가지와 액세서리를 조합해
    같은 사람이 반복해서 보이지 않게 한다 (8x8x액세서리 조합) */
@@ -2553,11 +2553,11 @@ function makeCitizen(){const p=pick(CIT_PAL);const z=pick(CIT_ZONES),fq=fkPick(C
 let policeSeq=0;
 const copLv=()=>1+(Math.max(1,player.level)-1)*.06;
 function copFit(p){ /* 레벨이 오르면 거리의 경찰도 다시 맞춘다 */
- if(p.boss||p._on||p.prisonGuard||p.tempGuard||p.charmedT>0||isThrall(p))return;const h=Math.round((p.soldier?300:p.swat?320:150)*copLv());if(p.maxhp!==h){p.hp=Math.max(1,p.hp/p.maxhp*h);p.maxhp=h;}}
+ if(p.boss||p._on||p.prisonGuard||p.tempGuard||p.charmedT>0||isThrall(p))return;const h=Math.round((p.soldier?400:p.swat?420:220)*copLv());if(p.maxhp!==h){p.hp=Math.max(1,p.hp/p.maxhp*h);p.maxhp=h;}}
 const copHit=p=>!p||p.prisonGuard||p.tempGuard||!police.includes(p)?1:Math.max(1,player.maxhp/100*(p.boss?.3:p.soldier||p.swat?.6:.85));
 function makePolice(x,y,swat){const si=(policeSeq++)%2,fq=fkPick(COP_FK);
  return{x:x||rand(1900,2400),y:y||rand(1400,1700),vx:0,vy:0,angle:0,face:0,walk:rand(0,6),
- hp:swat?320:150,maxhp:swat?320:150,speed:swat?rand(112,124):rand(96,108) /* 도보 경찰은 걷기(138)·달리기(224) 모두로 따돌릴 수 있다 */,dead:false,hurtT:0,attackT:0,blink:rand(2,5),shootT:rand(1,2),charmedT:0,
+ hp:swat?420:220,maxhp:swat?420:220,speed:swat?rand(112,124):rand(96,108) /* 도보 경찰은 걷기(138)·달리기(224) 모두로 따돌릴 수 있다 */,dead:false,hurtT:0,attackT:0,blink:rand(2,5),shootT:rand(1,2),charmedT:0,
  sprite:"pol"+si,fk:"n-"+fq[0],_fs:"pol"+si,spriteH:72,swat:!!swat,fearT:0,thanksT:0,
  pal:{hair:"#1c2b4a",hairD:"#101c30",style:"cap",jacket:"#24406e",shirt:"#9fc3e8",pants:"#1c2b4a",shoes:"#111",skin:"#ffd9b3",police:true}};}
 /* ================= 교통: 차선·일반차·택시·버스 =================
@@ -3288,7 +3288,7 @@ function processRespawns(){
        c.needPath=true;}}
    else if(role==="police"||role==="soldier"){
      const q=makePolice(2050+rand(-120,120),1900+rand(-80,80),false);
-     if(role==="soldier"){q.soldier=true;q.hp=q.maxhp=300;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
+     if(role==="soldier"){q.soldier=true;q.hp=q.maxhp=400;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
        q.homeX=ARMY_BASE.x+rand(-160,160);q.homeY=ARMY_BASE.y+rand(-60,140);
        q.x=q.homeX;q.y=q.homeY;}
      police.push(q);}
@@ -4065,7 +4065,7 @@ function resetWorld(){
    makePolice(15800,7500),makePolice(8600,2700),makePolice(6200,7500),makePolice(12900,11900),
    makePolice(19800,4350)]; /* 순찰 경찰 14명 (총원 60명 중) */
  for(let i=0;i<10;i++){const q=makePolice(ARMY_BASE.x+rand(-220,220),ARMY_BASE.y+rand(-40,160),false);
-   q.soldier=true;q.hp=q.maxhp=300;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
+   q.soldier=true;q.hp=q.maxhp=400;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
    q.homeX=q.x;q.homeY=q.y;police.push(q);} /* 군부대 상주 군인 10명 (총원 40명 중) */
  respawnQueue=[];
  cars=[];spawnTraffic(); /* 일반차·택시·버스가 차선 따라 다닌다 */
@@ -11075,7 +11075,12 @@ const prIn=()=>{const w=VW/ZOOM/2,h=VH/ZOOM/2;return cam.x-w>=PRISON.x&&cam.x+w<
 const prSee=()=>{const w=VW/ZOOM/2+20,h=VH/ZOOM/2+20;return cam.x+w>PRISON.x&&cam.x-w<PRISON.x+PRISON.w&&cam.y+h>PRISON.y&&cam.y-h<PRISON.y+PRISON.h;};
 /* 바깥으로 나온 정도 0~1: 문을 나서면서 밤과 날씨가 서서히 입혀진다 */
 function prOut(){if(inInterior||inStation||player.x>W||player.y<H)return 1;const k=PRISON.k;return clamp(Math.max((PRISON.y+110*k-player.y)/(110*k+50),(player.y-(PRISON.y+PRISON.h-70*k))/(70*k+50),player.x<PRISON.x||player.x>PRISON.x+PRISON.w?1:0),0,1);}
-function prEdge(e){if(!player.prison||!player.jailed||player.prClimb)return;const i=e.y<PRISON.y-12?0:e.y>PRISON.y+PRISON.h+12?1:-1;if(i<0)return;const g=prisonGates()[i],k=g&&g._key;
+function prEdge(e){if(!player.prison||!player.jailed||player.prClimb)return;
+ /* 형량이 남았는데 경계만 넘었다고 밖으로 나가면 안 된다: 문이 열렸거나 부서졌을 때만 탈옥이다.
+    닫힌 문·담 옆 틈으로 경계를 넘으면 안쪽으로 되돌린다 */
+ e.x=clamp(e.x,PRISON.x+16,PRISON.x+PRISON.w-16);
+ const i=e.y<PRISON.y-12?0:e.y>PRISON.y+PRISON.h+12?1:-1;if(i<0)return;const g=prisonGates()[i],k=g&&g._key;
+ if(!g||!(g.dead||k)){e.y=i?PRISON.y+PRISON.h-16:PRISON.y+16;e.vy=0;return;}
  prisonEscape((k?"열쇠로 ":"")+(i?"뒷문을 ":"정문을 ")+(k?"열고":"부수고"),!k||prisonAlarm>0||prSeeMe(420));}
 const prSeeMe=r=>prCops().some(q=>prView(q,r))||police.some(q=>q.prisonGuard&&!q.dead&&!isThrall(q)&&prView(q,r));
 /* 바깥에서 교도소 가까이 있을 때: 안의 사람들은 평소처럼 지내고, 멀어지면 문이 고쳐진다 */
@@ -11169,7 +11174,7 @@ function slTick(dt){
  SL_AT.forEach(l=>{let d=(slT*SL_V+l.o)%(l.L*2);if(d>l.L)d=l.L*2-d;let j=1;while(j<l.D.length-1&&l.D[j]<d)j++;const u=(d-l.D[j-1])/Math.max(1,l.D[j]-l.D[j-1]),a=l.P[j-1],b=l.P[j];let tx=a[0]+(b[0]-a[0])*u,ty=a[1]+(b[1]-a[1])*u;
   if(!slAll()&&!chase)ty=Math.min(ty,prY(520)); /* 자유시간에는 정문 앞만 비춘다 */
   if(near.includes(l)){tx=player.x;ty=player.y;} /* 걸린 뒤에는 계속 나를 따라온다 (숨은 곳 안이어도 위치 발각) */
-  const e=Math.hypot(tx-l.x,ty-l.y),v=(near.includes(l)?190:185)*dt; /* 걷기 138보다 빠르고 뛰기 224보다 조금 느리다 */
+  const e=Math.hypot(tx-l.x,ty-l.y),v=(near.includes(l)?182:178)*dt; /* 걷기 138보다 빠르고 뛰기 196보다 조금 느리다 */
   if(e<=v){l.x=tx;l.y=ty;}else{l.x+=(tx-l.x)/e*v;l.y+=(ty-l.y)/e*v;}});
  if(chase){prSaw();player._lit=0;return;} /* 구역 안에서는 어디 숨더라도 위치가 계속 발각된다 */
  if(player.prHid||player.prisonSleep||player.dead||stealthT>0||inCell()||pwBusy()||!slLit(player)){player._lit=0;return;}
@@ -11218,7 +11223,7 @@ function jailBreakTick(dt){
  jbW-=dt;if(jbW<=0&&jbN<16){const a=police.filter(q=>q.prisonGuard&&!q.dead).length,k=Math.min(jbN?2:3,5-a,16-jbN);if(k>0){jbW=4.5;jbN+=k;for(let i=0;i<k;i++)police.push(guardUp(makePolice(jx(1690-i*50),jy(640+i%2*50)),"경찰"));}}
  if(!w.dead&&(jbT-=dt)<=0){clearPrisonGuards();fixJailWall();jailMore(15);toast("🔕 경찰이 철창을 고치고 돌아갔다. 형량이 <b>15초</b> 늘었다",3600);}}
 function jailMore(n){if(trial)trial.base=Math.min(JAIL_MAX,trial.base+n);else addSentence(n);}
-function guardUp(g,role){g.prisonGuard=true;g.role=role;g.hp=g.maxhp=Math.round(Math.max(180+player.level*28,player.maxhp*1.1));g._hitT=1;g._path=null;g._pathT=rand(0,.4);return g;}
+function guardUp(g,role){g.prisonGuard=true;g.role=role;g.hp=g.maxhp=Math.round(Math.max(260+player.level*40,player.maxhp*1.5));g._hitT=1;g._path=null;g._pathT=rand(0,.4);return g;}
 /* ===== 순찰 · 사이렌 · 수색 (교도소 안) =====
    감방에 있을 시간에 밖에서 눈에 띄면 사이렌이 울린다. 교도관은 마지막으로 나를 본 곳부터 찾아다니고,
    오래 들키지 않으면 사이렌이 멎는다. 열쇠는 훔치거나 교도관을 제압해서 얻는다 */
@@ -11245,7 +11250,7 @@ function prKo(){
  prDown(n);koRing={x:player.x,y:player.y,t:timeNow};
  if(prCops().some(q=>prView(q,330))){prisonBell("교도관을 쓰러뜨리는 것을 들켰다.");prSaw();}else if(!(prisonAlarm>0))floater(player.x,player.y-112,"아무도 못 봤다","#a7f3c9");}
 /* 대놓고 때리면 바로 사이렌이 울린다 */
-function prHp(n){if(n.hp===undefined)n.hp=n.maxhp=Math.max(160+player.level*24,player.maxhp*.9);}
+function prHp(n){if(n.hp===undefined)n.hp=n.maxhp=Math.max(230+player.level*34,player.maxhp*1.25);}
 function prHurt(n,dmg){if(n._ko||angelAtk&&!isEvil(n))return;prHp(n);{const k=flameK||(wrathT>0&&!angelAtk?"satan":null);if(k)setFlame(n,k,0);}n.hp-=dmg*(!n.tw&&prisonBehind(n)?1.5:1);n.hurtT=.2;floater(n.x,n.y-96,"-"+Math.round(dmg),"#ffb3b3");
  if(n.tw&&!player.jailed){if(!(n._rp>timeNow)){n._rp=timeNow+6;reportCrime(5,"교도관 폭행",{auto:true});}}
  else if(n.tw||n.f.cop||prCops().some(q=>prView(q,420,n))){prisonBell(n.tw||n.f.cop?"교도관을 때렸다.":"수감자에게 불을 붙였다.");prSaw();}
@@ -11318,7 +11323,7 @@ function prisonEscape(how,loud){
  if(!player.jailed)return;
  player.jailed=false;
  const L=loud?police.filter(q=>q.prisonGuard&&!q.dead&&!isThrall(q)&&dist(q,player)<560).sort((a,b)=>dist(a,player)-dist(b,player)).slice(0,4):[];
- leavePrison();extraSentence+=60;sentenceT=0;L.forEach(q=>{q.prisonGuard=false;q._path=q._sp=null;q.chase=true;q.hp=q.maxhp=Math.round(150*copLv());police.push(q);}); /* 바로 뒤에 있던 교도관은 밖까지 쫓아온다 */
+ leavePrison();extraSentence+=60;sentenceT=0;L.forEach(q=>{q.prisonGuard=false;q._path=q._sp=null;q.chase=true;q.hp=q.maxhp=Math.round(220*copLv());police.push(q);}); /* 바로 뒤에 있던 교도관은 밖까지 쫓아온다 */
  player.hp=Math.max(player.hp,player.maxhp*0.35);
  if(loud){reportCrime(12,"탈옥",{auto:true});while(wanted<4)raiseStar("탈옥");
    news("속보: 서울교도소에서 수감자가 탈옥했습니다. 경찰이 추격 중입니다.");}
@@ -11333,8 +11338,8 @@ function updatePrisonGuard(p,dt){
  if(p.stunT>0){p.vx=p.vy=0;return;}
  const d=player.prHid?999:dist(p,player);p._hitT-=dt;p._pathT-=dt;
  if(d<44){p.vx=p.vy=0;p.face=Math.atan2(player.y-p.y,player.x-p.x);
-   if(p._hitT<=0){p._hitT=rand(1.1,1.5);p.attackT=0.26;
-     const dmg=Math.max(11+player.level,player.maxhp*.075);
+   if(p._hitT<=0){p._hitT=rand(.95,1.25);p.attackT=0.26;
+     const dmg=Math.max(16+player.level*2,player.maxhp*.11);
      if(player.hp-dmg<=player.maxhp*0.18){prisonSubdue();return;}
      hurtPlayer(dmg,p.face,p);}
    return;}
@@ -14229,7 +14234,7 @@ function spawnPolice(){
      const a=rand(0,6.28),d=rand(870,1030);
      q=makePolice(clamp(player.x+Math.cos(a)*d,80,W-80),
        clamp(player.y+Math.sin(a)*d,120,prSouth()?PRISON.y-60:H-80),false);
-     q.soldier=true;q.hp=q.maxhp=300;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
+     q.soldier=true;q.hp=q.maxhp=400;q.look=5;q.acc="cap";q.accCol="#4a5d3a";
      q.homeX=ARMY_BASE.x;q.homeY=ARMY_BASE.y;police.push(q);}
    q.chase=true;q.path=null;q.patrol=null;soldierChasers.push(q);
    floater(q.x,q.y-92,"🪖 군 병력 출동!","#d9f99d");}
@@ -20086,11 +20091,20 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
  if((update._skT=(update._skT||0)+dt)>0.08){update._skT=0;updateSkillUI();}
  if(player.dead){player.respawnT-=dt;
    if(player.respawnT<=0){player.dead=false;player.hp=player.maxhp;player.mp=player.maxmp;
+     const wasJailed=player.jailed,wasPrison=player.prison;
      inStation=false;inInterior=null;indoorZoom=false;resize();player.x=1300;player.y=1400;player.vx=player.vy=0;player.face=Math.PI/2;player._dir="front";
      const fee=Math.min(player.money,300000,Math.round(Math.max(5000,Math.floor(player.money*0.1))*rlCut("heal")));
-     player.money-=fee;wanted=0;crimePoints=0;standDownAll();player.inCar=null;player.jailed=false;sentenceT=0;
+     player.money-=fee;wanted=0;crimePoints=0;standDownAll();player.inCar=null;
+     if(wasJailed){ /* 갇힌 채 죽어도 형량은 남는다: 감방/유치장으로 되돌아간다 */
+       player.jailed=true;player.prison=wasPrison;
+       if(wasPrison){enterPrison(true);player.x=prX(PR_IN[0]);player.y=prY(PR_IN[1]);}
+       else jailPut();
+       player.vx=player.vy=0;cam.x=player.x;cam.y=player.y;$("minimap").style.display="block";
+       toast("🏥 의무실에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감<br>⛓ 남은 형량 <b>"+koT(sentenceT)+"</b>은 그대로다",4600);
+       player._xl=0;updateHUD();saveGame(true);}
+     else{player.jailed=false;sentenceT=0;
      cam.x=player.x;cam.y=player.y;$("minimap").style.display="block";
-     toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감"+(player._xl>=1?"<br>경험치 "+Math.round(player._xl/(player.level*60)*1000)/10+"% 잃음":""));player._xl=0;updateHUD();saveGame(true);}}
+     toast("🏥 병원에서 깨어났다. 치료비 "+fee.toLocaleString()+"원 차감"+(player._xl>=1?"<br>경험치 "+Math.round(player._xl/(player.level*60)*1000)/10+"% 잃음":""));player._xl=0;updateHUD();saveGame(true);}}}
  player.attackT=Math.max(0,player.attackT-dt);k7Tick(dt);player.hurtT=Math.max(0,player.hurtT-dt);
  player.comboT-=dt;player.blink-=dt;if(player.blink<-0.14)player.blink=rand(2.2,4.6);
  player.mp=Math.min(player.maxmp,player.mp+dt*(demonForm?7:2.4));tickHeal(dt);
@@ -20704,7 +20718,7 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
      p.path=null;p.patrol=null;p.investigate=null;
      steer(p,player.x,player.y,124,dt);
      if(Math.random()<dt*0.5)floater(p.x,p.y-92,pick(["👑 시장님 명령이다!","👑 저 계약자를 잡아라!","👑 특별 지시다!"]),"#bfe0ff");
-     if(dist(p,player)<54&&p.attackT<=0){p.attackT=1.15;hurtPlayer(7,p.face,p);}
+     if(dist(p,player)<54&&p.attackT<=0){p.attackT=1.15;hurtPlayer(12,p.face,p);}
      const pSlow2=p.slowT>0?0.45:1;
      p.x+=p.vx*dt*pSlow2;p.y+=p.vy*dt*pSlow2;p.walk+=dt*Math.hypot(p.vx,p.vy)*pSlow2*WALK_RATE;
      collide(p,14);return;
@@ -20784,10 +20798,10 @@ function update(dt){kickBack(Math.min(.05,arguments[0]||0));
        const D0=dist(p,player),fl=wanted>=3&&!p.boss&&D0>120&&D0<620,fa=p._fa===undefined?p._fa=rand(0,6.28):p._fa,
         d=steer(p,player.x+(fl?clamp(player.vx,-240,240)*.7+Math.cos(fa)*105:0),player.y+(fl?clamp(player.vy,-240,240)*.7+Math.sin(fa)*70:0),Math.min(p.boss?176:p.soldierSF?172:p.swat?158:p.soldier?142:124,(p.boss?p.speed:p.soldierSF?165:p.swat?150:p.soldier?134:p.speed)+((wanted-1)*2))*(timeSlowT>0?0.45:1),dt); /* 달리면 따돌릴 수 있다 */
        const pw=p.pw?p.pw:p.soldierSF?1.9:p.swat?1.6:p.soldier?1.35:1; /* 경찰 < 군인 < 특공대 < 군 특수부대 */
-       if(D0<52&&p.attackT<=0){p.attackT=p.boss?NAMED_COPS[p.npcId].cd:1.25;hurtPlayer((5+wanted*1.2)*pw,p.face,p);}
+       if(D0<52&&p.attackT<=0){p.attackT=p.boss?NAMED_COPS[p.npcId].cd:1.25;hurtPlayer((9+wanted*1.8)*pw,p.face,p);}
        else if(D0>110&&D0<(p.boss?400:p.soldierSF?390:340)&&p.attackT<=0&&(!player.inCar||p.boss)&&(p.soldier||p.swat||p.boss)&&lineOfSight(p.x,p.y,player.x,player.y)){ /* 군인·특공대는 멀리서도 쏜다 */
          p.attackT=p.boss?NAMED_COPS[p.npcId].cd:p.soldierSF?1.3:p.swat?1.6:2;p._shotT=timeNow;p.face=Math.atan2(player.y-p.y,player.x-p.x);const n=p.boss?NAMED_COPS[p.npcId].shots:1;
-         for(let k=0;k<n;k++){shootGun(p,player,p.face,{off:rand(-.07,.07)+(k-(n-1)/2)*.13,sp:540,dmg:6*pw,far:480});}beep(900,.07,"square",.03);}
+         for(let k=0;k<n;k++){shootGun(p,player,p.face,{off:rand(-.07,.07)+(k-(n-1)/2)*.13,sp:540,dmg:10*pw,far:480});}beep(900,.07,"square",.03);}
        if(Math.random()<dt*0.22)floater(p.x,p.y-72,pick(["멈춰라!","체포하겠다!","손 들어!","도망 못 간다!"]),"#bfe0ff");
      }else{ /* 놓쳤다 — 마지막 목격 지점 일대를 수색한다 (구역에 다시 들어오면 잡힌다) */
        const lk=lastKnown||player;
@@ -32176,7 +32190,7 @@ function applySave(d){
  sentenceT=Math.max(0,num(d.sentenceT,0,100000,0));
  sentenceTotal=Math.max(sentenceT,num(d.sentenceTotal,0,100000,sentenceT));
  extraSentence=Math.max(0,num(d.extraSentence,0,100000,0));
- if(!player.jailed)sentenceT=0;
+ if(!player.jailed)sentenceT=0;else if(sentenceT<=0&&!trial)sentenceT=sentenceTotal=Math.max(sentenceTotal,60);
  restoreTrial(d);
  {const k=d.prisonKit||{};if(player.prison&&!k.pv){player.x=prX(PR_IN[0]);player.y=prY(PR_IN[1]);}prisonKit={pv:1,key:!!k.key,dig:clamp(+k.dig||0,0,100),wk:clamp(k.wk|0,0,3600),pl:k.pl?1:0,vi:k.vi?1:0};}
  (Array.isArray(d.contracted)?d.contracted:[]).forEach(no=>{
