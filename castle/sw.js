@@ -1,6 +1,6 @@
 /* 캐슬 Castle 오프라인 캐시.
    게임 폴더(demon/)에 있어야 페이지 전체를 제어한다 — assets/로 옮기지 말 것. */
-const CACHE = "castlepublic-cache-20270102-p348"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
+const CACHE = "castlepublic-cache-20270102-p349"; /* 캐슬 수정 빌드 (옛 캐시 폐기) */
 const CORE = [
   "./",
   "index.html",
@@ -28,6 +28,7 @@ const CORE = [
   "assets/cars-work-v1.webp",
   "assets/lucifer-dirs-v11.png","assets/courtroom.webp","assets/prison-v4.webp","assets/shop-cell-v3.webp","assets/penthouse-v5.webp","assets/pent-plant-v1.png","assets/cinema-lobby-v2.webp","assets/cinema-hall-v3.webp","assets/roof-night-v2.webp","assets/roof-day-v2.webp","assets/elevator-gold-v2.webp","assets/elevator-v2.webp","assets/cafe-v2.webp","assets/bank-v2.webp","assets/home-semi-v2.webp","assets/home-one-v2.webp","assets/home-two-v2.webp","assets/home-three-v2.webp","assets/home-jamsil-v2.webp","assets/home-jamsil-night-v2.webp","assets/courtroom-scale.png",
   "assets/lucifer-front-v9.png",
+  "assets/hellgate-grab/manifest.json",
   "assets/fonts/fonts.css"
 ];
 
