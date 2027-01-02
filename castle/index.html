@@ -32793,16 +32793,16 @@ if(isStandaloneApp()){const b=$("installBtn");if(b)b.style.display="none";const 
    첫 방문 때 이미 받은 그림도 저장해 두도록 목록을 서비스워커에 넘긴다. */
 /* 새 버전 확인: 올릴 때마다 BUILD와 version.json을 같은 값으로 바꾼다.
    타이틀에서는 바로 새로고침하고, 플레이 중에는 눌러서 저장 후 새로고침하게 알린다 */
-const BUILD="20261231-p341";
+const BUILD="20270102-p348";
 async function checkNewBuild(){
  if(!/^https?:$/.test(location.protocol)||document.hidden)return;
  try{
    const res=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)return;
-   const v=(await res.json()).build;if(!v||v===BUILD)return;
+   const v=(await res.json()).build;if(!v||v===BUILD)return;window.__newBuild=v;
    let tried="";try{tried=sessionStorage.getItem("public-castle-reload");}catch(e){}
    if(mode==="title"&&tried!==v&&!isTypingKey({target:document.activeElement})){
      try{sessionStorage.setItem("public-castle-reload",v);}catch(e){return;}
-     location.reload();return;}
+     location.replace(location.pathname+"?v="+encodeURIComponent(v));return;}
    $("newBuild").style.display="block";
  }catch(e){}}
 /* 플레이 중 갱신: 저장하고 새로고침한 뒤 시작 화면 없이 하던 자리로 돌아온다 */
@@ -32811,7 +32811,7 @@ $("newBuild").onclick=()=>{
    if(jobShift){toast("💼 근무를 마친 뒤에 눌러 줘");return;}
    if(!saveGame(true)){toast("지금은 저장할 수 없다 — 잠시 뒤에 다시 눌러 줘");return;}
    try{sessionStorage.setItem("public-castle-resume",String(Date.now()));}catch(e){}}
- $("newBuild").textContent="🔄 바꾸는 중…";location.reload();};
+ $("newBuild").textContent="🔄 바꾸는 중…";location.replace(location.pathname+"?v="+encodeURIComponent(window.__newBuild||Date.now()));};
 {let at=0;try{at=+sessionStorage.getItem("public-castle-resume")||0;sessionStorage.removeItem("public-castle-resume");}catch(e){}
  if(at&&Date.now()-at<120000&&mode==="title"&&loadSaveData())setTimeout(()=>{
    if(mode!=="title")return;
