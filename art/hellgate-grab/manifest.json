@@ -1,0 +1,73 @@
+{
+  "name": "hellgate_grab_v6_giant_12f",
+  "size": [
+    896,
+    512
+  ],
+  "anchor": {
+    "left_x": 28,
+    "bottom_y": 492
+  },
+  "frames": [
+    {
+      "index": 1,
+      "file": "frames/01_closed.png",
+      "duration_ms": 400
+    },
+    {
+      "index": 2,
+      "file": "frames/02_open_25.png",
+      "duration_ms": 190
+    },
+    {
+      "index": 3,
+      "file": "frames/03_open_60.png",
+      "duration_ms": 190
+    },
+    {
+      "index": 4,
+      "file": "frames/04_open_100.png",
+      "duration_ms": 260
+    },
+    {
+      "index": 5,
+      "file": "frames/05_flame_emerge.png",
+      "duration_ms": 130
+    },
+    {
+      "index": 6,
+      "file": "frames/06_giant_spread_v6.png",
+      "duration_ms": 280
+    },
+    {
+      "index": 7,
+      "file": "frames/07_giant_clench_v6.png",
+      "duration_ms": 460
+    },
+    {
+      "index": 8,
+      "file": "frames/08_flame_pullback.png",
+      "duration_ms": 320
+    },
+    {
+      "index": 9,
+      "file": "frames/09_close_60.png",
+      "duration_ms": 220
+    },
+    {
+      "index": 10,
+      "file": "frames/10_close_25_blast.png",
+      "duration_ms": 240
+    },
+    {
+      "index": 11,
+      "file": "frames/11_close_05_spark.png",
+      "duration_ms": 210
+    },
+    {
+      "index": 12,
+      "file": "frames/12_closed_smoke.png",
+      "duration_ms": 480
+    }
+  ]
+}
